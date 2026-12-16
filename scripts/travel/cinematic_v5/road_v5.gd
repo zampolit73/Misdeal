@@ -38,6 +38,8 @@ var waiting_layer: Sprite2D
 var sink_layer: Sprite2D
 var foreground: Sprite2D
 var well_rim: Sprite2D
+const WELL_THROW := HANDOFF-0.60
+var well_coin: Polygon2D
 var insert: Node2D
 var insert_base: Sprite2D
 var insert_result: Sprite2D
@@ -141,6 +143,7 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	sink_layer = null
 	foreground = null
 	well_rim = null
+	well_coin = null
 	ripple = null
 	jack = null
 	jack_shadow = null
@@ -258,6 +261,8 @@ func _load_scene_layers() -> bool:
 			if action!="leave" and not well_loss_preview:
 				state_layer = _layer(WELL+"outcomes/"+action+".png",3)
 				if state_layer==null: return false
+			if action.begins_with("pay_") or action=="rescue_gold":
+				if not _build_well_coin(): return false
 			if not joining.is_empty() or action=="leave_lost":
 				if well_recovery_preview or well_loss_preview:
 					waiting_layer = _sprite(well_mage_poses[0],world,4,Vector2.ZERO)
@@ -277,6 +282,10 @@ func _load_scene_layers() -> bool:
 			ripple = Node2D.new()
 			ripple.z_index = 2
 			world.add_child(ripple)
+			if action=="rescue_gold":
+				# Only a narrow strip of water is visible beside the waiting Mage.
+				ripple.scale = Vector2(0.26,0.53)
+				ripple.position = Vector2(599,340)-Vector2(489,344)*ripple.scale
 			ripple.draw.connect(_draw_ripples)
 		"lost_purse":
 			var before := _load_texture(PURSE+"outcomes/untouched.png")
@@ -365,6 +374,75 @@ func _bridge_dog_foot(ranger_foot: Vector2) -> Vector2:
 	lane.x = minf(lane.x,1114.0-0.51*maxf(0.0,lane.y-275.0))
 	return lane
 
+# Stand on the path to the right. The nearest traveler needs a clear
+# throwing lane, including with a full party and Jack on the near side.
+func _well_route(rank: int) -> Array[Vector2]:
+	var lane := order.size()-1-rank
+	var entry := float(rank)
+	var start := Vector2(70-170*entry,585+7*entry)
+	var near := Vector2(255-145*entry,570)
+	var turn := Vector2(510-130*entry,562)
+	if lane==2:
+		return [start,near,turn,Vector2(1080,422),Vector2(1148,374),Vector2(1210,325)]
+	if lane==1:
+		return [start,near,turn,Vector2(951,489),Vector2(1072,440),Vector2(1164,370)]
+	return [start,near,turn,Vector2(782,543),Vector2(934,514),Vector2(1110,409)]
+
+func _build_well_coin() -> bool:
+	# Trace one of the existing painted return coins. Reuse the scene
+	# layer for a refund, otherwise retain only the small face texture.
+	var sheet := state_layer.texture.get_image() if action=="pay_refund" else _load_image(WELL+"outcomes/pay_refund.png")
+	if sheet==null or sheet.get_size()!=Vector2i(1280,720): return false
+	var coin := Polygon2D.new()
+	coin.name = "WellOffering"
+	coin.texture = ImageTexture.create_from_image(sheet.get_region(Rect2i(536,371,26,8)))
+	coin.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	var outline := PackedVector2Array()
+	var uv := PackedVector2Array()
+	for i in 20:
+		var unit := Vector2.from_angle(TAU*float(i)/20.0)
+		outline.append(unit*10.0)
+		uv.append(Vector2(13,3.9)+Vector2(11.5,3.0)*unit)
+	coin.polygon = outline
+	coin.uv = uv
+	coin.z_index = 24
+	world.add_child(coin)
+	well_coin = coin
+	return true
+
+func _seek_well_offering(t: float) -> void:
+	# The coin starts inside the nearest silhouette and clears the rim
+	# before the existing audio and ripple cue. No extra gameplay events.
+	var rescue := action=="rescue_gold"
+	var role: String = order[order.size()-2 if rescue else order.size()-1]
+	var foot: Vector2 = routes[role][3]
+	var start := foot + Vector2(-0.19,-0.58)*_road_height(foot,role)
+	var target := Vector2(599,340) if rescue else Vector2(489,344)
+	var u := clampf((t-WELL_THROW)/(HANDOFF-WELL_THROW),0.0,1.0)
+	well_coin.visible = t>=WELL_THROW and t<HANDOFF
+	well_coin.position = start.lerp(target,u)-Vector2(0,4.0*u*(1.0-u)*137.0)
+	well_coin.rotation = -0.58+u*2.2
+	var face := absf(cos(u*TAU*1.5))
+	well_coin.scale = Vector2(1.0,0.15+0.85*face)*lerpf(1.06,0.78,u)
+	well_coin.modulate = Color(1.42,1.32,1.12).lerp(Color(2.3,2.1,1.7),pow(face,8.0))
+	if rescue: return
+	# Lift the committed illustration from the dark opening, then let
+	# its painted base and contact shadow settle on their original pixels.
+	var dt := t-HANDOFF
+	var anchor := Vector2(564,375)
+	if action=="pay_upgrade": anchor = Vector2(558,382)
+	if action=="pay_refund": anchor = Vector2(535,384)
+	var rise := smoothstep(0.05,0.39,dt)
+	var land := smoothstep(0.32,0.62,dt)
+	var drift := smoothstep(0.10,0.62,dt)
+	var center := Vector2(489,344).lerp(anchor,drift)
+	center.y -= (rise-land)*(33.0 if action=="pay_refund" else 55.0)
+	var pose := Transform2D(-0.19*(rise-land),Vector2.ONE*lerpf(0.34,1.0,rise),0.0,center)
+	pose.origin -= pose.basis_xform(anchor)
+	state_layer.transform = pose
+	state_layer.modulate = Color(0.38,0.56,0.66).lerp(Color.WHITE,rise)
+	state_layer.modulate.a = smoothstep(0.05,0.28,dt)
+
 func _role_route(role: String) -> Array[Vector2]:
 	var rank := order.find(role)
 	# Use the same approach to the waiting Ranger for every rescue decision.
@@ -384,12 +462,14 @@ func _role_route(role: String) -> Array[Vector2]:
 		var lane: Array[Vector2] = []
 		for point in BRIDGE_LANES[rank]: lane.append(_p(point))
 		return lane
+	if scene_id=="whispering_well" and joining.is_empty() and action!="leave_lost":
+		return _well_route(rank)
 	if (well_recovery_preview or well_loss_preview) and role!=joining:
 		# Keep the climbing figure unobstructed. Both companions wait on
 		# the real right-hand path, rather than in front of the rim.
 		if rank==0:
-			return [Vector2(109,653),Vector2(280,616),Vector2(500,575),Vector2(950,535),Vector2(1035,485),Vector2(1185,356)]
-		return [Vector2(-35,675),Vector2(125,642),Vector2(345,605),Vector2(805,585),Vector2(950,555),Vector2(1130,420)]
+			return [Vector2(109,579),Vector2(280,578),Vector2(500,568),Vector2(950,535),Vector2(1035,485),Vector2(1185,356)]
+		return [Vector2(-35,621),Vector2(125,565),Vector2(345,567),Vector2(805,559),Vector2(950,555),Vector2(1130,420)]
 	var points: Array[Vector2] = []
 	for p in profile.entry: points.append(_p(p))
 	points.append(stop_point)
@@ -617,6 +697,11 @@ func _road_camera(t: float) -> Transform2D:
 		focus = Vector2(900,435)
 		zoom += 0.16*close
 		e = maxf(e,close)
+	elif is_instance_valid(well_coin) and joining.is_empty():
+		var hold := smoothstep(1.30,2.68,t)*(1.0-smoothstep(4.18,6.2,t))
+		zoom += hold*float([0.0,0.28,0.20,0.09][order.size()])
+		focus = Vector2(590 if order.size()==1 else 636,388)
+		e = maxf(e,hold)
 	var camera_focus := Vector2(640,360).lerp(focus,0.7*e)
 	return Transform2D(0,Vector2.ONE*zoom,0,Vector2(clampf(640-camera_focus.x*zoom,1280-1280*zoom,0),clampf(360-camera_focus.y*zoom,720-720*zoom,0)))
 
@@ -677,6 +762,10 @@ func _place_hero(role: String,t: float) -> void:
 	actor.scale = Vector2.ONE*factor
 	actor.flip_h = not moving and not is_rear and scene_id=="whispering_well" and role!=joining
 	actor.rotation = 0.0
+	if is_instance_valid(well_coin) and role==order[order.size()-2 if action=="rescue_gold" else order.size()-1] and not moving:
+		var cast := smoothstep(WELL_THROW-0.08,WELL_THROW+0.12,t)*(1.0-smoothstep(WELL_THROW+0.12,HANDOFF,t))
+		actor.rotation = -0.075*cast
+		actor.position.x += (foot.y-actor.position.y)*sin(actor.rotation)
 	if slipping:
 		var lean := sin(PI*smoothstep(HANDOFF-0.16,HANDOFF+0.48,t))
 		actor.rotation = -lean*0.145
@@ -758,6 +847,7 @@ func seek(time: float) -> void:
 	if is_instance_valid(state_layer):
 		state_layer.visible = t>=HANDOFF and action!="leave_lost"
 		state_layer.modulate.a = smoothstep(HANDOFF,HANDOFF+0.18,t)
+	if is_instance_valid(well_coin): _seek_well_offering(t)
 	if is_instance_valid(waiting_layer):
 		waiting_layer.visible = (joining.is_empty() and action!="leave_lost") or t<HANDOFF
 		waiting_layer.modulate.a = 1.0
