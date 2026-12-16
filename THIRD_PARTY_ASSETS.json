@@ -3313,6 +3313,22 @@
       "files": {
         "scripts/qa/dealer_velvet.gdshader": "71248823cc3f99114563b4529b45b4b30119a0686433a97eda5856317886ead7"
       }
+    },
+    {
+      "id": "qa-table-folios-contact-048",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / Codex",
+      "revision": "c0c06a1e90e28d77e51cedb66d582e9f5730bd8a",
+      "obtained_on": "2026-12-16",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Scalar cavity field computed from the project's original GDScript meshes in Godot. No reference pixels, external models, source photographs or library textures are embedded. Internal QA only. Distribution review remains open.",
+      "evidence": "tools/table_3d/PROVENANCE.md",
+      "files": {
+        "tools/table_3d/folio_contact.bin": "7741a6288917f8b346c3b3cb3d98fa99b642ecb59bed7754f78190aa07f0a1e9"
+      }
     }
   ],
   "release": {

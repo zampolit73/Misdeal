@@ -110,3 +110,11 @@ Blender 4.3.2, same two commands as V0.32. The rig still has 25 joints and
 - Raw GLB SHA-256 b7104cd2f668e88b78a86c81ea0fd82ab0f33ca889d594e373823ca50e06bc84
 - Baked GLB SHA-256 0362d2213991c2006141fcc620e44aeba4d69f837c20786ef07b3c27f6fc58a7
 - Embedded Thorn embroidery JPEG SHA-256 00debe290fc9027f667e475c3c6c102de928352c67f2464a6a78c9232bdfc8f4
+
+## Table 3D folios 0.48 · 16 December 2026
+
+The owner requested real relief and higher model detail on the two interactive books. The references were the existing Misdeal 0.47 bindings in the west case and the supplied Godot comparison. The shield, three bosses, compass and seal retain their existing roles. Codex authored the geometry and shading directly in GDScript for this project. No reference pixels, external artwork, third-party mesh, stock texture, scanned material, generated picture or embedded tool asset enters these books.
+
+The [model and offline baker](https://github.com/zampolit73/Misdeal/commit/c0c06a1e90e28d77e51cedb66d582e9f5730bd8a) produce `tools/table_3d/folio_contact.bin`. This is an original scalar height-horizon calculation using both unmounted bindings. Godot 4.8 stable headless on Linux computed the field. Run `godot --headless --script tools/table_3d/bake_folio_contact.gd` from the source tree, then check the digest before committing. The file is a Zstandard-compressed 1280 × 640 L8 buffer, Archive on the left and Squad on the right. Two consecutive generations using the same geometry and tool version yielded the same 495,872 bytes.
+
+SHA-256 `7741a6288917f8b346c3b3cb3d98fa99b642ecb59bed7754f78190aa07f0a1e9`. Registered as `qa-table-folios-contact-048` in `THIRD_PARTY_ASSETS.json` for this QA scene. The software serves as an authoring tool. The file contains the computed values only. No third-party notice is added. Promotion into a release still requires project review.

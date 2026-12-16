@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.48 · 07417b9 (2026-12-16)** Rebuilt the two interactive books in the optional 3D hall. The Squad journal has rolled gilt arms, a laurel spray, domed medallions and a bent clasp. The Archive has an openwork brass compass, a pressed wax seal and curled silk tails. Both have separate folded signatures, raised stitching, bound spines and fitted corner pieces. Retained the existing shelf positions, button mappings and focus movement.
+
 **Table 3D V0.47 · fa7557d (2026-12-16)** Rebound the squad journal in crimson leather with an enamel shield, flared cross, three chased bosses and a garnet clasp. The archive has a graduated brass compass, dark leather, folded tails and a stamped wax seal. Both books turn in pinned rests. The captions now clear the selected covers.
 
 **Table 3D V0.46 · ac3d2a5 (2026-12-16)** The squad journal and archive lean forward when selected. A reflection travels across the fittings. Leaving the shelf restores the keyboard highlight. The book rests, candle and click areas stay in place.
