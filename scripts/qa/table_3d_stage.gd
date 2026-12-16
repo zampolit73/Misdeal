@@ -342,6 +342,7 @@ shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 uniform sampler2D artwork : source_color, filter_linear_mipmap, repeat_disable;
 uniform vec4 tray;
+uniform float corner;
 uniform vec2 turn;
 uniform float red_sky;
 uniform float breath = 1.0;
@@ -366,8 +367,8 @@ float tray_distance(vec2 p){
 	// Mirror the two actual tray yaw angles in table space.
 	vec2 d=vec2(abs(p.x),p.y)-tray.xy;
 	vec2 local=vec2(dot(d,turn),dot(d,vec2(-turn.y,turn.x)));
-	vec2 q=abs(local)-tray.zw+0.066;
-	return length(max(q,vec2(0.0)))+min(max(q.x,q.y),0.0)-0.066;
+	vec2 q=abs(local)-tray.zw+corner;
+	return length(max(q,vec2(0.0)))+min(max(q.x,q.y),0.0)-corner;
 }
 void fragment(){
 	vec2 p=position_ws.xz;
@@ -430,7 +431,9 @@ void fragment(){
 		var patch := mat.albedo_texture.get_image()
 		patch.generate_mipmaps()
 		leather_finish.set_shader_parameter("artwork",ImageTexture.create_from_image(patch))
-		leather_finish.set_shader_parameter("tray",Vector4(Joinery.PILE_X,Joinery.PILE_Z,Joinery.TRAY.x*0.5,Joinery.TRAY.y*0.5))
+		var half_size := Joinery.TRAY*(0.5*Joinery.TRAY_SCALE)
+		leather_finish.set_shader_parameter("corner",Joinery.TRAY_RADIUS*Joinery.TRAY_SCALE)
+		leather_finish.set_shader_parameter("tray",Vector4(Joinery.PILE_X,Joinery.PILE_Z,half_size.x,half_size.y))
 		leather_finish.set_shader_parameter("turn",Vector2.from_angle(Joinery.PILE_YAW))
 		top.material_override=leather_finish
 		_hide_material=leather_finish

@@ -2,10 +2,12 @@ extends RefCounted
 ## Small fittings for the fixed QA camera. Batch the stepped mouldings,
 ## pins and individual card edges so each object needs just one surface.
 enum Finish { WALNUT, BRASS, VELVET, PAPER, EDGE, HORN }
-const PILE_X := 2.39
-const PILE_Z := 2.41
+const PILE_X := 2.415
+const PILE_Z := 2.28
 const PILE_YAW := 0.10
 const PILE_SCALE := 0.745
+const TRAY_SCALE := 0.75
+const TRAY_RADIUS := 0.066
 const TRAY := Vector2(0.904,1.324)
 const LEATHER_Y := 1.086
 const LINING := 0.063
@@ -111,7 +113,7 @@ func pile(parent: Node3D, side: float) -> Node3D:
 	_tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var flat := Transform3D.IDENTITY
 	# A shallow rebate and four pins replace the projecting square gold slab.
-	_plate(flat,0.0,TRAY,0.036,0.066,0.014,Finish.HORN)
+	_plate(flat,0.0,TRAY,0.036,TRAY_RADIUS,0.014,Finish.HORN)
 	_plate(flat,0.036,TRAY-Vector2.ONE*0.018,0.019,0.056,0.008,Finish.BRASS,0.82)
 	_plate(flat,0.055,TRAY-Vector2.ONE*0.046,LINING-0.055,0.047,0.004,Finish.VELVET)
 	# A low, open brass rail leaves both ends clear for drawing a card.
@@ -122,6 +124,9 @@ func pile(parent: Node3D, side: float) -> Node3D:
 			_plate(foot.translated(Vector3(-x*0.06,0,z*0.107)),0.0,Vector2(0.134,0.045),0.045,0.014,0.009,Finish.BRASS)
 			_pin(foot,Vector3(-x*0.007,0.045,z*0.096),0.020)
 	var tray := _attach(parent,"DrawPile" if side < 0 else "DiscardPile",Vector3(side*PILE_X,LEATHER_Y,PILE_Z),-side*PILE_YAW)
+	# Scale from the point of contact with the leather. Leaves, stops,
+	# liner and upper card all inherit the same transform.
+	tray.scale = Vector3.ONE*TRAY_SCALE
 	var stack := MeshInstance3D.new()
 	stack.name = "Leaves"
 	stack.material_override = _finish

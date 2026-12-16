@@ -5,9 +5,14 @@ enum { ASHLAR, TILE, CUT, OAK, BRASS, VOLUME, LEAF, TAPER, FLAME, LIGHT, SILK, G
 const BAY := 6.18
 const REAR := -5.96
 const DECK := 2.43
-const COVER := Vector2(0.87,1.02)
+const COVER := Vector2(1.20,1.01)
+const RETURN_ANGLE := 1.48
+const RETURN_X := 7.62
+const RETURN_Z := -4.16
+const RACK := 1.255
+const BOOK_SLOPE := 0.235
 # Slight batter keeps the columns upright in the high-angle table camera.
-const ROOM := Transform3D(Vector3.RIGHT,Vector3(0,1,-0.20),Vector3.BACK,Vector3(0,0,0.48))
+const ROOM := Transform3D(Vector3.RIGHT,Vector3(0,1,-0.29),Vector3.BACK,Vector3(0,0,0.615))
 var wicks: Array[Vector3] = []
 var lamps: Array[Vector3] = []
 const Builder := preload("res://scripts/qa/table_3d_stonework.gd")
@@ -23,21 +28,15 @@ func build() -> void:
 	for side: float in [-1,1]:
 		frame = ROOM
 		block(Vector3(side*8.50,3,REAR-0.26),Vector3(2.64,6.5,0.48),ASHLAR)
-		block(Vector3(side*8.97,3,-1.92),Vector3(0.48,6.5,8.5),ASHLAR)
 		# The paired ribs meet the main arch at the spring line. Their
 		# return carries the narrower vault over the two side niches.
 		_vault(side)
 		_bay(side)
 		_pennant(side)
-		frame = ROOM*Transform3D(Basis(Vector3.UP,-side*0.69),Vector3(side*7.77,0,-4.57))
-		block(Vector3(0,2.71,-0.4),Vector3(2.26,5.44,0.38),ASHLAR,0.8)
-		if side<0:
-			_cabinet()
-		else:
-			_chapel()
-		_column(-side*0.854,0.13,3.59,0.11)
-		_column(side*0.86,0.13,3.59,0.16)
+		_return_wall(side)
+		_corner_pier(side)
 	seal(ROOM_SHADER)
+	finish.set_shader_parameter("wall_plane",Vector4(RETURN_X,RETURN_Z,-sin(RETURN_ANGLE),cos(RETURN_ANGLE)))
 	_air_light()
 	var pane := (load("res://assets/story/a1v2/approved_vitrazh_memory.png") as Texture2D).get_image()
 	pane.generate_mipmaps()
@@ -52,6 +51,50 @@ func light(t: float,phase: int,focus: Vector3,found: Color) -> void:
 	finish.set_shader_parameter("night",float(phase))
 	finish.set_shader_parameter("hovered",focus)
 	finish.set_shader_parameter("restored",found.a)
+
+# The two side walls run from behind the parapet past the foreground.
+# Recess both openings into the same masonry and wrap the foot course
+# around the corner. Positive local Z always points into the room.
+func _return_wall(side: float) -> void:
+	frame = ROOM*Transform3D(Basis(Vector3.UP,-side*RETURN_ANGLE),Vector3(side*RETURN_X,0,RETURN_Z))
+	block(Vector3(side*2.08,3,-0.523),Vector3(8.14,6.5,0.60),ASHLAR,1.06)
+	for k: float in [-1,1]:
+		var extent := 0.634 if k<0 else 4.94
+		var edge := side*k
+		var mid := edge*(1.352+extent*0.5)
+		block(Vector3(mid,2.83,-0.08),Vector3(extent,5.74,0.49),ASHLAR,0.96)
+		# Splayed jamb blocks spring from broad square feet, never a gap.
+		var pier := Vector3(edge*1.393,0,0.144)
+		block(pier+Vector3.UP*0.225,Vector3(0.43,0.45,0.508),CUT,0.93)
+		block(pier+Vector3.UP*0.463,Vector3(0.448,0.061,0.546),CUT,1.16)
+		block(pier+Vector3.UP*0.511,Vector3(0.348,0.051,0.382),CUT,0.81)
+		if side<0:
+			_column(pier.x,0.143,4.03,0.118)
+		else:
+			_column(pier.x,0.135,3.42,0.138)
+		for course: Vector3 in [Vector3(0.162,0.324,0.312),Vector3(0.35,0.061,0.346),
+				Vector3(1.076,0.175,0.252),Vector3(1.202,0.082,0.305)]:
+			block(Vector3(mid,course.x,0.032),Vector3(extent,course.y,course.z+0.20),CUT,0.94)
+	if side<0:
+		_cabinet()
+	else:
+		_chapel()
+
+# Shared respond at the rear wall. The ribs over the window and the
+# inset meet at a single springer above the returned sill.
+func _corner_pier(side: float) -> void:
+	frame = ROOM
+	var corner := Vector3(side*7.17,0,-5.418)
+	_column(corner.x,corner.z,3.89,0.132)
+	var start := corner+Vector3.UP*3.89
+	for run: Vector3 in [Vector3(-side*1.06,1.56,-0.17),Vector3(side*0.115,1.74,1.34)]:
+		for i: int in range(12):
+			var a := i/12.0
+			var b := (i+1)/12.0
+			var here := start+run*Vector3(a*a,a,a*a)
+			var there := start+run*Vector3(b*b,b,b*b)
+			rod(here,there,0.109,CUT,0.98)
+			rod(here-Vector3.RIGHT*side*0.096,there-Vector3.RIGHT*side*0.096,0.034,CUT,1.39)
 
 func _vault(side: float) -> void:
 	for s: float in [-1,1]:
@@ -217,108 +260,107 @@ func _candle(x: float,y: float,z: float,h: float) -> void:
 	shaft(wick+Vector3.UP*0.018,0.026,0.037,0.056,FLAME,1.3,8)
 
 func _chapel() -> void:
-	block(Vector3(0,0.65,0.01),Vector3(1.88,1.35,0.54),ASHLAR)
-	for y: float in [0.17,1.19,1.29]:
-		block(Vector3(0,y,0.1),Vector3(1.88,0.098,0.65),CUT,1.28)
-	_arch(0,0.038,3.41,0.681,0.86,0.222,CUT)
-	for i: int in range(3):
-		var x := (i-1)*0.507
-		block(Vector3(x,0.675,0.301),Vector3(0.466,0.807,0.095),CUT,0.78)
-		block(Vector3(x,0.669,0.352),Vector3(0.374,0.723,0.018),CUT,0.49)
-		var centre := Vector3(x,0.669,0.377)
-		for j: int in range(4):
-			var a := TAU*j/4
-			var b := a+PI/2.0
-			rod(centre+Vector3(cos(a)*0.176,sin(a)*0.335,0),centre+Vector3(cos(b)*0.176,sin(b)*0.335,0),0.017,CUT,0.67)
-		hoop(centre,0.081,0.018,CUT,0.83)
-	# Recess the leaded pane behind the stone. A rolled channel catches grazing light.
-	for k: float in [-1,1]:
-		for j: int in range(14):
-			rod(_curve(0,3.41,k*0.669,0.868,j/14.0,0.002),_curve(0,3.41,k*0.669,0.868,(j+1)/14.0,0.002),0.024,BRASS,0.84)
-	for x: float in [-0.62,-0.52,0.525]:
-		shaft(Vector3(x,0.99+0.073*sin(62*x),0.427),0.012,0.024,0.336-0.073*sin(62*x),TAPER,0.76)
+	# Continuous masonry under the sill, coursed into both responds.
+	block(Vector3(0,0.568,-0.012),Vector3(2.777,1.181,0.473),ASHLAR,1.31)
+	for course: Vector4 in [Vector4(0.159,0.32,0.287,0.94),Vector4(0.336,0.048,0.312,1.15),
+			Vector4(0.380,0.047,0.266,1.09),Vector4(1.106,0.064,0.272,0.72),
+			Vector4(1.16,0.050,0.352,1.05),Vector4(1.234,0.116,0.427,1.32),
+			Vector4(1.308,0.036,0.454,1.48)]:
+		block(Vector3(0.094,course.x,course.z*0.5-0.105),Vector3(2.539,course.y,course.z+0.21),CUT,course.w)
+	_arch(0,0.119,3.39,1.067,0.87,0.313,CUT)
+	# The rebate returns down the sides of the pane to the stone sill.
 	for side: float in [-1,1]:
-		shaft(Vector3(side*0.71,1.33,0.09),0.061,0.055,2.13,BRASS,0.72)
-		_candle(side*0.616,1.34,0.32,0.26)
-		_candle(side*0.483,1.34,0.29,0.156)
-	var start := Vector3(0,1.322,-0.064)
-	var left := start-Vector3.RIGHT*0.688
-	var right := start+Vector3.RIGHT*0.688
+		block(Vector3(1.212*side,2.345,-0.029),Vector3(0.284,2.102,0.291),CUT,0.86)
+		for j: int in range(14):
+			var a := _curve(0,3.39,side*1.064,0.87,j/14.0,0.011)
+			var b := _curve(0,3.39,side*1.064,0.87,(j+1)/14.0,0.011)
+			rod(a,b,0.025,BRASS,0.83)
+		shaft(Vector3(side*1.063,1.326,0.014),0.033,0.032,2.07,BRASS,0.82)
+		shaft(Vector3(side*1.178,1.326,0.133),0.076,0.076,2.08,CUT,1.02)
+		_candle(side*0.955,1.326,0.301,0.301+0.039*side)
+		_candle(side*0.751,1.326,0.272,0.156-0.018*side)
+	for x: float in [-0.99,-0.89,0.74]:
+		shaft(Vector3(x,1.074+0.070*sin(62*x),0.453),0.012,0.024,0.264-0.07*sin(62*x),TAPER,0.73)
+	# Use local pane UVs so the story art stays registered for any return angle.
+	var left := Vector3(-1.085,1.304,-0.048)
+	var right := Vector3(1.085,1.304,-0.048)
 	for i: int in range(17):
 		var u := i/16.0
-		var a := _curve(0,3.41,-0.688,0.86,u,start.z)
-		var b := _curve(0,3.41,0.688,0.86,u,start.z)
-		if i == 16:
-			face(left,right,a,a,GLASS)
-		else:
-			face(left,right,b,a,GLASS)
+		var a := _curve(0,3.39,-1.085,0.89,u,left.z)
+		var b := _curve(0,3.39,1.085,0.89,u,left.z)
+		var coords := PackedVector2Array()
+		for vertex: Vector3 in [left,right,b,a]:
+			coords.append(Vector2(0.5+vertex.x/2.17,(4.28-vertex.y)/2.976))
+		face(left,right,b,a,GLASS,1.0,coords)
 		left = a
 		right = b
-	_hit(0,2.785,0.0,1.40,2.90)
+	_hit(0,2.785,0.01,2.15,2.91)
 
 func _cabinet() -> void:
-	_arch(0,0.10,4.02,0.754,0.97,0.183,CUT)
-	block(Vector3(0,2.27,-0.143),Vector3(1.66,4.54,0.082),OAK,0.32)
-	for y: float in [0.135,0.585,1.207,DECK,3.63]:
-		block(Vector3(0,y,0.075),Vector3(1.66,0.086,0.49),OAK,1.27)
-		block(Vector3(0,y+0.018,0.327),Vector3(1.66,0.014,0.028),BRASS,0.94)
-		block(Vector3(0,y-0.053,0.287),Vector3(1.63,0.028,0.057),OAK,0.84)
-		block(Vector3(0,y+0.037,0.327),Vector3(1.65,0.021,0.042),OAK,1.62)
-		for x: float in [-0.694,0.694]:
-			rod(Vector3(x,y-0.047,0.259),Vector3(x,y-0.237,-0.012),0.037,OAK,1.33)
+	_arch(0,0.121,4.02,1.169,0.97,0.24,CUT)
+	block(Vector3(0,2.15,-0.184),Vector3(2.58,4.32,0.083),OAK,0.48)
+	# Solid recessed toe, a full-length oak rail and two stone returns.
+	block(Vector3(0,0.112,0.054),Vector3(2.60,0.243,0.56),OAK,0.72)
+	block(Vector3(0,0.069,0.177),Vector3(2.57,0.109,0.375),OAK,1.11)
+	block(Vector3(0,0.128,0.299),Vector3(2.55,0.027,0.123),OAK,1.50)
+	for y: float in [0.165,0.585,1.207,DECK,3.63]:
+		block(Vector3(-0.071,y,0.075),Vector3(2.418,0.086,0.49),OAK,1.26)
+		block(Vector3(-0.094,y+0.018,0.327),Vector3(2.343,0.014,0.028),BRASS,0.84)
+		block(Vector3(-0.076,y-0.053,0.287),Vector3(2.388,0.028,0.057),OAK,0.84)
+		block(Vector3(-0.097,y+0.037,0.327),Vector3(2.347,0.021,0.042),OAK,1.62)
 	for side: float in [-1,1]:
-		block(Vector3(0.79*side,2.12,0.068),Vector3(0.081,4.13,0.42),OAK,1.22)
-		block(Vector3(0.37*side,0.36,0.21),Vector3(0.721,0.36,0.133),OAK)
-		hoop(Vector3(0.195*side,0.365,0.319),0.047,0.013,BRASS)
+		var stile := -RACK if side<0 else 1.129
+		block(Vector3(stile,2.085,0.068),Vector3(0.118,4.01,0.45),OAK,1.22)
+		var centre := Vector3(0.594*side,0.371,0.229)
+		block(centre,Vector3(1.18,0.354,0.136),OAK)
+		block(centre+Vector3.BACK*0.059,Vector3(1.021,0.239,0.065),OAK,0.82)
+		hoop(Vector3(0.118*side,0.365,0.342),0.046,0.011,BRASS)
 		for yy: float in [0.57,1.17,2.40,3.59]:
-			shaft(Vector3(0.787*side,yy,0.263),0.074,0.054,0.104,BRASS,0.81,8)
-		shaft(Vector3(0.787*side,0.15,0.277),0.052,0.047,3.73,OAK,1.56,10)
-		for n: int in range(4):
-			var u := n/3.0
-			rod(Vector3(0,4.06,0.22),Vector3(side*(0.12+0.57*u),4.65-0.53*u*u,0.16),0.012,BRASS,0.85)
-		for j: int in range(10):
-			rod(_curve(0,4.014,side*0.715,0.853,j/10.0,0.174),_curve(0,4.014,side*0.715,0.853,(j+1)/10.0,0.174),0.039,OAK,1.68)
-	hoop(Vector3(0,4.319,0.24),0.142,0.022,BRASS)
-	for side: float in [-1,1]:
-		hoop(Vector3(0.285*side,4.20,0.21),0.106,0.015,BRASS,0.89)
+			shaft(Vector3(stile,yy,0.263),0.076,0.061,0.096,BRASS,0.76,8)
+		shaft(Vector3(stile,0.15,0.277),0.061,0.055,3.88,OAK,1.56,10)
+		# Pierced oak cusps under the hood instead of a flat fan.
+		for j: int in range(14):
+			var a := _curve(0,4.014,side*1.12,0.897,j/14.0,0.174)
+			var b := _curve(0,4.014,side*1.12,0.897,(j+1)/14.0,0.174)
+			rod(a,b,0.042,OAK,1.65)
+			var u := j/14.0
+			var v := (j+1)/14.0
+			a = Vector3(side*(1-u),4.01+1.54*u*(1.0-u)+0.074*u,0.193)
+			b = Vector3(side*(1-v),4.01+1.54*v*(1.0-v)+0.074*v,0.193)
+			rod(a,b,0.024,BRASS,1.08)
+		hoop(Vector3(side*0.207,4.537,0.162),0.136,0.019,OAK,1.76)
+	shaft(Vector3(0,4.018,0.184),0.008,0.059,0.185,BRASS,1.21,6)
+	hoop(Vector3(0,4.616,0.184),0.117,0.019,BRASS,0.92)
 	# The cloth is caught up beside the cabinet, clear of the two bindings.
 	var cloth := PackedVector3Array()
 	for i: int in range(19):
 		var u := i/18.0
 		for j: int in range(17):
 			var v := j/16.0
-			cloth.append(Vector3(-1.23+u*(0.79-0.434*v),5.42-3.06*v+0.63*u*v,0.46+0.052*sin(u*26)))
+			cloth.append(Vector3(-1.98+u*(1.09-0.474*v),5.42-3.06*v+0.63*u*v,0.428+0.051*sin(u*26)))
 			if i>0 and j>0:
 				var k := cloth.size()-1
 				face(cloth[k-18],cloth[k-17],cloth[k],cloth[k-1],SILK,2.0,PackedVector2Array(
 					[Vector2(u-1.0/18,v-0.0625),Vector2(u-1.0/18,v),Vector2(u,v),Vector2(u,v-0.0625)]))
 
-	# Folios and little bundles of letters occupy the darker recesses.
-	for i: int in range(12):
-		var x := -0.682+i*0.124
-		var h := 0.29+0.141*(1+sin(33.2*i))
-		_spine(x,3.68,h,i)
-		if i<2 or i>9: _spine(x,DECK+0.045,h*1.65,i+3)
-		if i<4: _spine(x,1.25,h*1.49,i+7)
-	# Two oak book rests take the weight of the inclined folios.
-	for y: float in [1.25,DECK+0.046]:
-		var middle := 0.014 if y>2.0 else 0.23
-		for n: float in [-1.0,1.0]:
-			var foot := Vector3(middle+n*0.285,y,0.329)
-			block(foot+Vector3.UP*0.029,Vector3(0.122,0.072,0.063),BRASS,1.27)
-			rod(foot-Vector3.BACK*0.214,foot+Vector3(0,0.72,-0.426),0.052,OAK,0.85)
-	_tome(0.014,DECK+0.046,JOURNAL)
-	_tome(0.23,1.25,ARCHIVE)
-	_candle(-0.48,1.25,0.282,0.33)
-	for x: float in [-0.565,-0.473,-0.449]:
-		shaft(Vector3(x,1.045+0.103*sin(x*91.0),0.352),0.012,0.022,0.221-0.103*sin(x*91.0),TAPER,0.76)
-	_hourglass(Vector3(-0.447,0.64,0.203))
+	for i: int in range(17):
+		var x := -1.093+i*0.129
+		var h := 0.375+0.137*(1+sin(33.2*i))
+		_spine(x,3.675,h,i)
+		if i<4 or i in [15,16]: _spine(x,DECK+0.045,h*1.65,i+3)
+		if i<6: _spine(x,1.25,h*1.49,i+7)
+	_tome(0.052,DECK+0.045,JOURNAL)
+	_tome(0.312,1.25,ARCHIVE)
+	_candle(-0.785,1.25,0.262,0.371)
+	for x: float in [-0.838,-0.773,-0.723]:
+		shaft(Vector3(x,1.045+0.103*sin(x*91.0),0.345),0.012,0.022,0.221-0.103*sin(x*91.0),TAPER,0.76)
+	_hourglass(Vector3(-0.858,0.628,0.184))
 	for i: int in range(3):
-		var p := Vector3(0.201,0.67+0.095*i,0.123+0.025*sin(4.3*i))
-		block(p,Vector3(0.73-0.08*i,0.079,0.285),LEAF,0.57)
-		block(p+Vector3(0.076-0.049*i,0,0),Vector3(0.049,0.089,0.295),VOLUME,0.8)
+		var pos := Vector3(0.386,0.671+0.083*i,0.119+0.019*sin(4.3*i))
+		block(pos,Vector3(0.76-0.08*i,0.079,0.285),LEAF,0.78)
+		block(pos+Vector3(0.076-0.049*i,0,0),Vector3(0.049,0.087,0.295),VOLUME,0.8)
 		var old := frame
-		frame *= Transform3D(Basis(Vector3.RIGHT,PI/2.0),p+Vector3(0.076-0.049*i,0,0.153))
+		frame *= Transform3D(Basis(Vector3.RIGHT,PI/2.0),pos+Vector3(0.076-0.049*i,0,0.153))
 		shaft(Vector3.ZERO,0.054,0.041,0.017,GARNET,1.02,9)
 		shaft(Vector3(0,0.018,0),0.027,0.022,0.006,GARNET,0.66,8)
 		frame = old
@@ -340,14 +382,21 @@ func _hourglass(p: Vector3) -> void:
 		shaft(p+Vector3.UP*y,0.116,0.116,0.018,BRASS,1.24)
 
 func _spine(x: float,y: float,h: float,i: int) -> void:
-	var z := 0.076+0.045*sin(14*i)
+	var z := 0.107+0.031*sin(14*i)
 	block(Vector3(x,y+h/2,z),Vector3(0.114,h,0.238),VOLUME,0.85+0.29*cos(i*2.5))
 	for v: float in [0.16,0.75,0.84]:
 		block(Vector3(x,y+h*v,z+0.12),Vector3(0.115,0.019,0.014),BRASS,0.71)
 
 func _tome(x: float,y: float,kind: int) -> void:
 	var previous := frame
-	frame *= Transform3D(Basis(Vector3.RIGHT,-0.202),Vector3(x,y+0.025,0.257))
+	var toe := Vector3(x,y+0.20*sin(BOOK_SLOPE),0.307)
+	var lean := Basis(Vector3.RIGHT,-BOOK_SLOPE)
+	for side: float in [-1,1]:
+		var foot := Vector3(x+side*0.395,y,0.334)
+		block(foot+Vector3.UP*0.042,Vector3(0.104,0.084,0.058),BRASS,1.22)
+		var pad := toe+lean*Vector3(side*0.395,0.70,-0.216)
+		rod(Vector3(foot.x,y,-0.099),pad,0.028,OAK,0.82)
+	frame *= Transform3D(lean,toe)
 	var w := COVER.x/2
 	var h := COVER.y
 	block(Vector3(0,h/2,-0.091),Vector3(w*1.91,h*0.97,0.134),LEAF)
@@ -366,11 +415,11 @@ func _tome(x: float,y: float,kind: int) -> void:
 		for yy: float in [0.055,h-0.055]:
 			block(Vector3(xx*0.87,yy,0.052),Vector3(0.072,0.082,0.024),BRASS,1.36)
 	if kind == JOURNAL:
-		block(Vector3(0.292,0.31,0.063),Vector3(0.312,0.107,0.066),VOLUME)
-		hoop(Vector3(0.184,0.31,0.114),0.049,0.019,BRASS,1.52)
+		block(Vector3(0.418,0.31,0.063),Vector3(0.381,0.107,0.066),VOLUME)
+		hoop(Vector3(0.245,0.31,0.114),0.049,0.019,BRASS,1.52)
 	else:
 		hoop(Vector3(0.035,0.344,0.049),0.15,0.023,GARNET,1.21)
-	_hit(-0.029,0.52,0.04,1.073,1.09)
+	_hit(-0.038,h*0.5,0.04,COVER.x+0.098,h-0.078)
 	frame = previous
 
 const ROOM_SHADER := """
@@ -379,6 +428,7 @@ render_mode unshaded,cull_disabled;
 uniform sampler2D history : source_color,filter_linear_mipmap,repeat_disable;
 uniform sampler2D squad : source_color,filter_linear,repeat_disable;
 uniform sampler2D archive : source_color,filter_linear,repeat_disable;
+uniform vec4 wall_plane;
 uniform float hours;
 uniform float night;
 uniform vec3 hovered;
@@ -411,7 +461,7 @@ void vertex(){
 	if(abs(UV2.x-8.0)<0.1){
 		VERTEX.x+=0.014*sin(hours*8.1+VERTEX.x*17.0)*(1.0-UV.y);
 	}
-	p=vec3(VERTEX.xy,VERTEX.z+0.20*VERTEX.y-0.48);
+	p=vec3(VERTEX.xy,VERTEX.z+0.29*VERTEX.y-0.615);
 	n=NORMAL;
 }
 void fragment(){
@@ -424,8 +474,14 @@ void fragment(){
 	float side=sign(p.x);
 	float flicker=0.95+0.091*sin(t*5.83+sign(p.x))+0.067*cos(t*9.37+sign(p.x)*2.63)+0.042*sin(t*14.2);
 	float lamp=pool((q-vec3(5.72,1.43,-5.80))*vec3(1.88,2.21,1.73));
-	float taper=pool((p-vec3(-8.00,1.63,-4.03))*vec3(1.61,1.50,1.51))
-		+pool((p-vec3(7.58,1.61,-4.39))*vec3(1.19,1.50,1.20));
+	// Side-wall coordinates shared by the lamp pools, shelves and floor.
+	vec2 offset=q.xz-wall_plane.xy;
+	float depth_in=dot(offset,wall_plane.zw);
+	float along=dot(offset,vec2(wall_plane.w,-wall_plane.z));
+	vec3 local=vec3(along,p.y,depth_in);
+	vec3 source=local-vec3(side<0.0?0.785:0.853*sign(along),1.622,0.29);
+	float taper=pool(source*vec3(1.85,1.69,1.54));
+	if(side>0.0) taper+=0.31*pool((local-vec3(0,1.71,0.03))*vec3(0.94,1.42,1.49));
 	float glow=(lamp+taper)*flicker;
 	float moon=pool((q-vec3(6.14,2.32,-6.0))*vec3(0.63,0.36,1.12));
 	float crisis=smoothstep(1.4,4.2,night);
@@ -502,7 +558,7 @@ void fragment(){
 			float streak=(beam_x+0.13+depth*0.104);
 			float spec=exp(-streak*streak*9.5-0.72*(depth-1.38)*(depth-1.38));
 			stone_color+=mix(vec3(0.20,0.245,0.317),vec3(0.34,0.094,0.036),crisis)*spec*roughness;
-			float line_x=q.x-7.36+depth*0.091;
+			float line_x=q.x-7.31+depth*0.154;
 			float candles=exp(-line_x*line_x*3.72-0.51*(depth-2.43)*(depth-2.43));
 			stone_color+=vec3(0.248,0.105,0.046)*candles*flicker*scuff;
 			// Distorted reflection follows the colours and state of the actual mosaic.
@@ -511,12 +567,16 @@ void fragment(){
 			float pool_glass=pool(vec3(2.03*pane.x,1.73*(pane.y-0.42),0.0));
 			stone_color+=glass*pool_glass*(0.52+restored*0.23+hovered.z*0.27)*scuff;
 			// Contact at the table, the angled side cabinets and both plinths.
-			float cove=dot(vec2(q.x-7.77,p.z+4.57),vec2(-0.637,0.771));
-			float cavity=smoothstep(0.22,0.89,cove+0.07*mineral);
-			float occlusion=(0.44+0.56*cavity)*(0.28+0.72*smoothstep(-5.64,-5.06,p.z));
+			float foot=mix(side<0.0?0.362:0.283,0.414,smoothstep(1.14,1.26,abs(along)));
+			float cove=depth_in-foot;
+			float cavity=smoothstep(-0.02,0.57,cove+0.054*mineral);
+			float seam=0.18+0.82*smoothstep(-0.034,0.099,cove);
+			float corner=pool((q-vec3(7.17,0,-5.418))*vec3(2.51,4.0,2.51));
+			float occlusion=(0.33+0.67*cavity)*seam*(1.0-0.68*corner);
+			occlusion*=0.22+0.78*smoothstep(-5.72,-5.03,p.z);
 			stone_color*=occlusion*(0.18+0.82*smoothstep(4.17,5.69,radius));
 			stone_color*=0.56+0.44*smoothstep(3.51,6.74,radius);
-			rim*=0.65+0.35*window;
+			rim*=(0.65+0.35*window)*occlusion;
 		}
 		col=value*stone_color*age*(0.35+0.65*bevel);
 		col+=vec3(0.066,0.057,0.052)*rim*(0.26+0.56*upper)*age;
@@ -524,17 +584,21 @@ void fragment(){
 		float timber=grain(st*vec2(55.0,3.5)+mineral*1.15);
 		float polish=0.42+0.38*abs(normal.z)+0.37*abs(normal.y);
 		float warmth=0.87+0.70*glow;
-		float aisle=dot(vec2(q.x-7.77,p.z+4.57),vec2(-0.637,0.771));
-		float recess=0.53+0.47*smoothstep(-0.04,0.33,aisle);
+		float aisle=depth_in;
+		float recess=0.56+0.52*smoothstep(-0.134,0.27,aisle);
 		float trim=min(min(abs(p.y-1.18),abs(p.y-2.40)),abs(p.y-3.60));
-		float under=1.0-0.52*(1.0-smoothstep(0.0,0.182,trim))*step(aisle,0.27);
+		float under=1.0-0.45*(1.0-smoothstep(0.0,0.182,trim))*step(aisle,0.27);
 		float ridge=pow(clamp(abs(dot(normal,normalize(vec3(0.52,0.45,0.8)))),0.0,1.0),11.0);
 		if(mat<3.5) col=vec3(0.235,0.102,0.045)*(0.43+timber*0.91+0.26*fine);
 		else if(mat<4.5) col=vec3(0.43,0.228,0.089)*(0.50+0.81*pow(abs(normal.y),3.0)+0.32*chip+0.93*ridge);
 		else if(mat<5.5) col=mix(vec3(0.175,0.113,0.084),vec3(0.28,0.083,0.031),smoothstep(0.64,1.14,value))*(0.55+0.59*timber);
 		else if(mat<6.5) col=vec3(0.55,0.337,0.159)*(0.82+0.18*sin(424.0*p.y));
 		else col=vec3(0.92,0.56,0.227)*(0.64+0.37*ridge);
-		if(mat<6.5&&p.x < -6.4) warmth*=recess*under;
+		if(mat<6.5&&p.x < -6.4){
+			float reflection=pool((local-vec3(0.14,3.56,0.19))*vec3(0.77,0.92,2.4));
+			warmth*=recess*under*(1.04+0.55*reflection);
+			if(mat>4.5&&mat<5.5) warmth*=1.20;
+		}
 		if(mat>3.5&&mat<4.5&&bay_edge<0.72&&wall>0.5) warmth*=0.52;
 		col=(col*warmth*grit*value*polish+amber*glow*0.19);
 	}else if(mat<9.5){
@@ -562,8 +626,8 @@ void fragment(){
 		col+=blue*0.43*pow(max(0.0,sin(turn+1.23)),4.0)*smoothstep(0.13,0.55,abs(k.x));
 		col*=0.57+0.43*smoothstep(0.0,0.04,min(UV.x,1.0-UV.x));
 	}else if(mat<11.5){
-		float u=dot(p.xz-vec2(7.811,-4.619),vec2(0.771,0.637))/1.376;
-		vec2 uv=vec2(0.5+u,(4.27-p.y)/2.95);
+		float u=UV.x-0.5;
+		vec2 uv=UV;
 		col=texture(history,uv).rgb;
 		float edge=1.0-smoothstep(0.374,0.5,abs(u));
 		float seam=1.0-smoothstep(0.003,0.006,abs(fract(uv.y*3.25+0.14)-0.5));
@@ -587,19 +651,28 @@ void fragment(){
 		col+=vec3(0.36,0.36,0.40)*fresnel+vec3(0.56,0.29,0.083)*pow(abs(normal.z),14.0);
 	}
 	// Warm grazing light catches the nearest stone edges and shelf.
-	vec3 candle=(p-vec3(-8.00,1.65,-4.06))*vec3(2.2,2.3,1.85);
-	vec3 east=(p-vec3(7.81,1.63,-4.57))*vec3(1.28,2.59,1.52);
-	col+=vec3(0.205,0.077,0.014)*flicker*(pool(candle)+pool(east));
-	// Candle spill falls across the sill. Recesses under the mouldings stay dark.
-	float sill=pool((p-vec3(7.77,1.40,-4.31))*vec3(1.38,3.15,1.57));
-	float shelf=pool((p-vec3(-7.65,1.14,-4.18))*vec3(1.14,1.43,1.25));
-	col+=flicker*vec3(0.19,0.077,0.016)*(sill+0.48*shelf);
+	vec3 wick=source*vec3(2.28,2.3,2.16);
+	float shelf=pool((source+vec3(0,0.436,-0.027))*vec3(1.73,3.63,1.86));
+	if(side>0.0) shelf+=0.42*pool((local-vec3(0,1.38,0.37))*vec3(1.18,3.93,2.5));
+	col+=vec3(0.154,0.065,0.012)*flicker*(pool(wick)+0.63*shelf);
 	if(mat<2.5){
 		float edge=smoothstep(0.0,0.32,min(abs(p.y-1.04),abs(p.y-3.50)));
 		float carving=pool((q-vec3(6.18,2.52,-5.85))*vec3(0.51,0.26,1.46));
 		col*=1.0-0.43*(1.0-edge)*carving;
-		col*=0.53+0.47*dusk;
-		if(mat<0.5) col*=0.66+0.34*smoothstep(0.0,0.63,p.y);
+		col*=0.61+0.39*dusk;
+		if(mat<0.5||mat>1.5){
+			float inside=1.0-smoothstep(0.36,0.58,depth_in);
+			float base=0.42+0.58*smoothstep(-0.02,0.22,p.y);
+			float lintel=pool(vec3(0,6.44*(p.y-1.10),0))*inside;
+			float joint=pool(vec3((q.x-7.25)*3.15,0,(p.z+5.73)*3.83));
+			col*=base*(1.0-0.43*joint);
+			if(side>0.0) col*=1.0-0.46*lintel;
+			if(side>0.0&&along>1.20) col*=1.0-0.24*inside;
+			if(mat<0.5) col+=vec3(0.025,0.018,0.017)*grit*inside*dusk;
+		}
+	}
+	if(mat>=2.5&&mat<7.5&&p.x< -6.4){
+		col*=0.36+0.64*smoothstep(0.012,0.174,p.y);
 	}
 	// Warm candle edges and gentle peripheral falloff keep the cards dominant.
 	float outer=smoothstep(7.41,9.31,q.x+0.25*max(0.0,p.y-3.51));
