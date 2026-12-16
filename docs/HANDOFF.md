@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Death Wager pursuit · 2026-12-16** [Pursuit](qa/DEATH_WAGER_PURSUIT.md) covers the late swings in 17 and the upper turn in 509. Inspect the earlier low swing in line / Staged, seed 4309 at 30 Hz tick 318 and 1471 at 60 Hz tick 618. Keep hound_line / Hunt 509 at 60 Hz as a crowding control.
+
 **Travel 2.18 · 2026-12-16** Gift insert complete. Seed 17127, choose the Well as Mage and accept the gift. Compare with Ranger, Mage, Knight and Jack. Keep the flask registered to the hand and preserve the 2.17 coin arc. For a separate next pass inspect the blood rescue against the gold rescue before considering changes to the approved Mage climb. [Well gift](qa/travel_road_v5/well_gift.md)
 
 **Death Wager flanking · 2026-12-16** [Knight pursuit](qa/DEATH_WAGER_FLANK.md) verified. Review the delayed upper hit in 509 at 30 Hz tick 296 and inspect the later low approach at 60 Hz in line / Staged, seed 17 ticks 776 and 849. Preserve the paired contact frames in 713 and 997 and unchanged pack controls in 2473 and 3779.

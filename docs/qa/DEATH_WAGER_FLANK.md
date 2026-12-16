@@ -38,6 +38,6 @@ The meter displays rounded damage. Each listed attack costs 7.2 HP. Distances us
 - [Control recording](https://github.com/zampolit73/Misdeal/actions/runs/49777772144) and [paired recordings](https://github.com/zampolit73/Misdeal/actions/runs/49779357312) use the QA driver on e6b7069 and the candidate stage. [Final check](https://github.com/zampolit73/Misdeal/actions/runs/49779903038) on [c1676d4](https://github.com/zampolit73/Misdeal/tree/c1676d4e391fb15687764ceb2f7ec53413e4bf51) uses the final stage and unit tests. All 212 repeated line frames match the candidate byte for byte. The five line pairs include 305 rendered frames per version. The five line replays and two pack controls agree with the corresponding local draw and hit traces. Captures used Linux, GL Compatibility, 1280×720, Xvfb and dummy audio.
 - Final GUT run passed 568 tests in 101 scripts, 114,109 assertions and 26 warnings. Windows playback and device audio remain unreviewed.
 
-## Next review
+## Follow-up
 
-Inspect the later pursuit in line / Staged, seed 17 at 60 Hz, ticks 776 and 849. The lower Thrall trails the Knight on a shallower angle. The measured silhouettes are separate at the damage tick. Review the rendered wind-up and recovery before deciding whether those swings need an adjustment.
+[Closing the gap during a pursuit](DEATH_WAGER_PURSUIT.md) checks the later swings in seed 17 and the delayed upper swing in seed 509.
