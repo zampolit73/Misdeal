@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Death Wager flanking · 2026-12-16** [Knight pursuit](qa/DEATH_WAGER_FLANK.md) verified. Review the delayed upper hit in 509 at 30 Hz tick 296 and inspect the later low approach at 60 Hz in line / Staged, seed 17 ticks 776 and 849. Preserve the paired contact frames in 713 and 997 and unchanged pack controls in 2473 and 3779.
+
 **Death Wager turn · 2026-12-16** [Archer handoff](qa/DEATH_WAGER_TURN.md) complete. Next inspect line / Staged at 60 Hz, seed 713 ticks 563 and 631. Preserve the pack / Staged contacts in 43, 997, 713 and 113 and the ten 30 Hz cases.
 
 **Travel 2.17 · 2026-12-16** Whispering Well offering complete. Replay seed 17127 with 50 gold using the linked fixtures. Protect the clear right-hand lane and 3.22 s ripple cue. Refund is preview-tested only. Next visual review can check the non-payment gift, whose vial still fades onto the stone. [Well comparison](qa/travel_road_v5/well_offering.md)

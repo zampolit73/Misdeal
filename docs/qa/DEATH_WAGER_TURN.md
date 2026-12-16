@@ -39,6 +39,6 @@ Average distance on the ten damage ticks fell from 88.74 to 58.42 px. All ten ha
 - An intermediate implementation reread the side during recovery and introduced a second step of up to 19.09 px in the 60/120 Hz local set. The final revision records the horizontal direction at the actual strike. Seed 431 also exposed a one-frame detour when the archer alone was frozen for 26 ms. Comparing cooldowns including hit stop restores the original path through the entire fight. Tests cover the approach, lethal hit, interruption, alternate targets, side crossing and release.
 - GUT passed 565 tests in 101 scripts with 114,084 assertions and 26 warnings. The check covers the branch battle scripts. Windows and device audio were not reviewed.
 
-## Next review
+## Follow-up · [Line formation reviewed](DEATH_WAGER_FLANK.md)
 
 Check line / Staged, seed 713 at 60 Hz, ticks 563 and 631 (86.71 and 98.87 px). A Thrall reaches the Knight from a different angle while another prepares its own swing. The recorded initial poses stay separate across the first eight samples at both hits. Verify rendered frames before changing this separate formation.
