@@ -412,6 +412,7 @@ func _split_pursuit(upper: BattleUnit, lower: BattleUnit, knight: BattleUnit, go
 	var low := lower.position - knight.position
 	var high := upper.position - knight.position
 	var anchor: Vector2 = goals[knight]
+	_upper_reach(upper, lower, knight, goals, high, low)
 	if anchor.x < 222.0 or anchor.y > 365.0 or low.y < 6.0 or high.y < 0.0: return
 	if high.length() > upper.attack_range + knight.body_radius or low.length() > lower.attack_range + knight.body_radius + 6.0: return
 	# Only start if the walking Knight can cross before the next swing.
@@ -444,6 +445,22 @@ func _split_pursuit(upper: BattleUnit, lower: BattleUnit, knight: BattleUnit, go
 		if spread.y > 44.0 and high.x > 0.5:
 			var hold := _pursuit_reach(upper, knight, false) * smoothstep(0.0, 8.0, high.x)
 			goals[upper].y -= (spread.y - 44.0) * hold
+
+# When both Thralls trail the Knight, separating their lanes can leave
+# the upper hand just short. Ease in along the swing without turning.
+func _upper_reach(upper: BattleUnit, lower: BattleUnit, knight: BattleUnit, goals: Dictionary, high: Vector2, low: Vector2) -> void:
+	if high.x > -32.0 or high.y > -16.0 or low.x > -42.0 or low.y <= high.y: return
+	if responses.has(upper) or high.length() > upper.attack_range + knight.body_radius + 6.0: return
+	if not attacks.has(upper) or attacks[upper].target != knight: return
+	var weight := _pursuit_reach(upper, knight, true)
+	if weight <= 0.0: return
+	var foot: Vector2 = goals[upper]
+	var gap: Vector2 = goals[knight] - foot
+	if gap.x <= 0.0 or gap.y <= 0.0: return
+	var step := 12.0 * smoothstep(70.0, 85.0, gap.length())
+	var contact := foot + gap.normalized() * step
+	var room := contact.distance_to(goals[lower])
+	goals[upper] = foot.lerp(contact, weight * smoothstep(54.0, 68.0, room))
 
 # If the Knight stays on this side of the pair, reach from the near
 # shoulder. Once he has passed, use the space behind him instead.
