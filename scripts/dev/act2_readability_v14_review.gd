@@ -5,6 +5,13 @@ const VERSIONS := ["before", "after"]
 var streams := {}
 var output: String
 var native := false
+var last_progress := 0
+
+func _process(_delta: float) -> bool:
+	if last_progress > 0 and Time.get_ticks_msec() - last_progress > 45000:
+		push_error("No progress in the paired capture for 45 seconds")
+		quit(1)
+	return false
 
 func _initialize() -> void:
 	call_deferred("run")
@@ -57,6 +64,9 @@ func capture(b: Control, key: String, n: int, still: bool) -> void:
 		check_edge(b._scout_ring)
 		if still: print("SCOUT ", n, " ", b._scout_ring.global_position, " ", b._scout_ring.points.size())
 	if still: print("PAIR ", key, " ", n, " ", clock, "s")
+	# frame_post_draw runs after gameplay processing. Resume at process_frame
+	# so the scene advances one full tick before the next loop iteration.
+	if native: await process_frame
 	paused = false
 
 func run() -> void:
@@ -97,11 +107,17 @@ func run() -> void:
 		b.combat_plan_controller.start_planned_battle()
 		var n := 0
 		for tick in 2400:
+			last_progress = Time.get_ticks_msec()
 			await process_frame
 			if b.battle_finished: break
 			if b.wave_intermission: b.combat_plan_controller.start_planned_battle()
 			if not b.combat_live: continue
+			if n < 240 and b.combat_elapsed + 0.0001 < float(n) / 60.0: continue
 			if n < 240 and n % 2 == 0:
+				if absf(b.combat_elapsed - float(n) / 60.0) > 0.0001:
+					push_error("Capture drift at %d, clock %f" % [n, b.combat_elapsed])
+					quit(1)
+					return
 				var still := n in [104,138,158,228] if key == "white_dust" else n in [40,78,138,210]
 				await capture(b,key,n,still)
 				if key == "snare_on_trail" and n == 78:
