@@ -299,6 +299,108 @@ func test_wager_thralls_stay_on_ranger_without_a_timely_shot() -> void:
 	assert_eq(archer.attack_cooldown, lower.attack_cooldown)
 
 
+func _vertical_approach() -> Array[BattleUnit]:
+	var knight: BattleUnit = autofree(BattleUnit.new())
+	knight.visual_role = "knight"
+	knight.position = Vector2(636, 314)
+	knight.body_radius = 22
+	source.visual_role = "ranger"
+	source.position = Vector2(592, 420)
+	source.hp = 8
+	source.body_radius = 22
+	enemy.position = Vector2(630, 362)
+	enemy.target = source
+	enemy.attack_range = 50
+	enemy.damage = 8
+	enemy.attack_cooldown = 0.07
+	stage.routes[enemy] = STAGE.WAGER_ROUTES[0]
+	return [knight, _supporting_archer()]
+
+
+func test_wager_vertical_turn_waits_for_a_timed_shot_and_open_lane() -> void:
+	var pair := _vertical_approach()
+	var knight := pair[0]
+	var archer := pair[1]
+	var anchor := Vector2(600, 278)
+	var goals := {knight: anchor, archer: archer.position, source: Vector2(605, 452), enemy: enemy.position}
+	archer.attack_cooldown = 0.3
+	stage._archer_handoff([enemy], knight, source, goals)
+	assert_eq(goals[enemy], enemy.position)
+	archer.attack_cooldown = 0.05
+	stage._archer_handoff([enemy], knight, source, goals)
+	assert_lt(goals[enemy].x, anchor.x)
+	assert_gt(goals[enemy].y, anchor.y)
+	assert_eq(enemy.target, source)
+	assert_eq(enemy.position, Vector2(630, 362))
+	goals[enemy] = enemy.position
+	goals[source] = anchor + Vector2(0, 80)
+	stage._archer_handoff([enemy], knight, source, goals)
+	assert_eq(goals[enemy], enemy.position)
+	goals[source] = Vector2(605, 452)
+	enemy.frame_state = "hit"
+	stage._archer_handoff([enemy], knight, source, goals)
+	assert_eq(goals[enemy], enemy.position)
+
+
+func test_wager_vertical_turn_needs_real_ranger_loss_and_releases_after_impact() -> void:
+	var pair := _vertical_approach()
+	var knight := pair[0]
+	var archer := pair[1]
+	var anchor := Vector2(608, 285)
+	var rest := {knight: anchor, archer: archer.position, enemy: Vector2(626, 381)}
+	var goals := rest.duplicate()
+	stage._strike(archer, source)
+	stage._contact(archer, source, 1.0)
+	stage._archer_handoff([enemy], knight, null, goals)
+	assert_eq(goals, rest)
+	source.alive = false
+	source.hp = 0.0
+	stage._contact(archer, source, 8.0)
+	stage._archer_handoff([enemy], knight, null, goals)
+	assert_lt(goals[enemy].x, anchor.x)
+	assert_eq(enemy.target, source)
+	enemy.target = knight
+	stage.battle.combat_elapsed = 1.0 / 30.0
+	stage._strike(enemy, knight)
+	enemy.attack_cooldown = 0.9
+	stage.last_time = stage.battle.combat_elapsed
+	stage._archer_handoff([enemy], knight, null, goals)
+	assert_lt(Vector2(goals[enemy]).distance_to(anchor), 61.0)
+	assert_eq(goals[knight], anchor)
+	assert_eq(knight.position, Vector2(636, 314))
+	stage.last_time = 0.40
+	goals = rest.duplicate()
+	stage._archer_handoff([enemy], knight, null, goals)
+	assert_eq(goals, rest)
+
+
+func test_wager_vertical_turn_leaves_other_targets_and_wrong_facing_alone() -> void:
+	var pair := _vertical_approach()
+	var knight := pair[0]
+	var archer := pair[1]
+	var goals := {knight: Vector2(608, 285), archer: archer.position, enemy: enemy.position}
+	stage._strike(archer, source)
+	source.alive = false
+	source.hp = 0.0
+	stage._contact(archer, source, 8.0)
+	enemy.target = null
+	stage._archer_handoff([enemy], knight, null, goals)
+	assert_eq(goals[enemy], enemy.position)
+	enemy.target = knight
+	knight.position.x = 629
+	stage._strike(enemy, knight)
+	stage._archer_handoff([enemy], knight, null, goals)
+	assert_eq(goals[enemy], enemy.position)
+	knight.position.x = 636
+	stage.last_time = 0.18
+	stage._archer_handoff([enemy], knight, null, goals)
+	assert_eq(goals[enemy], enemy.position, "Crossing on recovery must not reverse the contact side")
+	stage._strike(enemy, knight)
+	stage.last_time = 0.55
+	stage._archer_handoff([enemy], knight, null, goals)
+	assert_eq(goals[enemy], enemy.position)
+
+
 func test_wager_ranger_yields_before_a_crossing_and_returns_to_the_same_foot() -> void:
 	source.visual_role = "ranger"
 	source.position = Vector2(460, 330)
