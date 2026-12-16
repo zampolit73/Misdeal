@@ -159,6 +159,29 @@ func _study_castle(stage: Node) -> void:
 		return
 	print("LIVE_CASTLE_PASS 13 positions, 5 phases, ",sample_size," frames per phase")
 
+# Off-axis detail from the seat, preserving the same 216 x 472 design-pixel
+# field of view. This viewport exists only for one QA frame on the large run.
+func _cabinet_detail(cam: Camera3D) -> void:
+	var window := SubViewport.new()
+	window.size = Vector2i(864,1888)
+	window.world_3d = cam.get_world_3d()
+	window.msaa_3d = Viewport.MSAA_4X
+	window.render_target_update_mode = SubViewport.UPDATE_ONCE
+	add_child(window)
+	var lens := Camera3D.new()
+	window.add_child(lens)
+	lens.global_transform = cam.global_transform
+	lens.current = true
+	var pixel := 2.0*cam.near*tan(deg_to_rad(cam.fov*0.5))/720.0
+	lens.set_frustum(472.0*pixel,Vector2(-532,124)*pixel,cam.near,cam.far)
+	await RenderingServer.frame_post_draw
+	var shot := window.get_texture().get_image()
+	window.queue_free()
+	if shot == null or shot.get_size() != Vector2i(864,1888) or shot.save_png(evidence.path_join("cabinet_detail.png")) != OK:
+		_fail("cabinet detail")
+		return
+	print("LIVE_CABINET_DETAIL_PASS 864x1888")
+
 # QA-only details. Render the actual skinned model in the existing hall,
 # with the same lights and pose. Do not advance the focus reel or change saves.
 func _details(stage: Node) -> void:
@@ -174,6 +197,8 @@ func _details(stage: Node) -> void:
 	var fov := cam.fov
 	stage.set_process(false)
 	await _study_castle(stage)
+	if OS.get_environment("MISDEAL_DEALER_REEL") == "1":
+		await _cabinet_detail(cam)
 	cam.position = Vector3(-0.66,3.57,2.70)
 	cam.look_at(Vector3(0.0,3.46,-2.19))
 	cam.fov = 32.5
@@ -225,6 +250,8 @@ func _click(window: Button) -> void:
 
 func _check_books() -> bool:
 	var before := RunState.current_offer_ids.duplicate()
+	if table.squad_button.get_rect().intersects(table.archive_button.get_rect()):
+		return false
 	for i: int in range(2):
 		var item: Button = table.squad_button if i==0 else table.archive_button
 		item.grab_focus()

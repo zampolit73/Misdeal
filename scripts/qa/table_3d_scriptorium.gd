@@ -1,16 +1,14 @@
 extends "res://scripts/qa/table_3d_stonework.gd"
 ## Act I. The west aumbry and the east chapel flank two open lancets.
 ## World-space lighting and draughts share the exterior's clock.
-enum { ASHLAR, TILE, CUT, OAK, BRASS, VOLUME, LEAF, TAPER, FLAME, LIGHT, SILK, GLASS, JOURNAL, ARCHIVE, GARNET, SAND, INK, LENS }
+enum { ASHLAR, TILE, CUT, OAK, BRASS, VOLUME, LEAF, TAPER, FLAME, LIGHT, SILK, GLASS, INK }
 const BAY := 6.18
 const REAR := -5.96
-const DECK := 2.43
-const COVER := Vector2(1.20,1.01)
+const Cabinet := preload("res://scripts/qa/table_3d_cabinet.gd")
+var furniture := Cabinet.new()
 const RETURN_ANGLE := 1.48
 const RETURN_X := 7.62
 const RETURN_Z := -4.16
-const RACK := 1.255
-const BOOK_SLOPE := 0.235
 # Slight batter keeps the columns upright in the high-angle table camera.
 const ROOM := Transform3D(Vector3.RIGHT,Vector3(0,1,-0.29),Vector3.BACK,Vector3(0,0,0.615))
 var wicks: Array[Vector3] = []
@@ -41,10 +39,9 @@ func build() -> void:
 	var pane := (load("res://assets/story/a1v2/approved_vitrazh_memory.png") as Texture2D).get_image()
 	pane.generate_mipmaps()
 	finish.set_shader_parameter("history",ImageTexture.create_from_image(pane))
-	finish.set_shader_parameter("squad",load("res://assets/pixel/ui/table_navigation_v5/squad_journal.png"))
-	finish.set_shader_parameter("archive",load("res://assets/pixel/ui/table_navigation_v5/archive_grimoire.png"))
 
 func light(t: float,phase: int,focus: Vector3,found: Color) -> void:
+	furniture.light(t,phase,focus)
 	_air.finish.set_shader_parameter("hours",t)
 	_air.finish.set_shader_parameter("night",float(phase))
 	finish.set_shader_parameter("hours",t)
@@ -298,136 +295,26 @@ func _chapel() -> void:
 
 func _cabinet() -> void:
 	_arch(0,0.121,4.02,1.169,0.97,0.24,CUT)
-	block(Vector3(0,2.15,-0.184),Vector3(2.58,4.32,0.083),OAK,0.48)
-	# Solid recessed toe, a full-length oak rail and two stone returns.
-	block(Vector3(0,0.112,0.054),Vector3(2.60,0.243,0.56),OAK,0.72)
-	block(Vector3(0,0.069,0.177),Vector3(2.57,0.109,0.375),OAK,1.11)
-	block(Vector3(0,0.128,0.299),Vector3(2.55,0.027,0.123),OAK,1.50)
-	for y: float in [0.165,0.585,1.207,DECK,3.63]:
-		block(Vector3(-0.071,y,0.075),Vector3(2.418,0.086,0.49),OAK,1.26)
-		block(Vector3(-0.094,y+0.018,0.327),Vector3(2.343,0.014,0.028),BRASS,0.84)
-		block(Vector3(-0.076,y-0.053,0.287),Vector3(2.388,0.028,0.057),OAK,0.84)
-		block(Vector3(-0.097,y+0.037,0.327),Vector3(2.347,0.021,0.042),OAK,1.62)
-	for side: float in [-1,1]:
-		var stile := -RACK if side<0 else 1.129
-		block(Vector3(stile,2.085,0.068),Vector3(0.118,4.01,0.45),OAK,1.22)
-		var centre := Vector3(0.594*side,0.371,0.229)
-		block(centre,Vector3(1.18,0.354,0.136),OAK)
-		block(centre+Vector3.BACK*0.059,Vector3(1.021,0.239,0.065),OAK,0.82)
-		hoop(Vector3(0.118*side,0.365,0.342),0.046,0.011,BRASS)
-		for yy: float in [0.57,1.17,2.40,3.59]:
-			shaft(Vector3(stile,yy,0.263),0.076,0.061,0.096,BRASS,0.76,8)
-		shaft(Vector3(stile,0.15,0.277),0.061,0.055,3.88,OAK,1.56,10)
-		# Pierced oak cusps under the hood instead of a flat fan.
-		for j: int in range(14):
-			var a := _curve(0,4.014,side*1.12,0.897,j/14.0,0.174)
-			var b := _curve(0,4.014,side*1.12,0.897,(j+1)/14.0,0.174)
-			rod(a,b,0.042,OAK,1.65)
-			var u := j/14.0
-			var v := (j+1)/14.0
-			a = Vector3(side*(1-u),4.01+1.54*u*(1.0-u)+0.074*u,0.193)
-			b = Vector3(side*(1-v),4.01+1.54*v*(1.0-v)+0.074*v,0.193)
-			rod(a,b,0.024,BRASS,1.08)
-		hoop(Vector3(side*0.207,4.537,0.162),0.136,0.019,OAK,1.76)
-	shaft(Vector3(0,4.018,0.184),0.008,0.059,0.185,BRASS,1.21,6)
-	hoop(Vector3(0,4.616,0.184),0.117,0.019,BRASS,0.92)
+	furniture.build(frame)
+	add_child(furniture)
+	hits.append_array(furniture.targets)
+	wicks.append(furniture.glow_point)
 	# The cloth is caught up beside the cabinet, clear of the two bindings.
 	var cloth := PackedVector3Array()
 	for i: int in range(19):
 		var u := i/18.0
 		for j: int in range(17):
 			var v := j/16.0
-			cloth.append(Vector3(-1.98+u*(1.09-0.474*v),5.42-3.06*v+0.63*u*v,0.428+0.051*sin(u*26)))
+			cloth.append(Vector3(-2.133+u*(0.919-0.216*v)-0.073*sin(PI*v),5.42-3.09*v+0.60*u*v,0.523+0.067*sin(u*24.0+0.93*v)))
 			if i>0 and j>0:
 				var k := cloth.size()-1
 				face(cloth[k-18],cloth[k-17],cloth[k],cloth[k-1],SILK,2.0,PackedVector2Array(
 					[Vector2(u-1.0/18,v-0.0625),Vector2(u-1.0/18,v),Vector2(u,v),Vector2(u,v-0.0625)]))
 
-	for i: int in range(17):
-		var x := -1.093+i*0.129
-		var h := 0.375+0.137*(1+sin(33.2*i))
-		_spine(x,3.675,h,i)
-		if i<4 or i in [15,16]: _spine(x,DECK+0.045,h*1.65,i+3)
-		if i<6: _spine(x,1.25,h*1.49,i+7)
-	_tome(0.052,DECK+0.045,JOURNAL)
-	_tome(0.312,1.25,ARCHIVE)
-	_candle(-0.785,1.25,0.262,0.371)
-	for x: float in [-0.838,-0.773,-0.723]:
-		shaft(Vector3(x,1.045+0.103*sin(x*91.0),0.345),0.012,0.022,0.221-0.103*sin(x*91.0),TAPER,0.76)
-	_hourglass(Vector3(-0.858,0.628,0.184))
-	for i: int in range(3):
-		var pos := Vector3(0.386,0.671+0.083*i,0.119+0.019*sin(4.3*i))
-		block(pos,Vector3(0.76-0.08*i,0.079,0.285),LEAF,0.78)
-		block(pos+Vector3(0.076-0.049*i,0,0),Vector3(0.049,0.087,0.295),VOLUME,0.8)
-		var old := frame
-		frame *= Transform3D(Basis(Vector3.RIGHT,PI/2.0),pos+Vector3(0.076-0.049*i,0,0.153))
-		shaft(Vector3.ZERO,0.054,0.041,0.017,GARNET,1.02,9)
-		shaft(Vector3(0,0.018,0),0.027,0.022,0.006,GARNET,0.66,8)
-		frame = old
-
-func _hourglass(p: Vector3) -> void:
-	shaft(p,0.155,0.151,0.045,BRASS)
-	shaft(p+Vector3.UP*0.447,0.15,0.154,0.044,BRASS)
-	for s: float in [-1,1]:
-		shaft(p+Vector3.RIGHT*s*0.131,0.019,0.017,0.46,BRASS)
-	for side: float in [-1,1]:
-		var neck := p+Vector3.UP*0.236
-		for i: int in range(7):
-			var a := float(i)/7
-			var b := (i+1)/7.0
-			var radius_a := 0.013+0.092*smoothstep(0,0.78,a)-0.021*smoothstep(0.74,1,a)
-			var radius_b := 0.013+0.092*smoothstep(0,0.78,b)-0.021*smoothstep(0.74,1,b)
-			shaft(neck+Vector3.UP*0.20*a*side,radius_a,radius_b,side*0.20/7.0,LENS,side*a,16)
-	for y: float in [0.05,0.422]:
-		shaft(p+Vector3.UP*y,0.116,0.116,0.018,BRASS,1.24)
-
-func _spine(x: float,y: float,h: float,i: int) -> void:
-	var z := 0.107+0.031*sin(14*i)
-	block(Vector3(x,y+h/2,z),Vector3(0.114,h,0.238),VOLUME,0.85+0.29*cos(i*2.5))
-	for v: float in [0.16,0.75,0.84]:
-		block(Vector3(x,y+h*v,z+0.12),Vector3(0.115,0.019,0.014),BRASS,0.71)
-
-func _tome(x: float,y: float,kind: int) -> void:
-	var previous := frame
-	var toe := Vector3(x,y+0.20*sin(BOOK_SLOPE),0.307)
-	var lean := Basis(Vector3.RIGHT,-BOOK_SLOPE)
-	for side: float in [-1,1]:
-		var foot := Vector3(x+side*0.395,y,0.334)
-		block(foot+Vector3.UP*0.042,Vector3(0.104,0.084,0.058),BRASS,1.22)
-		var pad := toe+lean*Vector3(side*0.395,0.70,-0.216)
-		rod(Vector3(foot.x,y,-0.099),pad,0.028,OAK,0.82)
-	frame *= Transform3D(lean,toe)
-	var w := COVER.x/2
-	var h := COVER.y
-	block(Vector3(0,h/2,-0.091),Vector3(w*1.91,h*0.97,0.134),LEAF)
-	for z: float in [0,-0.18]:
-		block(Vector3(0,h/2,z),Vector3(w*2,h,0.039),VOLUME)
-	shaft(Vector3(-w,0,-0.085),0.098,0.098,h,VOLUME,1.16)
-	for yy: float in [0.08,0.184,0.79,0.94]:
-		shaft(Vector3(-w,yy,-0.085),0.108,0.108,0.031,BRASS)
-	# Correct for perspective in the two existing, obliquely painted covers.
-	var uvs := PackedVector2Array([Vector2(0.642,0.674),Vector2(0.919,0.601),Vector2(0.68,0.03),Vector2(0.34,0.13)])
-	if kind == ARCHIVE:
-		uvs = PackedVector2Array([Vector2(0.087,0.625),Vector2(0.49,0.73),Vector2(0.607,0.089),Vector2(0.218,0.013)])
-	face(Vector3(-w,0,0.026),Vector3(w,0,0.026),Vector3(w,h,0.026),Vector3(-w,h,0.026),kind,1.0,uvs)
-	for xx: float in [-w,w]:
-		rod(Vector3(xx,0,0.03),Vector3(xx,h,0.03),0.014,BRASS,1.27)
-		for yy: float in [0.055,h-0.055]:
-			block(Vector3(xx*0.87,yy,0.052),Vector3(0.072,0.082,0.024),BRASS,1.36)
-	if kind == JOURNAL:
-		block(Vector3(0.418,0.31,0.063),Vector3(0.381,0.107,0.066),VOLUME)
-		hoop(Vector3(0.245,0.31,0.114),0.049,0.019,BRASS,1.52)
-	else:
-		hoop(Vector3(0.035,0.344,0.049),0.15,0.023,GARNET,1.21)
-	_hit(-0.038,h*0.5,0.04,COVER.x+0.098,h-0.078)
-	frame = previous
-
 const ROOM_SHADER := """
 shader_type spatial;
 render_mode unshaded,cull_disabled;
 uniform sampler2D history : source_color,filter_linear_mipmap,repeat_disable;
-uniform sampler2D squad : source_color,filter_linear,repeat_disable;
-uniform sampler2D archive : source_color,filter_linear,repeat_disable;
 uniform vec4 wall_plane;
 uniform float hours;
 uniform float night;
@@ -479,7 +366,7 @@ void fragment(){
 	float depth_in=dot(offset,wall_plane.zw);
 	float along=dot(offset,vec2(wall_plane.w,-wall_plane.z));
 	vec3 local=vec3(along,p.y,depth_in);
-	vec3 source=local-vec3(side<0.0?0.785:0.853*sign(along),1.622,0.29);
+	vec3 source=local-vec3(side<0.0?0.777:0.853*sign(along),side<0.0?1.814:1.622,0.29);
 	float taper=pool(source*vec3(1.85,1.69,1.54));
 	if(side>0.0) taper+=0.31*pool((local-vec3(0,1.71,0.03))*vec3(0.94,1.42,1.49));
 	float glow=(lamp+taper)*flicker;
@@ -624,6 +511,19 @@ void fragment(){
 		col=mix(vec3(0.339,0.036,0.047),vec3(0.706,0.422,0.156),ink*worn)*fold;
 		col*=worn*(0.91-0.23*UV.y+0.044*night);
 		col+=blue*0.43*pow(max(0.0,sin(turn+1.23)),4.0)*smoothstep(0.13,0.55,abs(k.x));
+		if(value>1.5){
+			// A faded six-pointed ornament woven into the near curtain.
+			vec2 cloth=vec2(UV.x-0.65,(UV.y-0.73)*2.65);
+			float a=atan(cloth.y,cloth.x+0.0001);
+			float r=length(cloth);
+			float knot=r*(0.97+0.26*cos(6.0*a));
+			float stitch_mark=line(knot-0.243,0.015)+line(r-0.263,0.009)+line(knot-0.121,0.012);
+			float pleat=0.52+0.48*sin(24.0*UV.x+0.93*UV.y+0.72);
+			col=vec3(0.262,0.020,0.022)*(0.53+0.65*pleat)*worn;
+			col+=vec3(0.159,0.018,0.007)*stitch_mark*pleat*worn;
+			col+=vec3(0.105,0.011,0.004)*pleat*smoothstep(0.30,0.94,UV.y);
+			col*=0.48+0.52*smoothstep(0.11,0.63,UV.y);
+		}
 		col*=0.57+0.43*smoothstep(0.0,0.04,min(UV.x,1.0-UV.x));
 	}else if(mat<11.5){
 		float u=UV.x-0.5;
@@ -636,19 +536,8 @@ void fragment(){
 		col*=1.0-0.29*seam;
 		col+=vec3(0.13,0.051,0.009)*smoothstep(0.47,0.86,col.r);
 		col+=amber*taper*0.22*flicker;
-	}else if(mat<13.5){
-		col=mat<12.5?texture(squad,UV).rgb:texture(archive,UV).rgb;
-		float book_y=mat<12.5?p.y-2.49:p.y-1.27;
-		float shadow=(0.54+0.46*smoothstep(0.0,0.24,book_y))*(1.0-0.44*smoothstep(0.79,1.02,book_y));
-		col=col*(0.88+0.26*glow+0.46*(mat<12.5?hovered.x:hovered.y))*shadow+amber*0.053;
-	}else if(mat<14.5){
-		col=vec3(0.29,0.032,0.021)*grit*value;
 	}else{
-		float fresnel=pow(1.0-abs(dot(normal,normalize(vec3(8.21,2.97,11.43)))),2.4);
-		float sand=1.0-smoothstep(-0.703,-0.526,value);
-		sand+=smoothstep(0.08,0.21,value)*(1.0-smoothstep(0.47,0.54,value));
-		col=vec3(0.048,0.033,0.034)+vec3(0.58,0.364,0.151)*sand;
-		col+=vec3(0.36,0.36,0.40)*fresnel+vec3(0.56,0.29,0.083)*pow(abs(normal.z),14.0);
+		col=vec3(0.04,0.021,0.012);
 	}
 	// Warm grazing light catches the nearest stone edges and shelf.
 	vec3 wick=source*vec3(2.28,2.3,2.16);
@@ -689,10 +578,10 @@ func _air_light() -> void:
 		var lantern := origin in lamps
 		var toward := (Vector3(0,3.99,7.85)-origin).normalized()
 		var at := origin+toward*0.057
-		var spread := 0.614 if lantern else 0.646
+		var spread := 0.614 if lantern else (0.482 if origin.x<0.0 else 0.646)
 		var span := Vector3.UP.cross(toward).normalized()*spread
 		var height := toward.cross(span)*1.19
-		_air.face(at-span-height,at+span-height,at+span+height,at-span+height,0,1.13 if lantern else 0.88)
+		_air.face(at-span-height,at+span-height,at+span+height,at-span+height,0,1.13 if lantern else (1.31 if origin.x<0.0 else 0.88))
 	for side: float in [-1,1]:
 		var start := Vector3(6.18*side,4.20,-6.21)
 		var end := Vector3(5.63*side,0.03,-2.81)
