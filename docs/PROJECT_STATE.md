@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act II · V17 QA only · 2026-12-16** [Twin archers](qa/arena_scale_pass/v17/README.md) separates the two shooters on Pine Marks and White Dust, lights the forest floor and routes the Knight around allies. All 31771 ticks matched across 54 replay pairs at 30, 60 and 120 Hz. Campaign unchanged.
+
 **Act II · V16 QA only · 2026-12-16** [Broken Signpost](qa/arena_scale_pass/v16/README.md) now separates the two enemy silhouettes and tracks the rear damage number on the road. 13325 ticks matched in 30 paired replays across 30, 60 and 120 Hz. Campaign assets and simulation unchanged.
 
 **Act II · V15 QA only · 2026-12-16** [Living paths](qa/arena_scale_pass/v15/README.md) adds drifting forest mist and leaves, field gusts and moving fabric on the V13 proposals. At 1.30 s the brighter trap arc measures 5.28 versus 3.51 on the same plate. Godot 4.7.2 run 49850953542 passed at 1280 × 720 and 960 × 540. Campaign selection unchanged.

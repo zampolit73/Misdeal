@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II · V17 QA only · 2026-12-16** Added [two paired archer encounters](docs/qa/arena_scale_pass/v17/README.md) to the F6 review with persistent visual lanes, forest floor lighting and slot-aware replay checks.
+
 **Act II · V16 QA only · 2026-12-16** Added [an isolated signpost approach](docs/qa/arena_scale_pass/v16/README.md) with a deeper rear lane, adjusted pursuit, separate captions and paired replay checks.
 
 **Act II · V15 QA only · 2026-12-16** Added [wind at the fork, mist on the trail and a clearer trap arc](docs/qa/arena_scale_pass/v15/README.md) in a two-arena F6 preview. Verified 24 replay pairs and four rooms at reduced resolution.

@@ -1,0 +1,77 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SAMPLE act2_pine_marks ["knight", "ranger", "mage"] before [385, 0, 0, 0, 0, 540] ticks 782
+SAMPLE act2_pine_marks ["knight", "ranger", "mage"] after [385, 0, 0, 0, 0, 0] ticks 782
+SAMPLE act2_pine_marks ["ranger", "mage", "knight"] before [986, 549, 484, 544, 0, 32] ticks 1250
+CONTACT knight road_deserter_crossbow actual 76.9 drawn 77.4
+CONTACT knight road_deserter_crossbow actual 76.9 drawn 76.9
+CONTACT knight road_deserter_crossbow actual 76.2 drawn 76.9
+CONTACT knight road_deserter_crossbow actual 76.9 drawn 72.8
+SAMPLE act2_pine_marks ["ranger", "mage", "knight"] after [986, 0, 0, 0, 0, 0] ticks 1250
+SAMPLE act2_pine_marks ["mage", "knight", "ranger"] before [352, 76, 0, 0, 0, 331] ticks 724
+CONTACT knight road_deserter_crossbow actual 76.8 drawn 79.1
+SAMPLE act2_pine_marks ["mage", "knight", "ranger"] after [352, 0, 0, 0, 0, 0] ticks 724
+SAMPLE act2_pine_marks ["knight", "ranger"] before [387, 54, 0, 0, 0, 334] ticks 859
+SAMPLE act2_pine_marks ["knight", "ranger"] after [387, 0, 0, 0, 0, 0] ticks 859
+SAMPLE act2_pine_marks ["knight", "mage"] before [421, 0, 0, 0, 0, 364] ticks 896
+CONTACT knight road_deserter_crossbow actual 76.7 drawn 78.7
+SAMPLE act2_pine_marks ["knight", "mage"] after [421, 0, 0, 0, 0, 0] ticks 896
+SAMPLE act2_pine_marks ["ranger", "mage"] before [421, 0, 0, 0, 0, 87] ticks 836
+SAMPLE act2_pine_marks ["ranger", "mage"] after [421, 0, 0, 0, 0, 0] ticks 836
+SAMPLE act2_pine_marks ["knight"] before [739, 285, 4, 295, 0, 0] ticks 1280
+CONTACT knight road_deserter_crossbow actual 76.8 drawn 77.7
+CONTACT knight road_deserter_crossbow actual 76.9 drawn 77.7
+CONTACT knight road_deserter_crossbow actual 76.4 drawn 78.9
+CONTACT knight road_deserter_crossbow actual 76.4 drawn 78.9
+SAMPLE act2_pine_marks ["knight"] after [739, 0, 0, 0, 0, 0] ticks 1280
+SAMPLE act2_pine_marks ["ranger"] before [371, 0, 0, 0, 0, 0] ticks 726
+SAMPLE act2_pine_marks ["ranger"] after [371, 0, 0, 0, 0, 0] ticks 726
+SAMPLE act2_pine_marks ["mage"] before [358, 0, 0, 0, 0, 0] ticks 727
+SAMPLE act2_pine_marks ["mage"] after [358, 0, 0, 0, 0, 0] ticks 727
+ROOM act2_pine_marks [[4420, 4420], [964, 0], [488, 0], [839, 0], [0, 0], [1688, 0]]
+SAMPLE act2_white_dust ["knight", "ranger", "mage"] before [770, 462, 354, 477, 0, 1171] ticks 1013
+CONTACT knight road_deserter_crossbow actual 76.8 drawn 79.3
+SAMPLE act2_white_dust ["knight", "ranger", "mage"] after [770, 0, 0, 0, 0, 0] ticks 1013
+SAMPLE act2_white_dust ["ranger", "mage", "knight"] before [1226, 723, 572, 968, 0, 507] ticks 1480
+CONTACT royal_deserter_shield knight actual 75.9 drawn 76.1
+CONTACT knight royal_deserter_shield actual 75.9 drawn 76.1
+CONTACT knight royal_deserter_shield actual 75.9 drawn 76.1
+CONTACT royal_deserter_shield knight actual 75.9 drawn 76.1
+CONTACT knight royal_deserter_shield actual 75.9 drawn 76.1
+CONTACT knight road_deserter_crossbow actual 76.5 drawn 77.4
+CONTACT knight road_deserter_crossbow actual 76.9 drawn 73.7
+CONTACT knight road_deserter_crossbow actual 76.9 drawn 51.4
+SAMPLE act2_white_dust ["ranger", "mage", "knight"] after [1226, 0, 0, 0, 0, 0] ticks 1480
+SAMPLE act2_white_dust ["mage", "knight", "ranger"] before [738, 411, 313, 422, 0, 647] ticks 1016
+CONTACT knight royal_deserter_shield actual 75.0 drawn 80.8
+CONTACT royal_deserter_shield ranger actual 75.6 drawn 80.9
+CONTACT knight road_deserter_crossbow actual 76.2 drawn 74.9
+CONTACT knight road_deserter_crossbow actual 76.7 drawn 77.9
+SAMPLE act2_white_dust ["mage", "knight", "ranger"] after [738, 0, 0, 0, 0, 0] ticks 1016
+SAMPLE act2_white_dust ["knight", "ranger"] before [761, 388, 316, 406, 0, 318] ticks 1017
+CONTACT royal_deserter_shield ranger actual 73.9 drawn 80.8
+CONTACT knight road_deserter_crossbow actual 76.6 drawn 75.2
+CONTACT knight road_deserter_crossbow actual 76.4 drawn 77.1
+SAMPLE act2_white_dust ["knight", "ranger"] after [761, 0, 0, 0, 0, 0] ticks 1017
+SAMPLE act2_white_dust ["knight", "mage"] before [830, 496, 404, 497, 0, 349] ticks 1020
+CONTACT royal_deserter_shield mage actual 74.4 drawn 80.8
+CONTACT knight royal_deserter_shield actual 79.9 drawn 80.8
+CONTACT knight road_deserter_crossbow actual 76.8 drawn 76.8
+SAMPLE act2_white_dust ["knight", "mage"] after [830, 0, 0, 0, 0, 0] ticks 1020
+SAMPLE act2_white_dust ["ranger", "mage"] before [783, 449, 231, 450, 0, 277] ticks 990
+SAMPLE act2_white_dust ["ranger", "mage"] after [783, 0, 0, 0, 0, 0] ticks 990
+SAMPLE act2_white_dust ["knight"] before [1186, 541, 505, 757, 0, 0] ticks 1490
+CONTACT knight royal_deserter_shield actual 76.2 drawn 77.1
+CONTACT royal_deserter_shield knight actual 75.6 drawn 76.5
+CONTACT knight royal_deserter_shield actual 75.6 drawn 76.5
+CONTACT knight road_deserter_crossbow actual 77.0 drawn 77.7
+CONTACT knight road_deserter_crossbow actual 76.6 drawn 77.5
+CONTACT knight road_deserter_crossbow actual 76.2 drawn 65.6
+CONTACT knight road_deserter_crossbow actual 76.2 drawn 65.6
+SAMPLE act2_white_dust ["knight"] after [1186, 0, 0, 0, 0, 0] ticks 1490
+SAMPLE act2_white_dust ["ranger"] before [679, 217, 0, 227, 0, 0] ticks 987
+SAMPLE act2_white_dust ["ranger"] after [679, 0, 0, 0, 0, 0] ticks 987
+SAMPLE act2_white_dust ["mage"] before [717, 273, 0, 285, 0, 0] ticks 1004
+SAMPLE act2_white_dust ["mage"] after [717, 0, 0, 0, 0, 0] ticks 1004
+ROOM act2_white_dust [[7690, 7690], [3960, 0], [2695, 0], [4489, 0], [0, 0], [3269, 0]]
+V17 OK 18 pairs 18097 ticks

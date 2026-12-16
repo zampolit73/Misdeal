@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Act II · V17 QA only · 2026-12-16** [Pine Marks and White Dust](qa/arena_scale_pass/v17/README.md) follow V16. F6 `res://scenes/dev/act2_marks_v17.tscn`. Review pursuit with the full party and the solo Knight. Preserve V8 and V6 as art controls until selected. The archive holds both sizes and four clips for seven days.
+
 **Act II · V16 QA only · 2026-12-16** [Signpost crossing](qa/arena_scale_pass/v16/README.md) follows V15. Open `res://scenes/dev/act2_crossing_v16.tscn` with F6. Check the full party and the solo Knight. The earlier label collision is covered at three rates. Keep the arena art and staging choices separate until selected. V15 forest remains a control.
 
 **Act II · V15 QA only · 2026-12-16** Review [two arenas](qa/arena_scale_pass/v15/README.md) in `res://scenes/dev/act2_living_paths_v15.tscn` with F6. The V14 small-window checks passed. The V13 signpost actors still overlap near 2.30 s. Keep any unit changes separate. Await art selection before moving only selected presentation to current main. Preserve both campaign controls.
