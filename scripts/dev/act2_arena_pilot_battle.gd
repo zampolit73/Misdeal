@@ -2,7 +2,7 @@ extends "res://scripts/dev/act2_deck_battle.gd"
 ## Review accepted arenas and the exact same Gart fight as the Southern Road deck.
 
 const PILOT_PLATES := {
-	"act2_sack_under_canvas": "res://assets/pixel/battle/arenas/act2_southern_road/sack_under_canvas.webp",
+	"act2_sack_under_canvas": "res://assets/pixel/battle/arenas/act2_southern_road/sack_under_canvas_v7.webp",
 	"act2_broken_signpost": "res://assets/pixel/battle/arenas/act2_southern_road/broken_signpost.webp",
 	"act2_night_collectors": "res://assets/pixel/battle/arenas/act2_southern_road/night_collectors.webp",
 	"act2_mill_channel": "res://assets/pixel/battle/arenas/act2_southern_road/mill_channel_scale_v2.webp",
@@ -14,7 +14,7 @@ const PILOT_PLATES := {
 	"act2_white_dust": "res://assets/pixel/battle/arenas/act2_southern_road/white_dust.webp",
 	"act2_three_stone_knocks": "res://assets/pixel/battle/arenas/act2_southern_road/three_stone_knocks.webp",
 	"act2_convoy_in_ditch": "res://assets/pixel/battle/arenas/act2_southern_road/convoy_in_ditch_road_v2.webp",
-	"act2_sealed_granary": "res://assets/pixel/battle/arenas/act2_southern_road/sealed_granary.webp",
+	"act2_sealed_granary": "res://assets/pixel/battle/arenas/act2_southern_road/sealed_granary_v7.webp",
 	"act2_burning_hay": "res://assets/pixel/battle/arenas/act2_southern_road/burning_hay.webp",
 	"act2_guard_change": "res://assets/pixel/battle/arenas/act2_southern_road/guard_change.webp",
 	"act2_signal_horn": "res://assets/pixel/battle/arenas/act2_southern_road/signal_horn.webp",

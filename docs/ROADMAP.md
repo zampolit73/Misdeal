@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Act II · 2026-12-16** [Sack under Canvas and Sealed Granary](qa/arena_scale_pass/grain_v7.md) adopted. Compare Snare on Trail and Pine Marks in formation and in combat. Keep the earlier V6 review open.
+
 **Act II arenas · 2026-12-16** [Red Sails V5](qa/arena_scale_pass/red_sails_v5.md) adopted. Review Broken Signpost and White Dust with the party on the field, retaining distinct time of day and floor readability.
 
 **Travel 2.12 / 2026-12-15** Linux bridge and paused Table shutdown checks complete. Windows hardware audio remains a separate check. [Exit checks](qa/travel_road_v5/bridge_lifetime.md)

@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act II · 2026-12-16** [Sack under Canvas and Sealed Granary](qa/arena_scale_pass/grain_v7.md) use V7 in the Southern Road deck and arena preview. Actor size, staging and combat bounds remain unchanged.
+
 **Death Wager motion · 2026-12-16** [Death Wager](qa/DEATH_WAGER_MOTION.md) applies the step limit after recoil. At 60 Hz the largest displayed guard or Thrall step fell from 23.6 to 14 pixels. The original 66 pairs showed zero severe overlap ticks after the change. In 24 extra headless pairs the count fell from 55 to 45. All 90 paired combat traces matched.
 
 **Death Wager thralls · 2026-12-16** [Death Wager](qa/DEATH_WAGER_THRALLS.md) now gives both Bone Thralls more room around the guard. At 60 Hz every-tick sampling found one severe overlap in 47,950 live ticks, down from 35. All 66 paired checks matched on combat traces.

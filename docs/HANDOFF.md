@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Act II · 2026-12-16** [Sack under Canvas and Sealed Granary](qa/arena_scale_pass/grain_v7.md) adopted. Continue with Snare on Trail and Pine Marks in qa/act2-style-forest-v8, checking the live snare indicator. V6 and Theatre V4 remain separate.
+
 **Death Wager motion · 2026-12-16** [Death Wager](qa/DEATH_WAGER_MOTION.md) movement verified at 30, 60 and 120 Hz on 66 native pairs and 24 additional headless pairs. Continue with hound_knight / Staged, seeds 17 and 2026 at 120 Hz. Review the Ranger behind the Thrall during the Knight crossing. Include Mage / Hunt and bite distance in any follow-up. [Additional seeds](qa/wager_motion_extra.csv)
 
 **Death Wager thralls · 2026-12-16** [Death Wager](qa/DEATH_WAGER_THRALLS.md) spacing verified on 66 pairs, including 15 native repeats. The 60 Hz Knight/Mage Staged case retains one high-cover tick at 597. Review the 30 Hz pack / staged crossing at 462 before changing contact easing. Keep the unchanged F6 layout as control. [Results](qa/wager_thrall_crossings.csv)

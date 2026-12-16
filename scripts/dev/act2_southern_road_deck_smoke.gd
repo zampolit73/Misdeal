@@ -294,7 +294,7 @@ func _verify_action_layout(host: Control, card: Dictionary) -> void:
 
 func _verify_approved_arenas(host: Control) -> void:
 	var expected := {
-		"act2_sack_under_canvas": "sack_under_canvas.webp",
+		"act2_sack_under_canvas": "sack_under_canvas_v7.webp",
 		"act2_broken_signpost": "broken_signpost.webp",
 		"act2_night_collectors": "night_collectors.webp",
 		"act2_mill_channel": "mill_channel_scale_v2.webp",
@@ -306,7 +306,7 @@ func _verify_approved_arenas(host: Control) -> void:
 		"act2_white_dust": "white_dust.webp",
 		"act2_three_stone_knocks": "three_stone_knocks.webp",
 		"act2_convoy_in_ditch": "convoy_in_ditch_road_v2.webp",
-		"act2_sealed_granary": "sealed_granary.webp",
+		"act2_sealed_granary": "sealed_granary_v7.webp",
 		"act2_burning_hay": "burning_hay.webp",
 		"act2_guard_change": "guard_change.webp",
 		"act2_signal_horn": "signal_horn.webp",

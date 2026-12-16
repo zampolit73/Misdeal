@@ -1,3 +1,7 @@
+## Act II · Grain V7 · 2026-12-16
+
+[Sack under Canvas and Sealed Granary](qa/arena_scale_pass/grain_v7.md) use the approved project WebPs from 319bf91d. Original art and travel plates retained.
+
 ## Act II · Red Sails V5 · 2026-12-16
 
 [Two approved project-origin battle WebPs](qa/arena_scale_pass/red_sails_v5.md) with the same pixels as 71231836. Separate original travel art retained.

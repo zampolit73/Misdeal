@@ -30,7 +30,7 @@ const PLATES := [
 # Opt in only to user-accepted per-card arena plates. Other encounters retain
 # their original tier fallback, native resource and placement contracts.
 const APPROVED_ARENAS := {
-	"act2_sack_under_canvas": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/sack_under_canvas.webp", "floor": Rect2(110, 310, 1060, 132)},
+	"act2_sack_under_canvas": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/sack_under_canvas_v7.webp", "floor": Rect2(110, 310, 1060, 132)},
 	"act2_broken_signpost": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/broken_signpost.webp", "floor": Rect2(110, 310, 1060, 132)},
 	"act2_night_collectors": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/night_collectors.webp", "floor": Rect2(110, 310, 1060, 132)},
 	"act2_mill_channel": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/mill_channel_scale_v2.webp", "floor": Rect2(110, 310, 1060, 132)},
@@ -42,7 +42,7 @@ const APPROVED_ARENAS := {
 	"act2_white_dust": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/white_dust.webp", "floor": Rect2(110, 310, 1060, 132)},
 	"act2_three_stone_knocks": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/three_stone_knocks.webp", "floor": Rect2(110, 310, 1060, 132)},
 	"act2_convoy_in_ditch": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/convoy_in_ditch_road_v2.webp", "floor": Rect2(110, 310, 1060, 132)},
-	"act2_sealed_granary": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/sealed_granary.webp", "floor": Rect2(110, 310, 1060, 132)},
+	"act2_sealed_granary": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/sealed_granary_v7.webp", "floor": Rect2(110, 310, 1060, 132)},
 	"act2_burning_hay": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/burning_hay.webp", "floor": Rect2(110, 310, 1060, 132)},
 	"act2_guard_change": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/guard_change.webp", "floor": Rect2(110, 310, 1060, 132)},
 	"act2_signal_horn": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/signal_horn.webp", "floor": Rect2(110, 310, 1060, 132)},

@@ -3890,6 +3890,23 @@
         "assets/pixel/battle/arenas/act2_southern_road/closing_market_v5.webp": "c6e5f8d0c4fe13d774b03bf848544307637dff2c33f8345a34cfc7a23bd3935b",
         "assets/pixel/battle/arenas/act2_southern_road/false_receipt_v5.webp": "966c4a107358dd2f48aa53226db1087f6eb525f84cc6b32d95ecf3af03aaa6f3"
       }
+    },
+    {
+      "id": "act2-grain-v7-production",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "319bf91d569493a712cb02723f0d0eb6066d9ca7",
+      "obtained_on": "2026-12-16",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Owner-approved Misdeal grain battles. Identical WebPs to the reviewed project art. Internal game use.",
+      "evidence": "docs/qa/arena_scale_pass/grain_v7.md",
+      "files": {
+        "assets/pixel/battle/arenas/act2_southern_road/sack_under_canvas_v7.webp": "2963cad5825f930c861d9ec89d5693147ffd469a6441ed0a6c74c1b9e6d15ed2",
+        "assets/pixel/battle/arenas/act2_southern_road/sealed_granary_v7.webp": "c9b13df813f1e3a285e024be254d3094ca1ae2a3e72460f293917867116d4f0a"
+      }
     }
   ],
   "release": {

@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II · 2026-12-16** [Sack under Canvas and Sealed Granary](docs/qa/arena_scale_pass/grain_v7.md) now show a smaller exposed sack and a quieter yard with sunlight on the latch and roof.
+
 **Death Wager motion · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_MOTION.md) the guard and Bone Thralls ease into formation. Recoil and recovery now share a movement limit, reducing sudden jumps in close combat.
 
 **Death Wager thralls · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_THRALLS.md) the two Bone Thralls have more room to cross beside the guard and remain visible while closing on the same hero.
