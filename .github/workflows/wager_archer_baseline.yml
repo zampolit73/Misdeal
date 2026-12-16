@@ -20,14 +20,14 @@ jobs:
         with:
           fetch-depth: 2
       - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
-      - name: Import Godot
+      - name: Import before capturing 30 Hz controls
         run: |
           mkdir -p "$RUNNER_TEMP/results"
           for try in 1 2 3 4; do
             if XDG_DATA_HOME=$(mktemp -d) timeout 340 "$GODOT" --headless --editor --import --quit > "$RUNNER_TEMP/results/import.log" 2>&1; then exit 0; fi
           done
           exit 1
-      - name: Compare parties, capture motion
+      - name: Capture the volley and first Knight impact
         run: |
           if ! command -v xvfb-run >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri; fi
           export LIBGL_ALWAYS_SOFTWARE=1
