@@ -407,6 +407,7 @@ func _guide_front(living: Array[BattleUnit], dt: float) -> void:
 # the upper one passes, then approach at different heights.
 func _split_pursuit(upper: BattleUnit, lower: BattleUnit, knight: BattleUnit, goals: Dictionary, continuing: bool) -> void:
 	if upper.target != knight or lower.target != knight: return
+	_close_pursuit(upper, lower, knight, goals)
 	if not is_instance_valid(knight.target) or knight.target.visual_role != "bone_archer": return
 	var low := lower.position - knight.position
 	var high := upper.position - knight.position
@@ -436,6 +437,38 @@ func _split_pursuit(upper: BattleUnit, lower: BattleUnit, knight: BattleUnit, go
 		var arc := Vector2.from_angle(lerpf(0.24, PI + 0.61, turn)) * Vector2(66, 74)
 		var flank := anchor + arc
 		goals[upper] = Vector2(goals[upper]).lerp(flank, smoothstep(0.0, 0.25, turn) * release)
+
+		# Keep the swing above the Knight's feet until the Thrall passes him.
+		var spread: Vector2 = goals[upper] - anchor
+		if spread.y > 44.0 and high.x > 0.5:
+			var hold := _pursuit_reach(upper, knight, false) * smoothstep(0.0, 8.0, high.x)
+			goals[upper].y -= (spread.y - 44.0) * hold
+
+# Once both pursuers trail the same Knight, separation can push the
+# lower Thrall's swing below his feet. Close only through the open lane.
+func _close_pursuit(upper: BattleUnit, lower: BattleUnit, knight: BattleUnit, goals: Dictionary) -> void:
+	var low := lower.position - knight.position
+	var high := upper.position - knight.position
+	if low.x > -48.0 or high.x > -48.0 or high.y > -12.0 or absf(low.y) > 26.0: return
+	if low.length() > lower.attack_range + knight.body_radius + 6.0: return
+	var anchor: Vector2 = goals[knight]
+	var gap: Vector2 = goals[lower] - anchor
+	if gap.x >= 0.0 or gap.y <= 33.0: return
+	var weight := _pursuit_reach(lower, knight, true)
+	if weight <= 0.0: return
+	var contact := Vector2(clampf(gap.x, -55.0, -47.0), 33.0)
+	goals[lower] = anchor + gap.lerp(contact, weight)
+
+
+func _pursuit_reach(actor: BattleUnit, knight: BattleUnit, facing_right: bool) -> float:
+	if attacks.has(actor) and attacks[actor].target == knight:
+		var note: Dictionary = attacks[actor]
+		var age: float = last_time - note.at
+		if age < 0.24:
+			if note.has("faces_right") != facing_right: return 0.0
+			return 1.0 - smoothstep(0.065, 0.24, age)
+	if actor.frame_state not in ["walk", "idle"]: return 0.0
+	return 1.0 - smoothstep(0.04, 0.23, actor.attack_cooldown)
 
 # Near vertical approaches can project a right-facing Thrall to the
 # right of its victim. Let it pass below the Knight before the turn.
