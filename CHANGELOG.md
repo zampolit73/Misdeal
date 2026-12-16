@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Death Wager timing · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_TIMING.md), two Bone Thralls now make room at the shield when they attack the Ranger and Knight in quick succession.
+
 **Death Wager contact · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_CONTACT.md), a Bone Thrall can step past its recovering ally to reach the Knight when the Ranger falls. Damage timing is unchanged.
 
 **Travel 2.16 · 2026-12-16** The glove now reaches for the top coins, recoils from a deeper grab or lifts the whole purse more slowly. The original art, choices and rewards are unchanged. [Purse comparison](docs/qa/travel_road_v5/purse_reach.md)

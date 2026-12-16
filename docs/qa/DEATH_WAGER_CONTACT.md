@@ -34,6 +34,6 @@ Count overlap on the actual positive-damage tick only for Bone Thrall attacks on
 
 Godot 4.7.2 passed 558 tests in 101 scripts, 114,043 assertions, 26 warnings (25 numeric comparisons and one test cleanup). Three new tests cover the timed approach, release, target preservation and guard conditions.
 
-## Still open
+## Follow-up · [Resolved in the paired replay](DEATH_WAGER_TIMING.md)
 
 In the extra set, seed 43 at 60 Hz plays a different sequence. An archer leaves 5 HP on tick 619, the upper Thrall kills the Ranger on 621 and the lower Thrall hits the Knight on 624. Its 140.08 px gap is unchanged. At 120 Hz the archer finishes the Ranger. The gap on tick 1251 falls from 132.06 to 83.99 px, but the masks first overlap two ticks later. A separate experiment that started both enemies earlier hid 94% of one Thrall at tick 626 in the 60 Hz case. That version was discarded. Keep this case separate and preserve the three matched contacts above when evaluating a new two-lane approach.

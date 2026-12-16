@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Death Wager timing · 2026-12-16** [Seed 43](qa/DEATH_WAGER_TIMING.md) resolved at 60 and 120 Hz. Next inspect the single surviving Thrall in pack / Staged at 30 Hz, seeds 2026 and 1471, ticks 318–331. Keep the paired approaches and the three prior control hits intact.
+
 **Death Wager contact · 2026-12-16** [Death Wager](qa/DEATH_WAGER_CONTACT.md) seed 997 resolved. Next review pack / Staged, seed 43, 60 Hz ticks 612–640, also 120 Hz tick 1251. The 60 Hz upper Thrall kills the Ranger itself. Starting both Thralls early hid 94% of one actor, so keep the accepted 997, 713 and 113 clips as controls.
 
 **Travel 2.16 · 2026-12-16** Purse reach complete. Replay lost_purse with a solo Knight, seed 17143. Keep the plate and glove switch on the same HANDOFF frame. Compare the three pickup motions and the still refusal before changing the cut. Capture tools remain on qa/travel-216-grip. [Purse comparison](qa/travel_road_v5/purse_reach.md)

@@ -27,6 +27,7 @@ var passing := {}
 var last_front := {}
 var drawn_front := {}
 var ranger_step := 0.0
+var leading_thrall: BattleUnit
 var done := false
 var pulses: Array[Dictionary] = []
 var bounds := {}
@@ -84,8 +85,12 @@ func _contact(actor: BattleUnit, target: BattleUnit, amount: float) -> void:
 		return
 	var direct: bool = attacks[actor].target == target
 	if direct and actor.visual_role == "bone_thrall" and target.visual_role == "ranger" \
-			and target.alive and target.hp <= amount and battle.encounter.encounter_id == "death_wager":
-		attacks[actor].pressed_ranger = true
+			and target.hp <= amount and battle.encounter.encounter_id == "death_wager":
+		if target.alive:
+			attacks[actor].pressed_ranger = true
+		elif actor == leading_thrall:
+			attacks[actor].pressed_ranger = true
+			attacks[actor].finisher = true
 	if impact_enabled and actor.team == 0 and target.team == 1:
 		_react(actor, target, amount, direct)
 		if actor != caster: return
@@ -392,19 +397,36 @@ func _guide_front(living: Array[BattleUnit], dt: float) -> void:
 # Ranger. As the first recovers, leave the second a route between the
 # Ranger and a nearby Knight. Only the last hit owns the contact pose.
 func _relay_steps(front: Array[BattleUnit], knight: BattleUnit, goals: Dictionary) -> void:
+	leading_thrall = null
 	if knight == null: return
+	var upper: BattleUnit
+	var lower: BattleUnit
 	var first: BattleUnit
 	var second: BattleUnit
 	for actor in front:
 		if not routes.has(actor): continue
+		if Vector2(routes[actor]).y < 0.0:
+			upper = actor
+		else:
+			lower = actor
 		if attacks.has(actor) and attacks[actor].has("pressed_ranger") and last_time - attacks[actor].at < 0.42:
 			first = actor
 		else:
 			second = actor
-	if first == null or second == null: return
+	if first == null:
+		if upper != null and lower != null:
+			_prepare_pair(upper, lower, knight, goals)
+		return
+	if second == null: return
 	var age: float = last_time - attacks[first].at
 	var rear: BattleUnit = attacks[first].target
-	if age < 0.045 or not is_instance_valid(rear): return
+	if not is_instance_valid(rear): return
+	var finishing: bool = attacks[first].has("finisher")
+	# When the lower Thrall is nearly ready, let it start closing
+	# while its partner still holds the contact pose.
+	var urgent: bool = second == lower and second.attack_cooldown <= 0.10 and second.frame_state == "idle"
+	if age < 0.045 and not finishing:
+		if not urgent or not _archer_due(rear, second, goals): return
 	if second.position.distance_to(knight.position) > second.attack_range + knight.body_radius: return
 	var anchor: Vector2 = goals[knight]
 	var contact_age: float = INF
@@ -423,10 +445,63 @@ func _relay_steps(front: Array[BattleUnit], knight: BattleUnit, goals: Dictionar
 	var weight := 1.0 - smoothstep(0.265, 0.42, age)
 	if contact_age < 0.24:
 		weight *= 1.0 - smoothstep(0.07, 0.24, contact_age)
-	if Vector2(routes[first]).y < 0.0:
+	if finishing:
+		_clear_inside_lane(front, first, goals, ranger_foot, anchor, age, weight)
+		if contact_age < 0.24:
+			near += Vector2(-40, 65) * smoothstep(0.075, 0.17, contact_age)
+	elif first == upper and age >= 0.045:
 		var outside := Vector2(anchor.x + 88.0, maxf(249.0, anchor.y - 54.0))
 		goals[first] = Vector2(goals[first]).lerp(outside, weight)
 	goals[second] = Vector2(goals[second]).lerp(near, weight)
+
+# Stay with the Ranger unless a shot is due by the second swing.
+# This is a drawing cue only. The real hit still decides the handoff.
+func _archer_due(rear: BattleUnit, second: BattleUnit, goals: Dictionary) -> bool:
+	for actor: BattleUnit in goals:
+		if actor.visual_role != "bone_archer" or actor.target != rear: continue
+		if actor.attack_cooldown > second.attack_cooldown + 0.0001: continue
+		var distance := actor.position.distance_to(rear.position)
+		if distance >= actor.minimum_range + rear.body_radius and distance <= actor.attack_range + rear.body_radius:
+			return true
+	return false
+
+# If both swings are due together, let the upper Thrall take the low
+# approach. Leave its partner between the two heroes until one falls.
+func _prepare_pair(upper: BattleUnit, lower: BattleUnit, knight: BattleUnit, goals: Dictionary) -> void:
+	var rear := upper.target
+	if not is_instance_valid(rear) or rear != lower.target or not rear.alive or rear.visual_role != "ranger": return
+	if lower.frame_state != "idle" or upper.frame_state not in ["idle", "walk"]: return
+	if rear.hp > upper.damage + lower.damage or lower.attack_cooldown > 0.11: return
+	var stagger := lower.attack_cooldown - upper.attack_cooldown
+	if stagger < 0.0 or stagger > 0.05: return
+	if upper.position.distance_to(rear.position) > upper.attack_range + rear.body_radius + 8.0: return
+	if lower.position.distance_to(rear.position) > lower.attack_range + rear.body_radius: return
+	if lower.position.distance_to(knight.position) > lower.attack_range + knight.body_radius: return
+	if lower.position.x <= knight.position.x + 0.5: return
+	if rear.hp > upper.damage and not _archer_due(rear, lower, goals): return
+	var foot := display_point(rear)
+	var anchor: Vector2 = goals[knight]
+	if foot.y - anchor.y < 80.0 or foot.y - anchor.y > 152.0: return
+	if absf(foot.x - anchor.x) > 64.0 or anchor.x > 1080.0: return
+	leading_thrall = upper
+	goals[upper] = foot + Vector2(23, -14)
+	goals[lower] = foot + Vector2(64, -76)
+
+# The finisher must go around the back of the next attacker. Sending
+# them both straight home would put the two bodies on the same foot.
+func _clear_inside_lane(front: Array[BattleUnit], first: BattleUnit, goals: Dictionary,
+		foot: Vector2, anchor: Vector2, age: float, weight: float) -> void:
+	var start := foot + Vector2(25, -14)
+	var end := Vector2(anchor.x + 90.0, maxf(249.0, anchor.y - 35.0))
+	var progress := smoothstep(0.04, 0.215, age)
+	var arc := start.bezier_interpolate(start + Vector2(92, 0), end + Vector2(22, 86), end, progress)
+	goals[first] = Vector2(goals[first]).lerp(arc, weight)
+	for mate in front:
+		if mate.visual_role != "crypt_guard": continue
+		if mate.attack_cooldown < 0.25 or (attacks.has(mate) and last_time - attacks[mate].at < 0.18): continue
+		var gap: Vector2 = goals[mate] - anchor
+		if gap.x > 0.0 and gap.x < 180.0 and absf(gap.y) < 125.0:
+			goals[mate].x += clampf(1198.0 - goals[mate].x, 0.0, 37.0) * smoothstep(0.0, 0.11, age) * weight
 
 # At the back of the party the Ranger can yield one short step before
 # the shield or a passing thrall covers the bow. Release more slowly.
