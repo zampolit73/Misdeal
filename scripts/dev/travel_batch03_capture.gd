@@ -374,5 +374,7 @@ func run() -> void:
 		await process_frame
 		assert(not root.has_node("TravelTransition") and _economy() == after)
 		print("BATCH03_ROUTE_PASS: " + id + ":" + action)
+	# The last route returns during the deal. Use the same mixer drain as Save & Exit.
+	await current_scene.get_node("TableAudio").release_for_exit()
 	print("BATCH03_%s_PASS: %d/%d live V5 Event → Travel → Table routes; %d legacy V4 samples; %d V5 samples; %d native frames" % ["NATIVE" if _render else "HEADLESS", cases.size(), cases.size(), cases.size() * 4, cases.size() * V5_SAMPLE_TIMES.size(), cases.size() * V5_CAPTURE_TIMES.size() if _render else 0])
 	quit(0)
