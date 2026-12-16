@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Death Wager crossing · 2026-12-16** The [early approach](qa/DEATH_WAGER_CROSSING.md) requires an open lane and a planted lower Thrall. Use actual strike facing through recovery and preserve combat timing and the existing motion cap.
+
 **Death Wager pursuit · 2026-12-16** [Closing the gap](qa/DEATH_WAGER_PURSUIT.md) uses the existing cooldown and actual facing to guide the drawn approach. Preserve the shared speed cap and leave simulation positions and timing alone.
 
 **Death Wager flanking · 2026-12-16** [Flanking a moving Knight](qa/DEATH_WAGER_FLANK.md) starts inside the lower Thrall’s attack range. Keep the route through a brief hit stop, follow the actual strike direction and preserve the shared speed cap.

@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Death Wager crossing · 2026-12-16** [Early attacks](qa/DEATH_WAGER_CROSSING.md) cover 4309 and 1471. Review the upper Thrall in line / Staged, seeds 17 and 521 at 30 Hz ticks 401 and 405, then 113 at 60 / 120 Hz ticks 776 / 1552. Keep the 2473 and 3779 pack / Staged paths unchanged.
+
 **Travel 2.24 · 2026-12-16** [Matched replays](qa/travel_road_v5/held_wager.md) cover the Well returning during a wager on III and the Altar returning beside Firing Square on X. The diagnostic snapshots live only on the QA branch. Next inspect a natural return with a Wizard mark on the held card versus its neighbour. Check that the mark, reward preview, focus and one-shot line agree after Continue. Reproduce a problem before editing.
 
 **Travel 2.23 · 2026-12-16** [Natural Altar return](qa/travel_road_v5/held_altar.md). Seeds 32312 and 31865 reproduced the one-deal-late return line. Use the archived X checkpoint to compare the same swap and reload. Other routes vary. Next check the distinct case of a wager concurrent with the return. A refusal or acceptance can replace pending memories. Preserve the reward, defiance, debt, promised card and existing input priorities. Do not assume that a wager and a swap happen together.

@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Death Wager crossing · 2026-12-16** The lower Bone Thrall in [Death Wager](docs/qa/DEATH_WAGER_CROSSING.md) now steps closer for an early swing and moves around the Knight when he passes.
+
 **Travel 2.24 · 2026-12-16** When a promised card returns during a wager, the Wizard names it before you decide. Firing Square, Funeral Procession and Chained Prisoner now keep whole words on each line of their printed titles.
 
 **Travel 2.23 · 2026-12-16** When a held card comes back during a swap, the Wizard names the card he kept for you and admits replacing its neighbour. The reminder no longer plays one deal late or after Continue.
