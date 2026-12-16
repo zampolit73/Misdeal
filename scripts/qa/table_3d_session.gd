@@ -7,6 +7,7 @@ var evidence := ""
 var base_visibility := {}
 var table: Control
 var original_positions := {}
+var _elapsed := 0.0
 
 func launch() -> void:
 	var session := get_parent()
@@ -28,7 +29,8 @@ func launch() -> void:
 		_check()
 
 # SceneTransition also swaps current_scene directly after a threaded load.
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_elapsed += delta
 	var current := get_tree().current_scene
 	if current != null and (not is_instance_valid(table) or current != table) and current.scene_file_path in [TABLE, get_parent().HUB]:
 		_enter_scene()
@@ -51,6 +53,7 @@ func _apply() -> void:
 	if enabled and stage == null:
 		stage = STAGE.new()
 		stage.name = "DealerHall"
+		stage.night_clock = _elapsed
 		table.add_child(stage)
 		if stage.body_study == null or stage.costume_surfaces != 10:
 			enabled = false
@@ -126,6 +129,34 @@ func _wait_scene(path: String) -> bool:
 				return true
 	return false
 
+# A controlled lighting study, independent of the profile. Hide the live HUD
+# and offers so the study cannot represent an invented campaign checkpoint.
+func _study_castle(stage: Node) -> void:
+	var before := RunState.current_offer_ids.duplicate()
+	var count := RunState.cards_resolved
+	var saved_clock: float = stage.clock
+	var saved_night: float = stage.night_clock
+	var sample_size := 48 if get_viewport().get_texture().get_width() == 960 else 1
+	var thresholds := [0,0,0,1,1,1,2,2,2,3,3,3,4]
+	for resolved: int in range(13):
+		if STAGE.Vigil.phase_for(resolved,resolved==12) != thresholds[resolved]:
+			_fail("castle thresholds")
+			return
+	for phase: int in range(5):
+		stage.preview_phase = STAGE.Vigil.phase_for(phase*3,phase==4)
+		stage.night_clock = 1.60+phase*2.0
+		for i: int in range(sample_size):
+			stage._process(1.0/24.0)
+			await _frame("castle_%d_%02d" % [phase,i])
+	stage.preview_phase = -1
+	stage.night_clock = saved_night
+	stage.clock = saved_clock
+	stage._process(0.0)
+	if RunState.current_offer_ids!=before or RunState.cards_resolved!=count:
+		_fail("castle study changed the deal")
+		return
+	print("LIVE_CASTLE_PASS 13 positions, 5 phases, ",sample_size," frames per phase")
+
 # QA-only details. Render the actual skinned model in the existing hall,
 # with the same lights and pose. Do not advance the focus reel or change saves.
 func _details(stage: Node) -> void:
@@ -140,6 +171,7 @@ func _details(stage: Node) -> void:
 	var saved := cam.transform
 	var fov := cam.fov
 	stage.set_process(false)
+	await _study_castle(stage)
 	cam.position = Vector3(-0.66,3.57,2.70)
 	cam.look_at(Vector3(0.0,3.46,-2.19))
 	cam.fov = 32.5
@@ -179,6 +211,35 @@ func _details(stage: Node) -> void:
 	for layer in layers:
 		layer.show()
 
+func _click(window: Button) -> void:
+	var pt := window.get_global_rect().get_center()
+	for down: bool in [true,false]:
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.position = pt
+		click.global_position = pt
+		click.pressed = down
+		get_viewport().push_input(click,true)
+
+func _check_books() -> bool:
+	var before := RunState.current_offer_ids.duplicate()
+	for i: int in range(2):
+		var item: Button = table.squad_button if i==0 else table.archive_button
+		item.grab_focus()
+		await get_tree().create_timer(0.18).timeout
+		await _frame("shelf_"+str(i))
+		_click(item)
+		await get_tree().process_frame
+		if not table.has_table_modal() or not table.close_table_modal():
+			return false
+		for j: int in range(20):
+			await get_tree().process_frame
+			if table.can_open_table_modal() and item.has_focus():
+				break
+		if not table.can_open_table_modal() or not item.has_focus():
+			return false
+	return before==RunState.current_offer_ids
+
 # Exercise the real navigation controller on the restored QA deal.
 func _tap(code: Key) -> void:
 	for down: bool in [true,false]:
@@ -212,15 +273,7 @@ func _check_memory() -> bool:
 		await get_tree().process_frame
 	if not table.can_open_table_modal() or not window.has_focus():
 		return false
-	# Click inside the painted figure, away from the label.
-	var pt := window.get_global_rect().get_center()
-	for down: bool in [true,false]:
-		var click := InputEventMouseButton.new()
-		click.button_index = MOUSE_BUTTON_LEFT
-		click.position = pt
-		click.global_position = pt
-		click.pressed = down
-		get_viewport().push_input(click,true)
+	_click(window)
 	if not table.has_table_modal() or not is_instance_valid(memory.viewer):
 		return false
 	_tap(KEY_ESCAPE)
@@ -275,6 +328,9 @@ func _check() -> void:
 	if window.get_rect() != Rect2(1006,0,253,192) or window.get_child(0).self_modulate.a != 1.0:
 		_fail("memory fallback")
 		return
+	if table.squad_button.get_rect()!=Rect2(66,235,216,132) or table.archive_button.get_rect()!=Rect2(986,234,257,133):
+		_fail("shelf fallback")
+		return
 	await _frame("02_fallback")
 	_input(toggle)
 	if not enabled or RunState.current_offer_ids != ids:
@@ -318,6 +374,10 @@ func _check() -> void:
 		_fail("memory keys, pointer or focus return")
 		return
 	print("LIVE_MEMORY_PASS M, Escape, pointer, focus, F4")
+	if not await _check_books():
+		_fail("book pointer or focus return")
+		return
+	print("LIVE_SHELF_PASS squad and archive clicks")
 	table.get_node("Cards/GraveyardCard").pressed.emit()
 	if RunState.active_card_id != "bone_patrol" or not await _wait_scene("res://scenes/battle/battle.tscn"):
 		_fail("battle route")
