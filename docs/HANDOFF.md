@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Act II · QA only · 2026-12-16** [Paths V13](qa/arena_scale_pass/v13/README.md) improves contrast on Broken Signpost and Snare on Trail across all six samples. Native run 49778375882 passed. The forest marker remains visible with reduced contrast. Review its rim before adoption, then the chalk damage digits and signal scout in motion. The [other arena studies](https://github.com/zampolit73/Misdeal/blob/a16532dadf4945568e65e557dd1dcd17e8a8e0d4/docs/qa/arena_scale_pass/v12/series.md) retain their previous status.
+
 **Death Wager turn · 2026-12-16** [Archer handoff](qa/DEATH_WAGER_TURN.md) complete. Next inspect line / Staged at 60 Hz, seed 713 ticks 563 and 631. Preserve the pack / Staged contacts in 43, 997, 713 and 113 and the ten 30 Hz cases.
 
 **Travel 2.17 · 2026-12-16** Whispering Well offering complete. Replay seed 17127 with 50 gold using the linked fixtures. Protect the clear right-hand lane and 3.22 s ripple cue. Refund is preview-tested only. Next visual review can check the non-payment gift, whose vial still fades onto the stone. [Well comparison](qa/travel_road_v5/well_offering.md)

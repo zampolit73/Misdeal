@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II · QA branch only · 2026-12-16** Added [paired Godot views](docs/qa/arena_scale_pass/v13/README.md) of the fork and the forest clearing, including controls for the previous lighting proposals.
+
 **Death Wager turn · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_TURN.md), a Bone Thrall turns toward the Knight after an archer finishes the Ranger. The hit pose now reaches the Knight on the damage frame in ten recorded 30 Hz cases.
 
 **Travel 2.17 · 2026-12-16** At the Whispering Well the party steps aside, a tossed coin turns in the air, and the reward rises out of the water. Gold rescue lands the coin beside the Mage. [Well comparison](docs/qa/travel_road_v5/well_offering.md)

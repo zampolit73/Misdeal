@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act II · QA branch only · 2026-12-16** [Paths V13](qa/arena_scale_pass/v13/README.md) compares lighting on Broken Signpost and Snare on Trail with both the campaign and their V6 / V8 studies. The original campaign, actor scale and gameplay remain unchanged.
+
 **Death Wager turn · 2026-12-16** [Archer handoff](qa/DEATH_WAGER_TURN.md) verified in ten recorded fights and four additional headless cases at 30 Hz. The results and event streams match across 225 pairs.
 
 **Travel 2.17 · 2026-12-16** Paid Well visits now show the coin entering the water. The reward rises to the lip and the party stands clear. All eight Godot 4.7.2 recordings passed, with 15,533 checks across the two road suites. [Well comparison](qa/travel_road_v5/well_offering.md)
