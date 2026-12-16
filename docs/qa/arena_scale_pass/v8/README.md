@@ -17,3 +17,28 @@ Repaint reference 1 as one original Misdeal 16:9 full bleed tactical RPG landsca
 ### Pine Marks
 
 Repaint reference 1 as one original Misdeal 16:9 full bleed tactical RPG landscape background, no characters. Keep very faithful to its subject, its side-view camera perspective, horizon line and proportions. Use reference 2 (quay) ONLY for style of markmaking and dramatic yet natural directional light, rich deep shadows, crisp selective highlights and weathered materials. No water bodies, bridges, towns or boats. This is a remote late autumn northern forest. Rich pixel-painted gothic RPG art. Chiseled pixellated clusters following form, sparing hard broken edges like ref 2, carefully controlled midtones, graphic layering, precise silhouettes and breathing space, no noise or stippling, no blurry photo surfaces, no artificial glows. All the narrative details live in the upper 42 percent. Keep the entire width between y=43% and y=91% perfectly open, quiet broad continuous compacted dirt battlefield like image 1. Soft and low-contrast painted earth, dark warm umber in broad cloud shadow, sparse tiny stones, a few soft ochre leaves on the edges. No objects across it, no shafts of light or roads crossing this floor. Very thin dark border of soft bramble silhouette only on extreme bottom corners. No typography, no writing, no UI, no game pieces, no creatures, no people, no frame, no dividers, no magical objects. PINE MARKS. Tall, sweeping cathedral of Scots pines with reddish-brown trunks, patches of deep muted green needles. Wind has cleared the rain and a beautiful single slanted band of low amber morning sun from upper right cuts through far layers of cool blue green shadow, picks out bark ridges, pale exposed sapwood and highlights a winding narrow track as it vanishes into atmospheric blue mist in right-center distance. Keep path ending before the flat floor at y=42%. No yellow wash, retain a cool dark majority. Retain exact two distinctive story clues in ref 1 at the same scale. On one strong pine at x=17%, centered around y=29% place exactly THREE small parallel diagonal notches cut upwards through dark bark, warm pale ochre raw wood edges. On pine at x=88%, y=30% a small X-shaped nick in bark. Imperfect yet clear natural weathered cuts, shallow, no paint, no glow, no extra marks. Sparse tawny fern beds, broken gray stones and roots at the foot of the trees, avoid tiny clutter. The marked trees together frame the clearing in the upper portion of the frame. Ground is dark muted pine needle earth. Distinct morning freshness, open distance.
+
+## Simulation checks
+
+Run scripts/dev/act2_style_v8_trace.gd with Godot 4.7.2 headless, --fixed-fps 60 and an isolated XDG_DATA_HOME. For each fight rotate the three party members through the leader slot in formation 0 with seed 283. Compare elapsed time, wave, intermission, completion, snare state and time, and each actor's team, role, position, HP and survival up to the result. In the grain fights restore the old background for the first pass and let production load V7 for the second. The forest fights use production first and V8 second.
+
+| Encounter | Knight | Ranger | Mage |
+|---|---:|---:|---:|
+| Snare on Trail | 375 | 359 | 338 |
+| Pine Marks | 391 | 620 | 363 |
+| Sack under Canvas | 377 | 383 | 363 |
+| Sealed Granary | 600 | 804 | 603 |
+
+All 5,576 samples matched in 12 pairs (24 fights). Two local runs produced identical logs. Other plans and formations were outside this check.
+
+## Production context
+
+[Main 7db41031](https://github.com/zampolit73/Misdeal/commit/7db41031a7912f8ecc3d0edd7cbbd4cbefa62191) includes the approved grain backgrounds. [Development inventory](https://github.com/zampolit73/Misdeal/actions/runs/49755964924) passed 927/927 with 8 warnings. The separate release gate still lists 10 earlier issues covering legacy audio, dependencies, the baseline inventory and release evidence. No distribution build.
+
+## Native captures
+
+[Forest review](https://github.com/zampolit73/Misdeal/actions/runs/49756133610) at 7b519d21 passed on retry with the same files. The first runner aborted during import with a double free while processing act1_formation_pairs.csv. The successful [artifact 16978079349](https://github.com/zampolit73/Misdeal/actions/runs/49756133610/artifacts/16978079349) has ZIP SHA-256 ef71b9409f8eca83e572204e812e12b1f67775c4c53775cedf0880ff373a8e29. All [18 PNG hashes](frames.sha256) verified. The six diagnostic layers and the replay log matched local output byte for byte. Inventory 929/929 with eight legacy warnings and zero errors.
+
+The live snare was armed and unused at 1.283 s at (665, 507) in the 1280 × 720 frame. The orange edge reads clearly next to the Mage. It is separate from the static detail at far left. On Pine Marks both bark marks are visible and the upper HUD darkens the sunbeam. At 2.317 s the crossbowmen's dark boots have less separation from the forest floor than their helmets and shoulders. Review the central crop before adopting. No actor placement or HUD changes proposed.
+
+[Both native arena motion jobs](https://github.com/zampolit73/Misdeal/actions/runs/49755964907) passed on 7db41031. The broader [main smoke run](https://github.com/zampolit73/Misdeal/actions/runs/49755964938) passed GUT and was cancelled at D417 as main advanced. The three modified arena scripts were unchanged at 078016b2. Keep V8 on this branch for review. If approved, use only its two plates and update the deck, preview and smoke paths on current main. Leave the independent V6, quay and number studies untouched.

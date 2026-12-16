@@ -1,6 +1,6 @@
 # Misdeal — next session
 
-**QA only · 2026-12-16** [Forest V8](qa/arena_scale_pass/v8/README.md) compares the trail and pines in matched encounters. Keep both proposals separate from the approved grain backgrounds.
+**QA only · 2026-12-16** [Forest V8](qa/arena_scale_pass/v8/README.md) compares the trail and pines in matched encounters. All 12 replay pairs and 18 capture hashes matched. Check the crossbowmen’s boots against the ground before adopting. The two V7 grain scenes are already live.
 
 **Act II · 2026-12-16** [Sack under Canvas and Sealed Granary](qa/arena_scale_pass/grain_v7.md) adopted. Continue with Snare on Trail and Pine Marks in qa/act2-style-forest-v8, checking the live snare indicator. V6 and Theatre V4 remain separate.
 
