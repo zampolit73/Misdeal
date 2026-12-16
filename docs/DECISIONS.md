@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Death Wager contact · 2026-12-16** For [Death Wager](qa/DEATH_WAGER_CONTACT.md), reserve a short path between the wounded Ranger and a nearby Knight during the first Thrall’s recovery. Preserve the speed cap and the real target. Measure the contact pose on positive damage and keep an independent visibility check.
+
 **Death Wager Ranger · 2026-12-16** In [Death Wager](qa/DEATH_WAGER_RANGER.md) let the Ranger yield in draw space after melee movement. Use one bounded lateral step, with a slower return. Preserve the melee routes and the Ranger’s actual combat position.
 
 **Act II · 2026-12-16** Adopt the two approved V7 backgrounds for [Sack under Canvas and Sealed Granary](qa/arena_scale_pass/grain_v7.md). Keep the original images available as controls. Quay framing and combat number fade remain isolated studies.

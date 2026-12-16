@@ -83,6 +83,9 @@ func _contact(actor: BattleUnit, target: BattleUnit, amount: float) -> void:
 	if amount <= 0.0 or not attacks.has(actor):
 		return
 	var direct: bool = attacks[actor].target == target
+	if direct and actor.visual_role == "bone_thrall" and target.visual_role == "ranger" \
+			and target.alive and target.hp <= amount and battle.encounter.encounter_id == "death_wager":
+		attacks[actor].pressed_ranger = true
 	if impact_enabled and actor.team == 0 and target.team == 1:
 		_react(actor, target, amount, direct)
 		if actor != caster: return
@@ -342,8 +345,11 @@ func _guide_front(living: Array[BattleUnit], dt: float) -> void:
 	var guard: BattleUnit
 	var jack: BattleUnit
 	var ranger: BattleUnit
+	var knight: BattleUnit
 	for actor in living:
 		goals[actor] = display_point(actor)
+		if actor.visual_role == "knight":
+			knight = actor
 		if actor.visual_role == "ranger":
 			ranger = actor
 		if actor.visual_role == "jack":
@@ -356,6 +362,7 @@ func _guide_front(living: Array[BattleUnit], dt: float) -> void:
 		for actor in front:
 			if actor != guard:
 				_space_pair(guard, actor, goals, Vector2(76, 94))
+	_relay_steps(front, knight, goals)
 	# Ease into the initial formation before allowing full closing speed.
 	var speed := lerpf(420.0, 840.0, smoothstep(0.0, 0.24, last_time))
 	for actor in front:
@@ -380,6 +387,46 @@ func _guide_front(living: Array[BattleUnit], dt: float) -> void:
 
 	if ranger != null:
 		_yield_to_front(ranger, front, dt)
+
+# Two Thralls can finish their swings on opposite sides of the same
+# Ranger. As the first recovers, leave the second a route between the
+# Ranger and a nearby Knight. Only the last hit owns the contact pose.
+func _relay_steps(front: Array[BattleUnit], knight: BattleUnit, goals: Dictionary) -> void:
+	if knight == null: return
+	var first: BattleUnit
+	var second: BattleUnit
+	for actor in front:
+		if not routes.has(actor): continue
+		if attacks.has(actor) and attacks[actor].has("pressed_ranger") and last_time - attacks[actor].at < 0.42:
+			first = actor
+		else:
+			second = actor
+	if first == null or second == null: return
+	var age: float = last_time - attacks[first].at
+	var rear: BattleUnit = attacks[first].target
+	if age < 0.045 or not is_instance_valid(rear): return
+	if second.position.distance_to(knight.position) > second.attack_range + knight.body_radius: return
+	var anchor: Vector2 = goals[knight]
+	var contact_age: float = INF
+	if second.target != rear and (rear.alive or second.target != knight): return
+	if attacks.has(second) and attacks[second].target == knight and attacks[second].at >= attacks[first].at:
+		contact_age = last_time - attacks[second].at
+	if contact_age >= 0.24 and second.attack_cooldown > 0.18: return
+	var ranger_foot := display_point(rear)
+	if ranger_foot.y - anchor.y < 76.0 or absf(ranger_foot.x - anchor.x) > 64.0: return
+	# Only use the open right shoulder. Preserve a crossing or back-facing approach.
+	if second.position.x <= knight.position.x + 0.5 or anchor.x > 1110.0: return
+	if ranger_foot.x > 1153.0: return
+	var near := anchor + Vector2(60.0, -5.0)
+	if rear.alive:
+		near = ranger_foot + Vector2(45.0, -68.0)
+	var weight := 1.0 - smoothstep(0.265, 0.42, age)
+	if contact_age < 0.24:
+		weight *= 1.0 - smoothstep(0.07, 0.24, contact_age)
+	if Vector2(routes[first]).y < 0.0:
+		var outside := Vector2(anchor.x + 88.0, maxf(249.0, anchor.y - 54.0))
+		goals[first] = Vector2(goals[first]).lerp(outside, weight)
+	goals[second] = Vector2(goals[second]).lerp(near, weight)
 
 # At the back of the party the Ranger can yield one short step before
 # the shield or a passing thrall covers the bow. Release more slowly.

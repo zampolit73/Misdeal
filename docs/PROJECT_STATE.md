@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Death Wager contact · 2026-12-16** [Death Wager](qa/DEATH_WAGER_CONTACT.md) now stages the handoff from the Ranger to the Knight on the open right side. The seed 997 strike shows contact on tick 625. Combat traces matched in 138 paired replays. The simultaneous finish in seed 43 remains open.
+
 **Travel 2.16 · 2026-12-16** The lost_purse close-up now shows a continuous reach, contact and withdrawal for all three pickups using the original grip art. Refusal remains still. Godot 4.7.2 passed 15,264 checks and seven campaign captures. [Purse comparison](qa/travel_road_v5/purse_reach.md)
 
 **Death Wager Ranger · 2026-12-16** In [Death Wager](qa/DEATH_WAGER_RANGER.md) the Ranger now takes a short step back during close passes. Across 90 native pairs and 30 extra headless pairs, ticks with half the Ranger hidden fell from 14 to zero. All paired combat traces matched.
