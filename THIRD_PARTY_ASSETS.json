@@ -3941,6 +3941,22 @@
       "files": {
         "docs/qa/arena_scale_pass/v15/broken_signpost.webp": "2e9d0a5e8fb7a1426f85c09291dad6ba351125b06c438ca32f183b2a14f8c4c4"
       }
+    },
+    {
+      "id": "act2-marks-v17-qa",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "192f8618377e2071b2218bbee9e185b6cbaa2a33",
+      "obtained_on": "2026-12-16",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Byte-identical Pine Marks QA copy from the V8 forest art branch. No new external inputs.",
+      "evidence": "docs/qa/arena_scale_pass/v17/README.md",
+      "files": {
+        "docs/qa/arena_scale_pass/v17/pine_marks.webp": "025d0789dec6b5fd919bf271affb45b3c013382cd512fdd0979df9815c960e6c"
+      }
     }
   ],
   "release": {

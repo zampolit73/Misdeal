@@ -111,7 +111,7 @@ func _ready() -> void:
 			picture.size = Vector2(279, 105)
 		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		picture.texture = preload("res://scripts/dev/act2_living_paths_v15.gd").plate(ids[i]) if review_batch == 11 else load(PILOT.PILOT_PLATES[ids[i]]) as Texture2D
+		picture.texture = _paths_script().call("plate",ids[i]) if review_batch == 11 else load(PILOT.PILOT_PLATES[ids[i]]) as Texture2D
 		picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		panel.add_child(picture)
 		var title := _label(("XIII · %s" % card.title) if boss_review else ("%d · %s" % [card.number, card.title]), 21)
