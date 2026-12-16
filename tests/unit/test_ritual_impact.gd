@@ -3,6 +3,7 @@ const STAGE := preload("res://scripts/battle/bone_ritual_stage.gd")
 
 class Clock extends Control:
 	var combat_elapsed := 0.0
+	var encounter := {"encounter_id": "death_wager"}
 
 var stage: STAGE
 var source: BattleUnit
@@ -77,6 +78,22 @@ func test_fatal_hit_leaves_the_authored_fall_in_control() -> void:
 	assert_true(stage.responses[enemy].fatal)
 	assert_eq(_sample(0.4, [enemy]), 0.0)
 	assert_true(stage.responses.is_empty())
+
+
+func test_wager_guard_and_thrall_have_room_without_moving_combat_positions() -> void:
+	stage.attacks.clear()
+	source.team = 1
+	source.visual_role = "crypt_guard"
+	source.position = Vector2(663, 363)
+	enemy.position = Vector2(617, 363)
+	stage.routes[enemy] = Vector2.ZERO
+	stage.last_time = 2.0
+	for frame in 12:
+		stage._advance([source, enemy], 1.0 / 60.0)
+	var gap := stage.display_point(source) - stage.display_point(enemy)
+	assert_between(gap.x, 79.0, 82.0)
+	assert_eq(source.position, Vector2(663, 363))
+	assert_eq(enemy.position, Vector2(617, 363))
 
 
 func test_wager_guard_keeps_the_last_side_of_jack_and_knight_during_a_close_pass() -> void:
