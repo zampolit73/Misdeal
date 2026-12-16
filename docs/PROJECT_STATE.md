@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.24 · 2026-12-16** [Wager and printed headings](qa/travel_road_v5/held_wager.md). The Wizard names the held card in the wager before the player answers. The answer retains its normal memory. Three printed Act I titles now wrap between words. Card choices, prices, combat and the save format are unchanged.
+
 **Travel 2.23 · 2026-12-16** [Returning a held Altar](qa/travel_road_v5/held_altar.md). In a natural Knight campaign the Well saved the Mage, then the Altar returned after mandatory combat. The Wizard now acknowledges the protected card and the adjacent replacement together. The deck, timing, save schema and battle rules are unchanged.
 
 **QA import · 2026-12-16** [CSV isolation](qa/REPORT_IMPORT.md). Three clean Godot 4.7.2 imports of the 24 exposed reports crashed in isolation. Three runs with Keep File passed and produced zero translations. Smart QA checks the tracked import settings and runs Godot for report changes.

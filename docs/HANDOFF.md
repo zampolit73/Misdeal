@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.24 · 2026-12-16** [Matched replays](qa/travel_road_v5/held_wager.md) cover the Well returning during a wager on III and the Altar returning beside Firing Square on X. The diagnostic snapshots live only on the QA branch. Next inspect a natural return with a Wizard mark on the held card versus its neighbour. Check that the mark, reward preview, focus and one-shot line agree after Continue. Reproduce a problem before editing.
+
 **Travel 2.23 · 2026-12-16** [Natural Altar return](qa/travel_road_v5/held_altar.md). Seeds 32312 and 31865 reproduced the one-deal-late return line. Use the archived X checkpoint to compare the same swap and reload. Other routes vary. Next check the distinct case of a wager concurrent with the return. A refusal or acceptance can replace pending memories. Preserve the reward, defiance, debt, promised card and existing input priorities. Do not assume that a wager and a swap happen together.
 
 **QA import · 2026-12-16** [CSV import fix](qa/REPORT_IMPORT.md) for the 4.7.2 crash on 1be0878. Keep report tables out of the translation importer. Travel 2.22 remains the gameplay checkpoint.

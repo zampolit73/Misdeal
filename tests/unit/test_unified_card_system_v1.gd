@@ -433,6 +433,16 @@ func test_ds3_table_faces_use_stock_without_replacing_live_art() -> void:
 		assert_not_null(rule.texture)
 		var heading := button.get_node("Title") as Label
 		var regular := heading.get_theme_font("font")
+		for id in ["funeral_procession", "chained_prisoner", "firing_square"]:
+			var title: String = RunState.get_card(id).title
+			heading.text = title
+			ds3.fit_table_copy(heading, 22, 15, 2)
+			assert_eq(heading.text, title)
+			assert_eq(heading.get_line_count(), 2, id)
+			assert_eq(heading.get_visible_line_count(), 2, id)
+			var space := title.find(" ")
+			assert_eq(heading.get_character_bounds(0).position.y, heading.get_character_bounds(space - 1).position.y, id)
+			assert_eq(heading.get_character_bounds(space + 1).position.y, heading.get_character_bounds(title.length() - 1).position.y, id)
 		heading.text = "Последнее предложение Гарта"
 		ds3.fit_table_copy(heading, 18, 15, 2)
 		assert_true(heading.get_line_count() <= 2, "Gart lines=%s size=%s point=%s" % [heading.get_line_count(), heading.size, heading.get_theme_font_size("font_size")])
