@@ -30,6 +30,14 @@ func build() -> void:
 	_keep(Vector3(13.49,1.45,-21.50),0.557,true)
 	_keep(Vector3(12.66,1.16,-21.12),0.336,true)
 	_keep(Vector3(14.36,0.68,-21.67),0.409,true)
+	# Lower walls break up the negative space between the bridge and the keep.
+	for side: float in [-1,1]:
+		for i: int in range(7):
+			var centre := Vector3(side*(9.02+0.82*i),-1.61+0.19*sin(i*5.41),-18.6)
+			block(centre,Vector3(0.84,2.03,0.39),WALL,0.86)
+			for x: float in [-0.30,0,0.30]:
+				block(centre+Vector3(x,1.02,0),Vector3(0.161,0.22,0.29),WALL,0.91)
+				_window(centre+Vector3(x,0.63,0.218),0.071,0.14)
 	_viaduct()
 	_patrol()
 	_birds()
@@ -44,7 +52,7 @@ func build() -> void:
 			face(p-w-drop,p+w-drop,p+w+h,p-w+h,BLAZE,float(i))
 		for i: int in range(83):
 			var p := Vector3(side*(5.26+2.23*_seed(i*3)),0.38+4.11*_seed(i*3+1),-5.10-1.14*_seed(i*3+2))
-			var r := 0.007+0.011*_seed(i+810)
+			var r := 0.006+0.009*_seed(i+810)
 			if i<30:
 				p.z+=0.87
 				p.x*=0.90
@@ -61,8 +69,8 @@ func _seed(i: int) -> float:
 	return fposmod(sin(i*144.72+0.17)*321.41,1.0)
 
 func _window(p: Vector3,w: float,h: float) -> void:
-	var x := Vector3.RIGHT*w*0.5
-	var y := Vector3.UP*h
+	var x := Vector3.RIGHT*w*0.651
+	var y := Vector3.UP*h*1.28
 	face(p-x,p+x,p+x+y,p-x+y,PANE,0.3+0.7*_seed(roundi(130*p.x+9*p.z+19*p.y)))
 
 func _keep(p: Vector3,r: float,spire: bool) -> void:
@@ -73,8 +81,15 @@ func _keep(p: Vector3,r: float,spire: bool) -> void:
 		var x := (j-1)*r*0.48
 		_window(p+Vector3(x,-0.72,sqrt(r*r-x*x)+0.015),r*0.134,r*0.35)
 		if j!=1: _window(p+Vector3(x,-1.55,r*0.90),r*0.10,r*0.29)
+	# Cornice, corbels and an inset string course below the window line.
+	shaft(p-Vector3.UP*0.902,r*1.04,r*1.026,0.048,WALL,1.6)
+	for k: int in range(9):
+		var brace := Vector3.BACK.rotated(Vector3.UP,TAU*k/9)
+		shaft(p+brace*r*1.035-Vector3.UP*0.36,r*0.08,r*0.158,0.24,WALL,1.3,5)
 	if spire:
-		shaft(p,r*1.27,0.006,r*2.93,SLATE,1.0,10)
+		shaft(p,r*1.27,0.006,r*2.93,SLATE,1.0,12)
+		shaft(p+Vector3.UP*0.037,r*1.29,r*1.104,r*0.21,SLATE,1.8,12)
+		shaft(p+Vector3.UP*r*1.58,r*0.641,r*0.53,r*0.094,SLATE,1.741,12)
 		shaft(p+Vector3.UP*r*2.46,0.029,0.01,0.53,WALL)
 	else:
 		for j: int in range(11):
@@ -95,7 +110,10 @@ func _viaduct() -> void:
 		block(Vector3(x-0.58,y-2.02,-17.22),Vector3(0.19,2.63,0.35),BRIDGE)
 		var middle := Vector3(x,y,-17.11)
 		var half_span := Vector3(0.581,0.093,0)
-		rod(middle-half_span,middle+half_span,0.046,BRIDGE,1.7)
+		rod(middle-half_span,middle+half_span,0.044,BRIDGE,2.12)
+		rod(middle-half_span-Vector3.UP*0.099,middle+half_span-Vector3.UP*0.099,0.027,BRIDGE,1.65)
+		for u: float in [-0.8,-0.4,0.0,0.4,0.8]:
+			block(middle+half_span*u+Vector3(0,0.059,-0.136),Vector3(0.12,0.19,0.12),BRIDGE,0.84)
 		if i%2==0:
 			shaft(middle,0.049,0.028,0.18,BRIDGE)
 			shaft(middle+Vector3.UP*0.18,0.038,0.018,0.093,BEACON)
@@ -173,7 +191,7 @@ void vertex(){
 		float wing=sin(age*11.8+seed*0.85);
 		float lift=smoothstep(0.08,0.38,abs(VERTEX.x));
 		VERTEX.y+=lift*(0.23*wing-0.129);
-		VERTEX+=vec3(-13.51+age*1.65,3.43-0.26*seed+0.18*sin(age*1.93+seed),-15.40+seed*0.44);
+		VERTEX+=vec3(-13.51+age*1.65,3.23-0.23*seed+0.18*sin(age*1.93+seed),-15.40+seed*0.44);
 		if(age<0.0||age>4.5) visible_part=0.0;
 	}else if(mat>9.5&&mat<11.5){
 		bool ash=mat<10.5;
@@ -184,6 +202,9 @@ void vertex(){
 		visible_part=smoothstep(0.0,0.13,cycle)*(1.0-smoothstep(0.84,1.0,cycle));
 		if(ash&&(night<2.5||seed>33.0+19.0*(night-3.0)*3.0)) visible_part=0.0;
 	}
+	// A small correction for the steep seated camera keeps tall masonry
+	// upright, while the bridge and the patrol stay on the same plane.
+	if(mat>0.5&&mat<3.5) VERTEX.x-=sign(VERTEX.x)*0.103*VERTEX.y;
 	p=VERTEX;
 	n=NORMAL;
 }
@@ -194,27 +215,56 @@ void fragment(){
 	if(visible_part<0.08) discard;
 	float red=smoothstep(1.7,4.4,night);
 	float fog_amount=smoothstep(0.0,1.52,night);
-	float distant=smoothstep(12.0,29.0,-p.z);
+	float distant=smoothstep(11.8,26.3,-p.z);
 	float drift=t*(0.066+0.021*night);
 	float fog=cloud(p.xy*vec2(0.58,1.9)+vec2(-drift*1.6,0.018*t));
 	float low=1.0-smoothstep(-1.97,1.76+fog_amount*1.82,p.y-0.179*(p.z+22.0)-fog*0.72);
-	vec3 haze=mix(vec3(0.096,0.183,0.305),vec3(0.501,0.117,0.061),red);
+	vec3 haze=mix(vec3(0.118,0.232,0.382),vec3(0.52,0.128,0.064),red);
+	float cinder=smoothstep(1.72,3.36,night);
+	float ground=1.0-smoothstep(-1.3,3.90,p.y);
+	float mist=cloud(vec2(p.x*0.43-t*0.071,p.y*2.91-p.z*0.19))*0.71+0.26;
 	float glow=0.9+0.10*sin(t*4.5+p.x*3.7)+0.062*cos(t*7.0+p.y*4.4);
 	vec3 col=vec3(0.0);
 	if(mat<0.5){
-		float vapor=cloud(p.xy*vec2(0.29,0.74)-vec2(drift,0));
-		float sky=1.0-smoothstep(-3.81,6.8,p.y);
-		float spread=0.52+0.68*vapor+0.15*fog;
-		col=vec3(0.019,0.033,0.067)+vec3(0.14,0.25,0.42)*spread*sky;
-		col+=vec3(0.026,0.058,0.108)*vapor;
-		col=mix(col,vec3(0.15,0.033,0.058)+vec3(0.85,0.167,0.051)*spread*sky*glow,red);
+		// A waning disc, veiled by the same cloud bank that crosses the west keep.
+		vec2 lunar=p.xy-vec2(-17.24,2.93);
+		float d=length(lunar);
+		float corona=exp(-d*d*0.36);
+		float vapor=cloud(p.xy*vec2(0.347,0.785)-vec2(drift*0.87,0));
+		float sky=1.0-smoothstep(-4.51,6.73,p.y);
+		float spread=0.64+0.48*vapor+0.21*fog;
+		col=vec3(0.014,0.028,0.062)+vec3(0.141,0.266,0.438)*spread*sky;
+		col+=vec3(0.032,0.061,0.136)*vapor;
+		float disk=1.0-smoothstep(0.478,0.529,d);
+		float umbra=smoothstep(0.46,0.523,length(lunar-vec2(0.211,0.148)));
+		float cover=cloud(p.xy*vec2(0.94,2.67)-vec2(0.132*t,0.007*t));
+		float veil=1.0-smoothstep(0.37,0.75,cover)*0.88;
+		col+=vec3(0.249,0.361,0.471)*corona*(0.31+0.35*vapor+0.12*veil);
+		col+=vec3(0.59,0.618,0.651)*disk*(0.06+0.85*umbra)*veil;
+		col+=vec3(0.031,0.055,0.085)*smoothstep(0.34,0.73,cover)*corona;
+		vec3 inferno=vec3(0.075,0.026,0.063)+vec3(0.68,0.169,0.043)*spread*sky*(0.56+0.44*glow);
+		inferno+=vec3(0.24,0.072,0.04)*fog*ground;
+		inferno+=vec3(0.52,0.129,0.052)*disk*umbra*veil*(1.0-red);
+		col=mix(col,inferno,red);
 	}else if(mat<4.5){
 		float light_side=abs(dot(normalize(n),vec3(-0.87,0.13,0.47)));
 		float stone=0.72+0.21*noise_at(p.xy*6.0)+0.14*hash(floor(p.xy*14.0));
-		col=vec3(0.019,0.041,0.078)*(0.59+0.67*light_side)*stone*seed;
-		if(mat>1.5&&mat<2.5) col*=0.57;
+		float rim=pow(1.0-abs(dot(normalize(n),normalize(vec3(0,3.99,7.85)-p))),2.4);
+		col=vec3(0.029,0.063,0.111)*(0.48+0.79*light_side)*stone*seed;
+		col+=mix(vec3(0.056,0.093,0.136),vec3(0.24,0.052,0.013),red)*rim*light_side;
+		float lamp=mod(t+3.85,30.0)/14.6;
+		float direction=south?1.0:-1.0;
+		float watch_x=10.69+direction*((lamp-0.50)*5.46+0.158);
+		if(mat>3.5&&lamp<=1.0&&night<3.5){
+			vec2 torch_delta=vec2((p.x-watch_x)*2.93,(p.y+0.67-0.16*(p.x-9.0))*4.21);
+			col+=vec3(0.47,0.159,0.019)*glow*exp(-dot(torch_delta,torch_delta));
+		}
+		if(mat>1.5&&mat<2.5) {
+			float seam=smoothstep(0.83,0.97,fract(p.y*6.17));
+			col*=0.69+0.19*seam+0.09*light_side;
+		}
 		col+=vec3(0.16,0.048,0.021)*red*light_side;
-		col=mix(col,haze,distant*0.34);
+		col=mix(col,haze,distant*(0.33+0.39*mist));
 		if(mat<1.5){
 			float trim=step(0.96,fract(p.y*1.94));
 			col+=vec3(0.017,0.021,0.029)*trim*light_side;
@@ -224,15 +274,22 @@ void fragment(){
 			float burn=smoothstep(0.06,0.12,fract(phase))*(1.0-smoothstep(0.68,0.74,fract(phase)));
 			if(seed>0.86) burn=1.0;
 			if(silent && p.x<0.0 && p.z > -16.0) burn=0.0;
-			col+=vec3(0.976,0.365,0.071)*burn*glow*seed;
+			vec2 pane=abs(UV-0.5)*2.0;
+			float arch=1.0-smoothstep(0.68,1.05,length(vec2(pane.x,max(0.0,0.63-UV.y*2.0))));
+			float slit=(1.0-smoothstep(0.63,1.0,pane.y))*arch;
+			col+=vec3(1.05,0.459,0.089)*burn*glow*seed*slit;
+			col+=vec3(0.086,0.034,0.005)*burn*exp(-dot(pane,pane));
 		}
-		float density=low*(0.21+fog_amount*0.84)*(0.18+fog*0.91);
+		float density=low*(0.32+fog_amount*0.77)*(0.15+fog*0.69);
+		density+=0.19*mist*ground;
+		if(mat>2.5&&mat<3.5)density*=0.33;
 		// The smoke catches the first small fires, well before the whole sky turns red.
 		float onset=step(1.5,night)*(1.0-smoothstep(2.0,3.0,night));
 		vec2 ember=vec2((abs(p.x)-0.49*(7.85-p.z))*0.79,(p.y+0.86)*1.14);
 		col+=onset*vec3(0.41,0.088,0.008)*exp(-dot(ember,ember))*glow;
 		if(mat>3.5) density*=0.19;
-		col=mix(col,haze*1.23,density);
+		col=mix(col,haze*1.15,clamp(density,0.0,0.86));
+		col+=vec3(0.21,0.07,0.009)*cinder*ground*mist;
 	}else if(mat<6.5){
 		col=vec3(0.014,0.012,0.021)*(1.0+0.59*abs(n.z))+vec3(0.23,0.068,0.021)*smoothstep(0.16,0.40,p.y-0.16*(p.x-9.0)+0.67)*abs(n.x);
 	}else if(mat<7.5){
@@ -240,8 +297,8 @@ void fragment(){
 		if(seed>1.5){
 			vec2 d=(UV-0.5)*2.0;
 			float fire=exp(-4.63*dot(d,d))*glow;
-			if(fire<0.13) discard;
-			col=haze*0.36+vec3(1.1,0.47,0.063)*fire;
+			if(fire<0.20) discard;
+			col=vec3(1.16,0.498,0.093)*fire+vec3(0.41,0.54,0.153)*smoothstep(0.76,0.94,fire);
 		}
 	}else if(mat<8.5){
 		col=vec3(0.014,0.019,0.032);
@@ -249,13 +306,15 @@ void fragment(){
 		if(night<1.5 || (night<2.5 && abs(seed-1.0)>0.1 && abs(seed-3.0)>0.1)) discard;
 		float altitude=1.0-UV.y*1.42;
 		float h=altitude/(0.365+0.19*(night-2.0));
-		float dist=abs((UV.x-0.5)*2.0+0.132*sin(8.1*h-t*3.1+seed));
-		float smoke=cloud(vec2(p.x*6.3,h*3.7-1.22*t));
-		float flame=smoke*1.23-0.92*max(0.0,h)-0.77*dist+0.046*sin(27.0*p.x);
-		if(dist>0.96||flame<0.072) discard;
-		col=mix(haze*0.42,vec3(0.80,0.151,0.017),smoothstep(0.082,0.42,flame));
-		col+=vec3(0.16,0.68,0.26)*smoothstep(0.39,0.93,flame);
-		col=mix(haze*0.55,col,smoothstep(-0.17,0.034,altitude));
+		float dist=abs((UV.x-0.5)*2.0+0.145*sin(7.1*h-t*2.64+seed));
+		float smoke=cloud(vec2(p.x*4.91,h*3.2-1.07*t));
+		float soft=cloud(vec2(p.x*2.51,h*1.84-0.53*t));
+		float flame=smoke*0.84+soft*0.39-0.99*max(0.0,h)-0.73*dist;
+		if(dist>0.94||flame<0.104) discard;
+		vec3 smoke_light=mix(vec3(0.19,0.166,0.196),vec3(0.55,0.146,0.057),cinder);
+		col=mix(smoke_light,vec3(0.981,0.251,0.039),smoothstep(0.09,0.45,flame));
+		col+=vec3(0.15,0.55,0.17)*smoothstep(0.41,0.80,flame);
+		col=mix(smoke_light*0.71,col,smoothstep(-0.176,0.055,altitude));
 	}else if(mat<11.5){
 		if(mat>10.5){
 			float beam=1.0-smoothstep(0.18,0.73,abs(abs(p.x)-4.58-p.y*0.49));

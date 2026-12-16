@@ -8,8 +8,10 @@ const PILE_YAW := 0.10
 const PILE_SCALE := 0.745
 const TRAY := Vector2(0.904,1.324)
 const LEATHER_Y := 1.086
-const BACK_Y := 0.247
-const SHEETS := 18
+const LINING := 0.063
+var _stacks: Array[MeshInstance3D] = []
+var _covers: Array[Node3D] = []
+var shown := Vector2i(-1,-1)
 var _tool := SurfaceTool.new()
 var _finish := ShaderMaterial.new()
 
@@ -105,26 +107,63 @@ func lectern(parent: Node3D, side: float) -> void:
 		_pin(desk,Vector3(sign_x*0.674,0.003,-0.892),0.029)
 	_attach(parent,"SquadLectern" if west else "ArchiveLectern",Vector3(side*(4.72 if west else 4.61),0,-1.10),-side*(0.71 if west else 0.80))
 
-func pile(parent: Node3D, side: float) -> MeshInstance3D:
+func pile(parent: Node3D, side: float) -> Node3D:
 	_tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var flat := Transform3D.IDENTITY
 	# A shallow rebate and four pins replace the projecting square gold slab.
 	_plate(flat,0.0,TRAY,0.036,0.066,0.014,Finish.HORN)
 	_plate(flat,0.036,TRAY-Vector2.ONE*0.018,0.019,0.056,0.008,Finish.BRASS,0.82)
-	_plate(flat,0.055,TRAY-Vector2.ONE*0.046,0.012,0.047,0.005,Finish.HORN)
+	_plate(flat,0.055,TRAY-Vector2.ONE*0.046,LINING-0.055,0.047,0.004,Finish.VELVET)
+	# A low, open brass rail leaves both ends clear for drawing a card.
 	for x: float in [-1.0,1.0]:
 		for z: float in [-1.0,1.0]:
-			_pin(flat,Vector3(x*0.398,0.067,z*0.607),0.019)
-	# Fixed visual height, like the original presentation. Live counts stay in Table.
-	var h := (BACK_Y-0.069)/SHEETS
-	for i: int in range(SHEETS):
-		var phase := i+side*0.43
-		var sheet := Transform3D(Basis(Vector3.UP,sin(phase*1.81)*0.011),Vector3(sin(phase)*0.006,0,cos(phase*1.61)*0.008))
-		if i == SHEETS-1:
-			sheet = flat
-		var stock := Finish.EDGE if i%5 == 1 or i == SHEETS-1 else Finish.PAPER
-		_plate(sheet,0.067+i*h,Vector2(1.03,1.57)*PILE_SCALE,h+0.0003,0.029,0.0028,stock,0.70+0.24*sin(phase*1.94))
-	return _attach(parent,"DrawPile" if side < 0 else "DiscardPile",Vector3(side*PILE_X,LEATHER_Y,PILE_Z),-side*PILE_YAW)
+			var foot := flat.translated(Vector3(x*0.414,LINING,z*0.515))
+			_plate(foot,0.0,Vector2(0.051,0.268),0.045,0.017,0.009,Finish.BRASS,0.92)
+			_plate(foot.translated(Vector3(-x*0.06,0,z*0.107)),0.0,Vector2(0.134,0.045),0.045,0.014,0.009,Finish.BRASS)
+			_pin(foot,Vector3(-x*0.007,0.045,z*0.096),0.020)
+	var tray := _attach(parent,"DrawPile" if side < 0 else "DiscardPile",Vector3(side*PILE_X,LEATHER_Y,PILE_Z),-side*PILE_YAW)
+	var stack := MeshInstance3D.new()
+	stack.name = "Leaves"
+	stack.material_override = _finish
+	tray.add_child(stack)
+	_stacks.append(stack)
+	var back := Node3D.new()
+	back.name = "UpperCard"
+	stack.add_child(back)
+	_covers.append(back)
+	back.rotation.x = -PI/2.0
+	back.scale = Vector3.ONE*PILE_SCALE
+	return back
+
+# Keep the two trays and their fittings. Only rebuild paper when Table
+# publishes a new count. No duplicate offer, hold or rejection rules here.
+func display(draw: int,discard: int) -> void:
+	var counts := Vector2i(maxi(draw,0),maxi(discard,0))
+	for i: int in range(2):
+		if counts[i] == shown[i]:
+			continue
+		shown[i] = counts[i]
+		var stack := _stacks[i]
+		stack.visible = counts[i]>0
+		if not stack.visible:
+			stack.mesh = null
+			continue
+		_tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var limit := mini(counts[i],64)
+		var height := LINING
+		for leaf: int in range(limit):
+			var phase := leaf+0.43*i
+			var layer := Transform3D(Basis(Vector3.UP,sin(phase*1.81)*0.012),Vector3(sin(phase)*0.005,0,cos(phase*1.61)*0.006))
+			var top := leaf==limit-1
+			if top:
+				layer = Transform3D.IDENTITY
+			var h := 0.011 if leaf<6 else 0.00375
+			var stock := Finish.EDGE if leaf%6==3 or top else Finish.PAPER
+			_plate(layer,height,Vector2(1.03,1.57)*PILE_SCALE,h,0.030,h*0.23,stock,0.84+0.19*sin(phase*1.94))
+			height += h
+		stack.mesh = _tool.commit()
+		_tool.clear()
+		_covers[i].position.y = height+0.0018
 
 const FINISH_SHADER := """
 shader_type spatial;
@@ -164,8 +203,20 @@ void fragment(){
 		color=mix(vec3(0.31,0.13,0.055),vec3(0.84,0.53,0.23),0.17+0.56*wear+0.19*pits);
 		color+=vec3(0.28,0.17,0.085)*pow(lit,5.0);
 	}else if(finish.x<2.5){
-		float shade=smoothstep(0.44,0.69,abs(local_p.x));
-		color=vec3(0.235,0.032,0.052)*(0.28+0.72*shade)*(0.63+0.32*wear+0.21*pits);
+		// A pressed waning moon in the lining, visible only in an empty well.
+		vec2 st=local_p.xz;
+		float r=length(st);
+		float aa=max(fwidth(r)*0.58,0.002);
+		float crescent=max(r-0.179,0.153-length(st-vec2(0.071,-0.043)));
+		float blind=1.0-smoothstep(-aa,aa,crescent);
+		float foil=1.0-smoothstep(0.004,0.004+aa,abs(r-0.238));
+		float a=atan(st.y,st.x+0.0001);
+		float stars=abs(r-0.287)+0.162*abs(sin(a*6.0));
+		foil+=1.0-smoothstep(0.018,0.018+aa,stars);
+		float shade=1.0-smoothstep(0.29,0.441,max(abs(st.x),abs(st.y)-0.21));
+		color=vec3(0.205,0.038,0.050)*(0.36+0.64*shade)*(0.69+0.33*wear+0.21*pits);
+		color+=vec3(0.41,0.238,0.093)*(0.74*blind+0.91*foil)*(0.55+0.45*wear);
+		lustre=0.16+0.29*blind;
 	}else if(finish.x<3.5){
 		color=vec3(0.61,0.377,0.201)*(0.6+0.33*wear+0.26*pits);
 	}else if(finish.x<4.5){
@@ -210,22 +261,24 @@ void fragment(){
 	float stain=mottling(q*vec2(5.0,21.0));
 	float chips=mottling(q*vec2(69.0,111.0));
 	float polish=0.44+0.35*stain+0.26*chips;
-	float pool=0.67+0.33*cos(6.0*a+0.89);
+	float pool=0.64+0.25*cos(6.0*a+0.89)+0.13*cos(11.0*a-0.51);
+	float band=pow(0.5+0.5*cos(5.0*a-0.53),14.0);
+	float ridge=pow(0.5+0.5*cos(3.0*a+0.28),8.0);
 	float high=clamp(0.5+0.5*axis.y,0.0,1.0);
 	if(brass){
 		// Glancing warm light runs across the high spots of the rolled lip.
 		float rim=pow(1.0-clamp(abs(dot(NORMAL,VIEW)),0.0,1.0),2.0);
-		float bright=0.15+0.32*high+0.38*rim+0.42*pow(high,9.0);
+		float bright=0.11+0.27*high+0.24*rim+0.35*pow(high,9.0)+0.93*band*(0.28+0.72*high);
 		vec3 amber=vec3(0.74,0.41,0.155)*polish;
 		ALBEDO=amber*0.63;
-		EMISSION=amber*bright*pool+vec3(0.17,0.117,0.068)*rim*chips;
+		EMISSION=amber*bright*pool+vec3(0.25,0.135,0.073)*rim*chips+vec3(0.19,0.17,0.19)*ridge*polish*high;
 		METALLIC=0.71;
 		ROUGHNESS=0.31+0.27*(1.0-polish);
 	}else{
 		float veins=mottling(q*vec2(2.7,104.0)+1.37*stain);
 		vec3 walnut=vec3(0.273,0.122,0.062)*(0.58+0.61*veins)*polish;
 		ALBEDO=walnut*0.71;
-		EMISSION=walnut*(0.38+0.3*pool+0.33*high);
+		EMISSION=walnut*(0.43+0.32*pool+0.46*high+0.31*band);
 		METALLIC=0.03;
 		ROUGHNESS=0.56+0.16*stain;
 	}

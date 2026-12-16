@@ -286,6 +286,24 @@ func _check_memory() -> bool:
 		await get_tree().process_frame
 	return table.can_open_table_modal() and window.has_focus() and label.text == before and ids == RunState.current_offer_ids
 
+# Compare the rendered paper and cover height to the live labels without
+# touching either the offer or the RNG. Repeat after a real rejection and restore.
+func _check_trays(rejected: int) -> bool:
+	var hall := table.get_node("DealerHall") as STAGE
+	var counts := Vector2i(table.deck_count_label.text.to_int(),table.discard_count_label.text.to_int())
+	if hall.fittings_3d.shown != counts or counts.y != rejected:
+		return false
+	for i: int in range(2):
+		var leaves := hall.get_node("DrawPile/Leaves" if i==0 else "DiscardPile/Leaves") as MeshInstance3D
+		var cover := leaves.get_node("UpperCard") as Node3D
+		if counts[i]==0:
+			if leaves.mesh!=null or cover.is_visible_in_tree():
+				return false
+		elif not cover.is_visible_in_tree() or leaves.mesh==null or absf(leaves.get_aabb().end.y-cover.position.y)>0.003:
+			return false
+	print("LIVE_TRAYS_PASS ",counts)
+	return true
+
 func _check() -> void:
 	if not await _wait_scene(TABLE) or not enabled:
 		_fail("initial deal")
@@ -294,6 +312,9 @@ func _check() -> void:
 		_fail("hand clearance or contact")
 		return
 	await _frame("01_offer")
+	if not _check_trays(0):
+		_fail("pile geometry at 01_offer")
+		return
 	if OS.get_environment("MISDEAL_DEALER_REEL") == "1":
 		# --fixed-fps 24 in CI only. Capture every rendered frame, no interpolation.
 		for frame: int in range(120):
@@ -371,6 +392,9 @@ func _check() -> void:
 		_fail("return")
 		return
 	await _frame("04_return")
+	if not _check_trays(1):
+		_fail("pile geometry at 04_return")
+		return
 	print("LIVE_EVENT_PASS gold=",RunState.gold," resolved=",RunState.cards_resolved," offers=",RunState.current_offer_ids)
 	if not save.apply_slot(RunState, before) or RunState.current_offer_ids != ids or RunState.gold != gold_before:
 		_fail("restore")
@@ -379,6 +403,9 @@ func _check() -> void:
 		_fail("restored table")
 		return
 	await _frame("05_restored")
+	if not _check_trays(0):
+		_fail("pile geometry at 05_restored")
+		return
 	if not await _check_memory():
 		_fail("memory keys, pointer or focus return")
 		return

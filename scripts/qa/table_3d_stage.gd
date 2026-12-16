@@ -27,6 +27,9 @@ var _alarm := OmniLight3D.new()
 const SEAT := 0.86
 const Joinery := preload("res://scripts/qa/table_3d_joinery.gd")
 var fittings_3d := Joinery.new()
+var _deck_value: Label
+var _discard_value: Label
+var _hide_material: ShaderMaterial
 
 func _exit_tree() -> void:
 	get_viewport().scaling_3d_scale = previous_scale
@@ -129,6 +132,9 @@ func _build_room() -> void:
 	_alarm.position = Vector3(0,3.56,-3.72)
 	_alarm.light_color = Color("ff5423")
 	_alarm.omni_range = 6.2
+	if _hide_material != null:
+		_hide_material.set_shader_parameter("red_sky",smoothstep(1.35,4.0,phase))
+		_hide_material.set_shader_parameter("breath",0.94+0.062*sin(night_clock*5.83)+0.052*cos(night_clock*9.37))
 	_alarm.light_energy = 0.0
 	add_child(_alarm)
 	print("TABLE_3D_HALL_PASS")
@@ -142,22 +148,10 @@ func _update_castle() -> void:
 	hall.light(night_clock,phase,hover,found)
 	watch.advance(night_clock,phase,RunState.has_castle_fact(RunState.CASTLE_FACT_MARCH),
 		RunState.has_castle_fact(RunState.CASTLE_FACT_SILENCED))
+	if _hide_material != null:
+		_hide_material.set_shader_parameter("red_sky",smoothstep(1.35,4.0,phase))
+		_hide_material.set_shader_parameter("breath",0.94+0.062*sin(night_clock*5.83)+0.052*cos(night_clock*9.37))
 	_alarm.light_energy = [0.0,0.0,0.37,1.24,2.64][phase]*(0.94+0.09*sin(night_clock*4.26))
-
-func _build_throne() -> void:
-	super._build_throne()
-	# Antique turned finials behind the cowl, recessed into the side posts.
-	# The QA throne override supplies its own cap geometry.
-	if not OS.get_environment("MISDEAL_TABLE3D_THRONE").is_empty():
-		return
-	var trim := _surface(Color("825132"),0.56,0.47,1)
-	for side: float in [-1.0,1.0]:
-		var post := Vector3(side*1.27,4.105,-3.73)
-		for y: float in [-0.39,-0.33,-0.075,0.0,0.063]:
-			_cylinder(self,0.151,0.155,0.037,post+Vector3.UP*y,trim,16)
-		_cylinder(self,0.095,0.168,0.15,post+Vector3.UP*0.135,wood,16)
-		_sphere(self,post+Vector3.UP*0.229,Vector3(0.195,0.265,0.195),trim)
-		_cylinder(self,0.006,0.065,0.21,post+Vector3.UP*0.394,trim,12)
 
 var reflection := OmniLight3D.new()
 var lean := 0.0
@@ -165,6 +159,7 @@ var lean := 0.0
 func _process(delta: float) -> void:
 	super._process(delta)
 	night_clock += delta
+	_sync_counts()
 	var focus := selected if selected >= 0 else inspected
 	var target := 0.0 if focus < 0 else (-1.0 if focus == 0 else 1.0)
 	lean = lerpf(lean,target,1.0-exp(-5.2*delta))
@@ -262,13 +257,14 @@ func _build_props() -> void:
 	# owns its piles directly so no discovery by coordinates is required.
 	for side: float in [-1.0,1.0]:
 		_book(Vector3(side*2.65,1.09,-1.15),0.0)
-		var pile := fittings_3d.pile(self,side)
-		var back := Node3D.new()
-		pile.add_child(back)
-		back.position.y = Joinery.BACK_Y
-		back.rotation.x = -PI/2.0
-		back.scale = Vector3.ONE*Joinery.PILE_SCALE
+		var back := fittings_3d.pile(self,side)
 		_quad(back,BACK_ART,Vector2(1.03,1.57),Vector3.ZERO)
+	_deck_value = get_parent().get_node("DeckCount") as Label
+	_discard_value = get_parent().get_node("DiscardCount") as Label
+	_sync_counts()
+
+func _sync_counts() -> void:
+	fittings_3d.display(_deck_value.text.to_int(),_discard_value.text.to_int())
 
 func _quad(parent: Node3D, texture: Texture2D, size: Vector2, pos: Vector3) -> void:
 	super._quad(parent,texture,size,pos)
@@ -306,12 +302,12 @@ void fragment(){
 	float fray=smoothstep(0.43,0.52,max(abs(p.x),abs(p.y)-0.27));
 	vec3 leather_finish=vec3(0.147,0.093,0.068)*(0.67+0.46*pores+0.15*stain);
 	leather_finish+=vec3(0.16,0.084,0.026)*pores*fray;
-	vec3 foil=vec3(0.84,0.47,0.18)*(0.69+0.31*pores);
+	vec3 foil=vec3(0.91,0.55,0.21)*(0.79+0.21*pores);
 	ALBEDO=mix(leather_finish,foil,gild);
 	ROUGHNESS=mix(0.88,0.49,gild);
 	METALLIC=gild*0.42;
 	SPECULAR=0.045;
-	EMISSION=leather_finish*0.76+foil*gild*(0.23+0.14*pores);
+	EMISSION=leather_finish*0.76+foil*gild*(0.32+0.14*pores);
 }
 """
 	var finish := ShaderMaterial.new()
@@ -350,6 +346,8 @@ render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 uniform sampler2D artwork : source_color, filter_linear_mipmap, repeat_disable;
 uniform vec4 tray;
 uniform vec2 turn;
+uniform float red_sky;
+uniform float breath = 1.0;
 varying vec3 position_ws;
 void vertex(){position_ws=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;}
 float hash21(vec2 v){
@@ -388,9 +386,15 @@ void fragment(){
 	// inside the binding to exclude the old deck holders at its edges.
 	vec3 print_color=texture(artwork,UV).rgb;
 	float lip=smoothstep(3.91,4.13,radius);
-	vec3 hide=mix(print_color*vec3(0.95,0.98,1.04),vec3(0.153,0.052,0.038),lip);
+	// Keep the original red seal. Suppress the baked, low-resolution mottling
+	// between its strokes. The leather finish is continuous in world space.
+	float seal=smoothstep(0.17,0.48,print_color.r-0.65*print_color.g);
+	vec3 leather=mix(vec3(0.094,0.035,0.023),vec3(0.205,0.081,0.046),stain);
+	vec3 hide=mix(mix(leather,print_color*vec3(0.99,0.96,0.98),0.38+0.62*seal),vec3(0.147,0.055,0.030),lip);
+	float cut=groove(radius-3.89,0.021,aa)+groove(radius-4.14,0.019,aa);
+	hide*=1.0-0.58*cut;
 	float pressure=smoothstep(0.48,0.92,wear)*smoothstep(0.31,0.72,stain);
-	hide=hide*patina+vec3(0.050,0.038,0.033)+vec3(0.098,0.054,0.024)*pressure;
+	hide=hide*patina+vec3(0.029,0.017,0.016)+vec3(0.088,0.056,0.033)*pressure;
 	// A saddle stitch between two narrow foil rules. Fade under the
 	// nearest tray corners so the stitch does not cut across the cards.
 	float angle=atan(p.y,p.x+0.00001);
@@ -409,10 +413,18 @@ void fragment(){
 	float shine=(0.066*gleam+0.23*pool+0.12*pool*pool)*(0.42+0.32*wear+0.26*pores);
 	float seat=tray_distance(p);
 	float occlusion=0.36+0.41*smoothstep(-0.02,0.066,seat)+0.23*smoothstep(0.0,0.24,seat);
-	float height=0.22*wear+0.11*pores+0.12*stain-0.13*line;
+	// Broad pools from the lancets and a narrower broken reflection from
+	// the candles on the return. Only the burnished ridges pick up the sky.
+	vec2 streak=vec2(abs(p.x)-3.36+p.y*0.35,p.y+0.90);
+	vec2 taper=vec2(abs(p.x)-3.25-p.y*0.04,p.y-0.23);
+	float rake=exp(-streak.x*streak.x*3.57-streak.y*streak.y*0.42);
+	float wax=exp(-taper.x*taper.x*4.79-taper.y*taper.y*0.35);
+	vec3 sky=mix(vec3(0.074,0.105,0.162),vec3(0.31,0.056,0.019),red_sky);
+	vec3 reflected=(sky*rake+vec3(0.155,0.067,0.023)*wax*breath)*(0.28+0.44*pores+0.41*wear+0.39*foil);
+	float height=0.18*wear+0.066*pores+0.12*stain-0.08*line-0.047*seal;
 	NORMAL=normalize(NORMAL+vec3(-dFdx(height),dFdy(height),0.0)*0.49);
 	ALBEDO=mix(hide*0.58,inlay*0.61,foil)*occlusion;
-	EMISSION=(mix(hide*0.78,inlay*0.73,foil)+vec3(1.0,0.55,0.23)*shine)*occlusion;
+	EMISSION=(mix(hide*0.78,inlay*0.73,foil)+vec3(1.0,0.55,0.23)*shine*breath+reflected)*occlusion;
 	ROUGHNESS=mix(0.80-0.18*wear,0.46,foil);
 	METALLIC=foil*0.40;
 	SPECULAR=0.039+0.035*wear;
@@ -424,3 +436,4 @@ void fragment(){
 		leather_finish.set_shader_parameter("tray",Vector4(Joinery.PILE_X,Joinery.PILE_Z,Joinery.TRAY.x*0.5,Joinery.TRAY.y*0.5))
 		leather_finish.set_shader_parameter("turn",Vector2.from_angle(Joinery.PILE_YAW))
 		top.material_override=leather_finish
+		_hide_material=leather_finish
