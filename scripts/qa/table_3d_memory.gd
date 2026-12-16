@@ -1,6 +1,8 @@
 extends Node
 ## Map the *existing* Table controls onto the two books and stained glass.
 ## The original captions, keyboard bindings, profile pulse and dialogs stay live.
+const NOTICE_BLOCKER := &"achievement_notice_blocker"
+var _blockers: Array[Label] = []
 var buttons: Array[Button] = []
 var _bounds: Array[PackedVector3Array] = []
 var _rects: Dictionary[Control,Rect2] = {}
@@ -33,6 +35,11 @@ func mount(table: Control,regions: Array[PackedVector3Array]) -> void:
 		label.add_theme_stylebox_override("normal",box)
 		label.size = Vector2(132 if button==buttons[2] else 106,23)
 		label.hide()
+		# The first seal notification overlaps the shelf. Pause its existing
+		# timer only while a caption is visible. Preserve pre-existing groups.
+		if not label.is_in_group(NOTICE_BLOCKER):
+			label.add_to_group(NOTICE_BLOCKER)
+			_blockers.append(label)
 
 func glass_color() -> Color:
 	return _light.modulate
@@ -54,6 +61,9 @@ func follow(cam: Camera3D,delta: float) -> void:
 		emphasis[i] = move_toward(emphasis[i],1.0 if active else 0.0,delta*7.5)
 
 func _exit_tree() -> void:
+	for label: Label in _blockers:
+		if is_instance_valid(label):
+			label.remove_from_group(NOTICE_BLOCKER)
 	for item: Control in _rects:
 		if not is_instance_valid(item):
 			continue

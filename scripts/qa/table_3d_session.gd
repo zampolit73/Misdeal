@@ -229,6 +229,9 @@ func _check_books() -> bool:
 		var item: Button = table.squad_button if i==0 else table.archive_button
 		item.grab_focus()
 		await get_tree().create_timer(0.18).timeout
+		var caption := item.get_node("Caption") as Label
+		if not caption.is_visible_in_tree() or not caption.is_in_group("achievement_notice_blocker"):
+			return false
 		await _frame("shelf_"+str(i))
 		_click(item)
 		await get_tree().process_frame
@@ -333,6 +336,10 @@ func _check() -> void:
 	if table.squad_button.get_rect()!=Rect2(66,235,216,132) or table.archive_button.get_rect()!=Rect2(986,234,257,133):
 		_fail("shelf fallback")
 		return
+	for control: Button in [table.squad_button,table.archive_button,window]:
+		if control.get_node("Caption").is_in_group("achievement_notice_blocker"):
+			_fail("3D caption blocks notices in 2D")
+			return
 	await _frame("02_fallback")
 	_input(toggle)
 	if not enabled or RunState.current_offer_ids != ids:
