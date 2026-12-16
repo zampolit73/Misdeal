@@ -212,8 +212,13 @@ func _cabinet_detail(cam: Camera3D) -> void:
 			await RenderingServer.frame_post_draw
 			shot = window.get_texture().get_image()
 			var filename := "folio_archive" if archive else "folio_squad"
-			filename += "_oblique.png" if oblique else ".png"
-			if shot==null or shot.get_size()!=window.size or shot.save_png(evidence.path_join(filename))!=OK:
+			filename += "_oblique.webp" if oblique else ".png"
+			if shot==null or shot.get_size()!=window.size:
+				window.queue_free()
+				_fail(filename)
+				return
+			var path := evidence.path_join(filename)
+			if (shot.save_webp(path,false) if oblique else shot.save_png(path))!=OK:
 				window.queue_free()
 				_fail(filename)
 				return
@@ -323,7 +328,9 @@ func _binding_reel() -> bool:
 			ok = false
 			break
 		var shot := detail.get_texture().get_image()
-		if shot==null or shot.save_png(evidence.path_join("binding_%02d.png"%k))!=OK:
+		# Keep all 54 native frames lossless without pushing the campaign
+		# evidence ZIP over the download budget.
+		if shot==null or shot.save_webp(evidence.path_join("binding_%02d.webp"%k),false)!=OK:
 			ok = false
 			break
 	detail.queue_free()
