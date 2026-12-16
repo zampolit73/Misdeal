@@ -418,12 +418,13 @@ func _split_pursuit(upper: BattleUnit, lower: BattleUnit, knight: BattleUnit, go
 	# Once moving, keep the route through hit stop and use the actual facing.
 	var struck: bool = attacks.has(lower) and attacks[lower].target == knight
 	if not continuing:
+		_step_inside(upper, lower, knight, goals, high, low)
 		# Start deep inside reach. A passing target at the edge may slip away.
 		if low.length() > lower.attack_range: return
 		if struck or lower.frame_state != "idle" or knight.frame_state != "walk": return
 		if low.x > 16.0 or low.x < -18.0 or low.y < 38.0 or high.x < 15.0: return
 		if lower.attack_cooldown < 0.12 or lower.attack_cooldown > 0.31: return
-		if low.x + 2.0 > knight.move_speed * lower.attack_cooldown * 0.82: return
+		if low.x - 0.5 > knight.move_speed * lower.attack_cooldown * 0.83: return
 	if struck and not attacks[lower].has("faces_right"): return
 	circling_knight = true
 	var weight := 1.0 if struck else 1.0 - smoothstep(0.025, 0.31, lower.attack_cooldown)
@@ -443,6 +444,20 @@ func _split_pursuit(upper: BattleUnit, lower: BattleUnit, knight: BattleUnit, go
 		if spread.y > 44.0 and high.x > 0.5:
 			var hold := _pursuit_reach(upper, knight, false) * smoothstep(0.0, 8.0, high.x)
 			goals[upper].y -= (spread.y - 44.0) * hold
+
+# If the Knight stays on this side of the pair, reach from the near
+# shoulder. Once he has passed, use the space behind him instead.
+func _step_inside(upper: BattleUnit, lower: BattleUnit, knight: BattleUnit, goals: Dictionary, high: Vector2, low: Vector2) -> void:
+	var anchor: Vector2 = goals[knight]
+	var gap: Vector2 = goals[lower] - anchor
+	if gap.y < 40.0 or low.y < 28.0 or low.length() > lower.attack_range + knight.body_radius: return
+	var behind := low.x < -32.0 and high.x < 4.0 and gap.x < 0.0
+	if not behind and (low.x < -10.0 or high.x < 21.0 or gap.x < 0.0): return
+	var contact := Vector2(-55, 30) if behind else Vector2(49, 37)
+	var weight := _pursuit_reach(lower, knight, behind)
+	if weight <= 0.0: return
+	var space := (anchor + contact).distance_to(goals[upper])
+	goals[lower] = anchor + gap.lerp(contact, weight * smoothstep(44.0, 62.0, space))
 
 # Once both pursuers trail the same Knight, separation can push the
 # lower Thrall's swing below his feet. Close only through the open lane.
