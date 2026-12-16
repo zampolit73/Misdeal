@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.43 (2026-12-16)** Rebuilt the west bookcase at the 3D table. Carved tracery, profiled shelves, panelled doors and stacked volumes now frame the two interactive books. Added a relief shield, three bosses, a star clasp, a stamped wax seal and candle drips. Replaced the hourglass and letters with bound volumes. Aligned focus and click targets with the new bindings.
+
 **Table 3D V0.42 (2026-12-16)** Recessed the bookcase and the memory window into the side walls of the optional 3D table. Added continuous feet, shared corner piers and vault ribs. Inclined both books, refitted their supports and updated their clickable regions. Reduced both card stacks, brass trays and matching contact shadows, preserving live draw and discard behaviour.
 
 **Table 3D V0.41 (2026-12-16)** Replaced fixed-height decorative stacks with paper that follows the live deck and discard counts. Added a stamped lining, short brass corner stops, burnished wood and reflected window light. Deepened the gallery windows, fitted the books to oak rests and added a moon behind drifting cloud. Torchlight follows the patrol across the bridge. Removed the extra chair finials behind the hood. All changes are confined to the optional 3D campaign.
