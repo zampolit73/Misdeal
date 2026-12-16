@@ -335,7 +335,7 @@ func launch_review(id: String, party_count: int, formation: int = 0, deserters_l
 	state.combat_formation_by_card[id] = formation
 	battle = BATTLE.instantiate() as Control
 	if review_batch == 11:
-		battle.set_script(preload("res://scripts/dev/act2_living_paths_v15.gd"))
+		battle.set_script(_paths_script())
 	else:
 		battle.set_script(ROLES_BATCH2 if review_batch == 9 else (ROLES_PILOT if review_batch == 8 else PILOT))
 	battle.set("road_card", card)
@@ -358,3 +358,6 @@ func _return_to_menu() -> void:
 		battle.queue_free()
 	battle = null
 	menu.show()
+
+func _paths_script() -> Script:
+	return preload("res://scripts/dev/act2_living_paths_v15.gd")
