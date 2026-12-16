@@ -11,7 +11,8 @@ var args := OS.get_cmdline_user_args()
 var ticks := 0
 var pairs := 0
 var images := {}
-var totals := [0,0,0,0]
+var totals := [[0,0],[0,0],[0,0],[0,0]]
+var contacts := []
 var last_progress := 0
 
 func _initialize() -> void:
@@ -75,6 +76,13 @@ func sample(b: Control, counts: Array) -> void:
 	if overlap(rear,front.bar) or overlap(front,rear.bar): counts[2] += 1
 	if overlap(front,rear.tag) or overlap(rear,front.tag): counts[3] += 1
 
+func impact(attacker: BattleUnit, victim: BattleUnit, stage: Node2D) -> void:
+	contacts.append([attacker.visual_role,victim.visual_role,attacker.position,victim.position])
+	if stage==null or attacker.attack_range>=100.0: return
+	var sim := attacker.position.distance_to(victim.position)
+	var displayed: float = stage.display_point(attacker).distance_to(stage.display_point(victim))
+	print("CONTACT ",attacker.visual_role," ",victim.visual_role," actual ",snappedf(sim,0.1)," drawn ",snappedf(displayed,0.1))
+
 func snapshot(b: Control) -> PackedByteArray:
 	var state := [b.combat_elapsed,b.battle_wave_index,b.combat_live,b.battle_finished,b.battle_backdrop.living_elapsed]
 	for u in b.units:
@@ -84,6 +92,8 @@ func snapshot(b: Control) -> PackedByteArray:
 	for l in get_nodes_in_group("combat_float_readouts"):
 		if l.get_parent().get_parent()==b.units_layer:
 			state.append([l.text,l.get_parent().global_position,l.get_parent().modulate.a])
+	state.append(contacts.duplicate())
+	contacts.clear()
 	return var_to_bytes(state)
 
 func capture(b: Control, version: String, n: int, stream: FileAccess) -> void:
@@ -130,6 +140,9 @@ func compare(key: String, party: Array) -> void:
 				stream = FileAccess.open(args[1].path_join(version+".rgb"),FileAccess.WRITE)
 				assert(stream!=null)
 			await capture(b,version,999,stream)
+		contacts.clear()
+		for actor in b.units:
+			actor.diagnostic_attack.connect(impact.bind(b._ritual_stage))
 		b.combat_plan_controller.start_planned_battle()
 		var n := 0
 		var count := 0
@@ -169,11 +182,11 @@ func compare(key: String, party: Array) -> void:
 	pairs += 1
 
 func run() -> void:
-	await process_frame
+	# Settle the engine startup delta before comparing the two backdrop clocks.
+	for frame in 12: await process_frame
 	native = DisplayServer.get_name()!="headless"
 	if "960" in args: size = Vector2i(960,540)
 	root.size = size
-	totals = [[0,0],[0,0],[0,0],[0,0]]
 	if native:
 		await compare(FORK,PARTIES[0])
 	else:

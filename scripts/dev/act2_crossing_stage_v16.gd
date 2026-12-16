@@ -17,24 +17,39 @@ func mount(host: Control, _impacts := false, _ranged := false, _knight := false)
 	RenderingServer.frame_pre_draw.connect(_submit)
 
 func _advance(living: Array[BattleUnit], dt: float) -> void:
-	# Diverge on the opening walk, before either unit stops to attack.
-	# Hold the far lane through recoil and death. Never drag a planted
-	# ranged unit back towards a closing hero.
+	# Diverge on the opening walk. A retreating shooter already has some
+	# depth, so only supply the missing clearance. Preserve the final
+	# drawing offset when a unit dies.
 	if is_instance_valid(rear) and rear.alive:
 		var old := Vector2(offsets.get(rear,Vector2.ZERO))
-		var goal := maxf(202.0-rear.position.y,-96.0*smoothstep(0.0,0.84,last_time))
+		var depth := 96.0
+		if is_instance_valid(front) and front.alive:
+			depth = clampf(134.0-(front.position.y-rear.position.y),0.0,96.0)
+		var goal := maxf(202.0-rear.position.y,-depth*smoothstep(0.0,0.84,last_time))
 		offsets[rear] = Vector2(0,move_toward(old.y,goal,186.0*dt))
-	# Let a pursuing Knight take the inside line. He can still change
-	# targets, so blend out rather than snapping back at the handoff.
+	# Keep the pursuing Knight between the lanes and ease out at handoff.
 	for hero in living:
 		if hero.team!=0 or hero.attack_range>=100.0: continue
 		var goal := 0.0
 		if is_instance_valid(rear) and rear.alive and hero.target==rear:
 			var gap := hero.position.distance_to(rear.position)
 			var closing := 1.0-smoothstep(85.0,232.0,gap)
-			goal = clampf(display_point(rear).y+25.0-hero.position.y,-78.0,0.0)*closing
+			goal = clampf(display_point(rear).y+38.0-hero.position.y,-70.0,0.0)*closing
 		var previous := Vector2(offsets.get(hero,Vector2.ZERO))
 		offsets[hero] = Vector2(0,move_toward(previous.y,goal,109.0*dt))
+	# A diagonal pursuit can stretch the apparent reach of the near guard.
+	# Let him close horizontally as he enters range. Never cross his target.
+	if not is_instance_valid(front) or not front.alive: return
+	var step := 0.0
+	var victim := front.target
+	if is_instance_valid(victim) and victim.alive and victim.visual_role=="knight":
+		var gap := display_point(victim)-front.position
+		var reach := front.attack_range+victim.body_radius
+		var near := 1.0-smoothstep(reach,reach+72.0,front.position.distance_to(victim.position))
+		var span := sqrt(maxf(0.0,reach*reach-gap.y*gap.y))
+		step = signf(gap.x)*clampf(absf(gap.x)-maxf(58.0,span),0.0,52.0)*near
+	var prior := Vector2(offsets.get(front,Vector2.ZERO))
+	offsets[front] = Vector2(move_toward(prior.x,step,168.0*dt),0)
 
 func _follow_effects() -> void:
 	super._follow_effects()
