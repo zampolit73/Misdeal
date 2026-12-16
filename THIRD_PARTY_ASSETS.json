@@ -3921,8 +3921,8 @@
       "rights_review": "Finale QA. Project edits with V7 granary reference. Project-derived cloth and new gate shader.",
       "evidence": "docs/qa/arena_scale_pass/v12/README.md",
       "files": {
-        "docs/qa/arena_scale_pass/v12/two_captains_yard.webp": "5e262a10b2023837ffbabed52a8a6f196065c0ddd497134f70637bf927a06a5f",
-        "docs/qa/arena_scale_pass/v12/gart_xiii.webp": "c3c2c5481af35e3cd0a6cb1de53f8425b127b1e30cbbb66f1046ecc0d603bfd1",
+        "docs/qa/arena_scale_pass/v12/two_captains_yard.webp": "afca811ebfc5eb4bfe07cf1945f9f37ba0d8ca4b1ae109cd4d4bea8125ee0b3e",
+        "docs/qa/arena_scale_pass/v12/gart_xiii.webp": "705da50159176a33b25575717a242552c2ace59c25ce8cfd5c37d0ad7144b87e",
         "docs/qa/arena_scale_pass/v12/cloth.gdshader": "2ec4aa009f2ee47dd85c76dd6b8cfdb425507470f0f246914953b98671166dbd",
         "docs/qa/arena_scale_pass/v12/gate.gdshader": "84bea2b6000756e81a22b181903bcb8bcd6184ae200a1dd46cf0849265822307"
       }
