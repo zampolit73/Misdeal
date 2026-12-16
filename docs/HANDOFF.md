@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Act II · QA only · 2026-12-16** [Grain scenes V7](qa/arena_scale_pass/v7/README.md) on 2c88ccad. Keep V6, V7 and Theatre V4 independent for review. V5 remains live.
+
 **Death Wager guard · 2026-12-16** [Death Wager](qa/DEATH_WAGER_GUARD.md) guard clearance checked at 30, 60 and 120 Hz. Use the Ranger-led pack with Assault in the campaign to see the change. F6 retains the original control. Remaining cover involves Bone Thralls. Review hound_trio / staged. [Comparison data](qa/jack_guard_visibility.csv)
 
 **Act II arenas · 2026-12-16** [V5 adopted](qa/arena_scale_pass/red_sails_v5.md) for both Red Sails fights. The next comparisons are Broken Signpost and White Dust in qa/act2-style-road-v6. Keep Theatre V4 separate. Travel plates remain unchanged.
