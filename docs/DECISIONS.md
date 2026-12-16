@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Death Wager Ranger · 2026-12-16** In [Death Wager](qa/DEATH_WAGER_RANGER.md) let the Ranger yield in draw space after melee movement. Use one bounded lateral step, with a slower return. Preserve the melee routes and the Ranger’s actual combat position.
+
 **Act II · 2026-12-16** Adopt the two approved V7 backgrounds for [Sack under Canvas and Sealed Granary](qa/arena_scale_pass/grain_v7.md). Keep the original images available as controls. Quay framing and combat number fade remain isolated studies.
 
 **Death Wager motion · 2026-12-16** Limit the final displayed step after recoil on [Death Wager](qa/DEATH_WAGER_MOTION.md). Reserve extra shield clearance when the guard engages a melee target. Preserve approach distance for ranged targets, the simulation and the regular F6 control. Check additional seeds when reviewing the remaining crossings.

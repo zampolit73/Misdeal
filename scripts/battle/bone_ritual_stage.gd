@@ -26,6 +26,7 @@ var clearance := {}
 var passing := {}
 var last_front := {}
 var drawn_front := {}
+var ranger_step := 0.0
 var done := false
 var pulses: Array[Dictionary] = []
 var bounds := {}
@@ -340,8 +341,11 @@ func _guide_front(living: Array[BattleUnit], dt: float) -> void:
 	var goals := {}
 	var guard: BattleUnit
 	var jack: BattleUnit
+	var ranger: BattleUnit
 	for actor in living:
 		goals[actor] = display_point(actor)
+		if actor.visual_role == "ranger":
+			ranger = actor
 		if actor.visual_role == "jack":
 			jack = actor
 		if actor.visual_role == "crypt_guard":
@@ -373,6 +377,24 @@ func _guide_front(living: Array[BattleUnit], dt: float) -> void:
 		var next := previous.move_toward(goal, dt * speed)
 		drawn_front[actor] = next
 		offsets[actor] += next - foot
+
+	if ranger != null:
+		_yield_to_front(ranger, front, dt)
+
+# At the back of the party the Ranger can yield one short step before
+# the shield or a passing thrall covers the bow. Release more slowly.
+func _yield_to_front(ranger: BattleUnit, front: Array[BattleUnit], dt: float) -> void:
+	var foot := display_point(ranger)
+	var wanted := 0.0
+	for actor in front:
+		var gap := display_point(actor) - foot
+		var width := 54.0 if actor.visual_role == "crypt_guard" else 44.0
+		var near := smoothstep(-10.0, 0.0, gap.y) * (1.0 - smoothstep(32.0, 94.0, gap.y))
+		var room := clampf(width - gap.x, 0.0, 28.0) * smoothstep(-48.0, -15.0, gap.x)
+		wanted = maxf(wanted, room * near)
+	var speed := 270.0 if wanted > ranger_step else 120.0
+	ranger_step = minf(move_toward(ranger_step, wanted, speed * dt), maxf(0.0, foot.x - 82.0))
+	offsets[ranger] -= Vector2(ranger_step, 0)
 
 # Ease off the constraint in darkness. The warning previews the destination
 # of the pools. At ignition the light starts at the previous endpoints.

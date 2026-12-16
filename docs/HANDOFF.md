@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Death Wager Ranger · 2026-12-16** [Death Wager](qa/DEATH_WAGER_RANGER.md) Ranger crossings checked on 120 pairs. Next inspect pack / Staged, seed 997 at 60 Hz, ticks 617–641. The lower Thrall begins an attack on the Knight at 130.92 px in both versions. Check the actual contact frame before adjusting reach. [Fresh cases](qa/wager_ranger_hold.csv)
+
 **Act II · 2026-12-16** [Sack under Canvas and Sealed Granary](qa/arena_scale_pass/grain_v7.md) adopted. Continue with Snare on Trail and Pine Marks in qa/act2-style-forest-v8, checking the live snare indicator. V6 and Theatre V4 remain separate.
 
 **Death Wager motion · 2026-12-16** [Death Wager](qa/DEATH_WAGER_MOTION.md) movement verified at 30, 60 and 120 Hz on 66 native pairs and 24 additional headless pairs. Continue with hound_knight / Staged, seeds 17 and 2026 at 120 Hz. Review the Ranger behind the Thrall during the Knight crossing. Include Mage / Hunt and bite distance in any follow-up. [Additional seeds](qa/wager_motion_extra.csv)

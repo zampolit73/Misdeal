@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Death Wager Ranger · 2026-12-16** In [Death Wager](qa/DEATH_WAGER_RANGER.md) the Ranger now takes a short step back during close passes. Across 90 native pairs and 30 extra headless pairs, ticks with half the Ranger hidden fell from 14 to zero. All paired combat traces matched.
+
 **Act II · 2026-12-16** [Sack under Canvas and Sealed Granary](qa/arena_scale_pass/grain_v7.md) use V7 in the Southern Road deck and arena preview. Actor size, staging and combat bounds remain unchanged.
 
 **Death Wager motion · 2026-12-16** [Death Wager](qa/DEATH_WAGER_MOTION.md) applies the step limit after recoil. At 60 Hz the largest displayed guard or Thrall step fell from 23.6 to 14 pixels. The original 66 pairs showed zero severe overlap ticks after the change. In 24 extra headless pairs the count fell from 55 to 45. All 90 paired combat traces matched.

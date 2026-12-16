@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Death Wager Ranger · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_RANGER.md), the Ranger steps back when the guard or a passing Bone Thrall would obscure the bow, then returns as the lane clears.
+
 **Act II · 2026-12-16** [Sack under Canvas and Sealed Granary](docs/qa/arena_scale_pass/grain_v7.md) now show a smaller exposed sack and a quieter yard with sunlight on the latch and roof.
 
 **Death Wager motion · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_MOTION.md) the guard and Bone Thralls ease into formation. Recoil and recovery now share a movement limit, reducing sudden jumps in close combat.
