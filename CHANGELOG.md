@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.19 · 2026-12-16** The hero squeezes a bloodstained cloth over the Whispering Well and sets it down as the Mage climbs out. Fixed the gift shot magnifying the party outside the frame. [Blood rescue](docs/qa/travel_road_v5/well_blood.md)
+
 **Death Wager pursuit · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_PURSUIT.md), Bone Thralls step closer as the Knight pursues an archer. Their swings now meet him when his health drops in the three reviewed moments.
 
 **Travel 2.18 · 2026-12-16** When accepting the Whispering Well gift, the traveler lifts a flask, drinks, then leaves the wet flask on the stone. The original payment and upgrade rules are unchanged. [Well gift](docs/qa/travel_road_v5/well_gift.md)

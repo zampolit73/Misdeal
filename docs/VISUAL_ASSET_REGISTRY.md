@@ -1,3 +1,7 @@
+## Travel 2.19 · Well blood rescue · 2026-12-16
+
+Original Well rescue cloth and Lost Purse glove. The existing glove masks frame the cloth. A runtime drop and two ripples mark contact with the water. All six Mage poses, the background and the resting cloth come from existing assets. [Sources and QA](qa/travel_road_v5/well_blood.md)
+
 ## Travel 2.18 · Whispering Well gift · 2026-12-16
 
 Runtime masks only. The well plate supplies the stone, the gift outcome supplies steel and water, and the purse grip supplies the gloved hand. Existing Misdeal art, unchanged at e6b7069. [Paths, source hashes and review](qa/travel_road_v5/well_gift.md).

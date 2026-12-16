@@ -3,6 +3,9 @@ extends "res://scripts/travel/cinematic_v5/forge_v5.gd"
 ## Presentation only: no gameplay writes or new combat art.
 const WELL_GIFT := preload("res://scripts/travel/cinematic_v5/well_gift.gd")
 var well_gift: WELL_GIFT
+const WELL_BLOOD := preload("res://scripts/travel/cinematic_v5/well_blood.gd")
+var well_blood: WELL_BLOOD
+var well_stage: Node2D
 const MIST_SHADER := preload("res://shaders/travel_well_experiment_mist.gdshader")
 static var _mist_texture_cache: Texture2D
 var well_cinematic_mist: Sprite2D
@@ -130,7 +133,7 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 		order.erase(joining)
 		order.append(joining)
 	jack_present = has_jack and "ranger" in roles
-	for node in [world,insert]:
+	for node in [world,insert,well_stage]:
 		if is_instance_valid(node): node.free()
 	world = Node2D.new()
 	world.name = "RoadWorld"
@@ -147,6 +150,8 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	well_rim = null
 	well_coin = null
 	well_gift = null
+	well_blood = null
+	well_stage = null
 	ripple = null
 	jack = null
 	jack_shadow = null
@@ -213,6 +218,15 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 		material.shader = MIST_SHADER
 		well_cinematic_mist.material = material
 		world.add_child(well_cinematic_mist)
+	if is_instance_valid(well_gift) or is_instance_valid(well_blood):
+		# Keep the metric party camera intact during a first-person insert.
+		# Only the well and its props receive the close-up transform.
+		well_stage = Node2D.new()
+		well_stage.name = "WellScenery"
+		add_child(well_stage)
+		move_child(well_stage,world.get_index())
+		for layer in [plate,ripple,state_layer,well_gift,well_blood,well_rim,waiting_layer,foreground,well_cinematic_mist]:
+			if is_instance_valid(layer): layer.reparent(well_stage,false)
 	available = true
 	seek(0.0)
 	return true
@@ -264,14 +278,20 @@ func _load_scene_layers() -> bool:
 			if action!="leave" and not well_loss_preview:
 				state_layer = _layer(WELL+"outcomes/"+action+".png",3)
 				if state_layer==null: return false
-			if action=="gift_upgrade":
+			if action=="gift_upgrade" or (action=="rescue_blood" and well_recovery_preview):
 				var glove := _load_texture(PURSE+"animation/safe_grip.png")
 				if glove==null or glove.get_size()!=Vector2(330,451): return false
-				well_gift = WELL_GIFT.new()
-				well_gift.name = "WellGift"
-				well_gift.z_index = 5
-				world.add_child(well_gift)
-				well_gift.setup(state_layer,glove,shadow_texture)
+				if action=="gift_upgrade":
+					well_gift = WELL_GIFT.new()
+					well_gift.name = "WellGift"
+					well_gift.z_index = 5
+					world.add_child(well_gift)
+					well_gift.setup(state_layer,glove,shadow_texture)
+				else:
+					well_blood = WELL_BLOOD.new()
+					well_blood.name = "WellBlood"
+					world.add_child(well_blood)
+					well_blood.setup(state_layer.texture,glove)
 			if action.begins_with("pay_") or action=="rescue_gold":
 				if not _build_well_coin(): return false
 			if not joining.is_empty() or action=="leave_lost":
@@ -801,7 +821,7 @@ func _place_hero(role: String,t: float) -> void:
 	if present: visible_roles.append(role)
 
 func _draw_ripples() -> void:
-	if not is_instance_valid(ripple) or action=="leave": return
+	if not is_instance_valid(ripple) or action=="leave" or is_instance_valid(well_blood): return
 	# Existing V3 ring geometry and timing, translated to the V5 handoff.
 	V3.well_ripples(ripple,action,elapsed-HANDOFF+V3.action_time("whispering_well",action))
 
@@ -858,12 +878,22 @@ func seek(time: float) -> void:
 	if is_instance_valid(state_layer):
 		state_layer.visible = t>=HANDOFF and action!="leave_lost"
 		state_layer.modulate.a = smoothstep(HANDOFF,HANDOFF+0.18,t)
-	if is_instance_valid(well_gift):
+	if is_instance_valid(well_stage):
 		var dt := t-HANDOFF
-		well_gift.seek(dt)
-		if well_gift.close_up(dt):
-			shot = "detail"
-			world.transform = well_gift.camera(dt)
+		var detail: bool
+		well_stage.transform = world.transform
+		if is_instance_valid(well_gift):
+			well_gift.seek(dt)
+			detail = well_gift.close_up(dt)
+			if detail: well_stage.transform = well_gift.camera(dt)
+		else:
+			well_blood.seek(dt)
+			detail = well_blood.close_up(dt)
+			if detail: well_stage.transform = well_blood.camera(dt)
+			# The moving fold is already on its mark when the Mage takes hold.
+			state_layer.modulate.a = 1.0
+		if detail: shot = "detail"
+		world.visible = not detail
 	if is_instance_valid(well_coin): _seek_well_offering(t)
 	if is_instance_valid(waiting_layer):
 		waiting_layer.visible = (joining.is_empty() and action!="leave_lost") or t<HANDOFF

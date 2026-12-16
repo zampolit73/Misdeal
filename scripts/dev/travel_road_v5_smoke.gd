@@ -64,6 +64,33 @@ func _run() -> void:
 					var paid: bool = action.begins_with("pay_") or action=="rescue_gold"
 					_check(is_instance_valid(stage.well_coin)==paid,caption+" paid shots only")
 					_check(is_instance_valid(stage.well_gift)==(action=="gift_upgrade"),caption+" flask only for gift")
+					_check(is_instance_valid(stage.well_blood)==(action=="rescue_blood"),caption+" blood only for blood rescue")
+					if action in ["gift_upgrade","rescue_blood"]:
+						stage.seek(2.60)
+						_check(not stage.world.visible and stage.well_stage.is_visible_in_tree(),caption+" party out of insert")
+						_check(stage.well_stage.scale.x>2.0 and stage.world.scale.x<1.2,caption+" independent well camera")
+						for hero in stage.actors.values():
+							_check(not hero.is_visible_in_tree(),caption+" no actor in detail")
+						stage.seek(4.55)
+						_check(stage.world.visible and stage.world.transform==stage.well_stage.transform,caption+" return to shared framing")
+						stage.seek(0.0)
+					if action=="rescue_blood":
+						var blood := stage.well_blood
+						stage.seek(2.50)
+						var bead := blood.bead.global_position
+						_check(blood.bead.is_visible_in_tree() and stage.waiting_layer.is_visible_in_tree(),caption+" payment beside waiting Mage")
+						stage.seek(2.69)
+						_check(blood.bead.global_position.y>bead.y and blood.bead.position.x>570.0,caption+" falling clear of Mage")
+						stage.seek(2.75)
+						_check(not blood.bead.visible and blood.age>0.0,caption+" water contact")
+						stage.seek(3.16)
+						_check(blood.cloth.position.is_equal_approx(blood.REST) and not stage.state_layer.visible,caption+" folded cloth registered")
+						stage.seek(ROAD.HANDOFF)
+						_check(stage.world.visible and stage.actors.mage.is_visible_in_tree() and not blood.cloth.visible and stage.state_layer.modulate.a==1.0,caption+" single cloth during rise")
+						stage.seek(2.50)
+						_check(blood.bead.global_position.is_equal_approx(bead) and not stage.state_layer.visible,caption+" repeat without residue")
+						stage.seek(0.0)
+						_check(not blood.visible and stage.world.visible,caption+" origin reset")
 					if action=="gift_upgrade":
 						var gift := stage.well_gift
 						var rest := gift.flask.transform
