@@ -1609,6 +1609,8 @@ func _record_castle_memory_for_event() -> void:
 
 func _finish(message: String, batch_03_action: String = "") -> void:
 	if resolved: return
+	if active_card.card_id == "black_altar" and not batch_03_action.is_empty():
+		RunState.set_event_outcome("black_altar", batch_03_action)
 	var presentation := {
 		"choice_role": presentation_choice_role,
 		"visual_action": presentation_action,

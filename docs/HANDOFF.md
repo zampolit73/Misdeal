@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.22 · 2026-12-16** [Black Altar and Well](qa/travel_road_v5/well_return.md#black-altar-follow-up). The three Altar choices now survive Continue with separate one-shot memories. A subsequent neutral Well leaves the recap alone. Next check the live reverse order with a settled Mage fate. Confirm the Altar offers development or a quiet exit, preserves the original Well recap and shows no duplicate Mage. Check overlapping Wizard interventions separately.
+
 **Travel 2.21 · 2026-12-16** [Well return](qa/travel_road_v5/well_return.md). Seed 17127, Knight, refuse or pay 25 gold. Continue from the result and then from a settled deal. The new memory appears once. Preserve the blood scar line and a neutral visit as Mage. Next compare the Black Altar with the Well when the Mage’s fate is already settled. Check that the scene, the table line and the Act II recap agree. Do not infer a new Well choice from a later fate.
 
 **Travel 2.20 · 2026-12-16** [Last grip](qa/travel_road_v5/well_refusal.md). Seed 17127 as Knight, leave the Mage behind. Check the last hand on the rim at 3.41 s, the empty opening after 4.07 s and the return to the path at 4.59 s. Compare ordinary leave as Mage. Keep the loss outcome separate from an uneventful departure. Next review the handoff from the road to the table on a skipped shot and a full watch, including a loaded save.

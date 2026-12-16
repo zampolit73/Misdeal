@@ -36,3 +36,21 @@ Focused GUT passed 4 tests and 54 assertions, including a blocked temporary save
 Supplemental Godot 4.8 headless checks compared the original and revised scripts using the real event, disk writer and restored checkpoint. For each of six cases, later resolutions and a victory over XIII were simulated via RunState to inspect the gateway summary. The two controlled prior-fate fixtures now give a neutral recap. The Mage protagonist remains neutral. Refusal and the two payments preserve their exact keys. This check did not simulate combat difficulty or establish the natural frequency of these histories.
 
 Batch 03 passed 72/72 routes with 288 legacy and 576 current samples. It now checks all eight Well actions before Travel and after snapshot restore. Campaign handoff passed 715/715 across seven rosters. The separate campaign save test passed 373/373 and retained a defeat sound on shutdown in the local run.
+
+[Native Batch 03 on a5f266b](https://github.com/zampolit73/Misdeal/actions/runs/49834970193) passed all 72 routes with 360 frames in Godot 4.7.2. That run predates the Altar follow-up.
+
+## Black Altar follow-up
+
+A controlled Knight offer with 50 gold exposed a second mismatch on a5f266b. After paying blood at the Altar and restoring the result, the Wizard said the Mage climbed out of the Well. The scar is shared. It cannot identify the location on its own.
+
+The event records the existing Altar action in event_outcomes before the save. The Table uses that record when consuming a pending memory. For old scar checkpoints without an Altar entry it can still identify a just-completed Altar from the last resolved card. No new fields, prices, scar values or changes to the deck.
+
+| Altar choice | Gold left | Mage | One-time remark |
+| --- | ---: | --- | --- |
+| Pay blood | 50 | Joined, protagonist loses 12 maximum HP | The ritual circle burns on the skin |
+| Bribe the ritual | 15 | Joined | 35 coins without bargaining |
+| Take the offering | 90 | Lost | Counting 40 coins while the Mage still breathed |
+
+Godot 4.8 headless, Linux. The focused GUT suite passed 5 tests and 99 assertions on three runs. It covers the old scar fallback, reading the saved outcome, one-shot lines, a later empty Well, and preserving an intervening Wizard mark refusal. The isolated runner still reports four instances and two resources on shutdown.
+
+A separate comparison triggered the actual Altar buttons, reloaded from disk, consumed the memory, then triggered a normal Well departure. All three controlled histories kept a neutral Well recap through a simulated Act I finish. All six Well controls were rechecked. These fixtures force the offers and do not establish how often they occur. Batch 03 now checks seven Altar actions as well as eight Well actions before Travel and after snapshot restore.

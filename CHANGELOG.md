@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.22 · 2026-12-16** The Wizard no longer talks about the Well when you save the Mage at the Black Altar. He remembers the blood, the bribe or the offering you took, even after Continue.
+
 **Travel 2.21 · 2026-12-16** The Wizard remembers whether you left the Mage at the rim or paid for his rescue. [The Well](docs/qa/travel_road_v5/well_return.md) now records the decision before Travel so the Act II recap no longer credits an ordinary visit with a rescue or loss elsewhere.
 
 **Travel 2.20 · 2026-12-16** When the party leaves the Mage behind, the camera follows his last grip and holds on the empty [Whispering Well](docs/qa/travel_road_v5/well_refusal.md). The Batch 03 capture now waits for Table audio to stop before quitting.

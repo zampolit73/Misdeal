@@ -2088,6 +2088,10 @@ func _build_wizard_memory_line(event_id: String, detail: String) -> String:
 				"ranger":
 					return "Ты вернулся за Следопытом. Дорога всё-таки взяла с тебя плату."
 				"mage":
+					# Older result saves have the last resolved card but no Altar outcome.
+					var altar := get_event_outcome("black_altar")
+					if altar == "rescue_blood" or (altar.is_empty() and not resolved_card_ids.is_empty() and resolved_card_ids.back() == "black_altar"):
+						return "Круг погас на камне. А на твоей коже всё ещё горит."
 					return "Маг выбрался из колодца. Шёпот, кажется, выбрался вместе с ним."
 				_:
 					return "Ты спас чужую жизнь и оставил цену на собственной коже."
@@ -2121,6 +2125,8 @@ func _build_wizard_memory_line(event_id: String, detail: String) -> String:
 			return ""
 
 func _get_recruited_memory_line(role: String, count: int) -> String:
+	if role == "mage" and get_event_outcome("black_altar") == "rescue_gold":
+		return "Тридцать пять монет за Мага. А ведь ты даже не торговался."
 	if role == "mage" and get_event_outcome("whispering_well") == "rescue_gold":
 		return "За Мага ты отдал двадцать пять монет. Сколько он отдаст за тебя?"
 	var role_name := _get_memory_role_name(role)
@@ -2137,6 +2143,8 @@ func _get_recruited_memory_line(role: String, count: int) -> String:
 			return "%s присоединился. Я запомню, кого ты решил спасти." % role_name
 
 func _get_lost_memory_line(role: String, count: int) -> String:
+	if role == "mage" and get_event_outcome("black_altar") == "abandon_loot":
+		return "Сорок монет. Ты успел их пересчитать, пока он ещё дышал?"
 	if role == "mage" and get_event_outcome("whispering_well") == "leave_lost":
 		return "Когда ты отвернулся, он ещё держался за край."
 	var role_name := _get_memory_role_name(role)

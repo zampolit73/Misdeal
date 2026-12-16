@@ -183,3 +183,51 @@ func test_ordinary_well_visit_does_not_claim_the_mages_fate_elsewhere() -> void:
 		assert_eq(bridge._well(slot.state, RunState), "leave_lost" if fate == "lost" else "rescue")
 		well.queue_free()
 		await get_tree().process_frame
+
+func test_altar_memory_survives_continue_and_a_later_empty_well() -> void:
+	for action in ["rescue_blood", "rescue_gold", "abandon_loot"]:
+		RunState.reset_run()
+		RunState.choose_protagonist("knight")
+		RunState.gold = 50
+		RunState.current_offer_ids.assign(["black_altar", "ash_rest"])
+		assert_true(RunState.choose_card("black_altar"))
+		var altar := EVENT.instantiate()
+		add_child_autofree(altar)
+		var choice: Button = {"rescue_blood": altar.choice_a, "rescue_gold": altar.choice_b, "abandon_loot": altar.choice_c}[action]
+		choice.pressed.emit()
+		var slot: Dictionary = service.read_slot(RunState)
+		RunState.reset_run()
+		assert_eq(service.continue_scene(RunState, slot), SAVE.TABLE)
+		assert_eq(RunState.get_event_outcome("black_altar"), action)
+		assert_eq(RunState.gold, {"rescue_blood": 50, "rescue_gold": 15, "abandon_loot": 90}[action])
+		assert_eq(RunState.has_rescue_scar("mage"), action == "rescue_blood")
+		var line := RunState.consume_wizard_memory_line()
+		assert_true(line.contains({"rescue_blood": "Круг", "rescue_gold": "Тридцать пять", "abandon_loot": "Сорок"}[action]))
+		assert_false(line.contains("колодц"))
+		assert_eq(RunState.consume_wizard_memory_line(), "")
+		if action == "rescue_blood":
+			assert_eq(service.continue_scene(RunState, slot), SAVE.TABLE)
+			RunState.event_outcomes.erase("black_altar")
+			assert_eq(RunState.consume_wizard_memory_line(), line)
+			assert_eq(service.continue_scene(RunState, slot), SAVE.TABLE)
+			assert_eq(RunState.consume_wizard_memory_line(), line)
+		# Isolate an ordinary visit and a pending mark refusal from the Altar memory.
+		RunState.wizard_mark_slots.clear()
+		if action == "abandon_loot":
+			RunState.wizard_mark_card_id = "moon_seal"
+		RunState.current_offer_ids.assign(["whispering_well", "moon_seal"])
+		assert_true(RunState.choose_card("whispering_well"))
+		var well := preload("res://scenes/event/whispering_well.tscn").instantiate()
+		add_child_autofree(well)
+		well.leave_button.pressed.emit()
+		var results: Dictionary = service.read_slot(RunState).state.event_outcomes
+		assert_eq(results.get("black_altar"), action)
+		assert_eq(results.get("whispering_well"), "leave")
+		assert_eq(preload("res://scripts/core/act2_gateway_handoff.gd")._well(service.read_slot(RunState).state, RunState), "")
+		if action == "abandon_loot":
+			assert_eq(RunState.wizard_memory_pending_event, "wizard_mark_decline")
+			assert_false(RunState.consume_wizard_memory_line().is_empty())
+		assert_eq(RunState.consume_wizard_memory_line(), "")
+		altar.queue_free()
+		well.queue_free()
+		await get_tree().process_frame
