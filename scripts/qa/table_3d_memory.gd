@@ -56,7 +56,9 @@ func follow(cam: Camera3D,delta: float) -> void:
 		var active := not button.disabled and (button.has_focus() or button.is_hovered())
 		var label := button.get_node("Caption") as Label
 		var x := clampf(hull.get_center().x-label.size.x*0.5,5,1275-label.size.x)
-		label.position = Vector2(x-button.position.x,button.size.y-7).round()
+		# Leave a gutter between the squad caption and the archive at maximum sway.
+		var overlap := 12 if i==0 else 7
+		label.position = Vector2(x-button.position.x,button.size.y-overlap).round()
 		label.visible = active
 		emphasis[i] = move_toward(emphasis[i],1.0 if active else 0.0,delta*7.5)
 

@@ -2,6 +2,7 @@ extends "res://scripts/qa/table_3d_stonework.gd"
 ## The west aumbry is one opaque mesh. Coordinates here are local to the
 ## stone return. The parent supplies the existing Table button projections.
 enum { BOARD, POST, BINDING, LEAVES, LIP, GOLD, GILT, BULLION, IRON, WINE, COAL, SEAL, RIBBON, WAX, FIRE, SHADOW }
+const STRIP_ORDER := [0,1,3,0,3,2]
 const SQUAD := 2.43
 const ARCHIVE := 1.207
 const SILL := 0.608
@@ -83,16 +84,75 @@ func _carcass() -> void:
 		block(Vector3(-0.055,y-0.006,0.072),Vector3(2.409,0.109,0.465),BOARD,1.12)
 		_rail(-0.065,y,0.351,2.38,1.0)
 
-# Each rib follows a cubic from spring to cusp. Small rolled fillets run
-# along the broad oak ribs and follow the same silhouette at a distance.
+# Adjacent sections share a tangent and a normal at the join. The same
+# strip builder sweeps the oak ribs and turns the metal and wax profiles.
+func _strip(a: PackedVector3Array, b: PackedVector3Array, na: PackedVector3Array,
+		nb: PackedVector3Array, kind: int, tone: float, t0: float, t1: float) -> void:
+	var count := a.size()
+	brush.set_uv2(Vector2(kind,tone))
+	for i: int in range(count):
+		for step: int in STRIP_ORDER:
+			var u := step&1
+			var k := (i+u)%count
+			brush.set_normal(frame.basis*(na[k] if step<2 else nb[k]))
+			point(a[k] if step<2 else b[k],Vector2(float(i+u)/count,t0 if step<2 else t1))
+
 func _rib(a: Vector2,b: Vector2,c: Vector2,d: Vector2,r: float,z: float,kind: int,tone: float) -> void:
-	var n := 11 if r>0.023 else 7
-	var last := Vector3(a.x,a.y,z)
-	for i: int in range(1,n+1):
-		var u := a.bezier_interpolate(b,c,d,float(i)/n)
-		var next := Vector3(u.x,u.y,z)
-		rod(last,next,r,kind,tone)
-		last = next
+	var steps := clampi(ceili((a.distance_to(b)+b.distance_to(c)+c.distance_to(d))*9.0),8,24)
+	var sides := 10 if r>0.027 else 6
+	var last := PackedVector3Array()
+	var previous := PackedVector3Array()
+	for i: int in range(steps+1):
+		var u := float(i)/steps
+		var xy := a.bezier_interpolate(b,c,d,u)
+		var tangent := a.bezier_derivative(b,c,d,u).normalized()
+		var side := Vector3(-tangent.y,tangent.x,0)
+		var line := PackedVector3Array()
+		var normals := PackedVector3Array()
+		var width := r*(1.0+0.063*sin(u*PI*2.0)-0.085*u)
+		for j: int in range(sides):
+			var angle := TAU*j/sides
+			var n := side*cos(angle)+Vector3.BACK*sin(angle)
+			line.append(Vector3(xy.x,xy.y,z)+n*width)
+			normals.append(n)
+		if i>0:
+			_strip(last,line,previous,normals,kind,tone,float(i-1)/steps,u)
+		last = line
+		previous = normals
+
+# Section.x is radius and section.y is height along local Y. Soft normals
+# use the chord across each profile sample. The last ring closes to a pin.
+func _turned(origin: Vector3, profile: PackedVector2Array, kind: int, tone: float,
+		sides: int, irregularity := 0.0) -> void:
+	var last := PackedVector3Array()
+	var previous := PackedVector3Array()
+	var end := profile.size()-1
+	for i: int in range(end+1):
+		var line := PackedVector3Array()
+		var normals := PackedVector3Array()
+		var slope := (profile[mini(end,i+1)]-profile[maxi(i-1,0)]).normalized()
+		for j: int in range(sides):
+			var angle := TAU*j/sides
+			var ray := Vector3(cos(angle),0,sin(angle))
+			var ripple := 0.51*cos(3.0*angle)+0.28*sin(5.0*angle)+0.21*cos(8.0*angle)
+			var radius := profile[i].x*(1.0+irregularity*ripple)
+			var lift := irregularity*radius*(0.44*sin(4.0*angle)+0.4*cos(2.0*angle))
+			line.append(origin+ray*radius+Vector3.UP*(profile[i].y+lift))
+			normals.append(ray*slope.y-Vector3.UP*slope.x)
+		if i>0:
+			_strip(last,line,previous,normals,kind,tone,float(i-1)/end,float(i)/end)
+		last = line
+		previous = normals
+
+func _boss(pos: Vector3, gilded: bool) -> void:
+	var saved := frame
+	frame *= Transform3D(Basis(Vector3.RIGHT,PI*0.5),pos)
+	_turned(Vector3.ZERO,PackedVector2Array([Vector2(0.131,-0.004),Vector2(0.132,0.016),
+		Vector2(0.121,0.035),Vector2(0.112,0.033),Vector2(0.105,0.018)]),GOLD,0.88 if gilded else 0.49,26)
+	_turned(Vector3.ZERO,PackedVector2Array([Vector2(0.115,0.019),Vector2(0.108,0.044),
+		Vector2(0.082,0.068),Vector2(0.041,0.084),Vector2(0.001,0.088)]),
+		BULLION if gilded else IRON,1.0 if gilded else 0.73,28)
+	frame = saved
 
 func _tracery() -> void:
 	# Shadowed back, scribed to the inside of the stone hood.
@@ -131,42 +191,60 @@ func _tracery() -> void:
 		_rib(lower,Vector2(0.092*s,4.328),Vector2(0.153*s,4.399),joint,0.017,0.193,GOLD,1.16)
 		_rib(joint,Vector2(0.288*s,4.413),Vector2(0.282*s,4.739),neck,0.017,0.193,GOLD,1.23)
 		_rib(neck,Vector2(0.143*s,4.743),Vector2(0.069*s,4.79),peak_tip,0.017,0.193,GOLD,1.01)
+		_rib(Vector2(s*0.041,4.073),Vector2(s*0.062,4.368),Vector2(s*0.283,4.368),Vector2(s*0.246,4.272),0.016,0.234,GILT,1.18)
+		_rib(Vector2(s*0.234,4.635),Vector2(s*0.262,4.481),Vector2(s*0.108,4.523),Vector2(s*0.145,4.571),0.014,0.219,GOLD,1.23)
+		_rib(Vector2(s*0.339,4.63),Vector2(s*0.389,4.582),Vector2(s*0.561,4.568),Vector2(s*0.477,4.677),0.016,0.231,GOLD,1.10)
+		_rib(Vector2(s*0.009,4.534),Vector2(s*0.066,4.717),Vector2(s*0.138,4.683),Vector2(s*0.121,4.651),0.017,0.207,POST,1.38)
 		_rib(Vector2(0.009*s,4.019),Vector2(s*0.049,4.172),Vector2(s*0.164,4.162),Vector2(s*0.162,4.103),0.021,0.226,GILT,1.32)
-	shaft(Vector3(0,3.961,0.219),0.004,0.063,0.115,GILT,1.3,7)
+	_turned(Vector3(0,3.962,0.219),PackedVector2Array([Vector2(0.002,0),Vector2(0.028,0.042),
+		Vector2(0.025,0.071),Vector2(0.062,0.097),Vector2(0.056,0.118),Vector2(0.024,0.126)]),GILT,1.26,12)
+	shaft(Vector3(0,4.343,0.213),0.010,0.020,0.261,GOLD,1.23,9)
+	shaft(Vector3(0,4.604,0.213),0.026,0.004,0.08,GOLD,1.28,9)
 	shaft(Vector3(0,4.076,0.219),0.064,0.014,0.074,GOLD,1.23,7)
 
 # Curved spine with raised cords. The stock behind the spine catches the
 # candle at a much lower value than the gilt bindings on the two usable books.
 func _volume(x: float,y: float,z: float,w: float,h: float,tone: float,laid := false) -> void:
 	var saved := frame
-	frame *= Transform3D(Basis(Vector3.BACK,-PI*0.5 if laid else 0.0),Vector3(x,y,z))
+	var variation := sin(18.27*x+11.65*y+4.08*tone)
+	var twist := -PI*0.5 if laid else variation*minf(0.018,0.009/h)
+	frame *= Transform3D(Basis(Vector3.BACK,twist),Vector3(x,y,z))
 	block(Vector3(0,h*0.5,-0.143),Vector3(w*0.94,h*0.958,0.214),LEAVES,0.72)
 	for s: float in [-1,1]:
 		block(Vector3(s*w*0.461,h*0.5,-0.127),Vector3(w*0.078,h,0.253),BINDING,tone)
 	var radius := w*0.5
-	for i: int in range(6):
-		var a := Vector3(cos(i*PI/6.0),0,0.573*sin(i*PI/6.0))
-		var b := Vector3(cos((i+1)*PI/6.0),0,0.573*sin((i+1)*PI/6.0))
+	var divisions := 9
+	var dye := tone+0.12*variation
+	for i: int in range(divisions):
+		var a := Vector3(cos(i*PI/divisions),0,0.72*sin(i*PI/divisions))
+		var b := Vector3(cos((i+1)*PI/divisions),0,0.72*sin((i+1)*PI/divisions))
 		var up := Vector3.UP*h
-		face(a*radius,b*radius,b*radius+up,a*radius+up,BINDING,tone)
-		face(a*radius+up,b*radius+up,up,up,BINDING,tone)
-		for fraction: float in [0.115,0.763,0.899]:
+		brush.set_uv2(Vector2(BINDING,dye))
+		for step: int in STRIP_ORDER:
+			var u := step&1
+			var v := 1 if step>1 else 0
+			var arc := b if u==1 else a
+			brush.set_normal(frame.basis*Vector3(arc.x*0.72,0,arc.z/0.72).normalized())
+			point(arc*radius+up*v,Vector2(float(i+u)/divisions,v))
+		face(a*radius+up,b*radius+up,up,up,BINDING,dye)
+		var cords := [0.105,0.68,0.915] if variation>0.14 else [0.127,0.804]
+		for fraction: float in cords:
 			var base := up*fraction
-			var half_band := Vector3.UP*minf(0.011,h*0.018)
-			var p := a*(radius+0.009)+base
-			var q := b*(radius+0.009)+base
-			face(p-half_band,q-half_band,q+half_band,p+half_band,LIP,tone)
+			var half_band := Vector3.UP*minf(0.014,h*(0.021+variation*0.004))
+			var p := a*(radius+0.008)+base
+			var q := b*(radius+0.008)+base
+			face(p-half_band,q-half_band,q+half_band,p+half_band,LIP,dye)
 	frame = saved
 
 func _row(x: float,y: float,widths: Array,heights: Array,z: float) -> void:
 	for i: int in range(widths.size()):
 		var width: float = widths[i]
-		_volume(x+width*0.5,y+0.049,z+0.033*cos(7.91*i),width,heights[i],1.0+0.42*sin(i*8.86+2.4*y))
+		_volume(x+width*0.5,y+0.049,z+0.044*cos(7.91*i)-0.013*i,width,heights[i],1.0+0.42*sin(i*8.86+2.4*y))
 		x += width+0.007
 
 func _library() -> void:
-	_row(-1.139,CROWN,[0.143,0.152,0.099,0.178,0.096],[0.391,0.477,0.464,0.429,0.347],0.150)
-	_row(0.36,CROWN,[0.145,0.212,0.124,0.148],[0.386,0.447,0.327,0.366],0.145)
+	_row(-1.139,CROWN,[0.143,0.152,0.099,0.178,0.096],[0.331,0.537,0.464,0.414,0.310],0.150)
+	_row(0.36,CROWN,[0.145,0.212,0.124,0.148],[0.347,0.487,0.302,0.395],0.145)
 	_volume(-0.404,3.755,0.177,0.151,0.735,1.26,true)
 	_volume(-0.361,3.904,0.126,0.143,0.668,1.01,true)
 	_row(-1.148,SQUAD,[0.126,0.125,0.159],[1.013,0.976,0.89],0.098)
@@ -175,8 +253,14 @@ func _library() -> void:
 	_volume(-0.593,1.316,0.135,0.119,0.306,1.13,true)
 	_volume(-0.55,1.426,0.112,0.096,0.24,0.83,true)
 	_row(-1.157,SILL,[0.130,0.152,0.118,0.119],[0.45,0.464,0.398,0.416],0.159)
+	# Butt the fore-edges against the row at left. Stagger the raised heads
+	# in depth and use the actual preceding thickness as the new support.
+	var stack := 0.66
 	for i: int in range(3):
-		_volume(-0.575+i*0.043,0.74+0.154*i,[0.186,0.138,0.216][i],0.15,0.943-0.039*i,[1.23,0.76,1.32][i],true)
+		var thickness: float = [0.166,0.118,0.177][i]
+		_volume(-0.581+i*0.029,stack+thickness*0.5,[0.186,0.138,0.216][i],
+			thickness,0.943-0.039*i,[1.23,0.76,1.32][i],true)
+		stack += thickness
 		_volume(0.462-0.032*i,0.736+0.144*i,0.105+0.021*i,0.142,0.536,0.68+0.18*i,true)
 
 func _disc(p: Vector3,r: float,h: float,kind: int,tone: float,segments := 14) -> void:
@@ -207,10 +291,8 @@ func _armorial() -> void:
 	rod(c+Vector3(-0.213,0.06,0.019),c+Vector3(0.213,0.06,0.019),0.018,GILT,1.56)
 	for i: int in range(3):
 		var boss := Vector3(-0.305+i*0.304,0.219,0.032)
-		_disc(boss,0.132,0.033,IRON,0.79)
-		hoop(boss+Vector3.BACK*0.037,0.116,0.010,GOLD,0.91)
-		_disc(boss+Vector3.BACK*0.032,0.107,0.049,BULLION if i==0 else IRON,1.04,18)
-		_disc(boss+Vector3.BACK*0.079,0.047,0.016,GILT if i==0 else IRON,1.03,12)
+		_boss(boss,i==0)
+		_disc(boss+Vector3.BACK*0.086,0.027,0.012,GILT if i==0 else IRON,1.03,12)
 	block(Vector3(0.491,0.506,0.039),Vector3(0.193,0.144,0.039),GOLD,0.94)
 	_star(Vector3(0.44,0.506,0.073),0.126,6,GILT,1.49)
 
@@ -228,10 +310,14 @@ func _grimoire() -> void:
 		var end := p+Vector3(i*0.097,-0.287,0.070)
 		var a := Vector3(0.052,0.018*i,0)
 		face(p-a,p+a,end+a,end-a,RIBBON,1.11)
-	_disc(p,0.149,0.037,SEAL,0.85)
-	hoop(p+Vector3.BACK*0.048,0.117,0.023,SEAL,1.17)
-	_disc(p+Vector3.BACK*0.036,0.098,0.022,SEAL,0.88)
-	_star(p+Vector3.BACK*0.055,0.088,6,SEAL,1.06)
+	var saved := frame
+	frame *= Transform3D(Basis(Vector3.RIGHT,PI*0.5),p)
+	_turned(Vector3.ZERO,PackedVector2Array([Vector2(0.149,-0.017),Vector2(0.151,0.017),
+		Vector2(0.140,0.038),Vector2(0.121,0.052),Vector2(0.112,0.035),
+		Vector2(0.098,0.028),Vector2(0.001,0.033)]),SEAL,1.0,32,0.072)
+	frame = saved
+	hoop(p+Vector3.BACK*0.033,0.098,0.007,SEAL,0.78)
+	_star(p+Vector3.BACK*0.032,0.084,6,SEAL,1.07)
 
 func _folio(squad: bool) -> void:
 	var x := 0.043 if squad else 0.309
@@ -273,42 +359,36 @@ func _folio(squad: bool) -> void:
 	targets.append(hull)
 	frame = Transform3D.IDENTITY
 
+# Warm, translucent lip surrounding a sunken pool. Runs down the wood
+# start at the puddle and end in rounded drops with unequal necks.
 func _candle() -> void:
 	var base := Vector3(LAMP.x,ARCHIVE+0.049,LAMP.z)
-	# A hollowed crown, with a lip worn down on the side of the runnels.
-	shaft(base,0.128,0.111,0.018,WAX,0.72,18)
-	var rim := PackedVector3Array()
-	for i: int in range(18):
-		var angle := TAU*i/18.0
-		var ray := Vector3.BACK.rotated(Vector3.UP,angle)
-		var h := 0.342+0.018*sin(3.0*angle)+0.009*cos(7.0*angle)-0.019*ray.z
-		rim.append(base+ray*(0.091+0.004*sin(5.0*angle))+Vector3.UP*h)
-		if i%2==0:
-			var length := 0.054+0.118*(0.5+0.5*sin(i*4.315))
-			var tip := rim[i]-Vector3.UP*length
-			shaft(tip,0.009,0.018,length-0.004,WAX,1.05,7)
-	for i: int in range(18):
-		var a := rim[i]
-		var b := rim[(i+1)%18]
-		var low_a := Vector3(a.x,base.y,a.z)
-		var low_b := Vector3(b.x,base.y,b.z)
-		var well := base+Vector3.UP*0.306
-		face(low_a,low_b,b,a,WAX,0.95)
-		face(a,b,well,well,WAX,1.08)
-	for i: int in range(3):
-		var drop := Vector3(base.x+0.056*(i-1),base.y+0.011,0.367)
-		var length: float = [0.116,0.184,0.144][i]
-		rod(drop,drop-Vector3.BACK*0.086,0.019,WAX,0.88)
-		var tip := drop-Vector3.UP*length
-		shaft(tip,0.010,0.018,length,WAX,0.96,8)
-		shaft(tip-Vector3.UP*0.014,0.015,0.010,0.020,WAX,1.02,8)
-		shaft(tip-Vector3.UP*0.028,0.003,0.015,0.014,WAX,1.02,8)
-	shaft(base+Vector3.UP*0.304,0.011,0.006,0.102,SHADOW,0.3,7)
-	# The widest part sits just above the wick. Keep the base fixed in wind.
-	shaft(LAMP-Vector3.UP*0.042,0.006,0.023,0.036,FIRE,1.0,9)
-	shaft(LAMP-Vector3.UP*0.006,0.023,0.024,0.051,FIRE,1.0,9)
-	shaft(LAMP+Vector3.UP*0.045,0.024,0.011,0.069,FIRE,1.0,9)
-	shaft(LAMP+Vector3.UP*0.114,0.011,0.001,0.081,FIRE,1.0,9)
+	_turned(base,PackedVector2Array([Vector2(0.128,0.0),Vector2(0.116,0.014),
+		Vector2(0.096,0.023),Vector2(0.089,0.046),Vector2(0.090,0.293),
+		Vector2(0.095,0.337),Vector2(0.087,0.359),Vector2(0.076,0.362),
+		Vector2(0.070,0.351),Vector2(0.058,0.309),Vector2(0.001,0.306)]),WAX,0.94,32,0.13)
+	for i: int in range(11):
+		var ray := Vector3.BACK.rotated(Vector3.UP,i*TAU/11.0+0.08*sin(7.3*i))
+		var length := 0.051+0.21*pow(0.5+0.5*sin(i*8.63),2.0)
+		var width := 0.014+0.007*cos(i*8.14)
+		var start := base+ray*0.089+Vector3.UP*0.35
+		_drip(start,length,width)
+	for i: int in range(4):
+		var offset: float = [-0.082,-0.037,0.007,0.067][i]
+		var drop := Vector3(base.x+offset,base.y+0.012,0.367)
+		var length: float = [0.048,0.174,0.122,0.198][i]
+		var width: float = [0.009,0.012,0.010,0.014][i]
+		rod(drop,drop-Vector3.BACK*0.081,width*1.39,WAX,0.94)
+		_drip(drop,length,width)
+	rod(base+Vector3.UP*0.304,LAMP+Vector3(-0.008,0.009,0),0.009,SHADOW,0.33)
+	_turned(LAMP,PackedVector2Array([Vector2(0.003,-0.059),Vector2(0.022,-0.045),
+		Vector2(0.026,-0.012),Vector2(0.027,0.011),Vector2(0.024,0.04),
+		Vector2(0.017,0.084),Vector2(0.008,0.127),Vector2(0.001,0.192)]),FIRE,1.0,16)
+
+func _drip(start: Vector3,length: float,width: float) -> void:
+	_turned(start,PackedVector2Array([Vector2(0.001,-length),Vector2(width,-length+width),
+		Vector2(0.75*width,-length+2.5*width),Vector2(0.69*width,-0.4*length),
+		Vector2(width,-0.013),Vector2(width*1.45,0.0),Vector2(0.001,0.007)]),WAX,1.09,9,0.11)
 
 const BINDINGS := """
 shader_type spatial;
@@ -332,10 +412,15 @@ float grain(vec2 k){
 	return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1)),u.x),u.y);
 }
 float roll(float d,float w){return exp(-d*d*w);}
+// Fade small tooled details instead of flashing thin lines at table scale.
+float impression(float d,float half_width,float pixel){
+	float pad=max(0.0006,pixel*0.62);
+	return 1.0-smoothstep(half_width-pad,half_width+pad,abs(d));
+}
 void vertex(){
 	float flame=step(13.5,UV2.x)*(1.0-step(14.5,UV2.x));
 	float high=smoothstep(0.0,0.174,VERTEX.y-candle.y);
-	VERTEX.x+=flame*high*(0.026*sin(hours*6.3)+0.015*cos(hours*9.39));
+	VERTEX.x+=flame*high*(0.016*sin(hours*6.3)+0.016*cos(hours*9.39)+0.017*sin(hours*3.17+20.0*(VERTEX.y-candle.y)));
 	VERTEX.y+=flame*high*0.022*sin(hours*13.8);
 	p=VERTEX;
 	normal_case=NORMAL;
@@ -356,7 +441,7 @@ void fragment(){
 	float alcove=0.38+0.63*smoothstep(-0.117,0.328,p.z);
 	float light=1.0/(1.0+13.6*dot(ray,ray));
 	float barrier=1.0-0.76*smoothstep(2.387,2.518,height);
-	barrier*=0.14+0.86*smoothstep(1.150,1.277,height);
+	barrier*=0.081+0.919*smoothstep(1.179,1.277,height);
 	float fire=pulse*light*barrier;
 	float edge=1.0-abs(dot(n,eye));
 	float recess=min(min(abs(height-3.573),abs(height-2.362)),min(abs(height-1.15),abs(height-0.556)));
@@ -366,7 +451,9 @@ void fragment(){
 	vec3 sky=mix(vec3(0.18,0.21,0.30),vec3(0.35,0.14,0.095),smoothstep(1.5,4.0,night));
 	vec2 st=vec2(p.x+0.48*p.z,p.y+0.38*p.z);
 	float cloud=grain(st*5.71);
-	float fine=grain(st*111.0);
+	float pixel=max(length(dFdx(UV)),length(dFdy(UV)));
+	float footprint=length(fwidth(st));
+	float fine=mix(grain(st*112.0),0.5,smoothstep(0.008,0.038,footprint));
 	float hide=grain(st*40.0+vec2(cloud,0.64));
 	float lustre=0.0;
 	float ash=0.89+0.165*hide+0.055*fine;
@@ -375,19 +462,41 @@ void fragment(){
 	vec3 base=vec3(0.03,0.015,0.009);
 	if(mat<1.5){
 		vec2 board=mat<0.5?st:st.yx;
-		float bend=grain(board*vec2(2.1,7.28));
-		float fibres=grain(board*vec2(5.0,68.4)+vec2(0.0,bend*1.65+0.44*cloud));
-		float annual=sin(156.1*board.y+4.0*bend+3.2*cloud);
-		float rub=smoothstep(0.19,0.362,p.z)*smoothstep(0.25,0.80,cloud);
-		base=vec3(0.223,0.099,0.048)*(0.58+0.43*fibres+0.075*annual+0.149*cloud);
-		base+=vec3(0.063,0.042,0.016)*rub;
-		lustre=0.09+0.24*rub;
+		float bend=grain(board*vec2(2.27,7.42));
+		float fibre_y=board.y+0.017*bend+0.008*cloud+0.003*hide;
+		float fibres=grain(vec2(board.x*3.26,fibre_y*77.4));
+		float annual=sin(218.1*fibre_y+3.0*bend+1.4*cloud);
+		float rubbed=smoothstep(0.19,0.362,p.z)*smoothstep(0.26,0.73,cloud);
+		float pore=grain(vec2(board.x*16.1,fibre_y*185.0));
+		float texture_weight=1.0-smoothstep(0.011,0.029,footprint);
+		base=vec3(0.244,0.111,0.051)*(0.48+0.50*fibres+0.14*annual*texture_weight+0.19*cloud+0.135*pore);
+		base+=vec3(0.081,0.043,0.017)*rubbed;
+		base=mix(base,base*vec3(0.44,0.49,0.52),texture_weight*smoothstep(0.70,0.93,pore));
+		lustre=0.076+0.26*rubbed;
 	}else if(mat<4.5){
-		base=mix(vec3(0.126,0.074,0.048),vec3(0.317,0.119,0.047),smoothstep(0.57,1.53,tone));
-		base*=0.49+0.47*facing+0.24*cloud+0.17*hide;
-		if(mat>2.5&&mat<3.5) base=vec3(0.45,0.286,0.152)*(0.72+0.21*grain(st*vec2(11.0,252.0)));
-		if(mat>3.5) base=mix(base,vec3(0.431,0.233,0.098),0.61);
-		lustre=0.18+0.31*cloud;
+		// A limited family of vegetable dyes. Pigment wears away over
+		// the raised cords first. Each book carries its own leather grain.
+		float dye=fract(13.7*tone);
+		vec3 tannin=mix(vec3(0.136,0.100,0.079),vec3(0.312,0.108,0.042),dye);
+		if(dye<0.23) tannin=vec3(0.115,0.091,0.074);
+		if(dye>0.87) tannin=vec3(0.236,0.055,0.027);
+		float crest=pow(max(n.z,0.0),4.0);
+		base=tannin*(0.47+0.34*facing+0.38*cloud+0.26*hide+0.35*crest);
+		if(mat<2.5){
+			vec2 press=abs(UV-vec2(0.5,0.53));
+			float collar=impression(press.y-0.32,0.011,pixel);
+			float rule=impression(press.y-0.266,0.006,pixel);
+			float label=1.0-smoothstep(0.061,0.091,abs(UV.y-0.611));
+			float lozenge=impression(abs(UV.x-0.5)*0.27+abs(UV.y-0.39)-0.068,0.008,pixel);
+			float emboss=collar+0.60*rule+lozenge*step(0.64,dye)+0.47*impression(abs(UV.y-0.61)-0.072,0.009,pixel);
+			float wear=crest*(0.13+0.87*smoothstep(0.24,0.72,hide));
+			base*=1.0-0.59*label*step(0.29,dye);
+			base+=vec3(0.26,0.141,0.058)*emboss*wear;
+			base+=vec3(0.136,0.074,0.033)*pow(cloud,3.0)*crest;
+		}
+		if(mat>2.5&&mat<3.5) base=vec3(0.44,0.286,0.152)*(0.73+0.27*grain(st*vec2(11.0,163.0)));
+		if(mat>3.5) base=mix(base,vec3(0.453,0.245,0.09),0.29+0.51*hide);
+		lustre=0.16+0.37*cloud;
 	}else if(mat<8.5){
 		vec3 bronze=mix(vec3(0.411,0.212,0.079),vec3(0.94,0.563,0.202),smoothstep(0.25,0.79,cloud));
 		base=bronze*(0.48+0.27*fine+0.22*hide);
@@ -398,20 +507,30 @@ void fragment(){
 		vec2 margin=min(UV,1.0-UV);
 		float dist=min(margin.x,margin.y);
 		float border=1.0-step(0.01,abs(tone-1.0));
-		float rules=border*(roll(dist-0.059,11900.0)+0.52*roll(dist-0.082,33000.0));
-		float stitches=0.5+0.5*sin((UV.x+UV.y)*190.0);
-		rules+=border*0.73*roll(dist-0.029,15000.0)*stitches;
+		vec2 uv=UV;
+		float gilt=impression(dist-0.06,0.005,pixel)+0.48*impression(dist-0.079,0.003,pixel);
+		float cord=impression(dist-0.025,0.005,pixel);
+		float stitch=0.36+0.64*smoothstep(-0.4,0.1,sin((uv.x+uv.y)*154.0));
+		vec2 point=margin-vec2(0.137,0.158);
+		float leaf=impression(abs(point.x)+0.87*abs(point.y)-0.081,0.006,pixel);
+		float tendril=impression(length(point)-0.045,0.004,pixel);
+		float rules=border*(gilt+0.77*cord*stitch+(0.66*leaf+0.42*tendril)*(1.0-smoothstep(0.21,0.34,margin.x)));
 		// Small blind-stamped diamonds inside the ruled edge.
 		float seam=margin.x<margin.y?UV.y:UV.x;
 		float diamond=abs(fract(seam*14.0)-0.5)+abs(dist-0.112)*13.0;
 		float tooling=roll(diamond-0.265,94.0)*border*smoothstep(0.095,0.145,max(margin.x,margin.y));
-		rules+=tooling*(mat<9.5?0.31:0.89);
+		rules+=tooling*(1.0-smoothstep(0.012,0.042,pixel))*(mat<9.5?0.31:0.89);
 		float scuff=(1.0-smoothstep(0.0,0.08,dist))*smoothstep(0.25,0.83,hide);
 		float center=roll(UV.x-0.46,6.0)*roll(UV.y-0.4,4.0);
-		base=mat<9.5?vec3(0.352,0.068,0.034):vec3(0.147,0.131,0.112);
+		base=mat<9.5?vec3(0.376,0.064,0.028):vec3(0.147,0.131,0.112);
 		base*=0.49+0.25*cloud+0.14*hide+0.57*center;
-		base+=vec3(0.323,0.159,0.059)*(0.32*scuff*border+rules*(0.34+0.37*hide));
-		lustre=0.16+0.17*cloud+0.39*rules;
+		base+=vec3(0.323,0.159,0.059)*(0.32*scuff*border+rules*(0.60+0.56*hide));
+		float rub=grain(st*vec2(15.0,5.0));
+		float curl=smoothstep(0.145,0.19,uv.x)*(1.0-smoothstep(0.19,0.226,uv.x));
+		float stamping=border*impression(dist-0.048,0.008,pixel);
+		base*=1.0-0.32*stamping-0.25*curl*border;
+		base+=vec3(0.125,0.049,0.017)*scuff*border*smoothstep(0.43,0.84,rub);
+		lustre=0.12+0.19*cloud+0.30*rules;
 	}else if(mat<12.5){
 		base=(mat<11.5?vec3(0.498,0.025,0.012):vec3(0.47,0.015,0.014))*(0.44+0.48*facing+0.29*cloud);
 		lustre=0.45;
@@ -429,14 +548,28 @@ void fragment(){
 	color+=lustre*(vec3(0.11,0.093,0.075)*(glint+0.38*edge)+gold*(fire*beam*1.41+0.10*edge));
 	color*=alcove*timber_shadow;
 	color+=gold*fire*(0.066+0.089*beam);
+	if(mat>10.5&&mat<12.5){
+		float sheen=pow(max(0.0,dot(n,normalize(vec3(-0.63,0.41,0.53)))),13.0);
+		color=color*vec3(0.88,0.8,0.83)*(0.67+0.47*hide)+vec3(0.51,0.129,0.06)*sheen;
+	}
 	if(mat>12.5&&mat<13.5){
-		float wax=smoothstep(-0.31,-0.069,p.y-candle.y);
-		color=base*(0.27+0.44*facing+0.09*hide)*vec3(0.91,0.76,0.68)+gold*pulse*wax*(0.57+0.36*facing);
+		float depth=max(0.0,candle.y-p.y);
+		float wax=exp(-depth*5.33);
+		float raised=smoothstep(0.95,1.092,tone);
+		float side=clamp(0.43+0.46*facing+0.12*n.y,0.1,1.0);
+		float sheen=pow(max(dot(n,normalize(vec3(-0.29,0.53,0.69))),0.0),13.0);
+		color=(vec3(0.64,0.392,0.196)+vec3(0.147,0.132,0.083)*raised)*side;
+		color+=vec3(1.0,0.51,0.12)*wax*pulse*(1.302+0.23*hide);
+		color+=vec3(0.71,0.58,0.42)*sheen*(0.37+wax);
+		color*=(0.90+0.177*hide)*(0.79+0.21*smoothstep(0.015,0.087,abs(height-1.256)));
 	}
 	if(mat>13.5&&mat<14.5){
-		float tip=smoothstep(0.019,0.196,p.y-candle.y);
-		color=mix(vec3(1.74,1.13,0.57),vec3(1.32,0.31,0.036),tip)*pulse;
-		color=mix(color,vec3(0.33,0.18,0.24),1.0-smoothstep(-0.043,-0.006,p.y-candle.y));
+		float tip=smoothstep(0.008,0.162,p.y-candle.y);
+		float core=pow(max(0.0,dot(n,eye)),1.7);
+		float foot=1.0-smoothstep(-0.061,-0.026,p.y-candle.y);
+		color=mix(vec3(1.2,0.41,0.04),vec3(1.47,1.12,0.69),core*(1.0-tip));
+		color+=vec3(0.33,0.39,0.23)*(1.0-tip)*pulse;
+		color=mix(color,vec3(0.46,0.192,0.127),foot);
 	}
 	if(mat>14.5) color=vec3(0.028,0.011,0.006);
 	// Contact at the raised fittings, spine, shelf lips and carved oak.
@@ -448,7 +581,7 @@ void fragment(){
 	if(mat<1.5) color*=0.71+0.23*smoothstep(-0.97,-0.03,n.y);
 	if(mat>4.5&&mat<8.5){
 		float key=pow(max(0.0,dot(n,normalize(vec3(-0.27,0.82,0.63)))),7.0);
-		color=color*vec3(0.62,0.59,0.55)*(0.64+0.31*cloud+0.13*fine)+vec3(0.38,0.228,0.113)*key;
+		color=color*vec3(0.62,0.59,0.55)*(0.64+0.31*cloud+0.13*fine)+vec3(0.343,0.213,0.112)*key;
 		color+=vec3(0.29,0.19,0.091)*roll(st.y-2.875,105.0)*glint;
 	}
 	if(mat>8.5&&mat<10.5){
@@ -475,7 +608,7 @@ void fragment(){
 		float upright=roll(p.x+0.926,20.0)*roll(height-2.62,1.12);
 		float stripe=roll(abs(n.y)-0.42,5.6);
 		if(mat>1.5){
-			color+=vec3(0.39,0.20,0.063)*polish*(0.18+0.82*stripe)*ash;
+			color+=vec3(0.39,0.20,0.063)*polish*(0.24+0.76*stripe)*ash;
 			// Preserve a contact line between stacked leather spines.
 			float stacks=step(-0.568,p.x)*(1.0-smoothstep(1.123,1.2,height));
 			float crown=roll(n.y-0.42,14.0)*smoothstep(0.08,0.24,p.z);
@@ -493,7 +626,7 @@ void fragment(){
 		color+=vec3(0.312,0.133,0.016)*pendant;
 		if(height>2.461&&height<3.534){
 			color*=1.04+0.194*smoothstep(2.86,2.94,height);
-			color+=vec3(0.310,0.211,0.085)*high_spot;
+			color+=vec3(0.241,0.173,0.094)*high_spot;
 			if(mat>7.5) color*=vec3(0.69,0.76,0.84);
 		}
 	}
@@ -501,6 +634,36 @@ void fragment(){
 		float mark=abs(UV.y-0.272)-0.11;
 		float shade=roll(mark,350.0)*roll(UV.x-0.154,202.0);
 		color+=vec3(0.062,0.033,0.017)*shade*hide;
+	}
+	// Preserve the lower value of blued metal next to the gilded boss.
+	if(mat>6.5&&mat<8.5){
+		float keyhole=pow(max(0.0,dot(n,normalize(eye+vec3(0.129,0.89,0.80)))),25.0);
+		float polish_line=roll(dot(reflect(-eye,n),normalize(vec3(0.37,0.81,0.45)))-0.66,127.0);
+		color+=vec3(0.065,0.041,0.017)*polish_line*cloud;
+		float rim=pow(1.0-abs(dot(n,eye)),2.3);
+		if(mat>7.5) color=color*vec3(0.40,0.435,0.535)+vec3(0.125,0.126,0.115)*keyhole;
+		else color+=vec3(0.44,0.28,0.091)*keyhole;
+		color+=vec3(0.121,0.067,0.039)*rim;
+	}
+	// Local contact and edge wear use cabinet coordinates so the marks stay
+	// attached as the viewer shifts focus between the two cards.
+	if(mat<1.5){
+		float lip=smoothstep(0.325,0.36,p.z);
+		float shiny=roll(recess-0.092,530.0);
+		float age=0.4+0.6*cloud;
+		color+=vec3(0.19,0.112,0.041)*age*lip*shiny*(0.35+0.82*abs(n.y));
+		color*=1.0-0.35*roll(height-0.121,60.0);
+	}
+	if(mat>1.5&&mat<4.5){
+		float lower=1.0-smoothstep(1.06,1.20,height);
+		float recess_wear=smoothstep(0.19,0.37,p.z);
+		float band=roll(height-1.12,240.0)+roll(height-0.816,436.0)+roll(height-0.939,511.0);
+		color*=1.0-lower*(0.18+0.32*band)*(1.0-0.44*recess_wear);
+		color*=1.0-0.53*roll(p.x-0.154,4.6)*roll(height-1.937,2.2);
+		color*=1.0-0.22*roll(height-3.6,15.0);
+	}
+	if(mat>10.5&&mat<11.5){
+		color+=vec3(0.29,0.062,0.028)*roll(dot(n,normalize(vec3(-0.68,0.23,0.65)))-0.94,460.0);
 	}
 	// Broken pools on the rounded spines and oblique shelf edge.
 	float wick_line=roll(p.x-candle.x,12.0);
@@ -511,7 +674,7 @@ void fragment(){
 	}
 	float interest=height>2.426?focus.x:focus.y;
 	if((mat>8.5&&mat<12.5)||(mat>4.5&&mat<8.5&&height>1.23&&height<3.556)){
-		color=color*(1.0+0.41*interest)+gold*interest*0.114;
+		color=color*(1.0+0.32*interest)+gold*interest*(0.064+0.049*edge);
 	}
 	ALBEDO=color*(0.52+0.48*smoothstep(0.014,0.22,p.y));
 }

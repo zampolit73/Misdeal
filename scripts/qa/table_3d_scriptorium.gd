@@ -535,7 +535,12 @@ void fragment(){
 			col=vec3(0.262,0.020,0.022)*(0.32+0.73*pleat)*worn;
 			col+=vec3(0.159,0.018,0.007)*stitch_mark*pleat*worn;
 			col+=vec3(0.105,0.011,0.004)*pleat*smoothstep(0.30,0.94,UV.y);
-			col*=0.48+0.52*smoothstep(0.11,0.63,UV.y);
+			float selvedge=line(UV.x-0.964,0.007)+line(UV.y-0.979,0.005);
+			float threads=0.78+0.22*sin(UV.y*260.0+UV.x*27.0);
+			col*=0.68+0.39*pleat;
+			col+=vec3(0.162,0.052,0.016)*selvedge*threads*worn;
+			col+=vec3(0.101,0.008,0.007)*pow(pleat,5.0)*smoothstep(0.4,0.83,UV.y);
+			col*=0.46+0.54*smoothstep(0.11,0.67,UV.y);
 		}
 		col*=0.57+0.43*smoothstep(0.0,0.04,min(UV.x,1.0-UV.x));
 	}else if(mat<11.5){

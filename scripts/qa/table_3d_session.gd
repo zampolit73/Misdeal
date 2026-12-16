@@ -160,7 +160,7 @@ func _study_castle(stage: Node) -> void:
 	print("LIVE_CASTLE_PASS 13 positions, 5 phases, ",sample_size," frames per phase")
 
 # Off-axis detail from the seat, preserving the same 216 x 472 design-pixel
-# field of view. This viewport exists only for one QA frame on the large run.
+# field of view. Two extra QA angles inspect the trim, wax and shelf supports.
 func _cabinet_detail(cam: Camera3D) -> void:
 	var window := SubViewport.new()
 	window.size = Vector2i(864,1888)
@@ -176,11 +176,28 @@ func _cabinet_detail(cam: Camera3D) -> void:
 	lens.set_frustum(472.0*pixel,Vector2(-532,124)*pixel,cam.near,cam.far)
 	await RenderingServer.frame_post_draw
 	var shot := window.get_texture().get_image()
-	window.queue_free()
 	if shot == null or shot.get_size() != Vector2i(864,1888) or shot.save_png(evidence.path_join("cabinet_detail.png")) != OK:
+		window.queue_free()
 		_fail("cabinet detail")
 		return
-	print("LIVE_CABINET_DETAIL_PASS 864x1888")
+	# Keep the game camera, clock, hover state and viewport untouched.
+	var aim := Vector3(-7.407,2.44,-4.23)
+	for index: int in range(2):
+		var angle := 0.975 if index==0 else 0.52
+		var radius := 9.83
+		lens.global_position = aim+Vector3(radius*sin(angle),0.46-0.23*index,radius*cos(angle))
+		lens.look_at(aim)
+		lens.rotate_object_local(Vector3.BACK,-radius*sin(angle)*0.019)
+		lens.set_perspective(rad_to_deg(2.0*atan(768.0/(radius*256.0))),cam.near,cam.far)
+		window.render_target_update_mode = SubViewport.UPDATE_ONCE
+		await RenderingServer.frame_post_draw
+		shot = window.get_texture().get_image()
+		if shot==null or shot.save_png(evidence.path_join("cabinet_angle_%d.png"%index))!=OK:
+			window.queue_free()
+			_fail("cabinet angle")
+			return
+	window.queue_free()
+	print("LIVE_CABINET_DETAIL_PASS 864x1888 seat and two inspection angles")
 
 # QA-only details. Render the actual skinned model in the existing hall,
 # with the same lights and pose. Do not advance the focus reel or change saves.
@@ -261,6 +278,8 @@ func _check_books() -> bool:
 			return false
 		var other: Button = table.archive_button if i==0 else table.squad_button
 		if caption.get_global_rect().intersects(other.get_global_rect()):
+			return false
+		if i==0 and caption.get_global_rect().end.y+3.0>table.archive_button.get_global_rect().position.y:
 			return false
 		await _frame("shelf_"+str(i))
 		_click(item)
