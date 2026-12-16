@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.40 (2026-12-16)** Built a stone gallery around the optional three-dimensional table. Moved Squad and Archive to the west cabinet and set the Memory window in the opposite wall. Added a torch patrol, passing crows, moving weather, worn cloth, reflected colour on the floor and softer moving hand shadows. Wind, distant fires and ash advance with Act I. The gallery uses existing keyboard shortcuts and lets the achievement queue wait while the player reads a caption.
+
 **Table 3D V0.39 (2026-12-16)** Hung the Memory glass on two bronze chains above the Archive book in Table 3D. The setting catches the light as the glass brightens with discoveries and focus. The label and click target follow the camera. Added QA coverage for the pointer, M, Esc, return focus, the active offer and the F4 fallback.
 
 **Table 3D V0.38 (2026-12-16)** Reduced both decorative stacks to 74.5% of the previous card dimensions on the QA table. Replaced the projecting gold plates and freestanding book shelves with low trays and fitted, angled lecterns. Added wear, edge stitching, grain and local contact shadows to the playing surface.

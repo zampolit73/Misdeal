@@ -1,5 +1,27 @@
 # Table 3D — playable QA run and hall study
 
+**Table 3D V0.40 (2026-12-16)** [Act I gallery](https://github.com/zampolit73/Misdeal/commit/0ae5b1642209315e1e5df93a84243e2966251cdd), [firelight and motion captures](https://github.com/zampolit73/Misdeal/commit/ff56b0fb2705bdf4314ce3a996a266bd31aa7dd1) and [caption priority](https://github.com/zampolit73/Misdeal/commit/d904064c12723cf4e4a43b7117cb532126512435). F6 runs `scenes/qa/table_3d_run.tscn` on `qa/table-3d-prototype`. F4 restores the painted table when idle. This is a review build. F5 and the free camera retain the earlier scenes.
+
+The new stonework, cabinet and exterior are generated in GDScript. The owner's reference supplied the composition. The two opaque mesh surfaces use the existing cover art under `assets/pixel/ui/table_navigation_v5/` and the existing `assets/story/a1v2/approved_vitrazh_memory.png` for the east window and its projected colour. No new artwork or dependencies were imported. The table radius in the live scene changed from 1.175 to 1.09 times the source radius to show more of the floor. The V0.38 piles retain their trays. Lantern pools, moonlight and coloured spill are calculated in materials. Soft hand shadows follow the rig with a projected offset for wrist height.
+
+The west shelves carry Squad (Tab) and Archive (A), an hourglass and sealed letters. Memory (M) stays in the chapel. The live buttons follow the projected corners. Only hovered or focused captions appear. They use the existing achievement blocker group while visible, so a pending notice can resume afterwards. F4 removes the group membership and restores the 2D controls.
+
+| Offer | View from the table |
+| --- | --- |
+| I–III | Moving cloud, lit windows, occasional crows and a torch on the bridge. |
+| IV–VI | Stronger draughts at the standards and fog at the foot of the towers. |
+| VII–IX | Local fires below the skyline. |
+| X–XII | Red light reaches the floor and ash crosses the openings. |
+| XIII | The bridge is empty. The city burns and the cloth pulls hard. |
+
+`table_3d_vigil.gd` reads the number of completed cards through the stage. The first four phases start at 0, 3, 6 and 9. `RunState.is_boss_due()` selects the final view. The `southern_march` fact reverses the patrol. `silenced_witness` extinguishes the near western tower. Both are visual interpretations for review. No extra story flags, checkpoint fields or HUD elements. The QA session supplies the elapsed time across table visits and F4.
+
+Local checks used Godot 4.8 headless for mesh construction, focus and 121 camera positions at each target size. A separate EGL shader check toggled both story facts in all five phases. Only the west tower lights and the direction of patrol changed. The patrol remained absent at XIII.
+
+[Godot 4.7.2 Linux Compatibility run](https://github.com/zampolit73/Misdeal/actions/runs/49753318649) at d904064, artifact 16976879353. Mesa llvmpipe captured 1280×720 and 960×540. The isolated campaign covers the first offer, focus, F4, the Lost Purse event, both checkpoints, return and restore, the Memory page, clicks on both books, return focus and entry into Bone Patrol. `LIVE_CASTLE_PASS` checks the 13 positions and captures five lighting studies with offers and HUD hidden. These use the first deal without advancing the run or writing a new checkpoint. The smaller capture contains 48 frames per phase at 24 fps. The larger capture includes a 120-frame offer sequence. Compare with V0.39 artifact 16931013302.
+
+The opening offer and both focus stills at each size matched V0.39 inside both card faces (x 455–599 and 679–823, y 350–633 in 1280×720 coordinates), the top counters, left Hold, Fate and the two pile counts. All seven sampled regions matched across 120/120 frames of the 1280×720 sequence. The strips exposed below a lifted card show the new tabletop. The 2D fallback and event frames were byte-identical at both sizes. The shelf and Memory captions are unobscured in the new focus captures. No script or shader errors. The existing V-Sync and 32 ObjectDB exit warnings also occur in V0.39. A full run through XIII and physical GPU timing on Windows are still pending.
+
 **Table 3D V0.39 (2026-12-16)** [Memory setting](https://github.com/zampolit73/Misdeal/commit/3ee0bd841308677906ca9cb65f471cf379de58a4) and [east wall light and viewer timing](https://github.com/zampolit73/Misdeal/commit/ec17ffb0a5aff64e20fbd0fb35747f9225a53acb) on `qa/table-3d-prototype`. F6 launches `scenes/qa/table_3d_run.tscn`. The right standard gives way to a suspended panel above the Archive. `table_3d_memory.gd` cuts the pointed glass and cartouche from the existing navigation textures and builds the bronze returns, fittings and two chains in one opaque mesh. `MemoryTable/MemoryWindow` owns input and the live count. Its projected centre follows the cartouche. The original 2D layers, reflection strips, label and hit rectangle return on stage removal. No new art files, profile writes or light nodes.
 
 Local Godot 4.7.2 headless geometry check with 121 camera positions per size (x = −0.24 to +0.24) covered the full glass and cartouche inside the 178 × 200 logical target at both 1280×720 and 960×540. A separate control harness with substitute page art exercised the caption and shader input at each count from 0 to 24, the discovery tween, hover, figure and plaque clicks, keyboard and return focus at three camera poses. This checks state and layout independently of rendered colour.

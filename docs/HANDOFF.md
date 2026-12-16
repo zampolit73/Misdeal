@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.40 (2026-12-16)** Stay on `qa/table-3d-prototype`. Open `scenes/qa/table_3d_run.tscn` with F6. The [gallery notes](qa/TABLE_3D_PROTOTYPE.md) supersede the lecterns and suspended glass in V0.38–39. Inspect the west books (Tab and A), east window (M), hover, focus after Esc and F4 when idle. Check the skyline on returning for cards IV, VII, X and XIII. Preserve the existing offer, modal and Memory controllers. Owner review, a continuous campaign through XIII and Windows GPU timing remain open.
+
 **Table 3D V0.39 (2026-12-16)** Stay on `qa/table-3d-prototype`. Launch `scenes/qa/table_3d_run.tscn` with F6. Check the space above the Archive lectern while switching focus between offers. Hover the glass, open it by click or M and close it with Esc. F4 at idle restores the painted window. The [QA notes](qa/TABLE_3D_PROTOTYPE.md) include matching frames and test scope. Keep the live Table controller and the V0.38 furniture. Awaiting owner review of the east bay and Windows hardware checks.
 
 **Table 3D V0.38 (2026-12-16)** Stay on qa/table-3d-prototype. Open `scenes/qa/table_3d_run.tscn` with F6. Hover each offer, inspect the gap to each pile and the page blocks above the two split stops. Check Tab and A and compare the original painting with F4 when idle. [Camera and measurements](qa/TABLE_3D_PROTOTYPE.md). Keep the live count labels and book actions in Table. Owner review and physical GPU timing remain open.
