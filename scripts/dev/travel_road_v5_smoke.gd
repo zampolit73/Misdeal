@@ -104,17 +104,30 @@ func _run() -> void:
 					if id=="lost_purse":
 						var detail: bool = t>=ROAD.INSERT_IN and t<ROAD.INSERT_OUT
 						_check(stage.insert.visible==detail and stage.world.visible!=detail,caption+" exclusive wide/detail shot")
-						if action in ["safe","all_in"]:
+						if action!="untouched":
 							_check(is_instance_valid(stage.insert_grip),caption+" original grip present")
-							_check(stage.insert_grip.visible==(detail and t>=ROAD.HANDOFF and t<ROAD.INSERT_OUT-0.06),caption+" grip only during pickup")
+							_check(not (stage.insert_grip.visible and stage.reaching_hand.visible),caption+" only one hand")
+							_check(not stage.insert_grip.visible or (detail and t>=ROAD.HANDOFF),caption+" no early loot")
+							_check(not stage.reaching_hand.visible or (detail and t<ROAD.HANDOFF),caption+" empty approach only")
 						else:
 							_check(not is_instance_valid(stage.insert_grip),caption+" no invented grip")
 						if t>=ROAD.INSERT_OUT:
 							_check(-tr.origin.x/tr.x.length()>390.0,caption+" stale baked purse offscreen")
-						if detail and t>ROAD.HANDOFF+0.16:
+						if detail and action!="untouched" and t>ROAD.HANDOFF+0.16:
 							_check(stage.insert_result.modulate.a>0.99,caption+" final actual outcome visible")
 					elif is_instance_valid(stage.state_layer) and action!="leave_lost":
 						_check(stage.state_layer.visible==(t>=ROAD.HANDOFF),caption+" outcome committed at handoff")
+				if id=="lost_purse" and action!="untouched":
+					stage.seek(ROAD.HANDOFF-0.001)
+					var reach := stage.reaching_hand.transform
+					_check(stage.reaching_hand.visible and stage.reach_shadow.visible and stage.insert_result.modulate.a==0.0,caption+" empty reach")
+					stage.seek(ROAD.HANDOFF)
+					_check(stage.insert_grip.visible and not stage.reaching_hand.visible and stage.insert_result.modulate.a==1.0,caption+" atomic transfer")
+					_check(reach.origin.distance_to(stage.insert_grip.position)<0.1,caption+" wrist registration")
+					stage.seek(4.08)
+					_check(not stage.insert_grip.visible and not stage.grip_shadow.visible,caption+" clean payoff")
+					stage.seek(ROAD.HANDOFF-0.001)
+					_check(stage.reaching_hand.visible and stage.reaching_hand.transform==reach,caption+" exact rewind")
 				if id=="rattling_bridge" and action.begins_with("rush_"):
 					stage.seek(2.90)
 					for role in party:
