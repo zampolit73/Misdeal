@@ -1,0 +1,38 @@
+# Travel 2.21 · From the Whispering Well back to the Table
+
+## Reproduction
+
+On 1f3f8a5 the Well remembered that the event had been resolved, but the choice itself only reached the film. A later Act II summary could attribute the Mage's fate to this visit even if the hero had simply walked away from an empty well. Both forms of rescue also collapsed to the same generic answer.
+
+The result commits the choice in the existing `event_outcomes` dictionary before the first save attempt. The decision survives disabled Travel, a write retry, a skipped shot and Continue. No animation clock, camera, input state, price or new save field is serialized. The previous gateway fallback remains available for older checkpoints without a Well entry. Their missing payment history cannot be reconstructed.
+
+The Wizard uses the existing one-shot memory when the party returns. His line about paying for the Mage only plays for `rescue_gold`. The remark about the final grip requires `leave_lost`. The rescue scar and higher-priority interventions keep their previous lines. A normal `leave` adds no companion memory.
+
+## Verification
+
+[Godot 4.7.2 comparison](https://github.com/zampolit73/Misdeal/actions/runs/49832604266) on [295bd74](https://github.com/zampolit73/Misdeal/commit/295bd74b57a94bc2dde0679d70633bdce38fb338). Linux, Xvfb, GL Compatibility, 24 fps. The automation and capture driver stay on the QA branch. [32 stills and logs](https://github.com/zampolit73/Misdeal/actions/runs/49832604266/artifacts/17016887121), limited retention, ZIP SHA-256 `eb2fcccac64b8d90644a28571c92977e719e3405f5073f054823597dc14b065f`. CRC verified. Windows and human input were not tested.
+
+Seed 17127, initial offer Well / Moon Seal, fixture gold 50. Each choice ran through five routes. Double choice and Continue signals must not duplicate the resolution. The menu reader runs in a new process for each cold resume.
+
+| Route | Check |
+| --- | --- |
+| Full watch | One finish and one usable Table, no residual overlay |
+| Double Esc at 3.41 s | Identical hand to full watch, no pause menu, 960×540 |
+| Double skip button at 3.41 s | One return and the same hand as full watch |
+| Continue from result | Restore the committed outcome before the next deal and show the pending line once, 960×540 |
+| Continue after autosave at Table | Restore the two displayed cards and do not replay the consumed line |
+
+All 20 passed. A result checkpoint precedes the next draw and contains no offers. Continuing at that point can generate different cards. A settled Table checkpoint includes the actual hand. The automation verified these two contracts separately.
+
+| Choice | Party after resolution | Gold | Scar |
+| --- | --- | ---: | --- |
+| Knight refuses | Knight, Mage lost | 50 | No |
+| Knight pays | Knight and Mage | 25 | No |
+| Knight offers blood | Knight and Mage | 50 | Yes |
+| Mage walks away | Mage | 50 | No |
+
+Focused GUT passed 4 tests and 54 assertions, including a blocked temporary save and retry. The gateway smoke passed 193/193. The isolated GUT process reported four instances and two resources at shutdown. The 20 campaign processes had no such errors.
+
+Supplemental Godot 4.8 headless checks compared the original and revised scripts using the real event, disk writer and restored checkpoint. For each of six cases, later resolutions and a victory over XIII were simulated via RunState to inspect the gateway summary. The two controlled prior-fate fixtures now give a neutral recap. The Mage protagonist remains neutral. Refusal and the two payments preserve their exact keys. This check did not simulate combat difficulty or establish the natural frequency of these histories.
+
+Batch 03 passed 72/72 routes with 288 legacy and 576 current samples. It now checks all eight Well actions before Travel and after snapshot restore. Campaign handoff passed 715/715 across seven rosters. The separate campaign save test passed 373/373 and retained a defeat sound on shutdown in the local run.

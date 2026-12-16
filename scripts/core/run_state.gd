@@ -2121,6 +2121,8 @@ func _build_wizard_memory_line(event_id: String, detail: String) -> String:
 			return ""
 
 func _get_recruited_memory_line(role: String, count: int) -> String:
+	if role == "mage" and get_event_outcome("whispering_well") == "rescue_gold":
+		return "За Мага ты отдал двадцать пять монет. Сколько он отдаст за тебя?"
 	var role_name := _get_memory_role_name(role)
 	if count > 1:
 		return "Снова кого-то тащишь за собой. На этот раз — %s." % role_name
@@ -2135,6 +2137,8 @@ func _get_recruited_memory_line(role: String, count: int) -> String:
 			return "%s присоединился. Я запомню, кого ты решил спасти." % role_name
 
 func _get_lost_memory_line(role: String, count: int) -> String:
+	if role == "mage" and get_event_outcome("whispering_well") == "leave_lost":
+		return "Когда ты отвернулся, он ещё держался за край."
 	var role_name := _get_memory_role_name(role)
 	if count > 1:
 		return "Ещё одна жизнь оставлена за столом. Сегодня это %s." % role_name

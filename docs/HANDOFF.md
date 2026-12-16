@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.21 · 2026-12-16** [Well return](qa/travel_road_v5/well_return.md). Seed 17127, Knight, refuse or pay 25 gold. Continue from the result and then from a settled deal. The new memory appears once. Preserve the blood scar line and a neutral visit as Mage. Next compare the Black Altar with the Well when the Mage’s fate is already settled. Check that the scene, the table line and the Act II recap agree. Do not infer a new Well choice from a later fate.
+
 **Travel 2.20 · 2026-12-16** [Last grip](qa/travel_road_v5/well_refusal.md). Seed 17127 as Knight, leave the Mage behind. Check the last hand on the rim at 3.41 s, the empty opening after 4.07 s and the return to the path at 4.59 s. Compare ordinary leave as Mage. Keep the loss outcome separate from an uneventful departure. Next review the handoff from the road to the table on a skipped shot and a full watch, including a loaded save.
 
 **Travel 2.19 · 2026-12-16** Seed 17127, choose the Well as Knight and rescue the Mage with blood. Compare with gold, then replay as Ranger with Knight and Jack. Check the falling drop at 2.44–2.71 s and the return to the original climb at 3.22 s. Keep both detail shots separate from the party camera. Next inspect the refusal (leave_lost) against these rescues. [Blood rescue](qa/travel_road_v5/well_blood.md)

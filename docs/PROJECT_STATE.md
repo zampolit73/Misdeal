@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.21 · 2026-12-16** [Whispering Well return](qa/travel_road_v5/well_return.md). The event now records its actual outcome before the result checkpoint. The Wizard recalls leaving the Mage behind or buying his freedom. Act II can distinguish a neutral visit from a rescue or loss elsewhere. Existing saves retain their fallback.
+
 **Travel 2.20 · 2026-12-16** The [Whispering Well refusal](qa/travel_road_v5/well_refusal.md) shows the Mage losing his grip on the rim. Both rescue routes retain their original climb. Batch 03 releases the last Table sound before exit.
 
 **Travel 2.19 · 2026-12-16** The Whispering Well shows the price of rescuing the Mage before the existing climb. The blood and gift close-ups now move the Well scenery independently of the travelling party. The native Batch 03 scale check stays in force. [Blood rescue](qa/travel_road_v5/well_blood.md)
