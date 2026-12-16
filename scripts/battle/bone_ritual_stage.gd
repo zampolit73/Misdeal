@@ -412,6 +412,7 @@ func _split_pursuit(upper: BattleUnit, lower: BattleUnit, knight: BattleUnit, go
 	var low := lower.position - knight.position
 	var high := upper.position - knight.position
 	var anchor: Vector2 = goals[knight]
+	_upper_reach(upper, lower, knight, goals, high, low)
 	if anchor.x < 222.0 or anchor.y > 365.0 or low.y < 6.0 or high.y < 0.0: return
 	if high.length() > upper.attack_range + knight.body_radius or low.length() > lower.attack_range + knight.body_radius + 6.0: return
 	# Only start if the walking Knight can cross before the next swing.
@@ -444,6 +445,23 @@ func _split_pursuit(upper: BattleUnit, lower: BattleUnit, knight: BattleUnit, go
 		if spread.y > 44.0 and high.x > 0.5:
 			var hold := _pursuit_reach(upper, knight, false) * smoothstep(0.0, 8.0, high.x)
 			goals[upper].y -= (spread.y - 44.0) * hold
+
+# When both Thralls trail the Knight, separating their lanes can leave
+# the upper hand just short. Ease in along the swing without turning.
+func _upper_reach(upper: BattleUnit, lower: BattleUnit, knight: BattleUnit, goals: Dictionary, high: Vector2, low: Vector2) -> void:
+	if high.x > -32.0 or high.y > -16.0 or low.x > -42.0 or low.y <= high.y: return
+	if responses.has(upper) or high.length() > upper.attack_range + knight.body_radius + 6.0: return
+	if not attacks.has(upper) or attacks[upper].target != knight: return
+	# A walking Knight can still turn away during the partner's swing.
+	var weight := _pursuit_reach(upper, knight, true, 0.18)
+	if weight <= 0.0: return
+	var foot: Vector2 = goals[upper]
+	var gap: Vector2 = goals[knight] - foot
+	if gap.x <= 0.0 or gap.y <= 0.0: return
+	var step := 12.0 * smoothstep(70.0, 85.0, gap.length())
+	var contact := foot + gap.normalized() * step
+	var room := contact.distance_to(goals[lower])
+	goals[upper] = foot.lerp(contact, weight * smoothstep(54.0, 68.0, room))
 
 # If the Knight stays on this side of the pair, reach from the near
 # shoulder. Once he has passed, use the space behind him instead.
@@ -480,7 +498,7 @@ func _close_pursuit(upper: BattleUnit, lower: BattleUnit, knight: BattleUnit, go
 	goals[lower] = anchor + gap.lerp(contact, weight)
 
 
-func _pursuit_reach(actor: BattleUnit, knight: BattleUnit, facing_right: bool) -> float:
+func _pursuit_reach(actor: BattleUnit, knight: BattleUnit, facing_right: bool, lead: float = 0.23) -> float:
 	if attacks.has(actor) and attacks[actor].target == knight:
 		var note: Dictionary = attacks[actor]
 		var age: float = last_time - note.at
@@ -488,7 +506,7 @@ func _pursuit_reach(actor: BattleUnit, knight: BattleUnit, facing_right: bool) -
 			if note.has("faces_right") != facing_right: return 0.0
 			return 1.0 - smoothstep(0.065, 0.24, age)
 	if actor.frame_state not in ["walk", "idle"]: return 0.0
-	return 1.0 - smoothstep(0.04, 0.23, actor.attack_cooldown)
+	return 1.0 - smoothstep(0.04, lead, actor.attack_cooldown)
 
 # Near vertical approaches can project a right-facing Thrall to the
 # right of its victim. Let it pass below the Knight before the turn.
