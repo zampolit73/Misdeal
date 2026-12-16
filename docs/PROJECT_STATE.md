@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.44 · 60bcd05 (2026-12-16)** At [this checkpoint](https://github.com/zampolit73/Misdeal/actions/runs/49813360732) the west cabinet in the optional [3D campaign](qa/TABLE_3D_PROTOTYPE.md) now shares the position of its flame with the hall lighting. Thinner tracery, stamped leather, overlapping volumes and the wax rim are procedural. The 2D default, card positions and book controls are unchanged.
+
 **Table 3D V0.43 (2026-12-16)** The optional [3D table](qa/TABLE_3D_PROTOTYPE.md) now has a carved bookcase in the west wall. The red squad journal and the sealed archive use raised fittings on separate inclined bindings. Their original Table buttons track the new covers. The HUD, deal, rules and 2D default are unchanged. [Godot campaign check](https://github.com/zampolit73/Misdeal/actions/runs/49789187538).
 
 **Table 3D V0.42 (2026-12-16)** In the optional [3D campaign](qa/TABLE_3D_PROTOTYPE.md), the two side walls now extend from the window piers towards the player. The west bookcase has a continuous oak foot and inclined bindings. The east memory pane is set into a deep sill with a stone base. Both live piles and their contact shadows use the reduced tray footprint. The two offered cards, counters, rules and 2D fallback retain their existing layout. [Campaign check](https://github.com/zampolit73/Misdeal/actions/runs/49765233908).
