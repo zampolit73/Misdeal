@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.20 · 2026-12-16** When the party leaves the Mage behind, the camera follows his last grip and holds on the empty [Whispering Well](docs/qa/travel_road_v5/well_refusal.md). The Batch 03 capture now waits for Table audio to stop before quitting.
+
 **Travel 2.19 · 2026-12-16** The hero squeezes a bloodstained cloth over the Whispering Well and sets it down as the Mage climbs out. Fixed the gift shot magnifying the party outside the frame. [Blood rescue](docs/qa/travel_road_v5/well_blood.md)
 
 **Death Wager pursuit · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_PURSUIT.md), Bone Thralls step closer as the Knight pursues an archer. Their swings now meet him when his health drops in the three reviewed moments.

@@ -1,3 +1,7 @@
+## Travel 2.20 · Well refusal · 2026-12-16
+
+Both cuff masks sample the original rim-grip pose. The registered stone front still hides the descending Mage. [Source hashes and review](qa/travel_road_v5/well_refusal.md).
+
 ## Travel 2.19 · Well blood rescue · 2026-12-16
 
 Original Well rescue cloth and Lost Purse glove. The existing glove masks frame the cloth. A runtime drop and two ripples mark contact with the water. All six Mage poses, the background and the resting cloth come from existing assets. [Sources and QA](qa/travel_road_v5/well_blood.md)

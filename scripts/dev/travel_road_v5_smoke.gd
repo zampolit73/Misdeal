@@ -136,15 +136,39 @@ func _run() -> void:
 						_check(stage.state_layer.transform.is_equal_approx(Transform2D.IDENTITY) and stage.state_layer.modulate.is_equal_approx(Color.WHITE),caption+" exact painted resting pose")
 						stage.seek(ROAD.HANDOFF-0.30)
 						_check(stage.well_coin.visible and stage.well_coin.transform==arc and not stage.state_layer.visible,caption+" deterministic reverse seek")
+				_check(stage.well_grips.size()==(2 if new_loss else 0),caption+" grips only on canonical refusal")
 				if new_loss:
 					var start: Vector2 = stage.waiting_layer.position
 					_check(stage.waiting_layer.texture==stage.well_mage_poses[0] and not stage.actors.has("mage"),caption+" same approved Mage without new party actor")
 					_check(not is_instance_valid(stage.state_layer) and not is_instance_valid(stage.sink_layer),caption+" no old painted Mage")
+					stage.seek(ROAD.HANDOFF-0.1)
+					_check(stage.shot=="detail" and not stage.world.visible and stage.well_stage.scale.x>2.0 and stage.world.scale.x<1.2,caption+" refusal insert isolates party scale")
+					_check(stage.waiting_layer.position==start and not stage.well_rim.visible,caption+" both hands still on the lip before refusal")
+					stage.seek(ROAD.HANDOFF+0.19)
+					var slip := stage.waiting_layer.transform
+					_check(not stage.well_grips[0].visible and stage.well_grips[1].is_visible_in_tree(),caption+" one last grip")
+					var knuckles := Vector2(17,36)
+					_check((slip*knuckles).distance_to(start+knuckles*stage.waiting_layer.scale)<0.01,caption+" last grip stays pinned")
 					stage.seek(ROAD.HANDOFF+0.35)
 					_check(stage.waiting_layer.visible and stage.well_rim.visible and stage.waiting_layer.position.y>start.y,caption+" real descent behind original rim")
+					stage.seek(ROAD.HANDOFF+0.46)
+					_check(not stage.well_grips[1].visible and stage.waiting_layer.position.y>slip.origin.y,caption+" both hands clear before descent")
+					var bounds := Rect2(VIS.logical_image(stage.waiting_layer.texture).get_used_rect())
+					bounds.position -= Vector2(48,48)
+					var lowest := 0.0
+					for tick in range(86):
+						stage.seek(ROAD.HANDOFF+tick*0.01)
+						var projected := stage.waiting_layer.global_transform*bounds
+						lowest = maxf(lowest,projected.end.y)
+					_check(lowest<622.0,caption+" entire falling cel stays above narration even behind stone")
 					stage.seek(ROAD.WELL_SINK_END)
 					_check(not stage.waiting_layer.visible,caption+" Mage disappears into well")
+					stage.seek(ROAD.HANDOFF+1.4)
+					_check(stage.shot=="wide" and stage.world.visible and stage.world.transform==stage.well_stage.transform,caption+" party returns to same framing")
+					stage.seek(ROAD.HANDOFF+0.19)
+					_check(stage.waiting_layer.transform==slip and stage.well_grips[1].is_visible_in_tree(),caption+" reverse seek to last grip")
 					stage.seek(0.0)
+					_check(stage.waiting_layer.rotation==0.0 and stage.waiting_layer.modulate==Color(0.88,0.91,1.0) and not stage.well_grips[1].visible,caption+" reset light and pose")
 					_check(stage.waiting_layer.visible and stage.waiting_layer.position==start,caption+" deterministic loss replay")
 				if new_climb:
 					for f in range(6):

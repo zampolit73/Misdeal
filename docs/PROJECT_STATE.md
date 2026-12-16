@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.20 · 2026-12-16** The [Whispering Well refusal](qa/travel_road_v5/well_refusal.md) shows the Mage losing his grip on the rim. Both rescue routes retain their original climb. Batch 03 releases the last Table sound before exit.
+
 **Travel 2.19 · 2026-12-16** The Whispering Well shows the price of rescuing the Mage before the existing climb. The blood and gift close-ups now move the Well scenery independently of the travelling party. The native Batch 03 scale check stays in force. [Blood rescue](qa/travel_road_v5/well_blood.md)
 
 **Death Wager pursuit · 2026-12-16** [Pursuit](qa/DEATH_WAGER_PURSUIT.md) verified in 299 paired fights. 153 more damage frames show Thrall contact with the Knight. Simulation and outcomes match.
