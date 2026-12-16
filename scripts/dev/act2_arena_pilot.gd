@@ -29,7 +29,7 @@ const DIVERSITY_ROLES := ["road_spearman", "road_cutthroat"]
 const DIVERSITY_COMBOS := ["АРБАЛЕТ · КОПЬЁ", "ГОЛОВОРЕЗ · ЗАСЛОН", "КОПЬЁ · РЕЗЕРВ", "РУБАКА · ПЕРЕХВАТ", "ЩИТ · ЛЕКАРЬ", "АРБАЛЕТ · ЗНАМЯ", "АРБАЛЕТ · ГОЛОВОРЕЗ"]
 const ROLE_TITLES := {"gart": "ГАРТ", "road_scout": "ДОЗОРНЫЙ", "road_field_medic": "ПОЛЕВОЙ ЛЕКАРЬ", "road_trapper": "ЛОВЧИЙ", "road_cleaver": "РУБАКА", "road_firepot": "ПОДЖИГАТЕЛЬ", "road_banner": "ЗНАМЕНОСЕЦ", "road_spearman": "КОПЕЙЩИК", "road_cutthroat": "ГОЛОВОРЕЗ"}
 
-@export_enum("Road:1", "Mills:2", "Forest:3", "StoneRoad:4", "FreeFair:5", "City:6", "Gart:7", "HumanRoles:8", "HumanRoles2:9", "HumanDiversity:10") var review_batch: int = 1
+@export_enum("Road:1", "Mills:2", "Forest:3", "StoneRoad:4", "FreeFair:5", "City:6", "Gart:7", "HumanRoles:8", "HumanRoles2:9", "HumanDiversity:10", "LivingPaths:11") var review_batch: int = 1
 
 func card_ids() -> Array:
 	match review_batch:
@@ -42,6 +42,7 @@ func card_ids() -> Array:
 		8: return ROLES_CARD_IDS
 		9: return BATCH2_CARD_IDS
 		10: return DIVERSITY_CARD_IDS
+		11: return ["act2_broken_signpost", "act2_snare_on_trail"]
 		_: return CARD_IDS
 
 var menu: Control
@@ -63,7 +64,7 @@ func _ready() -> void:
 	menu.add_child(background)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var title_by_batch := {1: "ЮЖНАЯ ДОРОГА · ПРОБНЫЕ АРЕНЫ", 2: "ЗОЛОТАЯ ЖАТВА · МЕЛЬНИЧНЫЕ АРЕНЫ", 3: "КРАСНЫЕ ПАРУСА · ЛЕСНЫЕ АРЕНЫ", 4: "ДОРОГА К ЯРМАРКЕ · ПРОБНЫЕ АРЕНЫ", 5: "ВОЛЬНАЯ ЯРМАРКА · ПРОБНЫЕ АРЕНЫ", 6: "ГОРОДСКИЕ ВОРОТА · ПРОБНЫЕ АРЕНЫ", 7: "XIII · ВОРОТА ЮЖНОЙ ДОРОГИ", 8: "ЮЖНАЯ ДОРОГА · НОВЫЕ ПРОТИВНИКИ", 9: "ЮЖНАЯ ДОРОГА · 4 НОВЫЕ РОЛИ", 10: "ЮЖНАЯ ДОРОГА · БОЕВОЕ РАЗНООБРАЗИЕ"}
+	var title_by_batch := {1: "ЮЖНАЯ ДОРОГА · ПРОБНЫЕ АРЕНЫ", 2: "ЗОЛОТАЯ ЖАТВА · МЕЛЬНИЧНЫЕ АРЕНЫ", 3: "КРАСНЫЕ ПАРУСА · ЛЕСНЫЕ АРЕНЫ", 4: "ДОРОГА К ЯРМАРКЕ · ПРОБНЫЕ АРЕНЫ", 5: "ВОЛЬНАЯ ЯРМАРКА · ПРОБНЫЕ АРЕНЫ", 6: "ГОРОДСКИЕ ВОРОТА · ПРОБНЫЕ АРЕНЫ", 7: "XIII · ВОРОТА ЮЖНОЙ ДОРОГИ", 8: "ЮЖНАЯ ДОРОГА · НОВЫЕ ПРОТИВНИКИ", 9: "ЮЖНАЯ ДОРОГА · 4 НОВЫЕ РОЛИ", 10: "ЮЖНАЯ ДОРОГА · БОЕВОЕ РАЗНООБРАЗИЕ", 11: "ЮЖНАЯ ДОРОГА · ЖИВЫЕ АРЕНЫ"}
 	var heading := _label(title_by_batch[review_batch], 30)
 	heading.position = Vector2(40, 24)
 	heading.size = Vector2(1200, 50)
@@ -73,7 +74,9 @@ func _ready() -> void:
 	var batch2_review := review_batch == 9
 	var diversity_review := review_batch == 10
 	var subtitle := _label("Гарт усилен: широкий удар топора и ярость при половине здоровья. Два варианта боя. F6." if boss_review else "Три локации из утверждённых карт. Настоящий боевой план и живые противники. Только F6.", 18)
-	if diversity_review:
+	if review_batch == 11:
+		subtitle.text = "Выберите состав отряда и арену. Пробные бои не меняют сохранения."
+	elif diversity_review:
 		subtitle.text = "Семь составов из полной колоды: длинное копьё, охота на тыл и новые сочетания."
 	elif roles_review:
 		subtitle.text = "Дозорный: лук и перехват сигнала. Лекарь: лечение союзников. Изолированная проверка F6."
@@ -89,7 +92,9 @@ func _ready() -> void:
 		panel.add_theme_stylebox_override("panel", SKIN.plate_style())
 		panel.position = Vector2(352, 132) if boss_review else Vector2(30 + i * 410, 150)
 		panel.size = Vector2(576, 408) if boss_review else Vector2(400, 345)
-		if batch2_review:
+		if review_batch == 11:
+			panel.position.x = 235 + i * 410
+		elif batch2_review:
 			panel.position = Vector2(20 + i * 315, 150)
 			panel.size = Vector2(295, 345)
 		elif diversity_review:
@@ -106,7 +111,7 @@ func _ready() -> void:
 			picture.size = Vector2(279, 105)
 		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		picture.texture = load(PILOT.PILOT_PLATES[ids[i]]) as Texture2D
+		picture.texture = preload("res://scripts/dev/act2_living_paths_v15.gd").plate(ids[i]) if review_batch == 11 else load(PILOT.PILOT_PLATES[ids[i]]) as Texture2D
 		picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		panel.add_child(picture)
 		var title := _label(("XIII · %s" % card.title) if boss_review else ("%d · %s" % [card.number, card.title]), 21)
@@ -329,7 +334,10 @@ func launch_review(id: String, party_count: int, formation: int = 0, deserters_l
 	state.last_battle_won = false
 	state.combat_formation_by_card[id] = formation
 	battle = BATTLE.instantiate() as Control
-	battle.set_script(ROLES_BATCH2 if review_batch == 9 else (ROLES_PILOT if review_batch == 8 else PILOT))
+	if review_batch == 11:
+		battle.set_script(preload("res://scripts/dev/act2_living_paths_v15.gd"))
+	else:
+		battle.set_script(ROLES_BATCH2 if review_batch == 9 else (ROLES_PILOT if review_batch == 8 else PILOT))
 	battle.set("road_card", card)
 	battle.set("road_facts", {"deserters_left": true} if deserters_left else {})
 	battle.set("isolated_encounter_review", true)

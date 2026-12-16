@@ -3925,6 +3925,22 @@
         "docs/qa/arena_scale_pass/v14/snare_on_trail.webp": "4d5ba31ed0002a5d07c1c772610e7aaac800fb757fe57c6e9e370e3f3b0462b0",
         "docs/qa/arena_scale_pass/v14/white_dust.webp": "6b7483cdcf9fb4531df2391a2c69be8609be44642398f59a28ee56cea4ee0696"
       }
+    },
+    {
+      "id": "act2-wind-v15-qa",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "aa65629cf2162fa62b3b260a258b2085a29a3ff1",
+      "obtained_on": "2026-12-16",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Byte-identical signpost QA copy from the V13 project art branch. No new external inputs.",
+      "evidence": "docs/qa/arena_scale_pass/v15/README.md",
+      "files": {
+        "docs/qa/arena_scale_pass/v15/broken_signpost.webp": "2e9d0a5e8fb7a1426f85c09291dad6ba351125b06c438ca32f183b2a14f8c4c4"
+      }
     }
   ],
   "release": {
