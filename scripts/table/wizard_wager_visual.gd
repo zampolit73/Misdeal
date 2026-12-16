@@ -27,8 +27,7 @@ static func apply(scene: Control) -> void:
 	for name in ["Sigil", "Divider", "ContractLine", "ContractSigil"]:
 		panel.get_node(name).hide()
 	_copy(panel.get_node("Title"), Rect2(181, 32, 382, 39), "СТАВКА ВОЛШЕБНИКА", 25, BONE)
-	_copy(panel.get_node("Quote"), Rect2(40, 77, 664, 30),
-		"«Следующий бой станет больнее. Добыча — вдвое слаще.»", 17, BONE)
+	set_quote(panel)
 
 	var risk := panel.get_node("RiskPanel") as Panel
 	var reward := panel.get_node("RewardPanel") as Panel
@@ -52,6 +51,12 @@ static func apply(scene: Control) -> void:
 		button.focus_neighbor_bottom = neighbor
 		button.focus_next = neighbor
 		button.focus_previous = neighbor
+
+static func set_quote(panel: Panel, returned_title: String = "") -> void:
+	var line := "«Следующий бой станет больнее. Добыча — вдвое слаще.»"
+	if not returned_title.is_empty():
+		line = "«%s» снова на столе. Сыграем на удвоение?" % returned_title
+	_copy(panel.get_node("Quote"), Rect2(40, 77, 664, 30), line, 17, BONE)
 
 static func _offer(panel: Panel, bounds: Rect2, art_name: String, kicker: String, value: String, detail: String) -> void:
 	_place(panel, bounds)

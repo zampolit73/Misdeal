@@ -1063,6 +1063,14 @@ func _show_wizard_wager() -> void:
 		_enable_offer_buttons()
 		return
 
+	# The wager takes focus before the usual return line can play. Show the
+	# promise on the offer itself, leaving the decision and its memory intact.
+	var returned_title := ""
+	if RunState.wizard_memory_pending_event == "held_card_return" and RunState.current_offer_ids.has(RunState.wizard_memory_pending_detail):
+		var returned := RunState.get_card(RunState.wizard_memory_pending_detail)
+		if returned != null:
+			returned_title = returned.title
+	TABLE_DS3_PASS.WAGER_VISUAL.set_quote(wager_panel, returned_title)
 	wager_root.visible = true
 	fate_spread_button.hide()
 	# The visible offer captures keyboard focus; no underlying card can be selected.

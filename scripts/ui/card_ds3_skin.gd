@@ -221,8 +221,16 @@ static func fit_table_copy(label: Label, preferred: int, minimum: int, max_lines
     var font := label.get_theme_font("font")
     # Printed descriptions must also fit the uncompressed font bounds. A
     # negative line-spacing override is not permission to rely on overflow.
-    var require_full_bounds := not legacy_gallery and label.name == "Description" and label.get_parent() != null and label.get_parent().has_node("PrintedOfferRule")
+    var printed_offer := not legacy_gallery and label.get_parent() != null and label.get_parent().has_node("PrintedOfferRule")
+    var require_full_bounds := printed_offer and label.name == "Description"
+    # WORD_SMART may fit two lines by carrying a few letters onto the next.
+    # Prefer the largest point size that keeps every printed word intact.
+    var title_words := PackedStringArray()
+    if printed_offer and label.name == "Title":
+        title_words = label.text.replace("\n", " ").split(" ", false)
     for point in range(preferred, minimum - 1, -1):
+        if not title_words.is_empty() and point > minimum and not _words_fit(title_words, font, point, label.size.x):
+            continue
         label.add_theme_font_size_override("font_size", point)
         var bounds := font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_CENTER, label.size.x, point)
         if not legacy_gallery:
@@ -243,7 +251,7 @@ static func fit_table_copy(label: Label, preferred: int, minimum: int, max_lines
         label.add_theme_font_override("font", compact)
     # Keep long printed descriptions inside their original physical bounds.
     # Preserve point size and visual bounds when glyphs force an extra line.
-    if not legacy_gallery and label.name in ["Title", "Description"] and label.get_parent() != null and label.get_parent().has_node("PrintedOfferRule"):
+    if printed_offer and label.name in ["Title", "Description"]:
         if label.get_line_count() <= max_lines and label.get_visible_line_count() == label.get_line_count():
             return
         var width := label.size.x
@@ -259,6 +267,12 @@ static func fit_table_copy(label: Label, preferred: int, minimum: int, max_lines
             tighter.spacing_glyph = -1
             label.set_meta("offer_regular", font)
             label.add_theme_font_override("font", tighter)
+
+static func _words_fit(words: PackedStringArray, font: Font, point: int, width: float) -> bool:
+    for word in words:
+        if font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, point).x > width:
+            return false
+    return true
 
 static func update_table_type(button: Button, type_label: String) -> void:
     var mark := button.get_node_or_null("TarotTypeMark") as TextureRect
