@@ -80,6 +80,52 @@ func test_fatal_hit_leaves_the_authored_fall_in_control() -> void:
 	assert_true(stage.responses.is_empty())
 
 
+func test_wager_recoil_and_recovery_share_one_draw_step() -> void:
+	for rate in [30, 60, 120]:
+		stage.drawn_front.clear()
+		stage.routes[enemy] = Vector2.ZERO
+		var dt := 1.0 / float(rate)
+		var previous := enemy.position
+		for shift in [42.0, -38.0, -22.0, 0.0, 0.0, 0.0]:
+			stage.offsets[enemy] = Vector2(shift, 0)
+			stage._guide_front([enemy], dt)
+			var foot := stage.display_point(enemy)
+			assert_lte(foot.distance_to(previous), 640.0 * dt + 0.001)
+			previous = foot
+		assert_eq(previous, enemy.position)
+		assert_eq(enemy.position, Vector2.ZERO)
+
+
+func test_wager_crossing_uses_the_visible_side_of_the_guard() -> void:
+	source.team = 1
+	source.visual_role = "crypt_guard"
+	source.position = Vector2(580, 310)
+	enemy.position = Vector2(514, 310)
+	stage.routes[enemy] = Vector2.ZERO
+	stage.offsets[source] = Vector2(-55, 0)
+	stage.offsets[enemy] = Vector2(55, 0)
+	stage._guide_front([source, enemy], 1.0 / 60.0)
+	assert_almost_eq(stage.display_point(source).x - stage.display_point(enemy).x, 66.0, 0.01)
+	assert_eq(enemy.position, Vector2(514, 310))
+	assert_eq(source.position, Vector2(580, 310))
+
+
+func test_wager_bite_closes_the_gap_and_releases_without_moving_jack() -> void:
+	source.visual_role = "jack"
+	source.position = Vector2(0, 310)
+	enemy.position = Vector2(116, 310)
+	stage.routes[enemy] = Vector2.ZERO
+	stage.offsets[enemy] = Vector2.ZERO
+	stage.last_time = 0.05
+	stage._guide_front([source, enemy], 1.0 / 30.0)
+	assert_almost_eq(stage.display_point(enemy).x, 102.0, 0.01)
+	assert_eq(stage.display_point(source), source.position)
+	stage.last_time = 0.30
+	stage.offsets[enemy] = Vector2.ZERO
+	stage._guide_front([source, enemy], 1.0 / 30.0)
+	assert_eq(stage.display_point(enemy), enemy.position)
+
+
 func test_wager_guard_and_thrall_have_room_without_moving_combat_positions() -> void:
 	stage.attacks.clear()
 	source.team = 1

@@ -25,6 +25,7 @@ var steps := {}
 var clearance := {}
 var passing := {}
 var last_front := {}
+var drawn_front := {}
 var done := false
 var pulses: Array[Dictionary] = []
 var bounds := {}
@@ -316,6 +317,8 @@ func layout() -> bool:
 		_advance(living,dt)
 		if not responses.is_empty() or not impact_shifts.is_empty():
 			_apply_reactions(living)
+		if impact_enabled and battle.encounter.encounter_id == "death_wager":
+			_guide_front(living, dt)
 		if battle.black_lantern_light_controller != null:
 			var light: BlackLanternLightController = battle.black_lantern_light_controller
 			var weight := _light_constraint(light.elapsed)
@@ -329,6 +332,47 @@ func layout() -> bool:
 	if battle.jack_occlusion_enabled or battle.jack_occlusion_probe:
 		battle._jack_occlusion.update(battle.units,get_parent(),battle.jack_occlusion_enabled,view)
 	return true
+
+# Include recoil in the step limit. Keep the eased feet apart, even when
+# the desired poses have already crossed to opposite sides of the shield.
+func _guide_front(living: Array[BattleUnit], dt: float) -> void:
+	var front: Array[BattleUnit] = []
+	var goals := {}
+	var bite: BattleUnit
+	var anchor := Vector2.ZERO
+	for actor in living:
+		var foot := display_point(actor)
+		goals[actor] = foot
+		if actor.visual_role == "jack" and attacks.has(actor):
+			var note: Dictionary = attacks[actor]
+			if last_time - note.at < 0.08:
+				bite = note.target
+				anchor = foot
+		if routes.has(actor) or actor.visual_role == "crypt_guard":
+			front.append(actor)
+			var previous: Vector2 = drawn_front.get(actor, actor.position)
+			goals[actor] = previous.move_toward(foot, dt * 540.0)
+	for pass_index in 2:
+		# Share the correction with the guard when Jack bites a thrall.
+		if bite != null and goals.has(bite) and routes.has(bite):
+			var reach: Vector2 = goals[bite] - anchor
+			goals[bite] = anchor + reach.limit_length(102.0)
+		for i in front.size():
+			for j in range(i + 1, front.size()):
+				_space_pair(front[i], front[j], goals, Vector2(66, 88))
+		for actor in front:
+			for hero in living:
+				if hero.team != 0: continue
+				var shape := Vector2(53, 70)
+				var delta: Vector2 = (goals[actor] - goals[hero]) / shape
+				if delta.length_squared() < 1.0:
+					goals[actor] += (delta.normalized() - delta) * shape
+	for actor in front:
+		var foot := display_point(actor)
+		var previous: Vector2 = drawn_front.get(actor, actor.position)
+		var next := previous.move_toward(goals[actor], dt * 640.0)
+		drawn_front[actor] = next
+		offsets[actor] += next - foot
 
 # Ease off the constraint in darkness. The warning previews the destination
 # of the pools. At ignition the light starts at the previous endpoints.
