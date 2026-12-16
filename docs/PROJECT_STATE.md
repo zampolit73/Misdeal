@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.47 · fa7557d (2026-12-16)** The [3D table prototype](qa/TABLE_3D_PROTOTYPE.md) has separate relief and material treatments for the two interactive books. Their fittings follow the existing focus tilt. The journal caption clears the medallions and the archive caption clears the ribbons. [Godot 4.7.2 campaign](https://github.com/zampolit73/Misdeal/actions/runs/49838174622). The default 2D path and campaign rules are unchanged.
+
 **Table 3D V0.46 · ac3d2a5 (2026-12-16)** The two books on the optional [3D table](qa/TABLE_3D_PROTOTYPE.md) now tip forward on hover or keyboard focus. Each turns around the back of its lower edge. The pointer can preview one binding without stealing keyboard focus from the other. Active areas remain on the resting covers.
 
 **Table 3D V0.45 (2026-12-16)** The optional [3D table](qa/TABLE_3D_PROTOTYPE.md) has smooth carving, turned hardware, embossed leather and a shaped candle in the west bookcase. The upper caption leaves room for the archive. The existing game camera, buttons, offer and 2D fallback retain their roles. [Campaign QA](https://github.com/zampolit73/Misdeal/actions/runs/49814539913).
