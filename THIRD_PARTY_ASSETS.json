@@ -3907,6 +3907,23 @@
         "assets/pixel/battle/arenas/act2_southern_road/sack_under_canvas_v7.webp": "2963cad5825f930c861d9ec89d5693147ffd469a6441ed0a6c74c1b9e6d15ed2",
         "assets/pixel/battle/arenas/act2_southern_road/sealed_granary_v7.webp": "c9b13df813f1e3a285e024be254d3094ca1ae2a3e72460f293917867116d4f0a"
       }
+    },
+    {
+      "id": "arena-scale-v8-plates",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "7db41031a7912f8ecc3d0edd7cbbd4cbefa62191",
+      "obtained_on": "2026-12-16",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Forest lighting and scale review using the two project plates and False Receipt V5. QA only.",
+      "evidence": "docs/qa/arena_scale_pass/v8/README.md",
+      "files": {
+        "docs/qa/arena_scale_pass/v8/snare_on_trail.webp": "fc871843000277065e59fb34cb0cac16dfbba03f193e8fce69d53e45a80a4267",
+        "docs/qa/arena_scale_pass/v8/pine_marks.webp": "025d0789dec6b5fd919bf271affb45b3c013382cd512fdd0979df9815c960e6c"
+      }
     }
   ],
   "release": {
