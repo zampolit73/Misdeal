@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Death Wager motion · 2026-12-16** [Death Wager](qa/DEATH_WAGER_MOTION.md) applies the step limit after recoil. At 60 Hz the largest displayed guard or Thrall step fell from 23.6 to 14 pixels. The original 66 pairs showed zero severe overlap ticks after the change. In 24 extra headless pairs the count fell from 55 to 45. All 90 paired combat traces matched.
+
 **Death Wager thralls · 2026-12-16** [Death Wager](qa/DEATH_WAGER_THRALLS.md) now gives both Bone Thralls more room around the guard. At 60 Hz every-tick sampling found one severe overlap in 47,950 live ticks, down from 35. All 66 paired checks matched on combat traces.
 
 **Death Wager guard · 2026-12-16** [Death Wager](qa/DEATH_WAGER_GUARD.md) now gives Jack and the Knight room beside the guard. Across 54 paired 60 Hz battles severe overlap fell from 32 to 8 samples, all remaining cases involving Bone Thralls. Combat traces matched.

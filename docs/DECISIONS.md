@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Death Wager motion · 2026-12-16** Limit the final displayed step after recoil on [Death Wager](qa/DEATH_WAGER_MOTION.md). Reserve extra shield clearance when the guard engages a melee target. Preserve approach distance for ranged targets, the simulation and the regular F6 control. Check additional seeds when reviewing the remaining crossings.
+
 **Death Wager thralls · 2026-12-16** Keep the larger closing distances and wider approaches of the two Bone Thralls specific to [Death Wager](qa/DEATH_WAGER_THRALLS.md). Apply them in the shared presentation stage before contact limits. Retain every-tick measurements alongside the earlier sampling grid so brief crossings are visible in reviews.
 
 **Death Wager guard · 2026-12-16** For [Death Wager](qa/DEATH_WAGER_GUARD.md) adjust the displayed guard position before the existing reach and movement limits. Keep Jack on his projected floor point, including when he crosses the guard. Leave contour thresholds and all other encounters unchanged.

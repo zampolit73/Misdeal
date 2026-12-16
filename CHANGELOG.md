@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Death Wager motion · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_MOTION.md) the guard and Bone Thralls ease into formation. Recoil and recovery now share a movement limit, reducing sudden jumps in close combat.
+
 **Death Wager thralls · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_THRALLS.md) the two Bone Thralls have more room to cross beside the guard and remain visible while closing on the same hero.
 
 **Death Wager guard · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_GUARD.md) the guard gives Jack and the Knight room to stay visible when their attacks meet.

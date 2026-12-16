@@ -25,6 +25,7 @@ var steps := {}
 var clearance := {}
 var passing := {}
 var last_front := {}
+var drawn_front := {}
 var done := false
 var pulses: Array[Dictionary] = []
 var bounds := {}
@@ -316,6 +317,8 @@ func layout() -> bool:
 		_advance(living,dt)
 		if not responses.is_empty() or not impact_shifts.is_empty():
 			_apply_reactions(living)
+		if impact_enabled and battle.encounter.encounter_id == "death_wager":
+			_guide_front(living, dt)
 		if battle.black_lantern_light_controller != null:
 			var light: BlackLanternLightController = battle.black_lantern_light_controller
 			var weight := _light_constraint(light.elapsed)
@@ -329,6 +332,47 @@ func layout() -> bool:
 	if battle.jack_occlusion_enabled or battle.jack_occlusion_probe:
 		battle._jack_occlusion.update(battle.units,get_parent(),battle.jack_occlusion_enabled,view)
 	return true
+
+# Resolve crowding at the shield after recoil. Keep ranged approaches
+# clear of this extra push so the guard can still reach a lone caster.
+func _guide_front(living: Array[BattleUnit], dt: float) -> void:
+	var front: Array[BattleUnit] = []
+	var goals := {}
+	var guard: BattleUnit
+	var jack: BattleUnit
+	for actor in living:
+		goals[actor] = display_point(actor)
+		if actor.visual_role == "jack":
+			jack = actor
+		if actor.visual_role == "crypt_guard":
+			guard = actor
+		if actor == guard or routes.has(actor):
+			front.append(actor)
+	if guard != null and is_instance_valid(guard.target) and guard.target.attack_range < 100.0:
+		for actor in front:
+			if actor != guard:
+				_space_pair(guard, actor, goals, Vector2(76, 94))
+	# Ease into the initial formation before allowing full closing speed.
+	var speed := lerpf(420.0, 840.0, smoothstep(0.0, 0.24, last_time))
+	for actor in front:
+		var foot := display_point(actor)
+		var previous: Vector2 = drawn_front.get(actor, actor.position)
+		var goal: Vector2 = goals[actor]
+		if routes.has(actor):
+			goal = previous.move_toward(goal, dt * speed)
+			for hero in living:
+				if hero.team != 0 or hero.attack_range >= 100.0: continue
+				var shape := Vector2(53, 70)
+				var delta: Vector2 = (goal - goals[hero]) / shape
+				if delta.length_squared() < 1.0:
+					goal += (delta.normalized() - delta) * shape
+			if jack != null and attacks.has(jack) and attacks[jack].target == actor \
+					and last_time - attacks[jack].at < 0.04:
+				var reach: Vector2 = goal - goals[jack]
+				goal = goals[jack] + reach.limit_length(108.0)
+		var next := previous.move_toward(goal, dt * speed)
+		drawn_front[actor] = next
+		offsets[actor] += next - foot
 
 # Ease off the constraint in darkness. The warning previews the destination
 # of the pools. At ignition the light starts at the previous endpoints.
