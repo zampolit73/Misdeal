@@ -28,6 +28,7 @@ var last_front := {}
 var drawn_front := {}
 var ranger_step := 0.0
 var leading_thrall: BattleUnit
+var circling_knight := false
 var done := false
 var pulses: Array[Dictionary] = []
 var bounds := {}
@@ -401,6 +402,39 @@ func _guide_front(living: Array[BattleUnit], dt: float) -> void:
 	if ranger != null:
 		_yield_to_front(ranger, front, dt)
 
+# A Knight chasing an archer can walk between two waiting Thralls.
+# The lower attacker circles below him. Leave room outside while
+# the upper one passes, then approach at different heights.
+func _split_pursuit(upper: BattleUnit, lower: BattleUnit, knight: BattleUnit, goals: Dictionary, continuing: bool) -> void:
+	if upper.target != knight or lower.target != knight: return
+	if not is_instance_valid(knight.target) or knight.target.visual_role != "bone_archer": return
+	var low := lower.position - knight.position
+	var high := upper.position - knight.position
+	var anchor: Vector2 = goals[knight]
+	if anchor.x < 222.0 or anchor.y > 365.0 or low.y < 6.0 or high.y < 0.0: return
+	if high.length() > upper.attack_range + knight.body_radius or low.length() > lower.attack_range + knight.body_radius + 6.0: return
+	# Only start if the walking Knight can cross before the next swing.
+	# Once moving, keep the route through hit stop and use the actual facing.
+	var struck: bool = attacks.has(lower) and attacks[lower].target == knight
+	if not continuing:
+		if struck or lower.frame_state != "idle" or knight.frame_state != "walk": return
+		if low.x > 16.0 or low.x < -18.0 or low.y < 38.0 or high.x < 15.0: return
+		if lower.attack_cooldown < 0.12 or lower.attack_cooldown > 0.31: return
+		if low.x + 2.0 > knight.move_speed * lower.attack_cooldown * 0.82: return
+	if struck and not attacks[lower].has("faces_right"): return
+	circling_knight = true
+	var weight := 1.0 if struck else 1.0 - smoothstep(0.025, 0.31, lower.attack_cooldown)
+	var enter := 1.0 - smoothstep(-2.0, 16.0, low.x)
+	var turn := 1.0 - smoothstep(-15.0, 15.0, high.x)
+	var release := smoothstep(6.0, 24.0, low.y)
+	var outside := (1.0 - smoothstep(-4.0, 14.0, high.x)) * smoothstep(-16.0, -6.0, high.x)
+	var foot := anchor + Vector2(-59, 16).lerp(Vector2(-55, 30), turn) + Vector2(-60, 45) * outside
+	goals[lower] = Vector2(goals[lower]).lerp(foot, enter * release * weight)
+	if turn > 0.0:
+		var arc := Vector2.from_angle(lerpf(0.24, PI + 0.61, turn)) * Vector2(66, 74)
+		var flank := anchor + arc
+		goals[upper] = Vector2(goals[upper]).lerp(flank, smoothstep(0.0, 0.25, turn) * release)
+
 # Near vertical approaches can project a right-facing Thrall to the
 # right of its victim. Let it pass below the Knight before the turn.
 func _archer_handoff(front: Array[BattleUnit], knight: BattleUnit, ranger: BattleUnit, goals: Dictionary) -> void:
@@ -444,6 +478,8 @@ func _archer_handoff(front: Array[BattleUnit], knight: BattleUnit, ranger: Battl
 # Ranger. As the first recovers, leave the second a route between the
 # Ranger and a nearby Knight. Only the last hit owns the contact pose.
 func _relay_steps(front: Array[BattleUnit], knight: BattleUnit, goals: Dictionary) -> void:
+	var continuing := circling_knight
+	circling_knight = false
 	leading_thrall = null
 	if knight == null: return
 	var upper: BattleUnit
@@ -463,6 +499,7 @@ func _relay_steps(front: Array[BattleUnit], knight: BattleUnit, goals: Dictionar
 	if first == null:
 		if upper != null and lower != null:
 			_prepare_pair(upper, lower, knight, goals)
+			_split_pursuit(upper, lower, knight, goals, continuing)
 		return
 	if second == null: return
 	var age: float = last_time - attacks[first].at

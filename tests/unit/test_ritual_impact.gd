@@ -406,6 +406,101 @@ func test_wager_vertical_turn_leaves_other_targets_and_wrong_facing_alone() -> v
 	assert_eq(goals[enemy], enemy.position)
 
 
+func _pursuit_pair() -> Array[BattleUnit]:
+	var pair := _relay_pair(80.0)
+	var knight := pair[0]
+	var lower := pair[1]
+	knight.target = _supporting_archer()
+	knight.move_speed = 84.0
+	knight.frame_state = "walk"
+	enemy.attack_range = 50
+	enemy.position = knight.position + Vector2(32, 23)
+	lower.position = knight.position + Vector2(1, 49)
+	lower.frame_state = "idle"
+	lower.attack_cooldown = 0.16
+	enemy.target = knight
+	lower.target = knight
+	return pair
+
+
+func test_wager_pursuit_opens_the_lower_lane_and_keeps_it_through_hit_stop() -> void:
+	var pair := _pursuit_pair()
+	var knight := pair[0]
+	var lower := pair[1]
+	var anchor := Vector2(436, 295)
+	var rest := {knight: anchor, enemy: anchor + Vector2(65, -17), lower: anchor + Vector2(42, 74)}
+	var goals := rest.duplicate()
+	stage._relay_steps([enemy, lower], knight, goals)
+	assert_lt(goals[lower].x, rest[lower].x)
+	lower.position = knight.position + Vector2(-10, 54)
+	lower.attack_cooldown = 0.02
+	knight.frame_state = "hit"
+	knight.hit_stop_time = 0.025
+	stage._relay_steps([lower, enemy], knight, goals)
+	assert_lt(goals[lower].x, anchor.x)
+	stage._strike(lower, knight)
+	lower.attack_cooldown = 0.9
+	goals = rest.duplicate()
+	stage._relay_steps([enemy, lower], knight, goals)
+	assert_lt(Vector2(goals[lower]).distance_to(anchor), 63.0)
+	assert_eq(goals[enemy], rest[enemy])
+	assert_eq(goals[knight], anchor)
+	assert_eq(lower.target, knight)
+	assert_eq(lower.position, knight.position + Vector2(-10, 54))
+	assert_eq(lower.attack_cooldown, 0.9)
+
+
+func test_wager_pursuit_keeps_the_two_approaches_separate_then_releases() -> void:
+	var pair := _pursuit_pair()
+	var knight := pair[0]
+	var lower := pair[1]
+	var anchor := Vector2(522, 314)
+	var rest := {knight: anchor, enemy: anchor + Vector2(-16, 67), lower: anchor + Vector2(-48, 86)}
+	var goals := rest.duplicate()
+	stage._relay_steps([enemy, lower], knight, goals)
+	lower.position = knight.position + Vector2(-61, 36)
+	enemy.position = knight.position + Vector2(-24, 27)
+	stage._strike(lower, knight)
+	stage._relay_steps([lower, enemy], knight, goals)
+	assert_lt(goals[enemy].y, anchor.y)
+	assert_gt(goals[lower].y, anchor.y)
+	assert_gt(Vector2(goals[lower]).distance_to(goals[enemy]), 70.0)
+	for actor: BattleUnit in [enemy, lower]:
+		assert_lt(goals[actor].x, anchor.x)
+		assert_lt(Vector2(goals[actor]).distance_to(anchor), 70.0)
+	goals = rest.duplicate()
+	lower.position = knight.position + Vector2(-67, 5)
+	stage._relay_steps([enemy, lower], knight, goals)
+	assert_eq(goals, rest)
+	assert_false(stage.circling_knight)
+
+
+func test_wager_pursuit_requires_a_crossing_and_stops_on_retarget_or_wrong_facing() -> void:
+	var pair := _pursuit_pair()
+	var knight := pair[0]
+	var lower := pair[1]
+	var rest := {knight: knight.position, enemy: enemy.position, lower: lower.position}
+	var goals := rest.duplicate()
+	lower.position.x = knight.position.x + 14.0
+	stage._relay_steps([enemy, lower], knight, goals)
+	assert_eq(goals, rest)
+	lower.position.x = knight.position.x + 1.0
+	stage._relay_steps([enemy, lower], knight, goals)
+	assert_true(stage.circling_knight)
+	goals = rest.duplicate()
+	enemy.target = source
+	stage._relay_steps([enemy, lower], knight, goals)
+	assert_eq(goals, rest)
+	assert_false(stage.circling_knight)
+	enemy.target = knight
+	stage._relay_steps([enemy, lower], knight, goals)
+	stage._strike(lower, knight)
+	goals = rest.duplicate()
+	stage._relay_steps([enemy, lower], knight, goals)
+	assert_eq(goals, rest)
+	assert_false(stage.circling_knight)
+
+
 func test_wager_ranger_yields_before_a_crossing_and_returns_to_the_same_foot() -> void:
 	source.visual_role = "ranger"
 	source.position = Vector2(460, 330)
