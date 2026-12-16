@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 3
       - name: Install checksum-verified Godot 4.7.2
         run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
       - name: Import and parse project
@@ -47,7 +47,7 @@ jobs:
           grep -q F6_REFUSAL_PASS "$out/f6.log"
           for id in leave_lost trio rescue_gold rescue_blood old-leave_lost old-trio old-rescue_gold old-rescue_blood; do
             mode="${id#old-}"
-            if [ "$id" = old-leave_lost ]; then git restore --source=HEAD^ -- scripts/travel/cinematic_v5/road_v5.gd; fi
+            if [ "$id" = old-leave_lost ]; then git restore --source=d4b123227ca73c58a9b15f6292241dc3458318a4 -- scripts/travel/cinematic_v5/road_v5.gd; fi
             out="$RUNNER_TEMP/travel-refusal-ab/$id"
             mkdir -p "$out"
             export XDG_DATA_HOME="$RUNNER_TEMP/profile-$id"

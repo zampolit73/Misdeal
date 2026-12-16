@@ -885,7 +885,7 @@ func _seek_well_loss(dt: float) -> void:
 	var fall := clampf((dt-0.30)/0.55,0.0,1.0)
 	var pivot := Vector2(51,108)*waiting_layer.scale/3.0
 	var angle := -0.155*tip+0.09*fall
-	var offset := pivot-pivot.rotated(angle)+Vector2(-8.0*fall,137.0*fall*fall)
+	var offset := pivot-pivot.rotated(angle)+Vector2(-8.0*fall,114.0*fall*fall)
 	waiting_layer.position = well_waiting_origin+offset
 	waiting_layer.rotation = angle
 	waiting_layer.modulate = Color(0.88,0.91,1.0).lerp(Color(0.21,0.26,0.33),fall)
@@ -932,9 +932,10 @@ func seek(time: float) -> void:
 		if well_loss_preview:
 			detail = dt>=-0.76 and dt<1.37
 			if detail:
-				var push := smoothstep(-0.76,0.55,dt)
-				var focus := Vector2(495,332).lerp(Vector2(487,354),smoothstep(0.17,0.91,dt))
-				var zoom := lerpf(2.20,2.54,push)
+				var push := smoothstep(-0.76,0.19,dt)
+				var track := smoothstep(0.19,0.86,dt)
+				var focus := Vector2(495,332).lerp(Vector2(487,398),track)
+				var zoom := lerpf(2.20,2.48,push)-0.52*track
 				well_stage.transform = Transform2D(0,Vector2.ONE*zoom,0,Vector2(640,360)-focus*zoom)
 		elif is_instance_valid(well_gift):
 			well_gift.seek(dt)

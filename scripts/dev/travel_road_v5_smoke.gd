@@ -153,6 +153,14 @@ func _run() -> void:
 					_check(stage.waiting_layer.visible and stage.well_rim.visible and stage.waiting_layer.position.y>start.y,caption+" real descent behind original rim")
 					stage.seek(ROAD.HANDOFF+0.46)
 					_check(not stage.well_grips[1].visible and stage.waiting_layer.position.y>slip.origin.y,caption+" both hands clear before descent")
+					var bounds := Rect2(VIS.logical_image(stage.waiting_layer.texture).get_used_rect())
+					bounds.position -= Vector2(48,48)
+					var lowest := 0.0
+					for tick in range(86):
+						stage.seek(ROAD.HANDOFF+tick*0.01)
+						var projected := stage.waiting_layer.global_transform*bounds
+						lowest = maxf(lowest,projected.end.y)
+					_check(lowest<622.0,caption+" entire falling cel stays above narration even behind stone")
 					stage.seek(ROAD.WELL_SINK_END)
 					_check(not stage.waiting_layer.visible,caption+" Mage disappears into well")
 					stage.seek(ROAD.HANDOFF+1.4)
