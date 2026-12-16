@@ -39,7 +39,9 @@ func build() -> void:
 			var p := Vector3(side*(10.18+i*0.90),-0.865+0.37*sin(4.33*i),-18.75+0.18*i)
 			var w := Vector3.RIGHT*(0.75+0.12*sin(5.69*i))
 			var h := Vector3.UP*(2.87+0.56*cos(i*18.1))
-			face(p-w,p+w,p+w+h,p-w+h,BLAZE,float(i))
+			# Extend the plume into the hollow. Fade it into the fog below the skyline.
+			var drop := h*0.42
+			face(p-w-drop,p+w-drop,p+w+h,p-w+h,BLAZE,float(i))
 		for i: int in range(83):
 			var p := Vector3(side*(5.26+2.23*_seed(i*3)),0.38+4.11*_seed(i*3+1),-5.10-1.14*_seed(i*3+2))
 			var r := 0.007+0.011*_seed(i+810)
@@ -191,7 +193,7 @@ void fragment(){
 	float t=hours;
 	if(visible_part<0.08) discard;
 	float red=smoothstep(1.7,4.4,night);
-	float fog_amount=smoothstep(0.0,2.2,night);
+	float fog_amount=smoothstep(0.0,1.52,night);
 	float distant=smoothstep(12.0,29.0,-p.z);
 	float drift=t*(0.066+0.021*night);
 	float fog=cloud(p.xy*vec2(0.58,1.9)+vec2(-drift*1.6,0.018*t));
@@ -202,7 +204,7 @@ void fragment(){
 	if(mat<0.5){
 		float vapor=cloud(p.xy*vec2(0.29,0.74)-vec2(drift,0));
 		float sky=1.0-smoothstep(-3.81,6.8,p.y);
-		float spread=0.52+0.68*vapor+0.11*fog;
+		float spread=0.52+0.68*vapor+0.15*fog;
 		col=vec3(0.019,0.033,0.067)+vec3(0.14,0.25,0.42)*spread*sky;
 		col+=vec3(0.026,0.058,0.108)*vapor;
 		col=mix(col,vec3(0.15,0.033,0.058)+vec3(0.85,0.167,0.051)*spread*sky*glow,red);
@@ -224,7 +226,11 @@ void fragment(){
 			if(silent && p.x<0.0 && p.z > -16.0) burn=0.0;
 			col+=vec3(0.976,0.365,0.071)*burn*glow*seed;
 		}
-		float density=low*(0.17+fog_amount*0.72)*fog;
+		float density=low*(0.21+fog_amount*0.84)*(0.18+fog*0.91);
+		// The smoke catches the first small fires, well before the whole sky turns red.
+		float onset=step(1.5,night)*(1.0-smoothstep(2.0,3.0,night));
+		vec2 ember=vec2((abs(p.x)-0.49*(7.85-p.z))*0.79,(p.y+0.86)*1.14);
+		col+=onset*vec3(0.41,0.088,0.008)*exp(-dot(ember,ember))*glow;
 		if(mat>3.5) density*=0.19;
 		col=mix(col,haze*1.23,density);
 	}else if(mat<6.5){
@@ -240,14 +246,16 @@ void fragment(){
 	}else if(mat<8.5){
 		col=vec3(0.014,0.019,0.032);
 	}else if(mat<9.5){
-		if(night<1.5 || (night<2.5 && seed!=1.0 && seed!=3.0)) discard;
-		float h=(1.0-UV.y)/(0.27+0.235*(night-2.0));
+		if(night<1.5 || (night<2.5 && abs(seed-1.0)>0.1 && abs(seed-3.0)>0.1)) discard;
+		float altitude=1.0-UV.y*1.42;
+		float h=altitude/(0.365+0.19*(night-2.0));
 		float dist=abs((UV.x-0.5)*2.0+0.132*sin(8.1*h-t*3.1+seed));
 		float smoke=cloud(vec2(p.x*6.3,h*3.7-1.22*t));
-		float flame=smoke*1.23-0.92*h-0.77*dist+0.046*sin(27.0*p.x);
+		float flame=smoke*1.23-0.92*max(0.0,h)-0.77*dist+0.046*sin(27.0*p.x);
 		if(dist>0.96||flame<0.072) discard;
 		col=mix(haze*0.42,vec3(0.80,0.151,0.017),smoothstep(0.082,0.42,flame));
 		col+=vec3(0.16,0.68,0.26)*smoothstep(0.39,0.93,flame);
+		col=mix(haze*0.55,col,smoothstep(-0.17,0.034,altitude));
 	}else if(mat<11.5){
 		if(mat>10.5){
 			float beam=1.0-smoothstep(0.18,0.73,abs(abs(p.x)-4.58-p.y*0.49));

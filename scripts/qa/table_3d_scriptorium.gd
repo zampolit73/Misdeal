@@ -342,13 +342,13 @@ void fragment(){
 		float bevel=smoothstep(0.001,0.023,d);
 		float upper=step(0.5,fract(grid.y));
 		float rim=smoothstep(0.009,0.018,d)*(1.0-smoothstep(0.020,0.038,d));
-		float age=grit*(0.79+0.28*stone)*(1.0-0.51*nick-0.23*crack*step(mineral,0.41));
+		float age=grit*(0.79+0.28*stone)*(1.0-0.38*nick-0.18*crack*step(mineral,0.41));
 		if(mat>1.5){
-			age=grit*(0.95+0.11*stone)*(1.0-0.48*nick-0.34*crack*step(mineral,0.47));
+			age=grit*(0.95+0.11*stone)*(1.0-0.39*nick-0.24*crack*step(mineral,0.47));
 			bevel=0.84+0.16*bevel;
 		}
 		float lit=0.57+0.50*abs(dot(normal,normalize(vec3(-0.79*sign(p.x),0.41,0.43))));
-		vec3 stone_color=vec3(0.129,0.121,0.157)*lit+blue*moon*0.64+amber*glow*0.79;
+		vec3 stone_color=vec3(0.129,0.121,0.157)*lit+blue*moon*0.64+amber*glow*1.07;
 		if(mat>1.5) stone_color+=vec3(0.065,0.048,0.029)*pow(lit,4.0);
 		if(floor_tile){
 			vec2 ray=vec2(q.x-6.23+(p.z+5.8)*0.35,p.z+4.27);
@@ -361,15 +361,15 @@ void fragment(){
 			vec2 pane=vec2((p.x-6.84+0.54*(p.z+3.9))*0.70,(p.z+3.86)*0.34);
 			vec3 glass=texture(history,vec2(0.5+pane.x,pane.y)+vec2(chip,worn)*0.052).rgb;
 			float pool_glass=pool(vec3(2.03*pane.x,1.73*(pane.y-0.42),0.0));
-			stone_color+=glass*pool_glass*(0.41+restored*0.18+hovered.z*0.24)*scuff;
+			stone_color+=glass*pool_glass*(0.58+restored*0.18+hovered.z*0.24)*scuff;
 			stone_color*=smoothstep(4.04,5.27,length(p.xz))*(0.54+0.46*smoothstep(-5.72,-5.08,p.z));
 		}
 		col=value*stone_color*age*(0.35+0.65*bevel);
-		col+=vec3(0.112,0.099,0.087)*rim*(0.26+0.56*upper)*age;
+		col+=vec3(0.084,0.073,0.065)*rim*(0.26+0.56*upper)*age;
 	}else if(mat<7.5){
 		float timber=grain(st*vec2(55.0,3.5)+mineral*1.15);
 		float polish=0.42+0.38*abs(normal.z)+0.37*abs(normal.y);
-		float warmth=0.80+0.63*glow;
+		float warmth=0.89+0.63*glow;
 		if(mat<3.5) col=vec3(0.185,0.075,0.032)*(0.38+timber*0.96+0.34*fine);
 		else if(mat<4.5) col=vec3(0.51,0.27,0.093)*(0.59+0.78*pow(abs(normal.y),3.0)+0.44*chip);
 		else if(mat<5.5) col=vec3(0.31,0.092,0.043)*(0.63+0.47*timber);
@@ -411,7 +411,18 @@ void fragment(){
 	// Warm grazing light catches the nearest stone edges and shelf.
 	vec3 candle=(p-vec3(-8.00,1.65,-4.06))*vec3(2.2,2.3,1.85);
 	vec3 east=(p-vec3(7.81,1.63,-4.57))*vec3(1.28,2.59,1.52);
-	col+=vec3(0.165,0.061,0.012)*flicker*(pool(candle)+pool(east));
+	col+=vec3(0.205,0.077,0.014)*flicker*(pool(candle)+pool(east));
+	// Candle spill falls across the sill. Recesses under the mouldings stay dark.
+	float sill=pool((p-vec3(7.77,1.40,-4.31))*vec3(1.38,3.15,1.57));
+	float shelf=pool((p-vec3(-7.65,1.14,-4.18))*vec3(1.14,1.43,1.25));
+	col+=flicker*vec3(0.19,0.077,0.016)*(sill+0.48*shelf);
+	if(mat<2.5){
+		float edge=smoothstep(0.0,0.32,min(abs(p.y-1.04),abs(p.y-3.50)));
+		float carving=pool((q-vec3(6.18,2.52,-5.85))*vec3(0.51,0.26,1.46));
+		col*=1.0-0.43*(1.0-edge)*carving;
+		col*=1.0-0.43*smoothstep(3.96,5.54,p.y);
+		if(mat<0.5) col*=0.66+0.34*smoothstep(0.0,0.63,p.y);
+	}
 	ALBEDO=col;
 }
 """

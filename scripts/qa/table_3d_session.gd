@@ -136,7 +136,9 @@ func _study_castle(stage: Node) -> void:
 	var count := RunState.cards_resolved
 	var saved_clock: float = stage.clock
 	var saved_night: float = stage.night_clock
-	var sample_size := 48 if get_viewport().get_texture().get_width() == 960 else 1
+	# Split the two reels between the CI runs. In canvas_items stretch
+	# the logical width is identical at both window sizes.
+	var sample_size := 1 if OS.get_environment("MISDEAL_DEALER_REEL") == "1" else 48
 	var thresholds := [0,0,0,1,1,1,2,2,2,3,3,3,4]
 	for resolved: int in range(13):
 		if STAGE.Vigil.phase_for(resolved,resolved==12) != thresholds[resolved]:
