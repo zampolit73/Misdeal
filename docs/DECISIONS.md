@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Death Wager upper swing · 2026-12-16** The [upper Thrall approach](qa/DEATH_WAGER_UPPER.md) requires a strike on the same Knight, room above the partner and a free recovery. Start at most 180 ms ahead of the swing and keep the existing facing, recoil priority and speed cap. The lower approach retains its 230 ms lead.
+
 **Death Wager crossing · 2026-12-16** The [early approach](qa/DEATH_WAGER_CROSSING.md) requires an open lane and a planted lower Thrall. Use actual strike facing through recovery and preserve combat timing and the existing motion cap.
 
 **Death Wager pursuit · 2026-12-16** [Closing the gap](qa/DEATH_WAGER_PURSUIT.md) uses the existing cooldown and actual facing to guide the drawn approach. Preserve the shared speed cap and leave simulation positions and timing alone.

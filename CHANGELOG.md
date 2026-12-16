@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Death Wager upper swing · 2026-12-16** The [upper Bone Thrall](docs/qa/DEATH_WAGER_UPPER.md) takes a short step as it swings at the Knight pursuing an archer. Its reach now matches the damage frame in the twelve previously delayed swings.
+
 **Death Wager crossing · 2026-12-16** The lower Bone Thrall in [Death Wager](docs/qa/DEATH_WAGER_CROSSING.md) now steps closer for an early swing and moves around the Knight when he passes.
 
 **Travel 2.24 · 2026-12-16** When a promised card returns during a wager, the Wizard names it before you decide. Firing Square, Funeral Procession and Chained Prisoner now keep whole words on each line of their printed titles.

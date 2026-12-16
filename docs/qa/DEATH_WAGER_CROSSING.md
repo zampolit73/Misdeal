@@ -40,9 +40,9 @@ Distances use displayed sprite origins. A shared sample records contact between 
 - [Control](https://github.com/zampolit73/Misdeal/actions/runs/49863558689) and [trial](https://github.com/zampolit73/Misdeal/actions/runs/49864673898) captured four line replays each on Linux with GL Compatibility, Xvfb, 1280×720 and dummy audio. [Final stage on the original baseline](https://github.com/zampolit73/Misdeal/actions/runs/49866833411) and [integration check](https://github.com/zampolit73/Misdeal/actions/runs/49867078954) on [d9fce69](https://github.com/zampolit73/Misdeal/tree/d9fce69640bca94a4cd7d40b0dce41faf286727d) reproduced all 349 trial frames byte for byte. The latter includes the concurrent table and card changes from ed3bd1f. Both checked two pack controls and the hound_knight counterattack. The captured position, contact, hit and summary records agree with their local runs.
 - Integration GUT passed 581 tests across 101 scripts with 114,303 assertions and 26 warnings. Windows playback and device audio remain unchecked.
 
-## Next review
+## Follow-up
 
-The remaining 12 separated hits in line / Staged belong to the upper Thrall. The silhouettes first touch 8.3–100 ms after damage. Start with seeds 17 and 521 at 30 Hz, then check 113 at 60 and 120 Hz. Preserve the earlier crossings and both pack controls. Delay is the observed tick difference to the first shared sample of that pair within 120 ms of the same attack.
+The [upper swing review](DEATH_WAGER_UPPER.md) resolves all twelve delays below. This table records the earlier results for the lower Thrall change. Delay measures the ticks until the same pair first shares a sample within 120 ms of damage.
 
 | Seed | Hz | Damage tick | Distance in px | Delay before, ticks | Delay after, ticks | Delay after, ms |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

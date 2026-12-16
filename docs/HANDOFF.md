@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Death Wager upper swing · 2026-12-16** [Line / Staged complete](qa/DEATH_WAGER_UPPER.md) for the 78 recorded battles. Next reproduce pack / Staged with Jack in seeds 773 at 120 Hz, tick 1342, and 2837 at 60 Hz, tick 671. The upper Thrall is left of the Knight in simulation and right of him on screen. Check facing and available space. Retain both 120 Hz controls, 2473 and 3779.
+
 **Death Wager crossing · 2026-12-16** [Early attacks](qa/DEATH_WAGER_CROSSING.md) cover 4309 and 1471. Review the upper Thrall in line / Staged, seeds 17 and 521 at 30 Hz ticks 401 and 405, then 113 at 60 / 120 Hz ticks 776 / 1552. Keep the 2473 and 3779 pack / Staged paths unchanged.
 
 **Travel 2.24 · 2026-12-16** [Matched replays](qa/travel_road_v5/held_wager.md) cover the Well returning during a wager on III and the Altar returning beside Firing Square on X. The diagnostic snapshots live only on the QA branch. Next inspect a natural return with a Wizard mark on the held card versus its neighbour. Check that the mark, reward preview, focus and one-shot line agree after Continue. Reproduce a problem before editing.
