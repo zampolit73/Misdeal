@@ -43,6 +43,8 @@ var insert_base: Sprite2D
 var insert_result: Sprite2D
 var insert_grip: Sprite2D
 var grip_shadow: Sprite2D
+var reaching_hand: Polygon2D
+var reach_shadow: Polygon2D
 var ripple: Node2D
 var rear_frames: Dictionary
 var walk_heights: Dictionary = {}
@@ -132,6 +134,8 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	insert = null
 	insert_grip = null
 	grip_shadow = null
+	reaching_hand = null
+	reach_shadow = null
 	state_layer = null
 	waiting_layer = null
 	sink_layer = null
@@ -286,17 +290,39 @@ func _load_scene_layers() -> bool:
 			insert_result = _sprite(after,insert,1,Vector2.ZERO,false)
 			insert_base.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 			insert_result.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-			if action in ["safe","all_in"]:
-				# Reuse the accepted V2 grasp art, not a detached or duplicated
-				# coin/purse. The clean final then lies behind the live glove.
-				var grip_tex := _load_texture(PURSE+"animation/"+("safe_grip.png" if action=="safe" else "purse_lift_grip.png"))
-				if grip_tex==null: return false
+			if action!="untouched":
+				var bag := action=="all_in"
+				var grip_tex := _load_texture(PURSE+"animation/"+("purse_lift_grip.png" if bag else "safe_grip.png"))
+				if grip_tex==null or grip_tex.get_size()!=(Vector2(640,500) if bag else Vector2(330,451)): return false
+				# Trace the boundary of the painted glove in source pixels.
+				# The reach and the loaded hand share the exact same wrist.
+				var edge := PackedVector2Array([
+					Vector2(241,0),Vector2(241,130),Vector2(264,127),Vector2(304,123),
+					Vector2(316,134),Vector2(278,139),Vector2(265,145),Vector2(261,154),
+					Vector2(267,174),Vector2(289,186),Vector2(319,207),Vector2(319,500),
+					Vector2(640,500),Vector2(640,0)
+				] if bag else [
+					Vector2(115,0),Vector2(115,150),Vector2(118,160),Vector2(136,173),
+					Vector2(118,180),Vector2(111,188),Vector2(112,200),Vector2(126,212),
+					Vector2(126,451),Vector2(330,451),Vector2(330,0)
+				])
+				reaching_hand = _glove_cutout(grip_tex,edge,3)
+				reach_shadow = _glove_cutout(grip_tex,edge,2)
 				grip_shadow = _sprite(grip_tex,insert,2,Vector2.ZERO,false)
 				grip_shadow.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 				insert_grip = _sprite(grip_tex,insert,3,Vector2.ZERO,false)
 				insert_grip.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-				insert_grip.scale = Vector2(1280.0/1672.0,720.0/941.0)
 	return true
+
+func _glove_cutout(tex: Texture2D, edge: PackedVector2Array, depth: int) -> Polygon2D:
+	var glove := Polygon2D.new()
+	glove.texture = tex
+	glove.polygon = edge
+	glove.uv = edge
+	glove.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	glove.z_index = depth
+	insert.add_child(glove)
+	return glove
 
 func _ppm(y: float) -> float:
 	return maxf(1.0,(y-float(profile.horizon))*float(profile.ppm_per_y))
@@ -787,31 +813,54 @@ func seek(time: float) -> void:
 	if is_instance_valid(insert):
 		insert.visible = shot=="detail"
 		world.visible = not insert.visible
-		# A tighter coin insert, a short recoil for the closing fist, and a still refusal.
-		var peak := 1.16 if action=="safe" else 1.095
-		var zoom := lerpf(1.025,peak,smoothstep(INSERT_IN,HANDOFF+0.14,t))
-		if action=="untouched": zoom = 1.025
-		if action=="greedy": zoom -= 0.06*smoothstep(HANDOFF+0.08,HANDOFF+0.4,t)
-		insert.transform = Transform2D(0,Vector2.ONE*zoom,0,Vector2(-100*(zoom-1),-450*(zoom-1)))
-		insert_result.modulate.a = (1.0 if t>=HANDOFF else 0.0) if is_instance_valid(insert_grip) else smoothstep(HANDOFF,HANDOFF+0.16,t)
-		if is_instance_valid(insert_grip):
-			# Both original cels already contain loot. Only the approaching cast
-			# shadow is visible before the atomic change of the painted outcome.
-			var coins := action=="safe"
-			var reach := smoothstep(HANDOFF-0.40,HANDOFF,t)
-			var lift := smoothstep(HANDOFF,HANDOFF+(0.20 if coins else 0.31),t)
-			var pull := smoothstep(HANDOFF+(0.10 if coins else 0.19),INSERT_OUT-0.06,t)
-			var contact := Vector2(330,490) if coins else Vector2(160,490)
-			var rise := Vector2(28,-38) if coins else Vector2(6,-64)
-			var away := Vector2(480,600) if coins else Vector2(340,620)
-			insert_grip.position = (contact+rise*lift+Vector2(away.x*pull,away.y*pull*pull))*insert_grip.scale
-			# Keep the cropped cuff below frame as the wrist lifts about the knot.
-			var pivot := Vector2(200,130)*insert_grip.scale
-			insert_grip.rotation = 0.0 if coins else 0.21+0.18*lift
-			insert_grip.position += pivot-pivot.rotated(insert_grip.rotation)
-			grip_shadow.rotation = insert_grip.rotation
-			grip_shadow.scale = insert_grip.scale
-			grip_shadow.position = insert_grip.position + Vector2(160,250)*(1.0-reach) + Vector2(-12,12)*lift
-			grip_shadow.modulate = Color(0.06,0.025,0.015,0.47*reach*(1.0-lift))
-			grip_shadow.visible = shot=="detail" and reach>0.0 and lift<1.0
-			insert_grip.visible = shot=="detail" and t>=HANDOFF and t<INSERT_OUT-0.06
+		_seek_purse(t)
+
+func _seek_purse(t: float) -> void:
+	if action=="untouched":
+		insert.transform = Transform2D(0,Vector2.ONE*1.025,0,Vector2(-2.5,-11.25))
+		insert_result.visible = false
+		return
+	var bag := action=="all_in"
+	var deep := action=="greedy"
+	var reach := smoothstep(HANDOFF-(0.57 if bag else 0.49),HANDOFF,t)
+	var lift := smoothstep(HANDOFF,HANDOFF+(0.32 if bag else 0.19),t)
+	var pull := smoothstep(HANDOFF+(0.22 if bag else 0.08),HANDOFF+(0.78 if bag else (0.48 if deep else 0.66)),t)
+	var zoom := lerpf(1.37,1.57,smoothstep(INSERT_IN,HANDOFF,t))
+	if deep: zoom -= 0.13*smoothstep(HANDOFF,HANDOFF+0.20,t)
+	if bag: zoom -= 0.15*pull
+	insert.transform = Transform2D(0,Vector2.ONE*zoom,0,Vector2(65,414)*(1.0-zoom))
+
+	# Move the pinch point, not the image origin. The greedy reach goes
+	# deeper under the knuckles and the clench sends it straight back.
+	var pinch := Vector2(260,148) if bag else Vector2(115,174)
+	var contact := Vector2(332,461) if bag else (Vector2(301,490) if deep else Vector2(390,530))
+	var wrist := contact+Vector2(222,292)*(1.0-reach)
+	var angle := (0.31 if bag else 0.16) - 0.12*(1.0-reach)
+	if bag:
+		wrist += Vector2(28,-62)*lift + Vector2(298*pull,415*pull*pull)
+		angle += 0.24*lift-0.26*pull
+	elif deep:
+		wrist += Vector2(42,-34)*lift + Vector2(305,262)*pull
+		angle += 0.34*lift-0.38*pull
+	else:
+		wrist += Vector2(16,-38)*lift + Vector2(295*pull,296*pull*pull)
+		angle += 0.10*lift-0.25*pull
+	var ratio := Vector2(1280.0/1672.0,720.0/941.0)
+	var pose := Transform2D(angle,ratio,0,wrist-(pinch*ratio).rotated(angle))
+	var shadow := pose
+	shadow.origin += Vector2(-9,10)+Vector2(-23,32)*(1.0-reach+lift)
+	var shade := Color(0.045,0.018,0.012,0.50*reach*(1.0-lift))
+	var loaded := t>=HANDOFF
+	var in_frame := shot=="detail" and reach>0.0 and pull<1.0
+	# Exchange the plate and grip together on the committed frame.
+	insert_result.modulate.a = 1.0 if loaded else 0.0
+	reaching_hand.transform = pose
+	reach_shadow.transform = shadow
+	reach_shadow.modulate = shade
+	reaching_hand.visible = in_frame and not loaded
+	reach_shadow.visible = reaching_hand.visible
+	insert_grip.transform = pose
+	grip_shadow.transform = shadow
+	grip_shadow.modulate = shade
+	insert_grip.visible = in_frame and loaded
+	grip_shadow.visible = insert_grip.visible and lift<1.0

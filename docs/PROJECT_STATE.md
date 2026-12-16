@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.16 · 2026-12-16** The lost_purse close-up now shows a continuous reach, contact and withdrawal for all three pickups using the original grip art. Refusal remains still. Godot 4.7.2 passed 15,264 checks and seven campaign captures. [Purse comparison](qa/travel_road_v5/purse_reach.md)
+
 **Death Wager Ranger · 2026-12-16** In [Death Wager](qa/DEATH_WAGER_RANGER.md) the Ranger now takes a short step back during close passes. Across 90 native pairs and 30 extra headless pairs, ticks with half the Ranger hidden fell from 14 to zero. All paired combat traces matched.
 
 **Act II · 2026-12-16** [Sack under Canvas and Sealed Granary](qa/arena_scale_pass/grain_v7.md) use V7 in the Southern Road deck and arena preview. Actor size, staging and combat bounds remain unchanged.

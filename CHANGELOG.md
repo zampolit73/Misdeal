@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.16 · 2026-12-16** The glove now reaches for the top coins, recoils from a deeper grab or lifts the whole purse more slowly. The original art, choices and rewards are unchanged. [Purse comparison](docs/qa/travel_road_v5/purse_reach.md)
+
 **Death Wager Ranger · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_RANGER.md), the Ranger steps back when the guard or a passing Bone Thrall would obscure the bow, then returns as the lane clears.
 
 **Act II · 2026-12-16** [Sack under Canvas and Sealed Granary](docs/qa/arena_scale_pass/grain_v7.md) now show a smaller exposed sack and a quieter yard with sunlight on the latch and roof.
