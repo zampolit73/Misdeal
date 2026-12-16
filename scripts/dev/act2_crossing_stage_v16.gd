@@ -52,6 +52,23 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 	offsets[front] = Vector2(move_toward(prior.x,step,168.0*dt),0)
 
 func _follow_effects() -> void:
+	# Amber damage numbers above the far bar disappear into the wheat.
+	# Pick the ground beside the shooter on creation. Keep the original
+	# emitter, rise, lane release and timer, including on a lethal hit.
+	for node in get_tree().get_nodes_in_group("combat_float_readouts"):
+		var label := node as Label
+		if label == null or not label.text.begins_with("-"): continue
+		var anchor := label.get_parent() as Node2D
+		if anchor == null or anchor.get_parent()!=battle.units_layer: continue
+		if not anchor.has_meta("ritual_shift") and is_instance_valid(rear) and _nearest(anchor.position,true)==rear:
+			anchor.set_meta("ritual_shift",_delta_at(rear)+Vector2(-72.0,100.0))
+			label.set_meta("far_lane",true)
+			label.add_theme_constant_override("outline_size",4)
+		if label.has_meta("far_lane"):
+			# Match V14's contrast curve without extending the label lifetime.
+			var alpha := anchor.modulate.a
+			var weight := clampf(inverse_lerp(0.12,0.55,alpha),0.0,1.0)
+			label.self_modulate.a = lerpf(0.12,1.0,weight)/alpha if alpha>0.12 else 1.0
 	super._follow_effects()
 	# The inherited pass handles ranged marks, local hit lines and numbers.
 	# Short-range marks have no release coordinate. Shift their endpoints once.
