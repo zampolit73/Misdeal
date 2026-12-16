@@ -1,7 +1,35 @@
+import configparser
+import subprocess
 import unittest
+from pathlib import Path
 from smart_qa_select import classify
 
+
+class ReportImportTests(unittest.TestCase):
+    def test_tracked_qa_csvs_are_not_translation_resources(self):
+        root = Path(__file__).resolve().parents[2]
+        tracked = set(subprocess.check_output(
+            ["git", "-C", str(root), "ls-files", "-z", "--", "docs/qa"], text=True
+        ).split("\0"))
+        for name in sorted(tracked):
+            if not name.endswith(".csv"):
+                continue
+            if any((folder / ".gdignore").as_posix() in tracked for folder in Path(name).parents):
+                continue
+            with self.subTest(report=name):
+                meta = name + ".import"
+                self.assertIn(meta, tracked, "Set the CSV importer to Keep File or isolate the report folder")
+                config = configparser.ConfigParser(interpolation=None)
+                config.read(root / meta, encoding="utf-8")
+                self.assertEqual(config.get("remap", "importer", fallback=""), '"keep"')
+
+
 class SelectorTests(unittest.TestCase):
+    def test_qa_csv_changes_run_godot(self):
+        for name in ("docs/qa/summary.csv", "docs/qa/summary.csv.import"):
+            self.assertEqual(classify([name])["mode"], "fast")
+            self.assertEqual(classify([name, "scripts/table/table.gd"])["mode"], "visual")
+
     def test_posthouse_capture_and_preview_require_release(self):
         for path in ("scripts/dev/posthouse_capture.gd", "scripts/dev/posthouse_route_smoke.gd", "scenes/dev/posthouse_playtest.tscn"):
             self.assertEqual(classify([path])["mode"], "release")

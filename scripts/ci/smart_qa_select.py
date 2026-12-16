@@ -19,6 +19,10 @@ SCREENS = ("class-select", "table", "fate-spread-four", "fate-spread-eight",
            "wizard-prep", "card-gallery", "reward-upgrade", "qa-hub")
 DOC_SUFFIXES = (".md", ".txt")
 
+def is_qa_csv(path):
+    return path.startswith("docs/qa/") and path.endswith((".csv", ".csv.import"))
+
+
 def classify(paths, request="auto"):
     paths = [p.replace("\\", "/") for p in paths if p]
     if request not in ("auto", "fast", "visual", "release"):
@@ -43,7 +47,7 @@ def classify(paths, request="auto"):
     if not paths:
         return dict(mode="fast", tests=list(ALL_TESTS), scenes=[],
                     reason="no diff supplied; fail-safe full native checks")
-    if all(p.startswith("docs/") or p in ("README.md", "CHANGELOG.md", "AGENTS.md")
+    if all((p.startswith("docs/") and not is_qa_csv(p)) or p in ("README.md", "CHANGELOG.md", "AGENTS.md")
            or (p.endswith(DOC_SUFFIXES) and not p.startswith("scripts/"))
            for p in paths):
         return dict(mode="docs", tests=[], scenes=[],
@@ -54,6 +58,10 @@ def classify(paths, request="auto"):
     want_visual = False
     unknown = []
     for p in paths:
+        if is_qa_csv(p):
+            # Godot imports CSV as translations unless the report is isolated.
+            tests.update(ALL_TESTS)
+            continue
         if p.startswith("docs/") or p in ("README.md", "CHANGELOG.md", "AGENTS.md"):
             continue
         if p.startswith(("tests/unit/", "addons/gut/")) or p == ".gutconfig.json":
