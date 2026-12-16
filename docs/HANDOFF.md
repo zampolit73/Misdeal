@@ -1,6 +1,6 @@
 # Misdeal — next session
 
-**Travel 2.22 · 2026-12-16** [Black Altar and Well](qa/travel_road_v5/well_return.md#black-altar-follow-up). The three Altar choices now survive Continue with separate one-shot memories. A subsequent neutral Well leaves the recap alone. Next check the live reverse order with a settled Mage fate. Confirm the Altar offers development or a quiet exit, preserves the original Well recap and shows no duplicate Mage. Check overlapping Wizard interventions separately.
+**Travel 2.22 · 2026-12-16** [Black Altar and Well](qa/travel_road_v5/well_return.md#black-altar-follow-up). The three Altar choices now survive Continue with separate one-shot memories. A subsequent neutral Well leaves the recap alone. Eight forced reverse histories preserved the Well result with no duplicate Mage. [Verification](qa/travel_road_v5/well_return.md#verification-on-a9afbf4). Next check a natural Well-first campaign with a held Altar card and a Wizard intervention. Distinguish a naturally eligible deal from a forced QA offer.
 
 **Travel 2.21 · 2026-12-16** [Well return](qa/travel_road_v5/well_return.md). Seed 17127, Knight, refuse or pay 25 gold. Continue from the result and then from a settled deal. The new memory appears once. Preserve the blood scar line and a neutral visit as Mage. Next compare the Black Altar with the Well when the Mage’s fate is already settled. Check that the scene, the table line and the Act II recap agree. Do not infer a new Well choice from a later fate.
 

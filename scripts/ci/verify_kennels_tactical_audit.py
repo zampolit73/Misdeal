@@ -12,6 +12,15 @@ DIR = Path("docs/qa/combat_diversity_57")
 POLICIES = ("default", "offset", "handler_hunt", "screen")
 STAT_KEYS = ("hp", "max_hp", "damage", "interval", "attack_range", "speed")
 
+# The archived 5.7 profiles predate Travel 2.21. Preserve their raw records
+# and require the exact additional decision in the four current replays.
+WELL_CHOICES = {
+    "knight-30101-recruit-3": "rescue_blood",
+    "knight-30104-baseline-3": "leave_lost",
+    "ranger-30108-recruit-3": "rescue_blood",
+    "ranger-30114-recruit-3": "rescue_blood",
+}
+
 
 def read(path):
     return json.loads(Path(path).read_text())
@@ -52,6 +61,14 @@ def validate_sources(prefix_logs=None):
             assert r["save"]["hp"] == s["hp"] and r["save"]["party"] == s["party"]
             assert r["save"]["resolved_ids"] == r["selected"] and len(r["selected"]) == 2 and r["offered"]
             assert r["battles"] == r["wins"]
+            assert ("whispering_well" in r["selected"]) == (id in WELL_CHOICES)
+            if id in WELL_CHOICES:
+                build = r["source"]["build"]
+                assert "whispering_well" not in build["event_outcomes"]
+                rescued = WELL_CHOICES[id] == "rescue_blood"
+                assert build["hero_fates"]["mage"] == ("joined" if rescued else "lost")
+                assert ("mage" in build["rescue_scar_roles"]) == rescued
+                build["event_outcomes"]["whispering_well"] = WELL_CHOICES[id]
             if prefix_logs is not None:
                 log = (prefix_logs / (id.removesuffix("-3") + ".log")).read_text()
                 records = [json.loads(l.split(" ", 1)[1]) for l in log.splitlines() if l.startswith("KENNELS_PREFIX ")]

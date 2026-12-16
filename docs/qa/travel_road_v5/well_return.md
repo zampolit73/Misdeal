@@ -54,3 +54,11 @@ The event records the existing Altar action in event_outcomes before the save. T
 Godot 4.8 headless, Linux. The focused GUT suite passed 5 tests and 99 assertions on three runs. It covers the old scar fallback, reading the saved outcome, one-shot lines, a later empty Well, and preserving an intervening Wizard mark refusal. The isolated runner still reports four instances and two resources on shutdown.
 
 A separate comparison triggered the actual Altar buttons, reloaded from disk, consumed the memory, then triggered a normal Well departure. All three controlled histories kept a neutral Well recap through a simulated Act I finish. All six Well controls were rechecked. These fixtures force the offers and do not establish how often they occur. Batch 03 now checks seven Altar actions as well as eight Well actions before Travel and after snapshot restore.
+
+## Verification on a9afbf4
+
+[Godot 4.7.2 native Batch 03](https://github.com/zampolit73/Misdeal/actions/runs/49836640531) passed 72/72 routes, 360 frames and 98 source checks. The headless Road and Rescue router suites on 4.8 passed 2,245 and 1,360 checks respectively. Eight forced Well-first histories verified the later Altar exit or upgrade buttons. At eight time samples per history the Rescue renderer showed one Mage after rescue and none after refusal. No waiting body or new recruitment appeared. The restored Well decision survived the simulated Act I finish.
+
+[Guard Kennels pre-III evidence](https://github.com/zampolit73/Misdeal/actions/runs/49836640498) failed its historical record comparison. Comparing all 18 campaign logs against the 5.7 records found exactly four new fields, all whispering_well decisions. The verification now builds an expected current record from the archived line, requires the exact choice for those four seeds, cross-checks the original Mage fate and scar, then compares the whole replay. No archived profile, HP, combat result or raw log changed.
+
+The original ZIP (artifact 17017578912) matched SHA-256 10315eb262a243070bf9bf7ede0fc9dee16c48871a92d4e7a08675015b5ffa00. The revised verifier passed on that unmodified evidence with 27 profiles, 176 battles, 5,660 runtime checks and 1,258 correct contacts. It rejected 16 mutated copies covering missing choice, wrong payment, changed gold and unrelated extra outcomes for all four cases.

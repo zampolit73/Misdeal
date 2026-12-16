@@ -1,6 +1,6 @@
 # Misdeal — project state
 
-**Travel 2.22 · 2026-12-16** [Black Altar](qa/travel_road_v5/well_return.md#black-altar-follow-up) now saves the chosen action before Travel. The Wizard distinguishes the ritual scar from the Well, remembers 35 coins or the 40-coin offering and does not repeat the memory on a neutral Well visit.
+**Travel 2.22 · 2026-12-16** [Black Altar](qa/travel_road_v5/well_return.md#black-altar-follow-up) now saves the chosen action before Travel. The Wizard distinguishes the ritual scar from the Well, remembers 35 coins or the 40-coin offering and does not repeat the memory on a neutral Well visit. Native Travel passed 72 routes. Four historical Kennels replay expectations now also require the saved Well decision.
 
 **Travel 2.21 · 2026-12-16** [Whispering Well return](qa/travel_road_v5/well_return.md). The event now records its actual outcome before the result checkpoint. The Wizard recalls leaving the Mage behind or buying his freedom. Act II can distinguish a neutral visit from a rescue or loss elsewhere. Existing saves retain their fallback.
 
