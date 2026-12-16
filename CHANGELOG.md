@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.41 (2026-12-16)** Replaced fixed-height decorative stacks with paper that follows the live deck and discard counts. Added a stamped lining, short brass corner stops, burnished wood and reflected window light. Deepened the gallery windows, fitted the books to oak rests and added a moon behind drifting cloud. Torchlight follows the patrol across the bridge. Removed the extra chair finials behind the hood. All changes are confined to the optional 3D campaign.
+
 **Table 3D V0.40 (2026-12-16)** Built a stone gallery around the optional three-dimensional table. Moved Squad and Archive to the west cabinet and set the Memory window in the opposite wall. Added a torch patrol, passing crows, moving weather, worn cloth, reflected colour on the floor and softer moving hand shadows. Wind, distant fires and ash advance with Act I. The gallery uses existing keyboard shortcuts and lets the achievement queue wait while the player reads a caption.
 
 **Table 3D V0.39 (2026-12-16)** Hung the Memory glass on two bronze chains above the Archive book in Table 3D. The setting catches the light as the glass brightens with discoveries and focus. The label and click target follow the camera. Added QA coverage for the pointer, M, Esc, return focus, the active offer and the F4 fallback.
