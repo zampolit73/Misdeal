@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Act II · V16 QA only · 2026-12-16** [Signpost crossing](qa/arena_scale_pass/v16/README.md) follows V15. Open `res://scenes/dev/act2_crossing_v16.tscn` with F6. Check the full party and the solo Knight. The earlier label collision is covered at three rates. Keep the arena art and staging choices separate until selected. V15 forest remains a control.
+
 **Act II · V15 QA only · 2026-12-16** Review [two arenas](qa/arena_scale_pass/v15/README.md) in `res://scenes/dev/act2_living_paths_v15.tscn` with F6. The V14 small-window checks passed. The V13 signpost actors still overlap near 2.30 s. Keep any unit changes separate. Await art selection before moving only selected presentation to current main. Preserve both campaign controls.
 
 **Act II · V14 QA only · 2026-12-16** [Three cues](qa/arena_scale_pass/v14/README.md) tested on Snare V13, White Dust V6 and Signal Horn V10. Run 49790885838 passed, 18 replay pairs and 360 frame pairs. Use the corrected timestamps for the previous V13 video. Campaign unchanged. Review the 960 × 540 presentation and confirm the art selection before promotion.

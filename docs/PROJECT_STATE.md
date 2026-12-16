@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act II · V16 QA only · 2026-12-16** [Broken Signpost](qa/arena_scale_pass/v16/README.md) now separates the two enemy silhouettes and tracks the rear damage number on the road. 13325 ticks matched in 30 paired replays across 30, 60 and 120 Hz. Campaign assets and simulation unchanged.
+
 **Act II · V15 QA only · 2026-12-16** [Living paths](qa/arena_scale_pass/v15/README.md) adds drifting forest mist and leaves, field gusts and moving fabric on the V13 proposals. At 1.30 s the brighter trap arc measures 5.28 versus 3.51 on the same plate. Godot 4.7.2 run 49850953542 passed at 1280 × 720 and 960 × 540. Campaign selection unchanged.
 
 **Southern Road · V14 QA only · 2026-12-16** [Three readability comparisons](qa/arena_scale_pass/v14/README.md) cover the snare on V13, damage digits on White Dust V6 and the scout countdown on Signal Horn V10. The campaign and its plates remain unchanged.

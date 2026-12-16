@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II · V16 QA only · 2026-12-16** Added [an isolated signpost approach](docs/qa/arena_scale_pass/v16/README.md) with a deeper rear lane, adjusted pursuit, separate captions and paired replay checks.
+
 **Act II · V15 QA only · 2026-12-16** Added [wind at the fork, mist on the trail and a clearer trap arc](docs/qa/arena_scale_pass/v15/README.md) in a two-arena F6 preview. Verified 24 replay pairs and four rooms at reduced resolution.
 
 **Act II · V14 QA only · 2026-12-16** Added [isolated before and after captures](docs/qa/arena_scale_pass/v14/README.md) for ground markers and damage text in three previous art studies.

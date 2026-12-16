@@ -1,0 +1,40 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SAMPLE act2_broken_signpost ["knight", "ranger", "mage"] before [107, 62, 46, 45] ticks 160
+CONTACT road_spearman mage actual 117.2 drawn 117.2
+SAMPLE act2_broken_signpost ["knight", "ranger", "mage"] after [107, 0, 0, 0] ticks 160
+SAMPLE act2_broken_signpost ["ranger", "mage", "knight"] before [220, 68, 67, 77] ticks 272
+CONTACT road_spearman knight actual 117.3 drawn 116.4
+CONTACT knight road_deserter_crossbow actual 76.8 drawn 84.7
+CONTACT road_spearman knight actual 85.1 drawn 99.5
+CONTACT knight road_deserter_crossbow actual 76.9 drawn 85.7
+SAMPLE act2_broken_signpost ["ranger", "mage", "knight"] after [220, 0, 0, 0] ticks 272
+SAMPLE act2_broken_signpost ["mage", "knight", "ranger"] before [98, 54, 39, 37] ticks 182
+CONTACT knight road_spearman actual 71.6 drawn 71.6
+CONTACT road_spearman ranger actual 116.7 drawn 116.7
+CONTACT knight road_spearman actual 62.5 drawn 62.5
+SAMPLE act2_broken_signpost ["mage", "knight", "ranger"] after [98, 0, 0, 0] ticks 182
+SAMPLE act2_broken_signpost ["knight", "ranger"] before [82, 24, 10, 13] ticks 185
+CONTACT road_spearman ranger actual 112.4 drawn 112.4
+SAMPLE act2_broken_signpost ["knight", "ranger"] after [82, 0, 0, 0] ticks 185
+SAMPLE act2_broken_signpost ["knight", "mage"] before [116, 57, 41, 47] ticks 182
+CONTACT road_spearman mage actual 114.9 drawn 114.9
+SAMPLE act2_broken_signpost ["knight", "mage"] after [116, 0, 0, 0] ticks 182
+SAMPLE act2_broken_signpost ["ranger", "mage"] before [116, 57, 41, 47] ticks 182
+CONTACT road_spearman mage actual 117.7 drawn 117.7
+SAMPLE act2_broken_signpost ["ranger", "mage"] after [116, 0, 0, 0] ticks 182
+SAMPLE act2_broken_signpost ["knight"] before [142, 62, 48, 51] ticks 219
+CONTACT road_spearman knight actual 116.3 drawn 116.1
+CONTACT knight road_deserter_crossbow actual 76.0 drawn 84.4
+CONTACT knight road_spearman actual 73.8 drawn 73.8
+CONTACT road_spearman knight actual 73.8 drawn 73.8
+CONTACT knight road_spearman actual 73.8 drawn 73.8
+SAMPLE act2_broken_signpost ["knight"] after [142, 0, 0, 0] ticks 219
+SAMPLE act2_broken_signpost ["ranger"] before [103, 18, 3, 6] ticks 175
+SAMPLE act2_broken_signpost ["ranger"] after [103, 0, 0, 0] ticks 175
+SAMPLE act2_broken_signpost ["mage"] before [99, 13, 0, 2] ticks 171
+CONTACT road_spearman mage actual 117.2 drawn 117.2
+SAMPLE act2_broken_signpost ["mage"] after [99, 0, 0, 0] ticks 171
+SAMPLE act2_snare_on_trail ["knight", "ranger", "mage"] before [0, 0, 0, 0] ticks 189
+SAMPLE act2_snare_on_trail ["knight", "ranger", "mage"] after [0, 0, 0, 0] ticks 189
+V16 OK 10 pairs 1917 ticks [both alive, ink, HP, name] [[1083, 1083], [415, 0], [295, 0], [325, 0]]
