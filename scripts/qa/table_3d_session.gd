@@ -265,14 +265,61 @@ func _click(window: Button) -> void:
 		click.pressed = down
 		get_viewport().push_input(click,true)
 
+# The smaller automated run records the actual focus change from the
+# seated camera. Keep the additional viewport out of manual sessions.
+func _binding_reel() -> bool:
+	var stage := table.get_node("DealerHall") as STAGE
+	var cam: Camera3D = stage.camera
+	var detail := SubViewport.new()
+	detail.size = Vector2i(504,840)
+	detail.world_3d = cam.get_world_3d()
+	detail.msaa_3d = Viewport.MSAA_2X
+	detail.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(detail)
+	var lens := Camera3D.new()
+	detail.add_child(lens)
+	lens.current = true
+	var pixel := 2.0*cam.near*tan(deg_to_rad(cam.fov*0.5))/720.0
+	lens.set_frustum(240.0*pixel,Vector2(-542,142)*pixel,cam.near,cam.far)
+	var memory := table.get_node("MemoryTable/MemoryWindow") as Button
+	var initial := [table.squad_button.get_rect(),table.archive_button.get_rect()]
+	var ok := true
+	for k: int in range(54):
+		if k==5:
+			table.squad_button.grab_focus()
+		elif k==21:
+			table.archive_button.grab_focus()
+		elif k==39:
+			memory.grab_focus()
+		lens.global_transform = cam.global_transform
+		await RenderingServer.frame_post_draw
+		var state := stage.memory_glass.emphasis
+		if (k==17 and (state.x<0.99 or state.y>0.01)) or (k==35 and (state.x>0.01 or state.y<0.99)) or (k==52 and (state.x>0.01 or state.y>0.01)):
+			ok = false
+			break
+		if table.squad_button.get_rect()!=initial[0] or table.archive_button.get_rect()!=initial[1]:
+			ok = false
+			break
+		var shot := detail.get_texture().get_image()
+		if shot==null or shot.save_png(evidence.path_join("binding_%02d.png"%k))!=OK:
+			ok = false
+			break
+	detail.queue_free()
+	if ok:
+		print("LIVE_BINDINGS_PASS 54 focus frames, fixed targets and return")
+	return ok
+
 func _check_books() -> bool:
 	var before := RunState.current_offer_ids.duplicate()
+	if DisplayServer.get_name()!="headless" and OS.get_environment("MISDEAL_DEALER_REEL")=="0":
+		if not await _binding_reel():
+			return false
 	if table.squad_button.get_rect().intersects(table.archive_button.get_rect()):
 		return false
 	for i: int in range(2):
 		var item: Button = table.squad_button if i==0 else table.archive_button
 		item.grab_focus()
-		await get_tree().create_timer(0.18).timeout
+		await get_tree().create_timer(0.38).timeout
 		var caption := item.get_node("Caption") as Label
 		if not caption.is_visible_in_tree() or not caption.is_in_group("achievement_notice_blocker"):
 			return false

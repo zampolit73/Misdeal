@@ -8,6 +8,11 @@ const ARCHIVE := 1.207
 const SILL := 0.608
 const CROWN := 3.63
 const LEAN := 0.236
+# Tilt the whole binding towards the player around its rear bottom edge.
+# Leave the foot, stop, shelf and projected resting controls stationary.
+const RISE := 0.121
+const HEEL := 0.198
+const TOE_Z := 0.284
 const LAMP := Vector3(-0.777,1.684,0.264)
 var targets: Array[PackedVector3Array] = []
 var glow_point: Vector3
@@ -30,6 +35,7 @@ func build(mount: Transform3D) -> void:
 	name = "Aumbry"
 	transform = mount
 	begin()
+	brush.set_color(Color.BLACK)
 	_carcass()
 	_tracery()
 	_library()
@@ -38,6 +44,8 @@ func build(mount: Transform3D) -> void:
 	_candle()
 	seal(BINDINGS)
 	finish.set_shader_parameter("candle",wick_position())
+	finish.set_shader_parameter("hinges",Vector3(SQUAD+0.05,ARCHIVE+0.05,TOE_Z-HEEL*cos(LEAN)))
+	finish.set_shader_parameter("rise",RISE)
 	glow_point = mount*_fit(LAMP+Vector3.BACK*0.055)
 
 func light(seconds: float,night: int,focus: Vector3) -> void:
@@ -324,12 +332,15 @@ func _folio(squad: bool) -> void:
 	var shelf := SQUAD if squad else ARCHIVE
 	var cover := WINE if squad else COAL
 	var lean := Basis(Vector3.RIGHT,-LEAN)
-	var toe := Vector3(x,shelf+0.050+0.198*sin(LEAN),0.284)
+	var toe := Vector3(x,shelf+0.050+HEEL*sin(LEAN),TOE_Z)
 	for side: float in [-1,1]:
-		var foot := Vector3(x+side*0.393,shelf+0.05,0.317)
+		var foot := Vector3(x+side*0.246,shelf+0.05,0.341)
 		block(foot+Vector3.UP*0.032,Vector3(0.079,0.068,0.044),GOLD,0.98)
 		var pad := toe+lean*Vector3(side*0.393,0.707,-0.205)
 		rod(Vector3(foot.x,foot.y,-0.091),pad,0.026,POST,0.77)
+	# Mark only the binding (including its seal, ribbons and bosses).
+	# Vertex colour keeps the cabinet on one opaque surface.
+	brush.set_color(Color.RED if squad else Color.GREEN)
 	frame = Transform3D(lean,toe)
 	var w := 0.571
 	var h := 1.009
@@ -352,6 +363,7 @@ func _folio(squad: bool) -> void:
 		_armorial()
 	else:
 		_grimoire()
+	brush.set_color(Color.BLACK)
 	var hull := PackedVector3Array()
 	for u: float in [-0.655,0.591]:
 		for v: float in [0.046,0.954]:
@@ -396,6 +408,10 @@ render_mode unshaded,cull_disabled;
 uniform float hours;
 uniform float night;
 uniform vec2 focus;
+uniform vec3 hinges;
+uniform float rise;
+varying float interest;
+varying vec3 rest;
 uniform vec3 candle;
 varying vec3 p;
 varying vec3 normal_case;
@@ -418,6 +434,20 @@ float impression(float d,float half_width,float pixel){
 	return 1.0-smoothstep(half_width-pad,half_width+pad,abs(d));
 }
 void vertex(){
+	rest=VERTEX;
+	interest=smoothstep(0.0,1.0,dot(COLOR.rg,focus));
+	if(interest>0.0){
+		// Undo the linear part of _fit at the two shelf heights before
+		// rotating. Reapply it so both ends stay seated on the same rail.
+		float taper=0.946-0.074*VERTEX.x;
+		vec2 pivot=vec2(dot(COLOR.rg,hinges.xy),hinges.z);
+		vec2 relative=vec2((VERTEX.y-0.116)/taper,VERTEX.z)-pivot;
+		float a=rise*interest;
+		mat2 turn=mat2(vec2(cos(a),sin(a)),vec2(-sin(a),cos(a)));
+		vec2 swung=pivot+turn*relative;
+		VERTEX.yz=vec2(0.116+taper*swung.x,swung.y);
+		NORMAL.yz=turn*NORMAL.yz;
+	}
 	float flame=step(13.5,UV2.x)*(1.0-step(14.5,UV2.x));
 	float high=smoothstep(0.0,0.174,VERTEX.y-candle.y);
 	VERTEX.x+=flame*high*(0.016*sin(hours*6.3)+0.016*cos(hours*9.39)+0.017*sin(hours*3.17+20.0*(VERTEX.y-candle.y)));
@@ -449,7 +479,7 @@ void fragment(){
 	float diffuse=0.37+0.63*max(0.0,dot(n,l));
 	vec3 gold=vec3(1.0,0.52,0.17);
 	vec3 sky=mix(vec3(0.18,0.21,0.30),vec3(0.35,0.14,0.095),smoothstep(1.5,4.0,night));
-	vec2 st=vec2(p.x+0.48*p.z,p.y+0.38*p.z);
+	vec2 st=vec2(rest.x+0.48*rest.z,rest.y+0.38*rest.z);
 	float cloud=grain(st*5.71);
 	float pixel=max(length(dFdx(UV)),length(dFdy(UV)));
 	float footprint=length(fwidth(st));
@@ -672,9 +702,17 @@ void fragment(){
 		float bindings=roll(height-1.71,5.8)*pow(max(n.z,0.0),3.0);
 		color+=vec3(0.41,0.176,0.047)*pulse*wick_line*(reflection+bindings*0.86)*ash;
 	}
-	float interest=height>2.426?focus.x:focus.y;
-	if((mat>8.5&&mat<12.5)||(mat>4.5&&mat<8.5&&height>1.23&&height<3.556)){
-		color=color*(1.0+0.32*interest)+gold*interest*(0.064+0.049*edge);
+	if(interest>0.0){
+		// A single moving reflection across the book fittings.
+		// No timer or repeated flash when the pointer rests on the binding.
+		float strike=roll(rest.x+0.38*rest.y-(height>2.426?1.20:1.03)-1.82*(interest-0.49),34.0);
+		float brass=step(4.5,mat)*(1.0-step(8.5,mat));
+		float seal=step(10.5,mat)*(1.0-step(11.5,mat));
+		float sweep=4.0*interest*(1.0-interest)*strike;
+		color*=1.0+interest*(0.24+0.18*brass);
+		color+=gold*interest*(0.038+0.066*edge);
+		color+=vec3(1.0,0.74,0.36)*sweep*(0.026+0.46*brass+0.14*seal);
+		color+=vec3(0.19,0.097,0.022)*interest*brass*high_spot;
 	}
 	ALBEDO=color*(0.52+0.48*smoothstep(0.014,0.22,p.y));
 }

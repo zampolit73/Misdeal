@@ -45,6 +45,12 @@ func glass_color() -> Color:
 	return _light.modulate
 
 func follow(cam: Camera3D,delta: float) -> void:
+	# Pointer preview takes priority over a previously focused binding.
+	# Restore the keyboard highlight immediately on pointer exit.
+	var pointed := -1
+	for i: int in range(2):
+		if buttons[i].is_hovered() and not buttons[i].disabled:
+			pointed = i
 	var scale_factor := Vector2(1280,720)/cam.get_viewport().get_visible_rect().size
 	for i: int in range(3):
 		var button := buttons[i]
@@ -54,13 +60,15 @@ func follow(cam: Camera3D,delta: float) -> void:
 		button.position = hull.position.floor()
 		button.size = hull.size.ceil()+Vector2.ONE
 		var active := not button.disabled and (button.has_focus() or button.is_hovered())
+		if i<2 and pointed>=0:
+			active = i==pointed
 		var label := button.get_node("Caption") as Label
 		var x := clampf(hull.get_center().x-label.size.x*0.5,5,1275-label.size.x)
 		# Leave a gutter between the squad caption and the archive at maximum sway.
 		var overlap := 12 if i==0 else 7
 		label.position = Vector2(x-button.position.x,button.size.y-overlap).round()
 		label.visible = active
-		emphasis[i] = move_toward(emphasis[i],1.0 if active else 0.0,delta*7.5)
+		emphasis[i] = move_toward(emphasis[i],1.0 if active else 0.0,delta*(3.2 if i<2 else 7.5))
 
 func _exit_tree() -> void:
 	for label: Label in _blockers:
