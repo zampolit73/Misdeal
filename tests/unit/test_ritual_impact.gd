@@ -170,6 +170,135 @@ func test_wager_relay_releases_after_recovery_or_a_new_attack() -> void:
 	assert_eq(goals, normal)
 
 
+func _supporting_archer() -> BattleUnit:
+	var archer: BattleUnit = autofree(BattleUnit.new())
+	archer.visual_role = "bone_archer"
+	archer.team = 1
+	archer.target = source
+	archer.position = Vector2(800, 400)
+	archer.minimum_range = 100
+	archer.attack_range = 240
+	archer.attack_cooldown = 0.05
+	return archer
+
+
+func _pending_pair() -> Array[BattleUnit]:
+	var pair := _relay_pair(16.0)
+	stage.attacks.clear()
+	enemy.attack_range = 50
+	enemy.damage = 8
+	enemy.attack_cooldown = 0.05
+	pair[1].attack_cooldown = 0.07
+	source.body_radius = 22
+	source.position = Vector2(600, 420)
+	stage.offsets[source] = Vector2(-10, 26)
+	return pair
+
+
+func test_wager_close_pair_prepares_in_either_order_and_respects_hit_recovery() -> void:
+	var pair := _pending_pair()
+	var knight := pair[0]
+	var lower := pair[1]
+	var archer := _supporting_archer()
+	var goals := {archer: archer.position, knight: knight.position, enemy: enemy.position, lower: lower.position}
+	var rest := goals.duplicate()
+	stage._relay_steps([lower, enemy], knight, goals)
+	assert_eq(stage.leading_thrall, enemy)
+	assert_gt(goals[enemy].y, goals[lower].y)
+	var swapped := rest.duplicate()
+	stage._relay_steps([enemy, lower], knight, swapped)
+	assert_eq(swapped, goals)
+	lower.frame_state = "hit"
+	goals = rest.duplicate()
+	stage._relay_steps([lower, enemy], knight, goals)
+	assert_null(stage.leading_thrall)
+	assert_eq(goals, rest)
+	lower.frame_state = "idle"
+	lower.attack_cooldown = 0.35
+	stage._relay_steps([enemy, lower], knight, goals)
+	assert_eq(goals, rest)
+
+
+func test_wager_finisher_makes_room_then_releases_the_guard() -> void:
+	var pair := _pending_pair()
+	var knight := pair[0]
+	var lower := pair[1]
+	var archer := _supporting_archer()
+	var guard: BattleUnit = autofree(BattleUnit.new())
+	guard.visual_role = "crypt_guard"
+	guard.position = Vector2(715, 388)
+	guard.attack_cooldown = 0.5
+	var front: Array[BattleUnit] = [guard, lower, enemy]
+	var rest := {archer: archer.position, knight: knight.position, enemy: enemy.position, lower: lower.position, guard: guard.position}
+	var goals := rest.duplicate()
+	stage._relay_steps(front, knight, goals)
+	stage._strike(enemy, source)
+	source.alive = false
+	source.hp = 0.0
+	stage._contact(enemy, source, 5.0)
+	lower.target = knight
+	stage.battle.combat_elapsed = 0.05
+	stage._strike(lower, knight)
+	lower.attack_cooldown = 0.9
+	stage.last_time = 0.15
+	goals = rest.duplicate()
+	stage._relay_steps(front, knight, goals)
+	assert_gt(goals[enemy].x, goals[lower].x)
+	assert_gt(goals[guard].x, guard.position.x)
+	assert_eq(goals[knight], knight.position)
+	assert_eq(lower.target, knight)
+	guard.attack_cooldown = 0.1
+	goals = rest.duplicate()
+	stage._relay_steps(front, knight, goals)
+	assert_eq(goals[guard], guard.position)
+	stage.last_time = 0.43
+	goals = rest.duplicate()
+	stage._relay_steps(front, knight, goals)
+	assert_eq(goals, rest)
+
+
+func test_wager_lower_thrall_can_close_while_the_upper_holds_contact() -> void:
+	var pair := _relay_pair(8.0)
+	var knight := pair[0]
+	var lower := pair[1]
+	var archer := _supporting_archer()
+	var goals := {archer: archer.position, knight: knight.position, enemy: enemy.position, lower: lower.position}
+	stage.last_time = 0.008
+	archer.attack_cooldown = 0.2
+	stage._relay_steps([enemy, lower], knight, goals)
+	assert_eq(goals[lower], lower.position)
+	archer.attack_cooldown = 0.05
+	stage._relay_steps([enemy, lower], knight, goals)
+	assert_eq(goals[enemy], enemy.position)
+	assert_ne(goals[lower], lower.position)
+	assert_eq(lower.target, source)
+	assert_eq(lower.position, Vector2(628, 393))
+
+
+func test_wager_thralls_stay_on_ranger_without_a_timely_shot() -> void:
+	var pair := _pending_pair()
+	var knight := pair[0]
+	var lower := pair[1]
+	var archer := _supporting_archer()
+	var rest := {archer: archer.position, knight: knight.position, enemy: enemy.position, lower: lower.position}
+	var goals := rest.duplicate()
+	archer.attack_cooldown = 0.2
+	stage._relay_steps([enemy, lower], knight, goals)
+	assert_eq(goals, rest)
+	archer.attack_cooldown = lower.attack_cooldown
+	archer.target = knight
+	stage._relay_steps([enemy, lower], knight, goals)
+	assert_eq(goals, rest)
+	archer.target = source
+	archer.position.x = 1100
+	stage._relay_steps([enemy, lower], knight, goals)
+	assert_eq(goals, rest)
+	archer.position.x = 800
+	stage._relay_steps([enemy, lower], knight, goals)
+	assert_eq(stage.leading_thrall, enemy)
+	assert_eq(archer.attack_cooldown, lower.attack_cooldown)
+
+
 func test_wager_ranger_yields_before_a_crossing_and_returns_to_the_same_foot() -> void:
 	source.visual_role = "ranger"
 	source.position = Vector2(460, 330)
