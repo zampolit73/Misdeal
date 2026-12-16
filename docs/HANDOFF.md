@@ -1,6 +1,6 @@
 # Misdeal — next session
 
-**QA only · 2026-12-16** [Waves V10](qa/arena_scale_pass/v10/README.md) checks quarry reinforcements and both Signal Horn outcomes. No changes to campaign assets. Preserve earlier reviews.
+**QA only · 2026-12-16** [Waves V10](qa/arena_scale_pass/v10/README.md) checks quarry reinforcements and both Signal Horn outcomes. No changes to campaign assets. Native run 49762267177 passed. 18 matched pairs and 27 verified PNGs. Await selection. Next check the lamp and rain anchors on Night Collectors and Watchtower Whistle. Preserve earlier reviews.
 
 **Death Wager contact · 2026-12-16** [Death Wager](qa/DEATH_WAGER_CONTACT.md) seed 997 resolved. Next review pack / Staged, seed 43, 60 Hz ticks 612–640, also 120 Hz tick 1251. The 60 Hz upper Thrall kills the Ranger itself. Starting both Thralls early hid 94% of one actor, so keep the accepted 997, 713 and 113 clips as controls.
 
