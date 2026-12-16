@@ -64,9 +64,14 @@ func follow(cam: Camera3D,delta: float) -> void:
 			active = i==pointed
 		var label := button.get_node("Caption") as Label
 		var x := clampf(hull.get_center().x-label.size.x*0.5,5,1275-label.size.x)
-		# Leave a gutter between the squad caption and the archive at maximum sway.
-		var overlap := 12 if i==0 else 7
-		label.position = Vector2(x-button.position.x,button.size.y-overlap).round()
+		# Keep the raised fittings readable throughout the swing. The west
+		# captions flank the pair, leaving the gap between the books free.
+		var y := button.size.y-7.0
+		if i==0:
+			y = -label.size.y-6.0
+		elif i==1:
+			y = button.size.y+7.0
+		label.position = Vector2(x-button.position.x,y).round()
 		label.visible = active
 		emphasis[i] = move_toward(emphasis[i],1.0 if active else 0.0,delta*(3.2 if i<2 else 7.5))
 

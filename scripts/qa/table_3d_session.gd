@@ -348,7 +348,12 @@ func _check_books() -> bool:
 		var other: Button = table.archive_button if i==0 else table.squad_button
 		if caption.get_global_rect().intersects(other.get_global_rect()):
 			return false
-		if i==0 and caption.get_global_rect().end.y+3.0>table.archive_button.get_global_rect().position.y:
+		var bounds := caption.get_global_rect()
+		if not Rect2(0,0,1280,720).encloses(bounds):
+			return false
+		if i==0 and bounds.end.y+5.0>item.get_global_rect().position.y:
+			return false
+		if i==1 and bounds.position.y<item.get_global_rect().end.y+5.0:
 			return false
 		await _frame("shelf_"+str(i))
 		_click(item)
