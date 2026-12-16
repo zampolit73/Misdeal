@@ -43,6 +43,7 @@ var waiting_layer: Sprite2D
 var sink_layer: Sprite2D
 var foreground: Sprite2D
 var well_rim: Sprite2D
+var well_grips: Array[Polygon2D] = []
 const WELL_THROW := HANDOFF-0.60
 var well_coin: Polygon2D
 var insert: Node2D
@@ -148,6 +149,7 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	sink_layer = null
 	foreground = null
 	well_rim = null
+	well_grips.clear()
 	well_coin = null
 	well_gift = null
 	well_blood = null
@@ -218,7 +220,7 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 		material.shader = MIST_SHADER
 		well_cinematic_mist.material = material
 		world.add_child(well_cinematic_mist)
-	if is_instance_valid(well_gift) or is_instance_valid(well_blood):
+	if well_loss_preview or is_instance_valid(well_gift) or is_instance_valid(well_blood):
 		# Keep the metric party camera intact during a first-person insert.
 		# Only the well and its props receive the close-up transform.
 		well_stage = Node2D.new()
@@ -299,6 +301,7 @@ func _load_scene_layers() -> bool:
 					waiting_layer = _sprite(well_mage_poses[0],world,4,Vector2.ZERO)
 					waiting_layer.texture_filter = VIS.filter_for(waiting_layer.texture)
 					if not _place_well_waiting(): return false
+					if well_loss_preview: _build_well_grips()
 				else:
 					waiting_layer = _layer(WELL+"layers/entry.png",4)
 					if waiting_layer==null: return false
@@ -823,7 +826,9 @@ func _place_hero(role: String,t: float) -> void:
 func _draw_ripples() -> void:
 	if not is_instance_valid(ripple) or action=="leave" or is_instance_valid(well_blood): return
 	# Existing V3 ring geometry and timing, translated to the V5 handoff.
-	V3.well_ripples(ripple,action,elapsed-HANDOFF+V3.action_time("whispering_well",action))
+	# Wait for the drop into the water on refusal. The rescue cue stays put.
+	var age := elapsed-HANDOFF-(0.56 if well_loss_preview else 0.0)
+	V3.well_ripples(ripple,action,age+V3.action_time("whispering_well",action))
 
 static func _mist_texture() -> Texture2D:
 	if _mist_texture_cache == null:
@@ -850,6 +855,48 @@ func _well_cinematic_camera(time: float) -> Transform2D:
 	return Transform2D(0.0, Vector2.ONE * zoom, 0.0, origin)
 
 
+
+# The two cuffs are the only parts of the first recovery cel in front
+# of the stone. Use the original 288px detail for both cutouts.
+func _build_well_grips() -> void:
+	var cel := ImageTexture.create_from_image(waiting_layer.texture.get_image())
+	for outline in [
+		[Vector2(58,238),Vector2(78,232),Vector2(106,241),Vector2(121,253),
+			Vector2(125,270),Vector2(56,270)],
+		[Vector2(175,257),Vector2(188,243),Vector2(214,233),Vector2(232,244),
+			Vector2(232,270),Vector2(175,270)]
+	]:
+		var grip := Polygon2D.new()
+		grip.texture = cel
+		grip.uv = PackedVector2Array(outline)
+		grip.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		var points := PackedVector2Array()
+		for point: Vector2 in outline:
+			points.append(point/3.0-Vector2(48,48))
+		grip.polygon = points
+		grip.z_as_relative = false
+		grip.z_index = 1001
+		waiting_layer.add_child(grip)
+		well_grips.append(grip)
+
+func _seek_well_loss(dt: float) -> void:
+	# Pivot about the last knuckles on screen right, then let go.
+	var tip := smoothstep(0.01,0.35,dt)
+	var fall := clampf((dt-0.30)/0.55,0.0,1.0)
+	var pivot := Vector2(51,108)*waiting_layer.scale/3.0
+	var angle := -0.155*tip+0.09*fall
+	var offset := pivot-pivot.rotated(angle)+Vector2(-8.0*fall,137.0*fall*fall)
+	waiting_layer.position = well_waiting_origin+offset
+	waiting_layer.rotation = angle
+	waiting_layer.modulate = Color(0.88,0.91,1.0).lerp(Color(0.21,0.26,0.33),fall)
+	waiting_layer.visible = dt<WELL_SINK_END-HANDOFF
+	well_rim.modulate.a = smoothstep(0.0,0.12,dt)
+	for i in 2:
+		var slip := smoothstep(0.22*i,0.22*i+0.15,dt)
+		var grip := well_grips[i]
+		grip.visible = dt>=0.0 and slip<1.0
+		grip.position = Vector2(0.7 if i==0 else -0.7,-4.1)*slip
+		grip.modulate.a = 1.0-smoothstep(0.32,1.0,slip)
 
 func _well_loss_camera(time: float) -> Transform2D:
 	# Hold on the original aperture through the authored sinking animation.
@@ -882,7 +929,14 @@ func seek(time: float) -> void:
 		var dt := t-HANDOFF
 		var detail: bool
 		well_stage.transform = world.transform
-		if is_instance_valid(well_gift):
+		if well_loss_preview:
+			detail = dt>=-0.76 and dt<1.37
+			if detail:
+				var push := smoothstep(-0.76,0.55,dt)
+				var focus := Vector2(495,332).lerp(Vector2(487,354),smoothstep(0.17,0.91,dt))
+				var zoom := lerpf(2.20,2.54,push)
+				well_stage.transform = Transform2D(0,Vector2.ONE*zoom,0,Vector2(640,360)-focus*zoom)
+		elif is_instance_valid(well_gift):
 			well_gift.seek(dt)
 			detail = well_gift.close_up(dt)
 			if detail: well_stage.transform = well_gift.camera(dt)
@@ -900,13 +954,7 @@ func seek(time: float) -> void:
 		waiting_layer.modulate.a = 1.0
 		if scene_id=="rattling_bridge" and joining.is_empty(): _place_stranded_ranger(t)
 		if well_loss_preview:
-			# Release the lip and descend inside the original aperture. The
-			# registered stone front occludes the real same-character cel,
-			# rather than cross-fading to the unrelated painted sink actor.
-			var u := smoothstep(HANDOFF,WELL_SINK_END,t)
-			var height := float(VIS.logical_image(waiting_layer.texture).get_used_rect().size.y)*waiting_layer.scale.y
-			waiting_layer.position = well_waiting_origin+Vector2(0,(height+20.0)*u)
-			waiting_layer.visible = t<WELL_SINK_END
+			_seek_well_loss(t-HANDOFF)
 	if is_instance_valid(sink_layer):
 		sink_layer.visible = t>=HANDOFF and t<HANDOFF+0.85
 		sink_layer.modulate.a = 1.0-smoothstep(HANDOFF+0.22,HANDOFF+0.85,t)
