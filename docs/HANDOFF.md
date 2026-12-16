@@ -1,6 +1,6 @@
 # Misdeal — next session
 
-**QA only · 2026-12-16** [Weather V11](qa/arena_scale_pass/v11/README.md) compares the farmyard lamps and the watchtower rain in two timed encounters. No changes to campaign assets. Preserve earlier reviews.
+**QA only · 2026-12-16** [Weather V11](qa/arena_scale_pass/v11/README.md) compares the farmyard lamps and the watchtower rain in two timed encounters. No changes to campaign assets. Native run 49765462553 passed. 20 PNGs, four verified animation clips and 18 matching battle pairs. Await selection. Check Two Captains Yard and Gart XIII next. Preserve earlier reviews.
 
 **Death Wager contact · 2026-12-16** [Death Wager](qa/DEATH_WAGER_CONTACT.md) seed 997 resolved. Next review pack / Staged, seed 43, 60 Hz ticks 612–640, also 120 Hz tick 1251. The 60 Hz upper Thrall kills the Ranger itself. Starting both Thralls early hid 94% of one actor, so keep the accepted 997, 713 and 113 clips as controls.
 
