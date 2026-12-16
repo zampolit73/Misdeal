@@ -1,0 +1,49 @@
+name: Held Altar 2.23
+on:
+  push:
+    branches: [qa/held-altar-223]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Clean import and verify editor log
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/proof
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          ln -s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 /tmp/godot
+          timeout 320 /tmp/godot --headless --editor --import --quit >/tmp/proof/import.log 2>&1
+          if grep -E 'SCRIPT ERROR|Parse Error|double free|corruption' /tmp/proof/import.log; then exit 1; fi
+          test -z "$(find docs/qa -name '*.translation' -print -quit)"
+          if ! command -v xvfb-run; then sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri; fi
+      - name: Compare the same natural checkpoint before and after the fix
+        run: |
+          set -euo pipefail
+          export LIBGL_ALWAYS_SOFTWARE=1
+          for mode in old new; do
+            if [[ "$mode" == old ]];then git show HEAD^:scripts/table/table.gd > scripts/table/table.gd;else git restore scripts/table/table.gd;fi
+            for size in 1280x720 960x540; do
+              export XDG_DATA_HOME="/tmp/home-$mode-$size"
+              mkdir -p "$XDG_DATA_HOME"
+              for when in return reload; do
+                dest="/tmp/proof/$mode-$size"
+                log="$dest-$when.log"
+                timeout 90 xvfb-run -a -s '-screen 0 1600x900x24' /tmp/godot --windowed --rendering-method gl_compatibility --audio-driver Dummy --resolution "$size" --fixed-fps 30 -s res://scripts/dev/held_probe.gd -- "$mode" "$dest" "$PWD/held_slot.json" "$when" 2>&1 | tee "$log"
+                grep -q '^HELD_ALTAR_PASS ' "$log"
+                test -s "$dest-$when.png"
+                if grep -q 'SCRIPT ERROR' "$log"; then exit 1; fi
+              done
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          path: /tmp/proof
+          name: held-altar
+          retention-days: 14
