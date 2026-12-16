@@ -1,0 +1,70 @@
+name: Death Wager linepass split approach
+on:
+  push:
+    branches: [qa/wager-linepass]
+permissions:
+  contents: read
+jobs:
+  route:
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0,4]
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      GROUP: ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import Godot
+        run: |
+          mkdir -p "$RUNNER_TEMP/results"
+          for try in 1 2 3 4 5; do
+            if XDG_DATA_HOME=$(mktemp -d) timeout 340 "$GODOT" --headless --editor --import --quit > "$RUNNER_TEMP/results/import.log" 2>&1; then exit 0; fi
+          done
+          exit 1
+      - name: Compare parties, capture motion
+        run: |
+          if ! command -v xvfb-run >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri; fi
+          export LIBGL_ALWAYS_SOFTWARE=1
+          out="$RUNNER_TEMP/results"
+          git rev-parse HEAD > "$out/revision.txt"
+          if (( GROUP == 4 )); then
+            XDG_DATA_HOME=$(mktemp -d) timeout 460 "$GODOT" --headless --path . -s res://addons/gut/gut_cmdln.gd -gdir=res://tests/unit -gconfig= -gexit -glog=1 > "$out/gut.log" 2>&1 || { tail -60 "$out/gut.log"; exit 1; }
+            tail -18 "$out/gut.log"
+            grep -q 'All tests passed!' "$out/gut.log"
+            exit 0
+          fi
+          card=death_wager
+          fail=0
+          export DENSE=yes
+          export PARTY=line MOVIE=yes
+          plan=staged
+          for VARIANT in after; do
+            export VARIANT
+            cases=("713 60 526 154 line" "997 60 622 20 line" "4111 60 617 12 line" "713 30 282 13 line" "713 120 1257 13 line" "2473 60 678 12 pack" "3779 60 678 12 pack")
+            for item in "${cases[@]}"; do
+              read -r REPLAY_SEED rate START COUNT PARTY <<< "$item"
+              export REPLAY_SEED START COUNT PARTY
+              export PREFIX="$out/$REPLAY_SEED-$rate-$PARTY-$plan-$VARIANT"
+              log="$PREFIX.log"
+              XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-ritual-XXXXXXXX) timeout 320 xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' "$GODOT" --windowed --resolution 1280x720 --rendering-method gl_compatibility --disable-render-loop --fixed-fps "$rate" --audio-driver Dummy --script scripts/dev/act1_formation_run.gd -- "$card" "$plan" > "$log" 2>&1 || fail=1
+              if grep -Eq 'SCRIPT ERROR|^ERROR' "$log" || ! grep -q '^PACE ' "$log"; then
+                head -c 900 "$log"
+                fail=1
+                if grep -q 'Parse Error' "$log"; then exit 1; fi
+              fi
+              echo "$REPLAY_SEED $rate $card $PARTY $plan $VARIANT"
+            done
+          done
+          exit "$fail"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linepass-${{ matrix.group }}
+          path: ${{ runner.temp }}/results/
+          retention-days: 14
