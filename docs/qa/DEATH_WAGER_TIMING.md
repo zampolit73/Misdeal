@@ -28,6 +28,6 @@ An earlier candidate moved too soon in seed 29 at 60 Hz and 149 at 120 Hz. The d
 - The mask comparison uses the [previous measurement](DEATH_WAGER_CONTACT.md) on living actors, excluding HUD, effects and fallen units. Shared cells show silhouette contact, an approximation of hand placement. The 745 recorded hits are positive Thrall damage to surviving Knights during live combat. A zero alone does not establish a visible miss.
 - GUT passed 562 tests in 101 scripts with 114,065 assertions and 26 warnings. Four new tests cover order, interruption, recovery, the guard, shot readiness, range and target. No new art, audio, save fields or battle rules. Windows playback and device audio remain unreviewed.
 
-## Next review
+## Follow-up · [30 Hz archer handoff resolved](DEATH_WAGER_TURN.md)
 
 At 30 Hz in pack / Staged check seed 2026 ticks 318–331 and seed 1471 ticks 318–328. The second Thrall is already dead. An archer kills the Ranger one tick before the surviving Thrall hits the Knight. The vertical gap is about 96 px and there are no shared mask cells in the first four samples. Across the 30 Hz pack replays there are ten instances of a Thrall hitting a surviving Knight within six ticks of the Ranger falling to an archer. In all ten, the observed early masks stay separate. Four involve a single remaining Thrall (1471, 2026, 1723 and 4111). Keep the six two-enemy cases (17, 713, 3517, 653, 2791 and 83) as a separate comparison. Review rendered frames before classifying these hits.

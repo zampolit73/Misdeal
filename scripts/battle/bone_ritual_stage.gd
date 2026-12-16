@@ -77,6 +77,10 @@ func _delta_at(actor: BattleUnit) -> Vector2:
 
 func _strike(actor: BattleUnit, target: BattleUnit) -> void:
 	attacks[actor] = {"at":battle.combat_elapsed,"target":target}
+	# Match the facing locked by BattleUnit for the whole attack.
+	# Crossing the victim later must not start a new approach on recovery.
+	if actor.visual_role == "bone_thrall" and target.visual_role == "knight" and target.position.x > actor.position.x + 0.5:
+		attacks[actor].faces_right = true
 	if actor.ritual_knight_poses:
 		pulses.append({"kind":"swing","at":battle.combat_elapsed,"actor":actor,"victim":target})
 
@@ -91,6 +95,9 @@ func _contact(actor: BattleUnit, target: BattleUnit, amount: float) -> void:
 		elif actor == leading_thrall:
 			attacks[actor].pressed_ranger = true
 			attacks[actor].finisher = true
+	if direct and actor.visual_role == "bone_archer" and target.visual_role == "ranger" \
+			and not target.alive and battle.encounter.encounter_id == "death_wager":
+		attacks[actor].fell_ranger = true
 	if impact_enabled and actor.team == 0 and target.team == 1:
 		_react(actor, target, amount, direct)
 		if actor != caster: return
@@ -368,6 +375,7 @@ func _guide_front(living: Array[BattleUnit], dt: float) -> void:
 			if actor != guard:
 				_space_pair(guard, actor, goals, Vector2(76, 94))
 	_relay_steps(front, knight, goals)
+	_archer_handoff(front, knight, ranger, goals)
 	# Ease into the initial formation before allowing full closing speed.
 	var speed := lerpf(420.0, 840.0, smoothstep(0.0, 0.24, last_time))
 	for actor in front:
@@ -392,6 +400,45 @@ func _guide_front(living: Array[BattleUnit], dt: float) -> void:
 
 	if ranger != null:
 		_yield_to_front(ranger, front, dt)
+
+# Near vertical approaches can project a right-facing Thrall to the
+# right of its victim. Let it pass below the Knight before the turn.
+func _archer_handoff(front: Array[BattleUnit], knight: BattleUnit, ranger: BattleUnit, goals: Dictionary) -> void:
+	if knight == null or leading_thrall != null: return
+	var upper: BattleUnit
+	for actor in front:
+		if routes.has(actor) and Vector2(routes[actor]).y < 0.0:
+			upper = actor
+	if upper == null: return
+	var gap := knight.position - upper.position
+	if gap.x < -6.0 or gap.x > 35.0 or gap.y > -28.0: return
+	if gap.length() > upper.attack_range + knight.body_radius: return
+	var anchor: Vector2 = goals[knight]
+	if anchor.x < 148.0 or anchor.y < 250.0: return
+	if ranger != null:
+		if upper.target != ranger or upper.attack_cooldown > 0.13 or upper.frame_state not in ["idle", "walk"]: return
+		var spread: Vector2 = goals[ranger] - anchor
+		if spread.y < 142.0 or absf(spread.x) > 50.0: return
+		if ranger.hp > upper.damage or not _archer_due(ranger, upper, goals, true): return
+		goals[upper] = anchor + Vector2(-53, 45)
+		return
+
+	# A lethal shot opens the route, but the actual strike determines
+	# its side and the start of recovery. Leave other targets alone.
+	for archer: BattleUnit in goals:
+		if not attacks.has(archer) or not attacks[archer].has("fell_ranger"): continue
+		var shot: Dictionary = attacks[archer]
+		var age: float = last_time - shot.at
+		if age > 0.52 or not is_instance_valid(shot.target): continue
+		if upper.target != knight and upper.target != shot.target: continue
+		var weight := 1.0 - smoothstep(0.24, 0.52, age)
+		if attacks.has(upper) and attacks[upper].target == knight and attacks[upper].at >= shot.at:
+			if not attacks[upper].has("faces_right"): return
+			weight *= 1.0 - smoothstep(0.08, 0.35, last_time - attacks[upper].at)
+		elif age > 0.22 or upper.attack_cooldown > 0.15 or upper.frame_state not in ["idle", "walk"]:
+			return
+		goals[upper] = Vector2(goals[upper]).lerp(anchor + Vector2(-58, 7), weight)
+		return
 
 # Two Thralls can finish their swings on opposite sides of the same
 # Ranger. As the first recovers, leave the second a route between the
@@ -456,10 +503,14 @@ func _relay_steps(front: Array[BattleUnit], knight: BattleUnit, goals: Dictionar
 
 # Stay with the Ranger unless a shot is due by the second swing.
 # This is a drawing cue only. The real hit still decides the handoff.
-func _archer_due(rear: BattleUnit, second: BattleUnit, goals: Dictionary) -> bool:
+func _archer_due(rear: BattleUnit, second: BattleUnit, goals: Dictionary, include_hit_stop := false) -> bool:
 	for actor: BattleUnit in goals:
 		if actor.visual_role != "bone_archer" or actor.target != rear: continue
-		if actor.attack_cooldown > second.attack_cooldown + 0.0001: continue
+		# The two cooldowns can be equal with only the archer frozen.
+		# Avoid a one-frame detour if the Thrall will strike first.
+		var shot := actor.attack_cooldown + (actor.hit_stop_time if include_hit_stop else 0.0)
+		var swing := second.attack_cooldown + (second.hit_stop_time if include_hit_stop else 0.0)
+		if shot > swing + 0.0001: continue
 		var distance := actor.position.distance_to(rear.position)
 		if distance >= actor.minimum_range + rear.body_radius and distance <= actor.attack_range + rear.body_radius:
 			return true

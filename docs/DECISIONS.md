@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Death Wager turn · 2026-12-16** [Archer handoff](qa/DEATH_WAGER_TURN.md) uses the side locked on the actual strike through recovery. Keep preparation separate from a lethal hit and preserve the shared front-line speed cap.
+
 **Death Wager timing · 2026-12-16** [Paired Thralls](qa/DEATH_WAGER_TIMING.md) can reserve separate routes before a likely target change. Check archer range, target and timing to avoid abandoning a living Ranger. Only actual combat events can confirm the transition.
 
 **Death Wager contact · 2026-12-16** For [Death Wager](qa/DEATH_WAGER_CONTACT.md), reserve a short path between the wounded Ranger and a nearby Knight during the first Thrall’s recovery. Preserve the speed cap and the real target. Measure the contact pose on positive damage and keep an independent visibility check.

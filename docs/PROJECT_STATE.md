@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Death Wager turn · 2026-12-16** [Archer handoff](qa/DEATH_WAGER_TURN.md) verified in ten recorded fights and four additional headless cases at 30 Hz. The results and event streams match across 225 pairs.
+
 **Travel 2.17 · 2026-12-16** Paid Well visits now show the coin entering the water. The reward rises to the lip and the party stands clear. All eight Godot 4.7.2 recordings passed, with 15,533 checks across the two road suites. [Well comparison](qa/travel_road_v5/well_offering.md)
 
 **Death Wager timing · 2026-12-16** [Death Wager](qa/DEATH_WAGER_TIMING.md) seed 43 now shows contact at both Knight damage ticks. Only two of 162 replay pairs changed presentation. Simulation and events matched throughout.
