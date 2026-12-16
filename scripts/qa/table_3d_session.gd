@@ -308,7 +308,7 @@ func _check() -> void:
 	if not await _wait_scene(TABLE) or not enabled:
 		_fail("initial deal")
 		return
-	if not table.get_node("DealerHall")._check_book_contact():
+	if not table.has_node("DealerHall") or not table.get_node("DealerHall")._check_book_contact():
 		_fail("hand clearance or contact")
 		return
 	await _frame("01_offer")

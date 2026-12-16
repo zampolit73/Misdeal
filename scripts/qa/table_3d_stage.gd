@@ -132,9 +132,6 @@ func _build_room() -> void:
 	_alarm.position = Vector3(0,3.56,-3.72)
 	_alarm.light_color = Color("ff5423")
 	_alarm.omni_range = 6.2
-	if _hide_material != null:
-		_hide_material.set_shader_parameter("red_sky",smoothstep(1.35,4.0,phase))
-		_hide_material.set_shader_parameter("breath",0.94+0.062*sin(night_clock*5.83)+0.052*cos(night_clock*9.37))
 	_alarm.light_energy = 0.0
 	add_child(_alarm)
 	print("TABLE_3D_HALL_PASS")
