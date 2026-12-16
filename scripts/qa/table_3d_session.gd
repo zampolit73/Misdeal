@@ -259,6 +259,9 @@ func _check_books() -> bool:
 		var caption := item.get_node("Caption") as Label
 		if not caption.is_visible_in_tree() or not caption.is_in_group("achievement_notice_blocker"):
 			return false
+		var other: Button = table.archive_button if i==0 else table.squad_button
+		if caption.get_global_rect().intersects(other.get_global_rect()):
+			return false
 		await _frame("shelf_"+str(i))
 		_click(item)
 		await get_tree().process_frame

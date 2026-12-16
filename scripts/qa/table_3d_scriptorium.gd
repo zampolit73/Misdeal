@@ -35,6 +35,9 @@ func build() -> void:
 		_corner_pier(side)
 	seal(ROOM_SHADER)
 	finish.set_shader_parameter("wall_plane",Vector4(RETURN_X,RETURN_Z,-sin(RETURN_ANGLE),cos(RETURN_ANGLE)))
+	# The west side uses mirrored X in the room shader.
+	var wick := furniture.wick_position()
+	finish.set_shader_parameter("west_wick",Vector3(-wick.x,wick.y,wick.z))
 	_air_light()
 	var pane := (load("res://assets/story/a1v2/approved_vitrazh_memory.png") as Texture2D).get_image()
 	pane.generate_mipmaps()
@@ -305,7 +308,7 @@ func _cabinet() -> void:
 		var u := i/18.0
 		for j: int in range(17):
 			var v := j/16.0
-			cloth.append(Vector3(-2.133+u*(0.919-0.216*v)-0.073*sin(PI*v),5.42-3.09*v+0.60*u*v,0.523+0.067*sin(u*24.0+0.93*v)))
+			cloth.append(Vector3(-2.133+u*(0.823-0.305*v)-0.073*sin(PI*v),5.42-3.09*v+0.57*u*v-0.058*sin(PI*u)*v,0.523+0.093*sin(u*19.0+0.93*v+0.32*sin(4.0*v))*lerpf(1.0,0.25,smoothstep(0.82,1.0,u))))
 			if i>0 and j>0:
 				var k := cloth.size()-1
 				face(cloth[k-18],cloth[k-17],cloth[k],cloth[k-1],SILK,2.0,PackedVector2Array(
@@ -316,6 +319,7 @@ shader_type spatial;
 render_mode unshaded,cull_disabled;
 uniform sampler2D history : source_color,filter_linear_mipmap,repeat_disable;
 uniform vec4 wall_plane;
+uniform vec3 west_wick;
 uniform float hours;
 uniform float night;
 uniform vec3 hovered;
@@ -366,7 +370,7 @@ void fragment(){
 	float depth_in=dot(offset,wall_plane.zw);
 	float along=dot(offset,vec2(wall_plane.w,-wall_plane.z));
 	vec3 local=vec3(along,p.y,depth_in);
-	vec3 source=local-vec3(side<0.0?0.777:0.853*sign(along),side<0.0?1.814:1.622,0.29);
+	vec3 source=local-(side<0.0?west_wick:vec3(0.853*sign(along),1.622,0.29));
 	float taper=pool(source*vec3(1.85,1.69,1.54));
 	if(side>0.0) taper+=0.31*pool((local-vec3(0,1.71,0.03))*vec3(0.94,1.42,1.49));
 	float glow=(lamp+taper)*flicker;
@@ -448,6 +452,15 @@ void fragment(){
 			float line_x=q.x-7.31+depth*0.154;
 			float candles=exp(-line_x*line_x*3.72-0.51*(depth-2.43)*(depth-2.43));
 			stone_color+=vec3(0.248,0.105,0.046)*candles*flicker*scuff;
+			if(side<0.0){
+				// Stretch a broken reflection towards the seated eye. The
+				// stone joints and the foot occlusion below interrupt it.
+				float reach=source.z;
+				float drift=source.x-reach*1.31+0.17*(worn-0.5)+0.062*(chip-0.5);
+				float broad=exp(-drift*drift*2.25-2.6*(reach-0.69)*(reach-0.69));
+				float core=exp(-drift*drift*17.0-5.7*(reach-0.84)*(reach-0.84));
+				stone_color+=vec3(0.272,0.139,0.065)*flicker*scuff*(0.86*broad+core*roughness);
+			}
 			// Distorted reflection follows the colours and state of the actual mosaic.
 			vec2 pane=vec2((p.x-7.03+0.40*(p.z+3.9))*0.65,(p.z+3.93)*0.29);
 			vec3 glass=texture(history,vec2(0.5+pane.x,pane.y)+vec2(chip,worn)*0.024).rgb;
@@ -513,13 +526,13 @@ void fragment(){
 		col+=blue*0.43*pow(max(0.0,sin(turn+1.23)),4.0)*smoothstep(0.13,0.55,abs(k.x));
 		if(value>1.5){
 			// A faded six-pointed ornament woven into the near curtain.
-			vec2 cloth=vec2(UV.x-0.65,(UV.y-0.73)*2.65);
+			vec2 cloth=vec2(UV.x-0.585,(UV.y-0.72)*2.65);
 			float a=atan(cloth.y,cloth.x+0.0001);
 			float r=length(cloth);
 			float knot=r*(0.97+0.26*cos(6.0*a));
 			float stitch_mark=line(knot-0.243,0.015)+line(r-0.263,0.009)+line(knot-0.121,0.012);
-			float pleat=0.52+0.48*sin(24.0*UV.x+0.93*UV.y+0.72);
-			col=vec3(0.262,0.020,0.022)*(0.53+0.65*pleat)*worn;
+			float pleat=0.52+0.48*sin(19.0*UV.x+0.93*UV.y+0.32*sin(4.0*UV.y)+0.72);
+			col=vec3(0.262,0.020,0.022)*(0.32+0.73*pleat)*worn;
 			col+=vec3(0.159,0.018,0.007)*stitch_mark*pleat*worn;
 			col+=vec3(0.105,0.011,0.004)*pleat*smoothstep(0.30,0.94,UV.y);
 			col*=0.48+0.52*smoothstep(0.11,0.63,UV.y);
@@ -601,12 +614,20 @@ void fragment(){
 	float side=sign(p.x);
 	float flicker=0.95+0.091*sin(hours*5.83+side)+0.067*cos(hours*9.37+side*2.63)+0.042*sin(hours*14.2);
 	if(UV2.x<0.5){
+		bool west_flame=side<0.0&&UV2.y>1.2;
 		vec2 d=2.0*(UV-0.5);
 		d.x+=0.018*sin(hours*6.5+p.x*5.91);
+		if(west_flame){
+			d.y+=0.074;
+			d*=vec2(1.23,0.74);
+		}
 		float r=length(d);
 		float core=exp(-dot(d,d)*32.0);
 		float veil=pow(max(1.0-r,0.0),2.67);
 		ALBEDO=vec3(0.91,0.338,0.049)*veil+vec3(0.51,0.30,0.109)*core;
+		if(west_flame){
+			ALBEDO=vec3(1.19,0.266,0.016)*veil+vec3(0.68,0.226,0.041)*core;
+		}
 		ALPHA=0.47*UV2.y*flicker;
 	}else{
 		float red=smoothstep(1.58,4.15,night);
