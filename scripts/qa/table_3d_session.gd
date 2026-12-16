@@ -8,6 +8,12 @@ var base_visibility := {}
 var table: Control
 var original_positions := {}
 var _elapsed := 0.0
+# Keep immutable shelf resources across room changes only for this QA run.
+var _bindings: Dictionary = {}
+
+func _exit_tree() -> void:
+	_bindings.clear()
+
 
 func launch() -> void:
 	var session := get_parent()
@@ -52,6 +58,7 @@ func _apply() -> void:
 	var stage := table.get_node_or_null("DealerHall")
 	if enabled and stage == null:
 		stage = STAGE.new()
+		stage.hall.furniture.folios.cache = _bindings
 		stage.name = "DealerHall"
 		stage.night_clock = _elapsed
 		table.add_child(stage)
@@ -552,6 +559,8 @@ func _check() -> void:
 	await _frame("06_battle")
 	print("LIVE_TABLE_PASS restore and battle ",RunState.active_card_id)
 	get_tree().current_scene.queue_free()
-	for i: int in range(6):
+	_bindings.clear()
+	# Let pending timers from the battle and table release their references.
+	for i: int in range(48):
 		await get_tree().process_frame
 	get_tree().quit()

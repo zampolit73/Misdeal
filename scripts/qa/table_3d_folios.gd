@@ -3,38 +3,37 @@ extends "res://scripts/qa/table_3d_folio_mesh.gd"
 ## including through the turn, so the baked contact field follows the castings.
 # The two mounts and their taper are fixed in cabinet-local space. Share only
 # immutable data across returns to the room. Every room keeps its own focus.
-static var _pair: ArrayMesh
-static var _contact: ImageTexture
+var cache: Dictionary = {}
 const FIELD := "res://tools/table_3d/folio_contact.bin"
 const TILE := 640
 
 func begin() -> void:
-	if _pair==null:
+	if not cache.has("mesh"):
 		super.begin()
 	else:
 		cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 func seal(source: String) -> void:
-	if _pair==null:
+	if not cache.has("mesh"):
 		brush.index()
 		super.seal(source)
-		_pair = mesh as ArrayMesh
+		cache["mesh"] = mesh
 	else:
-		mesh = _pair
+		mesh = cache["mesh"]
 		finish.shader = Shader.new()
 		finish.shader.code = source
 		material_override = finish
-	if _contact==null and FileAccess.file_exists(FIELD):
+	if not cache.has("field") and FileAccess.file_exists(FIELD):
 		var bytes := FileAccess.get_file_as_bytes(FIELD).decompress(2*TILE*TILE,FileAccess.COMPRESSION_ZSTD)
 		if bytes.size()==2*TILE*TILE:
 			var texture := Image.create_from_data(TILE*2,TILE,false,Image.FORMAT_L8,bytes)
 			texture.generate_mipmaps()
-			_contact = ImageTexture.create_from_image(texture)
-	if _contact!=null:
-		finish.set_shader_parameter("relief_map",_contact)
+			cache["field"] = ImageTexture.create_from_image(texture)
+	if cache.has("field"):
+		finish.set_shader_parameter("relief_map",cache["field"])
 
 func bind_book(squad: bool, mount: Transform3D, fit: Callable) -> void:
-	if _pair!=null: return
+	if cache.has("mesh"): return
 	frame = mount
 	_squad = squad
 	_fit = fit
