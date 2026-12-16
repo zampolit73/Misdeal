@@ -63,6 +63,31 @@ func _run() -> void:
 				if id=="whispering_well":
 					var paid: bool = action.begins_with("pay_") or action=="rescue_gold"
 					_check(is_instance_valid(stage.well_coin)==paid,caption+" paid shots only")
+					_check(is_instance_valid(stage.well_gift)==(action=="gift_upgrade"),caption+" flask only for gift")
+					if action=="gift_upgrade":
+						var gift := stage.well_gift
+						var rest := gift.flask.transform
+						stage.seek(ROAD.HANDOFF-0.55)
+						_check(stage.shot=="detail" and gift.palm.visible and gift.thumb.visible,caption+" hand reaches flask")
+						_check(gift.flask.transform.is_equal_approx(rest),caption+" flask stays until contact")
+						for offset in [-0.38,-0.15,0.0,0.24,0.52]:
+							stage.seek(ROAD.HANDOFF+offset)
+							_check(gift.palm.transform==gift.thumb.transform and gift.palm.position==gift.flask.position,caption+" registered grip")
+							_check(not gift.stain.is_visible_in_tree() or gift.stain.modulate.a==0.0,caption+" dry until drop")
+						stage.seek(ROAD.HANDOFF)
+						_check(gift.flask.to_global(gift.MOUTH).y>720.0 and gift.contact.modulate.a==0.0,caption+" drink at camera")
+						stage.seek(ROAD.HANDOFF+0.43)
+						var sample := gift.drop.global_position
+						_check(gift.drop.visible and not is_instance_valid(stage.well_coin),caption+" one last drop")
+						stage.seek(ROAD.HANDOFF+0.52)
+						_check(gift.drop.global_position.y>sample.y,caption+" falling water")
+						stage.seek(ROAD.HANDOFF+1.12)
+						_check(stage.shot=="wide" and not gift.palm.visible and not gift.drop.visible and gift.stain.modulate.a>0.7,caption+" wet stone after sip")
+						_check(gift.flask.transform.is_equal_approx(rest) and gift.contact.modulate.a==1.0,caption+" flask grounded")
+						stage.seek(ROAD.HANDOFF+0.43)
+						_check(gift.drop.global_position.is_equal_approx(sample),caption+" reversible gift")
+						stage.seek(0.0)
+						_check(not gift.stain.is_visible_in_tree() and not gift.thumb.visible and not gift.drop.visible,caption+" clean restart")
 					if paid:
 						stage.seek(ROAD.WELL_THROW-0.01)
 						_check(not stage.well_coin.visible,caption+" no early coin")
