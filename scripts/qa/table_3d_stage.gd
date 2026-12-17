@@ -23,6 +23,8 @@ var hall := Room.new()
 var watch := Vigil.new()
 var night_clock := 0.0
 var preview_phase := -1
+var _window_key := OmniLight3D.new()
+var _cuff_rims: Array[OmniLight3D] = []
 var _alarm := OmniLight3D.new()
 const SEAT := 0.86
 const Joinery := preload("res://scripts/qa/table_3d_joinery.gd")
@@ -68,7 +70,9 @@ func _ready() -> void:
 		_update_contact()
 		body_study.rig.set_bone_pose_scale(body_study.head, Vector3(0.96,1.035,1.11))
 	_add_bay_light(Vector3(-1.42,3.32,-1.19),Color("ffdbad"),1.00,3.5)
-	_add_bay_light(Vector3(1.75,3.85,-3.54),Color("7da6ed"),2.28,3.1)
+	_window_key.position = Vector3(1.75,3.85,-3.54)
+	_window_key.omni_range = 3.1
+	add_child(_window_key)
 	_add_bay_light(Vector3(0.54,3.93,-1.09),Color("9ac6f4"),0.43,2.60)
 	if body_study != null:
 		_hand_lighting()
@@ -110,6 +114,7 @@ func _hand_lighting() -> void:
 		graze.light_energy = 1.18
 		graze.omni_range = 2.45
 		add_child(graze)
+		_cuff_rims.append(graze)
 
 func _look(index: int) -> void:
 	if selected == -1:
@@ -148,7 +153,19 @@ func _update_castle() -> void:
 	if _hide_material != null:
 		_hide_material.set_shader_parameter("red_sky",smoothstep(1.35,4.0,phase))
 		_hide_material.set_shader_parameter("breath",0.94+0.062*sin(night_clock*5.83)+0.052*cos(night_clock*9.37))
-	_alarm.light_energy = [0.0,0.0,0.37,1.24,2.64][phase]*(0.94+0.09*sin(night_clock*4.26))
+	# The chapel side loses its blue rim first. Retain the warm reading
+	# key on the eyes, and use the existing lights to avoid extra passes.
+	var heat := smoothstep(1.35,4.0,phase)
+	var pulse := 0.94+0.09*sin(night_clock*4.26)+0.04*cos(night_clock*7.11)
+	_alarm.light_energy = [0.0,0.0,0.37,1.24,2.64][phase]*pulse
+	_window_key.light_color = Color("83b6ff").lerp(Color("ff7035"),heat)
+	_window_key.light_energy = lerpf(2.82,3.68*pulse,heat)
+	for i: int in range(_cuff_rims.size()):
+		var west := i == 0
+		var cold := Color("ffb774") if west else Color("8ec3ff")
+		_cuff_rims[i].light_color = cold.lerp(Color("ff6830"),heat)
+		_cuff_rims[i].light_energy = lerpf(1.4,2.48*pulse,heat)
+		dealer_keys[i].light_color = (Color("ffd5a7") if west else Color("bddbff")).lerp(Color("ff9861"),heat*0.83)
 
 var reflection := OmniLight3D.new()
 var lean := 0.0
@@ -187,11 +204,23 @@ uniform vec3 tip0;
 uniform vec3 tip1;
 uniform vec3 tip2;
 uniform vec3 tip3;
+uniform vec4 roots01;
+uniform vec4 roots23;
 varying vec3 world;
 void vertex(){world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;}
 float contact(vec3 tip){
 	vec2 p=(world.xz-tip.xy)/vec2(0.125,0.197);
 	return (1.0-smoothstep(0.06,1.0,dot(p,p)))*tip.z;
+}
+// Tapered penumbra between each animated knuckle and its pad.
+float cast_digit(vec2 base,vec3 tip){
+	vec2 axis=tip.xy-base;
+	float lift=cast_offset.z;
+	vec2 rel=world.xz-base-cast_offset.xy*(0.46+lift*0.38);
+	float u=clamp(dot(rel,axis)/max(dot(axis,axis),0.00001),0.0,1.0);
+	float width=mix(0.119,0.069,u)+0.15*lift;
+	float gap=length(rel-u*axis);
+	return (1.0-smoothstep(width*0.27,width*1.48,gap))*mix(0.52,0.13,lift/0.61)*(0.64+0.36*tip.z);
 }
 void fragment(){
 	vec2 v=(world.xz-palm.xy)/vec2(0.56,0.61);
@@ -202,6 +231,9 @@ void fragment(){
 	// the light from the nearest lantern. Spread the penumbra with lift.
 	vec2 displaced=(world.xz-palm.xy-cast_offset.xy)/(vec2(0.58,0.65)+cast_offset.z*0.18);
 	float penumbra=(1.0-smoothstep(0.02,1.0,dot(displaced,displaced)))*(0.36-0.21*cast_offset.z);
+	float digit_shade=max(max(cast_digit(roots01.xy,tip0),cast_digit(roots01.zw,tip1)),
+		max(cast_digit(roots23.xy,tip2),cast_digit(roots23.zw,tip3)));
+	penumbra=max(penumbra,digit_shade);
 	float density=shadow+(1.0-shadow)*fingers*0.91;
 	ALPHA=density+(1.0-density)*penumbra;
 }
@@ -233,8 +265,14 @@ func _update_contact() -> void:
 			material.set_shader_parameter("cast_offset",Vector3(offset.x,offset.y,lift))
 			var thumb := rig.to_global(wrist*Vector3(-0.29 if i == 1 else 0.29,-0.137,0.454))
 			material.set_shader_parameter("thumb",Vector3(thumb.x,thumb.z,1.0-smoothstep(1.105,1.22,thumb.y)))
+			var first := Vector3.ZERO
 			for index: int in range(4):
 				var digit := rig.get_bone_global_pose(body_study.digits[4*i+index])
+				var knuckle := rig.to_global(digit.origin)
+				if index%2 == 0:
+					first = knuckle
+				else:
+					material.set_shader_parameter("roots01" if index==1 else "roots23",Vector4(first.x,first.z,knuckle.x,knuckle.z))
 				var side := -1.0 if i == 0 else 1.0
 				var reach: float = [0.419,0.454,0.409,0.328][index]
 				# Mirror the rest spread and hand_form scale in dealer_anatomy.py.
@@ -418,7 +456,8 @@ void fragment(){
 	float rake=exp(-streak.x*streak.x*3.57-streak.y*streak.y*0.42);
 	float wax=exp(-taper.x*taper.x*4.79-taper.y*taper.y*0.35);
 	vec3 sky=mix(vec3(0.074,0.105,0.162),vec3(0.31,0.056,0.019),red_sky);
-	vec3 reflected=(sky*rake+vec3(0.155,0.067,0.023)*wax*breath)*(0.28+0.44*pores+0.41*wear+0.39*foil);
+	float sky_glint=0.41*exp(-0.97*pow(abs(abs(p.x)-2.34+0.23*(p.y+1.24)),2.0)-1.46*pow(abs(p.y+1.69),2.0));
+	vec3 reflected=(sky*(1.34*rake+sky_glint)+vec3(0.155,0.067,0.023)*wax*breath)*(0.28+0.44*pores+0.41*wear+0.39*foil);
 	float height=0.18*wear+0.066*pores+0.12*stain-0.08*line-0.047*seal;
 	NORMAL=normalize(NORMAL+vec3(-dFdx(height),dFdy(height),0.0)*0.49);
 	ALBEDO=mix(hide*0.58,inlay*0.61,foil)*occlusion;

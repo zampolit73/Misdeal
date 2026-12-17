@@ -375,6 +375,12 @@ void fragment(){
 	float detail=1.0-smoothstep(0.006,0.029,sample_width);
 	float fine=mix(0.5,hash(floor((st+0.14*p.zy)*95.0)),detail);
 	float mineral=grain(st*4.2);
+	// Chisel facets in world space. Fade the small-scale split before it
+	// drops below two samples. Take derivatives before material selection.
+	float shale=grain(st*vec2(9.7,18.4)+vec2(2.6*mineral,0.78*mineral));
+	float strata=grain(st*vec2(2.4,8.3)+0.46*shale);
+	float relief=0.010*strata+0.005*shale*detail;
+	vec2 rake_slope=vec2(dFdx(relief),dFdy(relief))/max(0.004,sample_width);
 	float chip=grain(st*23.4+0.8*mineral);
 	float grit=0.75+0.26*mineral+0.15*chip+0.082*fine;
 	float dusk=1.0-smoothstep(3.78,5.41,p.y);
@@ -543,6 +549,23 @@ void fragment(){
 			stone_color*=occlusion*(0.18+0.82*smoothstep(4.17,5.69,radius));
 			stone_color*=0.56+0.44*smoothstep(3.51,6.74,radius);
 			rim*=(0.65+0.35*window)*occlusion;
+		}
+		// Mineral splitting catches different sides of the cut at each window.
+		float flake=dot(rake_slope,vec2(side*sign(bay)*0.89,-0.46));
+		float wash=smoothstep(0.22,0.86,strata);
+		float broken=clamp(flake*1.68,-0.29,0.34);
+		float raking=clamp(0.33+moon+glow+0.32*facet,0.0,1.0);
+		if(!floor_tile){
+			vec2 edge_dir=sign(fract(grid)-0.5);
+			float face_up=mix(edge_dir.x*sign(bay)*side,edge_dir.y,step(joints.y*0.45,joints.x));
+			float cut_lip=smoothstep(0.003,0.018,d)*(1.0-smoothstep(0.018,0.048,d));
+			float wet=exp(-2.7*abs(p.y-0.18))*(1.0-wash);
+			stone_color*=0.85+0.25*wash+broken*raking-0.38*wet;
+			stone_color+=mix(blue,amber,clamp(glow,0.0,1.0))*max(0.0,face_up)*cut_lip*raking*0.25;
+			stone_color*=1.0-0.31*cut_lip*max(0.0,-face_up);
+			stone_color+=blue*max(0.0,broken-0.09)*(0.16+0.56*moon);
+		}else{
+			stone_color*=0.95+0.09*wash+broken*0.49;
 		}
 		col=value*stone_color*age*(0.35+0.65*bevel);
 		col+=vec3(0.066,0.057,0.052)*rim*(0.26+0.56*upper)*age;

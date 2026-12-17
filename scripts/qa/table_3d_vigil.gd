@@ -36,6 +36,13 @@ func build() -> void:
 			for x: float in [-0.30,0,0.30]:
 				block(centre+Vector3(x,1.02,0),Vector3(0.161,0.22,0.29),WALL,0.91)
 				_window(centre+Vector3(x,0.63,0.218),0.071,0.14)
+	# A stepped inhabited ward, behind the patrol and in front of the ridge.
+	for side: float in [-1,1]:
+		for j: int in range(9):
+			var x := 9.34+0.86*j
+			var eave := -0.59+0.071*j+0.53*sin(j*2.17+side*3.6)
+			var depth := -18.02-0.72*(j%2)-0.14*cos(j*0.83)
+			_tenement(Vector3(side*x,eave,depth),0.36+0.038*sin(j*3.61),j+(11 if side>0 else 0))
 	_viaduct()
 	_patrol()
 	_birds()
@@ -66,10 +73,10 @@ func advance(seconds: float,phase: int,march: bool,silenced: bool) -> void:
 func _seed(i: int) -> float:
 	return fposmod(sin(i*144.72+0.17)*321.41,1.0)
 
-func _window(p: Vector3,w: float,h: float) -> void:
+func _window(p: Vector3,w: float,h: float,intensity := 1.0) -> void:
 	var x := Vector3.RIGHT*w*0.651
 	var y := Vector3.UP*h*1.28
-	face(p-x,p+x,p+x+y,p-x+y,PANE,0.3+0.7*_seed(roundi(130*p.x+9*p.z+19*p.y)))
+	face(p-x,p+x,p+x+y,p-x+y,PANE,intensity*(0.3+0.7*_seed(roundi(130*p.x+9*p.z+19*p.y))))
 
 func _keep(p: Vector3,r: float,spire: bool) -> void:
 	shaft(p-Vector3.UP*5.0,r,r,5.01,WALL,1.0,12)
@@ -153,6 +160,30 @@ func _belfry(p: Vector3) -> void:
 		for k: int in range(4):
 			var buttress := turret+Vector3.BACK.rotated(Vector3.UP,PI*k*0.5)*0.293
 			shaft(buttress-Vector3.UP*1.11,0.073,0.057,1.118,WALL,1.08,6)
+
+func _tenement(p: Vector3,r: float,k: int) -> void:
+	var rise := 0.55+0.32*_seed(k+9)
+	var end := p+Vector3.BACK*0.31
+	var slope := Vector3.RIGHT*r
+	var peak := Vector3.UP*rise
+	var tone := 0.86+0.44*_seed(k+31)
+	block(p-Vector3.UP*1.08,Vector3(r*2,2.16,0.62),WALL,tone)
+	face(end-slope,end+slope,end+peak,end+peak,WALL,tone)
+	var ridge := end+peak+Vector3.BACK*0.048
+	for s: float in [-1,1]:
+		var drip := end+slope*s*1.10+Vector3(0,-0.055,0.048)
+		face(drip,ridge,ridge-Vector3.BACK*0.77,drip-Vector3.BACK*0.77,SLATE,1.46 if s<0 else 0.71)
+		rod(drip,ridge,0.031,SLATE,2.17)
+		block(end+Vector3(0.86*r*s,-0.56,0.009),Vector3(0.035,1.12,0.035),WALL,0.46)
+		for level: int in range(2):
+			_window(end+Vector3(0.444*r*s,-0.38-0.53*level,0.027),0.089,0.18,0.72)
+	_window(end+Vector3(0,0.094,0.021),0.087,0.115,0.41)
+	for line: float in [0.0,-0.49,-1.03]:
+		block(end+Vector3(0,line,0.021),Vector3(2.06*r,0.047,0.076),WALL,1.73)
+	if k%3!=1:
+		var flue := p+Vector3(0.51*r,rise+0.16,-0.11)
+		block(flue-Vector3.UP*0.34,Vector3(0.136,0.68,0.136),WALL,1.16)
+		block(flue,Vector3(0.175,0.073,0.175),WALL,1.74)
 
 func _viaduct() -> void:
 	# The far gate is uphill. Leave the arches open to fog and fires.
@@ -353,7 +384,10 @@ void fragment(){
 		}
 		if(mat>1.5&&mat<2.5) {
 			float seam=smoothstep(0.83,0.97,fract(p.y*6.17));
-			col*=0.69+0.19*seam+0.09*light_side;
+			float tile=fract(p.x*9.31+0.5*mod(floor(p.y*6.17),2.0));
+			float slate=0.76+0.16*seam+0.09*light_side-0.095*step(0.83,tile);
+			col*=slate;
+			col+=vec3(0.035,0.053,0.085)*seam*light_side*(1.0-red);
 		}
 		col+=vec3(0.16,0.048,0.021)*red*light_side;
 		float side_light=max(0.0,dot(normalize(n),normalize(vec3(-0.93,0.22,0.27))));
@@ -361,7 +395,9 @@ void fragment(){
 		vec3 outline=mix(vec3(0.115,0.19,0.283),vec3(0.41,0.122,0.033),red);
 		col+=outline*(0.32*side_light+0.49*rim)*cloud_edge;
 		float pale=smoothstep(21.8,27.3,-p.z);
-		col=mix(col,haze,distant*(0.21+0.21*mist+0.49*pale));
+		float ward=1.0-smoothstep(18.9,21.8,-p.z);
+		float breakwater=ward*(1.0-smoothstep(0.0,1.4,p.y));
+		col=mix(col,haze,distant*(0.21+0.21*mist+0.49*pale)*(1.0-0.34*breakwater));
 		if(mat<1.5){
 			float sill=fract(p.y*8.2);
 			float cut=0.06*(1.0-smoothstep(0.07,0.18,sill));
