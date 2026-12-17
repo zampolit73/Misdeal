@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.33 · 2026-12-17** [Final camp and XIII](docs/qa/travel_road_v5/final_rite.md). Show who pays for the Dark Rite, how much HP will remain and the minimum needed when blocked. Name the acquired relic on return to the table.
+
 **Travel 2.32 · 2026-12-17** [Merchant services](docs/qa/travel_road_v5/merchant_services.md). Show all healed heroes and their actual HP gains at the merchant. Clear previous purchase details when a later save fails.
 
 **Travel 2.31 · 2026-12-17** [Merchant checkout](docs/qa/travel_road_v5/merchant_checkout.md). Prevent a rapid second confirmation at the merchant from buying another item or leaving when focus moves automatically after checkout.

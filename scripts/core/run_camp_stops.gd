@@ -148,7 +148,8 @@ static func restriction(state: Node, action: String) -> String:
 		if stop.stock.is_empty() or state.has_artifact(String(stop.stock[0]).get_slice("/", 1)):
 			return "Нет подходящей реликвии"
 		var role: String = state.protagonist_role
-		return "Не хватает здоровья" if state.get_hero_current_hp(role) < rite_cost(state) + 1.0 else ""
+		var minimum := rite_cost(state) + 1.0
+		return "Нужно хотя бы %d HP" % int(minimum) if state.get_hero_current_hp(role) < minimum else ""
 	if action.begins_with("upgrade/") and id in state.party_roles:
 		return "Развитие исчерпано" if state.get_next_extra_hero_upgrade_id(id).is_empty() else ""
 	return "Действие недоступно"

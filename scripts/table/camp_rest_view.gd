@@ -2,6 +2,7 @@ extends Control
 
 signal action_requested(action: String)
 
+const BUILD := preload("res://scripts/ui/run_build_feedback.gd")
 const STOPS := preload("res://scripts/core/run_camp_stops.gd")
 const UI := preload("res://scripts/ui/wizard_reliquary.gd")
 const KIT := preload("res://scripts/ui/misdeal_ui_kit.gd")
@@ -36,9 +37,9 @@ func build(title: String, intro: String) -> void:
 	_copy(layout.intro, intro, 16, BONE, HORIZONTAL_ALIGNMENT_LEFT)
 	var hp := PackedStringArray()
 	for role in RunState.party_roles:
-		hp.append("%s %d / %d HP" % [RunState.get_hero_unit_data(role).unit_name,
-			ceili(RunState.get_hero_current_hp(role)), ceili(RunState.get_hero_max_hp(role))])
-	_copy(layout.party_health, "     ".join(hp), 15, BONE, HORIZONTAL_ALIGNMENT_LEFT)
+		hp.append("%s %s / %s HP" % [RunState.get_hero_unit_data(role).unit_name,
+			BUILD.format_value(RunState.get_hero_current_hp(role)), BUILD.format_value(RunState.get_hero_max_hp(role))])
+	_copy(layout.party_health, "     ".join(hp), 15, BONE, HORIZONTAL_ALIGNMENT_LEFT).name = "PartyHealth"
 	message = _copy(layout.footer, "Enter — подтвердить  ·  Tab / стрелки — выбор  ·  Наведение — если текст сокращён", 15)
 	message.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 
@@ -109,11 +110,17 @@ func _update_training(button: Button) -> void:
 func _build_rite(card: Dictionary) -> void:
 	var button := _card(card, "ТЁМНЫЙ ОБРЯД")
 	var description := _description(button)
+	var reason := STOPS.restriction(RunState, "rite")
 	if not RunState.camp_stop.stock.is_empty():
 		var artifact := RunState.get_artifact(String(RunState.camp_stop.stock[0]).get_slice("/", 1))
-		_set_description(button, description, "%s\n−%d текущего HP протагониста\n%s" % [
-			artifact.title, int(STOPS.rite_cost(RunState)), artifact.description])
-	_disable(button, STOPS.restriction(RunState, "rite"))
+		var role := RunState.protagonist_role
+		var hp := RunState.get_hero_current_hp(role)
+		var cost := STOPS.rite_cost(RunState)
+		var payment := "%s −%d HP" % [RunState.get_hero_unit_data(role).unit_name, int(cost)]
+		if reason.is_empty():
+			payment += " · %s → %s HP" % [BUILD.format_value(hp), BUILD.format_value(hp - cost)]
+		_set_description(button, description, "%s\n%s\n%s" % [artifact.title, payment, artifact.description])
+	_disable(button, reason)
 	button.pressed.connect(func() -> void: action_requested.emit("rite"))
 
 

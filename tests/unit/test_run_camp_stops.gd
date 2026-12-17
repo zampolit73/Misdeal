@@ -236,3 +236,32 @@ func test_actual_camp_panel_rest_saves_and_ignores_duplicate_selection() -> void
 		assert_eq(saved.state.cards_resolved, 4)
 	DirAccess.remove_absolute(service.path)
 	SAVE.shared = previous
+
+func test_rite_shows_fractional_hp_and_minimum_before_payment() -> void:
+	_resolve_at(12)
+	var cost := STOPS.rite_cost(RunState)
+	RunState.record_battle_health("knight", cost + 0.5)
+	var view := _open_rest_view()
+	var rite: Button = view.action_buttons[2]
+	assert_true(rite.disabled)
+	assert_string_contains(rite.get_node("Availability").text, "%d HP" % int(cost + 1))
+	assert_string_contains(view.get_node("PartyHealth").text, "%d,5 /" % int(cost))
+	assert_false(STOPS.apply(RunState, "rite"))
+	assert_true(RunState.artifact_ids.is_empty())
+	assert_eq(RunState.get_hero_current_hp("knight"), cost + 0.5)
+
+func test_rite_locks_the_shown_price_before_a_max_hp_relic() -> void:
+	_resolve_at(12)
+	RunState.camp_stop.stock.assign(["relic/dead_mans_shield"])
+	var maximum := RunState.get_hero_max_hp("knight")
+	var cost := STOPS.rite_cost(RunState)
+	var entry := cost + 1.5
+	RunState.record_battle_health("knight", entry)
+	var view := _open_rest_view()
+	var rite: Button = view.action_buttons[2]
+	assert_false(rite.disabled)
+	assert_string_contains(rite.get_node("Description").text, "→ 1,5 HP")
+	assert_true(STOPS.apply(RunState, "rite"))
+	assert_gt(RunState.get_hero_max_hp("knight"), maximum)
+	assert_eq(RunState.get_hero_current_hp("knight"), entry - cost)
+	assert_eq(RunState.artifact_ids, ["dead_mans_shield"])

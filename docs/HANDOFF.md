@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.33 · 2026-12-17** [Final camp and XIII](qa/travel_road_v5/final_rite.md). Final camp payment, rollback, milestone dismissal and the sole XIII offer verified. Next verify accepting Bone Warden, resuming from its pre-battle checkpoint and retrying a blocked result save. Preserve the existing boss and Last Deal rules.
+
 **Travel 2.32 · 2026-12-17** [Merchant services](qa/travel_road_v5/merchant_services.md). Paid services, failure rollback and IX reload verified. Next exercise the final camp at XII through the actual UI, including failed blood rite payment, reload and the single XIII boss offer. Keep the current balance.
 
 **Travel 2.31 · 2026-12-17** [Merchant checkout](qa/travel_road_v5/merchant_checkout.md). Merchant purchase, rollback and reload verified. Next check the paid healing and training paths with wounded companions and a failed write. Verify HP, extra tier, sold status and the return to IX. Inspect the GUT child warning in test_build_relics.gd separately.

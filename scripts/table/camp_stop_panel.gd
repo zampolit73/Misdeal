@@ -67,7 +67,12 @@ func _choose(action: String) -> void:
 	var delta := BUILD.healing_summary(before, after) if action == "heal" else BUILD.changes(before, after, 1)
 	if not next_relic.is_empty():
 		var artifact := RunState.get_artifact(next_relic)
-		if delta.is_empty(): delta = artifact.title + " · " + artifact.description
+		if action == "rite":
+			var role := RunState.protagonist_role
+			delta = "%s · %s %s → %s HP" % [artifact.title, after[role].unit_name,
+				BUILD.format_value(before[role].current_hp), BUILD.format_value(after[role].current_hp)]
+		elif delta.is_empty():
+			delta = artifact.title + " · " + artifact.description
 	if RunState.camp_stop.is_empty():
 		var message := "Торговец закрыл свою лавку." if _shop else "Привал закончился. Волшебник раздаёт карты."
 		finished.emit(delta if not delta.is_empty() else message)
