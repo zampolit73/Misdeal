@@ -133,7 +133,7 @@ func track_motion(actor: BattleUnit, b: Control, side: int) -> void:
 
 func measure(b: Control) -> Array:
 	var counts := [0,0,0,0,0,0]
-	var side := 1 if "recovery_enabled" in b else 0
+	var side := trial_side(b)
 	check_lines(b,side)
 	for actor: BattleUnit in b.units:
 		if not is_instance_valid(actor) or not actor.alive: continue
@@ -245,3 +245,6 @@ func run() -> void:
 	OS.delay_msec(180)
 	print("V31 OK ",pairs," pairs ",ticks," ticks")
 	quit()
+
+func trial_side(b: Control) -> int:
+	return 1 if "recovery_enabled" in b else 0

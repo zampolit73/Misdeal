@@ -35,6 +35,10 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 				# A fading filter can otherwise spend several frames of lag
 				# in one step as the incoming swing approaches.
 				point = last.move_toward(point,428.0*dt)
+		point = refine_transition(actor, point, prior, target_id, dt)
 		var change := point-aim
 		settling[actor] = {"point":point,"correction":change,"clock":actor.attack_cooldown,"target":target_id,"age":age}
 		offsets[actor] = Vector2(offsets.get(actor,Vector2.ZERO))+change
+
+func refine_transition(_actor: BattleUnit, point: Vector2, _prior: Dictionary, _target_id: int, _dt: float) -> Vector2:
+	return point

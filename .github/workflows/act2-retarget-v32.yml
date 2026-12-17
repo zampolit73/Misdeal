@@ -1,0 +1,49 @@
+name: Act II road retarget V32
+on:
+  push:
+    branches: [qa/act2-retarget-v32]
+    paths:
+      - '.github/workflows/act2-retarget-v32.yml'
+      - 'scripts/dev/act2_retarget*v32.gd'
+      - 'scripts/dev/act2_marks_review_v17.gd'
+      - 'scenes/dev/act2_retarget_v32.tscn'
+      - 'docs/qa/arena_scale_pass/v32/*.webp'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Compare enemy retarget on Sack under Canvas and Sealed Granary
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/act2-v32"
+          raw="$RUNNER_TEMP/finale"
+          mkdir -p "$d" "$raw"
+          git rev-parse HEAD > "$d/revision.txt"
+          # Avoid importing QA reports as localization resources on this temporary runner.
+          for csv in docs/qa/*.csv; do
+            test -e "$csv.import" || printf '[remap]\n\nimporter="keep"\n' > "$csv.import"
+          done
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          g=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          export XDG_DATA_HOME=$(mktemp -d)
+          timeout 300s "$g" --headless --path . --import > "$d/import.log" 2>&1
+          for hz in 60 30 120; do
+            timeout 600s "$g" --headless --path . --fixed-fps "$hz" --script res://scripts/dev/act2_retarget_review_v32.gd 2>&1 | tee "$d/trace-$hz.log"
+            grep -q "V32 OK 44 pairs" "$d/trace-$hz.log"
+            ! grep -Eq 'SCRIPT ERROR|Assertion failed|ERROR:' "$d/trace-$hz.log" || exit 1
+          done
+          python3 scripts/dev/check_licenses.py --inventory 2>&1 | tee "$d/inventory.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: act2-retarget-v32
+          path: ${{ runner.temp }}/act2-v32/
+          retention-days: 7
