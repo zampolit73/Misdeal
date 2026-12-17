@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act II · V21 QA only · 2026-12-17** [Road light](qa/arena_scale_pass/v21/README.md) Pine Marks and White Dust now have distinct lighting in F6. 31771 ticks matched against the V20 control.
+
 **Act II · V20 QA only · 2026-12-17** [Sole contact](qa/arena_scale_pass/v20/README.md) Pine Marks and White Dust now derive step marks from painted walking poses. 31771 ticks matched against V19.
 
 **Act II · V19 QA only · 2026-12-17** [Ground contact](qa/arena_scale_pass/v19/README.md) Pine Marks and White Dust project current poses onto the road. 31771 replay ticks matched with ground effects on and off.
