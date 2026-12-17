@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.58 · 5865abf (2026-12-17)** Added chipped edges and light-catching pores to the stone blocks, shafts and arch mouldings. Near-contact shade now follows the carved leaves, drum joints and gaps between stones.
+
 **Table 3D V0.57 · 200806c (2026-12-17)** Rebuilt the wall behind the standards from 101 bevelled stones. Added jointed window shafts, curled leaves and recessed arch joints. The colour of the carving follows moonlight, lanterns and the distant fires.
 
 **Table 3D V0.56 · 4e6ec91 (2026-12-17)** Reduced stretching of the banners during gusts. Wind now builds gradually when the deal advances, with a heavier swing at the hem. Window light and lantern bounce respond to the tilt of folds.

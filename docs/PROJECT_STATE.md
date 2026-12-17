@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.58 · 5865abf (2026-12-17)** The optional [3D hall](qa/TABLE_3D_PROTOTYPE.md) has fractured block edges, worn stone mouldings, filtered mineral relief and baked near-field visibility on the static window stonework. Banner motion and player camera are unchanged. No gameplay or production scene changes.
+
 **Table 3D V0.57 · 200806c (2026-12-17)** The [optional 3D hall](qa/TABLE_3D_PROTOTYPE.md) now has eleven courses of dressed stone behind the standards, compound window shafts, carved capitals and radial joints. Banner rods sit farther out on shorter crossbars to clear the new stonework. No changes to gameplay, player camera or the main scene.
 
 **Table 3D V0.56 · 4e6ec91 (2026-12-17)** The optional [3D hall](qa/TABLE_3D_PROTOTYPE.md) bends the hanging standards in seven bands with continuous wave timing. A critically damped pressure response smooths changes between the five phases. Gameplay, save data and the main scene are untouched.

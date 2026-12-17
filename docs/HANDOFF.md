@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.58 · 5865abf (2026-12-17)** On `qa/table-3d-prototype` run F6 `scenes/qa/table_3d_run.tscn`. Compare the window capitals and chipped courses in `masonry_west.webp` and `masonry_east.webp`. If changing the wall geometry or the seat projection, update and rerun the [contact bake](qa/TABLE_3D_PROTOTYPE.md). Inspect small-size grain and frame time on a Windows GPU.
+
 **Table 3D V0.57 · 200806c (2026-12-17)** Stay on `qa/table-3d-prototype`. F6 `scenes/qa/table_3d_run.tscn`. Compare the two inner window piers from the seat on I and XIII. Inspect `masonry_west.webp` and `masonry_east.webp` in the [native evidence](qa/TABLE_3D_PROTOTYPE.md). Check the spacing at the banner finials, visibility of the capitals at 960×540 and Windows GPU frame time. Keep the dealer and the two offers visually dominant.
 
 **Table 3D V0.56 · 4e6ec91 (2026-12-17)** Work on `qa/table-3d-prototype`. F6 `scenes/qa/table_3d_run.tscn`. Watch the lower edges at XII → XIII in a live run. `preview_phase` seeks directly to settled wind for stills. `LIVE_WIND_PASS` checks the pressure response at 30/60/120 Hz. Check vertex cost and shimmer on a Windows GPU. See [native evidence](qa/TABLE_3D_PROTOTYPE.md).
