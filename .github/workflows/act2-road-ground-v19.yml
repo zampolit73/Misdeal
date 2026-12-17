@@ -1,7 +1,7 @@
-name: Act II road ground V19
+name: Act II footfalls V19
 on:
   push:
-    branches: [qa/act2-road-ground-v19]
+    branches: [qa/act2-footfalls-v19]
     paths:
       - '.github/workflows/act2-road-ground-v19.yml'
       - 'scripts/dev/act2_ground*v19.gd'
@@ -19,7 +19,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Compare ground on Pine Marks and White Dust
+      - name: Compare shadows and footsteps on Pine Marks and White Dust
         shell: bash
         run: |
           set -euo pipefail
