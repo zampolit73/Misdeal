@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II · V19 QA only · 2026-12-17** [Ground contact](docs/qa/arena_scale_pass/v19/README.md) Added directional pose shadows and fading walking marks to the isolated V18 arena comparison.
+
 **Act II · V18 QA only · 2026-12-17** [Road wind](docs/qa/arena_scale_pass/v18/README.md) Added falling leaves with ground shadows and moving chalk in the V17 twin archer review.
 
 **Act II · V17 QA only · 2026-12-16** Added [two paired archer encounters](docs/qa/arena_scale_pass/v17/README.md) to the F6 review with persistent visual lanes, forest floor lighting and slot-aware replay checks.

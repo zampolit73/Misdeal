@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act II · V19 QA only · 2026-12-17** [Ground contact](qa/arena_scale_pass/v19/README.md) Pine Marks and White Dust project current poses onto the road. 31771 replay ticks matched with ground effects on and off.
+
 **Act II · V18 QA only · 2026-12-17** [Road wind](qa/arena_scale_pass/v18/README.md) Pine Marks and White Dust now have separate foreground gusts. 31771 paired ticks matched with wind on and off.
 
 **Act II · V17 QA only · 2026-12-16** [Twin archers](qa/arena_scale_pass/v17/README.md) separates the two shooters on Pine Marks and White Dust, lights the forest floor and routes the Knight around allies. All 31771 ticks matched across 54 replay pairs at 30, 60 and 120 Hz. Campaign unchanged.

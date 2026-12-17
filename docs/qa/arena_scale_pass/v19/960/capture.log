@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 21.1.8, 256 bits)
+
+SAMPLE act2_pine_marks ["knight", "ranger", "mage"] before [193, 0, 0, 0, 0, 0] ticks 391
+SAMPLE act2_pine_marks ["knight", "ranger", "mage"] after [193, 0, 0, 0, 0, 0] ticks 391
+ROOM act2_pine_marks [[193, 193], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]
+CONTACT knight road_deserter_crossbow actual 76.4 drawn 79.0
+SAMPLE act2_white_dust ["knight", "ranger", "mage"] before [388, 0, 0, 0, 0, 0] ticks 509
+CONTACT knight road_deserter_crossbow actual 76.4 drawn 79.0
+SAMPLE act2_white_dust ["knight", "ranger", "mage"] after [388, 0, 0, 0, 0, 0] ticks 509
+ROOM act2_white_dust [[388, 388], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]
+V19 OK 2 pairs 900 ticks
