@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.60 · 0648eb1 (2026-12-17)** On `qa/table-3d-prototype`, F6 `scenes/qa/table_3d_run.tscn`. Inspect both card glances and the return to neutral. Compare `08_portrait.png`, `dealer_expression.png` and `study_032–095` against V0.59. The next grooming issue is the angular ends of the opaque locks below the lower lip. Keep the silhouette and check the eye corners through a blink. Physical GPU review remains open.
+
 **Table 3D V0.59 · 38f2daf (2026-12-17)** On `qa/table-3d-prototype`, F6 `scenes/qa/table_3d_run.tscn`. Check the top red Squad book and lower blue Archive book at the left shelf. Hover each, then open and close it. Compare the neutral, oblique and fore-edge views in the [QA evidence](qa/TABLE_3D_PROTOTYPE.md). Rebuild the folio field if the fittings move. Windows GPU review remains open.
 
 **Table 3D V0.58 · 5865abf (2026-12-17)** On `qa/table-3d-prototype` run F6 `scenes/qa/table_3d_run.tscn`. Compare the window capitals and chipped courses in `masonry_west.webp` and `masonry_east.webp`. If changing the wall geometry or the seat projection, update and rerun the [contact bake](qa/TABLE_3D_PROTOTYPE.md). Inspect small-size grain and frame time on a Windows GPU.

@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.60 · 0648eb1 (2026-12-17)** The optional [3D dealer](qa/TABLE_3D_PROTOTYPE.md) now has filtered silver locks with limited tip movement, a downward glance at the cards and revised iris and lower lid light. Uses the existing V0.35 mesh and textures. Default 2D presentation and campaign logic unchanged.
+
 **Table 3D V0.59 · 38f2daf (2026-12-17)** The optional [3D table](qa/TABLE_3D_PROTOTYPE.md) now uses portrait-format leather volumes for Squad and Archive. Narrower cradles and projected controls follow the revised footprint. No changes to campaign rules or the default 2D table.
 
 **Table 3D V0.58 · 5865abf (2026-12-17)** The optional [3D hall](qa/TABLE_3D_PROTOTYPE.md) has fractured block edges, worn stone mouldings, filtered mineral relief and baked near-field visibility on the static window stonework. Banner motion and player camera are unchanged. No gameplay or production scene changes.
