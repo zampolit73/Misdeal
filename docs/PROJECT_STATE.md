@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.51 · 808bd0f (2026-12-17)** The [Table 3D hall](qa/TABLE_3D_PROTOTYPE.md) in `qa/table-3d-prototype` now has cusped lancets, bundled shafts and layered light through the two windows. Scattered light and floor illumination share the castle clock. The 0.50 dealer, story triggers, interaction geometry and main remain unchanged.
+
 **Table 3D V0.50 · 96dc38e (2026-12-17)** The [Table 3D study](qa/TABLE_3D_PROTOTYPE.md) on `qa/table-3d-prototype` now links the dealer's existing side lights and leather reflections to the fire stages. The bridge overlooks a roofline of inhabited houses. Pick targets, story gates and main remain unchanged.
 
 **Table 3D V0.49 · f7bd632 (2026-12-17)** The [Table 3D hall](qa/TABLE_3D_PROTOTYPE.md) on `qa/table-3d-prototype` now has individual aisle stones, carved capitals, brass lantern cages, separate gatehouse and belfry silhouettes and revised night lighting. The 0.48 shelf, interaction bounds, deal and act thresholds are unchanged. Native checks passed at both sizes. Physical GPU and Windows performance remain open.

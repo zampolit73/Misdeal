@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.51 · 808bd0f (2026-12-17)** Stay on `qa/table-3d-prototype`. F6 `scenes/qa/table_3d_run.tscn`. Look at the moon, bridge, sill and dust against each lancet, then test the two books, Memory and F4. [Hall evidence](qa/TABLE_3D_PROTOTYPE.md) includes the new light synchronization check. Next measure transparent overdraw and frame pacing on the target GPU, inspect shimmer at 960×540 and investigate the persistent ObjectDB warning. Keep the in-game camera, projected hulls and single air surface.
+
 **Table 3D V0.50 · 96dc38e (2026-12-17)** F6 `scenes/qa/table_3d_run.tscn` on `qa/table-3d-prototype`. Check the finger shadows on both choices, the window-side hood edge and house silhouettes behind the patrol. Compare the first and last `castle` samples, then focus both cards and toggle F4. See the [native run](qa/TABLE_3D_PROTOTYPE.md). Check Windows GPU frame time, temporal shimmer and the remaining shutdown warning before release.
 
 **Table 3D V0.49 · f7bd632 (2026-12-17)** Stay on `qa/table-3d-prototype`. F6 `scenes/qa/table_3d_run.tscn`. Compare both windows, the paving near Memory and the guard on the bridge, then check the two book clicks, M and F4. Inspect `gallery_west.webp` and `gallery_east.webp` from the large viewport. The smaller castle reel now uses lossless WebP. See [hall notes](qa/TABLE_3D_PROTOTYPE.md) for the run. Next profile frame times and aliasing on a Windows GPU at the seat before adding more geometry. Keep the 0.48 cabinet mounts and gameplay camera.

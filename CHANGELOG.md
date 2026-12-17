@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.51 · 808bd0f (2026-12-17)** Carved new stone cusps and grouped shafts around the two windows in the optional 3D table. Drifting dust catches moonlight and firelight in the aisles. The light bands continue across the flagstones.
+
 **Table 3D V0.50 · 96dc38e (2026-12-17)** Added 18 gabled homes, flues and lit windows below the castle towers in the optional 3D hall. Cut stone now picks up light at the joints. Firelight reaches the hood, hands, cuffs and leather, with tapered shadows driven by finger positions.
 
 **Table 3D V0.49 · f7bd632 (2026-12-17)** Carved the lancet capitals and Memory arcade, replaced painted floor joints in the side aisles with bevelled slabs and rebuilt the lanterns in the optional Table 3D prototype. The west gate now flies a pennant and the east bell tower has an open upper stage. Revised the torch bearer, sky, banners and light falling across the stone.
