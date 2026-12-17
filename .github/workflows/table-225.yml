@@ -1,0 +1,51 @@
+name: Table return 2.25
+on:
+  push:
+    branches: [qa/table-return-225]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Clean import and verify editor log
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/proof
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          ln -s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 /tmp/godot
+          timeout 320 /tmp/godot --headless --editor --import --quit >/tmp/proof/import.log 2>&1
+          if grep -E 'SCRIPT ERROR|Parse Error|double free|corruption' /tmp/proof/import.log; then exit 1; fi
+          test -z "$(find docs/qa -name '*.translation' -print -quit)"
+          if ! command -v xvfb-run; then sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri; fi
+      - name: Check the same two campaign saves before and after
+        run: |
+          set -euo pipefail
+          export LIBGL_ALWAYS_SOFTWARE=1
+          for version in old new; do
+            f=scripts/table/table.gd
+            if [[ "$version" == old ]]; then git show HEAD^:"$f" > "$f"; else git restore -- "$f"; fi
+            for size in 1280x720 960x540; do
+              for seed in 32447 32462; do
+                i=0
+                if [[ "$seed" == 32462 ]]; then i=1; fi
+                dest="/tmp/proof/$version-$size-$seed"
+                export XDG_DATA_HOME="/tmp/state-$version-$size-$seed"
+                mkdir -p "$XDG_DATA_HOME"
+                timeout 70 xvfb-run -a -s '-screen 0 1600x900x24' /tmp/godot --windowed --rendering-method gl_compatibility --audio-driver Dummy --resolution "$size" --fixed-fps 30 -s res://scripts/dev/mark_probe.gd -- "$PWD/mark-$seed-0.json" "$i" "$version" "$dest" 2>&1 | tee "$dest.log"
+                grep -q '^MARK_PASS' "$dest.log"
+                test -s "$dest.png"
+                if grep -q 'SCRIPT ERROR' "$dest.log"; then exit 1; fi
+              done
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          path: /tmp/proof
+          name: table-225
+          retention-days: 14
