@@ -34,11 +34,8 @@ func _ready() -> void:
 
 # Extend the strip of skylight from the distant bend onto the clearing.
 # No camera displacement, unit tracking, UI tint or texture resampling.
-const CLEARING := """
-shader_type canvas_item;
-void fragment() {
-	vec2 p = UV * vec2(1280.0,720.0);
-	vec3 soil = COLOR.rgb;
+const CLEARING_FUNCTION := """
+vec3 clearing(vec3 soil,vec2 p){
 	if(p.y > 304.0 && p.y < 645.0){
 		float falloff = smoothstep(304.0,383.0,p.y)*(1.0-smoothstep(525.0,645.0,p.y));
 		float bend = p.x + (p.y-400.0)*0.72;
@@ -48,6 +45,11 @@ void fragment() {
 		float gleam = falloff*lane*(0.52+0.48*gap)*(0.62+0.38*reflected);
 		soil += gleam * vec3(0.204,0.188,0.159);
 	}
-	COLOR.rgb = soil;
+	return soil;
+}
+"""
+const CLEARING := "shader_type canvas_item;\n"+CLEARING_FUNCTION+"""
+void fragment(){
+	COLOR.rgb = clearing(COLOR.rgb,UV*vec2(1280.,720.));
 }
 """
