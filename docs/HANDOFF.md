@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.55 · a8721bf (2026-12-17)** Use `qa/table-3d-prototype`, F6 `scenes/qa/table_3d_run.tscn`. Compare `banner_west.webp`, `banner_east.webp` and `banner_stitch.webp` in the [native evidence](qa/TABLE_3D_PROTOTYPE.md). Check both hems on XIII and watch for glints crawling along the circle at 960×540 on Windows. Keep the badge readable from the seat if adjusting the weave.
+
 **Table 3D V0.54 · 9a2c0fd (2026-12-17)** Stay on `qa/table-3d-prototype`. Run `scenes/qa/table_3d_run.tscn` via F6. Check the cross and the two separate hems at 960 and 1280 during the first deal and XIII. Verify the brass stays fixed, the two sides move out of phase and the dealer still reads first. See [native captures](qa/TABLE_3D_PROTOTYPE.md). Hardware frame time and aliasing remain to be checked on Windows.
 
 **Table 3D V0.53 · 5747249 (2026-12-17)** Stay on `qa/table-3d-prototype`, F6 `scenes/qa/table_3d_run.tscn`. Inspect the draw pile, empty lining and binding against 0.52. Select one card and check both shadows, then return to the deal and toggle F4. `LIVE_TRAY_SHADOW_PASS` compares actual leaf height to the shader input. See [native evidence](qa/TABLE_3D_PROTOTYPE.md). Check small-size stitch shimmer, transparent costs and frame pacing on Windows, plus the pre-existing shutdown warning.

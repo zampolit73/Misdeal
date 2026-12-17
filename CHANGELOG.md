@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.55 · a8721bf (2026-12-17)** Gathered the standards under each of four tabs, added a draped brass cord and raised borders, and varied the tears on each side of the hall. Gold thread and velvet weave soften with distance. The crest appears rounder from the player's seat.
+
 **Table 3D V0.54 · 9a2c0fd (2026-12-17)** Rebuilt both hall banners with four loops per crossbar, brass fittings, gathered edges and frayed tips. Moved the folds off the sun cross and added a woven border with directional highlights. Wind builds through the deal and lifts the cloth more sharply on XIII.
 
 **Table 3D V0.53 · 5747249 (2026-12-17)** Sewed the leather border of the 3D prototype with 216 raised stitches. Dimmed the deck edges and brass, changed the grain of the hide and tied the softness and reach of the pile shadows to their actual height.

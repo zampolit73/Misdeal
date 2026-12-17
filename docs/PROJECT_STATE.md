@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.55 · a8721bf (2026-12-17)** The optional [3D hall](qa/TABLE_3D_PROTOTYPE.md) has gathered banners with raised piping, a shallow cord between the studs and asymmetric wear. The shade on the rear wall follows the gusts. No changes to progression, interactions, the main scene or the player camera.
+
 **Table 3D V0.54 · 9a2c0fd (2026-12-17)** The [Table 3D prototype](qa/TABLE_3D_PROTOTYPE.md) now has two bracket-mounted standards with different ragged hems. The five existing castle phases drive their wind and lighting. No gameplay, progression, production scene or input changes.
 
 **Table 3D V0.53 · 5747249 (2026-12-17)** The optional [Table 3D](qa/TABLE_3D_PROTOTYPE.md) now has geometric stitching, matte cut paper, localized gilt wear and stack-height-driven contact shadows. Window tint reaches the rolled lip and fittings. Existing deck size, camera, interaction and gameplay remain on their previous paths.
