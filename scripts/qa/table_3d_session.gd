@@ -446,6 +446,11 @@ func _details(stage: Node) -> void:
 				if face.get_region(roi).save_webp(path,false)!=OK:
 					_fail("mouth capture")
 					return
+				# Capture both eyes and the mouth in the exact same rendered pose.
+				var portrait_path := evidence.path_join("cheek_%02d.webp" % (pick*31+sample))
+				if face.get_region(Rect2i(264,74,752,532)).save_webp(portrait_path,false)!=OK:
+					_fail("cheek capture")
+					return
 		print("LIVE_MOUTH_PASS 62 samples, 144 chin, 192 whiskers, 369 beard roots, paired press and release")
 		stage.inspected = old_focus
 		stage.clock = old_time

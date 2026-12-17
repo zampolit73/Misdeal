@@ -408,6 +408,17 @@ void vertex(){
 	float roll=exp(-pow(abs((line+0.013-0.024*upper_roll)*70.0),2.0));
 	float bow=exp(-pow(abs((ax-0.031)*45.0),2.0));
 	float grin=mix(mouth.x,mouth.y,smoothstep(-0.045,0.045,x));
+	// Gather the cheek above the pulled corner. Use the same rest-space
+	// arc for the raised plane and its shadow on the skin.
+	float gather=front*(0.18+0.82*grin);
+	float ridge=ax-(0.077+0.52*(1.86-y)+0.009*sin(y*28.0)-0.005*side);
+	float reach=exp(-pow(abs((y-1.854)*12.0),2.0));
+	float pad=reach*exp(-pow(abs((ridge-0.034)*21.0),2.0));
+	float fold=reach*exp(-pow(abs(ridge*58.0),2.0));
+	float arch=exp(-pow(abs((ax-0.158)*13.0),2.0)-pow(abs((y-1.965)*19.0),2.0));
+	VERTEX.y+=gather*(0.015*pad+0.012*arch+0.004*lower);
+	VERTEX.z+=gather*(0.019*pad-0.006*fold+0.014*arch);
+	VERTEX.x+=gather*sign(x)*smoothstep(0.0,0.06,ax)*(0.008*pad+0.005*arch);
 	float curl=grin*corner*front;
 	VERTEX.x+=sign(x)*0.010*curl;
 	VERTEX.y+=0.024*curl+lip*(0.003*bow*upper_roll+mouth.z*(0.006-0.011*upper_roll));
@@ -647,19 +658,23 @@ void fragment(){
 	// the animated compression change the shape of the wrinkle shadows.
 	float ax=abs(x);
 	float lift=mix(muscle.x,muscle.y,smoothstep(-0.038,0.038,x));
-	float bag=y-2.005-1.96*(ax-0.13)*(ax-0.13);
+	float draw_side=mix(mouth.x,mouth.y,smoothstep(-0.045,0.045,x));
+	float bag=y-2.005+0.004*draw_side-1.96*(ax-0.13)*(ax-0.13);
 	float orbital=feature(vec2((ax-0.142)*13.0,(y-2.00)*24.0));
 	float fan=feature(vec2((ax-0.217)*23.0,(y-2.023)*29.0));
 	float track=0.077+0.52*(1.86-y)+0.009*sin(y*28.0)-0.005*lift;
 	float nasolabial=feature(vec2((ax-track)*31.0,(y-1.831)*14.0));
-	float crease=wrinkle(ax-track,0.0058)*nasolabial*(0.51+0.49*lift);
+	float roll_plane=feature(vec2((ax-track-0.032)*23.0,(y-1.854)*12.0));
+	float hollow=feature(vec2((ax-track)*68.0,(y-1.854)*12.0));
+	float crease=wrinkle(ax-track,0.0058)*nasolabial*(0.44+0.38*lift+0.42*draw_side);
 	float outer=y-2.033+0.095*(ax-0.194);
 	crease+=(wrinkle(outer+0.34*(ax-0.19),0.0023)+wrinkle(outer-0.37*(ax-0.19),0.0020))
-		*fan*(0.23+0.51*lift+0.26*muscle.w);
+		*fan*(0.23+0.51*lift+0.26*muscle.w+0.53*draw_side);
 	crease+=orbital*(wrinkle(bag,0.0034)+0.61*wrinkle(bag+0.014,0.0027))*(0.35+0.45*muscle.w);
 	float pinch=ax-0.020-0.16*(y-2.096)-0.003*sin(73.0*y);
 	crease+=wrinkle(pinch,0.0042)*feature(vec2(x*10.0,(y-2.132)*17.0))*(0.36+0.58*muscle.z);
 	vec3 skin=mix(texel,grey,0.33)*vec3(0.93,1.018,1.106);
+	skin*=1.0+(0.28+0.72*draw_side)*(0.19*roll_plane-0.21*hollow);
 	float flush=0.81*cheek+0.86*nose+0.28*nasolabial;
 	skin*=vec3(1.0+0.047*flush,1.0-0.043*flush,1.0-0.042*flush);
 	skin*=vec3(1.0)-vec3(0.12,0.21,0.22)*crease;
@@ -905,13 +920,15 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	for i: int in range(2):
 		var side := -1.0 if i == 0 else 1.0
 		var raised := maxf(0.0,side*head_follow)
-		var squint := 0.0025*glance_down + 0.0025*maxf(0.0,-side*head_follow) + 0.004*beat
+		# Pair the lid with the same lip corner. Blink still owns full closure.
+		var gather := mouth_pose[i]
+		var squint := 0.006*gather + 0.0025*glance_down + 0.0025*maxf(0.0,-side*head_follow) + 0.004*beat
 		# Lid and lash move together. The sclera closes toward the lower rim.
 		_offset(lids[i],Vector3(0,-0.044*blink-squint*(1.0-blink),0.007*blink))
 		_offset(eyes[i],Vector3(0,-0.017*blink,0))
 		rig.set_bone_pose_scale(eyes[i],Vector3(1.0,1.0-0.985*blink,1.0))
 		_offset(irises[i],Vector3(0.012*glance*(1.0-0.35*return_gaze),-0.0021*glance_down+0.0009*breath,0.003-0.0015*side*glance))
-		var arch := 0.040*raised-0.011*attended-0.012*beat+0.005*breath*side-0.004*blink
+		var arch := 0.012*gather-0.006*mouth_pose[1-i]+0.040*raised-0.011*attended-0.012*beat+0.005*breath*side-0.004*blink
 		_offset(brows[i],Vector3(-side*0.008*pressure,arch,0.004*raised))
 	rig.set_bone_pose_rotation(beard,Quaternion(Vector3.RIGHT,0.013*sin(time*1.9)+beat*0.047))
 	for index: int in range(digits.size()):
