@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.49 · f7bd632 (2026-12-17)** The [Table 3D hall](qa/TABLE_3D_PROTOTYPE.md) on `qa/table-3d-prototype` now has individual aisle stones, carved capitals, brass lantern cages, separate gatehouse and belfry silhouettes and revised night lighting. The 0.48 shelf, interaction bounds, deal and act thresholds are unchanged. Native checks passed at both sizes. Physical GPU and Windows performance remain open.
+
 **Table 3D V0.48 · 07417b9 (2026-12-16)** The [Table 3D prototype](qa/TABLE_3D_PROTOTYPE.md) draws 49,126 triangles in one indexed surface for the two display bindings. The QA session owns their shared geometry and contact map. Both tested viewport sizes passed including the return from the shelf dialogs. No changes to the default 2D scene, card logic or controls. [Godot 4.7.2 campaign](https://github.com/zampolit73/Misdeal/actions/runs/49853207492).
 
 **Table 3D V0.47 · fa7557d (2026-12-16)** The [3D table prototype](qa/TABLE_3D_PROTOTYPE.md) has separate relief and material treatments for the two interactive books. Their fittings follow the existing focus tilt. The journal caption clears the medallions and the archive caption clears the ribbons. [Godot 4.7.2 campaign](https://github.com/zampolit73/Misdeal/actions/runs/49838174622). The default 2D path and campaign rules are unchanged.
