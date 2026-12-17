@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.57 · 2026-12-17** [Signal Horn](qa/travel_road_v5/horn_aim.md). Signal Horn now shows crossbow aim alongside the intercept result. Both natural reserve outcomes matched the first shot at 30, 60 and 120 Hz.
+
 **Travel 2.56 · 2026-12-17** [Three Stone Knocks](qa/travel_road_v5/three_stone_knocks.md). Three Stone Knocks now previews crossbow aim and tracks medic attempts. Both formations matched the opening shot at 30, 60 and 120 Hz.
 
 **Travel 2.55 · 2026-12-17** [Burning Hay](qa/travel_road_v5/burning_hay.md). Verified the 72 px splash edge and 18 live two-wave fights. The warning describes deployment and clears before combat.

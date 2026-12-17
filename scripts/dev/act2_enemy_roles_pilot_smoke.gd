@@ -120,6 +120,8 @@ func _fight(host: Control, state: Node, id: String, expire_clock: bool) -> void:
 	var checked_wave := false
 	var expired := false
 	var wave_count := -1
+	var predicted: BattleUnit
+	var first_shots: Array[BattleUnit] = []
 	var all_feet_inside := true
 	while not b.battle_finished and Time.get_ticks_msec() < deadline:
 		if expire_clock and b.combat_live and not expired:
@@ -133,7 +135,19 @@ func _fight(host: Control, state: Node, id: String, expire_clock: bool) -> void:
 				var ui = b.combat_plan_controller.ui
 				var roster := "арбалетчик и щитоносец" if expire_clock else "арбалетчик"
 				_check(ui.board_hint.text == "Волна II · " + roster and ui.field_hint.text == ui.board_hint.text, "actual horn reserve in both views")
-				_check(b.objective_panel.text == ("СИГНАЛ ПОДАН" if expire_clock else "ПЕРЕХВАТ УДАЛСЯ"), "signal outcome during intermission")
+				var outcome := "СИГНАЛ ПОДАН" if expire_clock else "ПЕРЕХВАТ УДАЛСЯ"
+				var heroes: Array[BattleUnit] = []
+				for ally: BattleUnit in b.units:
+					if ally.team == 0 and ally.alive:
+						heroes.append(ally)
+				_check(heroes.size() >= 2, "two heroes available for redeployment")
+				for lead in range(mini(2, heroes.size())):
+					for i in heroes.size():
+						heroes[i].position = Vector2(440 - 95 * ((i + lead) % heroes.size()), 370)
+					predicted = heroes[0 if lead == 0 else heroes.size() - 1]
+					b._refresh_wave_briefing()
+					b._update_objective()
+					_check(b.objective_panel.visible and b.objective_panel.text == outcome + " · Цель арбалетчика — " + predicted.display_name, "signal outcome and aim survive clock refresh")
 			b.fight_button.pressed.emit()
 		if b.battle_wave_index == 2 and not checked_wave:
 			checked_wave = true
@@ -144,6 +158,13 @@ func _fight(host: Control, state: Node, id: String, expire_clock: bool) -> void:
 				if actor.alive and actor.team == 1:
 					alive_enemies.append(actor)
 			wave_count = alive_enemies.size()
+			if id == "act2_signal_horn":
+				var shooter := alive_enemies[0]
+				_check(shooter.visual_role == "road_deserter_crossbow" and shooter._find_preferred_enemy() == predicted, "spawn target matches horn prediction")
+				shooter.diagnostic_attack.connect(func(_source: BattleUnit, victim: BattleUnit):
+					if first_shots.is_empty():
+						first_shots.append(victim)
+				)
 			if not scout_card:
 				var medic: BattleUnit = alive_enemies[1]
 				_verify_actor(medic, "road_field_medic")
@@ -157,6 +178,7 @@ func _fight(host: Control, state: Node, id: String, expire_clock: bool) -> void:
 	_check(all_feet_inside, "actual ground contacts in arena")
 	_check(b.battle_finished, "actual combat resolves " + id)
 	if id == "act2_signal_horn":
+		_check(first_shots.size() == 1 and first_shots[0] == predicted, "first crossbow shot matches redeployed hero")
 		_check(expired == expire_clock and b.objective_recovered != expire_clock, "signal success vs forced clock expiry")
 		_check(wave_count == (2 if expire_clock else 1), "actual reserve 1 vs 2")
 	elif id == "act2_three_stone_knocks":

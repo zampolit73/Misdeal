@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.57 · 2026-12-17** [Signal Horn](qa/travel_road_v5/horn_aim.md). Next inspect False Pass. Compare card and print wording to the cutthroat and crossbowman, then verify interception and ranged target selection.
+
 **Travel 2.56 · 2026-12-17** [Three Stone Knocks](qa/travel_road_v5/three_stone_knocks.md). Next check Signal Horn. Compare the projected opening target with the first shot for both the intercepted scout and expired timer.
 
 **Travel 2.55 · 2026-12-17** [Burning Hay](qa/travel_road_v5/burning_hay.md). Next check Three Stone Knocks. Trace the medic’s healing, target selection, priority label and the crossbowman’s opening target.

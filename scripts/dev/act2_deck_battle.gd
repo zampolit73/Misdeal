@@ -534,6 +534,12 @@ func _preview_firepot() -> void:
 
 func _refresh_wave_briefing() -> void:
 	super._refresh_wave_briefing()
+	if wave_intermission and road_card.get("id") == "act2_signal_horn" and is_instance_valid(objective_panel):
+		# Both reserve variants put the crossbowman in slot zero.
+		var target_hero := _nearest_hero_to_second_wave_spawn(0)
+		var outcome := "ПЕРЕХВАТ УДАЛСЯ" if objective_recovered else "СИГНАЛ ПОДАН"
+		objective_panel.text = outcome if target_hero == null else outcome + " · Цель арбалетчика — " + target_hero.display_name
+		return
 	if not wave_intermission or not is_instance_valid(role_notice):
 		return
 	if _firepot_radius > 0.0:
@@ -575,6 +581,8 @@ func _begin_wave_intermission() -> void:
 		elif knight_alive:
 			encounter.second_wave_planning_hint = "Волна II · поджигатель. Поставьте Рыцаря впереди."
 			encounter.second_wave_hint = "Поставьте Рыцаря впереди, а остальных отведите назад. Огонь задевает соседей цели."
+	if road_card.id == "act2_signal_horn" and is_instance_valid(_intercept_ring):
+		_intercept_ring.hide()
 	super._begin_wave_intermission()
 	# The spear is gone. The field and planning board now show the reserve.
 	if wave_intermission and road_card.id == "act2_water_gate" and is_instance_valid(role_notice):
@@ -593,6 +601,9 @@ func _start_second_wave() -> void:
 
 func _update_objective() -> void:
 	if not is_instance_valid(objective_panel) or not objective_panel.visible:
+		return
+	# Deployment owns this line until the second wave starts.
+	if wave_intermission and road_card.id == "act2_signal_horn":
 		return
 	var left := maxf(0.0, float(road_card.fight.time) - combat_elapsed)
 	_update_intercept_cue(left)
