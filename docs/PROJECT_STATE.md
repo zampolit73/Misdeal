@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.43 · 2026-12-17** [Toll and carters](qa/travel_road_v5/toll_carters.md). Five IX paths restored X. The toll and ditch now reject redundant hire payments. The prior-help discount remains an F6 experiment.
+
 **Travel 2.42 · 2026-12-17** [Campfire and watchtower](qa/travel_road_v5/campfire_watchtower.md). All five VIII outcomes restored offer IX with toll_book and the prior infirmary choice intact. The campfire prevents duplicate guide hire.
 
 **Travel 2.41 · 2026-12-17** [Healer and wave orders](qa/travel_road_v5/healer_orders.md). Both VII routes restored offer VIII. Healthy parties default to leaving the healer. The second-wave Support order targeted the field medic in both tested profiles.

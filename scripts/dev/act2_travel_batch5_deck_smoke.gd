@@ -194,6 +194,27 @@ func _run() -> void:
 	host._show_card()
 	_check(host.screen.get_node("EventChoices/treat/Copy/Effect0").text == "+0.5 HP отряду", "fractional wound preview")
 	_check(host.choose_event("treat") and host.state.gold == 0 and host.state.get_hero_current_hp("knight") == host.state.get_hero_max_hp("knight"), "exact payment for a real wound")
+	_check(_fixture(host,3) and _offer(host,LEDGER), "previous transport setup")
+	_check(host.choose_event("wagons") and host.route.facts.has("transport"), "wagons secured at ledger")
+	host.screen.get_child(0)._finish()
+	await process_frame
+	await process_frame
+	_check(_offer(host,DITCH), "ditch after wagons")
+	var hire: Button = host.screen.get_node("EventChoices/hire")
+	_check(hire.disabled and hire.get_node("Copy/Availability").text == "Транспорт уже есть", "duplicate transport explained")
+	_blocked(host,"hire","transport cannot be purchased twice at ditch")
+	for favors in [false,true]:
+		host._show_start()
+		_check(host.start_review(1,713,favors), "carter price setup")
+		host.route.facts["carter_helped"] = true
+		var price := 6 if favors else 10
+		host.state.gold = price
+		_check(_offer(host,DITCH), "ditch after prior help")
+		_check(host.screen.get_node("EventChoices/hire/Copy/Cost").text == "−%d золота · останется 0" % price, "carter displayed price")
+		_check(host.choose_event("hire") and host.state.gold == 0 and host.route.facts.has("transport"), "carter exact price")
+		host.screen.get_child(0)._finish()
+		await process_frame
+		await process_frame
 	_check(_fixture(host,1) and _offer(host,DITCH),"ditch gates")
 	_blocked(host,"fix","without #1 wheel cannot repair")
 	host.state.gold=9

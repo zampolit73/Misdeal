@@ -1,6 +1,6 @@
 extends SceneTree
 ## Full development deck: early road films and real cross-batch consequences.
-const PLAYER := preload("res://scripts/dev/act2_travel_batch2_player.gd")
+var player_script: GDScript
 const FILM := preload("res://scripts/travel/act2_batch8_motion.gd")
 const DECK := "res://scenes/dev/act2_southern_road_deck.tscn"
 const WHEEL := "act2_wheel_wager"
@@ -78,7 +78,7 @@ func _case(host: Control, profile: Dictionary, choice: String, count: int) -> vo
 	if not _check(host.choose_event(choice) and host.phase=="travel","committed branch opens film "+profile.id+"/"+choice):
 		return
 	var movie: Control=host.screen.get_child(0)
-	if not _check(movie.get_script()==PLAYER and is_instance_valid(movie.stage) and movie.stage.get_script()==FILM,"exact film via common player"):
+	if not _check(movie.get_script()==player_script and is_instance_valid(movie.stage) and movie.stage.get_script()==FILM,"exact film via common player"):
 		return
 	var stage: Node2D=movie.stage
 	_check(stage.available and stage.event_id==profile.id and stage.action==choice and stage.roles==host.state.party_roles,"exact outcome and roster")
@@ -95,7 +95,7 @@ func _case(host: Control, profile: Dictionary, choice: String, count: int) -> vo
 	var after := _snapshot(host)
 	_check(not host.choose_event(choice) and _snapshot(host)==after,"cannot repeat resolver")
 	_check(movie.caption==host.last_message and movie.text.text.contains(profile.title),"actual caption and title")
-	movie._process(PLAYER.FILM.IN_END)
+	movie._process(player_script.FILM.IN_END)
 	_check(movie.text.text==host.last_message and _snapshot(host)==after,"result revealed without mutation")
 	stage.seek(3.5)
 	if profile.id==WHEEL:
@@ -118,7 +118,7 @@ func _case(host: Control, profile: Dictionary, choice: String, count: int) -> vo
 	var emitted := [0]
 	movie.finished.connect(func(): emitted[0]+=1)
 	if count==2:
-		movie._process(PLAYER.FILM.FILM_END)
+		movie._process(player_script.FILM.FILM_END)
 	else:
 		movie.find_child("Continue",true,false).pressed.emit()
 	movie._finish()
@@ -152,6 +152,7 @@ func _wheel_gate(host: Control, choice: String) -> void:
 	if not await _prior(host,WHEEL,choice):
 		return
 	_check(_offer(host,DITCH),"actual ditch after "+choice)
+	_check(host.screen.get_node("EventChoices/fix/Copy/Action").text == "Поставить запасное колесо", "repair accepts either source of the wheel")
 	if choice=="refuse":
 		_blocked(host,"fix","refusal does not unlock repair")
 		return
@@ -183,6 +184,7 @@ func _repayment(host: Control, choice: String) -> void:
 	_check(host.phase=="offer" and host.route.debt==0 and host.state.gold==gold+(0 if choice=="wager" else 9) and host.route.history.size()==2,"actual reward repays debt exactly once")
 
 func _run() -> void:
+	player_script = load("res://scripts/dev/act2_travel_batch2_player.gd")
 	var host: Control=(load(DECK) as PackedScene).instantiate()
 	root.add_child(host)
 	var cases := 0
@@ -205,7 +207,7 @@ func _run() -> void:
 	host.state.gold=15
 	_check(host.choose_event("pay_for_family") and host.phase=="travel" and host.state.gold==0,"exact fifteen-gold boundary")
 	await _finish_movie(host)
-	var rejected := PLAYER.new()
+	var rejected: Control = player_script.new()
 	_check(not rejected.prepare(BREAD,["knight"],"invalid","",FILM) and rejected.stage==null,"unsupported film safely refuses")
 	rejected.free()
 	_check(_fixture(host,1) and _offer(host,WHEEL),"committed fallback fixture")
@@ -215,5 +217,9 @@ func _run() -> void:
 	host._continue_after(WHEEL,message,"invalid")
 	_check(host.phase=="offer" and _snapshot(host)==committed,"fallback cannot replay resolver")
 	host.free()
+	await process_frame
+	await root.get_node("SoundDirector").release_for_exit()
+	OS.delay_msec(160)
+	await process_frame
 	print("TRAVEL II early deck: %d/%d checks; %d failures; %d cases" % [checks-failures,checks,failures,cases])
 	quit(0 if failures==0 else 1)

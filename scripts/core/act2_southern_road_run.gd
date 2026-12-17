@@ -131,7 +131,10 @@ func options(state: Node) -> Array[Dictionary]:
 	for option in _authored_options(state):
 		var entry: Dictionary = option.duplicate()
 		_apply_road_favor(entry)
-		entry.enabled = _available(state, entry)
+		var service: String = entry.get("unique_service", "")
+		if not service.is_empty() and facts.has(service):
+			entry.owned_service = service
+		entry.enabled = not entry.has("owned_service") and _available(state, entry)
 		if active.id == RIVER.LEDGER or active.id == RIVER.HEALER:
 			entry.gold = -RIVER.price(state, active.id, entry.id)
 			if entry.id == "treat":
@@ -188,8 +191,6 @@ func _apply_road_favor(entry: Dictionary) -> void:
 	entry.road_saving = entry.gold - original
 
 func _available(state: Node, option: Dictionary) -> bool:
-	if active.id == "act2_no_banners_fire" and option.id == "hire" and facts.has("guide"):
-		return false
 	match active.id:
 		RIVER.LEDGER, RIVER.HEALER:
 			return RIVER.available(state, active.id, option.id)

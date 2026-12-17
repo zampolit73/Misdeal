@@ -202,6 +202,14 @@ func _run() -> void:
 	host.state.gold=7
 	_check(host.choose_event("pay") and host.phase=="travel" and host.state.gold==0,"exact seven-gold boundary")
 	await _finish_movie(host)
+	_check(_fixture(host,3),"previously hired guide")
+	if await _prior_event(host,"act2_no_banners_fire","hire","guide"):
+		_check(_offer(host,TOLL),"toll after campfire")
+		var pay: Button = host.screen.get_node("EventChoices/pay")
+		_check(pay.disabled and pay.get_node("Copy/Availability").text == "Проводник уже есть", "duplicate hire explained")
+		_blocked(host,"pay","guide cannot be bought twice")
+		_check(host.choose_event("pass") and host.route.facts.has("guide"), "leaving retains guide")
+		await _finish_movie(host)
 	_check(_fixture(host,1),"lost objective fixture")
 	if await _receipt(host,false):
 		_check(_offer(host,TOLL),"toll after book lost")
