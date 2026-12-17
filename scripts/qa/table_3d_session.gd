@@ -253,8 +253,8 @@ func _cabinet_detail(cam: Camera3D) -> void:
 	for archive: bool in [false,true]:
 		var y := 1.79 if archive else 2.98
 		var target := Vector3(-7.42,y,-3.545-0.29*y-(0.295 if archive else 0.025))
-		for oblique: bool in [false,true]:
-			var yaw := 0.78 if oblique else 1.14
+		for view: int in range(3):
+			var yaw: float = [1.14,0.78,2.12][view]
 			lens.global_position = target+Vector3(distance*sin(yaw),0.1333*distance,distance*cos(yaw))
 			lens.look_at(target)
 			lens.rotate_object_local(Vector3.BACK,-0.208)
@@ -262,7 +262,7 @@ func _cabinet_detail(cam: Camera3D) -> void:
 			await RenderingServer.frame_post_draw
 			shot = window.get_texture().get_image()
 			var filename := "folio_archive" if archive else "folio_squad"
-			filename += "_oblique.webp" if oblique else ".webp"
+			filename += "_pages.webp" if view==2 else ("_oblique.webp" if view==1 else ".webp")
 			if shot==null or shot.get_size()!=window.size:
 				window.queue_free()
 				_fail(filename)
@@ -346,7 +346,7 @@ func _cabinet_detail(cam: Camera3D) -> void:
 			return
 	print("LIVE_JOINERY_PASS 1280x800 draw, discard and rim")
 	print("LIVE_GALLERY_PASS 1230x1440 west and east")
-	print("LIVE_FOLIOS_PASS 1320x1080 Squad and Archive at two angles")
+	print("LIVE_FOLIOS_PASS 1320x1080 Squad and Archive at three angles")
 	window.queue_free()
 	print("LIVE_CABINET_DETAIL_PASS 864x1888 seat and two inspection angles")
 

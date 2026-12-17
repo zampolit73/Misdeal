@@ -118,3 +118,8 @@ The owner requested real relief and higher model detail on the two interactive b
 The [model and offline baker](https://github.com/zampolit73/Misdeal/commit/c0c06a1e90e28d77e51cedb66d582e9f5730bd8a) produce `tools/table_3d/folio_contact.bin`. This is an original scalar height-horizon calculation using both unmounted bindings. Godot 4.8 stable headless on Linux computed the field. Run `godot --headless --script tools/table_3d/bake_folio_contact.gd` from the source tree, then check the digest before committing. The file is a Zstandard-compressed 1280 × 640 L8 buffer, Archive on the left and Squad on the right. Two consecutive generations using the same geometry and tool version yielded the same 495,872 bytes.
 
 SHA-256 `7741a6288917f8b346c3b3cb3d98fa99b642ecb59bed7754f78190aa07f0a1e9`. Registered as `qa-table-folios-contact-048` in `THIRD_PARTY_ASSETS.json` for this QA scene. The software serves as an authoring tool. The file contains the computed values only. No third-party notice is added. Promotion into a release still requires project review.
+
+
+## V0.59 · Portrait bindings / 17 December 2026
+
+Supersedes the 0.48 contact field. Original Squad and Archive geometry, no external inputs. Rebuilt twice with Godot 4.8 stable on Linux using `godot --headless --script tools/table_3d/bake_folio_contact.gd`. The two runs produced identical `tools/table_3d/folio_contact.bin` (267271 bytes, SHA-256 `d57b09b20e4aeaac8f6189853feed83b22327987418a56ff48a3e44a9ff7bb7a`).

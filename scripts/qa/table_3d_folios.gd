@@ -4,6 +4,16 @@ extends "res://scripts/qa/table_3d_folio_mesh.gd"
 # The two mounts and their taper are fixed in cabinet-local space. Share only
 # immutable data across returns to the room. Every room keeps its own focus.
 var cache: Dictionary = {}
+var _mount := Transform3D.IDENTITY
+
+# The board is portrait format. Place each casting separately so round
+# bezels and the three seals retain their original aspect ratio.
+func _fitting(at: Vector2,seat: Vector2,size: float) -> void:
+	var offset := seat-at*size
+	_local=Transform3D(Basis.IDENTITY.scaled(Vector3.ONE*size),
+		Vector3(offset.x,offset.y,0.023*(1.0-size)))
+	frame=_mount*_local
+
 const FIELD := "res://tools/table_3d/folio_contact.bin"
 const TILE := 640
 
@@ -34,22 +44,45 @@ func seal(source: String) -> void:
 
 func bind_book(squad: bool, mount: Transform3D, fit: Callable) -> void:
 	if cache.has("mesh"): return
+	_mount=mount
+	_local=Transform3D.IDENTITY
 	frame = mount
 	_squad = squad
 	_fit = fit
 	_binding()
 	if squad:
+		_fitting(ARMS,Vector2(-0.018,0.634),0.59)
 		_armorial()
 	else:
+		_fitting(POLE,Vector2(0.0,0.557),0.596)
 		_astrolabe()
 	_fit = Callable()
+
+# Silk exits between two gatherings, clears the board and drapes over the shelf.
+func _bookmark() -> void:
+	var path := PackedVector2Array([Vector2(0.034,-0.071),Vector2(-0.029,-0.071),
+		Vector2(-0.047,-0.056),Vector2(-0.061,0.017),Vector2(-0.077,0.087),
+		Vector2(-0.093,0.117),Vector2(-0.127,0.137),Vector2(-0.196,0.164),Vector2(-0.303,0.184)])
+	var previous := PackedVector3Array()
+	for i: int in range(path.size()):
+		var t := float(i)/(path.size()-1)
+		var row := PackedVector3Array()
+		for j: int in range(9):
+			var u := j*0.25-1.0
+			var x := (0.076 if _squad else -0.064)+0.045*u+0.017*sin(t*4.0)
+			var notch := 0.032*(1.0-absf(u)) if i==path.size()-1 else 0.0
+			row.append(Vector3(x,path[i].x+notch,path[i].y+0.005*t*sin(4.0*u+t)))
+		if i>0:
+			for j: int in range(8):
+				face(previous[j+1],previous[j],row[j],row[j+1],SILK,1.48 if j in [0,7] else 1.0)
+		previous=row
 
 func _binding() -> void:
 	var board := PackedVector2Array()
 	var middle := Vector2(0,HEIGHT*0.5)
 	for j: int in range(4):
 		var angle := PI*0.5*j
-		var corner := Vector2.from_angle(angle+PI*0.25).sign()*Vector2(0.545,HEIGHT*0.5-0.026)
+		var corner := Vector2.from_angle(angle+PI*0.25).sign()*Vector2(0.311,HEIGHT*0.5-0.026)
 		for i: int in range(5):
 			board.append(corner+Vector2.from_angle(angle+i*PI/8.0)*0.026)
 	_die(middle,board,PackedVector2Array([Vector2(0.0,-0.198),Vector2(0.972,-0.198),Vector2(1,-0.191),
@@ -69,18 +102,22 @@ func _binding() -> void:
 		Vector2(1,0.005),Vector2(0.989,0.015),Vector2(0.968,0.021),Vector2(0.947,0.026),Vector2(0.928,0.021),
 		Vector2(0.842,0.021),Vector2(0.824,0.017),Vector2(0.796,0.024),Vector2(0,0.024)]),LEATHER)
 	_spine()
+	_bookmark()
 	# Loose stitches follow the rolled board lip, stopping at the fittings.
 	for side: float in [-1,1]:
-		for i: int in range(17):
-			var start := Vector2(-0.354+i*0.043,0.5045+side*0.471)
+		for i: int in range(10):
+			var start := Vector2(-0.209+i*0.043,0.5045+side*0.471)
 			_leaf(start,start+Vector2(0.027,0.001*side),0.074,0.024,0.0038,FORE_EDGE,0.94)
 		for i: int in range(14):
 			if _squad and side>0 and i in [5,6,7,8]: continue
-			var start := Vector2(side*0.537,0.207+i*0.043)
+			var start := Vector2(side*0.306,0.207+i*0.043)
 			_leaf(start,start+Vector2(0.001*side,0.026),-0.064,0.024,0.0038,FORE_EDGE,0.94)
 	for sign_x: float in [-1,1]:
 		for sign_y: float in [-1,1]:
-			_corner(Vector2(sign_x,sign_y))
+			var signs := Vector2(sign_x,sign_y)
+			_fitting(Vector2(0,0.5045)+signs*Vector2(0.505,0.439),
+				Vector2(0,0.5045)+signs*Vector2(0.289,0.455),0.65)
+			_corner(signs)
 
 func _spine() -> void:
 	# Headcaps, rounded cords, twin collars and a blind-tooled centre panel.
@@ -100,7 +137,7 @@ func _spine() -> void:
 	_wrap(shape,SPINE)
 	# The relief follows the curved back instead of facing the camera.
 	var saved := frame
-	_local = Transform3D(Basis(Vector3.UP,-0.82),Vector3(-0.557,0,-0.091))
+	_local = Transform3D(Basis(Vector3.UP,-0.82),Vector3(-0.323,0,-0.091))
 	frame *= _local
 	for y: float in [0.192,0.5035,0.806]:
 		var center := Vector2(0,y)
@@ -112,7 +149,7 @@ func _spine() -> void:
 	_local = Transform3D.IDENTITY
 
 func _wrap(section: PackedVector2Array,kind: int) -> void:
-	var center := Vector3(-0.557,0,-0.091)
+	var center := Vector3(-0.323,0,-0.091)
 	var prev := PackedVector3Array()
 	var last := PackedVector3Array()
 	for i: int in range(section.size()):
@@ -225,8 +262,11 @@ func _armorial() -> void:
 	_die(heart,_circle(4),PackedVector2Array([Vector2(0.085,0.1),Vector2(0.076,0.119),
 		Vector2(0,0.119)]),BRASS,1.17)
 	_jewel(heart,0.049,0.118,RUBY,8)
+	_fitting(Vector2(0,0.207),Vector2(0,0.226),0.56)
 	for i: int in range(3):
 		_medallion(Vector2((i-1)*0.299,0.207),i==0)
+	_local=Transform3D.IDENTITY
+	frame=_mount
 	_clasp()
 
 func _clasp() -> void:
@@ -238,13 +278,14 @@ func _clasp() -> void:
 	for i: int in range(1,turn.size()):
 		var a: Vector2 = turn[i-1]
 		var b: Vector2 = turn[i]
-		var p := Vector3(a.x,0.519,a.y)
-		var q := Vector3(b.x,0.519,b.y)
-		var lip := Vector3.UP*0.067
+		var p := Vector3(a.x*0.59,0.446,a.y)
+		var q := Vector3(b.x*0.59,0.446,b.y)
+		var lip := Vector3.UP*0.044
 		var offset := (q-p).normalized().cross(Vector3.UP)*0.016
 		face(p-lip,p+lip,q+lip,q-lip,STRAP)
 		for s: float in [-1,1]:
 			face(p+s*lip,q+s*lip,q+s*lip-offset,p+s*lip-offset,STRAP,0.79)
+	_fitting(Vector2(0.426,0.519),Vector2(0.247,0.446),0.64)
 	for y: float in [0.465,0.573]:
 		_pin(Vector2(0.551,y),0.01,0.043)
 	var clasp := Vector2(0.426,0.519)
@@ -335,6 +376,7 @@ func _astrolabe() -> void:
 	for i: int in range(16):
 		_pin(POLE+Vector2.from_angle(i*PI/8)*0.094,0.009,0.106,GOLD)
 	_jewel(POLE,0.071,0.12,BERYL,14)
+	_fitting(STAMP,Vector2(0.167,0.205),0.64)
 	_seal()
 
 func _seal() -> void:
@@ -440,14 +482,14 @@ float cuts(vec2 d,float count,float inner,float outer,float width,float px){
 		*smoothstep(inner-px,inner+px,r)*(1.0-smoothstep(outer-px,outer+px,r));
 }
 float gilding(vec2 q,vec2 delta,float squad,float px){
-	vec2 edge=vec2(0.571,0.5045)-abs(q-vec2(0.0,0.5045));
+	vec2 edge=vec2(0.337,0.5045)-abs(q-vec2(0.0,0.5045));
 	float border=min(edge.x,edge.y);
-	float fillet=linework(border-0.046,0.004,px)+linework(border-0.057,0.0014,px);
-	fillet+=linework(border-0.100,0.002,px);
+	float fillet=linework(border-0.033,0.004,px)+linework(border-0.044,0.0014,px);
+	fillet+=linework(border-0.080,0.002,px);
 	// Repeated blind stamps terminate under the chapes.
 	float along=edge.x<edge.y?q.y+0.007:q.x;
 	float tooth=abs(fract(along/0.057+0.5)-0.5)*0.057;
-	fillet+=0.71*linework(abs(border-0.078)+tooth-0.015,0.0026,px);
+	fillet+=0.71*linework(abs(border-0.066)+tooth-0.015,0.0026,px);
 	// Paired leaf scrolls pressed in each corner.
 	vec2 e=edge-vec2(0.11);
 	float arc=ellipse(e-vec2(0.029,0.066),vec2(0.029,0.066),0.0029,px);
@@ -460,7 +502,7 @@ float gilding(vec2 q,vec2 delta,float squad,float px){
 		vec2 fan=delta*vec2(1.0,1.13);
 		decoration=cuts(fan,72.0,0.224,0.33,0.0014,px)+cuts(fan,24.0,0.232,0.349,0.0025,px);
 		decoration*=smoothstep(0.097,0.129,border)*smoothstep(0.321,0.4,q.y);
-		decoration+=linework(length(vec2(abs(abs(q.x)-0.15)-0.15,q.y-0.207))-0.145,0.003,px);
+		decoration+=linework(length(vec2(abs(abs(q.x)-0.084)-0.084,q.y-0.226))-0.081,0.003,px);
 	}else{
 		vec2 orbit=vec2(delta.x+delta.y,delta.x-delta.y)*0.7071;
 		decoration=ellipse(orbit,vec2(0.394,0.174),0.0022,px);
@@ -496,7 +538,7 @@ void fragment(){
 	float mat=UV2.x;
 	float squad=step(1.0,UV.x);
 	vec2 q=UV-vec2(squad*2.0,0.0);
-	vec2 d=q-mix(vec2(-0.025,0.55),vec2(-0.035,0.642),squad);
+	vec2 d=(q-mix(vec2(0.0,0.557),vec2(-0.018,0.634),squad))/mix(0.596,0.59,squad);
 	float px=max(0.0001,max(length(dFdx(q)),length(dFdy(q))));
 	// The two square height fields are projected along the binding normal.
 	vec2 page=clamp((q+vec2(0.72,0.0))/vec2(1.32,1.01),vec2(0.002),vec2(0.998));
@@ -525,8 +567,8 @@ void fragment(){
 	float key=pow(max(0.0,dot(n,normalize(eye+vec3(0.71,0.32,0.76)))),14.0);
 	vec3 color=vec3(0.0);
 	float r=length(d);
-	float depth=min(0.571-abs(q.x),0.5045-abs(q.y-0.5045));
-	vec2 boss=vec2(abs(abs(q.x)-0.1495)-0.1495,q.y-0.207);
+	float depth=min(0.337-abs(q.x),0.5045-abs(q.y-0.5045));
+	vec2 boss=vec2(abs(abs(q.x)-0.08372)-0.08372,q.y-0.226)/0.56;
 	if(mat<1.5){
 		vec3 hide=mix(vec3(0.073,0.09,0.108),vec3(0.331,0.036,0.022),squad);
 		float wear=smoothstep(0.58,0.88,grain2*0.49+grain1*0.23+0.28*cloud);
@@ -537,17 +579,17 @@ void fragment(){
 		float tooling=0.0;
 		if(mat<0.5){
 			tooling=gilding(q,d,squad,px);
-			float gouge=linework(depth-0.092,0.008,px)+linework(depth-0.039,0.007,px);
+			float gouge=linework(depth-0.081,0.008,px)+linework(depth-0.029,0.007,px);
 			hide*=1.0-0.52*gouge;
 			float rim=1.0-smoothstep(0.005,0.035,depth);
 			hide+=vec3(0.27,0.14,0.05)*(wear+0.16)*rim;
-			hide*=1.0-0.37*roll(q.x+0.533,6000.0);
+			hide*=1.0-0.37*roll(q.x+0.298,6000.0);
 		}else{
 			float cord=abs(abs(q.y-0.5035)-0.3045)-0.094;
 			hide*=0.86+0.29*roll(cord,1021.0);
 			hide*=1.0-0.41*roll(abs(cord)-0.032,9300.0);
 			tooling=linework(abs(cord)-0.044,0.003,px)+linework(cord,0.005,px);
-			tooling+=linework(abs(q.y-0.505)+abs(q.x+0.618)*2.0-0.105,0.004,px);
+			tooling+=linework(abs(q.y-0.505)+abs(q.x+0.384)*2.0-0.105,0.004,px);
 		}
 		color=hide*exposure+moon*(0.012+0.045*edge+0.073*sky)*(0.62+pore)+warm*fire*0.14;
 		color+=vec3(0.228,0.146,0.101)*key*(0.08+tooth*0.35);
@@ -556,7 +598,7 @@ void fragment(){
 		color*=1.0-0.15*roll(depth-0.005,450.0);
 	}else if(mat<2.5){
 		float pages=grain(vec2(p.y*5.0,(p.z+0.251*q.y)*354.0));
-		color=vec3(0.548,0.335,0.176)*(0.54+0.61*pages)*exposure;
+		color=vec3(0.747,0.527,0.29)*(0.54+0.61*pages)*exposure;
 	}else if(mat<5.5){
 		vec3 brass=vec3(0.551,0.294,0.108);
 		vec3 gold=vec3(0.852,0.515,0.163);
@@ -596,25 +638,25 @@ void fragment(){
 		color*=0.46+0.54*smoothstep(0.022,0.063,relief);
 	}else if(mat<8.5){
 		vec2 facet=d/0.055;
-		if(mat<7.5) facet=q.x>0.3?(q-vec2(0.426,0.519))/0.029:(d-vec2(0.0,0.063))/0.04;
+		if(mat<7.5) facet=q.x>0.19?(q-vec2(0.247,0.446))/0.01856:(d-vec2(0.0,0.063))/0.04;
 		vec3 glass=mat<7.5?vec3(0.68,0.027,0.012):vec3(0.047,0.245,0.272);
 		float flash=roll(length(facet+vec2(0.33,-0.39)),41.0);
 		float caustic=roll(length(facet-vec2(0.08,-0.44)),3.4);
 		color=glass*(0.19+0.45*abs(n.x)+0.21*n.y+caustic*1.53);
 		color+=vec3(0.98,0.883,0.73)*(0.31*sky+0.24*flicker+0.064*key+0.86*flash);
 	}else if(mat<9.5){
-		float rim=length(q-vec2(0.324,0.237));
+		float rim=length((q-vec2(0.167,0.205))/0.64);
 		color=vec3(0.386,0.021,0.013)*(0.56+0.29*cloud+0.25*grain2)*exposure;
 		color*=1.0-0.68*roll(rim-0.097,30083.0);
-		float seal_crease=cuts(q-vec2(0.324,0.237),8.0,0.018,0.078,0.003,px);
+		float seal_crease=cuts((q-vec2(0.167,0.205))/0.64,8.0,0.018,0.078,0.003,px);
 		color*=0.88+0.39*roll(rim-0.126,1935.0)-0.31*seal_crease;
 		color+=vec3(0.23,0.08,0.03)*roll(rim-0.11,52061.0)*(0.28+0.57*cloud);
 		color+=vec3(0.447,0.157,0.083)*(0.51*sky+0.57*flicker+0.27*key+0.12*edge);
 	}else if(mat<10.5){
-		color=vec3(0.335,0.017,0.024)*(0.76+0.36*cloud+0.23*pore+0.39*sky);
+		color=(q.y<0.0?vec3(0.56,0.045,0.018):vec3(0.335,0.017,0.024))*(0.76+0.36*cloud+0.23*pore+0.39*sky);
 	}else{
 		color=vec3(0.225,0.028,0.011)*(0.53+grain2)*exposure;
-		color+=warm*linework(abs(q.y-0.519)-0.057,0.003,px)*0.54;
+		color+=warm*linework(abs(q.y-0.446)-0.038,0.003,px)*0.54;
 	}
 	float emphasis=interest;
 	float rim_light=0.73+0.27*smoothstep(0.0,0.156,depth);

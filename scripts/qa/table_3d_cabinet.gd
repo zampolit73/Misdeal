@@ -254,9 +254,10 @@ func _library() -> void:
 	_row(0.36,CROWN,[0.145,0.212,0.124,0.148],[0.347,0.487,0.302,0.395],0.145)
 	_volume(-0.404,3.755,0.177,0.151,0.735,1.26,true)
 	_volume(-0.361,3.904,0.126,0.143,0.668,1.01,true)
-	_row(-1.148,SQUAD,[0.126,0.125,0.159],[1.013,0.976,0.89],0.098)
-	_row(0.761,SQUAD,[0.127,0.147],[0.747,0.814],0.143)
+	_row(-1.148,SQUAD,[0.126,0.125,0.159,0.159,0.096],[1.013,0.976,0.89,0.921,0.78],0.098)
+	_row(0.525,SQUAD,[0.137,0.089,0.127,0.147],[0.931,0.837,0.747,0.814],0.143)
 	_row(-1.151,ARCHIVE,[0.149,0.151,0.137,0.152],[0.867,1.014,0.973,0.938],0.073)
+	_row(0.758,ARCHIVE,[0.113,0.138,0.097],[0.834,0.897,0.693],0.051)
 	_volume(-0.593,1.316,0.135,0.119,0.306,1.13,true)
 	_volume(-0.55,1.426,0.112,0.096,0.24,0.83,true)
 	_row(-1.157,SILL,[0.130,0.152,0.118,0.119],[0.45,0.464,0.398,0.416],0.159)
@@ -297,14 +298,14 @@ func _folio(squad: bool) -> void:
 	var lean := Basis(Vector3.RIGHT,-LEAN)
 	var toe := Vector3(x,shelf+0.050+HEEL*sin(LEAN),TOE_Z)
 	for side: float in [-1,1]:
-		var foot := Vector3(x+side*0.246,shelf+0.05,0.341)
+		var foot := Vector3(x+side*0.188,shelf+0.05,0.341)
 		_rest(foot)
-		var pad := toe+lean*Vector3(side*0.393,0.707,-0.225)
+		var pad := toe+lean*Vector3(side*0.239,0.707,-0.225)
 		rod(Vector3(foot.x,foot.y,-0.121),pad,0.026,POST,0.77)
 	frame = Transform3D(lean,toe)
 	folios.bind_book(squad,frame,_fit)
 	var hull := PackedVector3Array()
-	for u: float in [-0.655,0.591]:
+	for u: float in [-0.443,0.351]:
 		for v: float in [0.046,0.954]:
 			hull.append(transform*_fit(frame*Vector3(u,v,0.044)))
 	targets.append(hull)
