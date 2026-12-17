@@ -458,7 +458,7 @@ func _animate_dealer(delta: float) -> void:
 	elif body_study != null:
 		body_study.aim(gaze_yaw, pitch, eye_yaw)
 	if body_study != null:
-		body_study.pose(clock, selected, beat)
+		body_study.pose(clock, selected, beat, clampf(gesture_age / 1.24, 0.0, 1.0))
 		if preview_fabric:
 			_update_contact()
 		return
@@ -517,7 +517,7 @@ func _check_book_contact() -> bool:
 	# Verify the values actually sent to the cover shaders, in both directions.
 	for pick: int in range(2):
 		for frame: int in range(9):
-			body_study.pose(0.0, pick, sin(PI * frame / 8.0))
+			body_study.pose(0.0, pick, sin(PI * frame / 8.0), frame / 8.0)
 			_update_contact()
 			for i: int in range(2):
 				if book_surfaces[i].is_empty():

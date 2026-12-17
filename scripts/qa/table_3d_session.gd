@@ -404,8 +404,32 @@ func _details(stage: Node) -> void:
 				cam.look_at(Vector3(0,3.43+0.10*arc,-2.19))
 				cam.fov = 33.0
 			await _frame("study_%03d" % frame)
+		# Drive only the display rig. Both 1.24 s discards are sampled
+		# at a fixed angle so lip and beard motion can be compared.
+		var dealer = stage.body_study
+		var bundles := dealer.rig.get_node_or_null("ChinBundles") as MeshInstance3D
+		if bundles == null or bundles.mesh.surface_get_array_len(0)!=2880:
+			_fail("chin geometry")
+			return
+		cam.position = Vector3(-0.23,3.57,2.70)
+		cam.look_at(Vector3(0.0,3.54,-2.19))
+		cam.fov = 18.0
+		for pick: int in range(2):
+			for sample: int in range(31):
+				var progress := sample/30.0
+				var intensity := sin(PI*progress)
+				var turn := (0.12 if pick==1 else -0.12)*intensity
+				dealer.aim(turn,0.034*intensity)
+				dealer.pose(3.1+1.24*progress,pick,intensity,progress)
+				var pull: Vector3 = dealer.mouth_pose
+				if (sample==5 and pull.z<0.8) or (sample==15 and pull[pick]<=pull[1-pick]) or (sample==30 and pull.length()>0.001):
+					_fail("lip timing")
+					return
+				await _frame("mouth_%02d" % (pick*31+sample))
+		print("LIVE_MOUTH_PASS 62 samples, 144 bundles, paired press and release")
 		stage.inspected = old_focus
 		stage.clock = old_time
+		stage._process(0.0)
 		print("LIVE_DEALER_STUDY_PASS 96")
 	cam.transform = saved
 	cam.fov = fov

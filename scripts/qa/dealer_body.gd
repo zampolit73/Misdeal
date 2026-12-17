@@ -14,6 +14,7 @@ var glance := 0.0
 var head_follow := 0.0
 var face_layers: Array[ShaderMaterial] = []
 var sleeves: Array[ShaderMaterial] = []
+var mouth_pose := Vector3.ZERO
 var expression := Vector4.ZERO
 var digits: Array[int] = []
 var portrait: MeshInstance3D
@@ -298,6 +299,7 @@ void fragment(){
 # offsets on both layers, including at the join above the lip.
 const FACE_MOTION := """
 uniform vec4 muscle;
+uniform vec3 mouth;
 uniform float eye_shell;
 uniform float hair_weight;
 uniform vec2 follow_through;
@@ -315,7 +317,25 @@ void vertex(){
 	float jaw=exp(-pow(abs(x*6.1),2.0)-pow(abs((y-1.675)*16.0),2.0));
 	float front=smoothstep(0.42,0.65,VERTEX.z);
 	float crease=exp(-pow(abs(x*14.0),2.0)-pow(abs((y-2.112)*23.0),2.0))*muscle.z;
-	float lift=side*(0.033*corner+0.014*cheek+0.009*nose);
+	float lift=side*(0.025*corner+0.014*cheek+0.009*nose);
+	// Press, pull one corner and release the lower lip. Use a single
+	// displacement field across skin, vermilion, moustache and beard.
+	float mid=1.735-0.013*pow(ax/0.119,2.0);
+	float line=y-mid;
+	float lip=front*(1.0-smoothstep(0.079,0.133,ax))*(1.0-smoothstep(0.018,0.062,abs(line)));
+	float upper_roll=smoothstep(-0.009,0.010,line);
+	float roll=exp(-pow(abs((line+0.013-0.024*upper_roll)*70.0),2.0));
+	float bow=exp(-pow(abs((ax-0.031)*45.0),2.0));
+	float grin=mix(mouth.x,mouth.y,smoothstep(-0.045,0.045,x));
+	float curl=grin*corner*front;
+	VERTEX.x+=sign(x)*0.010*curl;
+	VERTEX.y+=0.024*curl+lip*(0.003*bow*upper_roll+mouth.z*(0.006-0.011*upper_roll));
+	VERTEX.z+=lip*(0.007*roll+0.003*bow*upper_roll-0.004*mouth.z)-0.006*curl;
+	// Recess the old hard root line behind the new curved bundles.
+	float tuck=front*hair_weight*(1.0-smoothstep(0.105,0.166,ax))
+		*smoothstep(1.598,1.684,y)*(1.0-smoothstep(1.696,1.723,y));
+	VERTEX.z-=0.014*tuck;
+	VERTEX.y-=0.006*tuck;
 	float squeeze=(0.005*side+0.006*muscle.w)*lower;
 	// Bend the free ends only. Both the opaque locks and the fine
 	// filaments use the same bind coordinates and deformation.
@@ -329,6 +349,57 @@ void vertex(){
 }
 """
 
+# Small curved bundles bridge the skin and the existing chin locks.
+# Built once per mounted dealer. The first station follows the jaw, the
+# last follows Beard. All coordinates are in the rig's bind space.
+func _chin_bundles() -> ArrayMesh:
+	var brush := SurfaceTool.new()
+	brush.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 61187
+	for strand: int in range(144):
+		var u := (strand+rng.randf())/72.0-1.0
+		var side := absf(u)
+		var turn := rng.randf_range(-0.009,0.009)
+		var start := 1.705-0.007*side+0.015*pow(side,4.0)+rng.randf_range(-0.007,0.006)
+		var length := rng.randf_range(0.097,0.224)-0.031*side
+		var width := rng.randf_range(0.00065,0.0019)
+		var arc := rng.randf_range(0.0,TAU)
+		var tone := rng.randf_range(0.04,0.85)
+		var depth := rng.randf_range(-0.008,0.010)
+		for station: int in range(10):
+			var t := station/9.0
+			var x := u*(0.118+0.026*t)+turn*t+0.005*t*sin(arc+7.0*t)
+			var y := start-length*t
+			var z := 0.788-0.032*side*side+0.108*sin(1.83*t)+depth+0.006*sin(arc+5.0*t)
+			var radius := width*(0.16+0.84*smoothstep(0.0,0.27,t))*(1.0-0.97*t*t)
+			var follow := smoothstep(0.04,0.66,t)
+			for edge: int in [-1,1]:
+				var point := Vector3(x+radius*edge,y,z+radius*edge*cos(arc+3.0*t))
+				brush.set_bones(PackedInt32Array([head,beard,0,0]))
+				brush.set_weights(PackedFloat32Array([1.0-follow,follow,0.0,0.0]))
+				brush.set_normal(Vector3(u*0.47,-0.16,1.0).normalized())
+				brush.set_uv(Vector2(tone,t))
+				brush.set_uv2(Vector2(0.5+point.x,1.0-point.y/3.0))
+				brush.add_vertex(point)
+			if station>0:
+				var a := strand*20+(station-1)*2
+				for offset: int in [0,2,1,1,2,3]:
+					brush.add_index(a+offset)
+	return brush.commit()
+
+func _fit_chin(wisps: ShaderMaterial) -> void:
+	var patch := rig.get_node_or_null("ChinBundles") as MeshInstance3D
+	if patch == null:
+		patch = MeshInstance3D.new()
+		patch.name = "ChinBundles"
+		patch.mesh = _chin_bundles()
+		patch.skin = rig.create_skin_from_rest_transforms()
+		patch.skeleton = NodePath("..")
+		patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		rig.add_child(patch)
+	patch.material_override = wisps
+
 func reveal_head(ink: Material) -> void:
 	# Preserve the modeled eyes, skin, lips and hair as distinct lit surfaces.
 	var shader := Shader.new()
@@ -341,6 +412,7 @@ uniform sampler2D sculpt : source_color, filter_linear_mipmap, repeat_disable;
 uniform float painted;
 uniform float locks;
 uniform float flesh;
+uniform float vermilion;
 """ + FACE_MOTION + """
 float feature(vec2 delta){
 	return exp(-dot(delta,delta));
@@ -474,6 +546,22 @@ void fragment(){
 	float falloff=(1.0-0.88*corner)*(1.0-0.91*smoothstep(0.238,0.315,abs(x)));
 	ALBEDO*=mix(falloff,1.0,locks);
 	EMISSION*=mix(falloff,1.0,locks);
+	// Preserve the mesh seam and carry the warm reflected light along
+	// the lower roll. Keep both ends inside the moustache shadow.
+	if(vermilion>0.5 || flesh>0.5){
+		float mid=1.735-0.013*pow(ax/0.119,2.0);
+		float line=y-mid;
+		float span=1.0-smoothstep(0.066,0.111,ax);
+		float lip_mask=span*(1.0-smoothstep(0.016,0.032,abs(line)));
+		float lower_roll=wrinkle(line+0.014+0.002*cos(68.0*x),0.0065);
+		float grooves=sin(436.0*x+0.46*sin(163.0*x)+line*48.0);
+		grooves*=1.0-smoothstep(0.003,0.009,footprint);
+		float shine_lip=lower_roll*(0.73+0.20*grooves+0.18*mouth.z);
+		vec3 stain=vec3(1.10,0.90,0.91)*(1.0+0.048*grooves);
+		ALBEDO*=mix(vec3(1.0),stain,lip_mask);
+		EMISSION+=lip_mask*(vec3(0.022,0.005,0.004)+vec3(0.052,0.030,0.021)*shine_lip);
+		ROUGHNESS=mix(ROUGHNESS,0.49,lip_mask*shine_lip);
+	}
 	if(shine>0.1 && shine<0.6){
 		// Limit the sclera to the opening between the two modeled lids.
 		// UV2 belongs to the eye itself so this aperture closes on a blink.
@@ -563,6 +651,7 @@ void fragment(){
 	face_layers.clear()
 	wisps.set_shader_parameter("hair_weight",1.0)
 	face_layers.append(wisps)
+	_fit_chin(wisps)
 	# Stock glTF eye pieces carry no albedo. Bind the same full atlas
 	# as the head, never the small D416 painting behind the player UI.
 	var atlas := ink.get_shader_parameter("portrait") as Texture2D
@@ -583,6 +672,7 @@ void fragment(){
 		mat.set_shader_parameter("sculpt",source.albedo_texture if source.albedo_texture != null else atlas)
 		face_layers.append(mat)
 		mat.set_shader_parameter("eye_shell",1.0 if source.resource_name == "Sclera" else 0.0)
+		mat.set_shader_parameter("vermilion",1.0 if source.resource_name == "Vermilion" else 0.0)
 		mat.set_shader_parameter("flesh",1.0 if source.resource_name == "Weathered" else 0.0)
 		mat.set_shader_parameter("painted",1.0 if source.albedo_texture != null else 0.0)
 		var hair_weight := 1.0 if source.resource_name in ["IronGrey","Charcoal","Silver"] else 0.0
@@ -599,7 +689,7 @@ func aim(yaw: float, pitch: float, focus_yaw: float = INF) -> void:
 	glance = clampf((yaw if is_inf(focus_yaw) else focus_yaw) * 8.0,-1.0,1.0)
 	rig.set_bone_pose_rotation(head, Quaternion(Vector3.UP, yaw) * Quaternion(Vector3.RIGHT, pitch))
 
-func pose(time: float, selected: int, beat: float) -> void:
+func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> void:
 	# Close sharply, hold, then open more slowly. Eye glints disappear
 	# with the iris instead of crossing the lash on a downward glance.
 	var phase_eye := fposmod(time,4.8)-2.0
@@ -620,7 +710,15 @@ func pose(time: float, selected: int, beat: float) -> void:
 	# bounded lag so deterministic QA and restored poses need no history.
 	var lag := clampf(glance-head_follow,-0.65,0.65)
 	var drift := Vector2(-0.036*lag+0.005*sin(1.52*time-0.84),0.009*sin(1.52*time-0.73)+0.013*beat)
+	# A tight lip precedes the peak of the discard. Release it while
+	# the near corner rises. Both controls decay with the existing beat.
+	var pull := smoothstep(0.17,0.98,beat)*smoothstep(0.12,0.43,progress)
+	var press := 0.84*smoothstep(0.0,0.17,progress)*(1.0-smoothstep(0.17,0.44,progress))
+	var skew := bias if selected<0 else lerpf(bias,float(selected),pull)
+	var tension := 0.52*attended+0.48*pull
+	mouth_pose = Vector3(tension*(1.0-0.92*skew),tension*(0.08+0.92*skew),press+0.12*attended)
 	for layer in face_layers:
+		layer.set_shader_parameter("mouth",mouth_pose)
 		layer.set_shader_parameter("muscle",expression)
 		layer.set_shader_parameter("follow_through",drift)
 	for i: int in range(2):
