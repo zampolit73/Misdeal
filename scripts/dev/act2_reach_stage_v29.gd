@@ -11,23 +11,24 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 		if approach_steps.has(actor):
 			offsets[actor] = Vector2(offsets[actor])-Vector2(approach_steps[actor])
 	super._advance(living,dt)
+	# Keep the shared shield and its engaged caster the same distance
+	# apart while placing the helmet on the Knight's diagonal downswing.
+	var turn := Vector2.ZERO
+	var partner: BattleUnit
+	if is_instance_valid(knight) and is_instance_valid(guard) and guard.alive and knight.target==guard:
+		var gap := display_point(guard)-display_point(knight)
+		var weight := smoothstep(66.0,81.0,gap.y)*(1.0-smoothstep(17.0,34.0,absf(gap.x)))
+		weight *= 1.0-smoothstep(82.0,145.0,knight.position.distance_to(guard.position))
+		var side := 1.0 if guard.position.x>=knight.position.x else -1.0
+		turn = (Vector2(side*43.0,37.0)-gap)*weight
+		if is_instance_valid(guard.target) and guard.target.alive and guard.target in support:
+			partner = guard.target
+			var space := display_point(partner)-display_point(knight)
+			turn.y = maxf(turn.y,minf(0.0,123.0-space.y))
 	for actor in living:
-		if actor!=knight and actor.visual_role not in ["road_cleaver","road_field_medic"]: continue
 		var goal := Vector2.ZERO
-		if actor==knight and is_instance_valid(guard) and guard.alive and knight.target==guard:
-			# A vertically stacked shield may already be engaged with a
-			# caster. Step the Knight down and to the side, preserving
-			# both the guard's reach and the allied passing lane.
-			var gap := display_point(guard)-display_point(knight)
-			var side := 1.0 if guard.position.x>=knight.position.x else -1.0
-			var weight := smoothstep(66.0,82.0,gap.y)*(1.0-smoothstep(18.0,42.0,absf(gap.x)))
-			weight *= 1.0-smoothstep(82.0,145.0,knight.position.distance_to(guard.position))
-			goal = (gap-Vector2(side*44.0,35.0))*weight
-			for ally in support:
-				if not is_instance_valid(ally) or not ally.alive: continue
-				var space := display_point(ally)-display_point(knight)
-				if absf(space.x-goal.x)<105.0:
-					goal.y = minf(goal.y,maxf(0.0,space.y-126.0))
+		if actor==guard or actor==partner:
+			goal = turn
 		elif is_instance_valid(knight) and knight.target==actor:
 			var gap := display_point(actor)-display_point(knight)
 			var contact := gap
@@ -42,6 +43,6 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 			near *= smoothstep(22.0,35.0,absf(gap.x))
 			goal = (contact-gap)*near
 		var prior := Vector2(approach_steps.get(actor,Vector2.ZERO))
-		var step := prior.move_toward(goal,184.0*dt)
+		var step := prior.move_toward(goal,235.0*dt)
 		approach_steps[actor] = step
 		offsets[actor] = Vector2(offsets.get(actor,Vector2.ZERO))+step
