@@ -675,7 +675,7 @@ func _show_card() -> void:
 		var option := options[index]
 		var copy_option: String = option.label
 		if int(option.get("gold", 0)) < 0:
-			copy_option += " · %d золота" % -int(option.gold)
+			copy_option += " · " + _payment_text(int(option.gold))
 		if option.has("debt"):
 			copy_option += " · долг %d золота" % int(option.debt)
 		if option.has("heal"):
@@ -684,7 +684,7 @@ func _show_card() -> void:
 		choice.disabled = not option.enabled
 		choice.clip_text = true
 		if choice.disabled:
-			choice.tooltip_text = copy_option + "\nУсловия этого выбора пока не выполнены."
+			choice.tooltip_text = copy_option + "\n" + _choice_restriction(option, int(option.get("gold", 0)))
 		elif not focused:
 			choice.grab_focus()
 			focused = true
@@ -724,7 +724,7 @@ func _show_illustrated_event(data: Dictionary, options: Array[Dictionary]) -> vo
 		card.disabled = not option.enabled
 		var gold := int(option.get("gold", 0))
 		card.set_meta("event_action", option.label)
-		card.set_meta("event_cost", "%d золота" % -gold if gold < 0 else "Без платы")
+		card.set_meta("event_cost", _payment_text(gold))
 		var kind := "МОНЕТА" if gold < 0 else "ВЫБОР"
 		if option.id in ["pass", "leave", "refuse"]:
 			kind = "ОТКАЗ"
@@ -790,9 +790,17 @@ func _show_illustrated_event(data: Dictionary, options: Array[Dictionary]) -> vo
 	for index in cards.size():
 		cards[index].pressed.connect(choose_event.bind(options[index].id))
 
+func _payment_text(gold: int) -> String:
+	if gold >= 0:
+		return "Без платы"
+	var remaining: int = state.gold + gold
+	if remaining < 0:
+		return "%d золота" % -gold
+	return "−%d золота · останется %d" % [-gold, remaining]
+
 func _choice_restriction(option: Dictionary, gold: int) -> String:
 	if state.gold + gold < 0:
-		return "Не хватает золота"
+		return "Не хватает %d золота" % -(state.gold + gold)
 	if option.has("relic") and state.has_artifact(option.relic):
 		return "Реликвия уже есть у отряда"
 	for fact in option.get("requires", []):

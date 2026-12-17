@@ -118,6 +118,25 @@ func _block_write() -> void:
 func _unblock_write() -> void:
 	DirAccess.remove_absolute(path+".tmp")
 
+func _check_payment_preview(option: Dictionary) -> void:
+	var balance: int = state.gold
+	var price := -int(option.gold)
+	var path_to_choice := "EventChoices/" + String(option.id)
+	var button: Button = host.screen.get_node(path_to_choice)
+	var preview := "−%d золота · останется %d" % [price, balance - price]
+	_check(button.get_node("Copy/Cost").text == preview and button.accessibility_description.contains(preview), "paid card and reader show remaining gold")
+	state.gold = price - 1
+	host._show_card()
+	button = host.screen.get_node(path_to_choice)
+	_check(button.disabled and button.get_node("Copy/Availability").text == "Не хватает 1 золота", "one coin short shows exact deficit")
+	_check(not host.choose_event(option.id) and state.gold == price - 1, "blocked purchase does not spend")
+	state.gold = price
+	host._show_card()
+	button = host.screen.get_node(path_to_choice)
+	_check(not button.disabled and button.get_node("Copy/Cost").text.ends_with("останется 0"), "exact price remains payable")
+	state.gold = balance
+	host._show_card()
+
 func _event(failure: bool=false) -> bool:
 	var saved:=_read()
 	var card: Dictionary=host.route.offered[0]
@@ -131,11 +150,14 @@ func _event(failure: bool=false) -> bool:
 	if not await _reopen(): return false
 	var option: Dictionary=host.route.options(state).filter(func(o):return o.enabled)[0]
 	if failure:
+		_check_payment_preview(option)
 		_block_write()
 		_check(not host.choose_event(option.id) and _read()==active and CODEC.route_snapshot(host.route)==active.road and state.gold==active.state.gold and state.hero_current_hp==active.state.hero_current_hp,"failed event rolls back payment and route")
 		_unblock_write()
 	if not _check(host.choose_event(option.id),"event resolved: "+service.error_message): return false
 	var done:=_read()
+	if failure:
+		_check(done.state.gold == active.state.gold + int(option.gold), "one payment after failed write")
 	_check(done.phase=="offer" and done.road.history.size()==active.road.history.size()+1,"event checkpoint before travel")
 	_check(not host.choose_event(option.id) and _read()==done,"no duplicate event")
 	return await _reopen()

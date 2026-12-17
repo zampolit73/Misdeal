@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.35 · 2026-12-17** [First Southern Road payment](docs/qa/travel_road_v5/road_payment.md). Show how much gold will remain after a Southern Road purchase or how much more is needed.
+
 **Travel 2.34 · 2026-12-17** [Bone Warden and Last Deal](docs/qa/travel_road_v5/warden_retry.md). Prevent a repeated Enter from paying for the Last Deal after retrying a save or failing to record payment.
 
 **Travel 2.33 · 2026-12-17** [Final camp and XIII](docs/qa/travel_road_v5/final_rite.md). Show who pays for the Dark Rite, how much HP will remain and the minimum needed when blocked. Name the acquired relic on return to the table.
