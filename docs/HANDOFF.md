@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Act II · V22 QA only · 2026-12-17** [White Dust damage](qa/arena_scale_pass/v22/README.md) F6 `res://scenes/dev/act2_damage_v22.tscn`. Review White Dust at 2.30 s with the full party. Pine Marks is the unchanged control. Campaign adoption remains separate.
+
 **Act II · V21 QA only · 2026-12-17** [Road light](qa/arena_scale_pass/v21/README.md) F6 `res://scenes/dev/act2_light_v21.tscn`. Compare the two backdrops with V20 at normal speed before selecting the lighting pass. Campaign adoption remains separate.
 
 **Act II · V20 QA only · 2026-12-17** [Sole contact](qa/arena_scale_pass/v20/README.md) F6 `res://scenes/dev/act2_sole_v20.tscn`. Review plant estimates with loose hems and retreating archers on both surfaces. Campaign adoption remains separate.

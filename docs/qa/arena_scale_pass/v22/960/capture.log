@@ -1,0 +1,40 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 21.1.8, 256 bits)
+
+SAMPLE act2_pine_marks ["knight", "ranger", "mage"] before [193, 0, 0, 0, 0, 0] ticks 391
+SAMPLE act2_pine_marks ["knight", "ranger", "mage"] after [193, 0, 0, 0, 0, 0] ticks 391
+ROOM act2_pine_marks [[193, 193], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]
+FADE act2_white_dust_before 2.2 (608.8121, 320.5091) 0.6031745672226 1.5555557012558
+FADE act2_white_dust_before 2.217 (608.8121, 319.3186) 0.56349205970764 1.65789484977722
+FADE act2_white_dust_before 2.233 (608.8121, 318.1281) 0.52380949258804 1.7746479511261
+FADE act2_white_dust_before 2.25 (608.8121, 316.9376) 0.48412698507309 1.80676531791687
+FADE act2_white_dust_before 2.267 (608.8121, 315.7472) 0.44444441795349 1.78711402416229
+FADE act2_white_dust_before 2.283 (608.8121, 314.5567) 0.40476191043854 1.76395344734192
+FADE act2_white_dust_before 2.3 (608.8121, 313.3662) 0.36507928371429 1.7362517118454
+FADE act2_white_dust_before 2.317 (608.8121, 312.1757) 0.32539683580399 1.70252776145935
+FADE act2_white_dust_before 2.333 (608.8121, 310.9852) 0.28571420907974 1.66057860851288
+FADE act2_white_dust_before 2.35 (608.8121, 309.7948) 0.24603176116943 1.60697662830353
+FADE act2_white_dust_before 2.367 (608.8121, 308.6043) 0.20634913444519 1.53608405590057
+FADE act2_white_dust_before 2.383 (608.8121, 307.4138) 0.16666662693024 1.43792462348938
+FADE act2_white_dust_before 2.4 (608.8121, 306.2233) 0.12698405981064 1.29302310943604
+CONTACT knight road_deserter_crossbow actual 76.4 drawn 79.0
+SAMPLE act2_white_dust ["knight", "ranger", "mage"] before [388, 0, 0, 0, 0, 0] ticks 509
+FADE act2_white_dust_after 2.2 (608.8121, 320.5091) 0.6031745672226 1.65789484977722
+FADE act2_white_dust_after 2.217 (608.8121, 319.3186) 0.56349205970764 1.7746479511261
+FADE act2_white_dust_after 2.233 (608.8121, 318.1281) 0.52380949258804 1.90909099578857
+FADE act2_white_dust_after 2.25 (608.8121, 316.9376) 0.48412698507309 2.06557369232178
+FADE act2_white_dust_after 2.267 (608.8121, 315.7472) 0.44444441795349 2.25000023841858
+FADE act2_white_dust_after 2.283 (608.8121, 314.5567) 0.40476191043854 2.47058820724487
+FADE act2_white_dust_after 2.3 (608.8121, 313.3662) 0.36507928371429 2.73913097381592
+FADE act2_white_dust_after 2.317 (608.8121, 312.1757) 0.32539683580399 2.92072653770447
+FADE act2_white_dust_after 2.333 (608.8121, 310.9852) 0.28571420907974 2.79742956161499
+FADE act2_white_dust_after 2.35 (608.8121, 309.7948) 0.24603176116943 2.41085433959961
+FADE act2_white_dust_after 2.367 (608.8121, 308.6043) 0.20634913444519 1.8404324054718
+FADE act2_white_dust_after 2.383 (608.8121, 307.4138) 0.16666662693024 1.29302310943604
+FADE act2_white_dust_after 2.4 (608.8121, 306.2233) 0.12698405981064 1.05755758285522
+CONTACT knight road_deserter_crossbow actual 76.4 drawn 79.0
+SAMPLE act2_white_dust ["knight", "ranger", "mage"] after [388, 0, 0, 0, 0, 0] ticks 509
+ROOM act2_white_dust [[388, 388], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]
+V22 OK 2 pairs 900 ticks
