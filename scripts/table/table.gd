@@ -427,7 +427,16 @@ func _refresh_table(show_memory: bool = true) -> void:
 		call_deferred("_show_wizard_wager")
 	elif show_memory and not RunState.is_boss_due():
 		var memory_event: String = RunState.wizard_memory_pending_event
+		var returned_id := RunState.wizard_memory_pending_detail
 		var memory_line := RunState.consume_wizard_memory_line()
+		if memory_event == "held_card_return" and not RunState.wizard_mark_card_id.is_empty() \
+				and RunState.current_offer_ids.has(returned_id) and RunState.current_offer_ids.has(RunState.wizard_mark_card_id):
+			var returned := RunState.get_card(returned_id)
+			if returned != null:
+				if RunState.is_wizard_marked_card(returned_id):
+					memory_line = "«%s» я вернул со своей печатью." % returned.title
+				else:
+					memory_line = "«%s» вернул. Печать на соседней карте." % returned.title
 		if not memory_line.is_empty():
 			default_wizard_line = memory_line
 			_set_wizard_line(default_wizard_line)
@@ -500,10 +509,7 @@ func _setup_offer_button(button: Button, card: RunCardData) -> void:
 		button.get_meta("unified_refresh").call()
 	button.modulate = Color.WHITE
 
-	var marked: bool = RunState.is_wizard_marked_card(card.card_id)
-	mark_label.visible = marked
-	if marked:
-		pass # Marked reward is rendered in the explicit full-lore inspection view.
+	mark_label.visible = RunState.is_wizard_marked_card(card.card_id)
 
 	if RunState.is_card_held(card.card_id):
 		hint_label.text = "УДЕРЖАНО"
@@ -668,7 +674,7 @@ func _on_offer_inspect_requested(button: Button) -> void:
 	var art: Texture2D = (button.get_node("Art") as TextureRect).texture
 	var annotation := ""
 	if RunState.is_wizard_marked_card(card.card_id):
-		annotation = "ПЕЧАТЬ: +%d золота. Следующий бой: урон врагов +15%%." % RunState.get_wizard_mark_gold_reward()
+		annotation = _mark_terms()
 	if RunState.is_card_held(card.card_id):
 		annotation += "\nУДЕРЖАНО: карта вернётся через две раздачи."
 	button.grab_focus()
@@ -866,11 +872,16 @@ func _on_offer_button_up(button: Button) -> void:
 func _on_offer_button_focus_entered(button: Button) -> void:
 	if can_open_table_modal():
 		_animate_card_hover(button, true)
+		var card := _get_button_card(button)
+		if card != null and RunState.is_wizard_marked_card(card.card_id):
+			_preview_card(card)
 
 
 func _on_offer_button_focus_exited(button: Button) -> void:
 	if can_open_table_modal():
 		_animate_card_hover(button, button.is_hovered())
+		if not button.is_hovered() and RunState.is_wizard_marked_card(String(button.get_meta("card_id", ""))):
+			_restore_wizard_line()
 
 
 func _card_lift(button: Button) -> Node:
@@ -1039,7 +1050,14 @@ func _apply_card_style(button: Button, card: RunCardData) -> void:
 func _preview_card(card: RunCardData) -> void:
 	if selection_locked:
 		return
-	_set_wizard_line(_choice_save_error if not _choice_save_error.is_empty() else card.wizard_line)
+	var line := _mark_terms() if RunState.is_wizard_marked_card(card.card_id) else card.wizard_line
+	_set_wizard_line(_choice_save_error if not _choice_save_error.is_empty() else line)
+
+
+func _mark_terms() -> String:
+	return "ПЕЧАТЬ: +%d золота. В следующем бою урон врагов +%d%%." % [
+		RunState.get_wizard_mark_gold_reward(), roundi(RunState.WIZARD_MARK_ENEMY_DAMAGE_BONUS * 100.0)
+	]
 
 func _set_wizard_line(message: String) -> void:
 	wizard_line.text = message
@@ -1052,6 +1070,12 @@ func _set_wizard_line(message: String) -> void:
 func _restore_wizard_line() -> void:
 	if selection_locked:
 		return
+	var focused := get_viewport().gui_get_focus_owner()
+	if focused is Button and focused in offer_buttons and can_open_table_modal():
+		var card := _get_button_card(focused)
+		if card != null and RunState.is_wizard_marked_card(card.card_id):
+			_preview_card(card)
+			return
 	_set_wizard_line(_choice_save_error if not _choice_save_error.is_empty() else default_wizard_line)
 
 func _show_wizard_wager() -> void:

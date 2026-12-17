@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.25 · 2026-12-17** The Wizard tells you which card he marked when a held card returns. Hover over the seal or focus its card with the arrow keys to see the gold and the cost in the next fight.
+
 **Death Wager upper swing · 2026-12-16** The [upper Bone Thrall](docs/qa/DEATH_WAGER_UPPER.md) takes a short step as it swings at the Knight pursuing an archer. Its reach now matches the damage frame in the twelve previously delayed swings.
 
 **Death Wager crossing · 2026-12-16** The lower Bone Thrall in [Death Wager](docs/qa/DEATH_WAGER_CROSSING.md) now steps closer for an early swing and moves around the Knight when he passes.

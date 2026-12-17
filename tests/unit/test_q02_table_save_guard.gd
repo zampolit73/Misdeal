@@ -156,3 +156,59 @@ func test_hold_return_and_wizard_swap_share_one_deal_after_continue() -> void:
 	assert_eq(RunState.consume_wizard_memory_line(), "")
 	assert_false(RunState.has_pending_wizard_meddling())
 	assert_eq(RunState.current_offer_ids, ["black_altar", replacement])
+
+func test_held_return_with_mark_keeps_terms_and_focus_after_continue(mark_index = use_parameters([0, 1])) -> void:
+	seed(32428)
+	RunState.cards_resolved = 2
+	RunState.current_offer_ids.clear()
+	RunState.forced_combat_slots[0] = 1
+	RunState.wizard_mark_card_id = ""
+	RunState.fate_hold_used = true
+	RunState.remaining_card_ids.erase("whispering_well")
+	RunState.held_card_id = "whispering_well"
+	RunState.held_card_return_at = 2
+	var offers := RunState.get_offer_cards()
+	assert_eq(offers[0].card_id, "whispering_well")
+	RunState.wizard_mark_card_id = offers[mark_index].card_id
+	var marked_id := RunState.wizard_mark_card_id
+	var hand := RunState.current_offer_ids.duplicate()
+	for restored in [false, true]:
+		var table := TABLE.instantiate()
+		add_child_autofree(table)
+		await get_tree().create_timer(1.5).timeout
+		assert_true(table.can_open_table_modal())
+		var line: String = table.default_wizard_line
+		assert_eq(line.contains("ШЕПЧУЩИЙ КОЛОДЕЦ"), not restored)
+		if not restored:
+			assert_string_contains(line, "со своей печатью" if mark_index == 0 else "соседн")
+		assert_eq(RunState.wizard_memory_pending_event, "")
+		assert_eq(RunState.get_wizard_memory_count("held_card_return"), 1)
+		assert_eq(RunState.current_offer_ids, hand)
+		assert_eq(RunState.wizard_mark_card_id, marked_id)
+		var marked: Button = table.offer_buttons[mark_index]
+		var other: Button = table.offer_buttons[1 - mark_index]
+		assert_true(marked.get_node("Mark").visible)
+		assert_false(other.get_node("Mark").visible)
+		var before: Dictionary = service.snapshot(RunState).state
+		marked.grab_focus()
+		var terms: String = table.wizard_line.text
+		assert_string_contains(terms, "+20 золота")
+		assert_string_contains(terms, "+15%")
+		table._on_offer_button_mouse_entered(other)
+		assert_eq(table.wizard_line.text, offers[1 - mark_index].wizard_line)
+		table._on_offer_button_mouse_exited(other)
+		assert_eq(table.wizard_line.text, terms)
+		other.grab_focus()
+		assert_eq(table.wizard_line.text, line)
+		table._on_offer_button_mouse_entered(marked)
+		assert_eq(table.wizard_line.text, terms)
+		table._on_offer_button_mouse_exited(marked)
+		assert_eq(table.wizard_line.text, line)
+		assert_eq(service.snapshot(RunState).state, before)
+		assert_true(service.write_slot(RunState))
+		var slot: Dictionary = service.read_slot(RunState)
+		table.queue_free()
+		await get_tree().process_frame
+		if not restored:
+			RunState.reset_run()
+			assert_eq(service.continue_scene(RunState, slot), SAVE.TABLE)

@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.25 · 2026-12-17** [Marked return](qa/travel_road_v5/held_mark.md) covers both sides of III, including Continue, focus and double activation. Next check the opposite sequence. Hold a card that already has a mark, then take its neighbour. Verify the refusal count, Defiance, the absence of a stale seal and the next return through Continue. Reproduce a fault before changing rules. The separate Death Wager work below remains independent.
+
 **Death Wager upper swing · 2026-12-16** [Line / Staged complete](qa/DEATH_WAGER_UPPER.md) for the 78 recorded battles. Next reproduce pack / Staged with Jack in seeds 773 at 120 Hz, tick 1342, and 2837 at 60 Hz, tick 671. The upper Thrall is left of the Knight in simulation and right of him on screen. Check facing and available space. Retain both 120 Hz controls, 2473 and 3779.
 
 **Death Wager crossing · 2026-12-16** [Early attacks](qa/DEATH_WAGER_CROSSING.md) cover 4309 and 1471. Review the upper Thrall in line / Staged, seeds 17 and 521 at 30 Hz ticks 401 and 405, then 113 at 60 / 120 Hz ticks 776 / 1552. Keep the 2473 and 3779 pack / Staged paths unchanged.
