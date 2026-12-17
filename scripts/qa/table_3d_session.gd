@@ -160,6 +160,11 @@ func _study_castle(stage: Node) -> void:
 	if scatter==null or tiles==null:
 		_fail("missing gallery shaders")
 		return
+	var contacts := tiles.get_shader_parameter("contact_atlas") as Texture2D
+	if contacts==null or contacts.get_width()!=2048 or contacts.get_height()!=608:
+		_fail("missing gallery contact bake")
+		return
+	print("LIVE_CONTACT_PASS 2048x608")
 	# Exercise the live spring independently of settled gallery stills.
 	for hz: int in [30,60,120]:
 		var initial: float = stage.hall.banner_pressure(0.0,3,true)

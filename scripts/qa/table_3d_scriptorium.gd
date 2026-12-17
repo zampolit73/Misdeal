@@ -45,6 +45,10 @@ func build() -> void:
 	var wick := furniture.wick_position()
 	finish.set_shader_parameter("west_wick",Vector3(-wick.x,wick.y,wick.z))
 	_air_light()
+	# Linear visibility, baked from the static geometry at the player seat.
+	var contacts := "res://assets/qa/table_3d/stone_contacts.png"
+	if ResourceLoader.exists(contacts):
+		finish.set_shader_parameter("contact_atlas",load(contacts))
 	var pane := (load("res://assets/story/a1v2/approved_vitrazh_memory.png") as Texture2D).get_image()
 	pane.generate_mipmaps()
 	finish.set_shader_parameter("history",ImageTexture.create_from_image(pane))
@@ -160,6 +164,7 @@ func _screen_wall() -> void:
 			var half_size := Vector2(right-left-0.009,height-0.008)*0.5
 			var weight := rng.randf_range(0.84,1.15)
 			var ring := PackedVector3Array()
+			var scars := PackedFloat32Array()
 			for corner: int in range(4):
 				var a := Vector2.RIGHT.rotated(corner*PI*0.5)
 				var b := Vector2(-a.y,a.x)
@@ -169,24 +174,50 @@ func _screen_wall() -> void:
 					cut+=0.043
 				var edge := tip.lerp((b-a)*half_size,rng.randf_range(0.32,0.68))
 				var pit := rng.randf_range(0.001,0.016)
+				# Spalls are local wedges. Leave the backing and adjacent
+				# stone intact, keeping the course layout stable across edits.
+				var chip := smoothstep(0.011,0.016,pit)
+				scars.append(maxf(cut-0.032,0.0)*0.54)
+				scars.append(maxf(cut-0.027,0.0)*0.92)
+				scars.append(chip*0.011)
+				scars.append(chip*0.046)
+				scars.append(chip*0.004)
 				for v: Vector2 in [tip-b*cut,tip-a*cut*1.21,edge+a*0.048,edge-b*pit,edge-a*0.043]:
 					ring.append(Vector3(v.x,v.y,0.0))
 			for i: int in range(ring.size()):
 				var a := ring[i-1]
 				var b := ring[i]
 				var inset := Vector3(1.0-0.014/half_size.x,1.0-0.012/half_size.y,1)
-				var u := origin+a*inset
-				var v := origin+b*inset
-				var l := origin+a-Vector3.BACK*0.018
-				var r := origin+b-Vector3.BACK*0.018
+				var da := scars[i-1]
+				var db := scars[i]
+				var u := origin+a*inset-a.normalized()*da
+				var v := origin+b*inset-b.normalized()*db
+				var l := origin+a-Vector3.BACK*(0.018+da*0.64)
+				var r := origin+b-Vector3.BACK*(0.018+db*0.64)
 				face(origin,u,v,v,DRESSED,weight)
-				face(l,r,v,u,DRESSED,weight*(1.04 if (a.y+b.y)>0 else 0.68))
+				if maxf(da,db)>0.008:
+					var fracture := l.lerp(r,0.57).lerp(u.lerp(v,0.42),0.48)
+					fracture.z-=0.007
+					face(l,r,fracture,fracture,DRESSED,weight*0.72)
+					face(r,v,fracture,fracture,DRESSED,weight*1.08)
+					face(v,u,fracture,fracture,DRESSED,weight*1.19)
+					face(u,l,fracture,fracture,DRESSED,weight*0.88)
+				else:
+					face(l,r,v,u,DRESSED,weight*(1.04 if (a.y+b.y)>0 else 0.68))
 				face(l-Vector3.BACK*depth,r-Vector3.BACK*depth,r,l,DRESSED,weight*0.52)
 			left=right
 		y+=height
 
 # A continuous section through each moulding. Recessed fillets separate
 # the rolls. Only the front half needs relief carving.
+func _arris(at: Vector3,ray: Vector3,r: float,section: Vector3) -> Vector3:
+	var pos := at+Vector3.UP*section.x+ray*r*section.y
+	if ray.z<=0.0 or r<0.09:
+		return pos
+	var stress := sin(at.x*12.13+ray.x*29.7+section.x*18.9)
+	var cut := smoothstep(0.81,1.0,stress)*minf(0.018,r*0.092)
+	return pos-ray*cut+Vector3.UP*cut*0.36
+
 func _mould(at: Vector3,r: float,layers: Array[Vector3],segments: int) -> void:
 	for i: int in range(segments):
 		var a := Vector3.BACK.rotated(Vector3.UP,TAU*i/segments)
@@ -194,9 +225,7 @@ func _mould(at: Vector3,r: float,layers: Array[Vector3],segments: int) -> void:
 		for j: int in range(1,layers.size()):
 			var lo := layers[j-1]
 			var hi := layers[j]
-			var foot := at+Vector3.UP*lo.x
-			var head := at+Vector3.UP*hi.x
-			face(foot+a*r*lo.y,foot+b*r*lo.y,head+b*r*hi.y,head+a*r*hi.y,CARVED,hi.z)
+			face(_arris(at,a,r,lo),_arris(at,b,r,lo),_arris(at,b,r,hi),_arris(at,a,r,hi),CARVED,hi.z)
 
 func _cluster(p: Vector3,h: float,r: float,main: bool) -> void:
 	var neck := h-(0.429 if main else 0.317)
@@ -544,6 +573,7 @@ func _cabinet() -> void:
 const ROOM_SHADER := """
 shader_type spatial;
 render_mode unshaded,cull_disabled;
+uniform sampler2D contact_atlas : hint_default_white, filter_linear_mipmap, repeat_disable;
 uniform sampler2D history : source_color,filter_linear_mipmap,repeat_disable;
 uniform vec4 wall_plane;
 uniform vec3 west_wick;
@@ -649,6 +679,12 @@ void fragment(){
 	vec3 cloth_axis=area_axis*inversesqrt(max(1e-20,dot(area_axis,area_axis)));
 	if(cloth_axis.z<0.0) cloth_axis=-cloth_axis;
 	float needle_width=max(fwidth(UV.x),fwidth(UV.y)*2.16)*0.51;
+	// Match tools/qa/bake_table_contacts.gd in the unsheared camera frame.
+	vec2 projected=vec2(0.0,3.99)+(p.xy-vec2(0.0,3.99))*
+		(13.8/max(1.0,7.85-(p.z-0.29*p.y+0.615)));
+	vec2 contact_uv=(projected+vec2(8.4,-0.66))/vec2(16.8,5.0);
+	vec2 contact_dx=dFdx(contact_uv);
+	vec2 contact_dy=dFdy(contact_uv);
 	float sample_width=max(length(dFdx(st)),length(dFdy(st)));
 	float detail=1.0-smoothstep(0.006,0.029,sample_width);
 	float fine=mix(0.5,hash(floor((st+0.14*p.zy)*95.0)),detail);
@@ -658,6 +694,16 @@ void fragment(){
 	float shale=grain(st*vec2(9.7,18.4)+vec2(2.6*mineral,0.78*mineral));
 	float strata=grain(st*vec2(2.4,8.3)+0.46*shale);
 	float relief=0.010*strata+0.005*shale*detail;
+	// Broken sediment bands and shallow open pores. Filter independently
+	// before differentiating the height, including at glancing angles.
+	if(carved){
+		vec2 bed=st+vec2(0.021*shale,0.036*mineral+0.013*shale);
+		float fine_cut=grain(bed*vec2(36.0,63.0));
+		float flint=grain(bed*vec2(17.0,38.0));
+		float pinhole=smoothstep(0.63,0.89,grain(st*104.0+2.1*fine_cut));
+		relief+=0.012*(abs(strata-0.49)-0.26)+0.009*(flint-0.5);
+		relief+=detail*(0.006*(fine_cut-0.5)-0.004*pinhole);
+	}
 	vec2 rake_slope=vec2(dFdx(relief),dFdy(relief))/max(0.004,sample_width);
 	float chip=grain(st*23.4+0.8*mineral);
 	float grit=0.75+0.26*mineral+0.15*chip+0.082*fine;
@@ -850,7 +896,7 @@ void fragment(){
 		if(!floor_tile){
 			vec2 edge_dir=sign(fract(grid)-0.5);
 			float face_up=mix(edge_dir.x*sign(bay)*side,edge_dir.y,step(joints.y*0.45,joints.x));
-			float cut_lip=smoothstep(0.003,0.018,d)*(1.0-smoothstep(0.018,0.048,d));
+			float cut_lip=(carved?0.0:1.0)*smoothstep(0.003,0.018,d)*(1.0-smoothstep(0.018,0.048,d));
 			float wet=exp(-2.7*abs(p.y-0.18))*(1.0-wash);
 			stone_color*=0.85+0.25*wash+broken*raking-0.38*wet;
 			stone_color+=mix(blue,amber,clamp(glow,0.0,1.0))*max(0.0,face_up)*cut_lip*raking*0.25;
@@ -890,6 +936,17 @@ void fragment(){
 				stone_color+=vec3(0.225,0.084,0.029)*candle*flicker*(0.27+grazed);
 				stone_color+=vec3(0.046,0.039,0.034)*neck*(0.61+0.43*normal.y);
 			}
+		}
+		if(carved){
+			float visibility=textureGrad(contact_atlas,contact_uv,contact_dx,contact_dy).r;
+			float cavity=1.0-visibility;
+			float flank=clamp(dot(rake_slope,vec2(-0.91*sign(bay)*side,0.52)),-0.32,0.32);
+			float rough_patch=smoothstep(0.28,0.77,0.66*mineral+0.34*strata);
+			float sparkle=smoothstep(0.04,0.30,flank)*detail*(0.24+0.56*rough_patch+0.42*nick);
+			vec3 edge_light=mix(blue,vec3(0.40,0.22,0.11),clamp(glow+0.24,0.0,1.0));
+			stone_color*=1.15+(0.36+0.38*rough_patch)*flank;
+			stone_color+=edge_light*(0.043+0.16*sparkle)*smoothstep(-0.11,0.15,flank);
+			stone_color*=1.0-0.86*cavity;
 		}
 		col=value*stone_color*age*(0.35+0.65*bevel);
 		col+=vec3(0.066,0.057,0.052)*rim*(0.26+0.56*upper)*age;
