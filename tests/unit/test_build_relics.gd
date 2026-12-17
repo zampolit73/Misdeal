@@ -5,7 +5,12 @@ const STOPS := preload("res://scripts/core/run_camp_stops.gd")
 const SAVE := preload("res://scripts/core/run_save_service.gd")
 const UNIT := preload("res://scenes/battle/unit.tscn")
 
+var _arena: Node2D
+
 func before_each() -> void:
+	# BattleUnit spawns sibling effects. Give each case its own combat parent.
+	_arena = Node2D.new()
+	add_child_autofree(_arena)
 	RunState.reset_run()
 	RunState.choose_protagonist("knight")
 
@@ -16,7 +21,7 @@ func _unit(role: String, team: int, point: Vector2) -> BattleUnit:
 	if team == 0:
 		actor.relic_effects = RunState.get_relic_effects(role)
 		actor.can_receive_relic_cover = RunState.has_artifact("shieldbond")
-	add_child_autofree(actor)
+	_arena.add_child(actor)
 	actor.start_combat()
 	return actor
 

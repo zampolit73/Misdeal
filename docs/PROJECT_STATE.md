@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.32 · 2026-12-17** [Merchant services](qa/travel_road_v5/merchant_services.md). The merchant now reports actual healing for every treated hero. Two four-process paths verified the VIII purchases and return to IX. Isolated battle effects removed the relic test warning.
+
 **Travel 2.31 · 2026-12-17** [Merchant checkout](qa/travel_road_v5/merchant_checkout.md). At VIII a rapid second Enter no longer buys the next automatically focused item or exits the shop. Checkout rollback, discounted stock and archive recovery were verified across menu restarts.
 
 **Travel 2.30 · 2026-12-17** [Elite trophy preview](qa/travel_road_v5/elite_preview.md). Save & Exit restores the highlighted Crypt Guard trophy. The reward remains unclaimed until confirmation. Four fresh processes verified one card, one relic and one archive discovery. The Act II save smoke now exits cleanly.

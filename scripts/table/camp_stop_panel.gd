@@ -61,9 +61,10 @@ func _choose(action: String) -> void:
 	if not save.write_slot(RunState):
 		save.restore_values(RunState, previous)
 		_message.text = save.error_message
+		_message.tooltip_text = ""
 		return
 	var after := BUILD.capture(RunState)
-	var delta := BUILD.changes(before, after, 1)
+	var delta := BUILD.healing_summary(before, after) if action == "heal" else BUILD.changes(before, after, 1)
 	if not next_relic.is_empty():
 		var artifact := RunState.get_artifact(next_relic)
 		if delta.is_empty(): delta = artifact.title + " · " + artifact.description

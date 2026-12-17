@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.32 · 2026-12-17** [Merchant services](docs/qa/travel_road_v5/merchant_services.md). Show all healed heroes and their actual HP gains at the merchant. Clear previous purchase details when a later save fails.
+
 **Travel 2.31 · 2026-12-17** [Merchant checkout](docs/qa/travel_road_v5/merchant_checkout.md). Prevent a rapid second confirmation at the merchant from buying another item or leaving when focus moves automatically after checkout.
 
 **Travel 2.30 · 2026-12-17** [Elite trophy preview](docs/qa/travel_road_v5/elite_preview.md). Restore the highlighted Crypt Guard trophy on Continue after a pause save. Keep the previous backup when only the highlight changes. Release reward audio on exit and finish the final defeat cue in the Act II save test.

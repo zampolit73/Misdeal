@@ -29,6 +29,17 @@ static func changes(before: Dictionary, after: Dictionary, limit := 0) -> String
 	return "\n".join(lines.slice(0, limit) if limit > 0 else lines)
 
 
+static func healing_summary(before: Dictionary, after: Dictionary) -> String:
+	var gains := PackedStringArray()
+	for role in after:
+		if not before.has(role):
+			continue
+		var restored: float = after[role].current_hp - before[role].current_hp
+		if restored > 0.0:
+			gains.append("%s +%s HP" % [after[role].unit_name, _value(restored)])
+	return " · ".join(gains)
+
+
 static func _value(value: float) -> String:
 	if is_equal_approx(value, roundf(value)):
 		return str(roundi(value))
