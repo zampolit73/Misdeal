@@ -1,0 +1,435 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
+
+CONTACT road_cleaver ranger actual 74.6 drawn 61.3
+ENEMY road_cleaver ranger -31.6 52.5 1 17.0
+BURST act2_sack_under_canvas_before_2_road_cleaver_ranger 1 (609.8627, 384.917)
+MOTION 0 1 0 5.54 6.106 road_cleaver
+MOTION 0 1 0 8.167 3.081 road_cleaver
+MOTION 0 1 0 8.167 0.0 road_cleaver
+MOTION 0 1 0 8.167 0.0 road_cleaver
+MOTION 0 1 0 5.444 3.175 road_cleaver
+MOTION 0 1 0 4.69 0.769 road_cleaver
+MOTION 0 1 0 3.073 7.349 road_cleaver
+MOTION 0 1 0 2.913 0.177 road_cleaver
+MOTION 0 1 0 2.703 0.228 road_cleaver
+MOTION 0 1 0 2.46 0.267 road_cleaver
+MOTION 0 1 0 2.197 0.292 road_cleaver
+MOTION 0 1 0 1.931 0.305 road_cleaver
+MOTION 0 1 0 1.678 0.306 road_cleaver
+MOTION 0 1 0 1.455 0.296 road_cleaver
+MOTION 0 1 0 1.229 0.3 road_cleaver
+MOTION 0 1 0 1.059 0.243 road_cleaver
+MOTION 0 1 0 1.047 0.013 road_cleaver
+MOTION 0 1 0 1.038 0.009 road_cleaver
+MOTION 0 1 0 1.027 0.011 road_cleaver
+CONTACT knight road_cleaver actual 75.6 drawn 74.0
+STRIKE road_cleaver 17.7 71.8 1 15.6
+CONTACT knight royal_deserter_shield actual 46.1 drawn 53.8
+STRIKE royal_deserter_shield 48.0 24.3 1 6.60000000000001
+SAMPLE act2_sack_under_canvas ["mage", "knight", "ranger"] before [0, 0, 0, 0, 0, 0] ticks 363
+CONTACT road_cleaver ranger actual 74.6 drawn 61.3
+ENEMY road_cleaver ranger -31.6 52.5 1 17.0
+BURST act2_sack_under_canvas_after_2_road_cleaver_ranger 1 (609.8627, 384.917)
+MOTION 1 1 0 5.189 5.757 road_cleaver
+MOTION 1 1 0 7.133 2.395 road_cleaver
+MOTION 1 1 0 7.133 0.06 road_cleaver
+MOTION 1 1 0 7.133 0.008 road_cleaver
+MOTION 1 1 0 7.133 1.073 road_cleaver
+MOTION 1 1 0 6.093 1.205 road_cleaver
+MOTION 1 1 0 2.756 8.395 road_cleaver
+MOTION 1 1 0 2.931 0.287 road_cleaver
+MOTION 1 1 0 2.729 0.224 road_cleaver
+MOTION 1 1 0 2.48 0.272 road_cleaver
+MOTION 1 1 0 2.211 0.298 road_cleaver
+MOTION 1 1 0 1.94 0.31 road_cleaver
+MOTION 1 1 0 1.683 0.31 road_cleaver
+MOTION 1 1 0 1.457 0.299 road_cleaver
+MOTION 1 1 0 1.23 0.301 road_cleaver
+MOTION 1 1 0 1.06 0.243 road_cleaver
+MOTION 1 1 0 1.048 0.014 road_cleaver
+MOTION 1 1 0 1.039 0.009 road_cleaver
+MOTION 1 1 0 1.028 0.011 road_cleaver
+CONTACT knight road_cleaver actual 75.6 drawn 74.0
+STRIKE road_cleaver 17.7 71.8 1 15.6
+CONTACT knight royal_deserter_shield actual 46.1 drawn 53.8
+STRIKE royal_deserter_shield 48.0 24.3 1 6.60000000000001
+SAMPLE act2_sack_under_canvas ["mage", "knight", "ranger"] after [0, 0, 0, 0, 0, 0] ticks 363
+CONTACT royal_deserter_shield mage actual 75.3 drawn 59.5
+ENEMY royal_deserter_shield mage -42.5 41.7 1 7.0
+BURST act2_sack_under_canvas_before_0_royal_deserter_shield_mage 1 (673.9022, 374.4341)
+MOTION 0 1 0 7.906 3.231 royal_deserter_shield
+MOTION 0 1 0 8.167 1.04 royal_deserter_shield
+MOTION 0 1 0 8.167 0.0 royal_deserter_shield
+MOTION 0 1 0 8.167 0.0 royal_deserter_shield
+MOTION 0 1 0 7.821 1.084 royal_deserter_shield
+MOTION 0 1 0 4.366 3.503 royal_deserter_shield
+MOTION 0 1 0 1.11 4.81 royal_deserter_shield
+MOTION 0 1 0 1.107 0.06 royal_deserter_shield
+MOTION 0 1 0 1.106 0.049 royal_deserter_shield
+MOTION 0 1 0 1.108 0.026 royal_deserter_shield
+MOTION 0 1 0 1.089 0.029 royal_deserter_shield
+MOTION 0 1 0 1.064 0.033 royal_deserter_shield
+MOTION 0 1 0 1.036 0.034 royal_deserter_shield
+MOTION 0 1 0 1.006 0.037 royal_deserter_shield
+MOTION 0 1 0 0.972 0.041 royal_deserter_shield
+MOTION 0 1 0 0.935 0.046 royal_deserter_shield
+MOTION 0 1 0 0.894 0.049 royal_deserter_shield
+MOTION 0 1 0 0.852 0.052 royal_deserter_shield
+MOTION 0 1 0 0.811 0.051 royal_deserter_shield
+CONTACT knight royal_deserter_shield actual 79.9 drawn 68.6
+STRIKE royal_deserter_shield 33.4 60.0 1 6.6
+SAMPLE act2_sack_under_canvas ["knight", "ranger", "mage"] before [0, 0, 0, 0, 0, 0] ticks 377
+CONTACT royal_deserter_shield mage actual 75.3 drawn 59.5
+ENEMY royal_deserter_shield mage -42.5 41.7 1 7.0
+BURST act2_sack_under_canvas_after_0_royal_deserter_shield_mage 1 (673.9022, 374.4341)
+MOTION 1 1 0 5.028 0.359 royal_deserter_shield
+MOTION 1 1 0 7.014 2.06 royal_deserter_shield
+MOTION 1 1 0 7.133 0.196 royal_deserter_shield
+MOTION 1 1 0 7.133 0.047 royal_deserter_shield
+MOTION 1 1 0 7.133 0.5 royal_deserter_shield
+MOTION 1 1 0 7.133 0.432 royal_deserter_shield
+MOTION 1 1 0 2.618 4.678 royal_deserter_shield
+MOTION 1 1 0 1.032 2.135 royal_deserter_shield
+MOTION 1 1 0 1.043 0.683 royal_deserter_shield
+MOTION 1 1 0 1.12 0.207 royal_deserter_shield
+MOTION 1 1 0 1.126 0.063 royal_deserter_shield
+MOTION 1 1 0 1.104 0.039 royal_deserter_shield
+MOTION 1 1 0 1.079 0.034 royal_deserter_shield
+MOTION 1 1 0 1.05 0.037 royal_deserter_shield
+MOTION 1 1 0 1.012 0.045 royal_deserter_shield
+MOTION 1 1 0 0.968 0.052 royal_deserter_shield
+MOTION 1 1 0 0.92 0.056 royal_deserter_shield
+MOTION 1 1 0 0.87 0.059 royal_deserter_shield
+MOTION 1 1 0 0.823 0.057 royal_deserter_shield
+CONTACT knight royal_deserter_shield actual 79.9 drawn 68.6
+STRIKE royal_deserter_shield 33.4 60.0 1 6.6
+SAMPLE act2_sack_under_canvas ["knight", "ranger", "mage"] after [0, 0, 0, 0, 0, 0] ticks 377
+EDGE act2_sack_under_canvas [0, 0] [0, 0] [552, 552]
+LINES act2_sack_under_canvas [737, 737] [223, 220] [0, 0]
+SPACE act2_sack_under_canvas [53, 52] [254, 253]
+ROOM act2_sack_under_canvas [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]
+CONTACT royal_deserter_shield ranger actual 73.4 drawn 71.5
+ENEMY royal_deserter_shield ranger -33.5 63.1 1 11.7
+BURST act2_sealed_granary_before_3_royal_deserter_shield_ranger 1 (561.3115, 359.8854)
+MOTION 0 1 0 7.453 6.257 royal_deserter_shield
+MOTION 0 1 0 8.167 1.138 royal_deserter_shield
+MOTION 0 1 0 3.349 4.817 royal_deserter_shield
+MOTION 0 1 0 0.0 3.349 royal_deserter_shield
+MOTION 0 1 0 1.132 1.132 royal_deserter_shield
+MOTION 0 1 0 1.124 0.016 royal_deserter_shield
+MOTION 0 1 0 1.114 0.017 royal_deserter_shield
+MOTION 0 1 0 1.101 0.019 royal_deserter_shield
+MOTION 0 1 0 1.086 0.021 royal_deserter_shield
+MOTION 0 1 0 1.068 0.023 royal_deserter_shield
+MOTION 0 1 0 1.047 0.025 royal_deserter_shield
+MOTION 0 1 0 1.025 0.028 royal_deserter_shield
+MOTION 0 1 0 0.999 0.031 royal_deserter_shield
+MOTION 0 1 0 0.971 0.034 royal_deserter_shield
+MOTION 0 1 0 0.941 0.036 royal_deserter_shield
+MOTION 0 1 0 0.908 0.04 royal_deserter_shield
+MOTION 0 1 0 0.873 0.042 royal_deserter_shield
+MOTION 0 1 0 0.835 0.045 royal_deserter_shield
+MOTION 0 1 0 0.0 0.835 royal_deserter_shield
+CONTACT knight royal_deserter_shield actual 79.1 drawn 68.6
+STRIKE royal_deserter_shield 33.4 60.0 1 26.1
+CONTACT royal_deserter_shield ranger actual 66.0 drawn 60.9
+ENEMY royal_deserter_shield ranger -57.3 20.7 1 11.7
+MOTION 0 1 0 8.134 6.395 royal_deserter_shield
+MOTION 0 1 0 8.167 0.033 royal_deserter_shield
+MOTION 0 1 0 8.167 0.0 royal_deserter_shield
+MOTION 0 1 0 8.167 0.0 royal_deserter_shield
+MOTION 0 1 0 8.137 0.03 royal_deserter_shield
+MOTION 0 1 0 8.139 0.002 royal_deserter_shield
+MOTION 0 1 0 8.141 0.002 royal_deserter_shield
+MOTION 0 1 0 6.885 1.256 royal_deserter_shield
+MOTION 0 1 0 0.022 6.907 royal_deserter_shield
+MOTION 0 1 0 0.021 0.002 royal_deserter_shield
+MOTION 0 1 0 0.019 0.002 royal_deserter_shield
+MOTION 0 1 0 0.018 0.001 royal_deserter_shield
+MOTION 0 1 0 0.017 0.001 royal_deserter_shield
+MOTION 0 1 0 0.015 0.001 royal_deserter_shield
+MOTION 0 1 0 0.014 0.001 royal_deserter_shield
+MOTION 0 1 0 0.013 0.001 royal_deserter_shield
+CONTACT knight royal_deserter_shield actual 79.3 drawn 68.6
+STRIKE royal_deserter_shield 33.4 60.0 1 26.1
+MOTION 0 1 0 0.0 0.013 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+CONTACT knight road_field_medic actual 49.4 drawn 74.6
+STRIKE road_field_medic 17.2 72.6 1 26.1
+CONTACT road_field_medic ranger actual 69.9 drawn 54.3
+ENEMY road_field_medic ranger -38.3 38.5 1 5.40000000000001
+BURST act2_sealed_granary_before_3_road_field_medic_ranger 1 (576.0686, 395.2797)
+MOTION 0 1 0 8.142 14.669 road_field_medic
+MOTION 0 1 0 8.167 0.039 road_field_medic
+MOTION 0 1 0 8.167 0.0 road_field_medic
+MOTION 0 1 0 8.167 0.0 road_field_medic
+MOTION 0 1 0 6.31 1.857 road_field_medic
+MOTION 0 1 0 0.5 6.063 road_field_medic
+MOTION 0 1 0 0.04 0.539 road_field_medic
+MOTION 0 1 0 0.037 0.003 road_field_medic
+MOTION 0 1 0 0.034 0.003 road_field_medic
+MOTION 0 1 0 0.032 0.003 road_field_medic
+MOTION 0 1 0 0.029 0.002 road_field_medic
+MOTION 0 1 0 0.027 0.002 road_field_medic
+MOTION 0 1 0 0.025 0.002 road_field_medic
+MOTION 0 1 0 0.023 0.002 road_field_medic
+MOTION 0 1 0 0.021 0.002 road_field_medic
+MOTION 0 1 0 0.02 0.002 road_field_medic
+MOTION 0 1 0 0.018 0.001 road_field_medic
+MOTION 0 1 0 0.017 0.001 road_field_medic
+MOTION 0 1 0 0.016 0.001 road_field_medic
+CONTACT knight road_deserter_crossbow actual 76.6 drawn 59.6
+STRIKE road_deserter_crossbow 49.0 34.0 1 26.1
+SAMPLE act2_sealed_granary ["knight", "ranger"] before [0, 0, 0, 0, 0, 0] ticks 665
+CONTACT royal_deserter_shield ranger actual 73.4 drawn 71.5
+ENEMY royal_deserter_shield ranger -33.5 63.1 1 11.7
+BURST act2_sealed_granary_after_3_royal_deserter_shield_ranger 1 (561.3115, 359.8854)
+MOTION 1 1 0 6.256 5.066 royal_deserter_shield
+MOTION 1 1 0 7.133 1.099 royal_deserter_shield
+MOTION 1 1 0 4.678 2.456 royal_deserter_shield
+MOTION 1 1 0 0.751 3.927 royal_deserter_shield
+MOTION 1 1 0 0.889 1.466 royal_deserter_shield
+MOTION 1 1 0 1.107 0.24 royal_deserter_shield
+MOTION 1 1 0 1.13 0.034 royal_deserter_shield
+MOTION 1 1 0 1.121 0.018 royal_deserter_shield
+MOTION 1 1 0 1.104 0.022 royal_deserter_shield
+MOTION 1 1 0 1.085 0.024 royal_deserter_shield
+MOTION 1 1 0 1.063 0.027 royal_deserter_shield
+MOTION 1 1 0 1.039 0.029 royal_deserter_shield
+MOTION 1 1 0 1.014 0.031 royal_deserter_shield
+MOTION 1 1 0 0.985 0.034 royal_deserter_shield
+MOTION 1 1 0 0.953 0.038 royal_deserter_shield
+MOTION 1 1 0 0.917 0.042 royal_deserter_shield
+MOTION 1 1 0 0.879 0.045 royal_deserter_shield
+MOTION 1 1 0 0.84 0.047 royal_deserter_shield
+MOTION 1 1 0 0.004 0.836 royal_deserter_shield
+CONTACT knight royal_deserter_shield actual 79.1 drawn 68.6
+STRIKE royal_deserter_shield 33.4 60.0 1 26.1
+CONTACT royal_deserter_shield ranger actual 66.0 drawn 60.9
+ENEMY royal_deserter_shield ranger -57.3 20.7 1 11.7
+MOTION 1 1 0 2.017 0.278 royal_deserter_shield
+MOTION 1 1 0 3.542 1.525 royal_deserter_shield
+MOTION 1 1 0 4.689 1.147 royal_deserter_shield
+MOTION 1 1 0 5.551 0.862 royal_deserter_shield
+MOTION 1 1 0 7.133 1.582 royal_deserter_shield
+MOTION 1 1 0 7.133 0.0 royal_deserter_shield
+MOTION 1 1 0 7.133 0.0 royal_deserter_shield
+MOTION 1 1 0 7.133 0.0 royal_deserter_shield
+MOTION 1 1 0 7.133 0.001 royal_deserter_shield
+MOTION 1 1 0 7.133 0.001 royal_deserter_shield
+MOTION 1 1 0 5.053 2.08 royal_deserter_shield
+MOTION 1 1 0 0.202 4.851 royal_deserter_shield
+MOTION 1 1 0 0.016 0.218 royal_deserter_shield
+MOTION 1 1 0 0.015 0.001 royal_deserter_shield
+MOTION 1 1 0 0.014 0.001 royal_deserter_shield
+MOTION 1 1 0 0.013 0.001 royal_deserter_shield
+CONTACT knight royal_deserter_shield actual 79.3 drawn 68.6
+STRIKE royal_deserter_shield 33.4 60.0 1 26.1
+MOTION 1 1 0 0.0 0.013 royal_deserter_shield
+MOTION 1 1 0 0.0 0.0 royal_deserter_shield
+MOTION 1 1 0 0.0 0.0 royal_deserter_shield
+CONTACT knight road_field_medic actual 49.4 drawn 74.6
+STRIKE road_field_medic 17.2 72.6 1 26.1
+CONTACT road_field_medic ranger actual 69.9 drawn 54.3
+ENEMY road_field_medic ranger -38.3 38.5 1 5.40000000000001
+BURST act2_sealed_granary_after_3_road_field_medic_ranger 1 (576.0686, 395.2797)
+MOTION 1 1 0 2.009 8.536 road_field_medic
+MOTION 1 1 0 3.528 1.519 road_field_medic
+MOTION 1 1 0 4.673 1.144 road_field_medic
+MOTION 1 1 0 5.535 0.862 road_field_medic
+MOTION 1 1 0 5.726 0.191 road_field_medic
+MOTION 1 1 0 4.38 1.352 road_field_medic
+MOTION 1 1 0 3.293 1.087 road_field_medic
+MOTION 1 1 0 2.474 0.818 road_field_medic
+MOTION 1 1 0 1.858 0.616 road_field_medic
+MOTION 1 1 0 1.395 0.464 road_field_medic
+MOTION 1 1 0 1.046 0.349 road_field_medic
+MOTION 1 1 0 0.786 0.26 road_field_medic
+MOTION 1 1 0 0.647 0.139 road_field_medic
+MOTION 1 1 0 0.561 0.086 road_field_medic
+MOTION 1 1 0 0.462 0.1 road_field_medic
+MOTION 1 1 0 0.332 0.13 road_field_medic
+MOTION 1 1 0 0.194 0.139 road_field_medic
+MOTION 1 1 0 0.084 0.111 road_field_medic
+MOTION 1 1 0 0.025 0.063 road_field_medic
+CONTACT knight road_deserter_crossbow actual 76.6 drawn 59.6
+STRIKE road_deserter_crossbow 49.0 34.0 1 26.1
+SAMPLE act2_sealed_granary ["knight", "ranger"] after [0, 0, 0, 0, 0, 0] ticks 665
+CONTACT knight royal_deserter_shield actual 76.5 drawn 59.2
+STRIKE royal_deserter_shield 58.0 12.0 1 34.2
+CONTACT royal_deserter_shield knight actual 75.4 drawn 59.2
+ENEMY royal_deserter_shield knight -58.0 -12.0 1 10.4
+BURST act2_sealed_granary_before_6_royal_deserter_shield_knight 1 (605.2717, 438.9289)
+MOTION 0 1 0 8.561 8.177 royal_deserter_shield
+MOTION 0 1 0 8.56 0.0 royal_deserter_shield
+MOTION 0 1 0 2.779 7.102 royal_deserter_shield
+MOTION 0 1 0 2.371 1.083 royal_deserter_shield
+MOTION 0 1 0 0.0 2.371 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+CONTACT knight royal_deserter_shield actual 75.4 drawn 76.3
+STRIKE royal_deserter_shield 75.4 12.0 1 34.2
+CONTACT royal_deserter_shield knight actual 75.4 drawn 59.2
+ENEMY royal_deserter_shield knight -58.0 -12.0 1 10.4
+MOTION 0 1 0 8.167 8.167 royal_deserter_shield
+MOTION 0 1 0 8.167 0.0 royal_deserter_shield
+MOTION 0 1 0 1.065 7.102 royal_deserter_shield
+MOTION 0 1 0 0.0 1.065 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+MOTION 0 1 0 0.0 0.0 royal_deserter_shield
+CONTACT knight royal_deserter_shield actual 75.4 drawn 76.3
+STRIKE royal_deserter_shield 75.4 12.0 1 34.2
+CONTACT knight royal_deserter_shield actual 74.8 drawn 62.3
+STRIKE royal_deserter_shield 61.1 12.0 1 20.4
+CONTACT road_field_medic knight actual 69.4 drawn 55.4
+ENEMY road_field_medic knight -52.0 19.0 1 4.80000000000001
+BURST act2_sealed_granary_before_6_road_field_medic_knight 1 (632.3159, 445.5)
+MOTION 0 1 0 8.026 8.023 road_field_medic
+MOTION 0 1 0 8.022 0.005 road_field_medic
+MOTION 0 1 0 8.018 0.006 road_field_medic
+MOTION 0 1 0 8.014 0.006 road_field_medic
+MOTION 0 1 0 8.01 0.006 road_field_medic
+MOTION 0 1 0 8.005 0.006 road_field_medic
+MOTION 0 1 0 8.001 0.006 road_field_medic
+MOTION 0 1 0 7.996 0.007 road_field_medic
+MOTION 0 1 0 5.883 2.114 road_field_medic
+MOTION 0 1 0 0.271 6.063 road_field_medic
+MOTION 0 1 0 0.278 0.007 road_field_medic
+MOTION 0 1 0 0.286 0.008 road_field_medic
+MOTION 0 1 0 0.294 0.008 road_field_medic
+MOTION 0 1 0 0.302 0.008 road_field_medic
+MOTION 0 1 0 0.311 0.009 road_field_medic
+MOTION 0 1 0 0.32 0.009 road_field_medic
+MOTION 0 1 0 0.329 0.009 road_field_medic
+MOTION 0 1 0 0.339 0.01 road_field_medic
+MOTION 0 1 0 0.349 0.01 road_field_medic
+CONTACT knight road_field_medic actual 69.4 drawn 84.0
+STRIKE road_field_medic 31.2 -78.0 1 34.2
+CONTACT knight road_field_medic actual 69.4 drawn 59.8
+STRIKE road_field_medic 59.7 3.5 1 15.0
+CONTACT knight road_deserter_crossbow actual 76.8 drawn 50.4
+STRIKE road_deserter_crossbow 49.0 12.0 1 34.2
+CONTACT knight road_deserter_crossbow actual 75.6 drawn 50.4
+STRIKE road_deserter_crossbow 49.0 12.0 1 34.2
+CONTACT knight road_deserter_crossbow actual 75.6 drawn 50.4
+STRIKE road_deserter_crossbow 49.0 12.0 1 3.76000000000001
+SAMPLE act2_sealed_granary ["knight"] before [0, 0, 0, 0, 0, 0] ticks 882
+CONTACT knight royal_deserter_shield actual 76.5 drawn 59.2
+STRIKE royal_deserter_shield 58.0 12.0 1 34.2
+CONTACT royal_deserter_shield knight actual 75.4 drawn 59.2
+ENEMY royal_deserter_shield knight -58.0 -12.0 1 10.4
+BURST act2_sealed_granary_after_6_royal_deserter_shield_knight 1 (605.2717, 438.9289)
+MOTION 1 1 0 2.112 2.795 royal_deserter_shield
+MOTION 1 1 0 3.703 1.591 royal_deserter_shield
+MOTION 1 1 0 3.272 0.707 royal_deserter_shield
+MOTION 1 1 0 2.777 0.755 royal_deserter_shield
+MOTION 1 1 0 2.092 0.685 royal_deserter_shield
+MOTION 1 1 0 1.576 0.516 royal_deserter_shield
+MOTION 1 1 0 1.187 0.389 royal_deserter_shield
+MOTION 1 1 0 0.894 0.293 royal_deserter_shield
+MOTION 1 1 0 0.674 0.221 royal_deserter_shield
+MOTION 1 1 0 0.507 0.166 royal_deserter_shield
+MOTION 1 1 0 0.382 0.125 royal_deserter_shield
+MOTION 1 1 0 0.289 0.093 royal_deserter_shield
+MOTION 1 1 0 0.239 0.049 royal_deserter_shield
+MOTION 1 1 0 0.209 0.03 royal_deserter_shield
+MOTION 1 1 0 0.174 0.035 royal_deserter_shield
+MOTION 1 1 0 0.128 0.047 royal_deserter_shield
+MOTION 1 1 0 0.077 0.051 royal_deserter_shield
+MOTION 1 1 0 0.036 0.041 royal_deserter_shield
+MOTION 1 1 0 0.012 0.024 royal_deserter_shield
+CONTACT knight royal_deserter_shield actual 75.4 drawn 76.3
+STRIKE royal_deserter_shield 75.4 12.0 1 34.2
+CONTACT royal_deserter_shield knight actual 75.4 drawn 59.2
+ENEMY royal_deserter_shield knight -58.0 -12.0 1 10.4
+MOTION 1 1 0 2.015 2.015 royal_deserter_shield
+MOTION 1 1 0 3.533 1.518 royal_deserter_shield
+MOTION 1 1 0 2.924 0.609 royal_deserter_shield
+MOTION 1 1 0 2.202 0.721 royal_deserter_shield
+MOTION 1 1 0 1.659 0.543 royal_deserter_shield
+MOTION 1 1 0 1.25 0.409 royal_deserter_shield
+MOTION 1 1 0 0.941 0.308 royal_deserter_shield
+MOTION 1 1 0 0.709 0.232 royal_deserter_shield
+MOTION 1 1 0 0.598 0.111 royal_deserter_shield
+MOTION 1 1 0 0.555 0.043 royal_deserter_shield
+MOTION 1 1 0 0.472 0.084 royal_deserter_shield
+MOTION 1 1 0 0.322 0.15 royal_deserter_shield
+MOTION 1 1 0 0.161 0.161 royal_deserter_shield
+MOTION 1 1 0 0.049 0.112 royal_deserter_shield
+MOTION 1 1 0 0.007 0.042 royal_deserter_shield
+MOTION 1 1 0 0.0 0.007 royal_deserter_shield
+MOTION 1 1 0 0.0 0.0 royal_deserter_shield
+MOTION 1 1 0 0.0 0.0 royal_deserter_shield
+MOTION 1 1 0 0.0 0.0 royal_deserter_shield
+CONTACT knight royal_deserter_shield actual 75.4 drawn 76.3
+STRIKE royal_deserter_shield 75.4 12.0 1 34.2
+CONTACT knight royal_deserter_shield actual 74.8 drawn 62.3
+STRIKE royal_deserter_shield 61.1 12.0 1 20.4
+CONTACT road_field_medic knight actual 69.4 drawn 55.4
+ENEMY road_field_medic knight -52.0 19.0 1 4.80000000000001
+BURST act2_sealed_granary_after_6_road_field_medic_knight 1 (632.3159, 445.5)
+MOTION 1 1 0 1.98 1.977 road_field_medic
+MOTION 1 1 0 3.471 1.491 road_field_medic
+MOTION 1 1 0 4.593 1.122 road_field_medic
+MOTION 1 1 0 5.437 0.844 road_field_medic
+MOTION 1 1 0 6.072 0.635 road_field_medic
+MOTION 1 1 0 6.549 0.477 road_field_medic
+MOTION 1 1 0 6.907 0.358 road_field_medic
+MOTION 1 1 0 7.133 0.226 road_field_medic
+MOTION 1 1 0 6.867 0.267 road_field_medic
+MOTION 1 1 0 5.129 1.739 road_field_medic
+MOTION 1 1 0 3.819 1.311 road_field_medic
+MOTION 1 1 0 2.84 0.981 road_field_medic
+MOTION 1 1 0 2.304 0.541 road_field_medic
+MOTION 1 1 0 1.956 0.358 road_field_medic
+MOTION 1 1 0 1.557 0.414 road_field_medic
+MOTION 1 1 0 1.062 0.522 road_field_medic
+MOTION 1 1 0 0.583 0.538 road_field_medic
+MOTION 1 1 0 0.337 0.418 road_field_medic
+MOTION 1 1 0 0.36 0.232 road_field_medic
+CONTACT knight road_field_medic actual 69.4 drawn 84.0
+STRIKE road_field_medic 31.2 -78.0 1 34.2
+CONTACT knight road_field_medic actual 69.4 drawn 59.8
+STRIKE road_field_medic 59.7 3.5 1 15.0
+CONTACT knight road_deserter_crossbow actual 76.8 drawn 50.4
+STRIKE road_deserter_crossbow 49.0 12.0 1 34.2
+CONTACT knight road_deserter_crossbow actual 75.6 drawn 50.4
+STRIKE road_deserter_crossbow 49.0 12.0 1 34.2
+CONTACT knight road_deserter_crossbow actual 75.6 drawn 50.4
+STRIKE road_deserter_crossbow 49.0 12.0 1 3.76000000000001
+SAMPLE act2_sealed_granary ["knight"] after [0, 0, 0, 0, 0, 0] ticks 882
+EDGE act2_sealed_granary [0, 0] [0, 0] [588, 588]
+LINES act2_sealed_granary [1776, 1778] [332, 320] [0, 0]
+SPACE act2_sealed_granary [8, 8] [389, 390]
+ROOM act2_sealed_granary [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]
+CAPTION [0, 0] of [2095, 2095]
+V31 OK 4 pairs 2287 ticks

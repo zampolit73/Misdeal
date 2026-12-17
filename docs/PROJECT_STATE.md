@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act II · V31 QA only · 2026-12-17** [Melee recovery](qa/arena_scale_pass/v31/README.md) Both grain roads preserve all recorded melee contacts. At 60 Hz the maximum post-hit step fell from 8.58 to 7.13 px. Redirect coverage is forced only.
+
 **Act II · V30 QA only · 2026-12-17** [Enemy melee](qa/arena_scale_pass/v30/README.md) Grain road previews keep living sprites in frame, reducing clipped actor ticks from 323 to zero at 60 Hz. All 32 enemy melee and 46 Knight contacts retained.
 
 **Act II · V29 QA only · 2026-12-17** [Knight reach](qa/arena_scale_pass/v29/README.md) Reviewed the six remaining Knight strikes on the two grain roads. Linux 54 and Windows 18 headless pairs matched V28.

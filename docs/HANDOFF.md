@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Act II · V31 QA only · 2026-12-17** [Melee recovery](qa/arena_scale_pass/v31/README.md) F6 res://scenes/dev/act2_recovery_v31.tscn. Inspect granary shield recovery and seek natural target changes with other seeds. Keep campaign unchanged pending review.
+
 **Act II · V30 QA only · 2026-12-17** [Enemy melee](qa/arena_scale_pass/v30/README.md) F6 res://scenes/dev/act2_lunge_v30.tscn. Review solo Knight at the granary and the cleaver against Ranger on the road. Next inspect full-speed recovery during simultaneous attacks and lower-edge target switches. Campaign unchanged.
 
 **Act II · V29 QA only · 2026-12-17** [Knight reach](qa/arena_scale_pass/v29/README.md) F6 res://scenes/dev/act2_reach_v29.tscn. All 46 Knight damage events per rate now have silhouette contact versus 40 in V28. The native granary second shield hit now shows sword against helmet. No allied overlap, leader overdraw or Knight caption drift in these cases. Next review enemy attacks, especially the cleaver against the Ranger at 93.9 projected pixels versus 74.6 logical at 60 Hz. Campaign unchanged.
