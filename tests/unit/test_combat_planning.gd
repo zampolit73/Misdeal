@@ -232,3 +232,52 @@ func test_hp_predicate_is_latched_at_entry_without_cascading_the_trigger_event()
 	await get_tree().process_frame
 	policy.tick(0.01)
 	assert_eq(policy.index,2,"HP was already satisfied when the second stage began")
+
+func test_defender_and_spearman_share_contact_without_losing_target() -> void:
+	for hz in [30, 60, 120]:
+		for reverse in [false, true]:
+			var hero := spawn(0, Vector2(310, 324))
+			var spear: BattleUnit = UNIT.instantiate()
+			spear.configure(preload("res://resources/units/road_spearman.tres"), 1, Vector2(866, 398))
+			arena.add_child(spear)
+			spear.set_process(false)
+			spear.combat_started = true
+			hero.attack_cooldown = 0.22
+			var policy := executor(hero, [order("defense")])
+			var acquired := false
+			var dropped := false
+			var radius := 0.0
+			var dt: float = 1.0 / hz
+			for frame in range(10 * hz):
+				if reverse: spear._process(dt)
+				hero._process(dt)
+				if not reverse: spear._process(dt)
+				radius = maxf(radius, hero.global_position.distance_to(policy.anchor))
+				if hero.target == spear: acquired = true
+				elif acquired: dropped = true
+				if spear.hp < spear.max_hp: break
+			var context := "%d Hz, enemy first = %s" % [hz, reverse]
+			assert_true(acquired and not dropped, context)
+			assert_lt(spear.hp, spear.max_hp, context)
+			assert_lt(hero.hp, hero.max_hp, context)
+			assert_lte(radius, EXEC.HOLD_RADIUS + 0.001, context)
+			assert_almost_eq(hero.position.distance_to(spear.position), 77.0, 0.001, context)
+			policy.disconnect_unit()
+			policies.erase(policy)
+			hero.free()
+			spear.free()
+
+func test_defense_does_not_extend_reach_or_disable_retreat() -> void:
+	var hero := spawn(0)
+	var enemy := spawn(1, Vector2(78, 0))
+	enemy.body_radius = 21.0
+	enemy.minimum_range = 55.0
+	executor(hero, [order("defense")])
+	hero.attack_cooldown = 0.0
+	hero._process(1.0 / 30.0)
+	assert_eq(enemy.hp, enemy.max_hp, "The approach step cannot deal damage outside reach")
+	assert_almost_eq(hero.position.x, 1.0, 0.001)
+	enemy.combat_started = true
+	enemy.position = Vector2(77, 0)
+	enemy._process(1.0 / 60.0)
+	assert_gt(enemy.position.x, 77.0, "Inside the minimum range the enemy still retreats")

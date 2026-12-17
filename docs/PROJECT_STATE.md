@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.52 · 2026-12-17** [Defense at Water Gate](qa/travel_road_v5/defense_contact.md). The defending Knight now holds contact at 77 px and clears Water Gate at 30, 60 and 120 Hz from the 2.51 save.
+
 **Travel 2.51 · 2026-12-17** [Rematch victory](qa/travel_road_v5/rematch_victory.md). A real paid victory granted 9 gold once across a blocked save and restart. Later defeat closed the same archive record with no second deal.
 
 **Travel 2.50 · 2026-12-17** [Last Deal on resume](qa/travel_road_v5/last_deal_resume.md). Both payment types and refusal survived interrupted writes and restart. Paid rematches ended in real defeats without repeat charges or duplicate records.

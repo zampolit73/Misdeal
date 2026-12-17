@@ -842,6 +842,14 @@ func _process(delta: float) -> void:
 		var desired_max_range := attack_range + target.body_radius
 		var desired_min_range := minimum_range + target.body_radius
 
+		# A defender can touch a retreating enemy exactly at its minimum
+		# range. Both sides must agree on contact despite Vector2 rounding.
+		var shared_edge := _holds_at_retreat_edge(target)
+		if shared_edge and is_equal_approx(distance, desired_max_range):
+			distance = desired_max_range
+		elif minimum_range > 0.0 and target._holds_at_retreat_edge(self) and is_equal_approx(distance, desired_min_range):
+			distance = desired_min_range
+
 		if minimum_range > 0.0 and distance < desired_min_range:
 			var retreat_direction := target.global_position.direction_to(global_position)
 
@@ -855,7 +863,11 @@ func _process(delta: float) -> void:
 					pilot_candidate = target
 		elif distance > desired_max_range:
 			var direction := global_position.direction_to(target.global_position)
-			velocity += direction * movement_speed
+			# Stop at contact instead of forcing another retreat every tick.
+			var approach_speed := movement_speed
+			if shared_edge and delta > 0.0:
+				approach_speed = minf(movement_speed, (distance - desired_max_range) / delta)
+			velocity += direction * approach_speed
 		else:
 			attack_cooldown -= delta
 			if attack_cooldown <= 0.0:
@@ -1510,6 +1522,12 @@ func heal(amount: float) -> void:
 func _show_heal_number(amount: float) -> void:
 	var message := "+<1" if amount < 0.5 else "+%d" % int(round(amount))
 	_show_float_readout(message, Color(0.52, 1.0, 0.68, 1.0), 14, 28.0, 0.42)
+
+
+func _holds_at_retreat_edge(opponent: BattleUnit) -> bool:
+	return plan_executor != null and tactical_order == TACTICAL_ORDER_FORMATION \
+		and opponent.minimum_range > 0.0 \
+		and is_equal_approx(attack_range + opponent.body_radius, opponent.minimum_range + body_radius)
 
 
 func _can_move_in_direction(direction: Vector2, delta: float) -> bool:

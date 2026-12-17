@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.52 · 2026-12-17** [Defense at Water Gate](docs/qa/travel_road_v5/defense_contact.md). Fixed a loop where the defending Knight repeatedly lost a spearman at the edge of melee reach without landing a hit.
+
 **Travel 2.51 · 2026-12-17** [Rematch victory](docs/qa/travel_road_v5/rematch_victory.md). Later Act II combat cards now warn when the Last Deal is spent and a defeat will end the run.
 
 **Travel 2.50 · 2026-12-17** [Last Deal on resume](docs/qa/travel_road_v5/last_deal_resume.md). Main distinguishes a pending Last Deal from a paid rematch. The restored combat card shows the relic or maximum HP already paid.
