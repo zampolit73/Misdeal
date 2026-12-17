@@ -143,6 +143,7 @@ func compare(key: String, party: Array) -> void:
 		for i in stats.size():
 			group_counts[key][i][index] += stats[i]
 		print("SAMPLE ",key," ",party," ",version," ",stats," ticks ",count)
+		await finish_capture()
 		b.queue_free()
 		await process_frame
 		await process_frame
@@ -179,3 +180,6 @@ func run() -> void:
 	OS.delay_msec(180)
 	print("V17 OK ",pairs," pairs ",ticks," ticks")
 	quit()
+
+func finish_capture() -> void:
+	pass
