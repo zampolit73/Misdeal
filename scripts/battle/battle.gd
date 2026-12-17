@@ -745,6 +745,25 @@ func _project_spawn_on_floor(source_position: Vector2, team: int = -1) -> Vector
 	)
 
 
+# Round a live countdown up so a still available objective never reads zero.
+func _objective_seconds(left: float) -> String:
+	var tenths := maxi(1, ceili(left * 10.0 - 0.00001)) if left > 0.0 else 0
+	return ("%.1f" % (tenths / 10.0)).replace(".", ",")
+
+
+# Small floor-level cues use existing timers and actual linked actors.
+# No extra status text, hit feedback or simulation state.
+func _support_ellipse(rx: float, ry: float, fraction: float) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	if fraction <= 0.0:
+		return points
+	var steps := maxi(2, ceili(48.0 * fraction))
+	for i in range(steps + 1):
+		var angle := -PI / 2.0 + TAU * fraction * float(i) / float(steps)
+		points.append(Vector2(cos(angle) * rx, sin(angle) * ry))
+	return points
+
+
 func _get_combat_bounds() -> Rect2:
 	if encounter != null:
 		match encounter.encounter_id:

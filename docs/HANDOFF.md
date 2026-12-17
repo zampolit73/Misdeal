@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.40 · 2026-12-17** [Trap and book cues](qa/travel_road_v5/intercept_clock.md). Both VI fights restored Three Stone Knocks / River Healer. Next check the second-wave medic, orders across intermission and healer payments with the 28 and 46 gold profiles. Preserve the book for the later toll event.
+
 **Travel 2.39 · 2026-12-17** [Market and road crew](qa/travel_road_v5/market_crew.md). Five branches restored Snare on Trail and False Receipt. Next follow VI with and without Shieldbond. Check formation cover, trap timing and toll book recovery on restart. Keep the crew path for the bridge.
 
 **Travel 2.38 · 2026-12-17** [Crossing replies](qa/travel_road_v5/crossing_replies.md). Verified all Smokehouse outcomes and Two Uniforms across IV to V. Next follow Marked Contractor and Salt for Flour. Check tool purchase, supplies, inventory limits and the actual campaign prices with mill_repaired. Keep review-only favors separate.

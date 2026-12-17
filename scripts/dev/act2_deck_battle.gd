@@ -250,7 +250,7 @@ func _setup_role_notice() -> void:
 	role_notice.add_theme_constant_override("shadow_offset_y", 2)
 	add_child(role_notice)
 	if TRAPPER in paths:
-		role_notice.text = "СИЛОК · обойдите отмеченную зону; 1,2 с до готовности."
+		role_notice.text = "СИЛОК · обойдите круг. Замедление на 1,8 с."
 		_create_trap_marker()
 	elif CLEAVER in paths:
 		role_notice.text = "РУБАКА · сильный одиночный удар; держите его у рыцаря."
@@ -315,6 +315,8 @@ func _update_trap(delta: float) -> void:
 		snare_left -= delta
 		if snare_left <= 0.0 or not snared.alive:
 			_restore_snare()
+		else:
+			_update_snare_notice()
 	if road_support_visuals:
 		_update_snare_ring()
 	if trap_consumed:
@@ -324,6 +326,7 @@ func _update_trap(delta: float) -> void:
 		_trap_progress.points = _support_ellipse(TRAP_HALF_WIDTH, TRAP_HALF_HEIGHT, clampf(combat_elapsed / TRAP_ARM_TIME, 0.0, 1.0))
 		_trap_progress.default_color = Color("e8a16b") if trap_armed else Color("f2c68c")
 	if not trap_armed:
+		role_notice.text = "СИЛОК · взведётся через %s с" % _objective_seconds(TRAP_ARM_TIME - combat_elapsed)
 		return
 	trap_marker.color = Color(0.81, 0.29, 0.12, 0.21)
 	role_notice.text = "СИЛОК ГОТОВ · замедляет первого героя в зоне."
@@ -340,11 +343,15 @@ func _update_trap(delta: float) -> void:
 		actor.wave_move_speed_multiplier = snared_factor * TRAP_SLOW
 		snare_left = TRAP_DURATION
 		trap_marker.hide()
-		role_notice.text = "СИЛОК СРАБОТАЛ · %s замедлен." % actor.display_name
+		_update_snare_notice()
 		actor._show_status_text("СИЛОК", Color("e4b17a"))
 		if road_support_visuals:
 			_update_snare_ring()
 		break
+
+func _update_snare_notice() -> void:
+	role_notice.text = "СИЛОК · %s · скорость −%d%% · ещё %s с" % [
+		snared.display_name, roundi(100.0 * (1.0 - TRAP_SLOW)), _objective_seconds(snare_left)]
 
 func _restore_snare() -> void:
 	if is_instance_valid(_snare_ring):
@@ -409,18 +416,6 @@ func _restore_banner_actor(actor) -> void:
 func _clear_banner() -> void:
 	for actor in banner_intervals.keys():
 		_restore_banner_actor(actor)
-
-# Small floor-level cues use existing timers and actual linked actors.
-# No extra status text, hit feedback or simulation state.
-func _support_ellipse(rx: float, ry: float, fraction: float) -> PackedVector2Array:
-	var points := PackedVector2Array()
-	if fraction <= 0.0:
-		return points
-	var steps := maxi(2, ceili(48.0 * fraction))
-	for i in range(steps + 1):
-		var angle := -PI / 2.0 + TAU * fraction * float(i) / float(steps)
-		points.append(Vector2(cos(angle) * rx, sin(angle) * ry))
-	return points
 
 func _update_snare_ring() -> void:
 	if not is_instance_valid(snared) or not snared.alive or snare_left <= 0.0:

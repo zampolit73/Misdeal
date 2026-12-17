@@ -1,6 +1,6 @@
 extends SceneTree
 ## Full deck, real event options, and controlled #29 battle-result boundary fixtures.
-const PLAYER := preload("res://scripts/dev/act2_travel_batch2_player.gd")
+var player_script: GDScript
 const FILM := preload("res://scripts/travel/act2_batch6_motion.gd")
 const RED_BATTLE := "res://scripts/dev/act2_red_sails_battle.gd"
 const DECK := "res://scenes/dev/act2_southern_road_deck.tscn"
@@ -79,7 +79,16 @@ func _receipt(host: Control, recovered: bool) -> bool:
 	var battle: Control=host.battle
 	if not _check(is_instance_valid(battle) and battle.get_script().resource_path==RED_BATTLE and is_instance_valid(battle.toll_leader),"native receipt objective present"):
 		return false
+	var ring: Line2D = battle.book_ring
+	_check(ring.visible and ring.get_parent() == battle.toll_leader and battle.toll_leader.display_name == "Главарь с книгой", "marked leader during deployment")
+	var full := ring.points.size()
+	battle.combat_elapsed = 4.5
+	battle._update_book_ring()
+	_check(ring.visible and ring.points.size() < full and ring.points.size() > 2, "book ring follows the combat clock")
 	battle.combat_elapsed=8.99 if recovered else 9.0
+	battle._update_book_ring()
+	_check(ring.visible == recovered and not battle.book_recovered, "deadline hides the cue without granting the book")
+	_check(battle._objective_seconds(0.01) == "0,1" and battle._objective_seconds(0.0) == "0,0", "no premature zero")
 	var gold: int=host.state.gold
 	for actor in battle.units:
 		if actor.team==1:
@@ -87,6 +96,7 @@ func _receipt(host: Control, recovered: bool) -> bool:
 			actor._die()
 	if not _check(battle.battle_finished and host.state.last_battle_won and battle.book_recovered==recovered,"actual objective death signal respects time boundary"):
 		return false
+	_check(not ring.visible, "marker cleared on finish")
 	battle.continue_button.pressed.emit()
 	await process_frame
 	await process_frame
@@ -117,7 +127,7 @@ func _case(host: Control, profile: Dictionary, choice: String, count: int) -> vo
 	if not _check(host.choose_event(choice) and host.phase=="travel","committed branch opens film "+profile.id+"/"+choice):
 		return
 	var movie: Control=host.screen.get_child(0)
-	if not _check(movie.get_script()==PLAYER and is_instance_valid(movie.stage) and movie.stage.get_script()==FILM,"exact city film via common player"):
+	if not _check(movie.get_script()==player_script and is_instance_valid(movie.stage) and movie.stage.get_script()==FILM,"exact city film via common player"):
 		return
 	var stage: Node2D=movie.stage
 	_check(stage.available and stage.event_id==profile.id and stage.action==choice and stage.roles==host.state.party_roles,"exact outcome and real roster")
@@ -134,7 +144,7 @@ func _case(host: Control, profile: Dictionary, choice: String, count: int) -> vo
 	var after:=_snapshot(host)
 	_check(not host.choose_event(choice) and _snapshot(host)==after,"cannot repeat resolve during film")
 	_check(movie.caption==host.last_message and movie.text.text.contains(profile.title),"actual caption and title")
-	movie._process(PLAYER.FILM.IN_END)
+	movie._process(player_script.FILM.IN_END)
 	_check(movie.text.text==host.last_message and _snapshot(host)==after,"result revealed, no mutation")
 	stage.seek(4.0)
 	_check(stage.layer_nodes.purse.visible==(choice in ["rent","ransom","pay"]),"purse only on payment")
@@ -154,7 +164,7 @@ func _case(host: Control, profile: Dictionary, choice: String, count: int) -> vo
 	var emitted:=[0]
 	movie.finished.connect(func(): emitted[0]+=1)
 	if count==2:
-		movie._process(PLAYER.FILM.FILM_END)
+		movie._process(player_script.FILM.FILM_END)
 	else:
 		movie.find_child("Continue",true,false).pressed.emit()
 	movie._finish()
@@ -165,6 +175,7 @@ func _case(host: Control, profile: Dictionary, choice: String, count: int) -> vo
 	_check(host.route.offered.size()==2 and host.route.offered==host.route.deal(),"stable offers")
 
 func _run() -> void:
+	player_script = load("res://scripts/dev/act2_travel_batch2_player.gd")
 	var host: Control=(load(DECK) as PackedScene).instantiate()
 	root.add_child(host)
 	var cases:=0
@@ -197,7 +208,7 @@ func _run() -> void:
 		_blocked(host,"book","actual book lost blocks option")
 		_check(host.choose_event("pass") and host.phase=="travel","pass still available after objective loss")
 		await _finish_movie(host)
-	var rejected:=PLAYER.new()
+	var rejected: Control = player_script.new()
 	_check(not rejected.prepare(YARD,["knight"],"invalid","",FILM) and rejected.stage==null,"unsupported film safely refuses")
 	rejected.free()
 	_check(_fixture(host,1) and _offer(host,YARD),"committed fallback fixture")
@@ -207,5 +218,9 @@ func _run() -> void:
 	host._continue_after(YARD,message,"invalid")
 	_check(host.phase=="offer" and _snapshot(host)==committed,"fallback cannot replay resolver")
 	host.free()
+	await process_frame
+	await root.get_node("SoundDirector").release_for_exit()
+	OS.delay_msec(160)
+	await process_frame
 	print("TRAVEL II city deck: %d/%d checks; %d failures; %d cases" % [checks-failures,checks,failures,cases])
 	quit(0 if failures==0 else 1)

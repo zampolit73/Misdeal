@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.40 · 2026-12-17** [Trap and book cues](docs/qa/travel_road_v5/intercept_clock.md). Mark the book carrier with a countdown ring and show who is caught in the snare, how much they slow down and when it wears off.
+
 **Travel 2.39 · 2026-12-17** [Market and road crew](docs/qa/travel_road_v5/market_crew.md). Name Shieldbond before purchase, warn when the party cannot use its cover and explain how the contractor helps repair the bridge.
 
 **Travel 2.38 · 2026-12-17** [Crossing replies](docs/qa/travel_road_v5/crossing_replies.md). The Wizard reacts to the Smokehouse decision or a Two Uniforms victory at the crossing. New Smokehouse captions and journal entries describe what happened.

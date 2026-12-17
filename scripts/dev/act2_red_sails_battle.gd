@@ -11,6 +11,7 @@ const MARKET_SHADER := preload("res://shaders/closing_market_pilot.gdshader")
 var toll_leader: BattleUnit
 var book_recovered := false
 var objective_caption: Label
+var book_ring: Line2D
 var market_screen: Sprite2D
 var market_motion_preview := false
 var market_motion_elapsed := 0.0
@@ -41,11 +42,21 @@ func _ready() -> void:
 	for actor in units:
 		if actor.team == 1:
 			toll_leader = actor
+	if is_instance_valid(toll_leader):
+		book_ring = Line2D.new()
+		book_ring.name = "BookInterceptTime"
+		book_ring.width = 2.5
+		book_ring.default_color = Color("e4b17a")
+		book_ring.z_index = 93
+		book_ring.z_as_relative = false
+		book_ring.position = Vector2(0, BattleUnit.FLOOR_CONTACT_Y)
+		toll_leader.add_child(book_ring)
+		_update_book_ring()
 	objective_caption = Label.new()
 	objective_caption.add_theme_color_override("font_color", Color("f2d6a6"))
 	objective_caption.add_theme_color_override("font_shadow_color", Color("17100c"))
 	objective_caption.add_theme_constant_override("shadow_offset_y", 2)
-	objective_caption.text = "КНИГА ПОБОРОВ · перехватите главаря за 9 сек."
+	objective_caption.text = "КНИГА ПОБОРОВ · главарь отмечен кольцом · 9 с"
 	objective_caption.position = Vector2(25, 130)
 	objective_caption.z_index = 15
 	add_child(objective_caption)
@@ -116,19 +127,32 @@ func _process(delta: float) -> void:
 	_advance_market_motion(delta)
 	if not is_instance_valid(objective_caption) or not combat_started or battle_finished:
 		return
+	_update_book_ring()
 	if book_recovered:
 		objective_caption.text = "КНИГА У ОТРЯДА · завершите бой"
 	elif combat_elapsed >= BOOK_LIMIT:
 		objective_caption.text = "КНИГА УШЛА НА ПАРОМ · бой продолжается"
 	else:
-		objective_caption.text = "ПЕРЕХВАТИТЕ ГЛАВАРЯ · %.1f сек." % (BOOK_LIMIT - combat_elapsed)
+		objective_caption.text = "ПЕРЕХВАТИТЕ ГЛАВАРЯ · %s с" % _objective_seconds(BOOK_LIMIT - combat_elapsed)
+
+func _update_book_ring() -> void:
+	if not is_instance_valid(book_ring):
+		return
+	var left := BOOK_LIMIT - combat_elapsed
+	book_ring.visible = not battle_finished and not book_recovered and toll_leader.alive and left > 0.0
+	if book_ring.visible:
+		book_ring.points = _support_ellipse(maxf(25.0, toll_leader.body_radius + 7.0), 10.0, left / BOOK_LIMIT)
 
 func _on_unit_died(dead_unit: BattleUnit) -> void:
+	if dead_unit == toll_leader and is_instance_valid(book_ring):
+		book_ring.hide()
 	if not battle_finished and dead_unit == toll_leader and combat_elapsed < BOOK_LIMIT:
 		book_recovered = true
 	super._on_unit_died(dead_unit)
 
 func _finish_battle(player_won: bool) -> void:
+	if is_instance_valid(book_ring):
+		book_ring.hide()
 	if is_instance_valid(objective_caption):
 		objective_caption.hide()
 	super._finish_battle(player_won)

@@ -123,6 +123,8 @@ func _fight(host: Control, state: Node, id: String) -> void:
 	var strike_victims := {}
 	var splash_peak := [0]
 	var trap_fixture := false
+	var arming_seen := false
+	var ready_seen := false
 	var hero: BattleUnit
 	var banner_ally: BattleUnit
 	var original_interval := 0.0
@@ -140,6 +142,12 @@ func _fight(host: Control, state: Node, id: String) -> void:
 		if b.wave_intermission:
 			b.fight_button.pressed.emit()
 		if role == "road_trapper" and b.combat_live:
+			if not arming_seen and b.combat_elapsed >= 0.5:
+				arming_seen = true
+				_check(not b.trap_armed and b.role_notice.text.contains("взведётся"), "arming countdown before 1.2s")
+			if not ready_seen and b.combat_elapsed >= ROLES.TRAP_ARM_TIME:
+				ready_seen = true
+				_check(b.trap_armed and b.combat_elapsed < ROLES.TRAP_ARM_TIME + 0.1, "armed on time")
 			if b.trap_hits == 0 and b.combat_elapsed >= 2.2 and not trap_fixture:
 				for unit: BattleUnit in b.units:
 					if unit.alive and unit.team == 0:
@@ -149,6 +157,7 @@ func _fight(host: Control, state: Node, id: String) -> void:
 			if is_instance_valid(b.snared) and not snare_seen:
 				hero = b.snared
 				snare_seen = true
+				_check(b.role_notice.text.contains(hero.display_name) and b.role_notice.text.contains("−45%") and b.role_notice.text.contains("1,8"), "named snare impact and duration")
 				_check(is_equal_approx(hero.wave_move_speed_multiplier, b.snared_factor * ROLES.TRAP_SLOW), "native single-target slow")
 		if role == "road_banner" and not banner_seen and b.banner_intervals.has(banner_ally):
 			banner_seen = true
@@ -175,6 +184,7 @@ func _fight(host: Control, state: Node, id: String) -> void:
 		await process_frame
 	_check(b.battle_finished, "actual native combat resolves")
 	if role == "road_trapper":
+		_check(arming_seen and ready_seen, "both trap stages observed")
 		_check(snare_seen and b.trap_hits == 1 and b.snared == null and not b.trap_marker.visible, "one trap; expires and cleans up")
 		if is_instance_valid(hero):
 			_check(is_equal_approx(hero.wave_move_speed_multiplier, b.snared_factor), "original movement restored")
