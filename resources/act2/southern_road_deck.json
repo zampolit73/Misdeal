@@ -317,6 +317,7 @@
         "id": "meal",
         "choice_art": "res://assets/pixel/events/act2/choices/act2_fisher_smokehouse/meal.webp",
         "choice_preview": "Купить копчёную рыбу для отряда.",
+        "result_copy": "Отряд подкрепился копчёной рыбой",
         "label": "Купить припасы",
         "heal": 14,
         "gold": -5
@@ -325,6 +326,7 @@
         "id": "boat",
         "choice_art": "res://assets/pixel/events/act2/choices/act2_fisher_smokehouse/boat.webp",
         "choice_preview": "Договориться с рыбаком о лодке на переправе.",
+        "result_copy": "Рыбак перевёз отряд на лодке",
         "label": "Нанять лодку",
         "gold": -9,
         "flags": [
@@ -335,6 +337,7 @@
         "id": "pass",
         "choice_art": "res://assets/pixel/events/act2/choices/act2_fisher_smokehouse/pass.webp",
         "choice_preview": "Оставить припасы и лодку рыбаку и идти по берегу.",
+        "result_copy": "Отряд пошёл вдоль берега",
         "label": "Пройти мимо"
       }
     ]

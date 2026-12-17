@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.38 · 2026-12-17** [Crossing replies](qa/travel_road_v5/crossing_replies.md). Verified all Smokehouse outcomes and Two Uniforms across IV to V. Next follow Marked Contractor and Salt for Flour. Check tool purchase, supplies, inventory limits and the actual campaign prices with mill_repaired. Keep review-only favors separate.
+
 **Travel 2.37 · 2026-12-17** [Third offer and healing previews](qa/travel_road_v5/road_healing.md). All three branches resumed at Two Uniforms / Fisher Smokehouse. Next follow offer IV through the chapter transition. Check the meal at different missing HP and preserve village rations and the optional carter flag.
 
 **Travel 2.36 · 2026-12-17** [Southern Road battle results](qa/travel_road_v5/road_battle.md). Verified Night Collectors from deployment through interrupted combat and victory reload. Next follow Mill Channel / Borrowed Bed from the restored third offer, including the prior village rations outcome and any event-to-travel transition.

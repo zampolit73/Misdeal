@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.38 · 2026-12-17** [Crossing replies](docs/qa/travel_road_v5/crossing_replies.md). The Wizard reacts to the Smokehouse decision or a Two Uniforms victory at the crossing. New Smokehouse captions and journal entries describe what happened.
+
 **Travel 2.37 · 2026-12-17** [Third offer and healing previews](docs/qa/travel_road_v5/road_healing.md). Show actual party recovery on Southern Road healing cards, with a per-hero breakdown in inspection and a full-health notice.
 
 **Travel 2.36 · 2026-12-17** [Southern Road battle results](docs/qa/travel_road_v5/road_battle.md). Keep the Act II reward visible after a successful save retry, separate error text from the battle title and protect Last Deal choices during failed saves.

@@ -51,6 +51,17 @@ const CHAPTER_WIZARD_LINES := {
 	9: "«С ярмарки уходят семьи. Гарт держит обоз и возчиков у заставы. Ставки растут.»",
 	13: "«Гарт хочет гарантий для деревень. Ты требуешь отпустить людей. Последняя карта.»",
 }
+# Only the committed fourth card can color the crossing introduction.
+const CROSSING_REPLIES := {
+	"act2_fisher_smokehouse": {
+		"meal": "«Сыт? Гарт на переправе берёт свою долю с каждой сети.»",
+		"boat": "«Ты заплатил рыбаку за лодку. А рыбак платит Гарту за переправу.»",
+		"pass": "«Сберёг монеты? На переправе Гарта их как раз сосчитают.»",
+	},
+	"act2_two_uniforms": {
+		"victory": "«С двумя справился. А сколько их у Гарта на переправе?»",
+	},
+}
 const CHOICE_REQUIREMENTS := {
 	"repair_iron": "Требуется железо кузнеца",
 	"wheel": "Требуется колесо со старого тракта",
@@ -397,6 +408,10 @@ func _show_offers() -> void:
 	var slot := route.history.size() + 1
 	var chapter_line := CHAPTER_WIZARD_LINES.has(slot)
 	var excerpt: String = CHAPTER_WIZARD_LINES.get(slot, last_message)
+	if slot == 5:
+		var prior_id: String = route.history.back().id
+		var replies: Dictionary = CROSSING_REPLIES.get(prior_id, {})
+		excerpt = replies.get(state.get_event_outcome(prior_id), excerpt)
 	_mount_offer_table(slot, excerpt, chapter_line)
 	var first: Button
 	var moving: Array[Button] = []

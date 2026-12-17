@@ -96,6 +96,10 @@ func _run() -> void:
 		_check(deck.phase == "travel" and deck.route.facts.has("guide") and state.gold == 5,
 			"mouse confirms the paid choice at its live price")
 	deck.free()
+	await process_frame
+	await root.get_node("SoundDirector").release_for_exit()
+	OS.delay_msec(160)
+	await process_frame
 	print("ACT II event choice cards: %d events, %d choices, %d/%d checks" % [events, choices, checks - failures, checks])
 	quit(1 if failures > 0 or events == 0 else 0)
 

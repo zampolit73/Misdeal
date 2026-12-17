@@ -34,6 +34,47 @@ func _snapshot(host: Control) -> Dictionary:
 		"cards_resolved": host.state.cards_resolved
 	}
 
+func _check_crossing(host: Control) -> void:
+	var replies := {}
+	for choice in ["meal", "boat", "pass", "victory", "other"]:
+		host._show_start()
+		_check(host.start_review(2, 713), "crossing fixture")
+		var route: RefCounted = host.route
+		for prior in [["act2_silent_millstone", "restore"], ["act2_night_collectors", "victory"], ["act2_borrowed_bed", "help"]]:
+			_check(_offer(host, prior[0]), "prior choice " + prior[0])
+			if prior[1] == "victory":
+				route.resolve_fight(host.state, true, true)
+			else:
+				route.resolve_event(host.state, prior[1])
+			host._show_offers()
+		var card := "act2_fisher_smokehouse"
+		if choice == "victory":
+			card = "act2_two_uniforms"
+		elif choice == "other":
+			card = "act2_mill_channel"
+		_check(_offer(host, card), "fourth choice " + card)
+		var result: String
+		if card == "act2_fisher_smokehouse":
+			result = route.resolve_event(host.state, choice)
+			_check(not result.begins_with({"meal":"Купить", "boat":"Нанять", "pass":"Пройти"}[choice]), "record the completed outcome " + choice)
+		else:
+			result = route.resolve_fight(host.state, true, false)
+		host.last_message = result
+		host._show_offers()
+		await process_frame
+		var line: Label = host.table_view.get_node("WizardLine")
+		_check(route.history.size()==4 and route.facts.has("carter_helped") and route.facts.has("village_rations"), "preserve prior outcomes")
+		_check(line.tooltip_text.contains(result) and line.get_line_count() <= line.max_lines_visible, "visible chapter line and result tooltip " + choice)
+		_check(line.text.contains("Гарт") and line.text.contains("переправ"), "retain chapter context")
+		if choice == "other":
+			_check(line.text == host.CHAPTER_WIZARD_LINES[5], "unrelated fourth card retains chapter line")
+		_check(not replies.has(line.text), "distinct crossing reply " + choice)
+		replies[line.text] = true
+		var prior_text := line.text
+		var snapshot := _snapshot(host)
+		host._show_offers()
+		_check(host.table_view.get_node("WizardLine").text==prior_text and _snapshot(host)==snapshot, "repeat display is read-only")
+
 func _run() -> void:
 	var player_script: GDScript = load("res://scripts/dev/act2_travel_batch2_player.gd")
 	var host: Control = (load(DECK) as PackedScene).instantiate()
@@ -107,6 +148,7 @@ func _run() -> void:
 	var committed := _snapshot(host)
 	host._continue_after("act2_silent_millstone",summary,"invalid")
 	_check(host.phase=="offer" and host.route.offered.size()==2 and _snapshot(host)==committed,"unsupported presentation never blocks committed result")
+	await _check_crossing(host)
 	host.free()
 	await process_frame
 	# Fixed FPS can finish the last deal before the audio mixer releases its voices.
