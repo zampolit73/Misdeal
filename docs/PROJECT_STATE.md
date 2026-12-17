@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.53 · 2026-12-17** [Water Gate duo](qa/travel_road_v5/water_gate_duo.md). Both heroes acquired the spear at 30/60/120 Hz. Switching the Knight to Assault at intermission kept both heroes alive in all three tested runs.
+
 **Travel 2.52 · 2026-12-17** [Defense at Water Gate](qa/travel_road_v5/defense_contact.md). The defending Knight now holds contact at 77 px and clears Water Gate at 30, 60 and 120 Hz from the 2.51 save.
 
 **Travel 2.51 · 2026-12-17** [Rematch victory](qa/travel_road_v5/rematch_victory.md). A real paid victory granted 9 gold once across a blocked save and restart. Later defeat closed the same archive record with no second deal.

@@ -401,6 +401,19 @@ func _verify_approved_arenas(host: Control) -> void:
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CUTTHROAT, deck.SHIELD]) and b.objective_actor.visual_role == "royal_deserter_shield" and b.role_notice.text.contains("ГОЛОВОРЕЗ"), "ordinary deck cutthroat preserves runner")
 		elif card.id == "act2_water_gate":
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SPEARMAN]) and b.encounter.second_wave_unit_paths == PackedStringArray([deck.CROSSBOW]), "ordinary deck spear with unchanged reserve")
+			_check(b.role_notice.visible and b.role_notice.text.contains("КОПЕЙЩИК"), "spear advice during first deployment")
+			var planner: Node = b.combat_plan_controller
+			var plan: Dictionary = planner.plans.knight.orders[0]
+			plan.tactic = "defense"
+			plan.target = weakref(b.units.back())
+			plan.spawn_slot = 0
+			b._begin_wave_intermission()
+			_check(b.wave_intermission and not b.role_notice.visible, "spear advice clears at Water Gate intermission")
+			_check(plan.target == null and not plan.has("spawn_slot") and plan.tactic == "defense", "reserve clears assigned spear without replacing the order")
+			_check(b.placement_hint.text.contains("Арбалетчик") and b.placement_hint.text.contains("обороне"), "classic briefing explains the range risk")
+			for hint: Label in [planner.ui.field_hint, planner.ui.board_hint]:
+				_check(hint.text.contains("Натиск") and hint.text.contains("арбалетчика"), "Water Gate reserve advice in both deployment views")
+				_check(hint.get_theme_font("font").get_string_size(hint.text, HORIZONTAL_ALIGNMENT_LEFT, -1, hint.get_theme_font_size("font_size")).x <= hint.size.x, "reserve advice fits its label")
 		elif card.id == "act2_convoy_in_ditch":
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CLEAVER, deck.SHIELD]) and b.objective_actor.visual_role == "royal_deserter_shield", "ordinary deck cleaver preserves carrier")
 		elif card.id == "act2_sealed_granary":

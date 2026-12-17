@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.53 · 2026-12-17** [Water Gate duo](docs/qa/travel_road_v5/water_gate_duo.md). Water Gate now clears the defeated spearman’s notice and suggests how to reach the incoming crossbowman before wave II.
+
 **Travel 2.52 · 2026-12-17** [Defense at Water Gate](docs/qa/travel_road_v5/defense_contact.md). Fixed a loop where the defending Knight repeatedly lost a spearman at the edge of melee reach without landing a hit.
 
 **Travel 2.51 · 2026-12-17** [Rematch victory](docs/qa/travel_road_v5/rematch_victory.md). Later Act II combat cards now warn when the Last Deal is spent and a defeat will end the run.

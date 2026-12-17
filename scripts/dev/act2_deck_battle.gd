@@ -129,6 +129,11 @@ func _load_selected_encounter() -> EncounterData:
 		data.second_wave_positions = PackedVector2Array(FORMATIONS[(int(fight.formation) + 1) % 3].slice(0, wave.length()))
 		data.second_wave_hint = "Вторая группа выходит с соседней линии."
 		data.wave_intermission_status = "ПЕРЕДЫШКА · проверьте новую линию противника."
+		if road_card.id == "act2_water_gate":
+			data.second_wave_planning_hint = "Волна II · «Натиск» поможет догнать арбалетчика"
+			data.second_wave_hint = "Арбалетчик стреляет издали. В обороне герои могут до него не достать."
+			data.wave_intermission_status = "ВОЛНА II · Арбалетчик на соседнем настиле."
+			data.wave_two_status = "ВОЛНА II · Арбалетчик отступает при сближении."
 		if fight.get("quiet_wave", false):
 			if data.planning_hint.is_empty():
 				data.planning_hint = "До сигнала %d сек. · цель — дозорный" % int(fight.time)
@@ -495,6 +500,12 @@ func _update_snare_ring() -> void:
 	_snare_ring.position = snared.position + Vector2(0, BattleUnit.FLOOR_CONTACT_Y)
 	_snare_ring.points = _support_ellipse(maxf(24.0, snared.body_radius + 7.0), 9.0, clampf(snare_left / TRAP_DURATION, 0.0, 1.0))
 	_snare_ring.show()
+
+func _begin_wave_intermission() -> void:
+	super._begin_wave_intermission()
+	# The spear is gone. The field and planning board now show the reserve.
+	if wave_intermission and road_card.id == "act2_water_gate" and is_instance_valid(role_notice):
+		role_notice.hide()
 
 func _start_second_wave() -> void:
 	super._start_second_wave()
