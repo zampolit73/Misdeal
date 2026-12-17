@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.61 · b2eb48d / 47885e1 (2026-12-17)** On `qa/table-3d-prototype`, F6 `scenes/qa/table_3d_run.tscn`. Inspect the face while hovering either card and committing a choice. The new `ChinBundles` layer is built at reveal time in `dealer_body.gd`. Compare `dealer_expression.png` and the two 31-frame `mouth_*` series. The broad side locks near the mouth remain angular up close. Check them before changing the cheek silhouette. Windows GPU performance is open.
+
 **Table 3D V0.60 · 0648eb1 (2026-12-17)** On `qa/table-3d-prototype`, F6 `scenes/qa/table_3d_run.tscn`. Inspect both card glances and the return to neutral. Compare `08_portrait.png`, `dealer_expression.png` and `study_032–095` against V0.59. The next grooming issue is the angular ends of the opaque locks below the lower lip. Keep the silhouette and check the eye corners through a blink. Physical GPU review remains open.
 
 **Table 3D V0.59 · 38f2daf (2026-12-17)** On `qa/table-3d-prototype`, F6 `scenes/qa/table_3d_run.tscn`. Check the top red Squad book and lower blue Archive book at the left shelf. Hover each, then open and close it. Compare the neutral, oblique and fore-edge views in the [QA evidence](qa/TABLE_3D_PROTOTYPE.md). Rebuild the folio field if the fittings move. Windows GPU review remains open.
