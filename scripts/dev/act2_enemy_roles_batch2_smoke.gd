@@ -140,7 +140,12 @@ func _fight(host: Control, state: Node, id: String) -> void:
 	var deadline := Time.get_ticks_msec() + 30000
 	while not b.battle_finished and Time.get_ticks_msec() < deadline:
 		if b.wave_intermission:
+			if role == "road_banner":
+				_check(b.banner_links.is_empty() and b.banner_intervals.is_empty() and is_equal_approx(banner_ally.attack_interval, original_interval), "Yard removes aura before reserve")
+				_check(b.role_notice.visible and b.role_notice.text.contains("арбалетчик"), "Yard projects new targets during intermission")
 			b.fight_button.pressed.emit()
+			if role == "road_banner":
+				_check(not b.role_notice.visible, "Yard clears projection when wave two starts")
 		if role == "road_trapper" and b.combat_live:
 			if not arming_seen and b.combat_elapsed >= 0.5:
 				arming_seen = true

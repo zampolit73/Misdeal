@@ -395,6 +395,21 @@ func _verify_approved_arenas(host: Control) -> void:
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD]) and b.encounter.second_wave_unit_paths == PackedStringArray([deck.FIREPOT]) and b.encounter.second_wave_hint.contains("горшки"), "ordinary deck firepot reserve and counterplay")
 		elif card.id == "act2_two_captains_yard":
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD, deck.BANNER]) and b.encounter.second_wave_unit_paths == PackedStringArray([deck.CROSSBOW, deck.CROSSBOW]) and is_instance_valid(b.banner_actor) and b.banner_actor.uses_polished_enemy_art and b.banner_actor.is_support_role(), "ordinary deck banner and unchanged reserve")
+			var front: BattleUnit = b.units[0]
+			var rear: BattleUnit = b.units[1]
+			b._begin_wave_intermission()
+			front.position = Vector2(400, 406)
+			rear.position = Vector2(240, 334)
+			b.units[2].position = Vector2(180, 390)
+			b._refresh_wave_briefing()
+			_check(b.role_notice.visible and b.role_notice.text == "Общая цель арбалетчиков · " + front.display_name, "Yard replaces banner notice with shared opening target")
+			rear.position.x = 400
+			b._refresh_wave_briefing()
+			_check(b.role_notice.text == "Ближний арбалетчик → %s    Дальний → %s" % [front.display_name, rear.display_name], "Yard updates both targets after repositioning")
+			var notice: Label = b.role_notice
+			_check(notice.get_theme_font("font").get_string_size(notice.text, HORIZONTAL_ALIGNMENT_LEFT, -1, notice.get_theme_font_size("font_size")).x <= 750, "Yard preview fits existing notice")
+			for hint: Label in [b.combat_plan_controller.ui.field_hint, b.combat_plan_controller.ui.board_hint]:
+				_check(hint.text.contains("два арбалетчика") and hint.get_theme_font("font").get_string_size(hint.text, HORIZONTAL_ALIGNMENT_LEFT, -1, hint.get_theme_font_size("font_size")).x <= hint.size.x, "Yard second wave fits both planning views")
 		elif card.id == "act2_broken_signpost":
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CROSSBOW, deck.SPEARMAN]) and b.role_notice.text.contains("КОПЕЙЩИК"), "ordinary deck crossbow and spear")
 		elif card.id == "act2_night_collectors":
