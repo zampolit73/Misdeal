@@ -59,6 +59,13 @@ func capture(b: Control, version: String, n: int, stream: FileAccess) -> void:
 	await process_frame
 	paused = false
 
+func configure_trial(b: Control, version: String) -> void:
+	b.set_script(load(PILOT))
+	b.candidate = version=="after"
+
+func expects_stage(version: String) -> bool:
+	return version=="after"
+
 func compare(key: String, party: Array) -> void:
 	var state := root.get_node("RunState")
 	var catalog = load("res://scripts/core/act2_southern_road_run.gd")
@@ -72,8 +79,7 @@ func compare(key: String, party: Array) -> void:
 		state.select_encounter("")
 		state.combat_formation_by_card[key] = 0
 		var b := load("res://scenes/battle/battle.tscn").instantiate() as Control
-		b.set_script(load(PILOT))
-		b.candidate = version=="after"
+		configure_trial(b,version)
 		clips = key+"_"+version
 		for row in catalog.CATALOG.data:
 			if row.id==key: b.road_card = row
@@ -82,7 +88,7 @@ func compare(key: String, party: Array) -> void:
 		root.add_child(b)
 		for f in 12: await process_frame
 		assert(b.encounter.encounter_id==key and b.battle_backdrop.texture is ImageTexture)
-		assert(is_instance_valid(b._ritual_stage)==(version=="after"))
+		assert(is_instance_valid(b._ritual_stage)==expects_stage(version))
 		var stream: FileAccess
 		if native:
 			if size.x==1280:
