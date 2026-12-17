@@ -390,12 +390,13 @@ func _chin_bundles() -> ArrayMesh:
 				var a := strand*20+(station-1)*2
 				for offset: int in [0,2,1,1,2,3]:
 					brush.add_index(a+offset)
-	_sweep_whiskers(brush,rng,CHIN_COUNT*20)
+	var next := _sweep_whiskers(brush,rng,CHIN_COUNT*20)
+	_feather_roots(brush,rng,next)
 	return brush.commit()
 
 # Follow the moustache guides in tools/table_3d/dealer_body.py. Keep
 # these on Head like their opaque cores, including during the discard.
-func _sweep_whiskers(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) -> void:
+func _sweep_whiskers(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) -> int:
 	for side: int in [-1,1]:
 		for strand: int in range(96):
 			var u := (strand+rng.randf())/96.0
@@ -427,6 +428,45 @@ func _sweep_whiskers(brush: SurfaceTool, rng: RandomNumberGenerator, first: int)
 				if station>0:
 					for offset: int in [0,2,1,1,2,3]:
 						brush.add_index(first-2+offset)
+				first += 2
+
+	return first
+
+# Break up the straight first rings of the beard sweeps. Match the
+# original guide centres and Beard weights without changing the GLB.
+func _feather_roots(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) -> void:
+	for guide: int in range(-20,21):
+		var u := guide/22.0
+		var start := 1.68+0.285*u*u+0.006*cos(guide*4)
+		var end := 1.082+0.196*pow(absf(u),1.85)+0.037*sin(7*guide)+0.023*cos(1.7*guide)
+		for strand: int in range(9):
+			var offset := rng.randf_range(-0.014,0.014)
+			var root := rng.randf_range(-0.038,0.003)
+			var length := rng.randf_range(0.14,0.31)
+			var tone := rng.randf_range(0.02,0.75)
+			var width := rng.randf_range(0.0007,0.0018)
+			var depth := rng.randf_range(0.008,0.025)
+			for station: int in range(9):
+				var f := station/8.0
+				var t := lerpf(root,length,f)
+				var curl := 0.023*sin(t*10+u*4)+0.009*sin(14*t+guide*0.67)
+				var x := 0.294*u*(1.0-0.43*pow(maxf(0,t),2.25))+curl*t+0.011*sin(PI*t)*u+0.008*sin(11*t+3*u)
+				x += offset*(0.56+0.6*sin(f*PI))+0.003*sin(8*f+strand)
+				var y := lerpf(start,end,t)
+				var z := 0.849-0.167*u*u+0.057*t+0.018*cos(7*t+guide)+0.020*sin(PI*t*1.3+u*5)
+				z += depth-0.048*pow(maxf(0,1-t*7),2)
+				var radius := width*(0.12+0.88*smoothstep(0,0.31,f))*(1.0-0.97*f*f)
+				for edge: int in [-1,1]:
+					var point := Vector3(x+edge*radius,y,z)
+					brush.set_bones(PackedInt32Array([beard,0,0,0]))
+					brush.set_weights(PackedFloat32Array([1,0,0,0]))
+					brush.set_normal(Vector3(u*0.6,-0.13,1).normalized())
+					brush.set_uv(Vector2(tone,f))
+					brush.set_uv2(Vector2(0.5+point.x,1.0-point.y/3.0))
+					brush.add_vertex(point)
+				if station>0:
+					for index: int in [0,2,1,1,2,3]:
+						brush.add_index(first-2+index)
 				first += 2
 
 func _fit_chin(wisps: ShaderMaterial) -> void:
