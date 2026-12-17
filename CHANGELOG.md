@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.49 · 2026-12-17** [Defeat and new-game recovery](docs/qa/travel_road_v5/defeat_reset.md). Starting from zero can now be retried after a temporary glass write failure without restarting the game. Unreadable profiles remain protected.
+
 **Travel 2.48 · 2026-12-17** [Chronicle and split](docs/qa/travel_road_v5/chronicle_split.md). The Chronicle now shows Southern Road progress, defeats, relics and the final grain choice while preserving original Act I history.
 
 **Travel 2.47 · 2026-12-17** [Gart and epilogue](docs/qa/travel_road_v5/gart_epilogue.md). Added a placement warning for allies within Gart’s axe radius, persistent rage feedback and keyboard focus for grain distribution.

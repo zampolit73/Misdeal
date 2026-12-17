@@ -278,3 +278,47 @@ func test_repeat_save_rebuilds_missing_or_invalid_backup() -> void:
 		assert_eq(service.error_message, "")
 	for file in [service.path, backup]:
 		DirAccess.remove_absolute(file)
+
+func test_retry_new_game_after_temporary_glass_write_failure() -> void:
+	var memory := MEMORY.instance()
+	var folder := "user://reset_retry_%d" % Time.get_ticks_usec()
+	assert_eq(DirAccess.make_dir_absolute(folder), OK)
+	memory.open_profile(folder + "/glass.json")
+	memory.unlocked.assign(["SG13"])
+	memory.run_ledger["prior"] = {"earned":1}
+	assert_true(memory.save_profile())
+	service.path = folder + "/run.json"
+	assert_true(service.write_slot(RunState))
+	var slot := FileAccess.get_file_as_bytes(service.path)
+	var glass := FileAccess.get_file_as_bytes(memory.path)
+	assert_eq(DirAccess.make_dir_absolute(memory.path + ".tmp"), OK)
+	assert_false(service.prepare_new_game(true))
+	assert_false(service.error_message.is_empty())
+	assert_eq(FileAccess.get_file_as_bytes(service.path), slot)
+	assert_eq(FileAccess.get_file_as_bytes(memory.path), glass)
+	assert_eq(memory.unlocked, ["SG13"])
+	assert_true(memory.run_ledger.has("prior"))
+	assert_eq(DirAccess.remove_absolute(memory.path + ".tmp"), OK)
+	assert_true(service.prepare_new_game(true))
+	assert_true(service.error_message.is_empty() and memory.error_message.is_empty())
+	assert_false(FileAccess.file_exists(service.path))
+	assert_eq(FileAccess.get_file_as_bytes(service.path + ".previous"), slot)
+	assert_eq(FileAccess.get_file_as_bytes(memory.path + ".bak"), glass)
+	assert_true(memory.unlocked.is_empty() and memory.run_ledger.is_empty())
+	for filename in DirAccess.get_files_at(folder):
+		DirAccess.remove_absolute(folder.path_join(filename))
+	DirAccess.remove_absolute(folder)
+
+func test_repeated_reset_cannot_overwrite_rejected_glass() -> void:
+	var memory := MEMORY.instance()
+	var filename := "user://future_glass_%d.json" % Time.get_ticks_usec()
+	var file := FileAccess.open(filename, FileAccess.WRITE)
+	var future := '{"schema_version":2,"unlocked":["SG13"]}'
+	file.store_string(future)
+	file.close()
+	memory.open_profile(filename)
+	for attempt in 2:
+		assert_false(service.prepare_new_game(true))
+		assert_false(service.error_message.is_empty())
+		assert_eq(FileAccess.get_file_as_string(filename), future)
+	DirAccess.remove_absolute(filename)

@@ -271,6 +271,7 @@ func restore_values(state: Node, values: Dictionary) -> void:
 
 # Called only after the main-menu reset confirmation.
 func prepare_new_game(reset_memory: bool = true) -> bool:
+	error_message = ""
 	var had_run := not path.is_empty() and FileAccess.file_exists(path)
 	if had_run:
 		if DirAccess.copy_absolute(path,path+".previous") != OK or DirAccess.remove_absolute(path) != OK:

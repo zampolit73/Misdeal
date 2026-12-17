@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.49 · 2026-12-17** [Defeat and new-game recovery](qa/travel_road_v5/defeat_reset.md). Verified a live card II defeat, restart, 8/24 versus 0/24 memory, two retained archive entries and successful retry after rollback.
+
 **Travel 2.48 · 2026-12-17** [Chronicle and split](qa/travel_road_v5/chronicle_split.md). All three destinations verified through Chronicle and New Run. Seed 34 earned division through ordinary Act II choices with a boosted Act I roster.
 
 **Travel 2.47 · 2026-12-17** [Gart and epilogue](qa/travel_road_v5/gart_epilogue.md). XIII reached both actual second waves and all three ending saves. The split-grain campaign used a controlled proof fixture.

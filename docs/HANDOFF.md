@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.49 · 2026-12-17** [Defeat and new-game recovery](qa/travel_road_v5/defeat_reset.md). Next test early road defeat with an unused last deal. Cover refusal, payment, interrupted writes and resuming the rematch.
+
 **Travel 2.48 · 2026-12-17** [Chronicle and split](qa/travel_road_v5/chronicle_split.md). Next verify early Act II defeat across restart and both new-game options with existing memory and multiple history rows.
 
 **Travel 2.47 · 2026-12-17** [Gart and epilogue](qa/travel_road_v5/gart_epilogue.md). Next verify the Act II ending in the archive, a clean new run and a natural split-grain route. Division was checked in a separate epilogue fixture.

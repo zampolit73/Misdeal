@@ -31,6 +31,7 @@ func begin_run() -> void:
 
 func open_profile(save_path: String) -> void:
 	path = save_path
+	error_message = ""
 	unlocked.clear()
 	if not FileAccess.file_exists(path):
 		return
@@ -56,6 +57,7 @@ static func valid_id(id: String) -> bool:
 func save_profile() -> bool:
 	if path.is_empty():
 		return error_message.is_empty()
+	error_message = ""
 	var temp := path + ".tmp"
 	var file := FileAccess.open(temp, FileAccess.WRITE)
 	if file == null:
@@ -72,6 +74,7 @@ func save_profile() -> bool:
 	# Keep the previous valid generation until the replacement succeeds.
 	if FileAccess.file_exists(path):
 		if DirAccess.copy_absolute(path,path + ".bak") != OK:
+			error_message = "Не удалось создать резервную копию витража."
 			return false
 	var result := DirAccess.rename_absolute(temp,path)
 	if result != OK:
@@ -121,7 +124,9 @@ func restore_run(uid: String) -> void:
 
 # Explicit main-menu New Game only. Ordinary begin_run never clears memory.
 func reset_collection() -> bool:
-	if not error_message.is_empty():
+	# A rejected profile has no writable path. A failed write on a valid
+	# profile can be retried after the user fixes the storage problem.
+	if path.is_empty() and not error_message.is_empty():
 		return false
 	if not path.is_empty() and FileAccess.file_exists(path):
 		var archive := path + ".before_new_game_" + Crypto.new().generate_random_bytes(8).hex_encode()
@@ -133,6 +138,7 @@ func reset_collection() -> bool:
 	if not fresh.save_profile():
 		error_message = fresh.error_message
 		return false
+	error_message = ""
 	unlocked.clear()
 	run_ledger.clear()
 	seen.clear()
