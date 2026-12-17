@@ -129,6 +129,15 @@ func _build_slot(slot: Dictionary, index: int, id: String, empty_cache_art: Text
 	card.gui_input.connect(func(event: InputEvent) -> void: inspect_input.emit(event, index))
 
 
+func selected_index() -> int:
+	return _selected
+
+
+func restore_preview(index: int) -> void:
+	if index >= 0 and index < _cards.size():
+		_cards[index].grab_focus()
+
+
 func show_message(message: String) -> void:
 	_quote.text = message
 	_quote.tooltip_text = message

@@ -275,6 +275,9 @@ func _run() -> void:
 			_check(reopened.history.has(declined.memory_run) and reopened.history[declined.memory_run].act2.finished and not reopened.history[declined.memory_run].act2.won,"one archived UID carries terminal Act II outcome")
 	_dispose_view()
 	await process_frame
+	# As in act2_red_sails_smoke, fixed FPS can outrun the mixer at shutdown.
+	await root.get_node("SoundDirector").release_for_exit()
+	OS.delay_msec(160)
 	await process_frame
 	for suffix in ["",".bak",".tmp",".archive",".archive.bak",".archive.tmp"]:DirAccess.remove_absolute(path+suffix)
 	service.path=""

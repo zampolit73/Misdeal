@@ -362,3 +362,32 @@ func test_continue_recovers_relic_if_only_archive_write_failed() -> void:
 	await get_tree().process_frame
 	assert_true(probe.paths.is_empty())
 	_check_relic_reload()
+
+func test_elite_resume_with_empty_pool_only_awards_gold_once() -> void:
+	RunState.current_offer_ids.assign(["crypt_guard", "ash_rest"])
+	assert_true(RunState.choose_card("crypt_guard"))
+	RunState.last_battle_won = true
+	RunState.claimed_upgrade_tiers.assign([0, 1, 2])
+	for id in RunState.get_available_artifact_ids():
+		assert_true(RunState.add_artifact(id))
+	assert_true(RunState.get_available_artifact_ids().is_empty())
+	var gold_before := RunState.gold
+	var owned := RunState.artifact_ids.duplicate()
+	assert_true(service.write_slot(RunState, SAVE.REWARD, "elite_artifact", "dead_mans_shield"))
+	assert_eq(service.continue_scene(RunState, service.read_slot(RunState)), SAVE.REWARD)
+	var reward := REWARD.instantiate()
+	add_child_autofree(reward)
+	assert_eq(reward.elite_preview_id(), "elite_gold")
+	assert_eq(reward._elite_trophy._cards.size(), 1)
+	assert_eq(RunState.gold, gold_before)
+	reward._elite_trophy._confirm.pressed.emit()
+	reward._elite_trophy._confirm.pressed.emit()
+	await get_tree().create_timer(0.6).timeout
+	assert_eq(probe.paths, [SAVE.TABLE])
+	var slot: Dictionary = service.read_slot(RunState)
+	assert_false(slot.has("elite_preview"))
+	assert_eq(slot.state.gold, gold_before + 50)
+	assert_eq(slot.state.artifact_ids, owned)
+	assert_eq(slot.state.resolved_card_ids.count("crypt_guard"), 1)
+	reward.queue_free()
+	await get_tree().process_frame

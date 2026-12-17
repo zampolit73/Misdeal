@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.30 · 2026-12-17** [Elite trophy preview](qa/travel_road_v5/elite_preview.md). Crypt Guard preview and fallback gold are covered. Next verify Save & Exit at a merchant camp after a purchase. Compare stock, gold, owned relics and archive on Continue, including a failed checkout write. Check the latest PR smoke result.
+
 **Travel 2.29 · 2026-12-17** [Relic recovery and shader checks](qa/travel_road_v5/wager_relic.md). Death Wager relic retry and independent archive recovery are covered. Next follow the elite trophy selection through Save & Exit, Continue and claim. Verify the offered pool and distinguish preview selection from an acquired relic. Check PR smoke and the Act II exit cleanup log.
 
 **Travel 2.28 · 2026-12-17** [Death Wager save verification](qa/travel_road_v5/wager_exit.md). Verified Save & Exit and Continue around the Death Wager bonus. Next check the relic branch through a failed save, retry and receipt dismissal. Verify one relic, one archive entry and one return to Table. Track the Act II burning hay headless shader errors separately.

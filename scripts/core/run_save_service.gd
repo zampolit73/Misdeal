@@ -15,6 +15,7 @@ var path := ""
 var last_written_campaign: Dictionary = {}
 var error_message := ""
 var resume_phase := ""
+var resume_elite_preview := ""
 var loading := false
 
 static func instance() -> RefCounted:
@@ -143,9 +144,12 @@ func read_slot(state: Node, filename: String = "") -> Dictionary:
 		return {}
 	return data
 
-func write_slot(state: Node, scene: String = TABLE, phase: String = "") -> bool:
+func write_slot(state: Node, scene: String = TABLE, phase: String = "", elite_preview: String = "") -> bool:
 	if path.is_empty(): return true # explicit QA isolation
-	return _write_data(state,snapshot(state,scene,phase))
+	var data := snapshot(state, scene, phase)
+	if scene == REWARD and phase == "elite_artifact" and not elite_preview.is_empty():
+		data.elite_preview = elite_preview
+	return _write_data(state, data)
 
 func write_campaign(state: Node, source: Dictionary, route: RefCounted, phase: String, message: String, formation: int, expected: Dictionary = {}) -> bool:
 	if path.is_empty():
@@ -161,7 +165,11 @@ func _needs_backup(state: Node, previous: Dictionary, data: Dictionary) -> bool:
 		return true
 	var comparable := data.duplicate()
 	comparable.saved_at = previous.saved_at
-	if comparable != previous:
+	# A different highlighted trophy alone is not a new gameplay checkpoint.
+	var prior := previous.duplicate()
+	prior.erase("elite_preview")
+	comparable.erase("elite_preview")
+	if comparable != prior:
 		return true
 	# A missing or unreadable backup must be rebuilt from the validated primary.
 	return read_slot(state, path + ".bak").is_empty()
@@ -232,6 +240,9 @@ func apply_slot(state: Node, data: Dictionary) -> bool:
 	MEMORY.instance().restore_run(data.memory_run)
 	ARCHIVE.instance().observe_checkpoint(current.state, current.memory_run, current.saved_at)
 	resume_phase = data.phase
+	resume_elite_preview = ""
+	if data.scene == REWARD and data.phase == "elite_artifact" and data.get("elite_preview") is String:
+		resume_elite_preview = data.elite_preview
 	loading = true
 	return true
 

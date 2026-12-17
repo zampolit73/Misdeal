@@ -52,7 +52,10 @@ func checkpoint(automatic: bool = false) -> bool:
 			if stored.version == SAVE.SCHEMA and _signature(stored) == key:
 				last_signature = key
 				return true
-	if not service.write_slot(RunState, path, phase):
+	var preview := ""
+	if phase == "elite_artifact":
+		preview = get_tree().current_scene.elite_preview_id()
+	if not service.write_slot(RunState, path, phase, preview):
 		return false
 	last_signature = key
 	return true
@@ -61,6 +64,7 @@ func checkpoint(automatic: bool = false) -> bool:
 func _signature(snapshot: Dictionary) -> String:
 	# Both inputs are disposable snapshots. Keep scene, reward phase and run UID.
 	snapshot.erase("saved_at")
+	snapshot.erase("elite_preview")
 	return var_to_bytes(snapshot).hex_encode()
 
 
@@ -140,9 +144,11 @@ func save_exit() -> void:
 		return
 	_exiting = true
 	var audio := get_tree().current_scene.get_node_or_null("TableAudio")
+	menu.process_mode = Node.PROCESS_MODE_DISABLED
 	if audio != null:
-		menu.process_mode = Node.PROCESS_MODE_DISABLED
 		await audio.release_for_exit()
+	else:
+		await SoundDirector.release_for_exit()
 	get_tree().quit()
 
 func load_now() -> void:

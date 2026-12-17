@@ -224,3 +224,22 @@ func test_ux08_all_development_projections_match_actual_claim() -> void:
 	assert_true(RunState.add_hero_upgrade("mage_glass_heart"))
 	assert_eq(RunState.get_effective_hero_stats("mage"), solo)
 	print("UX08_DEVELOPMENT_PROJECTION_CHECKED")
+
+func test_elite_preview_falls_back_for_legacy_or_unavailable_choices() -> void:
+	RunState.claimed_upgrade_tiers.assign([0, 1, 2])
+	RunState.active_card_id = "crypt_guard"
+	RunState.last_battle_won = true
+	RunState.add_artifact("dead_mans_shield")
+	for hint in [null, "dead_mans_shield", "unknown_relic", 42]:
+		var data: Dictionary = _save.snapshot(RunState, SAVE.REWARD, "elite_artifact")
+		if hint != null:
+			data.elite_preview = hint
+		assert_eq(_save.continue_scene(RunState, data), SAVE.REWARD)
+		var reward := REWARD.instantiate()
+		add_child_autofree(reward)
+		assert_eq(reward.elite_preview_id(), reward.option_ids[0])
+		assert_ne(reward.elite_preview_id(), "dead_mans_shield")
+		assert_eq(RunState.artifact_ids, ["dead_mans_shield"])
+		assert_eq(RunState.cards_resolved, 0)
+		reward.queue_free()
+		await get_tree().process_frame

@@ -1,5 +1,7 @@
 # Run save system
 
+**Travel 2.30 · 2026-12-17** [Elite trophy preview](qa/travel_road_v5/elite_preview.md). Act I v3 may include an optional top-level elite_preview string for elite_artifact on Reward. Save and Save & Exit store the selected ID. Moving focus alone triggers no autosave or backup rotation. Continue resolves the hint against the current offer and otherwise focuses the first option. This UI hint never grants an item or freezes the catalog. It is absent from the completed Table checkpoint.
+
 **Travel 2.28 · 2026-12-17** [Death Wager save verification](qa/travel_road_v5/wager_exit.md). The Act I writer still refreshes the primary on explicit saves. If only saved_at differs it retains a validated backup or rebuilds a missing or invalid one. A changed phase, new deal or run UID rotates the previous slot. Campaign v4 is unchanged.
 
 **Act I autosave · 2026-12-17** [Continue verification](qa/travel_road_v5/continue_replay.md). Pause saves and timed checkpoint checks share a signature that excludes only the timestamp. An automatic check with no matching cached signature compares the live snapshot with the validated slot before rotating the backup. Changed phases, consumed memories and new holds are real changes. Failed writes remain eligible for retry. Explicit saves still write. Schema 3 retains the current offer and hold schedule. It does not serialize the global random stream for later unseen deals.

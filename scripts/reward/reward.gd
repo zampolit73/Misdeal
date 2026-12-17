@@ -319,8 +319,11 @@ func _fit_v2_reward_copy(index: int) -> void:
 
 func _setup_initial_reward() -> void:
 	var save := preload("res://scripts/core/run_save_service.gd").instance()
+	var preview := ""
 	if save.loading:
 		save.loading = false
+		preview = save.resume_elite_preview
+		save.resume_elite_preview = ""
 		if save.resume_phase == "bonus_upgrade":
 			_setup_bonus_upgrade_reward()
 			return
@@ -329,6 +332,16 @@ func _setup_initial_reward() -> void:
 		_setup_major_upgrade_reward()
 	else:
 		_setup_card_reward()
+		if reward_mode == "elite_artifact" and not preview.is_empty():
+			var index := option_ids.find(preview)
+			if index >= 0:
+				_elite_trophy.restore_preview(index)
+
+func elite_preview_id() -> String:
+	if not is_instance_valid(_elite_trophy):
+		return ""
+	var index := _elite_trophy.selected_index()
+	return option_ids[index] if index >= 0 and index < option_ids.size() else ""
 
 func _setup_major_upgrade_reward() -> void:
 	reward_mode = "major_upgrade"

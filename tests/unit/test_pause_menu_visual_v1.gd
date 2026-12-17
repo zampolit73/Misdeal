@@ -174,3 +174,49 @@ func test_autosave_retries_real_changes_and_keeps_previous_hand() -> void:
 	assert_eq(FileAccess.get_file_as_bytes(service.path + ".bak"), original)
 	run_menu._process(0.6)
 	assert_eq(FileAccess.get_file_as_bytes(service.path + ".bak"), original)
+
+func test_elite_pause_retains_preview_without_awarding_or_rotating_backup() -> void:
+	RunState.recruit_companion("ranger", "QA")
+	RunState.recruit_companion("mage", "QA")
+	RunState.current_offer_ids.assign(["crypt_guard", "ash_rest"])
+	assert_true(RunState.choose_card("crypt_guard"))
+	RunState.last_battle_won = true
+	assert_true(service.write_slot(RunState, SAVE.REWARD))
+	var before := FileAccess.get_file_as_bytes(service.path)
+	assert_true(RunState.claim_major_upgrade(RunState.get_major_upgrade_offer_ids()[0]))
+	var packed := load(SAVE.REWARD) as PackedScene
+	var reward = packed.instantiate()
+	get_tree().root.add_child(reward)
+	get_tree().current_scene = reward
+	await get_tree().process_frame
+	assert_eq(reward.reward_mode, "elite_artifact")
+	var options: Array = reward.option_ids.duplicate()
+	assert_eq(options.size(), 3)
+	assert_true(run_menu.checkpoint(true))
+	var original := FileAccess.get_file_as_bytes(service.path)
+	reward._elite_trophy._cards[2].pressed.emit()
+	assert_true(run_menu.checkpoint(true))
+	assert_true(FileAccess.get_file_as_bytes(service.path) == original)
+	_press_escape()
+	run_menu.menu.get_node("PausePanel/SaveButton").pressed.emit()
+	run_menu.close_menu()
+	var saved: Dictionary = service.read_slot(RunState)
+	assert_eq(saved.elite_preview, options[2])
+	assert_true(saved.state.artifact_ids.is_empty())
+	assert_true(FileAccess.get_file_as_bytes(service.path + ".bak") == before)
+	get_tree().current_scene = original_scene
+	reward.free()
+	assert_eq(service.continue_scene(RunState, saved), SAVE.REWARD)
+	reward = packed.instantiate()
+	get_tree().root.add_child(reward)
+	get_tree().current_scene = reward
+	await get_tree().process_frame
+	assert_eq(reward.option_ids, options)
+	assert_eq(reward.elite_preview_id(), options[2])
+	assert_eq(get_viewport().gui_get_focus_owner(), reward._elite_trophy._cards[2])
+	assert_true(RunState.artifact_ids.is_empty())
+	assert_eq(RunState.cards_resolved, 0)
+	run_menu.last_signature = ""
+	assert_true(run_menu.checkpoint(true))
+	assert_eq(service.read_slot(RunState), saved)
+	assert_true(FileAccess.get_file_as_bytes(service.path + ".bak") == before)

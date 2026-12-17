@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.30 · 2026-12-17** [Elite trophy preview](docs/qa/travel_road_v5/elite_preview.md). Restore the highlighted Crypt Guard trophy on Continue after a pause save. Keep the previous backup when only the highlight changes. Release reward audio on exit and finish the final defeat cue in the Act II save test.
+
 **Travel 2.29 · 2026-12-17** [Relic recovery and shader checks](docs/qa/travel_road_v5/wager_relic.md). Covered Death Wager relic recovery after slot or archive failures. Fixed Burning Hay shader errors in headless Godot and extended the GUT timeout to 420 seconds.
 
 **Travel 2.28 · 2026-12-17** [Death Wager save verification](docs/qa/travel_road_v5/wager_exit.md). Fixed repeated Save & Exit overwriting the previous Act I checkpoint after autosave. Added regression coverage for bonus selection, retry and backup repair.
