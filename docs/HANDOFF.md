@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.57 · 200806c (2026-12-17)** Stay on `qa/table-3d-prototype`. F6 `scenes/qa/table_3d_run.tscn`. Compare the two inner window piers from the seat on I and XIII. Inspect `masonry_west.webp` and `masonry_east.webp` in the [native evidence](qa/TABLE_3D_PROTOTYPE.md). Check the spacing at the banner finials, visibility of the capitals at 960×540 and Windows GPU frame time. Keep the dealer and the two offers visually dominant.
+
 **Table 3D V0.56 · 4e6ec91 (2026-12-17)** Work on `qa/table-3d-prototype`. F6 `scenes/qa/table_3d_run.tscn`. Watch the lower edges at XII → XIII in a live run. `preview_phase` seeks directly to settled wind for stills. `LIVE_WIND_PASS` checks the pressure response at 30/60/120 Hz. Check vertex cost and shimmer on a Windows GPU. See [native evidence](qa/TABLE_3D_PROTOTYPE.md).
 
 **Table 3D V0.55 · a8721bf (2026-12-17)** Use `qa/table-3d-prototype`, F6 `scenes/qa/table_3d_run.tscn`. Compare `banner_west.webp`, `banner_east.webp` and `banner_stitch.webp` in the [native evidence](qa/TABLE_3D_PROTOTYPE.md). Check both hems on XIII and watch for glints crawling along the circle at 960×540 on Windows. Keep the badge readable from the seat if adjusting the weave.

@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.57 · 200806c (2026-12-17)** Rebuilt the wall behind the standards from 101 bevelled stones. Added jointed window shafts, curled leaves and recessed arch joints. The colour of the carving follows moonlight, lanterns and the distant fires.
+
 **Table 3D V0.56 · 4e6ec91 (2026-12-17)** Reduced stretching of the banners during gusts. Wind now builds gradually when the deal advances, with a heavier swing at the hem. Window light and lantern bounce respond to the tilt of folds.
 
 **Table 3D V0.55 · a8721bf (2026-12-17)** Gathered the standards under each of four tabs, added a draped brass cord and raised borders, and varied the tears on each side of the hall. Gold thread and velvet weave soften with distance. The crest appears rounder from the player's seat.
