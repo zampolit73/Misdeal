@@ -425,7 +425,18 @@ func _details(stage: Node) -> void:
 				if (sample==5 and pull.z<0.8) or (sample==15 and pull[pick]<=pull[1-pick]) or (sample==30 and pull.length()>0.001):
 					_fail("lip timing")
 					return
-				await _frame("mouth_%02d" % (pick*31+sample))
+				# Keep the native texels around the mouth. The full head
+				# is already available in dealer_expression and study_*.
+				await RenderingServer.frame_post_draw
+				var face := get_viewport().get_texture().get_image()
+				var roi := Rect2i(392,326,496,272)
+				if face==null or not Rect2i(Vector2i.ZERO,face.get_size()).encloses(roi):
+					_fail("mouth framing")
+					return
+				var path := evidence.path_join("mouth_%02d.webp" % (pick*31+sample))
+				if face.get_region(roi).save_webp(path,false)!=OK:
+					_fail("mouth capture")
+					return
 		print("LIVE_MOUTH_PASS 62 samples, 144 bundles, paired press and release")
 		stage.inspected = old_focus
 		stage.clock = old_time
