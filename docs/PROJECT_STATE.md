@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.27 · 2026-12-17** [Continue and backup retention](qa/travel_road_v5/continue_replay.md). Act I idle autosave no longer replaces the backup with an unchanged slot after a pause save or cold Continue. All 24 menu replays retained the shown offers and the promised return. Later unseen draws can vary. No save schema, RNG or Act II changes.
+
 **Travel 2.26 · 2026-12-17** [Hold a marked offer](qa/travel_road_v5/hold_marked.md). The Hold button previews loss of the seal and warns when this would unlock Defiance. Confirmation survives pointer exit. Non-combat timing copy accounts for mandatory battles. No changes to the deck, refusal rules or save fields.
 
 **Travel 2.25 · 2026-12-17** [Wizard mark on a return deal](qa/travel_road_v5/held_mark.md). The Table names the held card and distinguishes the two positions of the seal. Hover, keyboard focus and inspection show the same gold and enemy damage. Existing save, reward and combat rules remain intact.

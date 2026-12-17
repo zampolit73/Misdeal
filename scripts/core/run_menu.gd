@@ -32,30 +32,46 @@ func safe_scene() -> String:
 	if path=="res://scenes/run_end/run_end.tscn": return SAVE.TABLE
 	return ""
 
-func checkpoint() -> bool:
+func checkpoint(automatic: bool = false) -> bool:
 	var path := safe_scene()
 	if path.is_empty(): return false
-	if path==SAVE.CAMPAIGN: return get_tree().current_scene.campaign_checkpoint()
-	var phase := ""
-	if path==SAVE.REWARD: phase=str(get_tree().current_scene.get("reward_mode"))
-	var ok: bool=SAVE.instance().write_slot(RunState,path,phase)
-	if ok: last_signature = signature()
-	return ok
+	if path == SAVE.CAMPAIGN:
+		return false if automatic else get_tree().current_scene.campaign_checkpoint()
+	var phase := str(get_tree().current_scene.get("reward_mode")) if path == SAVE.REWARD else ""
+	var service := SAVE.instance()
+	var key := _signature(service.snapshot(RunState, path, phase))
+	if automatic:
+		if key == last_signature:
+			return true
+		# Continue can enter a settled scene before this menu has a cached key.
+		# Do not rotate a distinct backup just to update the timestamp.
+		if not service.path.is_empty() and FileAccess.file_exists(service.path):
+			var stored: Dictionary = service.read_slot(RunState)
+			if stored.is_empty():
+				return false
+			if stored.version == SAVE.SCHEMA and _signature(stored) == key:
+				last_signature = key
+				return true
+	if not service.write_slot(RunState, path, phase):
+		return false
+	last_signature = key
+	return true
 
-func signature() -> String:
-	return var_to_bytes(SAVE.instance().snapshot(RunState,safe_scene())).hex_encode()
+
+func _signature(snapshot: Dictionary) -> String:
+	# Both inputs are disposable snapshots. Keep scene, reward phase and run UID.
+	snapshot.erase("saved_at")
+	return var_to_bytes(snapshot).hex_encode()
+
 
 func _process(delta: float) -> void:
 	if get_tree().paused: return
-	timer+=delta
-	if timer<0.5: return
-	timer=0
-	if safe_scene().is_empty() or safe_scene()==SAVE.CAMPAIGN or not RunState.has_chosen_protagonist(): return
-	# Time is excluded from the change detector.
-	var data: Dictionary=SAVE.instance().snapshot(RunState,safe_scene())
-	data.erase("saved_at")
-	var key:=var_to_bytes(data).hex_encode()
-	if key!=last_signature and checkpoint(): last_signature=key
+	timer += delta
+	if timer < 0.5: return
+	timer = 0
+	if RunState.has_chosen_protagonist():
+		checkpoint(true)
+
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if _exiting: return

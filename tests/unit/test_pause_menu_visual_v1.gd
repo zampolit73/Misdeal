@@ -46,6 +46,8 @@ func test_live_table_pause_save_resume_and_load() -> void:
 	get_tree().current_scene = table
 	await get_tree().create_timer(1.5).timeout
 	assert_eq(run_menu.safe_scene(), SAVE.TABLE)
+	RunState.gold = 23
+	assert_true(run_menu.checkpoint())
 	RunState.gold = 37
 	var ids := RunState.current_offer_ids.duplicate()
 	var focus: Control = table.squad_button
@@ -85,6 +87,12 @@ func test_live_table_pause_save_resume_and_load() -> void:
 	await get_tree().process_frame
 	assert_false(get_tree().paused)
 	assert_eq(get_viewport().gui_get_focus_owner(), focus)
+	assert_eq(service.read_slot(RunState, service.path + ".bak").state.gold, 23)
+	run_menu._process(0.6)
+	assert_eq(service.read_slot(RunState, service.path + ".bak").state.gold, 23, "Idle autosave must preserve previous checkpoint")
+	run_menu.last_signature = ""
+	run_menu._process(0.6)
+	assert_eq(service.read_slot(RunState, service.path + ".bak").state.gold, 23, "Cold signature must not rotate an identical slot")
 	RunState.gold = 99
 	_press_escape()
 	panel = run_menu.menu.get_node("PausePanel")
@@ -141,3 +149,28 @@ func _press_escape() -> void:
 	event.keycode = KEY_ESCAPE
 	event.pressed = true
 	run_menu._unhandled_key_input(event)
+
+func test_autosave_retries_real_changes_and_keeps_previous_hand() -> void:
+	var table := TABLE.instantiate()
+	get_tree().root.add_child(table)
+	get_tree().current_scene = table
+	await get_tree().create_timer(1.5).timeout
+	var old_hand := RunState.current_offer_ids.duplicate()
+	assert_eq(old_hand.size(), 2)
+	assert_true(run_menu.checkpoint())
+	var original := FileAccess.get_file_as_bytes(service.path)
+	var original_key: String = run_menu.last_signature
+	assert_true(RunState.hold_offer_card(old_hand[0]))
+	assert_eq(DirAccess.make_dir_absolute(service.path + ".tmp"), OK)
+	run_menu._process(0.6)
+	assert_eq(run_menu.last_signature, original_key)
+	assert_eq(FileAccess.get_file_as_bytes(service.path), original)
+	assert_eq(DirAccess.remove_absolute(service.path + ".tmp"), OK)
+	run_menu._process(0.6)
+	assert_ne(run_menu.last_signature, original_key)
+	var saved: Dictionary = service.read_slot(RunState)
+	assert_eq(saved.state.current_offer_ids, old_hand)
+	assert_eq(saved.state.held_card_id, old_hand[0])
+	assert_eq(FileAccess.get_file_as_bytes(service.path + ".bak"), original)
+	run_menu._process(0.6)
+	assert_eq(FileAccess.get_file_as_bytes(service.path + ".bak"), original)

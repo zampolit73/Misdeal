@@ -1,5 +1,7 @@
 # Run save system
 
+**Act I autosave · 2026-12-17** [Continue verification](qa/travel_road_v5/continue_replay.md). Pause saves and timed checkpoint checks share a signature that excludes only the timestamp. An automatic check with no matching cached signature compares the live snapshot with the validated slot before rotating the backup. Changed phases, consumed memories and new holds are real changes. Failed writes remain eligible for retry. Explicit saves still write. Schema 3 retains the current offer and hold schedule. It does not serialize the global random stream for later unseen deals.
+
 Gameplay 2.0 uses schema 3 for Act I. The joined campaign uses schema 4 from the confirmed Act II landing onward (see below). The legacy schema 1 field audit below remains a migration reference. Schema 2 added hero HP, pending stops and paid Last Deal checkpoints. Schema 3 stores the starting style and oath. Both legacy versions are read and migrated before validation. The Wizard Archive has a separate profile and survives either New Game choice. [Gameplay 2.0 checkpoints and QA](GAMEPLAY_2_0.md)
 
 ## Campaign v4 — Act II (2026-12-01)

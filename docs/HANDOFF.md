@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.27 · 2026-12-17** [Menu replay evidence](qa/travel_road_v5/continue_replay.md). Visible hands and held returns survived. Do not treat a seed as a complete replay. For an exact comparison capture the settled slot. Next verify a real reward phase transition through Save & Exit, then Continue from the main menu before and after taking a bonus upgrade. Check one award and a recoverable prior phase. The phase-only test in 2.27 was controlled.
+
 **Travel 2.26 · 2026-12-17** [Marked hold and Continue](qa/travel_road_v5/hold_marked.md). All three protected cards returned on time after reloading. Future neighbours differed from uninterrupted play on both revisions. Next check the same saved hand through the real menu twice. Separate changes to visible or previously revealed cards from later random draws. Do not alter RNG or the save schema without establishing the intended contract.
 
 **Travel 2.25 · 2026-12-17** [Marked return](qa/travel_road_v5/held_mark.md) covers both sides of III, including Continue, focus and double activation. Next check the opposite sequence. Hold a card that already has a mark, then take its neighbour. Verify the refusal count, Defiance, the absence of a stale seal and the next return through Continue. Reproduce a fault before changing rules. The separate Death Wager work below remains independent.

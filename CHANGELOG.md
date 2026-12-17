@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.27 · 2026-12-17** Fixed an idle autosave that could overwrite the previous backup with a duplicate after resuming from pause or reopening an unchanged Act I checkpoint.
+
 **Travel 2.26 · 2026-12-17** Hover or focus Hold to see when it will remove a Wizard seal or unlock Defiance. Holding a marked card now confirms the refusal. The Table also explains why a mandatory fight can delay a held event.
 
 **Travel 2.25 · 2026-12-17** The Wizard tells you which card he marked when a held card returns. Hover over the seal or focus its card with the arrow keys to see the gold and the cost in the next fight.
