@@ -25,6 +25,12 @@ func snapshot(b: Control) -> PackedByteArray:
 		assert(initialized)
 	return super.snapshot(b)
 
+func strike(attacker: BattleUnit, victim: BattleUnit, amount: float, stage: Node2D) -> void:
+	super.strike(attacker, victim, amount, stage)
+	if version_index == 1:
+		var target_pose := pose(victim, stage)
+		assert(overlap(pose(attacker, stage), target_pose.rect, target_pose), "Missing melee contact")
+
 func track_motion(actor: BattleUnit, b: Control, _side: int) -> void:
 	if actor.team != 1 or actor.attack_range >= 100.0: return
 	var target_id := actor.target.get_instance_id() if is_instance_valid(actor.target) else 0

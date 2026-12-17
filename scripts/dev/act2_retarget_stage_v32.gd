@@ -11,7 +11,14 @@ func refine_transition(actor: BattleUnit, point: Vector2, prior: Dictionary, tar
 			elapsed = 0.0
 		last_aim[actor] = target_id
 	redirect_time[actor] = elapsed
-	if elapsed >= 0.18 or prior.is_empty():
+	# Keep the Knight's descending cut within reach after the shield turns.
+	var hero := actor.target
+	if elapsed < 1.0 and actor.visual_role == "royal_deserter_shield" and is_instance_valid(hero) and hero.visual_role == "knight" and hero.target == actor:
+		var gap := point - display_point(hero)
+		var reach := 1.0 - smoothstep(82.0, 144.0, actor.position.distance_to(hero.position))
+		reach *= smoothstep(0.0, 0.12, elapsed) * (1.0 - smoothstep(0.78, 1.0, elapsed))
+		point += (gap.clamp(Vector2(-61,-26), Vector2(61,26)) - gap) * reach
+	if elapsed >= 0.18 or prior.is_empty() or float(prior.age) < 0.30:
 		return point
 	# Limit the initial change of direction, then release to V31's speed.
 	var speed := lerpf(210.0, 428.0, smoothstep(0.0, 0.14, elapsed))

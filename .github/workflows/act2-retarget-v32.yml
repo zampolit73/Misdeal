@@ -17,15 +17,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
           persist-credentials: false
       - name: Compare enemy retarget on Sack under Canvas and Sealed Granary
         shell: bash
         run: |
           set -euo pipefail
           d="$RUNNER_TEMP/act2-v32"
-          raw="$RUNNER_TEMP/finale"
-          mkdir -p "$d" "$raw"
+          mkdir -p "$d"
           git rev-parse HEAD > "$d/revision.txt"
           # Avoid importing QA reports as localization resources on this temporary runner.
           for csv in docs/qa/*.csv; do
