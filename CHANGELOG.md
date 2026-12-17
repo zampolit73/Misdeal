@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.52 · 6643159 (2026-12-17)** Rebuilt the QA table edge as a stepped walnut profile with rolled metal bands and rosette studs. Added a graduated ring on the leather, mitred tray fittings, aged paper edges and a pressed lining border. Reduced card offsets to clear the side stops.
+
 **Table 3D V0.51 · 808bd0f (2026-12-17)** Carved new stone cusps and grouped shafts around the two windows in the optional 3D table. Drifting dust catches moonlight and firelight in the aisles. The light bands continue across the flagstones.
 
 **Table 3D V0.50 · 96dc38e (2026-12-17)** Added 18 gabled homes, flues and lit windows below the castle towers in the optional 3D hall. Cut stone now picks up light at the joints. Firelight reaches the hood, hands, cuffs and leather, with tapered shadows driven by finger positions.
