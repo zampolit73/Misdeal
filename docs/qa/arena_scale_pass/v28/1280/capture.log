@@ -1,0 +1,39 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 21.1.8, 256 bits)
+
+CONTACT royal_deserter_shield mage actual 75.3 drawn 81.2
+CONTACT knight royal_deserter_shield actual 79.9 drawn 71.1
+STRIKE royal_deserter_shield 32.0 63.5 1 6.6
+SAMPLE act2_sack_under_canvas ["knight", "ranger", "mage"] before [0, 0, 0, 0, 0, 0] ticks 377
+CONTACT royal_deserter_shield mage actual 75.3 drawn 81.2
+CONTACT knight royal_deserter_shield actual 79.9 drawn 71.1
+STRIKE royal_deserter_shield 32.0 63.5 1 6.6
+SAMPLE act2_sack_under_canvas ["knight", "ranger", "mage"] after [0, 0, 0, 0, 0, 0] ticks 377
+LINES act2_sack_under_canvas [354, 354] [109, 109] [109, 0]
+SPACE act2_sack_under_canvas [33, 33] [110, 110]
+ROOM act2_sack_under_canvas [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]
+CONTACT royal_deserter_shield mage actual 75.9 drawn 80.8
+CONTACT royal_deserter_shield mage actual 73.9 drawn 77.9
+CONTACT knight royal_deserter_shield actual 79.5 drawn 71.1
+STRIKE royal_deserter_shield 32.0 63.5 1 14.4
+CONTACT knight road_deserter_crossbow actual 75.4 drawn 84.0
+STRIKE road_deserter_crossbow 41.4 73.1 0 21.6
+CONTACT knight road_deserter_crossbow actual 75.4 drawn 84.0
+STRIKE road_deserter_crossbow 41.6 73.0 0 20.8
+SAMPLE act2_sealed_granary ["knight", "ranger", "mage"] before [0, 0, 0, 0, 0, 0] ticks 600
+CONTACT royal_deserter_shield mage actual 75.9 drawn 80.8
+CONTACT royal_deserter_shield mage actual 73.9 drawn 77.9
+CONTACT knight royal_deserter_shield actual 79.5 drawn 71.1
+STRIKE royal_deserter_shield 32.0 63.5 1 14.4
+CONTACT knight road_deserter_crossbow actual 75.4 drawn 53.6
+STRIKE road_deserter_crossbow 41.4 34.0 1 21.6
+CONTACT knight road_deserter_crossbow actual 75.4 drawn 53.7
+STRIKE road_deserter_crossbow 41.6 34.0 1 20.8
+SAMPLE act2_sealed_granary ["knight", "ranger", "mage"] after [0, 0, 0, 0, 0, 0] ticks 600
+LINES act2_sealed_granary [975, 978] [281, 244] [281, 0]
+SPACE act2_sealed_granary [46, 46] [224, 224]
+ROOM act2_sealed_granary [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]
+CAPTION [0, 0] of [881, 881]
+V28 OK 2 pairs 977 ticks

@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II · V28 QA only · 2026-12-17** [Sight lines](docs/qa/arena_scale_pass/v28/README.md) Placed health leaders behind fighters and closed the visible gap to the crossbowman in two isolated Act II reviews.
+
 **Act II · V27 QA only · 2026-12-17** [Shield angle](docs/qa/arena_scale_pass/v27/README.md) Moved the shield to the outside of shared melee contacts in two isolated grain road fights.
 
 **Act II · V26 QA only · 2026-12-17** [Knight clearance](docs/qa/arena_scale_pass/v26/README.md) Adjusted Knight turn clearance and name placement in two isolated grain road encounters.

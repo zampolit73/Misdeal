@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Act II · V28 QA only · 2026-12-17** [Sight lines](qa/arena_scale_pass/v28/README.md) F6 res://scenes/dev/act2_sight_v28.tscn. Inspect the four cleaver, one medic and one shield strikes without silhouette contact at 60 Hz before campaign adoption.
+
 **Act II · V27 QA only · 2026-12-17** [Shield angle](qa/arena_scale_pass/v27/README.md) F6 res://scenes/dev/act2_angle_v27.tscn. At 60 Hz near-column pair ticks fell from 1273 to 416, while any shared ink was essentially flat (2056 to 2058). Shield contact at damage was 24/25 in both runs. The granary leader line still crosses the Knight near tick 280. Next isolate that connector and inspect the crossbow strikes without shared ink. Campaign unchanged.
 
 **Act II · V26 QA only · 2026-12-17** [Knight clearance](qa/arena_scale_pass/v26/README.md) F6 res://scenes/dev/act2_clearance_v26.tscn. All three medic checks are clean. At each rate 46 Knight strikes were recorded. Maximum drawn center distances are 86.8, 89.1 and 86.3 px respectively vs 80.8 px in V25. Opponents now step toward the Knight for close attacks. Check weapon tips and the new medic placement in Windows F6 before adoption. Campaign unchanged.
