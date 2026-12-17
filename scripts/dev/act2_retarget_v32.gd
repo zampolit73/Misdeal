@@ -14,6 +14,19 @@ func _finish_battle(player_won: bool) -> void:
 	if not isolated_encounter_review or campaign_result_callback.is_valid(): return
 	var modal := $ResultOverlay as CanvasLayer
 	modal.hide()
+	_hide_finished_readouts()
+	RenderingServer.frame_pre_draw.connect(_hide_finished_readouts)
 	var reveal := create_tween()
 	reveal.tween_interval(1.0 / 3.0)
-	reveal.tween_callback(modal.show)
+	reveal.tween_callback(func() -> void:
+		RenderingServer.frame_pre_draw.disconnect(_hide_finished_readouts)
+		modal.show()
+	)
+
+func _hide_finished_readouts() -> void:
+	for actor: BattleUnit in units:
+		if not is_instance_valid(actor): continue
+		actor.name_label.hide()
+		actor.health_bar.hide()
+		var leader := actor.get_node_or_null("HealthLeader") as Line2D
+		if leader != null: leader.hide()

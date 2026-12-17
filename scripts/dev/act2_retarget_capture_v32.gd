@@ -22,6 +22,10 @@ func strike(attacker: BattleUnit, victim: BattleUnit, amount: float, stage: Node
 
 func save_frame() -> void:
 	if not recording or not is_instance_valid(current): return
+	if version_index == 1 and current.battle_finished and not current.get_node("ResultOverlay").visible:
+		for actor: BattleUnit in current.units:
+			if is_instance_valid(actor):
+				assert(not actor.name_label.is_visible_in_tree() and not actor.health_bar.is_visible_in_tree())
 	var image := root.get_texture().get_image()
 	assert(image.get_size() == size)
 	image.convert(Image.FORMAT_RGB8)
