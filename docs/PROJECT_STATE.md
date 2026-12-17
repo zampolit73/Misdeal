@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.39 · 2026-12-17** [Market and road crew](qa/travel_road_v5/market_crew.md). Offer V shows Shieldbond party requirements and the bridge benefit. Verified five reload paths, duplicate prevention and production prices. Market 550/550, cards 2069/2069, saves 391/391, GUT 36/36.
+
 **Travel 2.38 · 2026-12-17** [Crossing replies](qa/travel_road_v5/crossing_replies.md). Offer V uses the committed outcome of IV for four Wizard replies. Six reload paths restored the same pair. Travel 500/500, cards 2067/2067, saves 391/391.
 
 **Travel 2.37 · 2026-12-17** [Third offer and healing previews](qa/travel_road_v5/road_healing.md). Verified Mill Channel and both Borrowed Bed choices through Continue. Healing cards project capped party recovery and list individual gains in inspection. Cards 2067/2067, travel 446/446, saves 391/391.

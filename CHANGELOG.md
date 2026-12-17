@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.39 · 2026-12-17** [Market and road crew](docs/qa/travel_road_v5/market_crew.md). Name Shieldbond before purchase, warn when the party cannot use its cover and explain how the contractor helps repair the bridge.
+
 **Travel 2.38 · 2026-12-17** [Crossing replies](docs/qa/travel_road_v5/crossing_replies.md). The Wizard reacts to the Smokehouse decision or a Two Uniforms victory at the crossing. New Smokehouse captions and journal entries describe what happened.
 
 **Travel 2.37 · 2026-12-17** [Third offer and healing previews](docs/qa/travel_road_v5/road_healing.md). Show actual party recovery on Southern Road healing cards, with a per-hero breakdown in inspection and a full-health notice.

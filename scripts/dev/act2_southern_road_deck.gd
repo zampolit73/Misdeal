@@ -768,6 +768,17 @@ func _show_illustrated_event(data: Dictionary, options: Array[Dictionary]) -> vo
 		if option.has("relic"):
 			var relic := state.get_artifact(option.relic) as ArtifactData
 			if relic != null:
+				if relic.effect == "cover_allies":
+					# Buying for a later recruit remains legal. Explain the current party.
+					body.clear()
+					var warning := ""
+					if relic.target_role not in state.party_roles:
+						warning = "Нет Рыцаря в отряде"
+					elif state.get_party_size() < 2:
+						warning = "Некого прикрывать"
+					if not warning.is_empty() and not card.disabled:
+						outcome.append(warning)
+						effects.append({"text": warning, "ink": CARD_SKIN.UNIFIED.NEGATIVE})
 				outcome.append(relic.description)
 				body.append(relic.description)
 		card.set_meta("event_outcome", "\n".join(outcome))
@@ -830,10 +841,10 @@ func _payment_text(gold: int) -> String:
 	return "−%d золота · останется %d" % [-gold, remaining]
 
 func _choice_restriction(option: Dictionary, gold: int) -> String:
-	if state.gold + gold < 0:
-		return "Не хватает %d золота" % -(state.gold + gold)
 	if option.has("relic") and state.has_artifact(option.relic):
 		return "Реликвия уже есть у отряда"
+	if state.gold + gold < 0:
+		return "Не хватает %d золота" % -(state.gold + gold)
 	for fact in option.get("requires", []):
 		if not route.facts.has(fact) and CHOICE_REQUIREMENTS.has(fact):
 			return CHOICE_REQUIREMENTS[fact]

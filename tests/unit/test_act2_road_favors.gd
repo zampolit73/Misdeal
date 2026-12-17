@@ -41,7 +41,7 @@ func test_real_prior_choices_unlock_three_bounded_later_favors() -> void:
 		var original: Dictionary = road.active.duplicate(true)
 		RunState.gold=int(item[5])
 		road.road_favors_enabled=false
-		assert_eq(_option(item[3]).gold,-int(item[4]))
+		assert_eq(_option(item[3]).gold, -float(item[4]))
 		assert_false(_option(item[3]).enabled)
 		road.road_favors_enabled=true
 		var option := _option(item[3])
@@ -60,7 +60,7 @@ func test_real_prior_choices_unlock_three_bounded_later_favors() -> void:
 func test_no_favor_without_prior_fact_and_other_options_unchanged() -> void:
 	_card("act2_salt_for_flour")
 	var original: Array = road.options(RunState)
-	assert_eq(_option("food").gold,-6)
+	assert_eq(_option("food").gold, -6.0)
 	assert_false(_option("food").has("road_favor"))
 	road.facts["mill_repaired"]=true
 	assert_eq(_option("gear"),original[1])
@@ -69,3 +69,24 @@ func test_no_favor_without_prior_fact_and_other_options_unchanged() -> void:
 	assert_false(_option("food").enabled)
 	assert_eq(road.resolve_event(RunState,"food"),"")
 	assert_eq(RunState.gold,2)
+
+func test_contractor_unlocks_bridge_after_restore_without_review_favors(choice = use_parameters(["tools", "supplies", "pass"])) -> void:
+	road.road_favors_enabled = false
+	if choice == "supplies":
+		_card("act2_horseshoe_on_door")
+		assert_false(road.resolve_event(RunState, "iron").is_empty())
+	_card("act2_marked_contractor")
+	assert_eq(_option("supplies").enabled, choice == "supplies")
+	var gold_before := RunState.gold
+	assert_false(road.resolve_event(RunState, choice).is_empty())
+	var balance := gold_before - (8 if choice == "tools" else 0)
+	assert_eq(RunState.gold, balance)
+	var snapshot := SAVE.route_snapshot(road)
+	road = RUN.new()
+	SAVE.restore_route(road, snapshot)
+	_card("act2_rope_under_bridge")
+	assert_eq(_option("crew").enabled, choice != "pass")
+	var result: String = road.resolve_event(RunState, "crew")
+	assert_eq(result.is_empty(), choice == "pass")
+	assert_eq(road.facts.has("bridge_repaired"), choice != "pass")
+	assert_eq(RunState.gold, balance, "crew does not charge a second time")

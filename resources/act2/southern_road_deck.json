@@ -568,7 +568,7 @@
       {
         "id": "tools",
         "choice_art": "res://assets/pixel/events/act2/choices/act2_marked_contractor/tools.webp",
-        "choice_preview": "Выкупить инструменты, чтобы собрать дорожную бригаду.",
+        "choice_preview": "Бригада с инструментами сможет починить мост без платы.",
         "label": "Выкупить инструменты",
         "gold": -8,
         "flags": [
@@ -579,7 +579,7 @@
       {
         "id": "supplies",
         "choice_art": "res://assets/pixel/events/act2/choices/act2_marked_contractor/supplies.webp",
-        "choice_preview": "Дать мастерам железо. Бригада сможет помочь на дороге.",
+        "choice_preview": "С этим железом бригада сможет починить мост без платы.",
         "label": "Отдать железо кузнеца",
         "requires": [
           "repair_iron"
@@ -593,7 +593,8 @@
         "id": "pass",
         "choice_art": "res://assets/pixel/events/act2/choices/act2_marked_contractor/pass.webp",
         "choice_preview": "Оставить подрядчика у мастерской и идти дальше.",
-        "label": "Пройти мимо"
+        "label": "Пройти мимо",
+        "result_copy": "Подрядчик остался у мастерской"
       }
     ]
   },
@@ -610,14 +611,16 @@
         "choice_art": "res://assets/pixel/events/act2/choices/act2_salt_for_flour/food.webp",
         "choice_preview": "Пополнить отрядные припасы на рынке.",
         "label": "Купить провизию",
+        "result_copy": "Отряд пополнил припасы",
         "gold": -6,
         "heal": 17
       },
       {
         "id": "gear",
         "choice_art": "res://assets/pixel/events/act2/choices/act2_salt_for_flour/gear.webp",
-        "choice_preview": "Получить защитный талисман.",
-        "label": "Купить защитный талисман",
+        "choice_preview": "Реликвия для защиты союзников.",
+        "label": "Купить цепь щитоносца",
+        "result_copy": "Куплена реликвия",
         "gold": -18,
         "relic": "shieldbond"
       },
@@ -625,7 +628,8 @@
         "id": "pass",
         "choice_art": "res://assets/pixel/events/act2/choices/act2_salt_for_flour/pass.webp",
         "choice_preview": "Уйти с рынка без покупки.",
-        "label": "Оставить золото"
+        "label": "Оставить золото",
+        "result_copy": "Отряд ушёл с рынка без покупок"
       }
     ]
   },

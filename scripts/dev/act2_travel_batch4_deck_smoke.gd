@@ -1,6 +1,5 @@
 extends SceneTree
 ## Actual full F6 card -> committed resolver -> corrected film -> next offer.
-const PLAYER := preload("res://scripts/dev/act2_travel_batch2_player.gd")
 const MARKET := preload("res://scripts/travel/act2_batch4_motion.gd")
 const EVENT_IDS := ["act2_debt_board", "act2_marked_contractor", "act2_salt_for_flour"]
 const DECK := "res://scenes/dev/act2_southern_road_deck.tscn"
@@ -41,7 +40,35 @@ func _blocked(host: Control, id: String, label: String) -> void:
 	var before := _snapshot(host)
 	_check(not host.choose_event(id) and host.phase=="card" and _snapshot(host)==before, label)
 
+func _check_market_copy(host: Control) -> void:
+	for roles in [["mage"], ["ranger", "mage"], ["knight"], ["knight", "mage"]]:
+		host._show_start()
+		_check(host.start_review(1, 713, false, roles[0]), "market party")
+		if roles.size() > 1:
+			_check(host.state.recruit_companion(roles[1], "QA"), "second hero")
+		host.route.facts["mill_repaired"] = true
+		host.state.gold = 18
+		_check(_offer(host, "act2_salt_for_flour"), "market preview")
+		var row: Control = host.screen.get_node("EventChoices")
+		var gear: Button = row.get_node("gear")
+		var copy: String = gear.accessibility_description
+		_check(row.get_node("food/Copy/Cost").text == "−6 золота · останется 12", "review-only discount stays off")
+		_check(not gear.disabled and gear.get_node("Copy/Cost").text.ends_with("останется 0"), "exact payment remains possible")
+		_check(gear.get_node("Copy/Action").text.to_upper().contains(host.state.get_artifact("shieldbond").title), "actual relic named before purchase")
+		_check(copy.contains("12%") and copy.contains("150"), "cover rules remain readable")
+		_check(copy.contains("Нет Рыцаря") == (not "knight" in roles), "absent Knight warning")
+		_check(copy.contains("Некого прикрывать") == (roles == ["knight"]), "solo Knight warning")
+		_check(host.state.artifact_ids.is_empty() and host.state.gold == 18, "inspection is free")
+		host.state.add_artifact("shieldbond")
+		host.state.gold = 0
+		host._show_card()
+		gear = host.screen.get_node("EventChoices/gear")
+		_check(gear.disabled and gear.accessibility_description.contains("уже есть"), "duplicate is visibly blocked")
+		_blocked(host, "gear", "no duplicate payment")
+
 func _run() -> void:
+	# Load after autoloads are ready so the film can access SoundDirector.
+	var player_script: GDScript = load("res://scripts/dev/act2_travel_batch2_player.gd")
 	var host: Control = (load(DECK) as PackedScene).instantiate()
 	root.add_child(host)
 	var cases := 0
@@ -68,7 +95,7 @@ func _run() -> void:
 				if not _check(host.choose_event(branch.id) and host.phase=="travel","resolved event starts travel: "+profile.id+"/"+branch.id):
 					continue
 				var movie: Control = host.screen.get_child(0)
-				if not _check(movie.get_script()==PLAYER and is_instance_valid(movie.stage) and movie.stage.get_script()==MARKET,"uses corrected layered candidate"):
+				if not _check(movie.get_script()==player_script and is_instance_valid(movie.stage) and movie.stage.get_script()==MARKET,"uses corrected layered candidate"):
 					continue
 				_check(movie.stage.available and movie.stage.event_id==profile.id and movie.stage.action==branch.id and movie.stage.roles==host.state.party_roles,"exact resolved outcome and roster")
 				_check(movie.stage.profile.has("scale_reference"),"environment-calibrated profile retained")
@@ -83,7 +110,7 @@ func _run() -> void:
 				var after := _snapshot(host)
 				_check(not host.choose_event(branch.id),"cannot replay choice during film")
 				_check(movie.caption==host.last_message and movie.text.text.contains(profile.title),"real result caption / opening title")
-				movie._process(PLAYER.FILM.IN_END)
+				movie._process(player_script.FILM.IN_END)
 				_check(movie.text.text==host.last_message and _snapshot(host)==after,"film reveals real result without mutating state")
 				movie.stage.seek(4.7)
 				if profile.id=="act2_marked_contractor":
@@ -95,7 +122,7 @@ func _run() -> void:
 				var emitted := [0]
 				movie.finished.connect(func(): emitted[0]+=1)
 				if count==2:
-					movie._process(PLAYER.FILM.FILM_END)
+					movie._process(player_script.FILM.FILM_END)
 				else:
 					movie.find_child("Continue",true,false).pressed.emit()
 				movie._finish()
@@ -124,7 +151,7 @@ func _run() -> void:
 	host.state.gold=40
 	_check(host.state.add_artifact("shieldbond"),"existing artifact fixture")
 	_blocked(host,"gear","owned shieldbond cannot be purchased twice")
-	var rejected := PLAYER.new()
+	var rejected: Control = player_script.new()
 	_check(not rejected.prepare("act2_salt_for_flour",["knight"],"invalid","",MARKET) and rejected.stage==null,"unsupported film safely refuses")
 	rejected.free()
 	# A committed choice must continue even when no matching film exists.
@@ -133,6 +160,11 @@ func _run() -> void:
 	var committed := _snapshot(host)
 	host._continue_after("act2_salt_for_flour",summary,"invalid")
 	_check(host.phase=="offer" and host.route.offered.size()==2 and _snapshot(host)==committed,"unsupported presentation never blocks committed result")
+	_check_market_copy(host)
 	host.free()
+	await process_frame
+	await root.get_node("SoundDirector").release_for_exit()
+	OS.delay_msec(160)
+	await process_frame
 	print("TRAVEL II market deck: %d/%d checks; %d failures; %d cases" % [checks-failures,checks,failures,cases])
 	quit(0 if failures==0 else 1)
