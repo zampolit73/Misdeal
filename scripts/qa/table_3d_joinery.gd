@@ -16,6 +16,14 @@ var _covers: Array[Node3D] = []
 var shown := Vector2i(-1,-1)
 var _tool := SurfaceTool.new()
 var _finish := ShaderMaterial.new()
+var _rim_finish: ShaderMaterial
+var heights := Vector2.ZERO
+
+func light(heat: float, pulse: float) -> void:
+	var state := Vector2(heat,pulse)
+	_finish.set_shader_parameter("lanterns",state)
+	if _rim_finish != null:
+		_rim_finish.set_shader_parameter("lanterns",state)
 
 func _init() -> void:
 	_finish.shader = Shader.new()
@@ -174,6 +182,7 @@ func display(draw: int,discard: int) -> void:
 		shown[i] = counts[i]
 		var stack := _stacks[i]
 		stack.visible = counts[i]>0
+		heights[i] = LINING*TRAY_SCALE
 		if not stack.visible:
 			stack.mesh = null
 			continue
@@ -193,10 +202,12 @@ func display(draw: int,discard: int) -> void:
 		stack.mesh = _tool.commit()
 		_tool.clear()
 		_covers[i].position.y = height+0.0018
+		heights[i] = height*TRAY_SCALE
 
 const FINISH_SHADER := """
 shader_type spatial;
 render_mode cull_disabled;
+uniform vec2 lanterns = vec2(0.0,1.0);
 varying vec3 local_p;
 varying vec2 finish;
 varying vec3 axis;
@@ -253,23 +264,30 @@ void fragment(){
 		color+=vec3(0.41,0.238,0.093)*(0.74*blind+0.91*foil)*(0.55+0.45*wear);
 		lustre=0.16+0.29*blind;
 	}else if(finish.x<3.5){
+		// The paper stays matte. The worn leaf survives on the bevels
+		// and at the two protected ends of the fore-edge.
 		float run=local_p.x+local_p.z;
-		float burnish=grain(vec2(run*4.39,local_p.y*22.0));
-		float leaf=mix(0.71,1.16,burnish);
-		float blind=1.0-smoothstep(0.22,0.39,abs(local_p.x));
-		float fleck=smoothstep(0.64,0.84,wear+0.18*pits);
-		color=mix(vec3(0.395,0.193,0.086),vec3(0.84,0.568,0.273),0.24+0.53*wear+0.21*blind);
-		color*=leaf*(0.91+0.12*pits);
-		color+=vec3(0.15,0.092,0.034)*fleck;
-		lustre=0.13*fleck;
+		float edge_age=grain(vec2(run*8.4+0.34*wear,local_p.y*16.0));
+		float tips=smoothstep(0.21,0.38,abs(local_p.x));
+		float laid=grain(vec2(run*3.9,local_p.y*104.0));
+		float life=smoothstep(0.35,0.77,edge_age+0.18*tips);
+		float gild=life*(0.11+0.35*tips+0.41*abs(axis.y));
+		float foot=smoothstep(0.059,0.145,local_p.y);
+		vec3 fibre=mix(vec3(0.306,0.192,0.12),vec3(0.681,0.49,0.305),laid);
+		color=mix(fibre,vec3(0.69,0.382,0.114),gild);
+		color*=(0.72+0.28*foot)*(0.84+0.19*wear+0.08*pits);
+		lustre=0.39*gild;
 	}else if(finish.x<4.5){
 		color=vec3(0.224,0.097,0.049)*(0.68+0.49*wear);
 	}else{
 		color=vec3(0.103,0.066,0.059)*(0.79+0.46*wear);
 	}
 	color*=v;
-	ALBEDO=color*0.63;
-	EMISSION=color*(0.34+0.50*lit+0.31*rim*lustre);
+	float paper=step(2.5,finish.x)*(1.0-step(4.5,finish.x));
+	vec3 bay=mix(vec3(0.065,0.098,0.149),vec3(0.24,0.061,0.019)*lanterns.y,lanterns.x);
+	vec3 reflected=bay*(0.23+0.77*abs(axis.x))*lustre*(0.37+0.63*wear);
+	ALBEDO=color*mix(0.63,0.53,paper);
+	EMISSION=color*(0.30+0.46*lit+0.28*rim*lustre)*(1.0-0.17*paper)+reflected;
 	METALLIC=lustre;
 	SPECULAR=0.16+0.22*lustre;
 	ROUGHNESS=0.77-0.42*lustre+0.11*pits;
@@ -319,9 +337,34 @@ func rim(parent: Node3D) -> void:
 			_face(frame*(a*ra),frame*(a*0.035+Vector3.UP*0.017),
 				frame*(b*0.035+Vector3.UP*0.017),frame*(b*rb))
 		_pin(frame,Vector3.UP*0.013,0.037)
+	_binding()
 	_tool.index()
 	var lip := _attach(parent,"TurnedRim",Vector3.ZERO,0.0)
-	lip.material_override = edge_material(false)
+	_rim_finish = edge_material(false)
+	lip.material_override = _rim_finish
+
+# Waxed thread sinks below the leather at both ends of each span.
+# Its entire cross section lives inside the outer two tooling lines.
+func _binding() -> void:
+	const COUNT := 216
+	for j: int in range(COUNT):
+		var prev := PackedVector3Array()
+		var variation := 0.86+0.11*sin(j*7.31)+0.07*cos(j*31.01)
+		for step: int in range(5):
+			var u := step*0.25
+			var theta := TAU*(j+0.106+0.79*u)/COUNT
+			var radial := Vector3(cos(theta),0,sin(theta))
+			var crown := sin(PI*u)
+			var anchor := radial*(4.296/1.078+0.012*(u-0.5))+Vector3.UP*(1.078+0.013*crown)
+			var row := PackedVector3Array()
+			for k: int in range(5):
+				var angle := PI*k*0.25
+				var point := anchor+radial*(0.010*cos(angle))+Vector3.UP*0.007*sin(angle)
+				row.append(point)
+				if step>0 and k>0:
+					_tool.set_uv2(Vector2(2,variation*(0.70+0.30*crown)))
+					_face(prev[k-1],row[k-1],point,prev[k])
+			prev=row
 
 func edge_material(metal: bool) -> ShaderMaterial:
 	var mat := ShaderMaterial.new()
@@ -329,6 +372,7 @@ func edge_material(metal: bool) -> ShaderMaterial:
 	mat.shader.code = """
 shader_type spatial;
 uniform bool brass;
+uniform vec2 lanterns = vec2(0.0,1.0);
 varying vec2 cut;
 varying vec3 p;
 varying vec3 axis;
@@ -363,16 +407,31 @@ void fragment(){
 	vec3 half_dir=normalize(view_dir+normalize(vec3(sign(p.x)*3.25,3.84,-1.25)-p));
 	float sparkle=pow(max(dot(half_dir,axis),0.0),36.0);
 	float incidence=pow(1.0-clamp(abs(dot(NORMAL,VIEW)),0.0,1.0),2.0);
-	if(brass||cut.x>0.5){
+	// Two narrow reflections from the windows break up the long brass lip.
+	vec3 reflected=reflect(-view_dir,axis);
+	vec3 opening=normalize(vec3(sign(p.x)*6.18,2.62,-5.95)-p);
+	float bay=pow(max(0.0,dot(reflected,opening)),12.0);
+	vec3 tint=mix(vec3(0.14,0.225,0.346),vec3(0.47,0.11,0.032)*lanterns.y,lanterns.x);
+	if(cut.x>1.5){
+		float twist=0.5+0.5*cos(216.0*a*2.0+1.6*axis.y);
+		vec3 flax=vec3(0.52,0.284,0.132)*weight*(0.71+0.22*twist+0.14*stain);
+		ALBEDO=flax*0.78;
+		EMISSION=flax*(0.38+0.27*high)+tint*bay*0.16;
+		METALLIC=0.0;
+		ROUGHNESS=0.77;
+	}else if(brass||cut.x>0.5){
 		// Glancing warm light runs across the high spots of the rolled lip.
 		float rim=pow(1.0-clamp(abs(dot(NORMAL,VIEW)),0.0,1.0),2.0);
 		float bright=0.11+0.27*high+0.24*rim+0.35*pow(high,9.0)+0.93*band*(0.28+0.72*high);
 		float age=smoothstep(0.47,0.81,stain+0.27*chips);
 		vec3 amber=mix(vec3(0.46,0.185,0.064),vec3(0.90,0.562,0.246),age)*polish;
-		amber*=weight;
+		float tarnish=0.74+0.22*age+0.062*chips;
+		amber*=weight*tarnish;
+		bright=bright/(1.0+0.46*bright);
 		ALBEDO=amber*0.63;
 		EMISSION=amber*bright*pool+vec3(0.25,0.135,0.073)*rim*chips+vec3(0.19,0.17,0.19)*ridge*polish*high;
-		EMISSION+=vec3(0.54,0.31,0.129)*sparkle*polish*weight;
+		EMISSION+=vec3(0.37,0.214,0.091)*sparkle*polish*weight+tint*bay*polish;
+		EMISSION*=0.87+0.061*lanterns.y;
 		METALLIC=0.71;
 		ROUGHNESS=0.31+0.27*(1.0-polish);
 	}else{
@@ -381,7 +440,7 @@ void fragment(){
 		float board=floor(arc);
 		float seam=min(fract(arc),1.0-fract(arc));
 		float joint=smoothstep(0.002,0.019,seam);
-		float seed=hash_at(vec2(board,4.13));
+		float seed=hash_at(vec2(mod(board,32.0),4.13));
 		float run=(fract(arc)-0.48)*0.848;
 		float w=p.y-0.51*(radial-4.16)+0.073*seed;
 		vec2 knot=vec2((run-0.15+seed*0.31)*0.35,w-0.98);
@@ -394,7 +453,8 @@ void fragment(){
 			0.29*stain+0.46*veins+0.16*ray+0.09*seed);
 		walnut*=weight*(0.53+0.47*joint)*(1.0-0.26*pore)*(0.84+0.23*chips);
 		ALBEDO=walnut*0.72;
-		EMISSION=walnut*(0.52+0.42*pool+0.43*high+0.29*band);
+		EMISSION=walnut*(0.41+0.33*pool+0.35*high+0.26*band);
+		EMISSION+=tint*bay*(0.29+0.19*veins);
 		EMISSION+=vec3(0.38,0.218,0.116)*(0.39*sparkle+0.24*incidence)*(0.51+0.49*veins)*weight;
 		METALLIC=0.02;
 		ROUGHNESS=0.41+0.17*stain+0.12*pore;

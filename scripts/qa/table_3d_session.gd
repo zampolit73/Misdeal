@@ -485,6 +485,9 @@ func _check_memory() -> bool:
 func _check_trays(rejected: int) -> bool:
 	var hall := table.get_node("DealerHall") as STAGE
 	var counts := Vector2i(table.deck_count_label.text.to_int(),table.discard_count_label.text.to_int())
+	if hall._hide_material==null:
+		return false
+	var heights: Vector2 = hall._hide_material.get_shader_parameter("pile_height")
 	if hall.fittings_3d.shown != counts or counts.y != rejected:
 		return false
 	for i: int in range(2):
@@ -495,6 +498,10 @@ func _check_trays(rejected: int) -> bool:
 				return false
 		elif not cover.is_visible_in_tree() or leaves.mesh==null or absf(leaves.get_aabb().end.y-cover.position.y)>0.003:
 			return false
+		var local_top := STAGE.Joinery.LINING if counts[i]==0 else leaves.get_aabb().end.y
+		if not is_equal_approx(heights[i],local_top*STAGE.Joinery.TRAY_SCALE):
+			return false
+	print("LIVE_TRAY_SHADOW_PASS ",heights)
 	print("LIVE_TRAYS_PASS ",counts)
 	return true
 

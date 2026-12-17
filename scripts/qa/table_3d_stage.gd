@@ -157,6 +157,7 @@ func _update_castle() -> void:
 	# key on the eyes, and use the existing lights to avoid extra passes.
 	var heat := smoothstep(1.35,4.0,phase)
 	var pulse := 0.94+0.09*sin(night_clock*4.26)+0.04*cos(night_clock*7.11)
+	fittings_3d.light(heat,pulse)
 	_alarm.light_energy = [0.0,0.0,0.37,1.24,2.64][phase]*pulse
 	_window_key.light_color = Color("83b6ff").lerp(Color("ff7035"),heat)
 	_window_key.light_energy = lerpf(2.82,3.68*pulse,heat)
@@ -299,7 +300,10 @@ func _build_props() -> void:
 	_sync_counts()
 
 func _sync_counts() -> void:
+	var previous := fittings_3d.shown
 	fittings_3d.display(_deck_value.text.to_int(),_discard_value.text.to_int())
+	if previous!=fittings_3d.shown and _hide_material!=null:
+		_hide_material.set_shader_parameter("pile_height",fittings_3d.heights)
 
 func _quad(parent: Node3D, texture: Texture2D, size: Vector2, pos: Vector3) -> void:
 	super._quad(parent,texture,size,pos)
@@ -390,6 +394,7 @@ uniform sampler2D artwork : source_color, filter_linear_mipmap, repeat_disable;
 uniform vec4 tray;
 uniform float corner;
 uniform vec2 turn;
+uniform vec2 pile_height;
 uniform float red_sky;
 uniform float breath = 1.0;
 varying vec3 position_ws;
@@ -429,7 +434,11 @@ void fragment(){
 	float pebble=grain(p*vec2(42.0,49.0)+1.74*wear+0.64*stain);
 	float split=1.0-smoothstep(0.019,0.093,abs(pebble-0.48));
 	float tooth=1.0-smoothstep(0.006,0.021,pixel_length);
-	float patina=0.63+0.18*pores+0.24*wear+0.16*stain+0.23*cloud;
+	// Broad dye variation and finer raised grain live at different scales.
+	vec2 sweep=vec2(0.83*p.x+0.51*p.y,0.83*p.y-0.51*p.x);
+	float fold=grain(sweep*vec2(3.7,15.0)+1.72*cloud+0.36*wear);
+	float pores_edge=smoothstep(0.39,0.74,fold)*tooth;
+	float patina=0.66+0.13*pores+0.18*wear+0.135*stain+0.24*cloud+0.093*fold;
 	patina*=1.0-0.18*split*tooth;
 	// Keep the D416 crescents, lettering and scuffs. End the painting
 	// inside the binding to exclude the old deck holders at its edges.
@@ -438,8 +447,8 @@ void fragment(){
 	// Keep the original red seal. Suppress the baked, low-resolution mottling
 	// between its strokes. The leather finish is continuous in world space.
 	float seal=smoothstep(0.17,0.48,print_color.r-0.65*print_color.g);
-	vec3 leather=mix(vec3(0.094,0.035,0.023),vec3(0.205,0.081,0.046),stain);
-	vec3 hide=mix(mix(leather,print_color*vec3(0.99,0.96,0.98),0.38+0.62*seal),vec3(0.147,0.055,0.030),lip);
+	vec3 leather=mix(vec3(0.096,0.032,0.024),vec3(0.199,0.078,0.043),0.61*cloud+0.39*stain);
+	vec3 hide=mix(mix(leather,print_color*vec3(0.99,0.96,0.98),0.24+0.76*seal),vec3(0.147,0.055,0.030),lip);
 	float cut=groove(radius-3.89,0.021,aa)+groove(radius-4.14,0.019,aa);
 	hide*=1.0-0.58*cut;
 	float pressure=smoothstep(0.48,0.92,wear)*smoothstep(0.31,0.72,stain);
@@ -448,11 +457,13 @@ void fragment(){
 	// nearest tray corners so the stitch does not cut across the cards.
 	float angle=atan(p.y,p.x+0.00001);
 	float arc=angle*36.0;
-	float step_mark=sin(arc*6.0+0.47);
-	float stitch=groove(radius-4.296+0.011*cos(arc*6.0),0.009,aa)*smoothstep(-0.41,0.3,step_mark);
+	float step_mark=sin(arc*3.0);
+	float stitch=groove(radius-4.296,0.017,aa);
+	float puncture=1.0-smoothstep(0.09,0.36+aa*11.0,abs(step_mark));
+	hide*=1.0-stitch*(0.29+0.59*puncture);
 	float line=groove(radius-4.221,0.009,aa)+0.66*groove(radius-4.363,0.013,aa);
 	float diamond=groove(abs(radius-4.294)+0.11*abs(sin(arc))-0.042,0.008,aa);
-	float foil=clamp(0.6*stitch+line+0.6*diamond,0.0,1.0)*(0.46+0.38*wear+0.16*pores);
+	float foil=clamp(line+0.61*diamond,0.0,1.0)*(0.46+0.38*wear+0.16*pores);
 	// Compass graduations in a recessed border. Four large points
 	// alternate with smaller cuts. Fade ticks before they alias.
 	float tick=abs(sin(angle*96.0));
@@ -473,7 +484,15 @@ void fragment(){
 	float pool=exp(-dot(light_delta,light_delta));
 	float shine=(0.066*gleam+0.23*pool+0.12*pool*pool)*(0.42+0.32*wear+0.26*pores);
 	float seat=tray_distance(p);
-	float occlusion=0.36+0.41*smoothstep(-0.02,0.066,seat)+0.23*smoothstep(0.0,0.24,seat);
+	// Offset the occluder away from the nearest window. The empty well
+	// only casts the thin base shadow. A tall stack has a softer edge.
+	float lift=p.x<0.0?pile_height.x:pile_height.y;
+	vec2 direction=vec2(-sign(p.x)*0.44,1.0);
+	float cast_gap=tray_distance(p-direction*lift*0.84);
+	float penumbra=0.017+0.55*lift;
+	float cast_mask=1.0-smoothstep(-0.044,penumbra,cast_gap);
+	float occlusion=0.32+0.46*smoothstep(-0.014,0.052,seat)+0.22*smoothstep(0.0,0.19,seat);
+	occlusion*=1.0-(0.27+0.16*red_sky)*cast_mask;
 	// Broad pools from the lancets and a narrower broken reflection from
 	// the candles on the return. Only the burnished ridges pick up the sky.
 	vec2 streak=vec2(abs(p.x)-3.36+p.y*0.35,p.y+0.90);
@@ -484,15 +503,23 @@ void fragment(){
 	float sky_glint=0.41*exp(-0.97*pow(abs(abs(p.x)-2.34+0.23*(p.y+1.24)),2.0)-1.46*pow(abs(p.y+1.69),2.0));
 	vec3 reflected=(sky*(1.34*rake+sky_glint)+vec3(0.155,0.067,0.023)*wax*breath)*(0.28+0.44*pores+0.41*wear+0.39*foil);
 	float height=0.16*wear+0.063*pores+0.12*stain-0.08*line-0.057*seal;
-	height+=0.081*(pebble-split)*tooth-0.078*scale-0.057*wheel;
+	height+=0.112*(pebble-split)*tooth-0.078*scale-0.057*wheel;
+	height+=0.082*fold-0.103*stitch-0.071*puncture*stitch-0.085*cut;
+	float nap=clamp((dFdx(height)*sign(p.x)-dFdy(height))*1.33,-0.16,0.19);
+	hide*=1.0+nap+0.058*pores_edge;
+	// A broken, burnished halo outside the stamped ring.
+	float press=groove(radius-3.817,0.048,aa)*smoothstep(0.18,0.81,fold);
+	hide+=vec3(0.068,0.032,0.013)*press;
 	float grazing=clamp(0.63+0.32*cloud+0.18*stain,0.0,1.0);
 	hide*=vec3(1.04,0.949,0.923)*grazing;
 	hide+=vec3(0.092,0.039,0.013)*seal*patina;
-	reflected*=0.91+0.26*pebble;
+	reflected*=0.76+0.28*pebble+0.21*pores_edge;
+	float fresnel=pow(1.0-clamp(eye.y,0.0,1.0),2.0);
+	reflected+=sky*fresnel*(0.07+0.22*pressure+0.24*pores_edge);
 	NORMAL=normalize(NORMAL+vec3(-dFdx(height),dFdy(height),0.0)*0.49);
 	ALBEDO=mix(hide*0.58,inlay*0.61,foil)*occlusion;
 	EMISSION=(mix(hide*0.78,inlay*0.73,foil)+vec3(1.0,0.55,0.23)*shine*breath+reflected)*occlusion;
-	ROUGHNESS=mix(0.83-0.19*wear-0.083*cloud,0.42,foil);
+	ROUGHNESS=mix(0.83-0.13*wear-0.08*cloud-0.12*pressure-0.16*press,0.42,foil);
 	METALLIC=foil*0.40;
 	SPECULAR=0.039+0.035*wear;
 }
@@ -506,3 +533,4 @@ void fragment(){
 		leather_finish.set_shader_parameter("turn",Vector2.from_angle(Joinery.PILE_YAW))
 		top.material_override=leather_finish
 		_hide_material=leather_finish
+		_hide_material.set_shader_parameter("pile_height",fittings_3d.heights)
