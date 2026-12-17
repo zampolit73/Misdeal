@@ -151,6 +151,15 @@ func _study_castle(stage: Node) -> void:
 	# Split the two reels between the CI runs. In canvas_items stretch
 	# the logical width is identical at both window sizes.
 	var sample_size := 1 if OS.get_environment("MISDEAL_DEALER_REEL") == "1" else 48
+	var air := stage.hall.get_node_or_null("WindowLight") as MeshInstance3D
+	if air==null or air.mesh==null or air.mesh.get_surface_count()!=1 or not air.is_visible_in_tree():
+		_fail("missing gallery light batch")
+		return
+	var scatter := air.material_override as ShaderMaterial
+	var tiles := stage.hall.material_override as ShaderMaterial
+	if scatter==null or tiles==null:
+		_fail("missing gallery shaders")
+		return
 	var thresholds := [0,0,0,1,1,1,2,2,2,3,3,3,4]
 	for resolved: int in range(13):
 		if STAGE.Vigil.phase_for(resolved,resolved==12) != thresholds[resolved]:
@@ -161,6 +170,11 @@ func _study_castle(stage: Node) -> void:
 		stage.night_clock = 1.60+phase*2.0
 		for i: int in range(sample_size):
 			stage._process(1.0/24.0)
+			if i==0 or i==sample_size-1:
+				for surface: ShaderMaterial in [scatter,tiles]:
+					if surface.get_shader_parameter("night")!=float(phase) or not is_equal_approx(float(surface.get_shader_parameter("hours")),stage.night_clock):
+						_fail("gallery clock or phase")
+						return
 			await _frame("castle_%d_%02d" % [phase,i])
 	stage.preview_phase = -1
 	stage.night_clock = saved_night
@@ -169,6 +183,7 @@ func _study_castle(stage: Node) -> void:
 	if RunState.current_offer_ids!=before or RunState.cards_resolved!=count:
 		_fail("castle study changed the deal")
 		return
+	print("LIVE_WINDOW_LIGHT_PASS one air surface and synchronized flagstones")
 	print("LIVE_CASTLE_PASS 13 positions, 5 phases, ",sample_size," frames per phase")
 
 # Off-axis detail from the seat, preserving the same 216 x 472 design-pixel
