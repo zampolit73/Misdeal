@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.53 · 5747249 (2026-12-17)** The optional [Table 3D](qa/TABLE_3D_PROTOTYPE.md) now has geometric stitching, matte cut paper, localized gilt wear and stack-height-driven contact shadows. Window tint reaches the rolled lip and fittings. Existing deck size, camera, interaction and gameplay remain on their previous paths.
+
 **Table 3D V0.52 · 6643159 (2026-12-17)** The optional [Table 3D](qa/TABLE_3D_PROTOTYPE.md) now uses a turned walnut and brass edge, tooled leather and fitted pile stops. Retained tray footprints, card count logic, seated camera, hall and approved artwork. Prototype only.
 
 **Table 3D V0.51 · 808bd0f (2026-12-17)** The [Table 3D hall](qa/TABLE_3D_PROTOTYPE.md) in `qa/table-3d-prototype` now has cusped lancets, bundled shafts and layered light through the two windows. Scattered light and floor illumination share the castle clock. The 0.50 dealer, story triggers, interaction geometry and main remain unchanged.

@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.53 · 5747249 (2026-12-17)** Sewed the leather border of the 3D prototype with 216 raised stitches. Dimmed the deck edges and brass, changed the grain of the hide and tied the softness and reach of the pile shadows to their actual height.
+
 **Table 3D V0.52 · 6643159 (2026-12-17)** Rebuilt the QA table edge as a stepped walnut profile with rolled metal bands and rosette studs. Added a graduated ring on the leather, mitred tray fittings, aged paper edges and a pressed lining border. Reduced card offsets to clear the side stops.
 
 **Table 3D V0.51 · 808bd0f (2026-12-17)** Carved new stone cusps and grouped shafts around the two windows in the optional 3D table. Drifting dust catches moonlight and firelight in the aisles. The light bands continue across the flagstones.

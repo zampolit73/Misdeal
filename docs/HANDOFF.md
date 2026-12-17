@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.53 · 5747249 (2026-12-17)** Stay on `qa/table-3d-prototype`, F6 `scenes/qa/table_3d_run.tscn`. Inspect the draw pile, empty lining and binding against 0.52. Select one card and check both shadows, then return to the deal and toggle F4. `LIVE_TRAY_SHADOW_PASS` compares actual leaf height to the shader input. See [native evidence](qa/TABLE_3D_PROTOTYPE.md). Check small-size stitch shimmer, transparent costs and frame pacing on Windows, plus the pre-existing shutdown warning.
+
 **Table 3D V0.52 · 6643159 (2026-12-17)** Use `qa/table-3d-prototype` and F6 `scenes/qa/table_3d_run.tscn`. Inspect the front edge and both piles, then discard once and check F4. Compare `tray_draw.webp`, `tray_discard.webp` and `turned_rim.webp` with the seat. See the [construction and native run](qa/TABLE_3D_PROTOTYPE.md). Watch for thin trim shimmer and check GPU cost on Windows. Keep the Table's existing count labels authoritative.
 
 **Table 3D V0.51 · 808bd0f (2026-12-17)** Stay on `qa/table-3d-prototype`. F6 `scenes/qa/table_3d_run.tscn`. Look at the moon, bridge, sill and dust against each lancet, then test the two books, Memory and F4. [Hall evidence](qa/TABLE_3D_PROTOTYPE.md) includes the new light synchronization check. Next measure transparent overdraw and frame pacing on the target GPU, inspect shimmer at 960×540 and investigate the persistent ObjectDB warning. Keep the in-game camera, projected hulls and single air surface.
