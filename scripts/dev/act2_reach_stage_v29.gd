@@ -17,7 +17,7 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 	var partner: BattleUnit
 	if is_instance_valid(knight) and is_instance_valid(guard) and guard.alive and knight.target==guard:
 		var gap := display_point(guard)-display_point(knight)
-		var weight := smoothstep(57.0,74.0,gap.y)*(1.0-smoothstep(22.0,31.0,absf(gap.x)))
+		var weight := smoothstep(62.0,70.0,gap.y)*(1.0-smoothstep(30.0,44.0,absf(gap.x)))
 		weight *= 1.0-smoothstep(82.0,145.0,knight.position.distance_to(guard.position))
 		var side := 1.0 if guard.position.x>=knight.position.x else -1.0
 		turn = (Vector2(side*48.0,23.0)-gap)*weight
@@ -43,6 +43,6 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 			near *= smoothstep(22.0,35.0,absf(gap.x))
 			goal = (contact-gap)*near
 		var prior := Vector2(approach_steps.get(actor,Vector2.ZERO))
-		var step := prior.move_toward(goal,(335.0 if actor==guard or actor==partner else 235.0)*dt)
+		var step := prior.move_toward(goal,(420.0 if actor==guard or actor==partner else 235.0)*dt)
 		approach_steps[actor] = step
 		offsets[actor] = Vector2(offsets.get(actor,Vector2.ZERO))+step
