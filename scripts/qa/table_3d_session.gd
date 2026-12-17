@@ -373,6 +373,11 @@ func _details(stage: Node) -> void:
 	cam.look_at(Vector3(0.0,3.46,-2.19))
 	cam.fov = 32.5
 	await _frame("08_portrait")
+	if OS.get_environment("MISDEAL_DEALER_REEL") == "1":
+		# Inspect pupil, lid corners and strand filtering at the same frozen pose.
+		cam.look_at(Vector3(0.0,3.64,-2.19))
+		cam.fov = 15.5
+		await _frame("dealer_expression")
 	cam.position = Vector3(1.93,3.29,1.31)
 	cam.look_at(Vector3(2.84,1.57,-1.09))
 	cam.fov = 32.5

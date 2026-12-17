@@ -299,6 +299,8 @@ void fragment(){
 const FACE_MOTION := """
 uniform vec4 muscle;
 uniform float eye_shell;
+uniform float hair_weight;
+uniform vec2 follow_through;
 void vertex(){
 	float x=UV2.x-0.5;
 	float y=3.0*(1.0-UV2.y);
@@ -315,6 +317,12 @@ void vertex(){
 	float crease=exp(-pow(abs(x*14.0),2.0)-pow(abs((y-2.112)*23.0),2.0))*muscle.z;
 	float lift=side*(0.033*corner+0.014*cheek+0.009*nose);
 	float squeeze=(0.005*side+0.006*muscle.w)*lower;
+	// Bend the free ends only. Both the opaque locks and the fine
+	// filaments use the same bind coordinates and deformation.
+	float free_end=hair_weight*(1.0-smoothstep(1.15,1.71,y));
+	float group=sin(26.0*x+3.4*y);
+	VERTEX.x+=free_end*(follow_through.x*(0.86+0.14*group)+0.003*group);
+	VERTEX.z+=free_end*(follow_through.y+0.004*group);
 	VERTEX.y+=front*(lift+squeeze-0.008*crease-0.009*jaw*muscle.z);
 	VERTEX.x+=front*smoothstep(0.0,0.036,ax)*sign(x)*(side*(0.010*corner+0.006*nose)-0.005*crease);
 	VERTEX.z+=front*(side*(0.013*cheek+0.004*nose)+0.005*crease+0.52*squeeze);
@@ -377,7 +385,15 @@ void fragment(){
 	vec2 tile=mix(growth,lip_hair,upper);
 	float coarse=(1.0-smoothstep(1.955,2.035,y))*locks;
 	float replace_uv=coarse*max(smoothstep(1.53,1.686,y),smoothstep(0.15,0.231,abs(x)));
-	vec3 texel=texture(sculpt,mix(UV,tile,replace_uv),-0.16+0.86*locks*far_field).rgb;
+	vec2 mapped=mix(UV,tile,replace_uv);
+	vec3 texel=texture(sculpt,mapped,-0.16+0.86*locks*far_field).rgb;
+	if(locks>0.5){
+		// Retain dark channels between locks while rolling off single
+		// bright hairs. Mip levels cover the painted texture, not the silhouette.
+		vec3 clump=texture(sculpt,mapped,1.82+0.55*far_field).rgb;
+		texel=mix(texel,clump,0.48+0.20*far_field);
+		texel=texel*1.11/(vec3(1.0)+0.55*texel);
+	}
 	vec3 grey=vec3(dot(texel,vec3(0.23,0.64,0.13)));
 	// The existing face map supplies pigmentation and fine height. Let
 	// the animated compression change the shape of the wrinkle shadows.
@@ -432,10 +448,18 @@ void fragment(){
 	float flow_y=y+0.064*sin(9.2*abs(x))+0.054*abs(x);
 	float root=mix(flow_x,flow_y,upper);
 	float fiber=sin(root*801.0)+0.64*sin(root*447.0+sin(x*22.0+y*17.0));
-	silver*=1.0+0.15*fiber*coarse*(1.0-smoothstep(0.0012,0.005,fwidth(root)));
+	silver*=1.0+0.073*fiber*coarse*(1.0-smoothstep(0.0012,0.005,fwidth(root)));
 	float depth=(0.51+0.49*COLOR.r)*(0.58+0.42*center)*hood;
 	depth*=1.0-0.92*smoothstep(0.25,0.323,abs(x));
 	depth*=1.0-0.28*upper;
+	// A combed sheen crosses the large curved locks and breaks at
+	// the parting below the mouth. Keep the muzzle darker than the chin.
+	float waves=sin(76.0*root+0.83*sin(43.0*root+2.1*y));
+	float cleft=feature(vec2((x+0.012*sin(17.0*y))*30.0,(y-1.596)*8.0));
+	float lip_shadow=feature(vec2(x*9.2,(y-1.705)*22.0));
+	float band=feature(vec2((y-1.46-0.13*waves-0.21*x)*5.8,x*2.8));
+	depth*=1.0+coarse*(0.098*waves-0.25*cleft-0.32*lip_shadow);
+	silver+=coarse*(vec3(0.034,0.037,0.045)+band*vec3(0.046,0.045,0.043));
 	vec3 hair=silver*depth*(0.44+0.37*warm+0.19*bounce);
 	vec3 glint=silver*depth*(vec3(0.35,0.28,0.24)*warm+vec3(0.215,0.212,0.22)
 		+vec3(0.18,0.26,0.39)*cool+vec3(0.10,0.073,0.055)*bounce);
@@ -458,7 +482,7 @@ void fragment(){
 		float oval=u*u+v*v;
 		// Blend to the recessed eyelid outside the corneal aperture. A
 		// discard here left a black triangular gap at each outer corner.
-		float opening=1.0-smoothstep(0.76,1.02,oval);
+		float opening=1.0-smoothstep(0.64,1.09,oval);
 		// Continue the model's actual eyelid atlas across its recessed
 		// corners, including the slack lower edge on a sideways glance.
 		float atlas_y=429.0+(2.044-y)*1398.0;
@@ -468,18 +492,38 @@ void fragment(){
 		float wet=(1.0-0.59*smoothstep(0.25,1.0,oval))*(1.0-0.48*smoothstep(-0.3,1.0,v));
 		ALBEDO=mix(eyelid,vec3(0.34,0.28,0.225)*wet,opening);
 		EMISSION=mix(eyelid*0.48,vec3(0.165,0.138,0.116)*wet,opening);
-		SPECULAR=0.085;
-		ROUGHNESS=0.49;
+		// Warm the tear duct and carry a short, filtered reflection
+		// along the lower eyelid without drawing a line over the iris.
+		float duct=feature(vec2((u+0.83)*5.5,(v+0.05)*2.8));
+		float meniscus=wrinkle(v+0.76-0.62*u*u,0.092)*opening;
+		ALBEDO=mix(ALBEDO,eyelid*vec3(1.08,0.62,0.58),0.72*duct);
+		EMISSION+=vec3(0.083,0.059,0.046)*meniscus+vec3(0.043,0.012,0.009)*duct;
+		SPECULAR=0.12;
+		ROUGHNESS=0.42;
 	}
 	if(shine>0.8){
-		// Dark limbal ring and a warmer lower crescent below the lash.
-		float r=length(vec2((abs(x)-0.135)/0.019,(y-2.043)/0.018));
-		float iris=(1.0-smoothstep(0.73,1.0,r))*(1.0-smoothstep(2.039,2.056,y));
-		float ray=atan(y-2.043,abs(x)-0.135+0.000001);
-		iris*=0.93+0.13*sin(18.0*ray+0.6*sin(ray*5.0))*(1.0-smoothstep(0.1,0.4,fwidth(ray)));
-		float amber=1.0-step(0.72,pigment.r);
-		ALBEDO*=mix(1.0,0.48+0.64*iris,amber);
-		EMISSION=mix(EMISSION*1.38,vec3(0.090,0.044,0.017)+vec3(0.357,0.176,0.041)*iris,amber);
+		// The iris and catchlight have separate geometry. Use rest-space
+		// radial coordinates so the iris travels with its bone and blink.
+		vec2 lens_uv=vec2((abs(x)-0.135)/0.019,(y-2.043)/0.018);
+		float r=length(lens_uv);
+		float blur=clamp(0.46*fwidth(r),0.045,0.30);
+		float pupil=smoothstep(0.405-blur,0.405+blur,r);
+		float border=1.0-smoothstep(0.78-blur,0.98+blur,r);
+		float ray=atan(lens_uv.y,lens_uv.x+0.00001);
+		float spokes=sin(21.0*ray+2.7*r+0.47*sin(7.0*ray));
+		spokes*=1.0-smoothstep(0.09,0.35,fwidth(ray));
+		float light=1.0-smoothstep(-0.42,0.81,lens_uv.y);
+		float amber=pupil*border*(0.27+0.73*light)*(1.0+0.18*spokes);
+		float collarette=wrinkle(r-0.51,0.078)*pupil;
+		float reflection=feature((lens_uv-vec2(-0.26*sign(x),0.34))*vec2(2.6,5.0));
+		vec3 iris_color=vec3(0.019,0.011,0.008)+vec3(0.39,0.17,0.034)*amber;
+		iris_color+=vec3(0.092,0.041,0.008)*collarette*light;
+		iris_color+=vec3(0.037,0.056,0.081)*reflection;
+		float glimmer=step(0.72,pigment.r);
+		ALBEDO=mix(iris_color*0.68,ALBEDO,glimmer);
+		EMISSION=mix(iris_color,EMISSION*1.25,glimmer);
+		SPECULAR=0.10;
+		ROUGHNESS=0.38;
 	}
 }
 """
@@ -497,7 +541,7 @@ void fragment(){
 	float brow=smoothstep(1.96,2.044,y);
 	float silver=smoothstep(0.05,0.98,UV.x);
 	float root=smoothstep(0.0,0.33,UV.y);
-	float strand=(0.12+silver*0.43)*(0.63+0.37*root)*(1.0-0.49*brow);
+	float strand=(0.135+silver*0.343)*(0.63+0.37*root)*(1.0-0.49*brow);
 	float edge=smoothstep(0.06,0.27,x);
 	vec3 tint=mix(vec3(1.0,0.88,0.75),vec3(0.71,0.83,1.0),edge);
 	// Integrate the projected width of the tapered tips over the opaque
@@ -507,7 +551,7 @@ void fragment(){
 	float distant=smoothstep(0.0031,0.0077,footprint);
 	float taper=(0.23+0.77*min(1.0,UV.y*6.0))*(1.0-0.97*UV.y*UV.y);
 	float coverage=clamp(0.00285*taper/max(footprint,0.0001),0.0,1.0);
-	ALPHA=coverage*(0.86-0.36*distant);
+	ALPHA=coverage*(0.86-0.36*distant)*mix(0.67,1.0,brow);
 	strand=mix(strand,0.33*(1.0-0.54*brow),0.39*distant);
 	float rim=0.45+0.55*abs(dot(NORMAL,VIEW));
 	ALBEDO=tint*strand*(0.39+0.14*rim);
@@ -517,6 +561,7 @@ void fragment(){
 }
 """
 	face_layers.clear()
+	wisps.set_shader_parameter("hair_weight",1.0)
 	face_layers.append(wisps)
 	# Stock glTF eye pieces carry no albedo. Bind the same full atlas
 	# as the head, never the small D416 painting behind the player UI.
@@ -540,7 +585,9 @@ void fragment(){
 		mat.set_shader_parameter("eye_shell",1.0 if source.resource_name == "Sclera" else 0.0)
 		mat.set_shader_parameter("flesh",1.0 if source.resource_name == "Weathered" else 0.0)
 		mat.set_shader_parameter("painted",1.0 if source.albedo_texture != null else 0.0)
-		mat.set_shader_parameter("locks",1.0 if source.resource_name in ["IronGrey","Charcoal","Silver"] else 0.0)
+		var hair_weight := 1.0 if source.resource_name in ["IronGrey","Charcoal","Silver"] else 0.0
+		mat.set_shader_parameter("locks",hair_weight)
+		mat.set_shader_parameter("hair_weight",hair_weight)
 		mat.set_shader_parameter("pigment",source.albedo_color)
 		mat.set_shader_parameter("shine",1.0 if source.resource_name in ["Iris","Catchlight"] else (0.37 if source.resource_name == "Sclera" else 0.0))
 		portrait.set_surface_override_material(index,mat)
@@ -569,8 +616,13 @@ func pose(time: float, selected: int, beat: float) -> void:
 	var left := response*(1.0-0.76*bias)
 	var right := response*(0.17+0.74*bias)
 	expression = Vector4(left,right,pressure,clampf(0.36*attended+blink+0.35*beat,0.0,1.0))
+	# The eyes lead the skull during a turn. Use the difference as a
+	# bounded lag so deterministic QA and restored poses need no history.
+	var lag := clampf(glance-head_follow,-0.65,0.65)
+	var drift := Vector2(-0.036*lag+0.005*sin(1.52*time-0.84),0.009*sin(1.52*time-0.73)+0.013*beat)
 	for layer in face_layers:
 		layer.set_shader_parameter("muscle",expression)
+		layer.set_shader_parameter("follow_through",drift)
 	for i: int in range(2):
 		var side := -1.0 if i == 0 else 1.0
 		var raised := maxf(0.0,side*head_follow)
@@ -579,7 +631,7 @@ func pose(time: float, selected: int, beat: float) -> void:
 		_offset(lids[i],Vector3(0,-0.044*blink-squint*(1.0-blink),0.007*blink))
 		_offset(eyes[i],Vector3(0,-0.017*blink,0))
 		rig.set_bone_pose_scale(eyes[i],Vector3(1.0,1.0-0.985*blink,1.0))
-		_offset(irises[i],Vector3(0.012*glance*(1.0-0.35*return_gaze),0.0008*glance_down+0.0014*breath,0.003-0.0015*side*glance))
+		_offset(irises[i],Vector3(0.012*glance*(1.0-0.35*return_gaze),-0.0021*glance_down+0.0009*breath,0.003-0.0015*side*glance))
 		var arch := 0.040*raised-0.011*attended-0.012*beat+0.005*breath*side-0.004*blink
 		_offset(brows[i],Vector3(-side*0.008*pressure,arch,0.004*raised))
 	rig.set_bone_pose_rotation(beard,Quaternion(Vector3.RIGHT,0.013*sin(time*1.9)+beat*0.047))
