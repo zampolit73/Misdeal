@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.48 · 2026-12-17** [Chronicle and split](docs/qa/travel_road_v5/chronicle_split.md). The Chronicle now shows Southern Road progress, defeats, relics and the final grain choice while preserving original Act I history.
+
 **Travel 2.47 · 2026-12-17** [Gart and epilogue](docs/qa/travel_road_v5/gart_epilogue.md). Added a placement warning for allies within Gart’s axe radius, persistent rage feedback and keyboard focus for grain distribution.
 
 **Travel 2.46 · 2026-12-17** [Granary and yard](docs/qa/travel_road_v5/granary_yard.md). Prioritized free release when a guide is available. Added the granary medic cooldown and a route-specific preview of Gart’s second wave.

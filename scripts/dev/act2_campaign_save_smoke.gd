@@ -206,8 +206,46 @@ func _win(failure: bool=false) -> bool:
 	_check(after.state.deals_survived==before.state.deals_survived+1,"one cumulative battle win")
 	return await _reopen()
 
+func _check_chronicle() -> void:
+	var book: Control = load("res://scripts/ui/wizard_chronicle.gd").new()
+	root.add_child(book)
+	var legacy := {"role":"knight", "party":["knight"], "style":"", "oath":0, "last_deal":false,
+		"relics":[], "card":13, "won":true, "date":"2026-12-16T12:00:00"}
+	var entry := legacy.duplicate(true)
+	entry.date = "2026-12-15T12:00:00"
+	var road := {"cards":7.0, "date":"2026-12-17T14:15:00", "won":false, "finished":false,
+		"ending":"", "last_deal":true, "relics":["blind_quiver"]}
+	entry.act2 = road
+	var history := {"old":legacy, "current":entry}
+	var original := history.duplicate(true)
+	book.set_history(history, "")
+	_check(book._outcome.text == "II · В ПУТИ" and book._date.text.contains("VIII") and book._date.text.contains("17.12.2026"), "road date sorts ahead of later Act I victory")
+	_check(book._loot_label.text == "Реликвии (1)" and book._last_deal.text.ends_with(": использована"), "road inventory and deal")
+	_check(original == history, "display does not rewrite achievements or history")
+	road.finished = true
+	book.set_history(history, "")
+	_check(book.first_record().get_node("Outcome").text == "II · Поражение" and book._outcome.text == "II · ПОРАЖЕНИЕ", "road defeat overrides Act I victory")
+	road.cards = 12
+	road.won = true
+	road.finished = false
+	book.set_history(history, "")
+	_check(book._outcome.text == "II · У ВОРОТ" and book._summary.text.contains("Решите"), "pending grain choice")
+	road.finished = true
+	var endings := {"city":"город", "villages":"деревням", "divide":"ведомости"}
+	for ending in endings:
+		road.ending = ending
+		book.set_history(history, "")
+		_check(book._outcome.text == "II · ПОБЕДА" and book._date.text.contains("XIII") and book._summary.text.contains(endings[ending]) and book.first_record().tooltip_text.contains(book._summary.text), "chronicle ending " + ending)
+	book._rows[1].pressed.emit()
+	_check(book._summary.text.is_empty() and book._outcome.text == "ПОБЕДА" and book._loot_label.text == "Реликвии (0)", "legacy row clears road detail")
+	entry.act2 = {"cards":99}
+	book.set_history({"current":entry}, "")
+	_check(book._summary.text.is_empty() and book._outcome.text == "ПОБЕДА", "incomplete optional road data")
+	book.free()
+
 func _run() -> void:
 	state=root.get_node("RunState")
+	_check_chronicle()
 	SAVE=load("res://scripts/core/run_save_service.gd")
 	MEMORY=load("res://scripts/memory/memory_profile.gd")
 	ARCHIVE=load("res://scripts/core/wizard_archive.gd")

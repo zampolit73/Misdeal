@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.48 · 2026-12-17** [Chronicle and split](qa/travel_road_v5/chronicle_split.md). All three destinations verified through Chronicle and New Run. Seed 34 earned division through ordinary Act II choices with a boosted Act I roster.
+
 **Travel 2.47 · 2026-12-17** [Gart and epilogue](qa/travel_road_v5/gart_epilogue.md). XIII reached both actual second waves and all three ending saves. The split-grain campaign used a controlled proof fixture.
 
 **Travel 2.46 · 2026-12-17** [Granary and yard](qa/travel_road_v5/granary_yard.md). All five XII paths restored the single XIII card. The preview matched the configured reserve at deployment, with and without deserters_left.

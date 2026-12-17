@@ -24,6 +24,7 @@ var _page_label: Label
 var _details: Control
 var _outcome: Label
 var _date: Label
+var _summary: Label
 var _loot_label: Label
 var _style: Label
 var _oath: Label
@@ -47,11 +48,39 @@ func _ready() -> void:
 
 
 func set_history(history: Dictionary, error_message: String) -> void:
-	_records.assign(history.values())
+	_records.clear()
+	for record: Dictionary in history.values():
+		_records.append(_display_record(record))
 	_records.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.date > b.date)
 	if not error_message.is_empty():
 		UI.caption(self, Rect2(350, 685, 580, 28), error_message, 16, UI.GOLD)
 	_show_page(0)
+
+
+# Keep Act I history intact for achievements and older profiles.
+func _display_record(record: Dictionary) -> Dictionary:
+	var road = record.get("act2")
+	if not road is Dictionary or not (road.get("cards") is int or road.get("cards") is float):
+		return record
+	if not road.get("finished") is bool or not road.get("won") is bool or not road.get("date") is String:
+		return record
+	if not road.get("last_deal") is bool or not road.get("relics") is Array or not road.get("ending") is String:
+		return record
+	if road.cards < 0 or road.cards > 12 or road.cards != int(road.cards):
+		return record
+	var summary := "Южная дорога · пройдено карт %d из 12" % int(road.cards)
+	if road.won:
+		summary = "Гарт побеждён. Решите судьбу зерна."
+		if road.finished:
+			match road.ending:
+				"city": summary = "Зерно отправлено в город"
+				"villages": summary = "Зерно возвращено деревням"
+				"divide": summary = "Зерно разделено по ведомости"
+				_: return record
+	var view := record.duplicate()
+	view.merge({"card": int(road.cards) + 1, "date": road.date, "won": road.won,
+		"relics": road.relics, "last_deal": road.last_deal, "road_summary": summary}, true)
+	return view
 
 
 func first_record() -> Button:
@@ -113,6 +142,7 @@ func _build_details(design: Dictionary) -> void:
 		_progress.append(UI.caption(_details, UI.rect(design.progress_slots[index]), CARDS[index + 1], 16, UI.COPY))
 	_style = UI.caption(_details, UI.rect(design.style), "", 18, UI.COPY)
 	_oath = UI.caption(_details, UI.rect(design.oath), "", 18, UI.COPY)
+	_summary = UI.caption(_details, UI.rect(design.summary), "", 16, UI.COPY)
 	_last_deal = UI.caption(_details, UI.rect(design.last_deal), "", 18, UI.COPY)
 
 
@@ -136,6 +166,8 @@ func _show_page(page: int) -> void:
 		button.get_node("Date").text = date
 		button.get_node("Hero").texture = _hero_portrait(record.role)
 		button.accessibility_name = "%s, карта %s, %s, %s" % [result, card, date, _hero_name(record.role)]
+		if record.has("road_summary"):
+			button.accessibility_name += ", " + record.road_summary
 		button.tooltip_text = button.accessibility_name
 	_previous.disabled = _page == 0
 	_next.disabled = _page + 1 >= total
@@ -155,7 +187,9 @@ func _select(index: int) -> void:
 	var record := _records[_page * _page_size + index]
 	var card := int(record.card)
 	_outcome.text = _result(record).to_upper()
-	_outcome.add_theme_color_override("font_color", UI.GOLD if record.won else DEFEAT_INK)
+	_summary.text = record.get("road_summary", "")
+	var active: bool = record.has("road_summary") and not record.act2.finished
+	_outcome.add_theme_color_override("font_color", UI.GOLD if record.won or active else DEFEAT_INK)
 	_date.text = "Карта %s  ·  %s" % [CARDS[card], _display_date(record.date)]
 	_date.tooltip_text = _date.text
 	_date.mouse_filter = MOUSE_FILTER_PASS
@@ -191,6 +225,10 @@ func _select(index: int) -> void:
 
 
 func _result(record: Dictionary) -> String:
+	if record.has("road_summary"):
+		if not record.act2.finished:
+			return "II · У ворот" if record.won else "II · В пути"
+		return "II · Победа" if record.won else "II · Поражение"
 	if not record.won:
 		return "Поражение"
 	return "Победа" if int(record.card) == 13 else "Итог не указан"
