@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.64 · 0edfb6e (2026-12-17)** Seated the QA dealer’s moustache under the nose, curved the lower fringe around the moving mouth and narrowed corner occlusion.
+
 **Table 3D V0.63 · ff5628d (2026-12-17)** Tapered 41 opaque beard locks on the QA wizard. The cheek and lip borders now break into finer points.
 
 **Table 3D V0.62 · 7195af0 (2026-12-17)** Added tapered moustache and cheek strands to the QA dealer. The raised corner carries the moustache through the discard.
