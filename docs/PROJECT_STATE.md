@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act II · V18 QA only · 2026-12-17** [Road wind](qa/arena_scale_pass/v18/README.md) Pine Marks and White Dust now have separate foreground gusts. 31771 paired ticks matched with wind on and off.
+
 **Act II · V17 QA only · 2026-12-16** [Twin archers](qa/arena_scale_pass/v17/README.md) separates the two shooters on Pine Marks and White Dust, lights the forest floor and routes the Knight around allies. All 31771 ticks matched across 54 replay pairs at 30, 60 and 120 Hz. Campaign unchanged.
 
 **Act II · V16 QA only · 2026-12-16** [Broken Signpost](qa/arena_scale_pass/v16/README.md) now separates the two enemy silhouettes and tracks the rear damage number on the road. 13325 ticks matched in 30 paired replays across 30, 60 and 120 Hz. Campaign assets and simulation unchanged.

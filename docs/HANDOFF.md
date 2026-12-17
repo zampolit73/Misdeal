@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Act II · V18 QA only · 2026-12-17** [Road wind](qa/arena_scale_pass/v18/README.md) F6 `res://scenes/dev/act2_wind_v18.tscn`. Compare leaf shadows and low chalk at normal speed against V17 before choosing effects. Keep the campaign unchanged pending review.
+
 **Act II · V17 QA only · 2026-12-16** [Pine Marks and White Dust](qa/arena_scale_pass/v17/README.md) follow V16. F6 `res://scenes/dev/act2_marks_v17.tscn`. Review pursuit with the full party and the solo Knight. Preserve V8 and V6 as art controls until selected. The archive holds both sizes and four clips for seven days.
 
 **Act II · V16 QA only · 2026-12-16** [Signpost crossing](qa/arena_scale_pass/v16/README.md) follows V15. Open `res://scenes/dev/act2_crossing_v16.tscn` with F6. Check the full party and the solo Knight. The earlier label collision is covered at three rates. Keep the arena art and staging choices separate until selected. V15 forest remains a control.
