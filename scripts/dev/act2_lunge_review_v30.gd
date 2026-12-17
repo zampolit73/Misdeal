@@ -80,10 +80,20 @@ func check_lines(b: Control, side: int) -> void:
 var crowd := [0,0]
 var column := [0,0]
 
+var clipped := [0,0]
+var low := [0,0]
+var max_y := [0,0]
+
 func measure(b: Control) -> Array:
 	var counts := [0,0,0,0,0,0]
 	var side := 1 if "lunge_enabled" in b else 0
 	check_lines(b,side)
+	for actor: BattleUnit in b.units:
+		if not is_instance_valid(actor) or not actor.alive: continue
+		var rect: Rect2 = pose(actor,b._ritual_stage).rect
+		if not Rect2(0,0,1280,720).encloses(rect): clipped[side]+=1
+		if rect.end.y>720: low[side]+=1
+		max_y[side]=maxi(max_y[side],ceili(rect.end.y))
 	for shield: BattleUnit in b.units:
 		if not is_instance_valid(shield) or not shield.alive or shield.visual_role!="royal_deserter_shield": continue
 		var body := pose(shield,b._ritual_stage)
@@ -147,6 +157,10 @@ func run() -> void:
 				await compare(key,PARTIES[index])
 		else:
 			for party in PARTIES: await compare(key,party)
+		print("EDGE ",key," ",clipped," ",low," ",max_y)
+		clipped=[0,0]
+		low=[0,0]
+		max_y=[0,0]
 		print("LINES ",key," ",lines," ",across," ",above)
 		lines = [0,0]
 		across = [0,0]
