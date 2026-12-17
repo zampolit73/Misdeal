@@ -82,6 +82,32 @@ func _labels(living: Array[BattleUnit]) -> void:
 			var width := maxf(hp.size.x+30.0,size.x)
 			var center := actor.global_position+shift+actor.health_bar_anchor+Vector2(hp.size.x*0.5,0)
 			var block: Rect2 = battle._readout_rect(center-Vector2(width*0.5,rise+5),Vector2(width,hp.size.y+10+rise),occupied,true)
+			if battle._join_enemy_caption(actor):
+				# The ordinary allocator can return a least-overlap fallback.
+				# Search above the current row before letting a moving ward
+				# cover a head. Keep both rows together and clear of the HUD.
+				var preferred := block
+				var best := INF
+				for dx: float in [0.0, -36.0, 36.0, -76.0, 76.0, -118.0, 118.0]:
+					var test := preferred
+					test.position.x += dx
+					if test.position.x<8.0 or test.end.x>1272.0: continue
+					for row in 16:
+						var margin := test.grow(10.0)
+						var clear := true
+						for obstacle in occupied:
+							if obstacle.intersects(margin):
+								clear = false
+								break
+						if clear:
+							var score := preferred.position.distance_squared_to(test.position)
+							if score<best:
+								best = score
+								block = test
+							break
+						test.position.y -= 10.0
+						if test.position.y<178.0: break
+					if best==0.0: break
 			var mid := block.get_center().x
 			label.size = size
 			label.global_position = Vector2(mid-size.x*0.5,block.position.y)-shift
