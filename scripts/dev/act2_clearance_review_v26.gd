@@ -11,10 +11,10 @@ func matches_plate(b: Control) -> bool:
 	return b.battle_backdrop.texture == load(b._active_arena_profile().plate)
 
 func still_ticks() -> Array:
-	return [120,200,240,280,340]
+	return [120,200,230,250,280]
 
 func clip_ticks() -> int:
-	return 360
+	return 282
 
 var drift := [0,0]
 var seen := [0,0]

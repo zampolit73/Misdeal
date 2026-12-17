@@ -51,7 +51,7 @@ jobs:
           test "$(find "$d/960" -name '*.png' | wc -l)" -eq 24
           for track in act2_{sack_under_canvas,sealed_granary}_{before,after}; do
             size=$(stat -c%s "$raw/$track.rgb")
-            test "$size" -eq "$((180 * 1280 * 720 * 3))"
+            test "$size" -eq "$((141 * 1280 * 720 * 3))"
             ffmpeg -nostdin -loglevel error -f rawvideo -pixel_format rgb24 -video_size 1280x720 -framerate 30 -i "$raw/$track.rgb" -c:v libx264rgb -crf 0 -preset veryfast -threads 2 -an "$d/$track.mkv"
             sha256sum "$raw/$track.rgb" | cut -d' ' -f1 > "$d/$track.sha256"
           done
