@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.45 · 2026-12-17** [Gart and convoy](qa/travel_road_v5/gart_convoy.md). Four XI routes restored XII. Carrier names and timers agree. Gart’s evacuation accounts for existing transport and earlier rescues.
+
 **Travel 2.44 · 2026-12-17** [Horn and guard](qa/travel_road_v5/horn_guard.md). Both horn outcomes and both guard formations reached XI. The deployment marker, reserve readout and guard selector reflect actual combat data.
 
 **Travel 2.43 · 2026-12-17** [Toll and carters](qa/travel_road_v5/toll_carters.md). Five IX paths restored X. The toll and ditch now reject redundant hire payments. The prior-help discount remains an F6 experiment.

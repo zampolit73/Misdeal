@@ -4,6 +4,11 @@ const GATE := preload("res://resources/travel/act2/batch7_motion.json")
 const GATE_ROOT := "res://assets/pixel/travel/act2_batch7/"
 const LIVING_ATLAS := "res://assets/pixel/travel/cinematic_v5/rescue_batch/living_poses.webp.b64"
 var rest_poses: Dictionary = {}
+var _transport_only := false
+
+func show_transport_only() -> void:
+	_transport_only = event_id == "act2_gart_last_offer" and action == "evacuate"
+	seek(elapsed)
 
 static func supports_gate_event(id: String, outcome: String) -> bool:
 	return GATE.data.has(id) and GATE.data[id].branches.has(outcome)
@@ -15,6 +20,7 @@ func _asset_root() -> String:
 	return GATE_ROOT
 
 func configure_event(id: String, party: Array, outcome: String) -> bool:
+	_transport_only = false
 	rest_poses.clear()
 	if not super.configure_event(id,party,outcome):
 		return false
@@ -68,6 +74,10 @@ func _stage_hero(role: String,rank: int,t: float) -> void:
 	current_frame[role].frame=pose
 
 func _stage_layer(key: String,t: float) -> void:
+	if _transport_only and key == "carters":
+		layer_nodes[key].hide()
+		npc_shadows[key].hide()
+		return
 	super._stage_layer(key,t)
 	var spec: Dictionary = profile.layers[key]
 	var node: Sprite2D = layer_nodes[key]

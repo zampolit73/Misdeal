@@ -134,6 +134,18 @@ func options(state: Node) -> Array[Dictionary]:
 		var service: String = entry.get("unique_service", "")
 		if not service.is_empty() and facts.has(service):
 			entry.owned_service = service
+		if active.id == "act2_gart_last_offer" and entry.id == "evacuate":
+			if facts.has("transport") and facts.has("carters_safe"):
+				entry.owned_service = "evacuation"
+				entry.choice_preview = "Раненые в безопасности. Подводы у отряда."
+			elif facts.has("transport"):
+				entry.label = "Оплатить вывоз раненых"
+				entry.choice_preview = "Транспорт уже есть. Возчики отвезут раненых в безопасное место."
+				entry.result_copy = "Раненые вывезены"
+			elif facts.has("carters_safe"):
+				entry.label = "Нанять подводы"
+				entry.choice_preview = "Раненые в безопасности. Отряд получит транспорт."
+				entry.result_copy = "Подводы наняты"
 		entry.enabled = not entry.has("owned_service") and _available(state, entry)
 		if active.id == RIVER.LEDGER or active.id == RIVER.HEALER:
 			entry.gold = -RIVER.price(state, active.id, entry.id)

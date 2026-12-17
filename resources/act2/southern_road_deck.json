@@ -159,7 +159,7 @@
     "id": "act2_night_collectors",
     "art_path": "res://assets/pixel/act2_southern_road/cards/act2_night_collectors.webp",
     "title": "Сборщики по ночам",
-    "description": "За заслоном уносит паёк сборщик. Перехватите его, чтобы вернуть припасы.",
+    "description": "Сборщик с щитом уносит деревенский паёк. Убейте его за 11 секунд, чтобы вернуть припасы.",
     "tier": 0,
     "number": 8,
     "fight": {
@@ -167,6 +167,7 @@
       "reward": 9,
       "wave": "",
       "flag": "village_rations",
+      "target_name": "Сборщик",
       "target": 1,
       "time": 11,
       "formation": 0
@@ -728,7 +729,7 @@
     "id": "act2_convoy_in_ditch",
     "art_path": "res://assets/pixel/act2_southern_road/cards/act2_convoy_in_ditch.webp",
     "title": "Обоз под откосом",
-    "description": "Разбойники уносят мешки. Перехватите носильщика до его ухода.",
+    "description": "Носильщик с щитом уносит зерно. Убейте его за 9 секунд, чтобы спасти груз. Потеря груза не уменьшит награду за победу.",
     "tier": 2,
     "number": 31,
     "fight": {
@@ -736,6 +737,7 @@
       "reward": 9,
       "wave": "",
       "flag": "grain_kept",
+      "target_name": "Носильщик",
       "target": 1,
       "time": 9,
       "formation": 1
@@ -1116,7 +1118,7 @@
     "id": "act2_gart_last_offer",
     "art_path": "res://assets/pixel/act2_southern_road/cards/act2_gart_last_offer.webp",
     "title": "Последнее предложение Гарта",
-    "description": "Гарт готов пропустить героя одного. Возчиков он удерживает у городских ворот.",
+    "description": "Гарт готов пропустить вас без возчиков. Как вы поступите?",
     "tier": 2,
     "number": 45,
     "options": [

@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.45 · 2026-12-17** [Gart and convoy](docs/qa/travel_road_v5/gart_convoy.md). Marked the grain and ration carriers during deployment. Updated Gart’s offer, payment checks and travel scene to reflect earlier rescues.
+
 **Travel 2.44 · 2026-12-17** [Horn and guard](docs/qa/travel_road_v5/horn_guard.md). Clarified the horn deadline, second-wave escort and guard lanes. Fixed text overflowing the Southern Road battle card column.
 
 **Travel 2.43 · 2026-12-17** [Toll and carters](docs/qa/travel_road_v5/toll_carters.md). Blocked repeat guide and wagon charges at the toll and ditch. Clarified the two ways to dispute the toll and the spare wheel requirement.

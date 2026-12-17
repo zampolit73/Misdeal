@@ -171,6 +171,20 @@ func _fight(host: Control, state: Node, id: String, formation := 0, party_count 
 	if id in ["act2_night_collectors", "act2_convoy_in_ditch"]:
 		_check(b.objective_actor.visual_role == "royal_deserter_shield" and int(b.road_card.fight.target) == 1, "original target preserved")
 		_check(b.objective_panel.text.contains("11.0" if id == "act2_night_collectors" else "9.0"), "original time unchanged")
+		var carrier := "Сборщик" if id == "act2_night_collectors" else "Носильщик"
+		_check(b.objective_actor.display_name == carrier and b.objective_panel.text.contains(carrier.to_upper()) and b.encounter.planning_hint.contains(carrier), "carrier identified consistently")
+		var ring: Line2D = b._intercept_ring
+		_check(ring.visible and ring.get_parent() == b.objective_actor, "deployment marks the actual carrier")
+		var count := ring.points.size()
+		var limit := float(b.road_card.fight.time)
+		b.combat_elapsed = limit / 2.0
+		b._update_objective()
+		_check(ring.visible and ring.points.size() < count, "carrier countdown follows clock")
+		b.combat_elapsed = limit
+		b._update_objective()
+		_check(not ring.visible and not b.objective_recovered, "expired clock removes ring without credit")
+		b.combat_elapsed = 0
+		b._update_objective()
 		_check(not b.objective_panel.get_global_rect().intersects(b.role_notice.get_global_rect()), "warnings don't overlap")
 	b.combat_plan_controller.start_planned_battle()
 	var deadline := Time.get_ticks_msec() + 30000

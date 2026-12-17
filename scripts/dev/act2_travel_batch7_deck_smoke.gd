@@ -1,6 +1,6 @@
 extends SceneTree
 ## Full development deck: actual options, exact gate films, committed state preserved.
-const PLAYER := preload("res://scripts/dev/act2_travel_batch2_player.gd")
+var player_script: GDScript
 const FILM := preload("res://scripts/travel/act2_batch7_motion.gd")
 const DECK := "res://scenes/dev/act2_southern_road_deck.tscn"
 const WAGON := "act2_two_wagon_seats"
@@ -92,7 +92,7 @@ func _case(host: Control, profile: Dictionary, choice: String, count: int, suppl
 	if not _check(host.choose_event(choice) and host.phase=="travel","committed branch opens film "+profile.id+"/"+choice):
 		return
 	var movie: Control=host.screen.get_child(0)
-	if not _check(movie.get_script()==PLAYER and is_instance_valid(movie.stage) and movie.stage.get_script()==FILM,"exact gate film via common player"):
+	if not _check(movie.get_script()==player_script and is_instance_valid(movie.stage) and movie.stage.get_script()==FILM,"exact gate film via common player"):
 		return
 	var stage: Node2D=movie.stage
 	_check(stage.available and stage.event_id==profile.id and stage.action==choice and stage.roles==host.state.party_roles,"exact outcome and real roster")
@@ -112,7 +112,7 @@ func _case(host: Control, profile: Dictionary, choice: String, count: int, suppl
 	var after:=_snapshot(host)
 	_check(not host.choose_event(choice) and _snapshot(host)==after,"cannot repeat resolve during film")
 	_check(movie.caption==host.last_message and movie.text.text.contains(profile.title),"actual caption and title")
-	movie._process(PLAYER.FILM.IN_END)
+	movie._process(player_script.FILM.IN_END)
 	_check(movie.text.text==host.last_message and _snapshot(host)==after,"result revealed, no mutation")
 	stage.seek(3.5)
 	if profile.id in [LODGING,BRIDGE,GART]:
@@ -149,7 +149,7 @@ func _case(host: Control, profile: Dictionary, choice: String, count: int, suppl
 	var emitted:=[0]
 	movie.finished.connect(func(): emitted[0]+=1)
 	if count==2:
-		movie._process(PLAYER.FILM.FILM_END)
+		movie._process(player_script.FILM.FILM_END)
 	else:
 		movie.find_child("Continue",true,false).pressed.emit()
 	movie._finish()
@@ -160,6 +160,7 @@ func _case(host: Control, profile: Dictionary, choice: String, count: int, suppl
 	_check(host.route.offered.size()==2 and host.route.offered==host.route.deal(),"stable offers")
 
 func _run() -> void:
+	player_script = load("res://scripts/dev/act2_travel_batch2_player.gd")
 	var host: Control=(load(DECK) as PackedScene).instantiate()
 	root.add_child(host)
 	var cases:=0
@@ -188,7 +189,36 @@ func _run() -> void:
 		host.state.gold=spec[2]
 		_check(host.choose_event(spec[1]) and host.phase=="travel" and host.state.gold==0,"exact gold boundary "+spec[1])
 		await _finish_movie(host)
-	var rejected:=PLAYER.new()
+	for prior in ["transport", "carters_safe", "both"]:
+		_check(_fixture(host, 3), "evacuation history " + prior)
+		if prior != "transport":
+			await _prior_event(host, WAGON, "carters", "carters_safe")
+		if prior != "carters_safe":
+			await _prior_event(host, "act2_carters_in_ditch", "hire", "transport")
+		_check(_offer(host, GART), "Gart after previous services")
+		var row: Control = host.screen.get_node("EventChoices")
+		var paid: Button = row.get_node("evacuate")
+		var gold: int = host.state.gold
+		if prior == "both":
+			await process_frame
+			_check(paid.disabled and paid.get_node("Copy/Availability").text == "Эвакуация не требуется" and row.get_node("stay").has_focus(), "no empty payment, free choice focused")
+			_blocked(host, "evacuate", "duplicate evacuation blocked in resolver")
+			_check(host.choose_event("stay") and host.state.gold == gold and host.route.facts.has("stand_with_carters"), "stay still completes event")
+		else:
+			var label := "Оплатить вывоз раненых" if prior == "transport" else "Нанять подводы"
+			_check(not paid.disabled and paid.get_node("Copy/Action").text == label, "only missing benefit advertised")
+			_check(host.choose_event("evacuate") and host.state.gold == gold - 8 and host.route.facts.has("carters_safe") and host.route.facts.has("transport"), "only missing benefit added")
+			_check(host.last_message.begins_with("Раненые вывезены" if prior == "transport" else "Подводы наняты"), "accurate caption")
+			var stage: Node2D = host.screen.get_child(0).stage
+			for t in [0.0, 3.8, 5.5, 8.0]:
+				stage.seek(t)
+				_check(stage.layer_nodes.carters.visible == (prior == "transport"), "only board carters still needing rescue")
+				if prior == "carters_safe":
+					_check(not stage.npc_shadows.carters.visible, "no orphaned passenger shadow")
+				if t >= 5.5:
+					_check(stage.layer_nodes.cart.visible, "paid cart still arrives")
+		await _finish_movie(host)
+	var rejected: Control = player_script.new()
 	_check(not rejected.prepare(BRIDGE,["knight"],"invalid","",FILM) and rejected.stage==null,"unsupported film safely refuses")
 	rejected.free()
 	_check(_fixture(host,1) and _offer(host,BRIDGE),"committed fallback fixture")
@@ -198,5 +228,9 @@ func _run() -> void:
 	host._continue_after(BRIDGE,message,"invalid")
 	_check(host.phase=="offer" and _snapshot(host)==committed,"fallback cannot replay resolver")
 	host.free()
+	await process_frame
+	await root.get_node("SoundDirector").release_for_exit()
+	OS.delay_msec(160)
+	await process_frame
 	print("TRAVEL II gate deck: %d/%d checks; %d failures; %d cases" % [checks-failures,checks,failures,cases])
 	quit(0 if failures==0 else 1)

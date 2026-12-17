@@ -848,6 +848,8 @@ func _payment_text(gold: int) -> String:
 
 func _choice_restriction(option: Dictionary, gold: int) -> String:
 	if option.has("owned_service"):
+		if option.owned_service == "evacuation":
+			return "Эвакуация не требуется"
 		return "Проводник уже есть" if option.owned_service == "guide" else "Транспорт уже есть"
 	if option.id == "treat" and route.active.id == RED_RULES.HEALER and not RED_RULES.needs_treatment(state):
 		return "Лечение не требуется"
@@ -865,6 +867,7 @@ func choose_event(choice: String) -> bool:
 		return false
 	var id: String = route.active.id
 	var before:=_transaction() if campaign_live else {}
+	var transport_only: bool = id == "act2_gart_last_offer" and choice == "evacuate" and route.facts.has("carters_safe")
 	var message := route.resolve_event(state, choice)
 	if message.is_empty():
 		return false
@@ -872,7 +875,7 @@ func choose_event(choice: String) -> bool:
 		_rollback(before)
 		_show_save_error()
 		return false
-	_continue_after(id, message, state.get_event_outcome(id))
+	_continue_after(id, message, state.get_event_outcome(id), transport_only)
 	return true
 
 func start_battle() -> void:
@@ -1065,7 +1068,7 @@ func _cleanup_campaign_battle() -> void:
 	battle=null
 	campaign_battle_phase=""
 
-func _continue_after(id: String, message: String, resolved_action := "") -> void:
+func _continue_after(id: String, message: String, resolved_action := "", transport_only := false) -> void:
 	last_message = message
 	if TRAVEL_BATCH1.FILM.supports(id, resolved_action):
 		var movie := TRAVEL_BATCH1.new()
@@ -1095,6 +1098,8 @@ func _continue_after(id: String, message: String, resolved_action := "") -> void
 	if film_script != null:
 		var movie := TRAVEL_BATCH2.new()
 		if movie.prepare(id, state.party_roles, resolved_action, message, film_script):
+			if transport_only and film_script == TRAVEL_BATCH7_FILM:
+				movie.stage.show_transport_only()
 			_new_screen("travel")
 			movie.finished.connect(_finish_travel.bind(movie), CONNECT_DEFERRED)
 			screen.add_child(movie)

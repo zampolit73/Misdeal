@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.45 · 2026-12-17** [Gart and convoy](qa/travel_road_v5/gart_convoy.md). Next check XII (act2_sealed_granary and act2_detainee_yard), guide availability, medic, single XIII offer and persistence of deserters_left and transport.
+
 **Travel 2.44 · 2026-12-17** [Horn and guard](qa/travel_road_v5/horn_guard.md). Next check XI (act2_gart_last_offer and act2_convoy_in_ditch), costs, carrier objective and restoration of XII.
 
 **Travel 2.43 · 2026-12-17** [Toll and carters](qa/travel_road_v5/toll_carters.md). Next start at X (act2_signal_horn and act2_guard_change). Check quiet_road, the horn reserve, both guard formations and restoration of XI.

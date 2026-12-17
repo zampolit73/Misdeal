@@ -35,15 +35,15 @@ func _run() -> void:
 		deck.start_battle()
 		await process_frame
 		var tower: Control = deck.battle
-		_check(tower._scout_ring.visible and tower._scout_ring.get_parent() == tower.objective_actor, "deployment marks only the scout")
+		_check(tower._intercept_ring.visible and tower._intercept_ring.get_parent() == tower.objective_actor, "deployment marks only the scout")
 		_check(tower.encounter.planning_hint.contains("8 сек."), "watchtower deadline in planning")
 		tower.combat_live = true
 		tower.combat_elapsed = 7.99
 		tower._update_objective()
-		_check(tower.objective_panel.text.contains("0.1") and tower._scout_ring.visible, "positive time never displays zero")
+		_check(tower.objective_panel.text.contains("0.1") and tower._intercept_ring.visible, "positive time never displays zero")
 		tower.combat_elapsed = 8.0
 		tower._update_objective()
-		_check(not tower._scout_ring.visible and tower.objective_panel.text.contains("ИСТЕКЛО"), "ring clears at deadline")
+		_check(not tower._intercept_ring.visible and tower.objective_panel.text.contains("ИСТЕКЛО"), "ring clears at deadline")
 		deck.route.resolve_fight(state, true, mode != 1)
 		_check(deck.route.facts.has("quiet_road") == (mode != 1), "earlier objective actually recorded")
 		deck.route.active = horn
@@ -58,7 +58,7 @@ func _run() -> void:
 		await process_frame
 		var battle: Control = deck.battle
 		_check(int(battle.road_card.fight.time) == expected, "real battle receives effective window")
-		_check(battle._scout_ring.visible and battle._scout_ring.get_parent() == battle.objective_actor, "horn target marked before combat")
+		_check(battle._intercept_ring.visible and battle._intercept_ring.get_parent() == battle.objective_actor, "horn target marked before combat")
 		_check(battle.encounter.planning_hint.contains("%d сек." % expected), "effective window shown in planning")
 		_check(battle.objective_panel.text.contains("%.1f" % float(expected)), "actual objective text")
 		_check(battle.encounter.second_wave_unit_paths.size() == 2, "reserve unchanged until intercept")
