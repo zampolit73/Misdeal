@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act II · V30 QA only · 2026-12-17** [Enemy melee](qa/arena_scale_pass/v30/README.md) Grain road previews keep living sprites in frame, reducing clipped actor ticks from 323 to zero at 60 Hz. All 32 enemy melee and 46 Knight contacts retained.
+
 **Act II · V29 QA only · 2026-12-17** [Knight reach](qa/arena_scale_pass/v29/README.md) Reviewed the six remaining Knight strikes on the two grain roads. Linux 54 and Windows 18 headless pairs matched V28.
 
 **Act II · V28 QA only · 2026-12-17** [Sight lines](qa/arena_scale_pass/v28/README.md) Both grain roads retain zero allied overlaps. Crossbow contact 11/11 at all three rates. Linux 54 and Windows 18 headless pairs matched V27.

@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II · V30 QA only · 2026-12-17** [Enemy melee](docs/qa/arena_scale_pass/v30/README.md) Adjusted enemy melee windups and kept fighters above the lower viewport edge in two Act II previews.
+
 **Act II · V29 QA only · 2026-12-17** [Knight reach](docs/qa/arena_scale_pass/v29/README.md) Adjusted Knight approach against the cleaver, medic and shield in the Act II grain road previews.
 
 **Act II · V28 QA only · 2026-12-17** [Sight lines](docs/qa/arena_scale_pass/v28/README.md) Placed health leaders behind fighters and closed the visible gap to the crossbowman in two isolated Act II reviews.
