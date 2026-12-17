@@ -27,10 +27,14 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 			var span := 58.0 if actor.visual_role=="royal_deserter_shield" else 52.0
 			var contact := Vector2(side*span,clampf(gap.y,-19.0,19.0))
 			if is_instance_valid(knight) and knight!=victim and knight.target==actor:
-				var duel := 1.0-smoothstep(82.0,120.0,knight.position.distance_to(actor.position))
-				windup *= 1.0-duel*(1.0-smoothstep(0.025,0.115,knight.attack_cooldown))
+				var duel := 1.0-smoothstep(87.0,145.0,knight.position.distance_to(actor.position))
+				if actor.visual_role=="road_cleaver": duel *= 0.5
+				windup *= 1.0-duel*(1.0-smoothstep(0.080,0.25,knight.attack_cooldown))
 			goal = (contact-gap)*near*windup
-		var step := previous.move_toward(goal,390.0*dt)
+		# Release a step early if a new Knight target is already
+		# striking. Keep a cleaver in its own diagonal lane.
+		var returning := goal.length_squared()<previous.length_squared()
+		var step := previous.move_toward(goal,(490.0 if returning else 390.0)*dt)
 		strides[actor] = step
 		offsets[actor] = Vector2(offsets.get(actor,Vector2.ZERO))+step
 
