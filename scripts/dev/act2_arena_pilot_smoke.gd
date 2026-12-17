@@ -149,6 +149,9 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 						clock_expired = true
 					if b.wave_intermission:
 						if not wave_seen:
+							if id == "act2_gart_xiii":
+								var ui = b.combat_plan_controller.ui
+								_check(ui.board_hint.text.contains("топор") and ui.field_hint.text == ui.board_hint.text, "axe warning in both views")
 							wave_one_hp = _party_hp(b)
 							if spread_fixture:
 								b.formation_order_button.pressed.emit()

@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.47 · 2026-12-17** [Gart and epilogue](qa/travel_road_v5/gart_epilogue.md). Next verify the Act II ending in the archive, a clean new run and a natural split-grain route. Division was checked in a separate epilogue fixture.
+
 **Travel 2.46 · 2026-12-17** [Granary and yard](qa/travel_road_v5/granary_yard.md). Continue at XIII (act2_gart_xiii). Check both actual second-wave arrivals, axe and rage cues, result retry and grain ending eligibility.
 
 **Travel 2.45 · 2026-12-17** [Gart and convoy](qa/travel_road_v5/gart_convoy.md). Next check XII (act2_sealed_granary and act2_detainee_yard), guide availability, medic, single XIII offer and persistence of deserters_left and transport.

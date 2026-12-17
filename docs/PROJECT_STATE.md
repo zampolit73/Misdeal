@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.47 · 2026-12-17** [Gart and epilogue](qa/travel_road_v5/gart_epilogue.md). XIII reached both actual second waves and all three ending saves. The split-grain campaign used a controlled proof fixture.
+
 **Travel 2.46 · 2026-12-17** [Granary and yard](qa/travel_road_v5/granary_yard.md). All five XII paths restored the single XIII card. The preview matched the configured reserve at deployment, with and without deserters_left.
 
 **Travel 2.45 · 2026-12-17** [Gart and convoy](qa/travel_road_v5/gart_convoy.md). Four XI routes restored XII. Carrier names and timers agree. Gart’s evacuation accounts for existing transport and earlier rescues.

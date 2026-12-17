@@ -73,6 +73,8 @@ var snared_factor := 1.0
 var snare_left := 0.0
 var banner_actor: BattleUnit
 var granary_medic: BattleUnit
+var gart_actor: BattleUnit
+var _axe_radius := 0.0
 var banner_links: Dictionary = {}
 var banner_intervals: Dictionary = {}
 var trap_hits := 0
@@ -140,7 +142,10 @@ func _load_selected_encounter() -> EncounterData:
 			data.second_wave_hint = "Поджигатель бросает горшки. Разведите героев по разным линиям."
 			data.wave_two_status = "ВОЛНА II · Горшки бьют по площади."
 		if road_card.id == RUN.BOSS_ID:
-			data.second_wave_hint = "Гарт: широкий удар топора. Разведите бойцов; при 50% здоровья — ярость."
+			data.planning_hint = "Сначала щитоносец и арбалетчик"
+			data.planning_hint_detail = "Гарт выйдет после первой волны. Перед его выходом можно переставить отряд."
+			data.second_wave_planning_hint = "Разведите бойцов · топор заденет соседей"
+			data.second_wave_hint = "Гарт бьёт по цели и всем рядом с ней. При 50% здоровья он впадает в ярость."
 			data.wave_two_status = "ВОЛНА II — Гарт. Берегитесь широкого удара топора."
 	return data
 
@@ -212,8 +217,8 @@ func _spawn_unit(data: UnitData, team: int, spawn_position: Vector2, name_overri
 		data.damage = (8.0 if ranged else 7.0) + tier
 	super._spawn_unit(data, team, spawn_position, name_override)
 	if team == 1 and data.visual_role == "gart":
-		var gart: BattleUnit = units.back()
-		gart.boss_enraged.connect(_on_gart_enraged)
+		gart_actor = units.back()
+		gart_actor.boss_enraged.connect(_on_gart_enraged)
 
 func _on_gart_enraged(_gart: BattleUnit) -> void:
 	# The human commander uses phase stats without Bone Warden summons,
@@ -257,7 +262,7 @@ func _ready() -> void:
 
 func _setup_role_notice() -> void:
 	var paths := encounter.enemy_unit_paths
-	if TRAPPER not in paths and CLEAVER not in paths and BANNER not in paths and SPEARMAN not in paths and CUTTHROAT not in paths and MEDIC not in paths and FIREPOT not in encounter.second_wave_unit_paths:
+	if road_card.id != RUN.BOSS_ID and TRAPPER not in paths and CLEAVER not in paths and BANNER not in paths and SPEARMAN not in paths and CUTTHROAT not in paths and MEDIC not in paths and FIREPOT not in encounter.second_wave_unit_paths:
 		return
 	role_notice = Label.new()
 	role_notice.position = Vector2(25, 156 if road_card.fight.has("target") else 130)
@@ -267,7 +272,11 @@ func _setup_role_notice() -> void:
 	role_notice.add_theme_color_override("font_shadow_color", Color("17100c"))
 	role_notice.add_theme_constant_override("shadow_offset_y", 2)
 	add_child(role_notice)
-	if TRAPPER in paths:
+	if road_card.id == RUN.BOSS_ID:
+		var data := load(GART_UNIT) as UnitData
+		_axe_radius = data.splash_radius
+		role_notice.hide()
+	elif TRAPPER in paths:
 		role_notice.text = "СИЛОК · обойдите круг. Замедление на 1,8 с."
 		_create_trap_marker()
 	elif CLEAVER in paths:
@@ -321,8 +330,37 @@ func _process(delta: float) -> void:
 	_update_objective()
 	_process_role_effects(delta)
 
+# Use the same target-centred distance and inclusive edge as BattleUnit._attack_target.
+func _axe_pair() -> String:
+	for i in units.size():
+		var first: BattleUnit = units[i]
+		if not first.alive or first.team != 0:
+			continue
+		for j in range(i + 1, units.size()):
+			var other: BattleUnit = units[j]
+			if other.alive and other.team == 0 and first.global_position.distance_to(other.global_position) <= _axe_radius:
+				return first.display_name + " и " + other.display_name
+	return ""
+
+func _update_gart_notice() -> void:
+	if battle_finished:
+		role_notice.hide()
+	elif wave_intermission:
+		var pair := _axe_pair()
+		role_notice.visible = not pair.is_empty()
+		if role_notice.visible:
+			role_notice.text = "Под один удар могут попасть " + pair
+	elif is_instance_valid(gart_actor) and gart_actor.alive:
+		role_notice.show()
+		role_notice.text = "ГАРТ В ЯРОСТИ · удары сильнее и чаще" if gart_actor.enraged else "ГАРТ · при 50% здоровья впадёт в ярость"
+	else:
+		role_notice.hide()
+
 func _process_role_effects(delta: float) -> void:
 	if not is_instance_valid(role_notice):
+		return
+	if road_card.id == RUN.BOSS_ID:
+		_update_gart_notice()
 		return
 	if battle_finished or not combat_live:
 		_restore_snare()

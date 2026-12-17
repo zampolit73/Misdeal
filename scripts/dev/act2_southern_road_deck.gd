@@ -1137,14 +1137,25 @@ func _show_ending() -> void:
 	var panel := _panel(Rect2(190, 207, 900, 439))
 	_label(panel, "ГОРОДСКИЕ ВОРОТА ОТКРЫТЫ", Rect2(25, 20, 850, 57), 29)
 	_label(panel, "Гарт разбит. Возчики свободны. Куда отправить уцелевшее зерно?", Rect2(45, 96, 810, 61), 20)
-	_button(panel, "Отправить в город", Rect2(180, 190, 540, 54), choose_ending.bind("city"))
-	_button(panel, "Вернуть деревням", Rect2(180, 256, 540, 54), choose_ending.bind("villages"), false)
+	var city := _button(panel, "Отправить в город", Rect2(180, 190, 540, 54), choose_ending.bind("city"))
+	city.name = "CityGrainButton"
+	var villages := _button(panel, "Вернуть деревням", Rect2(180, 256, 540, 54), choose_ending.bind("villages"), false)
+	villages.name = "VillagesGrainButton"
 	var divide := _button(panel, "Разделить зерно по происхождению", Rect2(180, 322, 540, 54), choose_ending.bind("divide"), false)
 	divide.name = "DivideGrainButton"
 	var proof := route.facts.has("grain_proof")
 	var transport := route.facts.has("transport")
 	divide.disabled = not (proof and transport)
-	var requirements := "Ведомость: %s  ·  Транспорт: %s" % ["есть" if proof else "нет", "есть" if transport else "нет"]
+	var requirements := "Ведомость и транспорт есть. Зерно можно разделить."
+	if not proof and not transport:
+		requirements = "Для раздела зерна нужны ведомость и транспорт."
+	elif not proof:
+		requirements = "Транспорт есть. Для раздела зерна не хватает ведомости."
+	elif not transport:
+		requirements = "Ведомость есть. Для раздела зерна не хватает транспорта."
+	divide.focus_mode = Control.FOCUS_NONE if divide.disabled else Control.FOCUS_ALL
+	divide.accessibility_description = requirements
+	city.grab_focus()
 	divide.tooltip_text = requirements
 	_label(panel, requirements, Rect2(45, 381, 810, 34), 16)
 	panel.get_child(panel.get_child_count() - 1).name = "GrainRequirements"
@@ -1182,7 +1193,7 @@ func _show_end(victory: bool, message: String) -> void:
 	_label(panel, message, Rect2(40, 104, 760, 74), 21)
 	_label(panel, _status(), Rect2(40, 187, 760, 52), 16)
 	if campaign_live:
-		_button(panel,"В ГЛАВНОЕ МЕНЮ",Rect2(220,294,400,54),func(): ROUTER.change_to(self,"res://scenes/main/main.tscn"))
+		_button(panel,"В ГЛАВНОЕ МЕНЮ",Rect2(220,294,400,54),func(): ROUTER.change_to(self,"res://scenes/main/main.tscn")).grab_focus()
 	elif campaign_source.is_empty():
 		_button(panel, "НОВЫЙ ЗАБЕГ", Rect2(220, 294, 400, 54), _show_start)
 	else:

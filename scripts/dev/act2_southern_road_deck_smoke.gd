@@ -141,6 +141,23 @@ func _run() -> void:
 				await process_frame
 	_check(host.route.history.size() == 12 and host.route.boss_won and host.phase == "epilogue", "natural XIII victory and epilogue")
 	if host.phase == "epilogue":
+		var earned: Dictionary = host.route.facts.duplicate(true)
+		for mask in range(4):
+			host.route.facts.erase("grain_proof")
+			host.route.facts.erase("transport")
+			if mask & 1:
+				host.route.facts.grain_proof = true
+			if mask & 2:
+				host.route.facts.transport = true
+			host._show_ending()
+			var divide: Button = host.screen.find_child("DivideGrainButton", true, false)
+			var note: Label = host.screen.find_child("GrainRequirements", true, false)
+			_check(divide.disabled == (mask != 3) and divide.accessibility_description == note.text, "divide requirements %d" % mask)
+			_check(host.screen.find_child("CityGrainButton", true, false).has_focus() and note.size.x <= 810 and note.size.y <= 34, "ending focus and label bounds")
+			if mask != 3:
+				_check(not host.choose_ending("divide") and host.phase == "epilogue", "ineligible divide rejected")
+		host.route.facts = earned
+		host._show_ending()
 		_check(host.choose_ending("city") and state.get_event_outcome("act2_gate_grain") == "city", "remember final decision")
 	_check(original_ids == state.ACT1_CARD_IDS and state.cards_resolved == 0 and not state.has_active_card(), "keep Act I progression untouched")
 	Engine.time_scale = 1.0
@@ -394,6 +411,22 @@ func _verify_approved_arenas(host: Control) -> void:
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD, deck.CROSSBOW, deck.BANNER]) and b.encounter.alternate_enemy_positions.size() == 3 and is_instance_valid(b.banner_actor), "ordinary deck banner with both formations")
 		elif card.id == "act2_false_pass":
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CROSSBOW, deck.CUTTHROAT]) and b.role_notice.text.contains("ГОЛОВОРЕЗ"), "ordinary deck crossbow and cutthroat")
+		elif card.id == RUN.BOSS_ID:
+			_check(not b.role_notice.visible, "no axe warning during first wave")
+			var heroes := []
+			for actor in b.units:
+				if actor.team == 0:
+					heroes.append(actor)
+			heroes[0].position = Vector2(300, 370)
+			heroes[1].position = Vector2(372, 370)
+			heroes[2].position = Vector2(500, 370)
+			b.wave_intermission = true
+			b._update_gart_notice()
+			_check(b.role_notice.visible and b.role_notice.text.contains(heroes[0].display_name) and b.role_notice.text.contains(heroes[1].display_name), "axe edge includes both names at 72")
+			heroes[1].position.x += 1
+			b._update_gart_notice()
+			_check(not b.role_notice.visible, "withdraw warning at 73")
+			b.wave_intermission = false
 		else:
 			_check(not is_instance_valid(b.role_notice) and not is_instance_valid(b.trap_marker) and not is_instance_valid(b.banner_actor), "no extra role effects in unrelated ordinary encounters")
 		if card.fight.has("target"):
