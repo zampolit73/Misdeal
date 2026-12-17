@@ -225,6 +225,18 @@ func _pennant(s: float) -> void:
 				face(crest,point,joint+along*0.099,joint+along*0.099,BRASS,1.05+0.34*edge)
 		for dist: float in [0.193,0.413]:
 			_strap(center+along*dist)
+	# A shallow plait hangs from the studs, clear of the moving fabric.
+	var pins := [-0.413,-0.193,0.193,0.413]
+	for span: int in range(3):
+		var anchor := center+Vector3(pins[span],-0.157,0.092)
+		var last := anchor
+		for j: int in range(1,13):
+			var t := j/12.0
+			var bow := 4.0*t*(1.0-t)
+			var point := anchor+Vector3((float(pins[span+1])-float(pins[span]))*t,
+				-bow*(0.071 if span==1 else 0.048),0.012*bow)
+			rod(last,point,0.008,BRASS,1.38 if j%2==0 else 0.87)
+			last=point
 	const COLS := 64
 	const ROWS := 28
 	var prev := PackedVector3Array()
@@ -240,22 +252,37 @@ func _pennant(s: float) -> void:
 			var rip := 0.019*sin(79*u+s)+0.011*sin(183*u-1.7*s)
 			if i in ([8,19,20,46,55] if s<0 else [11,23,43,53,54]):
 				rip-=0.068+0.043*sin(i*2.3)
+			rip-=0.217*exp(-pow((u-(0.838 if s>0 else 0.227))*24.0,2.0))
+			rip+=0.062*s*(u-0.5)
 			var fall := 1.974*v+(crest+rip)*pow(v,6.0)
-			var gather := 0.038*(1.0-lateral)*exp(-6.0*v)
 			var x := (u-0.5)*(0.955+0.043*v)+0.009*sin(u*22.0+v*3.1+s)
+			# Tension radiates from the four fixed tabs, relaxing down the panel.
+			var offset := absf(x)-0.193-0.039*v*sin(9.0*u+s)
+			var pinch := minf(absf(offset),absf(offset-0.220))
+			var gather := 0.076*smoothstep(0.002,0.176,pinch)*exp(-6.6*v)
 			var fold := 0.060*cos(26.0*(u-0.5)+0.72*v*s)+0.022*cos(52*u-0.5*v)
 			fold*=0.26+0.74*smoothstep(0.10,0.68,lateral)
 			var z := 0.016+fold*(0.32+0.68*smoothstep(0.0,0.22,v))+0.064*v*v
 			z+=0.035*sin(9*u+3.1*v+s)*v
+			z+=0.046*sin(35.0*pinch-5.2*v)*exp(-5.1*v)-0.018*exp(-11.0*v)
+			z+=0.062*sin(10.0*u+4.5*v+1.3*s)*v*v
 			var p := center+Vector3(x,-0.061-fall-gather,z)
 			row.append(p)
 			uv.append(Vector2(u,v))
 			if i>0 and j>0:
 				face(prev[i-1],row[i-1],p,prev[i],SILK,s,
 					PackedVector2Array([last_uv[i-1],uv[i-1],uv[i],last_uv[i]]))
+			if j>0 and (i==5 or i==59):
+				# Raised piping. Same UV for all three vertices of a section
+				# so the wind cannot separate the seam from the cloth.
+				var lip := Vector3(0,0,0.017)
+				var welt := Vector3(0.009,0,0.003)
+				var seam := PackedVector2Array([last_uv[i],uv[i],uv[i],last_uv[i]])
+				for flank: float in [-1,1]:
+					face(prev[i]+welt*flank,p+welt*flank,p+lip,prev[i]+lip,SILK,5*s,seam)
 			if j>0 and (i==0 or i==COLS):
-				var roll := Vector3(0.012*signf(x),0,0.012)
-				var back := Vector3(0.008*signf(x),0,-0.025)
+				var roll := Vector3(0.016*signf(x),0,0.018)
+				var back := Vector3(0.012*signf(x),0,-0.018)
 				var edge_uv := PackedVector2Array([last_uv[i],uv[i],uv[i],last_uv[i]])
 				face(prev[i],p,p+roll,prev[i]+roll,SILK,3*s,edge_uv)
 				face(prev[i]+roll,p+roll,p+back,prev[i]+back,SILK,3*s,edge_uv)
@@ -266,7 +293,10 @@ func _pennant(s: float) -> void:
 				face(a,p,p+hem,a+hem,SILK,3*s,end_uv)
 				var length := 0.023+0.032*absf(sin(i*2.31+s))+0.039*pow(absf(cos(i*1.57+s)),7)
 				var tip := a.lerp(p,0.61)+Vector3(0.008*sin(i),-length,0.012)
-				face(a.lerp(p,0.16),a.lerp(p,0.85),tip,tip,SILK,4*s,end_uv)
+				var root := uv[i-1]
+				var thread_uv := PackedVector2Array([root.lerp(uv[i],0.16),root.lerp(uv[i],0.85),
+					root.lerp(uv[i],0.61),root.lerp(uv[i],0.61)])
+				face(a.lerp(p,0.16),a.lerp(p,0.85),tip,tip,SILK,4*s,thread_uv)
 		prev=row
 		last_uv=uv
 
@@ -510,6 +540,17 @@ void fragment(){
 		stone_color+=vec3(0.053,0.042,0.033)*lit*feather*mineral;
 		float crevice=1.0-0.41*wall*(arch_shadow+iron*0.41);
 		float behind=pool(vec3((q.x-4.03)*2.16,(p.y-2.71)*0.76,(p.z+5.96)*3.0));
+		// Soft penumbra on the wall, displaced away from the window.
+		if(wall>0.0 && abs(q.x-3.91)<1.03){
+			float fall=clamp((3.715-p.y)/2.17,0.0,1.0);
+			float pulse=hours*(1.47+0.39*night)+side*1.31;
+			float draft=(0.26+0.097*night+0.26*step(3.9,night))*
+				(0.68+0.54*(0.58+0.42*sin(pulse*0.534+side*0.79)));
+			float dx=draft*smoothstep(0.068,1.0,fall)*(0.092+0.089*sin((pulse-5.3*fall-1.3)*0.79+fall));
+			float outline=1.0-smoothstep(0.418,0.626,abs(q.x-3.913+dx));
+			float drop=smoothstep(1.244,1.751,p.y)*(1.0-smoothstep(3.65,3.87,p.y));
+			behind=max(behind*0.75,0.90*wall*outline*drop);
+		}
 		stone_color*=crevice*(1.0-0.82*behind);
 		if(mat<0.5){
 			stone_color*=0.80+0.20*smoothstep(-5.81,-4.74,p.z);
@@ -700,13 +741,14 @@ void fragment(){
 			// Evaluate the normal after deformation so the silk and raised
 			// gold respond to the same moving folds, including at the hem.
 			vec2 k=vec2(UV.x-0.5,(UV.y-0.326)*2.16);
-			float radius_mark=length(k);
-			float az=atan(k.y,k.x+0.000001);
+			vec2 roundel=k*vec2(1.0,0.897);
+			float radius_mark=length(roundel);
+			float az=atan(roundel.y,roundel.x+0.000001);
 			float aa=clamp(needle_width,0.0012,0.018);
 			float beam=abs(k.x);
 			float stem=1.0-smoothstep(0.010,0.014+aa,beam);
 			float bar=(1.0-smoothstep(0.012,0.019+aa,abs(k.y)))*(1.0-smoothstep(0.288,0.333,beam));
-			float coin=1.0-smoothstep(0.014,0.018+aa,abs(radius_mark-0.212));
+			float coin=1.0-smoothstep(0.011,0.016+aa,abs(radius_mark-0.212));
 			float halo=1.0-smoothstep(0.002,0.008+aa,abs(radius_mark-0.247));
 			float thorn=abs(sin(az*12.0));
 			float points=1.0-smoothstep(0.008,0.014+aa,abs(radius_mark-0.266)+0.046*thorn);
@@ -715,7 +757,7 @@ void fragment(){
 			float badge=1.0-smoothstep(0.065,0.073+aa,beam+abs(k.y));
 			float spine=stem*smoothstep(-0.47,-0.418,k.y)*(1.0-smoothstep(1.19,1.26,k.y));
 			float rune=abs(fract((k.y-0.31)*6.0)-0.5)*0.144;
-			float teeth=(1.0-smoothstep(0.011,0.016+aa,abs(beam+rune-0.068)))*step(0.308,k.y)*step(k.y,1.17);
+			float teeth=(1.0-smoothstep(0.011,0.016+aa,abs(beam+rune-0.068)))*step(0.318,k.y)*step(k.y,1.17);
 			float gold=max(max(max(spine,bar),spear),max(badge,coin));
 			gold=max(gold,max(0.52*halo,max(0.72*points,0.84*teeth)));
 			float border=1.0-smoothstep(0.009,0.013+aa,abs(beam-0.461));
@@ -727,6 +769,11 @@ void fragment(){
 			float damask=0.5+0.5*cos(26.0*k.x+1.65*cos(16.0*k.y))*cos(16.0*k.y);
 			float fade=smoothstep(0.56,1.0,UV.y);
 			float fleck=grain(UV*vec2(42.0,93.0));
+			// Brocade resolves into a quiet average once threads shrink below a pixel.
+			float visible_yarn=1.0-smoothstep(0.0013,0.0038,aa);
+			float warp=sin(492.0*UV.x+2.4*sin(14.0*UV.y));
+			float weft=sin(1030.0*UV.y+warp*0.61);
+			float yarn=visible_yarn*(0.068*warp+0.057*weft+0.054*weft*warp);
 			float wear=0.83+0.20*fleck-0.22*fade-0.12*chip;
 			float slope=cloth_axis.x*sign(value);
 			float facet=clamp(0.58+0.41*cloth_axis.z+0.52*slope,0.24,1.32);
@@ -735,18 +782,30 @@ void fragment(){
 			float sill=smoothstep(-0.45,0.44,sign(value)*k.x);
 			vec3 sky_edge=mix(vec3(0.121,0.175,0.324),vec3(0.46,0.109,0.024),crisis);
 			vec3 cloth=mix(vec3(0.247,0.014,0.030),vec3(0.43,0.045,0.061),0.42*damask+0.36*mineral+0.22*fleck);
-			cloth*=facet*wear;
+			cloth*=facet*wear*(1.0+yarn);
+			float anchor_d=min(abs(beam-0.202),abs(beam-0.432));
+			float under_tab=1.0-smoothstep(0.038,0.082,anchor_d);
+			cloth*=1.0-0.58*under_tab*(1.0-smoothstep(0.051,0.084,UV.y));
 			cloth+=vec3(0.128,0.014,0.017)*glint+sky_edge*sill*(0.31*velvet+0.39*glint);
 			cloth+=vec3(0.047,0.017,0.008)*fade;
 			vec3 bullion=mix(vec3(0.64,0.324,0.086),vec3(1.0,0.735,0.349),glint);
 			bullion*=wear*(0.45+0.58*facet);
+			// Couching stitches run around the disk, across the upright and along the selvedge.
+			float around=1.0-smoothstep(0.026,0.055,abs(radius_mark-0.216));
+			float stitch=mix(sin(745.0*UV.y+15.0*UV.x),cos(79.0*az),around);
+			float ridge=mix(beam,abs(radius_mark-0.212),around);
+			float crown=(1.0-smoothstep(0.002,0.014+aa,ridge))*(1.0-smoothstep(0.008,0.021,aa));
+			bullion*=0.92+0.31*crown+0.13*visible_yarn*stitch;
+			bullion+=vec3(0.12,0.081,0.032)*glint*visible_yarn;
 			float garnet=1.0-smoothstep(0.028,0.036+aa,beam+abs(k.y));
 			col=mix(cloth,bullion,clamp(gold,0.0,1.0));
-			col=mix(col,vec3(0.338,0.026,0.019)*facet,garnet);
+			float cut_light=clamp(0.68-9.0*k.y+6.0*k.x,0.19,1.24);
+			col=mix(col,vec3(0.528,0.039,0.026)*cut_light*facet,garnet);
 			col*=0.61+0.39*smoothstep(0.006,0.102,UV.y);
 			col*=1.0-0.39*fade;
 			if(abs(value)>2.5) col=mix(cloth,bullion,0.49*(1.0-fade))*0.72;
-			if(abs(value)>3.5) col=cloth*(0.38+0.48*fleck);
+			if(abs(value)>3.5) col=cloth*(0.54+0.54*fleck);
+			if(abs(value)>4.5) col=mix(bullion,cloth,0.31+0.60*fade)*(0.79+0.27*slope);
 		}else{
 			float worn=0.68+0.32*chip+0.12*fine;
 			// A faded six-pointed ornament woven into the near curtain.

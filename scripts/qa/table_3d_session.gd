@@ -276,6 +276,17 @@ func _cabinet_detail(cam: Camera3D) -> void:
 			_fail(file)
 			return
 	print("LIVE_BANNER_PASS west east 896x1344")
+	# Resolve the upper stitching at eight samples per seat pixel.
+	window.size = Vector2i(1152,896)
+	lens.set_frustum(112.0*pixel,Vector2(-261,213)*pixel,cam.near,cam.far)
+	window.render_target_update_mode = SubViewport.UPDATE_ONCE
+	await RenderingServer.frame_post_draw
+	shot = window.get_texture().get_image()
+	if shot==null or shot.get_size()!=window.size or shot.save_webp(evidence.path_join("banner_stitch.webp"),false)!=OK:
+		window.queue_free()
+		_fail("banner_stitch.webp")
+		return
+	print("LIVE_STITCH_PASS 1152x896")
 	# Inspect the live trays and turned edge without moving the player camera.
 	window.size = Vector2i(1280,800)
 	for index: int in range(3):
