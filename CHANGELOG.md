@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II · V24 QA only · 2026-12-17** [Field medic](docs/qa/arena_scale_pass/v24/README.md) Reserved fighter silhouettes and foot rings when placing the field medic caption in the granary review.
+
 **Act II · V23 QA only · 2026-12-17** [Grain roads](docs/qa/arena_scale_pass/v23/README.md) Added a rainy field and a sunlit granary yard to the F6 arena review.
 
 **Act II · V22 QA only · 2026-12-17** [White Dust damage](docs/qa/arena_scale_pass/v22/README.md) Adjusted White Dust damage opacity and extended replay checks to floating caption geometry.

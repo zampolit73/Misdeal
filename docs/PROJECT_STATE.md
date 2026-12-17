@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act II · V24 QA only · 2026-12-17** [Field medic](qa/arena_scale_pass/v24/README.md) The granary medic now keeps name and HP together in F6. 33556 paired ticks matched against the V23 controls.
+
 **Act II · V23 QA only · 2026-12-17** [Grain roads](qa/arena_scale_pass/v23/README.md) Sack under Canvas and Sealed Granary now have a weather and light preview. 33556 paired ticks matched against the V7 art controls.
 
 **Act II · V22 QA only · 2026-12-17** [White Dust damage](qa/arena_scale_pass/v22/README.md) White Dust holds fading damage contrast through more of the reserved lane. 31771 paired ticks matched against the V21 control.
