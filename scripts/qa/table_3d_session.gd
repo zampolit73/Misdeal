@@ -122,7 +122,12 @@ func _fail(reason: String) -> void:
 func _frame(id: String) -> void:
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
-		if get_viewport().get_texture().get_image().save_png(evidence.path_join(id+".png")) != OK:
+		var shot := get_viewport().get_texture().get_image()
+		# Store the long castle reel without reducing its size or sample count.
+		if id.begins_with("castle_") and OS.get_environment("MISDEAL_DEALER_REEL")!="1":
+			if shot.save_webp(evidence.path_join(id+".webp"),false)!=OK:
+				_fail("capture "+id)
+		elif shot.save_png(evidence.path_join(id+".png")) != OK:
 			_fail("capture "+id)
 
 func _wait_scene(path: String) -> bool:
@@ -229,6 +234,21 @@ func _cabinet_detail(cam: Camera3D) -> void:
 				window.queue_free()
 				_fail(filename)
 				return
+	# Off-axis studies of the two aisles. Keep the seat, elapsed time,
+	# projection centre of the game viewport and hit rectangles untouched.
+	window.size = Vector2i(1230,1440)
+	lens.global_transform = cam.global_transform
+	for east: bool in [false,true]:
+		lens.set_frustum(480.0*pixel,Vector2(435 if east else -435,120)*pixel,cam.near,cam.far)
+		window.render_target_update_mode = SubViewport.UPDATE_ONCE
+		await RenderingServer.frame_post_draw
+		shot = window.get_texture().get_image()
+		var file := "gallery_east.webp" if east else "gallery_west.webp"
+		if shot==null or shot.get_size()!=window.size or shot.save_webp(evidence.path_join(file),false)!=OK:
+			window.queue_free()
+			_fail(file)
+			return
+	print("LIVE_GALLERY_PASS 1230x1440 west and east")
 	print("LIVE_FOLIOS_PASS 1320x1080 Squad and Archive at two angles")
 	window.queue_free()
 	print("LIVE_CABINET_DETAIL_PASS 864x1888 seat and two inspection angles")

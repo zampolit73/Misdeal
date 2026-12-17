@@ -1,7 +1,6 @@
-extends "res://scripts/qa/table_3d_stonework.gd"
+extends "res://scripts/qa/table_3d_masonry.gd"
 ## Act I. The west aumbry and the east chapel flank two open lancets.
 ## World-space lighting and draughts share the exterior's clock.
-enum { ASHLAR, TILE, CUT, OAK, BRASS, VOLUME, LEAF, TAPER, FLAME, LIGHT, SILK, GLASS, INK }
 const BAY := 6.18
 const REAR := -5.96
 const Cabinet := preload("res://scripts/qa/table_3d_cabinet.gd")
@@ -22,7 +21,7 @@ func build() -> void:
 	begin()
 	frame = ROOM
 	block(Vector3(0,3,REAR-0.26),Vector3(10.39,6.5,0.48),ASHLAR,0.68)
-	block(Vector3(0,-0.14,-0.4),Vector3(20,0.28,15),TILE)
+	_paving()
 	for side: float in [-1,1]:
 		frame = ROOM
 		block(Vector3(side*8.50,3,REAR-0.26),Vector3(2.64,6.5,0.48),ASHLAR)
@@ -33,6 +32,7 @@ func build() -> void:
 		_pennant(side)
 		_return_wall(side)
 		_corner_pier(side)
+	brush.index()
 	seal(ROOM_SHADER)
 	finish.set_shader_parameter("wall_plane",Vector4(RETURN_X,RETURN_Z,-sin(RETURN_ANGLE),cos(RETURN_ANGLE)))
 	# The west side uses mirrored X in the room shader.
@@ -127,9 +127,7 @@ func _column(x: float,z: float,h: float,r: float) -> void:
 			Vector4(h-0.34,1.08,1.20,0.062),Vector4(h-0.27,1.22,1.02,0.05),
 			Vector4(h-0.21,1.05,1.50,0.16),Vector4(h-0.052,1.55,1.55,0.091)]:
 		shaft(p+Vector3.UP*step.x,r*step.y,r*step.z,step.w,CUT,1.25,12)
-	for i: int in range(7):
-		var v := Vector3.BACK.rotated(Vector3.UP,(i-3)*0.48)
-		shaft(p+v*r*1.10+Vector3.UP*(h-0.225),r*0.09,r*0.34,0.16,CUT,1.45,5)
+	_basket(p+Vector3.UP*(h-0.26),r)
 
 func _curve(x: float,h: float,w: float,rise: float,u: float,z: float) -> Vector3:
 	return Vector3(x+w*(1-u*u),h+rise*(1.32*u-0.32*u*u),z)
@@ -158,6 +156,7 @@ func _arch(x: float,z: float,h: float,w: float,rise: float,r: float,kind: int) -
 			var top_a := _curve(x,h,s*w,rise,u,z-0.22)
 			var top_b := _curve(x,h,s*w,rise,v,z-0.22)
 			face(top_a,top_b,Vector3(top_b.x,6.7,top_b.z),Vector3(top_a.x,6.7,top_a.z),ASHLAR,0.76)
+	if r>0.50: return
 	var peak := Vector3(x,h+rise-0.06*r,z+0.35*r)
 	for side: float in [-1,1]:
 		face(peak,peak+Vector3(side*r*0.31,0.89*r,0),peak+Vector3(0,1.26*r,r*0.12),peak+Vector3(0,0.34*r,r*0.23),kind,1.03+side*0.21)
@@ -172,6 +171,7 @@ func _bay(s: float) -> void:
 		_column(x+side*1.22,REAR+0.06,3.55,0.214)
 		_column(x+side*1.52,REAR+0.18,3.85,0.124)
 	_arch(x,REAR+0.10,3.55,1.022,0.80,0.555,CUT)
+	_boss_stone(Vector3(x,4.60,REAR+0.366),0.57)
 	# A second ring recessed into the reveal, tying the view to the wall thickness.
 	_arch(x,REAR-0.155,3.49,0.962,0.738,0.217,CUT)
 	for edge: float in [-1,1]:
@@ -198,18 +198,7 @@ func _bay(s: float) -> void:
 
 func _lantern(p: Vector3) -> void:
 	lamps.append(frame*(p+Vector3(0,0.235,0.178)))
-	shaft(p,0.178,0.171,0.052,BRASS,0.55,8)
-	shaft(p+Vector3.UP*0.054,0.173,0.149,0.035,BRASS,0.92,8)
-	shaft(p+Vector3.UP*0.07,0.132,0.132,0.334,LIGHT,1.0,8)
-	for i: int in range(6):
-		var v := Vector3.RIGHT.rotated(Vector3.UP,TAU*i/6)
-		shaft(p+v*0.151,0.021,0.016,0.45,BRASS,0.46,6)
-	shaft(p+Vector3.UP*0.40,0.19,0.19,0.036,BRASS,0.70,8)
-	shaft(p+Vector3.UP*0.434,0.18,0.052,0.124,BRASS,0.49,8)
-	hoop(p+Vector3.UP*0.617,0.074,0.014,BRASS,0.54)
-	for s: float in [-1,1]:
-		rod(p+Vector3(0.078*s,0.39,0.12),p+Vector3(0.016*s,0.33,0.149),0.012,BRASS,0.63)
-		rod(p+Vector3(0.105*s,0.087,0.09),p+Vector3(0.042*s,0.162,0.136),0.013,BRASS,0.63)
+	_sill_lamp(p)
 
 func _pennant(s: float) -> void:
 	var center := Vector3(4.01*s,3.8,REAR+0.29)
@@ -230,7 +219,7 @@ func _pennant(s: float) -> void:
 			var v := j/16.0
 			var tear := 0.43*absf(2*u-1)+0.224*maxf(0.0,1.0-absf(8*u-4))+0.034*sin((5.0+s)*PI*u)+0.052*sin(99*u+s*3.81)
 			if i in ([12,13,33] if s<0 else [5,23,34]): tear -= 0.165
-			var p := center+Vector3((u-0.5)*0.84,-2.01*v-tear*pow(v,4.0),0.046*sin(24*u+s*0.21)+0.016*cos(43*u)+0.017*v)
+			var p := center+Vector3((u-0.5)*0.84,-2.01*v-tear*pow(v,4.0),0.064*sin(23*u+s*0.21+0.73*v)+0.019*cos(43*u-0.49*v)+0.043*v)
 			grid.append(p)
 			coords.append(Vector2(u,v))
 			if i>0 and j>0:
@@ -261,6 +250,7 @@ func _candle(x: float,y: float,z: float,h: float) -> void:
 
 func _chapel() -> void:
 	# Continuous masonry under the sill, coursed into both responds.
+	_blind_arcade()
 	block(Vector3(0,0.568,-0.012),Vector3(2.777,1.181,0.473),ASHLAR,1.31)
 	for course: Vector4 in [Vector4(0.159,0.32,0.287,0.94),Vector4(0.336,0.048,0.312,1.15),
 			Vector4(0.380,0.047,0.266,1.09),Vector4(1.106,0.064,0.272,0.72),
@@ -377,13 +367,15 @@ void fragment(){
 	float moon=pool((q-vec3(6.14,2.32,-6.0))*vec3(0.63,0.36,1.12));
 	float crisis=smoothstep(1.4,4.2,night);
 	vec3 amber=vec3(0.34,0.145,0.034);
-	vec3 blue=mix(vec3(0.073,0.146,0.247),vec3(0.244,0.046,0.028),crisis);
+	vec3 blue=mix(vec3(0.089,0.173,0.288),vec3(0.254,0.059,0.032),crisis);
 	vec3 normal=normalize(n);
 	vec2 st=abs(n.x)>0.70?p.zy:p.xy;
 	if(abs(n.y)>0.85||abs(mat-1.0)<0.25) st=p.xz;
-	float fine=hash(floor((st+0.14*p.zy)*95.0));
+	float sample_width=max(length(dFdx(st)),length(dFdy(st)));
+	float detail=1.0-smoothstep(0.006,0.029,sample_width);
+	float fine=mix(0.5,hash(floor((st+0.14*p.zy)*95.0)),detail);
 	float mineral=grain(st*4.2);
-	float chip=grain(st*23.4);
+	float chip=grain(st*23.4+0.8*mineral);
 	float grit=0.75+0.26*mineral+0.15*chip+0.082*fine;
 	float dusk=1.0-smoothstep(3.78,5.41,p.y);
 	float radius=length(p.xz);
@@ -416,8 +408,11 @@ void fragment(){
 			age=grit*(0.95+0.11*stone)*(1.0-0.226*nick-0.165*crack*step(mineral,0.47));
 			bevel=0.84+0.16*bevel;
 		}
-		float lit=0.49+0.56*abs(dot(normal,normalize(vec3(-0.79*side,0.54,0.43))));
+		float lit=0.46+0.54*abs(dot(normal,normalize(vec3(-0.79*side,0.54,0.43))));
 		float moon_n=abs(dot(normal,normalize(vec3(-sign(bay)*side,0.53,-0.38))));
+		// Catch the edges facing the sky and leave the undercut in shade.
+		float facet=abs(dot(normal,normalize(vec3(-side*0.83,0.46,0.24))));
+		float frost=wall*(0.13+0.8*moon+0.15*arch)*(0.4+0.6*mineral);
 		float bounce=abs(dot(normal,normalize(vec3(-0.29*side,0.89,0.09))));
 		vec3 stone_color=vec3(0.134,0.129,0.157)*lit;
 		stone_color+=blue*(moon*0.23+0.80*jamb*moon_n+1.03*arch*moon_n);
@@ -431,11 +426,55 @@ void fragment(){
 			stone_color+=blue*0.23*moon;
 		}
 		if(mat>1.5) stone_color+=vec3(0.080,0.055,0.033)*pow(lit,4.0);
+		if(!floor_tile){
+			// Cold stone is brightest on the inner reveal. The underside of
+			// the springing and the mouldings interrupt this grazing light.
+			float crown=exp(-3.4*abs(p.y-3.56));
+			float lip=pow(facet,5.0);
+			float reveal=exp(-5.6*abs(bay_edge-0.996))*wall;
+			float sill=exp(-5.3*abs(p.y-1.21))*wall;
+			float channel=exp(-32.0*abs(p.y-1.004))+exp(-34.0*abs(p.y-3.272));
+			float base_shadow=exp(-4.3*max(0.0,p.y-0.23));
+			float wear=0.59+0.34*chip+0.28*mineral;
+			stone_color*=1.0-0.31*channel*wall-0.23*base_shadow;
+			stone_color+=blue*(frost*lip*0.78+reveal*(0.23+0.81*lip)+sill*0.22)*wear;
+			stone_color+=vec3(0.143,0.101,0.066)*wall*wear*(lip+0.16)*(crown+0.52*arch);
+			float mould=exp(-24.0*abs(p.y-0.408))+exp(-37.0*abs(p.y-1.118));
+			stone_color*=1.0-0.43*mould;
+			vec3 hearth=vec3(0.34,0.142,0.033)*flicker;
+			float pool_lamp=pool((q-vec3(5.72,1.36,-5.73))*vec3(1.02,2.45,1.82));
+			stone_color+=hearth*pool_lamp*(0.45+0.68*bounce);
+			float foot_lamp=pool((q-vec3(5.72,1.21,-5.83))*vec3(5.7,14.0,5.7));
+			stone_color*=1.0-0.79*foot_lamp;
+			float side_bay=pool((local-vec3(0.0,2.57,0.13))*vec3(0.61,0.57,1.63));
+			float trace=exp(-6.3*abs(abs(along)-1.12));
+			stone_color+=side_bay*(vec3(0.144,0.072,0.029)*trace+blue*facet*0.22);
+			if(side>0.0){
+				float ledge=1.0-smoothstep(0.78,1.49,abs(along));
+				stone_color*=1.0-0.52*ledge*exp(-5.25*abs(p.y-1.014));
+				stone_color+=hearth*ledge*0.46*exp(-3.21*abs(p.y-1.173));
+			}
+			if(mat<0.5){
+				float patina=grain(st*vec2(6.7,1.09)+0.39*chip);
+				stone_color*=0.89+0.20*patina;
+				stone_color+=blue*0.28*wall*feather*(0.33+moon);
+			}
+		}
 		if(floor_tile){
+			// The geometry now defines each joint. Reserve the shader
+			// for broken specular reflections, wear and the aisle border.
+			bevel=1.0;
+			rim=0.0;
+			float edge_face=1.0-abs(normal.y);
+			float vein=grain(st*vec2(2.4,11.8)+mineral*1.6);
+			age=(0.68+0.27*vein+0.21*mineral+0.16*chip)*(1.0-0.34*nick);
+			age*=1.0-0.38*edge_face;
 			// Project the moon through the splayed reveals. The pierced
 			// balustrade interrupts the low end of the two beams.
 			float depth=p.z+5.83;
-			float beam_x=q.x-6.56+depth*0.097;
+			float beam_x=q.x-6.71+depth*0.177;
+			float ripple=(chip-0.5)*0.053+(vein-0.5)*0.084;
+			beam_x+=ripple;
 			float footprint=exp(-0.18*pow(abs(depth-2.12),2.0));
 			float ray=exp(-beam_x*beam_x*2.43)*footprint;
 			float window=(1.0-smoothstep(0.46,1.17,abs(beam_x)))*footprint;
@@ -444,11 +483,23 @@ void fragment(){
 			float worn=grain(st*vec2(6.6,25.0));
 			float scuff=0.64+0.29*worn+0.26*mineral;
 			float roughness=0.60+0.31*worn+0.09*chip;
-			stone_color=vec3(0.050,0.055,0.082)+blue*0.17;
+			stone_color=vec3(0.055,0.063,0.089)+blue*0.19;
 			stone_color+=blue*(0.32*window+0.89*ray)*scuff*lace;
 			float streak=(beam_x+0.13+depth*0.104);
 			float spec=exp(-streak*streak*9.5-0.72*(depth-1.38)*(depth-1.38));
 			stone_color+=mix(vec3(0.20,0.245,0.317),vec3(0.34,0.094,0.036),crisis)*spec*roughness;
+			// Light cuts through actual open quatrefoils before reaching the floor.
+			float across=beam_x+0.34;
+			vec2 slit=vec2((fract(across/0.598+0.5)-0.5)*0.598,(depth-1.827)*0.41);
+			float arc_radius=0.174+0.041*cos(4.0*atan(slit.y,slit.x+0.0001));
+			float tracery=1.0-smoothstep(arc_radius-0.069,arc_radius+0.101,length(slit));
+			stone_color+=blue*0.55*tracery*scuff*window;
+			float stripe=exp(-10.5*abs(depth-0.85));
+			stone_color*=1.0-stripe*window*0.58;
+			float hot=beam_x+0.25+depth*0.041;
+			float sheen=exp(-5.0*hot*hot-0.229*(depth-2.97)*(depth-2.97));
+			stone_color+=blue*sheen*(0.19+0.51*vein+0.31*chip);
+			stone_color+=vec3(0.13,0.138,0.149)*edge_face*max(0.0,-normal.z)*(0.41+window);
 			float line_x=q.x-7.31+depth*0.154;
 			float candles=exp(-line_x*line_x*3.72-0.51*(depth-2.43)*(depth-2.43));
 			stone_color+=vec3(0.248,0.105,0.046)*candles*flicker*scuff;
@@ -465,7 +516,22 @@ void fragment(){
 			vec2 pane=vec2((p.x-7.03+0.40*(p.z+3.9))*0.65,(p.z+3.93)*0.29);
 			vec3 glass=texture(history,vec2(0.5+pane.x,pane.y)+vec2(chip,worn)*0.024).rgb;
 			float pool_glass=pool(vec3(2.03*pane.x,1.73*(pane.y-0.42),0.0));
-			stone_color+=glass*pool_glass*(0.52+restored*0.23+hovered.z*0.27)*scuff;
+			vec3 prism=pow(max(glass,vec3(0.0)),vec3(1.53))*vec3(1.48,0.79,1.04);
+			float lattice=0.45+0.55*smoothstep(0.01,0.19,abs(sin(9.0*pane.x+vein*0.3)));
+			stone_color+=prism*pool_glass*(0.81+restored*0.32+hovered.z*0.40)*scuff*lattice;
+			// A worn brass fillet set into the stone follows the table.
+			float radial=radius-6.11;
+			float cycle=atan(p.z,q.x+0.001)*42.0;
+			float tooth=abs(fract(cycle/3.141593+0.5)-0.5)*0.456;
+			float patina=clamp(0.13+0.51*mineral+0.42*chip,0.0,1.0);
+			float pad=clamp(sample_width*0.62,0.004,0.048);
+			float rule=1.0-smoothstep(0.009-pad,0.009+pad,abs(abs(radial)-0.123));
+			float mark=1.0-smoothstep(0.012-pad,0.012+pad,abs(abs(radial)+tooth-0.078));
+			float fillet=max(rule,mark)*min(1.0,0.014/pad);
+			float band=1.0-smoothstep(0.12,0.161,abs(radial));
+			stone_color*=1.0-0.37*band;
+			stone_color+=vec3(0.31,0.184,0.074)*fillet*patina*(0.35+window*0.86+candles);
+			stone_color+=vec3(0.19,0.084,0.026)*flicker*exp(-14.3*pow(abs(beam_x+0.466),2.0)-0.65*pow(abs(depth-2.2),2.0))*scuff;
 			// Contact at the table, the angled side cabinets and both plinths.
 			float foot=mix(side<0.0?0.362:0.283,0.414,smoothstep(1.14,1.26,abs(along)));
 			float cove=depth_in-foot;
@@ -501,6 +567,11 @@ void fragment(){
 		}
 		if(mat>3.5&&mat<4.5&&bay_edge<0.72&&wall>0.5) warmth*=0.52;
 		col=(col*warmth*grit*value*polish+amber*glow*0.19);
+		if(mat>3.5&&mat<4.5){
+			float bronze=pool((q-vec3(5.72,1.47,-5.83))*vec3(3.0,2.91,3.0));
+			col+=vec3(0.418,0.19,0.035)*(ridge+0.23*chip)*flicker*bronze;
+			col+=blue*0.59*bronze*pow(abs(normal.x),4.0);
+		}
 	}else if(mat<9.5){
 		col=vec3(1.42,0.71,0.135)*value*1.18*flicker;
 		if(mat>8.5){
@@ -514,8 +585,20 @@ void fragment(){
 		rays=max(rays,line(abs(k.x)-0.052,0.009)*step(abs(sin(k.y*24.0)),0.41)*step(0.24,k.y));
 		float stitch=line(abs(k.x)-0.447,0.009);
 		float ink=max(max(ring,rays),max(stitch,line(abs(k.x)+abs(k.y)-0.080,0.014)));
-		float turn=UV.x*24.0+0.21*value+0.22*sin(t*1.65+value+3.2*UV.y)*UV.y;
-		float fold=0.82+0.21*sin(turn)+0.085*cos(43.0*UV.x);
+		// Needlework follows the cloth UVs through the wind deformation.
+		float emblem_radius=length(k);
+		float halo=line(emblem_radius-0.27,0.0045);
+		float rays_angle=atan(k.y,k.x+0.0001);
+		float sun=line(emblem_radius-0.305+0.025*cos(8.0*rays_angle),0.008);
+		float leaf=abs(fract(k.y*4.0+0.5)-0.5)*0.246;
+		float braid=line(abs(abs(k.x)-0.388)+leaf-0.047,0.008);
+		float needle=line(abs(k.x)-0.365,0.002);
+		ink=max(ink,0.39*max(halo,max(sun,max(braid,needle))));
+		float turn=UV.x*23.0+UV.y*0.73+0.21*value+0.22*sin(t*1.65+value+3.2*UV.y)*UV.y;
+		float fold=0.79+0.29*sin(turn)+0.13*cos(43.0*UV.x-UV.y*0.49);
+		float nap=pow(max(0.0,cos(turn-1.04)),5.0);
+		float thread=0.89+0.11*sin(143.0*UV.y+7.0*UV.x);
+		fold*=mix(1.0,thread,0.34);
 		float hem=1.0-smoothstep(0.009,0.019,abs(0.941-UV.y));
 		ink=max(ink,hem*0.61);
 		fold*=0.68+0.32*smoothstep(0.0,0.135,UV.y);
@@ -524,6 +607,13 @@ void fragment(){
 		col=mix(vec3(0.339,0.036,0.047),vec3(0.706,0.422,0.156),ink*worn)*fold;
 		col*=worn*(0.91-0.23*UV.y+0.044*night);
 		col+=blue*0.43*pow(max(0.0,sin(turn+1.23)),4.0)*smoothstep(0.13,0.55,abs(k.x));
+		if(value<1.5){
+			vec3 fire_rim=mix(blue*0.26,vec3(0.231,0.047,0.012),crisis);
+			float window_side=smoothstep(-0.51,0.46,value*k.x);
+			col+=nap*(vec3(0.128,0.021,0.016)+fire_rim*window_side)*worn;
+			col+=vec3(0.212,0.151,0.067)*ink*nap;
+			col*=1.0-0.46*smoothstep(0.77,1.0,UV.y);
+		}
 		if(value>1.5){
 			// A faded six-pointed ornament woven into the near curtain.
 			vec2 cloth=vec2(UV.x-0.585,(UV.y-0.72)*2.65);
@@ -566,7 +656,7 @@ void fragment(){
 		float edge=smoothstep(0.0,0.32,min(abs(p.y-1.04),abs(p.y-3.50)));
 		float carving=pool((q-vec3(6.18,2.52,-5.85))*vec3(0.51,0.26,1.46));
 		col*=1.0-0.43*(1.0-edge)*carving;
-		col*=0.61+0.39*dusk;
+		col*=0.58+0.42*dusk;
 		if(mat<0.5||mat>1.5){
 			float inside=1.0-smoothstep(0.36,0.58,depth_in);
 			float base=0.42+0.58*smoothstep(-0.02,0.22,p.y);
@@ -641,7 +731,7 @@ void fragment(){
 		float ends=smoothstep(0.01,0.32,UV.y)*(1.0-smoothstep(0.63,1.0,UV.y));
 		float ray=0.77+0.16*sin(24.0*UV.x+side*0.53)+0.057*sin(45.0*UV.x);
 		ALBEDO=mix(vec3(0.235,0.42,0.649),vec3(0.93,0.251,0.052),red);
-		ALPHA=0.118*width*ends*ray*(0.92+0.08*sin(hours*0.53+2.03*side));
+		ALPHA=0.183*width*ends*ray*(0.92+0.08*sin(hours*0.53+2.03*side));
 	}
 }
 """

@@ -1,7 +1,7 @@
 extends "res://scripts/qa/table_3d_stonework.gd"
 ## The courtyard has its own time, independent of the dealer's gesture clock.
 ## Sky, skyline, viaduct, patrol and particles share one draw surface.
-enum { SKY, WALL, SLATE, PANE, BRIDGE, COAT, STRIDE, TORCH, CROW, BLAZE, ASH, DUST, BEACON }
+enum { SKY, WALL, SLATE, PANE, BRIDGE, COAT, STRIDE, TORCH, CROW, BLAZE, ASH, DUST, BEACON, STANDARD }
 
 static func phase_for(resolved: int,boss: bool) -> int:
 	return 4 if boss else clampi(floori(resolved/3.0),0,3)
@@ -25,11 +25,9 @@ func build() -> void:
 			var base := Vector3(side*(11.52+0.86*i),0.25+0.78*sin(i*8.63),-26.12+0.87*cos(3.8*i))
 			_keep(base,0.43+0.13*cos(6.7*i),i%3!=0)
 	# Square west gatehouse, paired turrets on the distant eastern ridge.
-	_keep(Vector3(-10.69,1.84,-15.68),0.585,false)
+	_gatehouse(Vector3(-10.93,1.73,-15.68))
 	_keep(Vector3(-12.31,1.21,-21.2),0.384,true)
-	_keep(Vector3(13.49,1.45,-21.50),0.557,true)
-	_keep(Vector3(12.66,1.16,-21.12),0.336,true)
-	_keep(Vector3(14.36,0.68,-21.67),0.409,true)
+	_belfry(Vector3(13.58,1.29,-21.41))
 	# Lower walls break up the negative space between the bridge and the keep.
 	for side: float in [-1,1]:
 		for i: int in range(7):
@@ -96,6 +94,66 @@ func _keep(p: Vector3,r: float,spire: bool) -> void:
 			var b := p+Vector3.BACK.rotated(Vector3.UP,TAU*j/11.0)*r
 			block(b+Vector3.UP*r*0.146,Vector3(r*0.345,r*0.31,r*0.32),WALL)
 
+func _gatehouse(p: Vector3) -> void:
+	_keep(p,0.668,false)
+	for s: float in [-1,1]:
+		var foot := p+Vector3(0.71*s,-0.67+0.16*s,-0.42)
+		_keep(foot,0.243,true)
+		for y: float in [-0.89,-1.84]:
+			var pier := p+Vector3(0.48*s,y,0.427)
+			shaft(pier-Vector3.UP*0.87,0.099,0.077,0.91,WALL,1.29,5)
+			shaft(pier,0.108,0.073,0.122,WALL,1.43,5)
+	for k: int in range(5):
+		var x := (k-2)*0.21
+		var cornice := p+Vector3(x,-0.18,sqrt(0.668*0.668-x*x))
+		shaft(cornice-Vector3.UP*0.20,0.033,0.068,0.205,WALL,1.32,6)
+	var staff := p+Vector3(-0.25,0.0,0.09)
+	shaft(staff,0.021,0.015,0.879,WALL)
+	shaft(staff+Vector3.UP*0.874,0.045,0.001,0.103,SLATE)
+	# Two tapered tongues on the watch standard. UV.y runs down the fly.
+	for j: int in range(2):
+		for i: int in range(12):
+			var coords := PackedVector2Array()
+			var verts := PackedVector3Array()
+			for corner: Vector2 in [Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.DOWN]:
+				var u := (i+corner.x)/12.0
+				var v := (j+corner.y)*0.5
+				coords.append(Vector2(u,v))
+				verts.append(staff+Vector3((0.91-0.22*v)*u,0.83-0.39*v+u*(0.127*v-0.235)-0.085*u*u*absf(2.0*v-1.0),0.012))
+			face(verts[0],verts[1],verts[2],verts[3],STANDARD,1.0,coords)
+
+func _belfry(p: Vector3) -> void:
+	# A roof lantern and an open tier of paired piers break up the
+	# conical roofs on the distant ridge without moving the bridge.
+	_keep(p,0.584,false)
+	var floor_at := p+Vector3.UP*0.096
+	shaft(floor_at,0.54,0.452,0.118,WALL,1.44,8)
+	for i: int in range(8):
+		var radial := Vector3.BACK.rotated(Vector3.UP,(i+0.5)*TAU/8.0)
+		var base := floor_at+radial*0.39+Vector3.UP*0.114
+		shaft(base,0.061,0.05,0.524,WALL,1.27,5)
+		shaft(base+Vector3.UP*0.419,0.054,0.112,0.108,WALL,1.38,5)
+		if i%2==0:
+			var pinn := floor_at+radial*0.558
+			shaft(pinn,0.099,0.065,0.482,WALL,1.38,6)
+			shaft(pinn+Vector3.UP*0.476,0.092,0.002,0.426,SLATE,1.3,6)
+	shaft(floor_at+Vector3.UP*0.113,0.306,0.303,0.498,WALL,0.51,8)
+	for j: int in range(-1,2):
+		_window(floor_at+Vector3(0.166*j,0.174,0.319),0.096,0.29)
+	var roof := floor_at+Vector3.UP*0.636
+	shaft(roof,0.539,0.569,0.067,WALL,1.22,8)
+	shaft(roof+Vector3.UP*0.065,0.607,0.298,0.442,SLATE,1.42,8)
+	shaft(roof+Vector3.UP*0.49,0.307,0.019,1.093,SLATE,1.07,8)
+	shaft(roof+Vector3.UP*1.556,0.034,0.008,0.363,WALL,1.3)
+	for s: float in [-1,1]:
+		var turret := p+Vector3(s*0.799,-0.219-0.29*s,0.159)
+		_keep(turret,0.332,true)
+		var spire := turret+Vector3.UP*0.353
+		shaft(spire,0.214,0.029,0.949+0.21*s,SLATE,1.19,8)
+		for k: int in range(4):
+			var buttress := turret+Vector3.BACK.rotated(Vector3.UP,PI*k*0.5)*0.293
+			shaft(buttress-Vector3.UP*1.11,0.073,0.057,1.118,WALL,1.08,6)
+
 func _viaduct() -> void:
 	# The far gate is uphill. Leave the arches open to fog and fires.
 	for i: int in range(6):
@@ -127,11 +185,17 @@ func _patrol() -> void:
 		rod(Vector3(s*0.032,0.207,0),Vector3(s*0.037,0.036,0),0.029,STRIDE,s)
 	rod(Vector3(0,0.388,0.044),Vector3(0.141,0.336,0.071),0.036,COAT)
 	rod(Vector3(0.12,0.26,0.07),Vector3(0.189,0.586,0.07),0.022,COAT)
-	shaft(Vector3(0.192,0.56,0.07),0.049,0.004,0.153,TORCH)
-	var v := Vector3(0.186,0.615,0.025)
-	var w := Vector3.RIGHT*0.31
-	var h := Vector3.UP*0.31
-	face(v-w-h,v+w-h,v+w+h,v-w+h,TORCH,2.0)
+	# A brazier cup, two tongues of fire and a hood with a trailing cloak.
+	shaft(Vector3(0.187,0.519,0.071),0.031,0.077,0.058,COAT,1.19,7)
+	shaft(Vector3(0.19,0.569,0.069),0.043,0.069,0.061,TORCH,1.0,6)
+	shaft(Vector3(0.19,0.627,0.07),0.069,0.001,0.158,TORCH,2.0,6)
+	shaft(Vector3(0.145,0.602,0.059),0.032,0.001,0.106,TORCH,3.0,5)
+	shaft(Vector3(-0.022,0.43,0.01),0.09,0.068,0.095,COAT,1.13,8)
+	shaft(Vector3(-0.038,0.52,0.01),0.065,0.001,0.063,COAT,1.04,8)
+	for k: int in range(5):
+		var a := Vector3(-0.061,0.433,0.016*k-0.032)
+		var b := Vector3(-0.224+0.027*sin(2.7*k),0.103+0.012*k,0.038*k-0.091)
+		face(a,b,b+Vector3(0.158,-0.024,0.007),a+Vector3(0.093,-0.08,0),COAT,0.81+0.07*k)
 
 func _birds() -> void:
 	for i: int in range(3):
@@ -182,6 +246,12 @@ void vertex(){
 		}else{
 			VERTEX.y+=0.014*sin(2.0*pace);
 		}
+		if(mat>6.5){
+			float flame=smoothstep(0.59,0.784,VERTEX.y);
+			VERTEX.x+=flame*(0.037*sin(t*11.8+seed)-0.063);
+			VERTEX.y+=flame*0.033*sin(t*8.6+seed*2.4);
+		}
+		if(mat<5.5&&VERTEX.x< -0.116) VERTEX.x-=0.036*sin(t*4.7+VERTEX.y*7.9);
 		VERTEX.x=x+dir*VERTEX.x;
 		VERTEX.y+=-0.67+0.16*(VERTEX.x-9.0);
 		VERTEX.z-=16.90;
@@ -204,6 +274,13 @@ void vertex(){
 	}
 	// A small correction for the steep seated camera keeps tall masonry
 	// upright, while the bridge and the patrol stay on the same plane.
+	if(mat>12.5){
+		float gust=sin(t*1.77+1.17*night-UV.x*5.1);
+		float flex=UV.x*(0.62+0.25*night);
+		VERTEX.y+=flex*(0.089*gust+0.041*cos(t*4.18-UV.x*8.6));
+		VERTEX.z+=flex*0.21*sin(6.4*UV.x-2.36*t);
+		VERTEX.x+=0.103*VERTEX.y;
+	}
 	if(mat>0.5&&mat<3.5) VERTEX.x-=sign(VERTEX.x)*0.103*VERTEX.y;
 	p=VERTEX;
 	n=NORMAL;
@@ -245,6 +322,15 @@ void fragment(){
 		vec3 inferno=vec3(0.075,0.026,0.063)+vec3(0.68,0.169,0.043)*spread*sky*(0.56+0.44*glow);
 		inferno+=vec3(0.24,0.072,0.04)*fog*ground;
 		inferno+=vec3(0.52,0.129,0.052)*disk*umbra*veil*(1.0-red);
+		// Cloud wisps travel at a different velocity to the low fog.
+		float wisp=cloud(p.xy*vec2(0.49,2.03)+vec2(-0.62*drift,0.41*vapor));
+		float underlight=smoothstep(0.41,0.71,wisp)*(1.0-smoothstep(0.66,0.89,wisp));
+		vec2 delta=vec2(abs(p.x)-17.63,p.y-1.42);
+		float vault=exp(-dot(delta*vec2(0.34,0.5),delta*vec2(0.34,0.5)));
+		col+=vec3(0.068,0.107,0.154)*underlight*(0.24+0.55*vault);
+		col+=vec3(0.078,0.119,0.179)*vault*(0.44+vapor);
+		col+=vec3(0.15,0.195,0.23)*corona*underlight;
+		inferno+=vec3(0.22,0.061,0.008)*underlight*vault;
 		col=mix(col,inferno,red);
 	}else if(mat<4.5){
 		float light_side=abs(dot(normalize(n),vec3(-0.87,0.13,0.47)));
@@ -255,6 +341,12 @@ void fragment(){
 		float lamp=mod(t+3.85,30.0)/14.6;
 		float direction=south?1.0:-1.0;
 		float watch_x=10.69+direction*((lamp-0.50)*5.46+0.158);
+		if(mat<3.5&&lamp<=1.0&&night<3.5&&p.x>0.0&&p.z< -17.13){
+			float scale_depth=(7.85-p.z)/24.68;
+			float height=-0.67+0.16*(watch_x-9.0)+0.64;
+			vec2 hot=vec2(p.x-watch_x*scale_depth,p.y-(3.99+(height-3.99)*scale_depth));
+			col+=vec3(0.431,0.152,0.015)*glow*exp(-dot(hot,hot)*6.56);
+		}
 		if(mat>3.5&&lamp<=1.0&&night<3.5){
 			vec2 torch_delta=vec2((p.x-watch_x)*2.93,(p.y+0.67-0.16*(p.x-9.0))*4.21);
 			col+=vec3(0.47,0.159,0.019)*glow*exp(-dot(torch_delta,torch_delta));
@@ -264,8 +356,16 @@ void fragment(){
 			col*=0.69+0.19*seam+0.09*light_side;
 		}
 		col+=vec3(0.16,0.048,0.021)*red*light_side;
-		col=mix(col,haze,distant*(0.33+0.39*mist));
+		float side_light=max(0.0,dot(normalize(n),normalize(vec3(-0.93,0.22,0.27))));
+		float cloud_edge=0.7+0.3*fog;
+		vec3 outline=mix(vec3(0.115,0.19,0.283),vec3(0.41,0.122,0.033),red);
+		col+=outline*(0.32*side_light+0.49*rim)*cloud_edge;
+		float pale=smoothstep(21.8,27.3,-p.z);
+		col=mix(col,haze,distant*(0.21+0.21*mist+0.49*pale));
 		if(mat<1.5){
+			float sill=fract(p.y*8.2);
+			float cut=0.06*(1.0-smoothstep(0.07,0.18,sill));
+			col*=1.0-cut;
 			float trim=step(0.96,fract(p.y*1.94));
 			col+=vec3(0.017,0.021,0.029)*trim*light_side;
 		}
@@ -277,12 +377,18 @@ void fragment(){
 			vec2 pane=abs(UV-0.5)*2.0;
 			float arch=1.0-smoothstep(0.68,1.05,length(vec2(pane.x,max(0.0,0.63-UV.y*2.0))));
 			float slit=(1.0-smoothstep(0.63,1.0,pane.y))*arch;
-			col+=vec3(1.05,0.459,0.089)*burn*glow*seed*slit;
+			slit*=0.72+0.28*smoothstep(0.04,0.19,pane.x);
+			slit*=0.69+0.31*smoothstep(0.03,0.24,abs(UV.y-0.42)*3.0);
+			col+=vec3(1.21,0.558,0.124)*burn*glow*seed*slit;
+			col+=vec3(0.32,0.092,0.014)*burn*glow*exp(-dot(pane,pane)*1.8);
 			col+=vec3(0.086,0.034,0.005)*burn*exp(-dot(pane,pane));
 		}
 		float density=low*(0.32+fog_amount*0.77)*(0.15+fog*0.69);
 		density+=0.19*mist*ground;
-		if(mat>2.5&&mat<3.5)density*=0.33;
+		if(mat>2.5&&mat<3.5)density*=0.27;
+		float wraith=cloud(vec2(p.x*0.97-drift*1.23,p.y*3.3+0.31*fog));
+		density+=0.26*smoothstep(0.33,0.71,wraith)*low*(1.0-smoothstep(1.41,2.72,p.y));
+		density*=0.64+0.36*smoothstep(14.8,22.0,-p.z);
 		// The smoke catches the first small fires, well before the whole sky turns red.
 		float onset=step(1.5,night)*(1.0-smoothstep(2.0,3.0,night));
 		vec2 ember=vec2((abs(p.x)-0.49*(7.85-p.z))*0.79,(p.y+0.86)*1.14);
@@ -293,13 +399,8 @@ void fragment(){
 	}else if(mat<6.5){
 		col=vec3(0.014,0.012,0.021)*(1.0+0.59*abs(n.z))+vec3(0.23,0.068,0.021)*smoothstep(0.16,0.40,p.y-0.16*(p.x-9.0)+0.67)*abs(n.x);
 	}else if(mat<7.5){
-		col=vec3(1.0,0.79,0.22);
-		if(seed>1.5){
-			vec2 d=(UV-0.5)*2.0;
-			float fire=exp(-4.63*dot(d,d))*glow;
-			if(fire<0.20) discard;
-			col=vec3(1.16,0.498,0.093)*fire+vec3(0.41,0.54,0.153)*smoothstep(0.76,0.94,fire);
-		}
+		float height=p.y+0.67-0.16*(p.x-9.0);
+		col=mix(vec3(1.0,0.88,0.37),vec3(1.0,0.228,0.024),smoothstep(0.584,0.78,height));
 	}else if(mat<8.5){
 		col=vec3(0.014,0.019,0.032);
 	}else if(mat<9.5){
@@ -324,7 +425,12 @@ void fragment(){
 			col=mix(vec3(0.35,0.23,0.17),vec3(1.0,0.41,0.089),step(0.67,fract(seed*0.86)))*visible_part;
 		}
 	}else{
-		col=vec3(0.93,0.34,0.04)*glow;
+		if(mat>12.5){
+			float border=smoothstep(0.32,0.495,abs(UV.y-0.5));
+			col=mix(vec3(0.232,0.036,0.039),vec3(0.594,0.321,0.118),border);
+			col*=0.69+0.20*cos(6.4*UV.x-2.36*t);
+			col=mix(col,haze,0.27+0.26*mist);
+		}else col=vec3(0.93,0.34,0.04)*glow;
 	}
 	ALBEDO=col;
 }
