@@ -695,6 +695,11 @@ func _show_card() -> void:
 				Rect2(542, 344, 470, 139), 19)
 			receipt.name = "DealReceipt"
 			advance.accessibility_name = advance.text + ". " + receipt.text
+		elif campaign_live and state.last_deal_used:
+			var warning := _label(panel, "Последняя сделка уже использована.\nПоражение завершит забег.",
+				Rect2(542, 344, 470, 139), 18)
+			warning.name = "DealSpentWarning"
+			advance.accessibility_name = advance.text + ". " + warning.text
 		advance.grab_focus()
 		return
 

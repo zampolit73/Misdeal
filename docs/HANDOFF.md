@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.51 · 2026-12-17** [Rematch victory](qa/travel_road_v5/rematch_victory.md). Next trace Water Gate on card III. A defending solo Knight lost twice without damaging the first spearman. Compare range and target selection with Assault.
+
 **Travel 2.50 · 2026-12-17** [Last Deal on resume](qa/travel_road_v5/last_deal_resume.md). Next win a paid rematch, reopen the next combat card and verify single rewards, cleared receipt and no second offer on later loss.
 
 **Travel 2.49 · 2026-12-17** [Defeat and new-game recovery](qa/travel_road_v5/defeat_reset.md). Next test early road defeat with an unused last deal. Cover refusal, payment, interrupted writes and resuming the rematch.

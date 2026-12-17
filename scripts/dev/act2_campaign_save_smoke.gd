@@ -47,7 +47,7 @@ func _reopen() -> bool:
 	_check(_read()==saved,"loading is read-only")
 	return true
 
-func _start(index: int, route_through_menu: bool=false, no_relic: bool=false) -> bool:
+func _start(index: int, route_through_menu: bool=false, no_relic: bool=false, route_seed: int=713) -> bool:
 	_dispose_view()
 	for suffix in ["",".bak",".tmp"]:
 		DirAccess.remove_absolute(path+suffix)
@@ -74,7 +74,7 @@ func _start(index: int, route_through_menu: bool=false, no_relic: bool=false) ->
 	if not await _wait_scene(SAVE.CAMPAIGN): return false
 	source=_read()
 	if not _check(is_instance_valid(view.comic),"production gateway shows comic"): return false
-	view.route_seed=713
+	view.route_seed=route_seed
 	view.comic.step(4)
 	await process_frame
 	_check(_read()==source,"comic not yet writes v4")
@@ -176,6 +176,9 @@ func _combat_card() -> bool:
 
 func _win(failure: bool=false) -> bool:
 	if not await _combat_card():return false
+	return await _finish_win(failure)
+
+func _finish_win(failure: bool) -> bool:
 	var before:=_read()
 	if failure:
 		_block_write()
@@ -205,6 +208,41 @@ func _win(failure: bool=false) -> bool:
 	if not _check(not after.is_empty() and after.phase in ["offer","epilogue"],"fight result saved before continue: "+service.error_message):return false
 	_check(after.state.deals_survived==before.state.deals_survived+1,"one cumulative battle win")
 	return await _reopen()
+
+func _check_rematch_win() -> void:
+	# Seed 34 offers Two Uniforms and Water Gate on consecutive cards.
+	if not await _start(3, true, true, 34) or not await _event() or not await _combat_card():
+		return
+	host.battle._finish_battle(false)
+	var pending := _read()
+	if not _check(pending.phase == "last_deal" and pending.state.artifact_ids.is_empty(), "HP deal before rematch"):
+		return
+	var cost: float = state.get_last_deal_hp_cost()
+	host.battle.last_deal_accept_button.pressed.emit()
+	await process_frame
+	var paid := _read()
+	if not _check(CODEC.is_paid_rematch(paid) and paid.state.last_deal_hp_penalty == cost, "HP charged once"):
+		return
+	if not await _reopen(): return
+	_check(host.screen.find_child("DealReceipt", true, false) != null and host.screen.find_child("DealSpentWarning", true, false) == null, "rematch shows only its receipt")
+	host.start_battle()
+	if not await _finish_win(true): return
+	var won := _read()
+	_check(won.state.gold == paid.state.gold + 9 and won.road.history.size() == 2 and won.road.history.back().id == "act2_two_uniforms", "one reward and one history row after retry and reload")
+	_check(won.state.last_deal_used and won.state.last_deal_hp_penalty == cost, "victory keeps the paid cost")
+	if not _check(host.choose_card("act2_water_gate"), "next combat offered"): return
+	if not await _reopen(): return
+	var warning := host.screen.find_child("DealSpentWarning", true, false) as Label
+	_check(warning != null and warning.text.contains("Поражение завершит забег") and host.screen.find_child("DealReceipt", true, false) == null, "next fight warns of terminal loss without stale payment")
+	host.start_battle()
+	host.battle._finish_battle(false)
+	var lost := _read()
+	_check(lost.finished and lost.road.defeated and not lost.state.last_deal_pending and not host.battle.last_deal_accept_button.visible, "later defeat offers no second deal")
+	_check(lost.state.gold == won.state.gold and lost.state.last_deal_hp_penalty == cost and lost.state.deals_survived == won.state.deals_survived, "later loss keeps reward and cost unchanged")
+	var book: RefCounted = ARCHIVE.new()
+	book.open_profile(path + ".archive")
+	var record: Dictionary = book.history[lost.memory_run].act2
+	_check(lost.memory_run == paid.memory_run and record.finished and not record.won and record.last_deal and record.cards == 2, "same archive record ends on card III")
 
 func _check_chronicle() -> void:
 	var book: Control = load("res://scripts/ui/wizard_chronicle.gd").new()
@@ -373,6 +411,7 @@ func _run() -> void:
 			var reopened: RefCounted=ARCHIVE.new()
 			reopened.open_profile(path+".archive")
 			_check(reopened.history.has(declined.memory_run) and reopened.history[declined.memory_run].act2.finished and not reopened.history[declined.memory_run].act2.won,"one archived UID carries terminal Act II outcome")
+	await _check_rematch_win()
 	_dispose_view()
 	await process_frame
 	# As in act2_red_sails_smoke, fixed FPS can outrun the mixer at shutdown.

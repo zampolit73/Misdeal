@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.51 · 2026-12-17** [Rematch victory](docs/qa/travel_road_v5/rematch_victory.md). Later Act II combat cards now warn when the Last Deal is spent and a defeat will end the run.
+
 **Travel 2.50 · 2026-12-17** [Last Deal on resume](docs/qa/travel_road_v5/last_deal_resume.md). Main distinguishes a pending Last Deal from a paid rematch. The restored combat card shows the relic or maximum HP already paid.
 
 **Travel 2.49 · 2026-12-17** [Defeat and new-game recovery](docs/qa/travel_road_v5/defeat_reset.md). Starting from zero can now be retried after a temporary glass write failure without restarting the game. Unreadable profiles remain protected.

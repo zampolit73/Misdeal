@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.51 · 2026-12-17** [Rematch victory](qa/travel_road_v5/rematch_victory.md). A real paid victory granted 9 gold once across a blocked save and restart. Later defeat closed the same archive record with no second deal.
+
 **Travel 2.50 · 2026-12-17** [Last Deal on resume](qa/travel_road_v5/last_deal_resume.md). Both payment types and refusal survived interrupted writes and restart. Paid rematches ended in real defeats without repeat charges or duplicate records.
 
 **Travel 2.49 · 2026-12-17** [Defeat and new-game recovery](qa/travel_road_v5/defeat_reset.md). Verified a live card II defeat, restart, 8/24 versus 0/24 memory, two retained archive entries and successful retry after rollback.
