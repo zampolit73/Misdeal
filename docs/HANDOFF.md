@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Act II · V20 QA only · 2026-12-17** [Sole contact](qa/arena_scale_pass/v20/README.md) F6 `res://scenes/dev/act2_sole_v20.tscn`. Review plant estimates with loose hems and retreating archers on both surfaces. Campaign adoption remains separate.
+
 **Act II · V19 QA only · 2026-12-17** [Ground contact](qa/arena_scale_pass/v19/README.md) F6 `res://scenes/dev/act2_ground_v19.tscn`. Compare cast shadows and walking scuffs with V18 during pursuit. Keep campaign adoption separate.
 
 **Act II · V18 QA only · 2026-12-17** [Road wind](qa/arena_scale_pass/v18/README.md) F6 `res://scenes/dev/act2_wind_v18.tscn`. Compare leaf shadows and low chalk at normal speed against V17 before choosing effects. Keep the campaign unchanged pending review.
