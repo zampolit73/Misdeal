@@ -51,7 +51,7 @@ jobs:
           test "$(find "$d/960" -name '*_00.png' | wc -l)" -ge 12
           for hz in 60 30 120; do
             timeout 360s "$g" --headless --path . --fixed-fps "$hz" --script res://scripts/dev/act2_recovery_review_v31.gd 2>&1 | tee "$d/trace-$hz.log"
-            grep -q "V31 OK 18 pairs" "$d/trace-$hz.log"
+            grep -q "V31 OK 20 pairs" "$d/trace-$hz.log"
             ! grep -Eq 'SCRIPT ERROR|Assertion failed|ERROR:' "$d/trace-$hz.log" || exit 1
           done
           python3 scripts/dev/check_licenses.py --inventory 2>&1 | tee "$d/inventory.log"
@@ -68,7 +68,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Replay 18 pairs on Windows at 60 Hz
+      - name: Replay 20 pairs on Windows at 60 Hz
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -93,7 +93,7 @@ jobs:
           & $g --headless --path . --import *> "$d/import.log"
           if ($LASTEXITCODE) { throw "Import failed" }
           & $g --headless --path . --fixed-fps 60 --script res://scripts/dev/act2_recovery_review_v31.gd *> "$d/windows.log"
-          if ($LASTEXITCODE -or !(Select-String 'V31 OK 18 pairs' "$d/windows.log") -or (Select-String 'ERROR:|Assertion failed' "$d/windows.log")) { throw "Windows replay failed" }
+          if ($LASTEXITCODE -or !(Select-String 'V31 OK 20 pairs' "$d/windows.log") -or (Select-String 'ERROR:|Assertion failed' "$d/windows.log")) { throw "Windows replay failed" }
       - uses: actions/upload-artifact@v4
         if: always()
         with:

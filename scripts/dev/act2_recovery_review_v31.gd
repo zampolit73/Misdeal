@@ -2,6 +2,7 @@ extends "res://scripts/dev/act2_marks_review_v17.gd"
 
 func configure_trial(b: Control, version: String) -> void:
 	history.clear()
+	changed = false
 	var path := "act2_recovery_v31" if version=="after" else "act2_lunge_v30"
 	b.set_script(load("res://scripts/dev/"+path+".gd"))
 
@@ -19,6 +20,26 @@ func clip_ticks() -> int:
 
 var drift := [0,0]
 var seen := [0,0]
+
+var forced := false
+var changed := false
+
+func snapshot(b: Control) -> PackedByteArray:
+	# Only the extra headless fixtures redirect a target. Both versions
+	# use the same logical trigger and the same replacement hero.
+	if forced and not changed and b.combat_live:
+		var knight: BattleUnit
+		var shield: BattleUnit
+		for unit: BattleUnit in b.units:
+			if not is_instance_valid(unit) or not unit.alive: continue
+			if unit.visual_role=="knight": knight=unit
+			if unit.visual_role=="royal_deserter_shield": shield=unit
+		if knight!=null and shield!=null and is_instance_valid(shield.target) and shield.target!=knight:
+			if shield.position.distance_to(shield.target.position)<102.0:
+				print("REDIRECT ",clips," ",shield.target.visual_role," knight ",b.combat_elapsed)
+				shield.target = knight
+				changed = true
+	return super.snapshot(b)
 
 func impact(attacker: BattleUnit, victim: BattleUnit, stage: Node2D) -> void:
 	super.impact(attacker,victim,stage)
@@ -198,6 +219,13 @@ func run() -> void:
 		print("ROOM ",key," ",group_counts[key])
 	print("CAPTION ",drift," of ",seen)
 	if not native:
+		print("STANDARD_END ",pairs," ",ticks)
+		forced = true
+		for key: String in ["act2_sack_under_canvas","act2_sealed_granary"]:
+			group_counts[key] = [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]
+			await compare(key,PARTIES[0])
+			print("FORCED_ROOM ",key," ",group_counts[key]," ",clipped," ",above)
+		forced = false
 		for path in ["act2_recovery_v31","act2_lunge_v30"]:
 			var menu = load("res://scenes/dev/"+path+".tscn").instantiate()
 			root.add_child(menu)

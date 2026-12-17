@@ -31,6 +31,10 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 			var last := Vector2(prior.point)
 			var eased := last.lerp(aim,1.0-exp(-17.0*dt))
 			point = aim.lerp(eased,weight)
+			if age<0.36 or Vector2(prior.correction).length_squared()>0.001:
+				# A fading filter can otherwise spend several frames of lag
+				# in one step as the incoming swing approaches.
+				point = last.move_toward(point,428.0*dt)
 		var change := point-aim
 		settling[actor] = {"point":point,"correction":change,"clock":actor.attack_cooldown,"target":target_id,"age":age}
 		offsets[actor] = Vector2(offsets.get(actor,Vector2.ZERO))+change
