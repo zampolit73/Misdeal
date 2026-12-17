@@ -97,8 +97,8 @@ jobs:
           set -euo pipefail
           test -f addons/gut/plugin.cfg
           mkdir -p "$RUNNER_TEMP/misdeal-smart-qa"
-          # Compare 22 complete fights across Living Arenas and D420 art variants.
-          timeout 240s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
+          # Allow for the full unit suite on slower runners. Keep the summary checks below.
+          timeout 420s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
             --headless --path . -s res://addons/gut/gut_cmdln.gd \
             -gdir=res://tests/unit -gconfig= -gexit -glog=1 \
             2>&1 | tee "$RUNNER_TEMP/misdeal-smart-qa/gut-unit.log"

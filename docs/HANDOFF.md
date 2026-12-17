@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.29 · 2026-12-17** [Relic recovery and shader checks](qa/travel_road_v5/wager_relic.md). Death Wager relic retry and independent archive recovery are covered. Next follow the elite trophy selection through Save & Exit, Continue and claim. Verify the offered pool and distinguish preview selection from an acquired relic. Check PR smoke and the Act II exit cleanup log.
+
 **Travel 2.28 · 2026-12-17** [Death Wager save verification](qa/travel_road_v5/wager_exit.md). Verified Save & Exit and Continue around the Death Wager bonus. Next check the relic branch through a failed save, retry and receipt dismissal. Verify one relic, one archive entry and one return to Table. Track the Act II burning hay headless shader errors separately.
 
 **Travel 2.27 · 2026-12-17** [Menu replay evidence](qa/travel_road_v5/continue_replay.md). Visible hands and held returns survived. Do not treat a seed as a complete replay. For an exact comparison capture the settled slot. Next verify a real reward phase transition through Save & Exit, then Continue from the main menu before and after taking a bonus upgrade. Check one award and a recoverable prior phase. The phase-only test in 2.27 was controlled.

@@ -12,21 +12,18 @@ float heat(vec3 c) {
 float region(vec2 p, vec2 center, vec2 extent) {
 	return 1.0-smoothstep(0.38, 1.0, length((p-center)/extent));
 }
-vec3 fire_tip(vec3 base, vec2 p, vec2 anchor, vec2 extent, float phase, sampler2D tex) {
+// xy is the sample offset in plate pixels, z is the flame mask.
+// Keep the built-in canvas sampler in fragment for headless compilation.
+vec3 fire_tip_offset(vec2 p, vec2 anchor, vec2 extent, float phase) {
 	vec2 q = (p-anchor)/extent;
-	if (q.y >= 0.0 || q.y <= -1.0 || abs(q.x)>=1.0) { return base; }
+	if (q.y >= 0.0 || q.y <= -1.0 || abs(q.x)>=1.0) { return vec3(0.0); }
 	float shape = (1.0-smoothstep(0.45,1.0,abs(q.x))) * smoothstep(0.03,0.36,-q.y) * (1.0-smoothstep(0.72,1.0,-q.y));
-	vec2 offset = vec2(sin(elapsed*5.1+q.y*4.0+phase)*4.5, sin(elapsed*6.3+q.x*2.0+phase)*3.0) * shape;
-	vec3 moved = texture(tex,(p+offset)/PLATE).rgb;
-	float warm = max(heat(base),heat(moved));
 	if (visible_motion_v2) {
-		// Independently bend and stretch the painted tips, with a fixed base.
 		vec2 stronger = vec2(sin(elapsed*4.4+q.y*3.6+phase)*13.0, sin(elapsed*5.7+q.x*2.7+phase)*9.0-3.0)*shape;
-		moved = texture(tex,(p+stronger)/PLATE).rgb;
-		warm = max(heat(base),heat(moved));
-		return mix(base,moved,shape*warm) * (1.0+shape*warm*(0.20*sin(elapsed*6.5+phase)+0.06));
+		return vec3(stronger, shape);
 	}
-	return mix(base,moved,shape*warm*0.85) * (1.0+shape*warm*(0.065*sin(elapsed*7.3+phase)));
+	vec2 offset = vec2(sin(elapsed*5.1+q.y*4.0+phase)*4.5, sin(elapsed*6.3+q.x*2.0+phase)*3.0) * shape;
+	return vec3(offset, shape);
 }
 void fragment() {
 	vec4 original = texture(TEXTURE, UV);
@@ -60,8 +57,21 @@ void fragment() {
 			}
 			col += vec3(0.64,0.29,0.07)*ember;
 		}
-		col = fire_tip(col,p,vec2(120.0,205.0),vec2(55.0,77.0),0.3,TEXTURE);
-		col = fire_tip(col,p,vec2(209.0,278.0),vec2(30.0,40.0),2.7,TEXTURE);
+		for (int tip = 0; tip < 2; tip++) {
+			float phase = tip == 0 ? 0.3 : 2.7;
+			vec2 anchor = tip == 0 ? vec2(120.0,205.0) : vec2(209.0,278.0);
+			vec2 extent = tip == 0 ? vec2(55.0,77.0) : vec2(30.0,40.0);
+			vec3 shift = fire_tip_offset(p, anchor, extent, phase);
+			if (shift.z > 0.0) {
+				vec3 moved = texture(TEXTURE,(p+shift.xy)/PLATE).rgb;
+				float blend = shift.z * max(heat(col),heat(moved));
+				if (visible_motion_v2) {
+					col = mix(col,moved,blend) * (1.0+blend*(0.20*sin(elapsed*6.5+phase)+0.06));
+				} else {
+					col = mix(col,moved,blend*0.85) * (1.0+blend*(0.065*sin(elapsed*7.3+phase)));
+				}
+			}
+		}
 	}
 	COLOR = vec4(col, original.a);
 }

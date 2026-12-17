@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.29 · 2026-12-17** [Relic recovery and shader checks](docs/qa/travel_road_v5/wager_relic.md). Covered Death Wager relic recovery after slot or archive failures. Fixed Burning Hay shader errors in headless Godot and extended the GUT timeout to 420 seconds.
+
 **Travel 2.28 · 2026-12-17** [Death Wager save verification](docs/qa/travel_road_v5/wager_exit.md). Fixed repeated Save & Exit overwriting the previous Act I checkpoint after autosave. Added regression coverage for bonus selection, retry and backup repair.
 
 **Travel 2.27 · 2026-12-17** Fixed an idle autosave that could overwrite the previous backup with a duplicate after resuming from pause or reopening an unchanged Act I checkpoint.

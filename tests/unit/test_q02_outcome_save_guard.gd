@@ -45,7 +45,7 @@ func after_each() -> void:
 	if is_instance_valid(probe): probe.free()
 	original_transition.name = "SceneTransition"
 	CATALOG.enabled = old_travel_enabled
-	for suffix in ["", ".tmp", ".bak"]:
+	for suffix in ["", ".tmp", ".bak", ".archive", ".archive.tmp", ".archive.bak"]:
 		if FileAccess.file_exists(slot_path + suffix) or DirAccess.dir_exists_absolute(slot_path + suffix):
 			DirAccess.remove_absolute(slot_path + suffix)
 	service.path = ""
@@ -270,3 +270,95 @@ func test_resumed_wager_bonus_retries_without_second_upgrade() -> void:
 	assert_eq(RunState.gold, pending.state.gold)
 	reward.queue_free()
 	await get_tree().process_frame
+
+func _resume_relic_wager() -> Control:
+	RunState.recruit_companion("mage", "QA")
+	assert_has(RunState.get_available_artifact_ids(), "ash_chalice")
+	ARCHIVE.shared.open_profile(slot_path + ".archive")
+	RunState.current_offer_ids.assign(["death_wager", "ash_rest"])
+	assert_true(RunState.choose_card("death_wager"))
+	RunState.last_battle_won = true
+	if RunState.is_major_upgrade_due_for_active_card():
+		assert_true(RunState.claim_major_upgrade(RunState.get_major_upgrade_offer_ids()[0]))
+	RunState.pending_wager_artifact_id = "ash_chalice"
+	assert_true(service.write_slot(RunState, SAVE.REWARD, "death_wager"))
+	assert_eq(service.continue_scene(RunState, service.read_slot(RunState)), SAVE.REWARD)
+	var reward := REWARD.instantiate()
+	add_child_autofree(reward)
+	assert_eq(reward.reward_mode, "death_wager")
+	assert_eq(reward.option_ids[1], "artifact:ash_chalice")
+	return reward
+
+func _check_relic_reload() -> void:
+	var saved: Dictionary = service.read_slot(RunState)
+	assert_eq(saved.scene, SAVE.TABLE)
+	assert_eq(saved.state.artifact_ids, ["ash_chalice"])
+	assert_eq(saved.state.resolved_card_ids.count("death_wager"), 1)
+	assert_eq(saved.state.pending_wager_artifact_id, "")
+	for visit in 2:
+		ARCHIVE.shared = ARCHIVE.new()
+		ARCHIVE.shared.open_profile(slot_path + ".archive")
+		assert_eq(service.continue_scene(RunState, saved), SAVE.TABLE)
+		assert_eq(RunState.artifact_ids, ["ash_chalice"])
+		assert_eq(RunState.cards_resolved, 1)
+		assert_eq(ARCHIVE.shared.relics, {"ash_chalice": true})
+		assert_true(ARCHIVE.shared.history.is_empty())
+		var disk := ARCHIVE.new()
+		disk.open_profile(slot_path + ".archive")
+		assert_eq(disk.relics, {"ash_chalice": true})
+		assert_eq(disk.error_message, "")
+
+func test_wager_relic_retries_before_receipt_and_archive() -> void:
+	var reward := _resume_relic_wager()
+	var pending: Dictionary = service.read_slot(RunState)
+	_block_write()
+	var choice: Button = reward._death_wager._buttons[1]
+	choice.pressed.emit()
+	choice.pressed.emit()
+	await get_tree().create_timer(0.32).timeout
+	var retry := _retry(reward)
+	assert_not_null(retry)
+	if retry == null: return
+	retry.pressed.emit()
+	assert_eq(service.read_slot(RunState), pending)
+	assert_eq(RunState.artifact_ids, ["ash_chalice"])
+	assert_true(ARCHIVE.shared.relics.is_empty())
+	assert_null(reward._relic_receipt)
+	assert_true(probe.paths.is_empty())
+	_unblock_write()
+	retry.pressed.emit()
+	await get_tree().process_frame
+	assert_eq(service.read_slot(RunState, slot_path + ".bak"), pending)
+	assert_eq(service.read_slot(RunState).state.gold, pending.state.gold)
+	assert_true(probe.paths.is_empty())
+	var archive := ARCHIVE.new()
+	archive.open_profile(slot_path + ".archive")
+	assert_eq(archive.relics, {"ash_chalice": true})
+	var receipt = reward._relic_receipt
+	assert_not_null(receipt)
+	if receipt == null: return
+	assert_eq(receipt._panel.get_node("RelicTitle").text, RunState.get_artifact("ash_chalice").title)
+	receipt._continue.pressed.emit()
+	receipt._continue.pressed.emit()
+	await get_tree().process_frame
+	assert_eq(probe.paths, [SAVE.TABLE])
+	_check_relic_reload()
+
+func test_continue_recovers_relic_if_only_archive_write_failed() -> void:
+	var reward := _resume_relic_wager()
+	var blocked := slot_path + ".archive.tmp"
+	assert_eq(DirAccess.make_dir_absolute(blocked), OK)
+	reward._death_wager._buttons[1].pressed.emit()
+	await get_tree().create_timer(0.32).timeout
+	assert_not_null(reward._relic_receipt)
+	assert_eq(service.read_slot(RunState).scene, SAVE.TABLE)
+	assert_false(ARCHIVE.shared.error_message.is_empty())
+	var disk := ARCHIVE.new()
+	disk.open_profile(slot_path + ".archive")
+	assert_true(disk.relics.is_empty())
+	assert_eq(DirAccess.remove_absolute(blocked), OK)
+	# Simulate closing before dismissing the receipt. Discard in-memory discoveries.
+	reward.queue_free()
+	await get_tree().process_frame
+	assert_true(probe.paths.is_empty())
+	_check_relic_reload()
