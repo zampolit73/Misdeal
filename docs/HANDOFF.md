@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.56 · 2026-12-17** [Three Stone Knocks](qa/travel_road_v5/three_stone_knocks.md). Next check Signal Horn. Compare the projected opening target with the first shot for both the intercepted scout and expired timer.
+
 **Travel 2.55 · 2026-12-17** [Burning Hay](qa/travel_road_v5/burning_hay.md). Next check Three Stone Knocks. Trace the medic’s healing, target selection, priority label and the crossbowman’s opening target.
 
 **Travel 2.54 · 2026-12-17** [Two Captains Yard](qa/travel_road_v5/captains_yard.md). Next inspect Burning Hay, its card and reserve wording, splash range and the firepot warning after deployment.

@@ -72,7 +72,7 @@ var snared: BattleUnit
 var snared_factor := 1.0
 var snare_left := 0.0
 var banner_actor: BattleUnit
-var granary_medic: BattleUnit
+var medic_actor: BattleUnit
 var gart_actor: BattleUnit
 var _axe_radius := 0.0
 var _firepot_radius := 0.0
@@ -146,9 +146,10 @@ func _load_selected_encounter() -> EncounterData:
 				data.planning_hint_detail = "Успейте убить дозорного, чтобы арбалетчик вышел без щитоносца."
 			_describe_horn_reserve(data)
 		if MEDIC in data.second_wave_unit_paths:
-			data.second_wave_hint = "Лекарь лечит раненых рядом. Охота позволит сосредоточиться на нём."
+			data.second_wave_hint = "Лекарь лечит арбалетчика рядом с собой. Выберите приоритет «Поддержка», чтобы бить лекаря."
 			data.second_wave_planning_hint = "Лекарь во второй волне · приоритет «Поддержка»"
-			data.wave_two_status = "ВОЛНА II · Полевой лекарь лечит своих."
+			data.wave_intermission_status = "ПЕРЕДЫШКА · На уступ выходят арбалетчик и лекарь."
+			data.wave_two_status = "ВОЛНА II · Лекарь может лечить арбалетчика."
 		if FIREPOT in data.second_wave_unit_paths:
 			data.second_wave_hint = "Поджигатель бросает горшки с огнём. Разведите бойцов, чтобы пламя не задело соседей."
 			data.second_wave_planning_hint = "Волна II · поджигатель. Разведите бойцов."
@@ -275,7 +276,7 @@ func _ready() -> void:
 
 func _setup_role_notice() -> void:
 	var paths := encounter.enemy_unit_paths
-	if road_card.id != RUN.BOSS_ID and TRAPPER not in paths and CLEAVER not in paths and BANNER not in paths and SPEARMAN not in paths and CUTTHROAT not in paths and MEDIC not in paths and FIREPOT not in encounter.second_wave_unit_paths:
+	if road_card.id != RUN.BOSS_ID and TRAPPER not in paths and CLEAVER not in paths and BANNER not in paths and SPEARMAN not in paths and CUTTHROAT not in paths and MEDIC not in paths and FIREPOT not in encounter.second_wave_unit_paths and MEDIC not in encounter.second_wave_unit_paths:
 		return
 	role_notice = Label.new()
 	role_notice.position = Vector2(25, 156 if road_card.fight.has("target") else 130)
@@ -294,6 +295,8 @@ func _setup_role_notice() -> void:
 		_create_trap_marker()
 	elif CLEAVER in paths:
 		role_notice.text = "РУБАКА · сильный одиночный удар; держите его у рыцаря."
+	elif MEDIC in encounter.second_wave_unit_paths:
+		role_notice.text = "В РЕЗЕРВЕ · арбалетчик и полевой лекарь"
 	elif FIREPOT in encounter.second_wave_unit_paths:
 		_firepot_radius = (load(FIREPOT) as UnitData).splash_radius
 		role_notice.text = "ПОДЖИГАТЕЛЬ В РЕЗЕРВЕ · огонь бьёт по площади."
@@ -304,16 +307,21 @@ func _setup_role_notice() -> void:
 	elif MEDIC in paths:
 		role_notice.text = "ЛЕКАРЬ · лечит раненых союзников рядом"
 		if road_card.id == "act2_sealed_granary":
-			for actor: BattleUnit in units:
-				if actor.team == 1 and actor.visual_role == "road_field_medic":
-					granary_medic = actor
-					break
+			_bind_medic()
 	elif BANNER in paths:
 		role_notice.text = "ЗНАМЕНОСЕЦ · ускоряет атаки рядом; сначала сближение." if road_card.fight.get("garrison", false) else "ЗНАМЕНОСЕЦ · ускоряет атаки рядом; поставьте его целью."
 		for actor: BattleUnit in units:
 			if actor.team == 1 and actor.visual_role == "road_banner":
 				banner_actor = actor
 				break
+
+func _bind_medic() -> void:
+	for actor: BattleUnit in units:
+		if actor.alive and actor.team == 1 and actor.visual_role == "road_field_medic":
+			medic_actor = actor
+			role_notice.text = "ЛЕКАРЬ · лечит раненых союзников рядом"
+			role_notice.show()
+			return
 
 func _create_trap_marker() -> void:
 	# This is a warning on the actual walkable floor, not scenery or collision.
@@ -380,8 +388,8 @@ func _process_role_effects(delta: float) -> void:
 		_restore_snare()
 		_clear_banner()
 		return
-	if is_instance_valid(granary_medic) and granary_medic.alive:
-		role_notice.text = "ЛЕКАРЬ · до попытки лечения %s сек." % _objective_seconds(granary_medic.support_cooldown)
+	if is_instance_valid(medic_actor) and medic_actor.alive:
+		role_notice.text = "ЛЕКАРЬ · до попытки лечения %s сек." % _objective_seconds(medic_actor.support_cooldown)
 	if is_instance_valid(trap_marker):
 		_update_trap(delta)
 	if is_instance_valid(banner_actor):
@@ -531,6 +539,12 @@ func _refresh_wave_briefing() -> void:
 	if _firepot_radius > 0.0:
 		_preview_firepot()
 		return
+	if road_card.get("id") == "act2_three_stone_knocks":
+		var first := _nearest_hero_to_second_wave_spawn(0)
+		role_notice.visible = first != null
+		if first != null:
+			role_notice.text = "Цель арбалетчика · " + first.display_name
+		return
 	if road_card.get("id") != "act2_two_captains_yard":
 		return
 	# Reuse the projected spawns and nearest living ally rule of the classic preview.
@@ -567,7 +581,11 @@ func _begin_wave_intermission() -> void:
 		role_notice.hide()
 
 func _start_second_wave() -> void:
+	var bind_reserve: bool = wave_intermission and battle_wave_index == 1 and road_card.id == "act2_three_stone_knocks"
 	super._start_second_wave()
+	if bind_reserve and battle_wave_index == 2:
+		role_notice.hide()
+		_bind_medic()
 	if battle_wave_index == 2 and is_instance_valid(role_notice) and (_firepot_radius > 0.0 or road_card.id == "act2_two_captains_yard"):
 		role_notice.hide()
 	if battle_wave_index == 2 and is_instance_valid(objective_panel):
@@ -614,7 +632,10 @@ func _update_intercept_cue(left: float) -> void:
 func _on_unit_died(dead_unit: BattleUnit) -> void:
 	if dead_unit == objective_actor and is_instance_valid(_intercept_ring):
 		_intercept_ring.hide()
-	if is_instance_valid(granary_medic) and dead_unit == granary_medic:
+	if road_card.id == "act2_three_stone_knocks" and dead_unit.team == 1 and dead_unit.visual_role == "road_deserter_crossbow":
+		medic_actor = null
+		role_notice.hide()
+	if is_instance_valid(medic_actor) and dead_unit == medic_actor:
 		role_notice.text = "ЛЕКАРЬ ПАЛ · лечение прекращено"
 	if is_instance_valid(banner_actor) and dead_unit == banner_actor:
 		_clear_banner()

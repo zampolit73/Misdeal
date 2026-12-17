@@ -389,7 +389,23 @@ func _verify_approved_arenas(host: Control) -> void:
 		if card.id in ["act2_watchtower_whistle", "act2_signal_horn"]:
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SCOUT, deck.SHIELD]) and b.objective_actor.visual_role == "road_scout" and b.objective_actor.uses_polished_enemy_art, "normal deck spawns the exact scout atlas on the same target")
 		elif card.id == "act2_three_stone_knocks":
-			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD]) and b.encounter.second_wave_unit_paths == PackedStringArray([deck.CROSSBOW, deck.MEDIC]) and b.encounter.second_wave_hint.contains("Охота"), "normal deck reserves the medic and explains its counterplay")
+			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD]) and b.encounter.second_wave_unit_paths == PackedStringArray([deck.CROSSBOW, deck.MEDIC]) and b.encounter.second_wave_hint.contains("«Поддержка»"), "normal deck reserves the medic and explains its counterplay")
+			_check(b.role_notice.visible and b.role_notice.text.contains("В РЕЗЕРВЕ"), "reserve announced before shield fight")
+			b._begin_wave_intermission()
+			var lead: BattleUnit = b.units[0]
+			var other: BattleUnit = b.units[1]
+			lead.position = Vector2(440, 370)
+			other.position = Vector2(300, 370)
+			b.units[2].position = Vector2(180, 370)
+			b._refresh_wave_briefing()
+			_check(b.role_notice.visible and b.role_notice.text == "Цель арбалетчика · " + lead.display_name, "Knocks previews closest hero")
+			lead.position.x = 220
+			b._refresh_wave_briefing()
+			_check(b.role_notice.text == "Цель арбалетчика · " + other.display_name, "Knocks updates aim after moving")
+			var editor: OptionButton = b.combat_plan_controller.ui.priority
+			_check(editor.get_item_text(3) == "Поддержка", "support priority matches editor")
+			for hint: Label in [b.combat_plan_controller.ui.field_hint, b.combat_plan_controller.ui.board_hint]:
+				_check(hint.text.contains("«Поддержка»") and hint.get_theme_font("font").get_string_size(hint.text, HORIZONTAL_ALIGNMENT_LEFT, -1, hint.get_theme_font_size("font_size")).x <= hint.size.x, "Knocks advice fits deployment views")
 		elif card.id == "act2_sack_under_canvas":
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CLEAVER, deck.SHIELD]) and b.role_notice.text.contains("РУБАКА"), "ordinary deck cleaver and warning")
 		elif card.id == "act2_snare_on_trail":

@@ -196,7 +196,7 @@ func _fight(host: Control, state: Node, id: String, formation := 0, party_count 
 	while not b.battle_finished and Time.get_ticks_msec() < deadline:
 		if id == "act2_sealed_granary" and b.combat_live and is_instance_valid(medic) and medic.alive and not medic_clock_seen:
 			b._process_role_effects(0.0)
-			medic_clock_seen = b.granary_medic == medic and b.role_notice.text.contains(b._objective_seconds(medic.support_cooldown) + " сек.")
+			medic_clock_seen = b.medic_actor == medic and b.role_notice.text.contains(b._objective_seconds(medic.support_cooldown) + " сек.")
 		if is_instance_valid(cutthroat) and cutthroat.alive and is_instance_valid(cutthroat.target):
 			if cutthroat.target.visual_role in ["ranger", "mage"]:
 				ranged_target_seen = true

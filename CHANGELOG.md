@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.56 · 2026-12-17** [Three Stone Knocks](docs/qa/travel_road_v5/three_stone_knocks.md). Three Stone Knocks shows the crossbowman's opening target during deployment and the medic's cooldown in wave II.
+
 **Travel 2.55 · 2026-12-17** [Burning Hay](docs/qa/travel_road_v5/burning_hay.md). Burning Hay now identifies the firepot thrower and highlights allies at risk during redeployment.
 
 **Travel 2.54 · 2026-12-17** [Two Captains Yard](docs/qa/travel_road_v5/captains_yard.md). Two Captains Yard now previews which heroes the two crossbowmen will target as the player repositions the party.

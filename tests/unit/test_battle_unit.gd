@@ -156,3 +156,26 @@ func test_firepot_splash_uses_inclusive_distance_from_primary_target() -> void:
 	assert_almost_eq(primary.max_hp - primary.hp, 12.0, 0.001, "primary hit")
 	assert_almost_eq(edge.max_hp - edge.hp, 6.6, 0.001, "55 percent at 72 px")
 	assert_eq(outside.hp, outside.max_hp, "no damage at 73 px")
+
+func test_field_medic_heals_only_nearby_allies_on_each_attempt() -> void:
+	var hero := _knight()
+	var medic := UNIT_SCENE.instantiate() as BattleUnit
+	var shooter := UNIT_SCENE.instantiate() as BattleUnit
+	medic.configure(preload("res://resources/units/road_field_medic.tres"), 1, Vector2(400, 350))
+	shooter.configure(preload("res://resources/units/road_deserter_crossbow.tres"), 1, Vector2(606, 350))
+	for actor: BattleUnit in [medic, shooter]:
+		hero.get_parent().add_child(actor)
+		actor.set_process(false)
+	for actor: BattleUnit in [hero, medic, shooter]:
+		actor.hp -= 20.0
+	medic.support_cooldown = 0.0
+	medic._process_support(0.0)
+	assert_eq(shooter.hp, shooter.max_hp - 20.0, "outside at 206 px")
+	assert_eq(medic.support_cooldown, 3.0, "a missed attempt also consumes the interval")
+	shooter.position.x -= 1.0
+	medic._process_support(2.0)
+	assert_eq(shooter.hp, shooter.max_hp - 20.0, "wait for the next attempt")
+	medic._process_support(1.0)
+	assert_eq(shooter.hp, shooter.max_hp - 2.0, "18 HP at 205 px")
+	assert_eq(medic.hp, medic.max_hp - 20.0, "no self-healing")
+	assert_eq(hero.hp, hero.max_hp - 20.0, "no healing enemies")
