@@ -38,6 +38,7 @@ var explanation: Label
 var transition_label: Label
 var limit_label: Label
 var board_hint: Label
+var field_hint: Label
 var notice_text := ""
 var hover_text: Label
 var hero_roles: Array[String] = []
@@ -181,7 +182,7 @@ func build(owner_pilot: Node) -> void:
 	_etched_label(picker, "Клик по врагу · Esc / ПКМ — отмена", Vector2(689, 6), Vector2(376, 30), 14)
 	cancel_button = button(picker, "Отмена", Vector2(1078, 6), Vector2(134, 30), pilot.cancel_target)
 	SKIN.action(cancel_button, panel_font)
-	_etched_label(field, "Расставьте героев, затем откройте боевой план.", Vector2(25, 6), Vector2(839, 30), 16)
+	field_hint = _etched_label(field, "Расставьте героев, затем откройте боевой план.", Vector2(25, 6), Vector2(839, 30), 16)
 	open_plan_button = button(field, "Открыть боевой план", Vector2(958, 6), Vector2(237, 30), show_overview)
 	SKIN.action(open_plan_button, panel_font, true)
 	hud = LIVE_HUD.new()
@@ -450,6 +451,10 @@ func refresh_board() -> void:
 	if encounter != null and not pilot.battle.wave_intermission:
 		advice = encounter.planning_hint
 		detail_advice = encounter.planning_hint_detail
+	elif encounter != null and not encounter.second_wave_planning_hint.is_empty():
+		advice = encounter.second_wave_planning_hint
+		detail_advice = encounter.second_wave_hint
+		field_hint.text = advice
 	if advice.is_empty() and pilot.has_method("is_production_mode") and pilot.is_production_mode():
 		advice = "Нажмите на приказ, чтобы изменить его."
 		detail_advice = "У каждого героя свой план. Нажмите на приказ для настройки или + для следующего приказа. Поле боя — расстановка без сброса плана."

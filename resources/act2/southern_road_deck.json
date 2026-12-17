@@ -547,7 +547,7 @@
     "id": "act2_three_stone_knocks",
     "art_path": "res://assets/pixel/act2_southern_road/cards/act2_three_stone_knocks.webp",
     "title": "Три удара по камню",
-    "description": "Первая группа удерживает уступ. После короткой передышки дозор выходит сбоку.",
+    "description": "Уступ держит щитоносец. Во второй волне выйдут арбалетчик и полевой лекарь.",
     "tier": 1,
     "number": 24,
     "fight": {
@@ -675,7 +675,8 @@
         "id": "treat",
         "choice_art": "res://assets/pixel/events/act2/choices/act2_river_healer/treat.webp",
         "choice_preview": "Лекарь перевяжет раны членов отряда.",
-        "label": "Получить лечение"
+        "label": "Получить лечение",
+        "result_copy": "Лекарь перевязал раненых"
       },
       {
         "id": "fund",
@@ -688,7 +689,8 @@
         "id": "leave",
         "choice_art": "res://assets/pixel/events/act2/choices/act2_river_healer/leave.webp",
         "choice_preview": "Уйти без лечения и без взноса лазарету.",
-        "label": "Пройти мимо"
+        "label": "Пройти мимо",
+        "result_copy": "Отряд прошёл мимо лазарета"
       }
     ]
   },

@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.41 · 2026-12-17** [Healer and wave orders](qa/travel_road_v5/healer_orders.md). Both VII routes restored offer VIII. Healthy parties default to leaving the healer. The second-wave Support order targeted the field medic in both tested profiles.
+
 **Travel 2.40 · 2026-12-17** [Trap and book cues](qa/travel_road_v5/intercept_clock.md). VI telegraphs show the book carrier and snare timers. Verified four result reloads, book cutoff and Shieldbond guard. Deck 3465/3465, city 824/824, saves 391/391, roles 324/324, GUT 36/36.
 
 **Travel 2.39 · 2026-12-17** [Market and road crew](qa/travel_road_v5/market_crew.md). Offer V shows Shieldbond party requirements and the bridge benefit. Verified five reload paths, duplicate prevention and production prices. Market 550/550, cards 2069/2069, saves 391/391, GUT 36/36.

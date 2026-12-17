@@ -739,7 +739,7 @@ func _show_illustrated_event(data: Dictionary, options: Array[Dictionary]) -> vo
 		card.disabled = not option.enabled
 		var gold := int(option.get("gold", 0))
 		card.set_meta("event_action", option.label)
-		card.set_meta("event_cost", _payment_text(gold))
+		card.set_meta("event_cost", "%d золота" % -gold if card.disabled and gold < 0 else _payment_text(gold))
 		var kind := "МОНЕТА" if gold < 0 else "ВЫБОР"
 		if option.id in ["pass", "leave", "refuse"]:
 			kind = "ОТКАЗ"
@@ -813,6 +813,9 @@ func _show_illustrated_event(data: Dictionary, options: Array[Dictionary]) -> vo
 	screen.add_child(presentation)
 	presentation.track(cards)
 	presentation.build(screen, row, title, quote, description, result, [gold_readout, stats], cards)
+	# A healthy party should not default to the paid donation.
+	if data.id == RED_RULES.HEALER and not RED_RULES.needs_treatment(state):
+		row.get_node("leave").grab_focus()
 	stats.tooltip_text += "\n" + _status()
 	for index in cards.size():
 		cards[index].pressed.connect(choose_event.bind(options[index].id))
@@ -841,6 +844,8 @@ func _payment_text(gold: int) -> String:
 	return "−%d золота · останется %d" % [-gold, remaining]
 
 func _choice_restriction(option: Dictionary, gold: int) -> String:
+	if option.id == "treat" and route.active.id == RED_RULES.HEALER and not RED_RULES.needs_treatment(state):
+		return "Лечение не требуется"
 	if option.has("relic") and state.has_artifact(option.relic):
 		return "Реликвия уже есть у отряда"
 	if state.gold + gold < 0:

@@ -125,6 +125,10 @@ func _build_options(panel: Control) -> void:
 			for role in state.party_roles:
 				detail.append("%s +%s HP" % [ROLE_NAMES.get(role, role), String.num(amounts[role], 1)])
 			button.tooltip_text = ", ".join(detail)
+			if not RULES.needs_treatment(state):
+				button.text = "Лечение не требуется"
+		elif choice == "leave" and card.card_id == RULES.HEALER and not RULES.needs_treatment(state):
+			button.grab_focus()
 		elif choice == "fund":
 			button.tooltip_text = "Припасы для будущего лазарета."
 

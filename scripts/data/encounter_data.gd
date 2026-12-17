@@ -34,6 +34,7 @@ extends Resource
 @export var second_wave_names: PackedStringArray = PackedStringArray()
 @export var second_wave_positions: PackedVector2Array = PackedVector2Array()
 @export var second_wave_hint: String = ""
+@export var second_wave_planning_hint: String = ""
 
 # D383: authored words for any optional wave encounter. Keep the D382 Iron
 # Wall script generic: its original cues now live in iron_wall.tres.

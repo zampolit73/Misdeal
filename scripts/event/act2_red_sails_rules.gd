@@ -30,6 +30,12 @@ static func healing_preview(state: Node) -> Dictionary:
 		amounts[role] = clampf(missing, 0.0, TREATMENT)
 	return amounts
 
+static func needs_treatment(state: Node) -> bool:
+	for amount in healing_preview(state).values():
+		if amount > 0.0:
+			return true
+	return false
+
 static func available(state: Node, id: String, choice: String) -> bool:
 	if state == null or state.has_active_card() or state.party_roles.is_empty() or state.has_event_outcome(id):
 		return false
@@ -37,6 +43,8 @@ static func available(state: Node, id: String, choice: String) -> bool:
 		return false
 	for option in LAYOUT[id]:
 		if option[0] == choice:
+			if id == HEALER and choice == "treat" and not needs_treatment(state):
+				return false
 			return state.gold >= price(state, id, choice)
 	return false
 

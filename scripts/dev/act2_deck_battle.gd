@@ -122,6 +122,7 @@ func _load_selected_encounter() -> EncounterData:
 		data.wave_intermission_status = "ПЕРЕДЫШКА · проверьте новую линию противника."
 		if MEDIC in data.second_wave_unit_paths:
 			data.second_wave_hint = "Лекарь лечит раненых рядом. Охота позволит сосредоточиться на нём."
+			data.second_wave_planning_hint = "Лекарь во второй волне · приоритет «Поддержка»"
 			data.wave_two_status = "ВОЛНА II · Полевой лекарь лечит своих."
 		if FIREPOT in data.second_wave_unit_paths:
 			data.second_wave_hint = "Поджигатель бросает горшки. Разведите героев по разным линиям."

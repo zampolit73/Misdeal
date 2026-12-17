@@ -126,6 +126,9 @@ func _fight(host: Control, state: Node, id: String, expire_clock: bool) -> void:
 			b.combat_elapsed = float(b.road_card.fight.time) + 0.1
 			expired = true
 		if b.wave_intermission:
+			if not scout_card:
+				var plan_ui = b.combat_plan_controller.ui
+				_check(plan_ui.board_hint.text.contains("Поддержка") and plan_ui.field_hint.text == plan_ui.board_hint.text, "wave II medic advice in both views")
 			b.fight_button.pressed.emit()
 		if b.battle_wave_index == 2 and not checked_wave:
 			checked_wave = true

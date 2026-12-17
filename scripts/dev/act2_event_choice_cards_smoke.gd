@@ -159,9 +159,9 @@ func _inspect(deck: Control, event: Dictionary, gold: int) -> void:
 		var cost := int(option.get("gold", 0))
 		var expected_cost := "Без платы"
 		if cost < 0:
-			expected_cost = "−%d золота · останется %d" % [-cost, gold + cost] if gold + cost >= 0 else "%d золота" % -cost
+			expected_cost = "−%d золота · останется %d" % [-cost, gold + cost] if option.enabled and gold + cost >= 0 else "%d золота" % -cost
 		_check(button.get_node("Copy/Cost").text == expected_cost, "live cost: " + label)
-		if gold + cost < 0:
+		if gold + cost < 0 and option.id != "treat":
 			_check(button.get_node("Copy/Availability").text == "Не хватает %d золота" % (-cost - gold), "shortfall: " + label)
 		if option.has("heal"):
 			_check(button.get_node("Copy/Effect0").text == "Отряд здоров", "no phantom healing at full health: " + label)
@@ -181,6 +181,13 @@ func _inspect(deck: Control, event: Dictionary, gold: int) -> void:
 		else:
 			enabled.append(button)
 	if not enabled.is_empty():
+		if event.id == "act2_river_healer":
+			_check(row.get_node("leave").has_focus(), "healthy party defaults to leaving")
+			_check(row.get_node("treat").disabled and row.get_node("treat/Copy/Availability").text == "Лечение не требуется", "no payment for a healthy party")
+			if gold >= 10:
+				_key(KEY_LEFT)
+				_check(row.get_node("fund").has_focus(), "donation reachable by keyboard")
+			return
 		_check(enabled.front().has_focus(), "first available option holds focus: " + event.id)
 		if enabled.size() > 1:
 			_key(KEY_RIGHT)

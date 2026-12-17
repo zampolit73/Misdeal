@@ -1,6 +1,6 @@
 extends SceneTree
 ## Full F6 card -> exactly one committed resolver -> environment-scaled film -> offers.
-const PLAYER := preload("res://scripts/dev/act2_travel_batch2_player.gd")
+var player_script: GDScript
 const FILM := preload("res://scripts/travel/act2_batch5_motion.gd")
 const RED_TRAVEL := preload("res://scripts/dev/act2_red_sails_travel.gd")
 const DECK := "res://scenes/dev/act2_southern_road_deck.tscn"
@@ -99,7 +99,7 @@ func _case(host: Control, profile: Dictionary, choice: String, count: int, witne
 	if not _check(host.choose_event(choice) and host.phase=="travel","committed branch opens film: "+profile.id+"/"+choice):
 		return
 	var movie: Control = host.screen.get_child(0)
-	if not _check(movie.get_script()==PLAYER and is_instance_valid(movie.stage) and movie.stage.get_script()==FILM,"new layered film, not old RED_TRAVEL"):
+	if not _check(movie.get_script()==player_script and is_instance_valid(movie.stage) and movie.stage.get_script()==FILM,"new layered film, not old RED_TRAVEL"):
 		return
 	var stage: Node2D = movie.stage
 	_check(stage.available and stage.event_id==profile.id and stage.action==outcome and stage.roles==host.state.party_roles,"exact normalized outcome and real roster")
@@ -117,7 +117,7 @@ func _case(host: Control, profile: Dictionary, choice: String, count: int, witne
 	var after := _snapshot(host)
 	_check(not host.choose_event(choice) and _snapshot(host)==after,"cannot repeat resolver during film")
 	_check(movie.caption==host.last_message and movie.text.text.contains(profile.title),"real result caption and opening title")
-	movie._process(PLAYER.FILM.IN_END)
+	movie._process(player_script.FILM.IN_END)
 	_check(movie.text.text==host.last_message and _snapshot(host)==after,"presentation reveals result without mutation")
 	stage.seek(4.8)
 	match profile.id:
@@ -135,7 +135,7 @@ func _case(host: Control, profile: Dictionary, choice: String, count: int, witne
 	var emitted := [0]
 	movie.finished.connect(func(): emitted[0]+=1)
 	if count==2:
-		movie._process(PLAYER.FILM.FILM_END)
+		movie._process(player_script.FILM.FILM_END)
 	else:
 		movie.find_child("Continue",true,false).pressed.emit()
 	movie._finish()
@@ -146,6 +146,7 @@ func _case(host: Control, profile: Dictionary, choice: String, count: int, witne
 	_check(host.route.offered.size()==2 and host.route.offered==host.route.deal(),"stable next offers")
 
 func _run() -> void:
+	player_script = load("res://scripts/dev/act2_travel_batch2_player.gd")
 	var host: Control = (load(DECK) as PackedScene).instantiate()
 	root.add_child(host)
 	var cases := 0
@@ -179,11 +180,25 @@ func _run() -> void:
 	host.state.gold=9
 	_blocked(host,"treat","cannot treat with nine")
 	_blocked(host,"fund","cannot fund with nine")
+	host.state.gold = 10
+	host.state.change_hero_hp("knight", 30.0)
+	host._show_card()
+	await process_frame
+	var row: Control = host.screen.get_node("EventChoices")
+	_check(row.get_node("treat").disabled and row.get_node("treat/Copy/Availability").text.contains("не требуется"), "full health explains disabled treatment")
+	_check(not row.get_node("fund").disabled and row.get_node("leave").has_focus(), "donation remains optional")
+	_blocked(host, "treat", "no charge for zero healing")
+	if host.phase != "card":
+		return
+	host.state.change_hero_hp("knight", -0.5)
+	host._show_card()
+	_check(host.screen.get_node("EventChoices/treat/Copy/Effect0").text == "+0.5 HP отряду", "fractional wound preview")
+	_check(host.choose_event("treat") and host.state.gold == 0 and host.state.get_hero_current_hp("knight") == host.state.get_hero_max_hp("knight"), "exact payment for a real wound")
 	_check(_fixture(host,1) and _offer(host,DITCH),"ditch gates")
 	_blocked(host,"fix","without #1 wheel cannot repair")
 	host.state.gold=9
 	_blocked(host,"hire","cannot hire with nine")
-	var rejected := PLAYER.new()
+	var rejected: Control = player_script.new()
 	_check(not rejected.prepare(LEDGER,["knight"],"invalid","",FILM) and rejected.stage==null,"unsupported movie safely refuses")
 	rejected.free()
 	# Actual committed outcomes still continue if no new film supports presentation.
@@ -203,5 +218,9 @@ func _run() -> void:
 	await process_frame
 	_check(host.phase=="offer" and _snapshot(host)==committed,"old red fallback preserves result")
 	host.free()
+	await process_frame
+	await root.get_node("SoundDirector").release_for_exit()
+	OS.delay_msec(160)
+	await process_frame
 	print("TRAVEL II river deck: %d/%d checks; %d failures; %d cases" % [checks-failures,checks,failures,cases])
 	quit(0 if failures==0 else 1)
