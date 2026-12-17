@@ -1,9 +1,9 @@
 extends "res://scripts/dev/act2_grain_v23.gd"
-## Reserve the medic's name and HP as one block during the granary fight.
+## Reserve the medic's name and HP as one block from formation through the granary fight.
 var joined_medic := true
 
 func _join_enemy_caption(actor: BattleUnit) -> bool:
-	return joined_medic and combat_live and road_card.id==STOREHOUSE and actor.visual_role=="road_field_medic"
+	return joined_medic and road_card.id==STOREHOUSE and actor.visual_role=="road_field_medic"
 
 func _joined_enemy_readout(actor: BattleUnit, occupied: Array[Rect2]) -> Rect2:
 	# Additional obstacles are local to this placement. Keep the other

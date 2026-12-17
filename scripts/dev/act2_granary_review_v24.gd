@@ -40,7 +40,9 @@ func measure(b: Control) -> Array:
 		if actor.visual_role=="road_deserter_crossbow":
 			counts[1] = 1
 			if touches: counts[2] = 1
-		if touches or overlap(other,label): counts[3] = 1
+		if touches or overlap(other,label):
+			counts[3] = 1
+			if b.joined_medic: print("REMAINING ",b.combat_elapsed," ",actor.visual_role," ",label," ",other.rect)
 		if overlap(other,bar): counts[4] = 1
 		if actor.name_label.is_visible_in_tree() and (label.intersects(other.tag) or bar.intersects(other.tag)): counts[5] = 1
 		if actor.health_bar.is_visible_in_tree() and (label.intersects(other.bar) or bar.intersects(other.bar)): counts[5] = 1
