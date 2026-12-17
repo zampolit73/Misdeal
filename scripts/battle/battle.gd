@@ -1891,6 +1891,8 @@ func _restore_last_deal_focus() -> void:
 
 
 func _on_last_deal_accept_pressed() -> void:
+	if campaign_result_callback.is_valid() and (last_deal_accept_button.disabled or not last_deal_accept_button.visible):
+		return
 	if _result_save_pending or _result_navigation_started:
 		return
 	last_deal_accept_button.disabled = true
@@ -1909,9 +1911,13 @@ func _on_last_deal_accept_pressed() -> void:
 	SCENE_ROUTER.reload_current(self)
 
 func _on_last_deal_refuse_pressed() -> void:
+	if campaign_result_callback.is_valid() and (last_deal_refuse_button.disabled or not last_deal_refuse_button.visible):
+		return
 	if _result_save_pending or _result_navigation_started:
 		return
 	if isolated_encounter_review:
+		# The campaign handles refusal on the next frame. Lock both choices until then.
+		last_deal_accept_button.disabled = true
 		last_deal_refuse_button.disabled = true
 		isolated_review_finished.emit()
 		return
@@ -2112,6 +2118,8 @@ func _on_restart_pressed() -> void:
 
 
 func _on_continue_pressed() -> void:
+	if campaign_result_callback.is_valid() and (continue_button.disabled or not continue_button.visible):
+		return
 	if _result_save_pending or _result_navigation_started:
 		return
 	continue_button.disabled = true

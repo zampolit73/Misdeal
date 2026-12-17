@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.36 · 2026-12-17** [Southern Road battle results](qa/travel_road_v5/road_battle.md). Verified Night Collectors from deployment through interrupted combat and victory reload. Next follow Mill Channel / Borrowed Bed from the restored third offer, including the prior village rations outcome and any event-to-travel transition.
+
 **Travel 2.35 · 2026-12-17** [First Southern Road payment](qa/travel_road_v5/road_payment.md). First event payment and second offer verified through Continue. Next exercise the first Southern Road battle from offer through formation, interrupted combat and reward reload.
 
 **Travel 2.34 · 2026-12-17** [Bone Warden and Last Deal](qa/travel_road_v5/warden_retry.md). Verified XIII through victory, both Last Deal choices and Act II reload. Next test the first Southern Road offer and first paid choice across failed writes and Continue.

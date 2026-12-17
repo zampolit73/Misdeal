@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.36 · 2026-12-17** [Southern Road battle results](qa/travel_road_v5/road_battle.md). Act II save retries keep battle rewards visible and restore safe Last Deal controls. Confirmed card-level resume and one payout. Campaign smoke 391/391, GUT 75/75.
+
 **Travel 2.35 · 2026-12-17** [First Southern Road payment](qa/travel_road_v5/road_payment.md). Paid choices show projected gold and exact shortfalls. Verified write rollback, one debit and stable next pair. Campaign smoke 378/378, focused GUT 19/19.
 
 **Travel 2.34 · 2026-12-17** [Bone Warden and Last Deal](qa/travel_road_v5/warden_retry.md). Last Deal retries restore review focus or leave both options unselected. Verified rematch, refusal and the v3 to v4 victory transfer. GUT 75/75, Act II save smoke 373/373.

@@ -183,9 +183,24 @@ func _win(failure: bool=false) -> bool:
 	host.battle._finish_battle(true)
 	if failure:
 		_check(_read()==before and state.gold==before.state.gold and CODEC.route_snapshot(host.route)==before.road,"failed fight save rolls back reward and route")
-		_unblock_write()
-		host.battle.continue_button.pressed.emit()
+		var result: Control = host.battle
+		var note: Label = result.get_node("ResultOverlay/ResultNote")
+		var encounter: Label = result.get_node("ResultOverlay/ResultEncounter")
+		result.continue_button.pressed.emit()
 		await process_frame
+		_check(_read()==before and not result.continue_button.disabled, "second failed write keeps retry enabled")
+		_check(not note.get_rect().intersects(encounter.get_rect()), "retry error clears encounter title")
+		_unblock_write()
+		result.continue_button.pressed.emit()
+		result.continue_button.pressed.emit()
+		await process_frame
+		var saved := _read()
+		if _check(is_instance_valid(host.battle) and host.phase=="battle", "successful retry keeps reward visible"):
+			_check(result.result_subtitle.text==saved.message and result.continue_button.text=="ДАЛЬШЕ" and not result.continue_button.disabled, "committed payout replaces retry action")
+			_check(not host.screen.has_node("CampaignSaveError") and note.text=="Результат сохранён", "stale error gone")
+			result.continue_button.pressed.emit()
+			await process_frame
+			_check(_read()==saved and host.phase!="battle", "continue leaves committed reward unchanged")
 	var after:=_read()
 	if not _check(not after.is_empty() and after.phase in ["offer","epilogue"],"fight result saved before continue: "+service.error_message):return false
 	_check(after.state.deals_survived==before.state.deals_survived+1,"one cumulative battle win")
@@ -265,12 +280,21 @@ func _run() -> void:
 		_check(_read()==before and not state.last_deal_pending and host.battle.continue_button.visible,"failed defeat save retains retry action")
 		_unblock_write()
 		host.battle.continue_button.pressed.emit()
+		host.battle.continue_button.pressed.emit()
 		await process_frame
 		var pending:=_read()
+		_check(not host.screen.has_node("CampaignSaveError"), "retry clears defeat error")
+		var review: Button = host.battle.combat_plan_controller.review_button
+		_check(review.has_focus() and not review.get_rect().intersects(host.battle.last_deal_accept_button.get_rect()), "retried deal retains safe separate review")
 		if _check(not pending.is_empty() and pending.phase=="last_deal" and pending.state.last_deal_pending,"real pending Last Deal: "+service.error_message):
 			if await _reopen():
 				_check(host.battle.battle_finished and host.battle.last_deal_accept_button.visible,"offer UI restored")
 				_check(state.last_deal_offer_artifact_id==pending.state.last_deal_offer_artifact_id,"same payment on reload")
+				_block_write()
+				host.battle.last_deal_accept_button.grab_focus()
+				host.battle.last_deal_accept_button.pressed.emit()
+				_check(_read()==pending and state.last_deal_pending and not host.battle.last_deal_accept_button.has_focus(), "blocked campaign payment retains offer without payment focus")
+				_unblock_write()
 				host.battle.last_deal_accept_button.pressed.emit()
 				await process_frame
 				var paid:=_read()
@@ -288,6 +312,13 @@ func _run() -> void:
 		host.battle._finish_battle(false)
 		var pending:=_read()
 		if _check(pending.phase=="last_deal" and pending.state.last_deal_offer_artifact_id.is_empty(),"no relic preserves HP price"):
+			_block_write()
+			host.battle.last_deal_refuse_button.grab_focus()
+			host.battle.last_deal_refuse_button.pressed.emit()
+			_check(host.battle.last_deal_accept_button.disabled, "cannot pay during deferred refusal")
+			await process_frame
+			_check(_read()==pending and not host.battle.last_deal_accept_button.disabled and not host.battle.last_deal_refuse_button.disabled and not host.battle.last_deal_refuse_button.has_focus(), "failed refusal restores both choices with safe focus")
+			_unblock_write()
 			host.battle.last_deal_refuse_button.pressed.emit()
 			await process_frame
 			var declined:=_read()

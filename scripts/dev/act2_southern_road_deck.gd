@@ -937,6 +937,7 @@ func _campaign_battle_result(won: bool) -> void:
 	elif next=="done":
 		battle._show_final_defeat()
 	else:
+		battle.continue_button.disabled=false
 		battle.continue_button.text="ДАЛЬШЕ"
 		battle.result_subtitle.text=message
 		battle._set_status("Результат сохранён")
@@ -949,8 +950,8 @@ func _retry_result_save() -> void:
 	battle.continue_button.visible=true
 	battle.continue_button.disabled=false
 	battle._set_status("Не сохранено: "+SAVE.instance().error_message)
-	battle.RESULT_VISUAL.show_save_error(battle.get_node("ResultOverlay"),battle.status_label.text)
-	_show_save_error()
+	# The result panel owns this error. The deal-only label overlaps the encounter here.
+	battle.result_subtitle.text="Сохраните итог боя, чтобы продолжить."
 
 func _accept_campaign_last_deal() -> void:
 	if campaign_battle_phase!="last_deal" or not state.last_deal_pending: return
@@ -959,23 +960,27 @@ func _accept_campaign_last_deal() -> void:
 		_rollback(before)
 		battle.last_deal_accept_button.disabled=false
 		battle.last_deal_refuse_button.disabled=false
-		battle.RESULT_VISUAL.show_save_error(battle.get_node("ResultOverlay"),SAVE.instance().error_message)
-		_show_save_error()
+		_show_deal_save_error()
 		return
 	last_message="Последняя сделка оплачена"
 	_cleanup_campaign_battle()
 	_show_card()
 	_open_battle()
 
+func _show_deal_save_error() -> void:
+	RESULT_STYLE.show_save_error(battle.get_node("ResultOverlay"), SAVE.instance().error_message)
+	battle._restore_last_deal_focus()
+
 func _after_campaign_battle() -> void:
 	if campaign_battle_phase.is_empty():
 		_campaign_battle_result(state.last_battle_won)
-		if campaign_battle_phase.is_empty(): return
-		if campaign_battle_phase=="last_deal":
-			# A failed defeat save originally used a single retry action.
-			# Rebuild the real two-choice result after the retry succeeds.
-			battle.RESULT_VISUAL.present(battle.get_node("ResultOverlay"),false,battle.encounter.title,battle.status_label.text)
-			return
+		# A save retry never doubles as Continue or a decision on the new offer.
+		var review: Button = null
+		if is_instance_valid(battle.combat_plan_controller):
+			review = battle.combat_plan_controller.review_button
+		RESULT_STYLE.present(battle.get_node("ResultOverlay"), state.last_battle_won,
+			battle.encounter.title, battle.status_label.text, review)
+		return
 	if campaign_battle_phase=="last_deal":
 		var before:=_transaction()
 		state.last_deal_pending=false
@@ -985,8 +990,9 @@ func _after_campaign_battle() -> void:
 		var message:=route.resolve_fight(state,false,false)
 		if not _commit_campaign("done",message):
 			_rollback(before)
+			battle.last_deal_accept_button.disabled=false
 			battle.last_deal_refuse_button.disabled=false
-			_show_save_error()
+			_show_deal_save_error()
 			return
 		campaign_battle_phase="done"
 		campaign_battle_message=message
