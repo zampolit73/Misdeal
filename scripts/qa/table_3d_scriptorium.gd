@@ -169,6 +169,7 @@ func _bay(s: float) -> void:
 	var x := BAY*s
 	for side: float in [-1,1]:
 		_column(x+side*1.22,REAR+0.06,3.55,0.214)
+		_respond(Vector3(x+side*1.22,0,REAR+0.06))
 		_column(x+side*1.52,REAR+0.18,3.85,0.124)
 	_arch(x,REAR+0.10,3.55,1.022,0.80,0.555,CUT)
 	_boss_stone(Vector3(x,4.60,REAR+0.366),0.57)
@@ -176,6 +177,7 @@ func _bay(s: float) -> void:
 	_arch(x,REAR-0.155,3.49,0.962,0.738,0.217,CUT)
 	for edge: float in [-1,1]:
 		_column(x+edge*1.027,REAR-0.126,3.49,0.097)
+	_cusps(Vector3(x,3.421,REAR-0.13))
 	# Five open quatrefoils cut through the parapet.
 	for i: int in range(-2,3):
 		var middle := Vector3(x+0.585*i,0.71,REAR+0.25)
@@ -502,6 +504,13 @@ void fragment(){
 			stone_color+=blue*0.55*tracery*scuff*window;
 			float stripe=exp(-10.5*abs(depth-0.85));
 			stone_color*=1.0-stripe*window*0.58;
+			// Continue the same drifting bands onto the individual flagstones.
+			float travel=p.z+0.615+5.93;
+			float track=(q.x-6.18+travel*0.14)*1.35-0.132*travel
+				+0.04*sin(hours*(0.26+0.087*night)+side*2.13)+ripple;
+			float reach=smoothstep(1.26,1.82,travel)*(1.0-smoothstep(3.33,4.42,travel));
+			float ribbon=exp(-9.5*track*track)+0.50*exp(-68.0*(track-0.43)*(track-0.43));
+			stone_color+=blue*0.61*ribbon*reach*scuff;
 			float hot=beam_x+0.25+depth*0.041;
 			float sheen=exp(-5.0*hot*hot-0.229*(depth-2.97)*(depth-2.97));
 			stone_color+=blue*sheen*(0.19+0.51*vein+0.31*chip);
@@ -587,6 +596,9 @@ void fragment(){
 			float reflection=pool((local-vec3(0.14,3.56,0.19))*vec3(0.77,0.92,2.4));
 			warmth*=recess*under*(1.04+0.55*reflection);
 			if(mat>4.5&&mat<5.5) warmth*=1.20;
+		}
+		if(mat>3.5&&mat<4.5&&bay_edge>0.96&&wall>0.5){
+			col+=vec3(0.214,0.135,0.064)*ridge+blue*0.26;
 		}
 		if(mat>3.5&&mat<4.5&&bay_edge<0.72&&wall>0.5) warmth*=0.52;
 		col=(col*warmth*grit*value*polish+amber*glow*0.19);
@@ -714,10 +726,26 @@ func _air_light() -> void:
 		var height := toward.cross(span)*1.19
 		_air.face(at-span-height,at+span-height,at+span+height,at-span+height,0,1.13 if lantern else (1.31 if origin.x<0.0 else 0.88))
 	for side: float in [-1,1]:
-		var start := Vector3(6.18*side,4.20,-6.21)
-		var end := Vector3(5.63*side,0.03,-2.81)
-		var x := Vector3.RIGHT
-		_air.face(end-x*1.25,end+x*1.25,start+x,start-x,1,side)
+		# Integrate along the flight of the light. Slice positions are in
+		# metres, independent of the camera and shared by both windows.
+		for j: int in range(9):
+			var d := (j+0.5)*0.42
+			var z := -5.93+d
+			var base := Vector3(side*(6.18-0.14*d),0.01,z)
+			var span := Vector3.RIGHT*(1.11+d*0.068)
+			var up := Vector3.UP*maxf(0.12,4.19-0.86*d)
+			_air.face(base-span,base+span,base+span+up,base-span+up,1,d)
+		# Sparse motes are tiny, depth-tested diamonds within the same batch.
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 5114+int(side)
+		for j: int in range(92):
+			var d := rng.randf_range(0.37,3.57)
+			var x := side*(6.18-0.14*d+rng.randf_range(-0.88,0.88))
+			var at := Vector3(x,rng.randf_range(0.17,3.87-0.91*d),d-5.93)
+			var r := rng.randf_range(0.007,0.018)
+			var u := Vector3.RIGHT*r
+			var v := Vector3.UP*r
+			_air.face(at-u-v,at+u-v,at+u+v,at-u+v,2,rng.randf_range(0.0,61.0))
 	_air.seal(SCATTER)
 	add_child(_air)
 
@@ -727,7 +755,16 @@ render_mode unshaded,blend_add,depth_draw_never,cull_disabled;
 uniform float hours;
 uniform float night;
 varying vec3 p;
-void vertex(){p=VERTEX;}
+void vertex(){
+	if(UV2.x>1.5){
+		float seed=UV2.y;
+		float t=hours*(0.32+0.11*night)+seed;
+		VERTEX.x+=0.121*sin(t)+0.061*cos(1.83*t+seed);
+		VERTEX.y+=0.174*sin(t*0.79+seed);
+		VERTEX.z+=0.17*cos(0.87*t);
+	}
+	p=VERTEX;
+}
 void fragment(){
 	float side=sign(p.x);
 	float flicker=0.95+0.091*sin(hours*5.83+side)+0.067*cos(hours*9.37+side*2.63)+0.042*sin(hours*14.2);
@@ -748,13 +785,38 @@ void fragment(){
 		}
 		ALPHA=0.47*UV2.y*flicker;
 	}else{
+		// Back-project the point into the lancet. Occlusion by the sill,
+		// shoulders and cusp tips travels through the beam with depth.
+		float d=p.z+5.93;
+		float x=abs(p.x)-6.18+d*0.14;
+		float y=p.y+d*0.92;
+		float a=abs(x);
+		float blur=0.067+0.082*d;
+		float crown=4.16-0.41*a-0.28*a*a-0.13*exp(-90.0*(a-0.61)*(a-0.61));
+		float gap=min(0.925-a,min(crown-y,y-1.215));
+		float stop=smoothstep(-blur,blur,gap);
 		float red=smoothstep(1.58,4.15,night);
-		float cross_section=abs(UV.x-0.5)*2.0;
-		float width=1.0-smoothstep(0.09,0.98,cross_section);
-		float ends=smoothstep(0.01,0.32,UV.y)*(1.0-smoothstep(0.63,1.0,UV.y));
-		float ray=0.77+0.16*sin(24.0*UV.x+side*0.53)+0.057*sin(45.0*UV.x);
-		ALBEDO=mix(vec3(0.235,0.42,0.649),vec3(0.93,0.251,0.052),red);
-		ALPHA=0.183*width*ends*ray*(0.92+0.08*sin(hours*0.53+2.03*side));
+		float mist=smoothstep(0.0,1.36,night);
+		float wind=hours*(0.26+0.087*night);
+		float streak=x*1.35+y*0.15-0.27*d+0.04*sin(wind+side*2.13);
+		float key=exp(-9.5*streak*streak);
+		float glint=exp(-72.0*(streak-0.43)*(streak-0.43));
+		float cut=exp(-93.0*(streak+0.61)*(streak+0.61));
+		float ripple=0.82+0.12*sin(3.1*x-1.7*y+wind)+0.06*cos(3.3*d+2.1*y-wind*1.12);
+		float density=stop*ripple*(0.14+0.96*key+0.55*glint+0.43*cut);
+		vec3 tint=mix(vec3(0.29,0.53,0.95),vec3(1.0,0.249,0.059),red);
+		if(UV2.x<1.5){
+			float tail=1.0-smoothstep(2.01,3.85,d);
+			float floor_fade=smoothstep(0.0,0.49,p.y);
+			ALBEDO=tint;
+			ALPHA=0.058*density*tail*floor_fade*(1.0+0.36*mist)*(1.0-0.29*red);
+		}else{
+			vec2 delta=UV*2.0-1.0;
+			float disc=1.0-smoothstep(0.02,0.99,dot(delta,delta));
+			float pulse=0.48+0.45*sin(UV2.y*2.7+wind*1.71);
+			ALBEDO=mix(tint,vec3(1.0,0.86,0.63),0.56);
+			ALPHA=min(0.56,0.87*density*disc*pulse)*smoothstep(0.02,0.44,p.y);
+		}
 	}
 }
 """

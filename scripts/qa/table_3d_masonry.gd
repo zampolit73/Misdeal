@@ -112,3 +112,51 @@ func _blind_arcade() -> void:
 			shaft(toe,0.043,0.029,0.061,CUT,1.3,8)
 			_acanthus(Vector3(x,0.53,0.23),Vector3(s*0.105,0.242,0),Vector3.BACK*0.041,0.054,CUT,1.21)
 		_acanthus(Vector3(x,0.529,0.252),Vector3.UP*0.336,Vector3.BACK*0.047,0.061,CUT,1.48)
+
+# Short cusps spring from inside the arch, leaving the middle of the
+# lancet clear. Each moulding has a recessed back and two lit arrises.
+func _cusps(center: Vector3) -> void:
+	for side: float in [-1,1]:
+		var last := PackedVector3Array()
+		var mould := [Vector3(0,0,0.45),Vector3(0,0.16,0.66),Vector3(0.024,0.20,1.51),
+			Vector3(0.047,0.18,0.81),Vector3(0.066,0.20,1.32),Vector3(0.10,0.14,0.81),Vector3(0.10,0,0.53)]
+		for j: int in range(21):
+			var t := j/20.0
+			var shoulder := t<0.45
+			var u := t/0.45 if shoulder else (t-0.45)/0.55
+			var run := 0.968-0.347*u*u if shoulder else 0.621-0.621*u*u
+			var rise := 0.37*u*(2.0-u) if shoulder else 0.37+0.55*u-0.18*u*u
+			var row := PackedVector3Array()
+			for k: int in range(mould.size()):
+				var cut: Vector3 = mould[k]
+				var pos := center+Vector3(side*(run+cut.x*(1.0-t)),rise+cut.x*t,cut.y)
+				row.append(pos)
+				if j>0 and k>0:
+					face(last[k-1],last[k],row[k],row[k-1],CUT,cut.z)
+			last=row
+		var joint := center+Vector3(side*0.644,0.392,0.176)
+		_acanthus(joint,Vector3(-side*0.098,-0.12,0),Vector3.BACK*0.065,0.066,CUT,1.54)
+		_acanthus(joint,Vector3(side*0.111,0.18,0),Vector3.BACK*0.052,0.061,CUT,1.37)
+		# Four pierced lobes between the inner cusp and outer archivolt.
+		var socket := center+Vector3(side*0.732,0.461,0.111)
+		rod(socket+Vector3(0,0.09,0),socket+Vector3(0,0.18,-0.14),0.036,CUT,0.93)
+		rod(socket-Vector3(side*0.10,0,0),joint,0.031,CUT,1.14)
+		for j: int in range(24):
+			var a := TAU*j/24
+			var b := TAU*(j+1)/24
+			var start := socket+Vector3(cos(a),sin(a),0)*(0.093+0.026*cos(4*a))
+			var stop := socket+Vector3(cos(b),sin(b),0)*(0.093+0.026*cos(4*b))
+			rod(start,stop,0.028,CUT,1.21)
+
+# Bundled colonnettes continue the ribs down to the sill.
+func _respond(p: Vector3) -> void:
+	for j: int in range(-1,2):
+		var outwards := Vector3.BACK.rotated(Vector3.UP,0.89*j)
+		var foot := p+outwards*0.195+Vector3.UP*1.212
+		shaft(foot,0.055,0.047,2.081,CUT,0.89,10)
+		for height: float in [0.0,1.053,1.949]:
+			var band := foot+Vector3.UP*height
+			shaft(band,0.082,0.071,0.041,CUT,1.33,10)
+			shaft(band+Vector3.UP*0.041,0.067,0.073,0.023,BRASS,0.64,10)
+			shaft(band+Vector3.UP*0.064,0.072,0.084,0.024,CUT,1.14,10)
+		_acanthus(foot+Vector3.UP*2.01,Vector3.UP*0.24,outwards*0.098,0.071,CUT,1.4)
