@@ -263,6 +263,19 @@ func _cabinet_detail(cam: Camera3D) -> void:
 			window.queue_free()
 			_fail(file)
 			return
+	window.size = Vector2i(896,1344)
+	lens.global_transform = cam.global_transform
+	for east: bool in [false,true]:
+		lens.set_frustum(224.0*pixel,Vector2(261 if east else -261,164)*pixel,cam.near,cam.far)
+		window.render_target_update_mode = SubViewport.UPDATE_ONCE
+		await RenderingServer.frame_post_draw
+		shot = window.get_texture().get_image()
+		var file := "banner_east.webp" if east else "banner_west.webp"
+		if shot==null or shot.get_size()!=window.size or shot.save_webp(evidence.path_join(file),false)!=OK:
+			window.queue_free()
+			_fail(file)
+			return
+	print("LIVE_BANNER_PASS west east 896x1344")
 	# Inspect the live trays and turned edge without moving the player camera.
 	window.size = Vector2i(1280,800)
 	for index: int in range(3):
