@@ -84,6 +84,7 @@ var banner_links: Dictionary = {}
 var banner_intervals: Dictionary = {}
 var trap_hits := 0
 var banner_peak := 0
+var _banner_notice_dirty := true
 var road_support_visuals := true
 var mill_water_living := true
 var burning_hay_living := true
@@ -337,6 +338,8 @@ func _setup_role_notice() -> void:
 			if actor.team == 1 and actor.visual_role == "road_banner":
 				banner_actor = actor
 				break
+		if road_card.id == "act2_guard_change" and is_instance_valid(banner_actor):
+			_guard_banner_notice(true)
 
 func _bind_medic() -> void:
 	for actor: BattleUnit in units:
@@ -500,6 +503,24 @@ func _restore_snare() -> void:
 		if is_instance_valid(role_notice) and trap_consumed and not battle_finished:
 			role_notice.text = "СИЛОК ИСЧЕРПАН"
 
+func _in_banner_range(actor: BattleUnit) -> bool:
+	return actor.position.distance_to(banner_actor.position) <= BANNER_RADIUS
+
+func _guard_banner_notice(preview: bool = false) -> void:
+	_banner_notice_dirty = preview
+	var names := PackedStringArray()
+	for actor: BattleUnit in units:
+		if actor == banner_actor or actor.team != 1 or not actor.alive:
+			continue
+		var boosted := _in_banner_range(actor) if preview else banner_intervals.has(actor)
+		if boosted:
+			names.append(actor.display_name)
+	if names.is_empty():
+		role_notice.text = "ЗНАМЯ · рядом нет союзников"
+	else:
+		var prefix := "В начале боя под знаменем" if preview else "Под знаменем"
+		role_notice.text = prefix + " · " + " и ".join(names) + " · атаки на 25% чаще"
+
 func _update_banner() -> void:
 	if not banner_actor.alive:
 		_clear_banner()
@@ -507,8 +528,9 @@ func _update_banner() -> void:
 	for actor: BattleUnit in units:
 		if actor == banner_actor or actor.team != 1 or not actor.alive:
 			continue
-		var in_range := actor.position.distance_to(banner_actor.position) <= BANNER_RADIUS
+		var in_range := _in_banner_range(actor)
 		if in_range and not banner_intervals.has(actor):
+			_banner_notice_dirty = true
 			banner_intervals[actor] = actor.attack_interval
 			actor.attack_interval *= BANNER_INTERVAL_FACTOR
 			var link := Line2D.new()
@@ -538,12 +560,17 @@ func _update_banner() -> void:
 		if not is_instance_valid(actor) or not actor.alive:
 			_restore_banner_actor(actor)
 	banner_peak = maxi(banner_peak, banner_intervals.size())
+	if road_card.id == "act2_guard_change":
+		if _banner_notice_dirty:
+			_guard_banner_notice()
+		return
 	role_notice.text = "ЗНАМЯ · усилено: %d (атаки на 25%% чаще)" % banner_intervals.size()
 
 func _restore_banner_actor(actor) -> void:
 	if banner_intervals.has(actor):
 		if is_instance_valid(actor):
 			actor.attack_interval = float(banner_intervals[actor])
+		_banner_notice_dirty = true
 		banner_intervals.erase(actor)
 	if banner_links.has(actor):
 		if is_instance_valid(banner_links[actor]):
@@ -702,6 +729,9 @@ func _on_unit_died(dead_unit: BattleUnit) -> void:
 		role_notice.hide()
 	if is_instance_valid(medic_actor) and dead_unit == medic_actor:
 		role_notice.text = "ЛЕКАРЬ ПАЛ · лечение прекращено"
+	if road_card.id == "act2_guard_change" and banner_intervals.has(dead_unit):
+		_restore_banner_actor(dead_unit)
+		_guard_banner_notice()
 	if is_instance_valid(banner_actor) and dead_unit == banner_actor:
 		_clear_banner()
 		role_notice.text = "ЗНАМЕНОСЕЦ ПАЛ · усиление снято"

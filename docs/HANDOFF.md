@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.59 · 2026-12-17** [Guard Change](qa/travel_road_v5/guard_banner.md). Next inspect Broken Signpost. Compare card and printed preview to the spear and crossbow pairing, then check spear reach and opening fire.
+
 **Travel 2.58 · 2026-12-17** [False Pass](qa/travel_road_v5/false_pass.md). Next inspect Guard Change. Verify the banner's actual beneficiaries and attack interval in both formations and cleanup after its bearer falls.
 
 **Travel 2.57 · 2026-12-17** [Signal Horn](qa/travel_road_v5/horn_aim.md). Next inspect False Pass. Compare card and print wording to the cutthroat and crossbowman, then verify interception and ranged target selection.

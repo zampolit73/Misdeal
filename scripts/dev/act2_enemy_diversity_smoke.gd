@@ -173,6 +173,30 @@ func _fight(host: Control, state: Node, id: String, formation := 0, party_count 
 		ally = _find_role(b, "road_deserter_crossbow")
 		original_interval = ally.attack_interval
 		_check(b.encounter.alternate_enemy_positions.size() == 3 and is_instance_valid(b.banner_actor), "both formations and banner exist")
+		var shield := _find_role(b, "royal_deserter_shield")
+		var old_pos := shield.position
+		var base_interval := shield.attack_interval
+		var preview: String = b.role_notice.text
+		_check(preview.contains(ally.display_name) and not preview.contains(shield.display_name) and b.banner_intervals.is_empty(), "only crossbow in opening preview, no early bonus")
+		shield.position = b.banner_actor.position - Vector2(185, 0)
+		b._update_banner()
+		b._update_banner()
+		_check(b.banner_links.size() == 2 and b.role_notice.text.contains(shield.display_name) and b.role_notice.text.contains(ally.display_name), "edge includes both named recipients")
+		var notice: Label = b.role_notice
+		_check(notice.get_theme_font("font").get_string_size(notice.text, HORIZONTAL_ALIGNMENT_LEFT, -1, notice.get_theme_font_size("font_size")).x <= 750, "two names fit banner line")
+		_check(is_equal_approx(shield.attack_interval, base_interval * 0.8), "no stacking on second update")
+		shield.position.x -= 1
+		b._update_banner()
+		_check(not b.banner_links.has(shield) and not b.role_notice.text.contains(shield.display_name) and is_equal_approx(shield.attack_interval, base_interval), "186 px restores interval and clears shield name and link")
+		var old_ally_pos := ally.position
+		ally.position = b.banner_actor.position - Vector2(220, 0)
+		b._update_banner()
+		_check(b.banner_intervals.is_empty() and b.role_notice.text.contains("нет союзников"), "no stale beneficiaries when both leave range")
+		ally.position = old_ally_pos
+		b._clear_banner()
+		shield.position = old_pos
+		b._guard_banner_notice(true)
+		_check(b.role_notice.text == preview and b.banner_links.is_empty() and is_equal_approx(ally.attack_interval, original_interval), "restore pre-combat state")
 	if id in ["act2_night_collectors", "act2_convoy_in_ditch"]:
 		_check(b.objective_actor.visual_role == "royal_deserter_shield" and int(b.road_card.fight.target) == 1, "original target preserved")
 		_check(b.objective_panel.text.contains("11.0" if id == "act2_night_collectors" else "9.0"), "original time unchanged")

@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.59 · 2026-12-17** [Guard Change](qa/travel_road_v5/guard_banner.md). Guard Change previews the opening banner recipient and names current beneficiaries in combat. Both formations tested at 30, 60 and 120 Hz.
+
 **Travel 2.58 · 2026-12-17** [False Pass](qa/travel_road_v5/false_pass.md). False Pass tracks both targets from deployment through the Knight's interception. Six live fights confirmed the transition and cleanup.
 
 **Travel 2.57 · 2026-12-17** [Signal Horn](qa/travel_road_v5/horn_aim.md). Signal Horn now shows crossbow aim alongside the intercept result. Both natural reserve outcomes matched the first shot at 30, 60 and 120 Hz.

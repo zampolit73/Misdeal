@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.59 · 2026-12-17** [Guard Change](docs/qa/travel_road_v5/guard_banner.md). Guard Change names the enemies under the banner during deployment and combat.
+
 **Travel 2.58 · 2026-12-17** [False Pass](docs/qa/travel_road_v5/false_pass.md). False Pass names both ambushers and shows their targets as the party moves.
 
 **Travel 2.57 · 2026-12-17** [Signal Horn](docs/qa/travel_road_v5/horn_aim.md). Signal Horn shows who the crossbowman is aiming at as the party redeploys.
