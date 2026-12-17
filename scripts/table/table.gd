@@ -84,6 +84,11 @@ func _ready() -> void:
 	hold_b_button.pressed.connect(_on_hold_button_pressed.bind(1))
 	hold_a_button.tooltip_text = "Один раз за акт I: отложить эту карту и выбрать другую. Она вернётся через две раздачи; если срок придётся на обязательный бой — сразу после него."
 	hold_b_button.tooltip_text = hold_a_button.tooltip_text
+	for hold: Button in [hold_a_button, hold_b_button]:
+		hold.focus_entered.connect(_preview_hold.bind(hold))
+		hold.mouse_entered.connect(_preview_hold.bind(hold))
+		hold.focus_exited.connect(_on_hold_preview_ended.bind(hold))
+		hold.mouse_exited.connect(_on_hold_preview_ended.bind(hold))
 	for button in offer_buttons:
 		button.pressed.connect(_on_offer_button_pressed.bind(button))
 		button.mouse_entered.connect(_on_offer_button_mouse_entered.bind(button))
@@ -372,7 +377,7 @@ func _refresh_table(show_memory: bool = true) -> void:
 	elif RunState.wizard_debt_active:
 		default_wizard_line = "Я помню твой долг. Следующий бой тоже будет помнить."
 	elif RunState.cards_resolved == 0:
-		default_wizard_line = FIRST_HELD_LINE if RunState.has_held_card() else FIRST_DEAL_LINE
+		default_wizard_line = _held_line(RunState.get_card(RunState.held_card_id)) if RunState.has_held_card() else FIRST_DEAL_LINE
 	elif RunState.cards_resolved == 1 and not RunState.wizard_debt_active and not RunState.has_held_card():
 		default_wizard_line = SECOND_DEAL_LINE
 	elif RunState.cards_resolved < 4:
@@ -552,6 +557,36 @@ func _refresh_hold_buttons(offers: Array[RunCardData]) -> void:
 						hold_buttons[other_index].visible = false
 				break
 
+func _held_line(card: RunCardData) -> String:
+	if card != null and card.resolution_type != "combat":
+		return "Верну через две раздачи. Обязательный бой придётся переждать."
+	return FIRST_HELD_LINE
+
+
+func _hold_warning(hold: Button) -> String:
+	if not hold.visible or hold.disabled:
+		return ""
+	var card := _get_button_card(offer_a_button if hold == hold_a_button else offer_b_button)
+	if card == null or not RunState.is_wizard_marked_card(card.card_id):
+		return ""
+	if RunState.defiance_refusal_count == 1 and not RunState.defiance_order_ready:
+		return "Сниму печать. Второй отказ даст «Неповиновение»."
+	return "Удержишь карту — сниму печать. Золота за неё не дам."
+
+
+func _preview_hold(hold: Button) -> void:
+	if not can_open_table_modal() or not _choice_save_error.is_empty():
+		return
+	var warning := _hold_warning(hold)
+	if not warning.is_empty():
+		_set_wizard_line(warning)
+
+
+func _on_hold_preview_ended(hold: Button) -> void:
+	if can_open_table_modal() and not hold.is_hovered() and not _hold_warning(hold).is_empty():
+		_restore_wizard_line()
+
+
 func _on_hold_button_pressed(offer_index: int) -> void:
 	if not can_open_table_modal():
 		return
@@ -564,6 +599,8 @@ func _on_hold_button_pressed(offer_index: int) -> void:
 	var card_button := offer_buttons[offer_index]
 	var hold_button := hold_a_button if offer_index == 0 else hold_b_button
 	var from_hold := hold_button.has_focus()
+	var marked := RunState.is_wizard_marked_card(card.card_id)
+	var had_defiance := RunState.defiance_order_ready
 
 	selection_locked = true
 	_disable_offer_buttons()
@@ -580,11 +617,13 @@ func _on_hold_button_pressed(offer_index: int) -> void:
 			card_button.grab_focus()
 		return
 
-	if RunState.cards_resolved == 0:
-		default_wizard_line = FIRST_HELD_LINE
-		_set_wizard_line(default_wizard_line)
+	if marked:
+		default_wizard_line = "Печать снята. Карту я придержу. Выбирай другую."
+		if not had_defiance and RunState.defiance_order_ready:
+			default_wizard_line = "Печать снята. Приказ «Неповиновение» готов."
 	else:
-		_set_wizard_line("«Хочешь оставить её на потом? Хорошо. Я верну её через две раздачи.»")
+		default_wizard_line = _held_line(card)
+	_set_wizard_line(default_wizard_line)
 	if table_spread_visual != null and table_spread_visual.has_method("pulse_ritual"):
 		table_spread_visual.call("pulse_ritual", "hold")
 	_setup_offer_button(card_button, card)
@@ -676,7 +715,9 @@ func _on_offer_inspect_requested(button: Button) -> void:
 	if RunState.is_wizard_marked_card(card.card_id):
 		annotation = _mark_terms()
 	if RunState.is_card_held(card.card_id):
-		annotation += "\nУДЕРЖАНО: карта вернётся через две раздачи."
+		annotation += "\nУДЕРЖАНО: вернётся через две раздачи."
+		if card.resolution_type != "combat":
+			annotation += " Обязательный бой отложит возврат на одну раздачу."
 	button.grab_focus()
 	card_lore_inspect = CARD_LORE_INSPECT_SCENE.instantiate() as Control
 	mount_table_modal(card_lore_inspect, button)
@@ -1071,6 +1112,11 @@ func _restore_wizard_line() -> void:
 	if selection_locked:
 		return
 	var focused := get_viewport().gui_get_focus_owner()
+	if focused in [hold_a_button, hold_b_button] and can_open_table_modal() and _choice_save_error.is_empty():
+		var warning := _hold_warning(focused)
+		if not warning.is_empty():
+			_set_wizard_line(warning)
+			return
 	if focused is Button and focused in offer_buttons and can_open_table_modal():
 		var card := _get_button_card(focused)
 		if card != null and RunState.is_wizard_marked_card(card.card_id):
