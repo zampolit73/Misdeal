@@ -305,6 +305,19 @@ func _cabinet_detail(cam: Camera3D) -> void:
 		_fail("banner_stitch.webp")
 		return
 	print("LIVE_STITCH_PASS 1152x896")
+	# Capture the paired capitals and their junction with the new wall.
+	window.size = Vector2i(1216,1088)
+	for east: bool in [false,true]:
+		lens.set_frustum(272.0*pixel,Vector2(309 if east else -309,201)*pixel,cam.near,cam.far)
+		window.render_target_update_mode = SubViewport.UPDATE_ONCE
+		await RenderingServer.frame_post_draw
+		shot = window.get_texture().get_image()
+		var file := "masonry_east.webp" if east else "masonry_west.webp"
+		if shot==null or shot.get_size()!=window.size or shot.save_webp(evidence.path_join(file),false)!=OK:
+			window.queue_free()
+			_fail(file)
+			return
+	print("LIVE_MASONRY_PASS west east 1216x1088")
 	# Inspect the live trays and turned edge without moving the player camera.
 	window.size = Vector2i(1280,800)
 	for index: int in range(3):

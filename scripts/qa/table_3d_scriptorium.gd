@@ -26,6 +26,7 @@ func build() -> void:
 	begin()
 	frame = ROOM
 	block(Vector3(0,3,REAR-0.26),Vector3(10.39,6.5,0.48),ASHLAR,0.68)
+	_screen_wall()
 	_paving()
 	for side: float in [-1,1]:
 		frame = ROOM
@@ -136,6 +137,118 @@ func _vault(side: float) -> void:
 	for y: float in [0.33,1.11,1.19]:
 		block(Vector3(2.36*side,y,REAR+0.055),Vector3(4.73,0.066,0.16),CUT,0.87)
 
+# Individual stones over a recessed bed. Keep a continuous backing under
+# the chipped corners, including behind the standard brackets.
+const DRESSED := 13
+const CARVED := 14
+
+func _screen_wall() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed=57149
+	var y := 1.217
+	for row: int in range(11):
+		var height := rng.randf_range(0.387,0.521)
+		var left := -4.79
+		while left<4.78:
+			var right := left+rng.randf_range(0.79,1.34)
+			if left< -4.78 and row%2==0:
+				right=left+0.57
+			if right>4.31:
+				right=4.79
+			var depth := rng.randf_range(0.039,0.088)
+			var origin := Vector3((left+right)*0.5,y+height*0.5,REAR+depth)
+			var half_size := Vector2(right-left-0.009,height-0.008)*0.5
+			var weight := rng.randf_range(0.84,1.15)
+			var ring := PackedVector3Array()
+			for corner: int in range(4):
+				var a := Vector2.RIGHT.rotated(corner*PI*0.5)
+				var b := Vector2(-a.y,a.x)
+				var tip := (a+b)*half_size
+				var cut := rng.randf_range(0.008,0.029)
+				if rng.randf()<0.13:
+					cut+=0.043
+				var edge := tip.lerp((b-a)*half_size,rng.randf_range(0.32,0.68))
+				var pit := rng.randf_range(0.001,0.016)
+				for v: Vector2 in [tip-b*cut,tip-a*cut*1.21,edge+a*0.048,edge-b*pit,edge-a*0.043]:
+					ring.append(Vector3(v.x,v.y,0.0))
+			for i: int in range(ring.size()):
+				var a := ring[i-1]
+				var b := ring[i]
+				var inset := Vector3(1.0-0.014/half_size.x,1.0-0.012/half_size.y,1)
+				var u := origin+a*inset
+				var v := origin+b*inset
+				var l := origin+a-Vector3.BACK*0.018
+				var r := origin+b-Vector3.BACK*0.018
+				face(origin,u,v,v,DRESSED,weight)
+				face(l,r,v,u,DRESSED,weight*(1.04 if (a.y+b.y)>0 else 0.68))
+				face(l-Vector3.BACK*depth,r-Vector3.BACK*depth,r,l,DRESSED,weight*0.52)
+			left=right
+		y+=height
+
+# A continuous section through each moulding. Recessed fillets separate
+# the rolls. Only the front half needs relief carving.
+func _mould(at: Vector3,r: float,layers: Array[Vector3],segments: int) -> void:
+	for i: int in range(segments):
+		var a := Vector3.BACK.rotated(Vector3.UP,TAU*i/segments)
+		var b := Vector3.BACK.rotated(Vector3.UP,TAU*(i+1)/segments)
+		for j: int in range(1,layers.size()):
+			var lo := layers[j-1]
+			var hi := layers[j]
+			var foot := at+Vector3.UP*lo.x
+			var head := at+Vector3.UP*hi.x
+			face(foot+a*r*lo.y,foot+b*r*lo.y,head+b*r*hi.y,head+a*r*hi.y,CARVED,hi.z)
+
+func _cluster(p: Vector3,h: float,r: float,main: bool) -> void:
+	var neck := h-(0.429 if main else 0.317)
+	var rings := [1.308,1.891,2.538,neck] if main else [1.308,2.046,2.801,neck]
+	var count := 32 if main else 20
+	shaft(p,r*1.31,r*1.19,1.216,CARVED,0.85,16)
+	_mould(p,r,[Vector3(1.19,1.25,1),Vector3(1.216,1.37,0.72),
+		Vector3(1.26,1.37,1.15),Vector3(1.292,1.12,1.42),Vector3(1.31,1.12,0.58)],16)
+	for k: int in range(3):
+		var low: float = rings[k]
+		var high: float = rings[k+1]
+		var tone := 1.10+0.091*sin(p.x*3.77+k*2.33)
+		var a := 1.058-k*0.016
+		_mould(p,r,[Vector3(low,0.962,1),Vector3(low+0.016,a,0.67),
+			Vector3(high-0.024,a-0.016,tone),Vector3(high-0.006,0.96,1.35),
+			Vector3(high,0.962,0.40)],count)
+	if main:
+		# Nook shafts stop at the neck instead of piercing the foliage.
+		for j: int in range(-1,2):
+			var outwards := Vector3.BACK.rotated(Vector3.UP,j*0.96)
+			var foot := p+outwards*r*0.932
+			_mould(foot,0.055,[Vector3(1.26,1.30,1),Vector3(1.303,1.52,0.88),
+				Vector3(1.347,1.04,1.44),Vector3(neck-0.056,0.87,1.29),
+				Vector3(neck-0.028,1.36,0.67),Vector3(neck,1.40,1.42)],10)
+	_crown(p+Vector3.UP*neck,r,h-neck,main)
+
+func _crown(at: Vector3,r: float,h: float,main: bool) -> void:
+	_mould(at,r,[Vector3(-0.008,1.08,1),Vector3(0.013,1.32,0.57),
+		Vector3(0.046,1.36,1.31),Vector3(0.069,1.14,1.5),Vector3(0.08,1.09,0.53),
+		Vector3(h*0.62,1.18,0.69),Vector3(h-0.079,1.49,0.79),
+		Vector3(h-0.058,1.58,0.50),Vector3(h-0.035,1.69,1.37),
+		Vector3(h,1.69,1.12),Vector3(h+0.025,1.44,1.53)],20)
+	shaft(at+Vector3.UP*h,1.44*r,1.44*r,0.029,CARVED,0.88,20)
+	for j: int in range(-3,4):
+		var axis := Vector3.BACK.rotated(Vector3.UP,j*0.49)
+		var root := at+Vector3.UP*0.063+axis*r*1.086
+		_acanthus(root,Vector3.UP*(h-0.112),axis*r*0.56,r*0.337,CARVED,1.44)
+	if not main: return
+	for j: int in range(-2,2):
+		var axis := Vector3.BACK.rotated(Vector3.UP,(j+0.5)*0.49)
+		var root := at+axis*r*1.10+Vector3.UP*0.066
+		_acanthus(root,Vector3.UP*0.167,axis*r*0.46,r*0.259,CARVED,1.38)
+		# Return the tip of each carved leaf as a small hooked volute.
+		var prev := root+axis*0.061+Vector3.UP*0.114
+		for i: int in range(1,10):
+			var t := i/9.0
+			var angle := t*PI*1.72
+			var radius := lerpf(0.062,0.012,t)
+			var end := root+Vector3.UP*(0.176-cos(angle)*radius)+axis*(0.061+sin(angle)*radius)
+			rod(prev,end,0.021-0.009*t,CARVED,1.29+0.23*cos(angle))
+			prev=end
+
 func _column(x: float,z: float,h: float,r: float) -> void:
 	var p := Vector3(x,0,z)
 	shaft(p,r*1.08,r,h,CUT,1.0,20)
@@ -173,7 +286,19 @@ func _arch(x: float,z: float,h: float,w: float,rise: float,r: float,kind: int) -
 				var a: Vector3 = profile[j-1]
 				var b: Vector3 = profile[j]
 				var t0 := u+0.0031 if i%2==0 else u
-				if t0>u:
+				if kind==CARVED:
+					# One radial bed per two arc segments. Recess both
+					# faces at the joint so the recess survives grazing light.
+					var depth := Vector3.FORWARD*0.015
+					if i%2==0:
+						t0=u+0.006
+						face(path.call(a,u)+depth,path.call(a,t0),path.call(b,t0),path.call(b,u)+depth,kind,0.52)
+					else:
+						var seam := v-0.006
+						face(path.call(a,seam),path.call(a,v)+depth,path.call(b,v)+depth,path.call(b,seam),kind,0.74)
+						face(path.call(a,t0),path.call(a,seam),path.call(b,seam),path.call(b,t0),kind,tone*b.z)
+						continue
+				elif t0>u:
 					face(path.call(a,u),path.call(a,t0),path.call(b,t0),path.call(b,u),kind,0.41)
 				face(path.call(a,t0),path.call(a,v),path.call(b,v),path.call(b,t0),kind,tone*b.z)
 			var top_a := _curve(x,h,s*w,rise,u,z-0.22)
@@ -191,13 +316,12 @@ func _arch(x: float,z: float,h: float,w: float,rise: float,r: float,kind: int) -
 func _bay(s: float) -> void:
 	var x := BAY*s
 	for side: float in [-1,1]:
-		_column(x+side*1.22,REAR+0.06,3.55,0.214)
-		_respond(Vector3(x+side*1.22,0,REAR+0.06))
-		_column(x+side*1.52,REAR+0.18,3.85,0.124)
-	_arch(x,REAR+0.10,3.55,1.022,0.80,0.555,CUT)
+		_cluster(Vector3(x+side*1.22,0,REAR+0.06),3.55,0.214,true)
+		_cluster(Vector3(x+side*1.52,0,REAR+0.18),3.85,0.124,false)
+	_arch(x,REAR+0.10,3.55,1.022,0.80,0.555,CARVED)
 	_boss_stone(Vector3(x,4.60,REAR+0.366),0.57)
 	# A second ring recessed into the reveal, tying the view to the wall thickness.
-	_arch(x,REAR-0.155,3.49,0.962,0.738,0.217,CUT)
+	_arch(x,REAR-0.155,3.49,0.962,0.738,0.217,CARVED)
 	for edge: float in [-1,1]:
 		_column(x+edge*1.027,REAR-0.126,3.49,0.097)
 	_cusps(Vector3(x,3.421,REAR-0.13))
@@ -228,24 +352,24 @@ func _lantern(p: Vector3) -> void:
 # The sun cross sits on a broad central panel. Most of the gathered
 # cloth lies under the four tabs. Both hems use the same UV wind field.
 func _pennant(s: float) -> void:
-	var center := Vector3(4.012*s,3.775,REAR+0.344)
-	rod(center-Vector3.RIGHT*0.604,center+Vector3.RIGHT*0.604,0.033,BRASS,0.89)
+	var center := Vector3(4.012*s,3.775,REAR+0.446)
+	rod(center-Vector3.RIGHT*0.562,center+Vector3.RIGHT*0.562,0.033,BRASS,0.89)
 	for side: float in [-1,1]:
 		var along := Vector3.RIGHT*side
-		var mount := center+along*0.527
-		rod(mount,mount-Vector3.BACK*0.395,0.035,BRASS,0.58)
-		rod(mount-Vector3.BACK*0.315-Vector3.UP*0.169,mount,0.022,BRASS,0.68)
-		block(mount+Vector3(0,-0.065,-0.328),Vector3(0.124,0.296,0.084),BRASS,0.50)
-		for z: float in [0.493,0.555]:
+		var mount := center+along*0.484
+		rod(mount,mount-Vector3.BACK*0.479,0.035,BRASS,0.58)
+		rod(mount-Vector3.BACK*0.374-Vector3.UP*0.169,mount,0.022,BRASS,0.68)
+		block(mount+Vector3(0,-0.065,-0.379),Vector3(0.124,0.296,0.084),BRASS,0.50)
+		for z: float in [0.484,0.524]:
 			rod(center+along*z,center+along*(z+0.034),0.055,BRASS,1.38)
 		# Forged lozenge terminal with a ridge facing the camera.
-		var joint := center+along*0.631
+		var joint := center+along*0.591
 		for edge: float in [-1,1]:
 			var point := joint+Vector3.UP*edge*0.068
 			for front: float in [-1,1]:
 				var crest := joint+Vector3.BACK*front*0.051
-				face(joint-along*0.065,point,crest,crest,BRASS,1.0+0.33*edge)
-				face(crest,point,joint+along*0.099,joint+along*0.099,BRASS,1.05+0.34*edge)
+				face(joint-along*0.046,point,crest,crest,BRASS,1.0+0.33*edge)
+				face(crest,point,joint+along*0.068,joint+along*0.068,BRASS,1.05+0.34*edge)
 		for dist: float in [0.193,0.413]:
 			_strap(center+along*dist)
 	# A shallow plait hangs from the studs, clear of the moving fabric.
@@ -478,7 +602,7 @@ void vertex(){
 				float fast=sin(3.43*hours-7.9*band+side*1.51+1.14*u);
 				float bend=force_scale*flex*((j==0?0.071:0.014)
 					+(0.078+0.049*band)*slow+(0.032+0.046*band)*fast);
-				vec2 pivot=vec2(3.47-hinge,-5.59+0.03*hinge);
+				vec2 pivot=vec2(3.47-hinge,-5.488+0.03*hinge);
 				vec2 delta_yz=yz-pivot;
 				yz=pivot+cos(bend)*delta_yz+sin(bend)*vec2(delta_yz.y,-delta_yz.x);
 			}
@@ -495,7 +619,8 @@ void vertex(){
 	n=NORMAL;
 }
 void fragment(){
-	float mat=UV2.x;
+	bool carved=UV2.x>12.5;
+	float mat=carved?2.0:UV2.x;
 	float value=UV2.y;
 	vec3 q=vec3(abs(p.x),p.yz);
 	float t=hours;
@@ -734,6 +859,38 @@ void fragment(){
 		}else{
 			stone_color*=0.95+0.09*wash+broken*0.49;
 		}
+		if(carved){
+			// Joints belong to the blocks and drums, never to a projected grid.
+			bevel=1.0;
+			rim=0.0;
+			float deposit=grain(st*vec2(2.31,13.5)+0.85*mineral+0.22*shale);
+			float cuts=grain(st*vec2(52.0,15.0)+vec2(2.5*st.y,2.3*chip));
+			float surface=0.76+0.25*mineral+0.18*deposit+0.12*(cuts-0.5)*detail;
+			age=surface*(1.0-0.24*nick)*(0.95+0.10*shale);
+			if(UV2.x<13.5){
+				float joint=1.0-smoothstep(-5.965,-5.922,p.z);
+				float lateral=exp(-1.54*abs(q.x-4.61));
+				float runoff=smoothstep(0.53,0.89,grain(st*vec2(13.2,1.42)+0.2*shale));
+				stone_color*=vec3(1.14,1.09,1.03)*(1.0-0.31*joint-0.17*runoff);
+				float bedding=grain(st*vec2(6.3,31.7)+1.15*deposit);
+				float pits=grain(st*72.0+3.8*chip);
+				float tooth=mix(0.5,pits,detail);
+				age*=0.66+0.32*bedding+0.25*tooth+0.11*detail*(fine-0.5);
+				stone_color+=blue*(0.035+0.17*lateral)*mix(0.34,1.0,feather);
+				stone_color*=0.63+0.24*lateral;
+				stone_color*=1.0-0.44*exp(-8.1*abs(q.x-4.57));
+			}else{
+				float grazed=max(0.0,dot(normal,normalize(vec3(-side*sign(bay),0.32,0.21))));
+				float throat=exp(-15.0*abs(p.y-3.17))+exp(-18.0*abs(p.y-3.59));
+				float neck=smoothstep(3.02,3.33,p.y)*(1.0-smoothstep(3.84,4.54,p.y));
+				age*=0.88+0.14*deposit+0.12*chip+0.15*(fine-0.5)*detail;
+				float candle=exp(-1.93*max(p.y-1.2,0.0))*step(q.x,5.4);
+				stone_color*=1.02-0.36*throat;
+				stone_color+=blue*(0.049+0.39*grazed)*(0.66+0.43*neck);
+				stone_color+=vec3(0.225,0.084,0.029)*candle*flicker*(0.27+grazed);
+				stone_color+=vec3(0.046,0.039,0.034)*neck*(0.61+0.43*normal.y);
+			}
+		}
 		col=value*stone_color*age*(0.35+0.65*bevel);
 		col+=vec3(0.066,0.057,0.052)*rim*(0.26+0.56*upper)*age;
 	}else if(mat<7.5){
@@ -815,7 +972,7 @@ void fragment(){
 			// sill separate inward folds from edges lifted by the wind.
 			float facing_sky=max(0.0,dot(cloth_axis,normalize(vec3(0.88*side,0.48,0.18))));
 			float facing_lamp=max(0.0,dot(cloth_axis,normalize(vec3(0.66*side,-0.62,0.32))));
-			float fold_shade=smoothstep(-0.058,0.043,p.z+5.608-0.053*UV.y*UV.y);
+			float fold_shade=smoothstep(-0.058,0.043,p.z+5.506-0.053*UV.y*UV.y);
 			float facet=clamp(0.50+0.37*cloth_axis.z+0.46*slope+0.14*fold_shade,0.24,1.32);
 			float velvet=pow(1.0-abs(cloth_axis.z),1.7);
 			float glint=pow(max(0.0,dot(cloth_axis,normalize(vec3(0.46*sign(value),0.19,0.87)))),9.0);
