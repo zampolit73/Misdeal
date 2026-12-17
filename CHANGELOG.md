@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.63 · ff5628d (2026-12-17)** Tapered 41 opaque beard locks on the QA wizard. The cheek and lip borders now break into finer points.
+
 **Table 3D V0.62 · 7195af0 (2026-12-17)** Added tapered moustache and cheek strands to the QA dealer. The raised corner carries the moustache through the discard.
 
 **Table 3D V0.61 · b2eb48d / 47885e1 (2026-12-17)** Added 144 tapered chin strands to the QA wizard and reshaped the lip rolls. The mouth tightens before one corner rises during the discard. Added a fixed-angle expression check for both choices.

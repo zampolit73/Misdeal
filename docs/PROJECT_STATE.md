@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.63 · ff5628d (2026-12-17)** The [3D dealer](qa/TABLE_3D_PROTOTYPE.md) reshapes 164 cross-sections once during mount. Existing GLB, hair strips, poses and default 2D campaign unchanged. Windows, preview and live tests passed.
+
 **Table 3D V0.62 · 7195af0 (2026-12-17)** The [3D dealer](qa/TABLE_3D_PROTOTYPE.md) uses 192 Head whiskers and 369 Beard root strips in the existing ChinBundles mesh. Both gestures passed 62 samples. Campaign rules and the default table are unchanged.
 
 **Table 3D V0.61 · b2eb48d / 47885e1 (2026-12-17)** The [3D dealer](qa/TABLE_3D_PROTOTYPE.md) has a new skinned chin layer and a two-sided mouth pose. The existing gesture clock drives the press, unilateral pull and release. The QA portrait uses the previous GLB and atlas. No changes to card resolution or the default 2D campaign.
