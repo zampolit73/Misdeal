@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.62 · 2026-12-17** [Mill Channel](qa/travel_road_v5/mill_channel_targets.md). Next inspect Flour on Boots. Compare the two lanes at the mill gates with the shield and crossbow placement, including split opening targets.
+
 **Travel 2.61 · 2026-12-17** [Sack under Canvas](qa/travel_road_v5/sack_targets.md). Next inspect Mill Channel. Compare the shield and crossbow placement with the printed preview, opening shot and retreat near the platform edge.
 
 **Travel 2.60 · 2026-12-17** [Broken Signpost](qa/travel_road_v5/broken_signpost.md). Next inspect Sack under Canvas. Check the card and print wording against the cleaver and shield pairing, then trace the heavy strike and its actual target.

@@ -73,7 +73,7 @@ var snared_factor := 1.0
 var snare_left := 0.0
 var banner_actor: BattleUnit
 var medic_actor: BattleUnit
-const PAIRED_ENCOUNTERS := ["act2_false_pass", "act2_broken_signpost", "act2_sack_under_canvas"]
+const PAIRED_ENCOUNTERS := ["act2_false_pass", "act2_broken_signpost", "act2_sack_under_canvas", "act2_mill_channel"]
 var paired_melee: BattleUnit
 var paired_partner: BattleUnit
 var _shown_blade_target: BattleUnit
@@ -282,7 +282,7 @@ func _ready() -> void:
 
 func _setup_role_notice() -> void:
 	var paths := encounter.enemy_unit_paths
-	if road_card.id != RUN.BOSS_ID and TRAPPER not in paths and CLEAVER not in paths and BANNER not in paths and SPEARMAN not in paths and CUTTHROAT not in paths and MEDIC not in paths and FIREPOT not in encounter.second_wave_unit_paths and MEDIC not in encounter.second_wave_unit_paths:
+	if road_card.id not in PAIRED_ENCOUNTERS and road_card.id != RUN.BOSS_ID and TRAPPER not in paths and CLEAVER not in paths and BANNER not in paths and SPEARMAN not in paths and CUTTHROAT not in paths and MEDIC not in paths and FIREPOT not in encounter.second_wave_unit_paths and MEDIC not in encounter.second_wave_unit_paths:
 		return
 	role_notice = Label.new()
 	role_notice.position = Vector2(25, 156 if road_card.fight.has("target") else 130)
@@ -315,10 +315,10 @@ func _setup_role_notice() -> void:
 			if actor.team == 0:
 				has_knight = has_knight or actor.visual_role == "knight"
 				has_ranged = has_ranged or actor.visual_role in ["ranger", "mage"]
-			elif actor.visual_role in ["road_cutthroat", "road_spearman", "road_cleaver"]:
-				paired_melee = actor
-			elif actor.visual_role in ["road_deserter_crossbow", "royal_deserter_shield"]:
+			elif actor.visual_role == "road_deserter_crossbow" or (actor.visual_role == "royal_deserter_shield" and CLEAVER in paths):
 				paired_partner = actor
+			else:
+				paired_melee = actor
 		if road_card.id == "act2_false_pass" and has_knight and has_ranged:
 			encounter.planning_hint = "Выдвиньте Рыцаря навстречу головорезу."
 			encounter.planning_hint_detail = "Когда Рыцарь подойдёт вплотную, головорез переключится на него."

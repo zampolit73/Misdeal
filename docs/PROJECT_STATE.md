@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.62 · 2026-12-17** [Mill Channel](qa/travel_road_v5/mill_channel_targets.md). Mill Channel previews both enemies. The crossbowman's first shot matched the displayed target in nine fights. Retreat stopped within one step of the platform edge.
+
 **Travel 2.61 · 2026-12-17** [Sack under Canvas](qa/travel_road_v5/sack_targets.md). Sack under Canvas previews the cleaver and shield bearer. All seven observed cleaver hits in nine initial fights affected the displayed target only.
 
 **Travel 2.60 · 2026-12-17** [Broken Signpost](qa/travel_road_v5/broken_signpost.md). Broken Signpost shows both attackers’ targets. All nine opening crossbow attacks matched the deployment preview.
