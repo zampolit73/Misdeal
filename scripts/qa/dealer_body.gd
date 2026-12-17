@@ -420,6 +420,18 @@ void vertex(){
 	float squeeze=(0.005*side+0.006*muscle.w)*lower;
 	// Bend the free ends only. Both the opaque locks and the fine
 	// filaments use the same bind coordinates and deformation.
+	// Tuck the inner moustache guides under the nose. Keep the
+	// centre of the upper lip free, including during compression.
+	float part=hair_weight*front*(1.0-smoothstep(0.008,0.072,ax))
+		*smoothstep(1.759,1.825,y)*(1.0-smoothstep(1.868,1.924,y));
+	VERTEX.z-=0.037*part;
+	VERTEX.y-=0.018*part;
+	// Turn the lower edge down around each corner. Reduce the skirt
+	// during a grin so the lift is still readable from the play camera.
+	float skirt=hair_weight*front*smoothstep(0.066,0.115,ax)*(1.0-smoothstep(0.14,0.19,ax))
+		*smoothstep(1.682,1.729,y)*(1.0-smoothstep(1.748,1.797,y));
+	VERTEX.y-=0.016*skirt*(1.0-0.28*grin);
+	VERTEX.z+=0.008*skirt;
 	float sweep=smoothstep(0.08,0.15,ax)*(1.0-smoothstep(0.19,0.24,ax))
 		*smoothstep(1.54,1.66,y)*(1.0-smoothstep(1.78,1.83,y));
 	VERTEX.y+=hair_weight*sweep*(0.012*grin-0.003*mouth.z);
@@ -497,10 +509,14 @@ func _sweep_whiskers(brush: SurfaceTool, rng: RandomNumberGenerator, first: int)
 			var finish := rng.randf_range(0.89,1.065)
 			for station: int in range(15):
 				var f := station/14.0
-				var t := lerpf(0.18,finish,f)
+				# Start some fibres closer to the parting and let the
+				# lowest guides fan across the recess beside the lip.
+				var t := lerpf(0.085+0.07*sin(phase),finish,f)
 				var x := 0.002+0.186*pow(t,0.76)+0.019*u*t+0.007*sin(3*u+6*t)
 				var y := 1.841-0.074*u-0.032*t-0.151*pow(t,2.8)+0.009*cos(7*t+2*u)
 				y += 0.005*side+0.006*sin(5*guide+5*t)+0.005*sin(phase+7*t)
+				var fringe := smoothstep(0.67,1.0,u)*smoothstep(0.28,0.56,t)*(1.0-smoothstep(0.70,0.94,t))
+				y -= fringe*(0.022+0.010*sin(phase))
 				var z := 0.827+0.037*sin(t*PI)-0.051*t+0.014*u+0.009*cos(guide*3)+0.044*pow(t,4)
 				z += depth+0.004*sin(phase+9*t)
 				var radius := width*smoothstep(-0.05,0.19,f)*(1.0-0.97*f*f)
@@ -703,9 +719,14 @@ void fragment(){
 	SPECULAR+=0.106*flesh*shine_zone*veil;
 	// Keep the back of the cheek and mouth seam inside the hood shadow.
 	float corner=smoothstep(0.064,0.097,abs(x))*exp(-pow(abs(y-1.733)*24.0,2.0));
-	float falloff=(1.0-0.88*corner)*(1.0-0.91*smoothstep(0.238,0.315,abs(x)));
+	// Restrict the deep occlusion to the seam. The adjacent skin
+	// receives a small amount of reflected light from the table.
+	float recess=feature(vec2((ax-0.116)*24.0,(y-1.715)*31.0));
+	float seam=1.0-smoothstep(0.003,0.015,abs(y-1.735+0.013*pow(ax/0.119,2.0)));
+	float falloff=(1.0-corner*(0.88-0.55*recess*(1.0-seam)))*(1.0-0.91*smoothstep(0.238,0.315,abs(x)));
 	ALBEDO*=mix(falloff,1.0,locks);
 	EMISSION*=mix(falloff,1.0,locks);
+	EMISSION+=vec3(0.018,0.009,0.006)*recess*(1.0-seam)*flesh*hood;
 	// Preserve the mesh seam and carry the warm reflected light along
 	// the lower roll. Keep both ends inside the moustache shadow.
 	if(vermilion>0.5 || flesh>0.5){
