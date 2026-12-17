@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.34 · 2026-12-17** [Bone Warden and Last Deal](docs/qa/travel_road_v5/warden_retry.md). Prevent a repeated Enter from paying for the Last Deal after retrying a save or failing to record payment.
+
 **Travel 2.33 · 2026-12-17** [Final camp and XIII](docs/qa/travel_road_v5/final_rite.md). Show who pays for the Dark Rite, how much HP will remain and the minimum needed when blocked. Name the acquired relic on return to the table.
 
 **Travel 2.32 · 2026-12-17** [Merchant services](docs/qa/travel_road_v5/merchant_services.md). Show all healed heroes and their actual HP gains at the merchant. Clear previous purchase details when a later save fails.

@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.34 · 2026-12-17** [Bone Warden and Last Deal](qa/travel_road_v5/warden_retry.md). Last Deal retries restore review focus or leave both options unselected. Verified rematch, refusal and the v3 to v4 victory transfer. GUT 75/75, Act II save smoke 373/373.
+
 **Travel 2.33 · 2026-12-17** [Final camp and XIII](qa/travel_road_v5/final_rite.md). Both camp screens show fractional HP and the Dark Rite payer, cost and projected remainder. An isolated XII replay retained one relic and the single XIII boss offer through Continue.
 
 **Travel 2.32 · 2026-12-17** [Merchant services](qa/travel_road_v5/merchant_services.md). The merchant now reports actual healing for every treated hero. Two four-process paths verified the VIII purchases and return to IX. Isolated battle effects removed the relic test warning.

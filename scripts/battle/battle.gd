@@ -1878,6 +1878,18 @@ func _show_final_defeat() -> void:
 	continue_button.visible = false
 	_set_status("Эта версия партии закончилась.")
 
+func _restore_last_deal_focus() -> void:
+	# A repeated confirmation after a save error must never pay for the deal.
+	if is_instance_valid(combat_plan_controller):
+		var review: Button = combat_plan_controller.review_button
+		if is_instance_valid(review) and review.is_visible_in_tree() and not review.disabled:
+			review.grab_focus()
+			return
+	for choice in [last_deal_accept_button, last_deal_refuse_button]:
+		if choice.has_focus():
+			choice.release_focus()
+
+
 func _on_last_deal_accept_pressed() -> void:
 	if _result_save_pending or _result_navigation_started:
 		return
@@ -1891,6 +1903,7 @@ func _on_last_deal_accept_pressed() -> void:
 		last_deal_refuse_button.disabled = false
 		_set_status(RUN_SAVE.instance().error_message)
 		RESULT_VISUAL.show_save_error($ResultOverlay, status_label.text)
+		_restore_last_deal_focus()
 		return
 	_result_navigation_started = true
 	SCENE_ROUTER.reload_current(self)
@@ -1940,7 +1953,9 @@ func _retry_result_checkpoint(scene_path: String, after_save: Callable = Callabl
 		else:
 			for button in actions:
 				button.disabled = false
-			if not actions.is_empty():
+			if actions.has(last_deal_accept_button):
+				_restore_last_deal_focus()
+			elif not actions.is_empty():
 				actions[0].grab_focus())
 	dialog.present_save_retry(func() -> bool: return RUN_SAVE.instance().write_slot(RunState, scene_path))
 

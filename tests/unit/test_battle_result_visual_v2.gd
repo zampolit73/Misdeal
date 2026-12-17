@@ -265,3 +265,56 @@ func test_q02_final_defeat_must_persist_before_run_end() -> void:
 	assert_false(battle.last_deal_refuse_button.disabled)
 	assert_true(SAVE.instance().read_slot(RunState).finished)
 	assert_eq(SAVE.instance().read_slot(RunState).state, result)
+
+func test_warden_retry_returns_to_review_without_accepting_last_deal() -> void:
+	RunState.cards_resolved = 12
+	RunState.active_card_id = RunState.BOSS_CARD_ID
+	RunState.select_encounter(RunState.get_active_card().target_path)
+	assert_true(RunState.add_artifact("blind_quiver"))
+	var battle := _battle()
+	battle.warden_intro.skip()
+	await get_tree().process_frame
+	var original := _fault_checkpoint()
+	battle._finish_battle(false)
+	var retry := _retry_button(battle)
+	assert_not_null(retry)
+	if retry == null: return
+	retry.pressed.emit()
+	assert_true(FileAccess.get_file_as_bytes(_fault_path) == original)
+	assert_eq(DirAccess.remove_absolute(_fault_path + ".tmp"), OK)
+	retry.pressed.emit()
+	await get_tree().process_frame
+	assert_true(battle.combat_plan_controller.review_button.has_focus(), "Retry must not preselect a payment")
+	var offer: Dictionary = SAVE.instance().read_slot(RunState)
+	assert_eq(offer.scene, SAVE.BATTLE)
+	assert_eq(offer.state.last_deal_offer_artifact_id, "blind_quiver")
+	assert_true(offer.state.last_deal_pending)
+	assert_eq(DirAccess.make_dir_absolute(_fault_path + ".tmp"), OK)
+	battle.last_deal_accept_button.grab_focus()
+	battle.last_deal_accept_button.pressed.emit()
+	assert_eq(SAVE.instance().read_slot(RunState), offer)
+	assert_eq(SAVE.instance().snapshot(RunState).state, offer.state)
+	assert_true(battle.combat_plan_controller.review_button.has_focus(), "Failed payment must restore safe focus")
+	assert_eq(DirAccess.remove_absolute(_fault_path + ".tmp"), OK)
+	assert_true(RunState.accept_last_deal())
+	assert_false(RunState.accept_last_deal())
+	var paid: Dictionary = SAVE.instance().read_slot(RunState)
+	assert_true(paid.state.last_deal_used)
+	assert_false(paid.state.last_deal_pending)
+	assert_true(paid.state.artifact_ids.is_empty())
+	assert_eq(paid.state.active_card_id, RunState.BOSS_CARD_ID)
+	assert_eq(SAVE.instance().read_slot(RunState, _fault_path + ".bak"), offer)
+
+func test_classic_last_deal_retry_leaves_both_choices_unselected() -> void:
+	var battle := _battle()
+	battle.combat_plan_controller.return_to_hub()
+	_fault_checkpoint()
+	battle._finish_battle(false)
+	assert_eq(DirAccess.remove_absolute(_fault_path + ".tmp"), OK)
+	_retry_button(battle).pressed.emit()
+	await get_tree().process_frame
+	assert_false(battle.last_deal_accept_button.has_focus())
+	assert_false(battle.last_deal_refuse_button.has_focus())
+	assert_false(battle.last_deal_accept_button.disabled)
+	assert_false(battle.last_deal_refuse_button.disabled)
+	assert_true(RunState.last_deal_pending)
