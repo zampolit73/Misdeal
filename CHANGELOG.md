@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.59 · 38f2daf (2026-12-17)** Reshaped the two interactive books in the QA hall. Refit their clasps, metalwork and shelf supports, brightened the page edges, added silk markers and rebuilt the binding contact map. Added fore-edge views to the visual checks.
+
 **Table 3D V0.58 · 5865abf (2026-12-17)** Added chipped edges and light-catching pores to the stone blocks, shafts and arch mouldings. Near-contact shade now follows the carved leaves, drum joints and gaps between stones.
 
 **Table 3D V0.57 · 200806c (2026-12-17)** Rebuilt the wall behind the standards from 101 bevelled stones. Added jointed window shafts, curled leaves and recessed arch joints. The colour of the carving follows moonlight, lanterns and the distant fires.

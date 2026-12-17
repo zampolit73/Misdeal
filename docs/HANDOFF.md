@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.59 · 38f2daf (2026-12-17)** On `qa/table-3d-prototype`, F6 `scenes/qa/table_3d_run.tscn`. Check the top red Squad book and lower blue Archive book at the left shelf. Hover each, then open and close it. Compare the neutral, oblique and fore-edge views in the [QA evidence](qa/TABLE_3D_PROTOTYPE.md). Rebuild the folio field if the fittings move. Windows GPU review remains open.
+
 **Table 3D V0.58 · 5865abf (2026-12-17)** On `qa/table-3d-prototype` run F6 `scenes/qa/table_3d_run.tscn`. Compare the window capitals and chipped courses in `masonry_west.webp` and `masonry_east.webp`. If changing the wall geometry or the seat projection, update and rerun the [contact bake](qa/TABLE_3D_PROTOTYPE.md). Inspect small-size grain and frame time on a Windows GPU.
 
 **Table 3D V0.57 · 200806c (2026-12-17)** Stay on `qa/table-3d-prototype`. F6 `scenes/qa/table_3d_run.tscn`. Compare the two inner window piers from the seat on I and XIII. Inspect `masonry_west.webp` and `masonry_east.webp` in the [native evidence](qa/TABLE_3D_PROTOTYPE.md). Check the spacing at the banner finials, visibility of the capitals at 960×540 and Windows GPU frame time. Keep the dealer and the two offers visually dominant.
