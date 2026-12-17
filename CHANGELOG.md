@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.61 · 2026-12-17** [Sack under Canvas](docs/qa/travel_road_v5/sack_targets.md). Sack under Canvas now identifies the ambushers, explains the cleaver's single-target attack and tracks both enemies' targets.
+
 **Travel 2.60 · 2026-12-17** [Broken Signpost](docs/qa/travel_road_v5/broken_signpost.md). Broken Signpost identifies the spearman and crossbowman on the card and shows their targets during deployment and combat.
 
 **Travel 2.59 · 2026-12-17** [Guard Change](docs/qa/travel_road_v5/guard_banner.md). Guard Change names the enemies under the banner during deployment and combat.

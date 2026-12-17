@@ -355,6 +355,9 @@ func _verify_approved_arenas(host: Control) -> void:
 		await process_frame
 		var description: Label = host.screen.get_node("ActiveCard/BattleDescription")
 		_check(description.size.x <= 466 and description.size.y <= 139 and description.get_line_count() * description.get_line_height() <= 139, "battle description fits left column " + card.id)
+		if card.id == "act2_sack_under_canvas":
+			for copy: String in [host.PRINTED_PREVIEWS.for_card(card), description.text]:
+				_check(copy.to_lower().contains("рубака") and copy.to_lower().contains("щитоносец"), "Sack identifies both ambushers")
 		if card.id == "act2_broken_signpost":
 			for copy: String in [host.PRINTED_PREVIEWS.for_card(card), description.text]:
 				_check(copy.to_lower().contains("копейщик") and copy.to_lower().contains("арбалетчик"), "Broken Signpost names both attackers")
@@ -413,6 +416,14 @@ func _verify_approved_arenas(host: Control) -> void:
 			for hint: Label in [b.combat_plan_controller.ui.field_hint, b.combat_plan_controller.ui.board_hint]:
 				_check(hint.text.contains("«Поддержка»") and hint.get_theme_font("font").get_string_size(hint.text, HORIZONTAL_ALIGNMENT_LEFT, -1, hint.get_theme_font_size("font_size")).x <= hint.size.x, "Knocks advice fits deployment views")
 		elif card.id == "act2_sack_under_canvas":
+			for lead in 3:
+				for i in 3:
+					b.units[i].position = Vector2(440 - 100 * ((i - lead + 3) % 3), 370)
+				b._process_role_effects(0.0)
+				var front_name: String = b.units[lead].display_name
+				_check(b.role_notice.visible and b.role_notice.text == "РУБАКА → " + front_name + "    ЩИТОНОСЕЦ → " + front_name, "Sack tracks both opening targets")
+			for hint: Label in [b.combat_plan_controller.ui.field_hint, b.combat_plan_controller.ui.board_hint]:
+				_check(hint.text.contains("одной цели") and hint.get_theme_font("font").get_string_size(hint.text, HORIZONTAL_ALIGNMENT_LEFT, -1, hint.get_theme_font_size("font_size")).x <= hint.size.x, "Sack advice fits both views")
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CLEAVER, deck.SHIELD]) and b.role_notice.text.contains("РУБАКА"), "ordinary deck cleaver and warning")
 		elif card.id == "act2_snare_on_trail":
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.TRAPPER, deck.SHIELD]) and is_instance_valid(b.trap_marker) and b.trap_marker.visible and b.role_notice.text.contains("СИЛОК"), "ordinary deck trapper visible before battle")

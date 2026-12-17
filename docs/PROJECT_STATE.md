@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.61 · 2026-12-17** [Sack under Canvas](qa/travel_road_v5/sack_targets.md). Sack under Canvas previews the cleaver and shield bearer. All seven observed cleaver hits in nine initial fights affected the displayed target only.
+
 **Travel 2.60 · 2026-12-17** [Broken Signpost](qa/travel_road_v5/broken_signpost.md). Broken Signpost shows both attackers’ targets. All nine opening crossbow attacks matched the deployment preview.
 
 **Travel 2.59 · 2026-12-17** [Guard Change](qa/travel_road_v5/guard_banner.md). Guard Change previews the opening banner recipient and names current beneficiaries in combat. Both formations tested at 30, 60 and 120 Hz.
