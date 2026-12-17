@@ -73,8 +73,8 @@ var snared_factor := 1.0
 var snare_left := 0.0
 var banner_actor: BattleUnit
 var medic_actor: BattleUnit
-var pass_cutthroat: BattleUnit
-var pass_crossbow: BattleUnit
+var paired_melee: BattleUnit
+var paired_crossbow: BattleUnit
 var _shown_blade_target: BattleUnit
 var _shown_bolt_target: BattleUnit
 var gart_actor: BattleUnit
@@ -305,27 +305,27 @@ func _setup_role_notice() -> void:
 	elif FIREPOT in encounter.second_wave_unit_paths:
 		_firepot_radius = (load(FIREPOT) as UnitData).splash_radius
 		role_notice.text = "ПОДЖИГАТЕЛЬ В РЕЗЕРВЕ · огонь бьёт по площади."
-	elif SPEARMAN in paths:
+	elif SPEARMAN in paths and road_card.id != "act2_broken_signpost":
 		role_notice.text = "КОПЕЙЩИК · держит дистанцию; используйте дальний урон."
-	elif road_card.id == "act2_false_pass":
+	elif road_card.id in ["act2_false_pass", "act2_broken_signpost"]:
 		var has_knight := false
 		var has_ranged := false
 		for actor: BattleUnit in units:
 			if actor.team == 0:
 				has_knight = has_knight or actor.visual_role == "knight"
 				has_ranged = has_ranged or actor.visual_role in ["ranger", "mage"]
-			elif actor.visual_role == "road_cutthroat":
-				pass_cutthroat = actor
+			elif actor.visual_role in ["road_cutthroat", "road_spearman"]:
+				paired_melee = actor
 			elif actor.visual_role == "road_deserter_crossbow":
-				pass_crossbow = actor
-		if has_knight and has_ranged:
+				paired_crossbow = actor
+		if road_card.id == "act2_false_pass" and has_knight and has_ranged:
 			encounter.planning_hint = "Выдвиньте Рыцаря навстречу головорезу."
 			encounter.planning_hint_detail = "Когда Рыцарь подойдёт вплотную, головорез переключится на него."
-			if is_instance_valid(combat_plan_controller):
-				combat_plan_controller.ui.field_hint.text = encounter.planning_hint
-				combat_plan_controller.ui.refresh_board()
+		if not encounter.planning_hint.is_empty() and is_instance_valid(combat_plan_controller):
+			combat_plan_controller.ui.field_hint.text = encounter.planning_hint
+			combat_plan_controller.ui.refresh_board()
 		role_notice.hide()
-		_update_pass_notice()
+		_update_pair_notice()
 	elif CUTTHROAT in paths:
 		role_notice.text = "ГОЛОВОРЕЗ · ищет стрелка или мага; перехватите рыцарем."
 	elif MEDIC in paths:
@@ -404,26 +404,26 @@ func _update_gart_notice() -> void:
 	else:
 		role_notice.hide()
 
-func _pass_target(actor: BattleUnit) -> BattleUnit:
+func _paired_target(actor: BattleUnit) -> BattleUnit:
 	if not is_instance_valid(actor) or not actor.alive:
 		return null
 	if not combat_started:
 		return actor._find_preferred_enemy()
 	return actor.target if is_instance_valid(actor.target) and actor.target.alive else null
 
-func _update_pass_notice() -> void:
+func _update_pair_notice() -> void:
 	if battle_finished:
 		role_notice.hide()
 		return
-	var blade := _pass_target(pass_cutthroat)
-	var bolt := _pass_target(pass_crossbow)
+	var blade := _paired_target(paired_melee)
+	var bolt := _paired_target(paired_crossbow)
 	if blade == _shown_blade_target and bolt == _shown_bolt_target:
 		return
 	_shown_blade_target = blade
 	_shown_bolt_target = bolt
 	var lines := PackedStringArray()
 	if blade != null:
-		lines.append("ГОЛОВОРЕЗ → " + blade.display_name)
+		lines.append(paired_melee.display_name.to_upper() + " → " + blade.display_name)
 	if bolt != null:
 		lines.append("АРБАЛЕТЧИК → " + bolt.display_name)
 	role_notice.visible = not lines.is_empty()
@@ -433,8 +433,8 @@ func _update_pass_notice() -> void:
 func _process_role_effects(delta: float) -> void:
 	if not is_instance_valid(role_notice):
 		return
-	if road_card.id == "act2_false_pass":
-		_update_pass_notice()
+	if road_card.id in ["act2_false_pass", "act2_broken_signpost"]:
+		_update_pair_notice()
 		return
 	if road_card.id == RUN.BOSS_ID:
 		_update_gart_notice()
@@ -720,8 +720,8 @@ func _update_intercept_cue(left: float) -> void:
 	_intercept_ring.show()
 
 func _on_unit_died(dead_unit: BattleUnit) -> void:
-	if road_card.id == "act2_false_pass":
-		_update_pass_notice()
+	if road_card.id in ["act2_false_pass", "act2_broken_signpost"]:
+		_update_pair_notice()
 	if dead_unit == objective_actor and is_instance_valid(_intercept_ring):
 		_intercept_ring.hide()
 	if road_card.id == "act2_three_stone_knocks" and dead_unit.team == 1 and dead_unit.visual_role == "road_deserter_crossbow":

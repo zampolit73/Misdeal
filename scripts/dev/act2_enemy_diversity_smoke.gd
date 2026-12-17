@@ -143,7 +143,7 @@ func _fight(host: Control, state: Node, id: String, formation := 0, party_count 
 			_check(cutthroat._find_preferred_enemy() == ranger, "no interception at 101 px")
 			knight.position.x += 1
 			if id == "act2_false_pass":
-				b._update_pass_notice()
+				b._update_pair_notice()
 				_check(b.role_notice.text.begins_with("ГОЛОВОРЕЗ → " + knight.display_name), "preview follows interception at 100 px")
 			_check(cutthroat._find_preferred_enemy() == knight, "nearby knight intercepts")
 			knight.position = old_knight

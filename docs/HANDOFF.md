@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.60 · 2026-12-17** [Broken Signpost](qa/travel_road_v5/broken_signpost.md). Next inspect Sack under Canvas. Check the card and print wording against the cleaver and shield pairing, then trace the heavy strike and its actual target.
+
 **Travel 2.59 · 2026-12-17** [Guard Change](qa/travel_road_v5/guard_banner.md). Next inspect Broken Signpost. Compare card and printed preview to the spear and crossbow pairing, then check spear reach and opening fire.
 
 **Travel 2.58 · 2026-12-17** [False Pass](qa/travel_road_v5/false_pass.md). Next inspect Guard Change. Verify the banner's actual beneficiaries and attack interval in both formations and cleanup after its bearer falls.

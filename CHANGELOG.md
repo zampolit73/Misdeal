@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.60 · 2026-12-17** [Broken Signpost](docs/qa/travel_road_v5/broken_signpost.md). Broken Signpost identifies the spearman and crossbowman on the card and shows their targets during deployment and combat.
+
 **Travel 2.59 · 2026-12-17** [Guard Change](docs/qa/travel_road_v5/guard_banner.md). Guard Change names the enemies under the banner during deployment and combat.
 
 **Travel 2.58 · 2026-12-17** [False Pass](docs/qa/travel_road_v5/false_pass.md). False Pass names both ambushers and shows their targets as the party moves.

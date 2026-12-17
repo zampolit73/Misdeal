@@ -355,6 +355,9 @@ func _verify_approved_arenas(host: Control) -> void:
 		await process_frame
 		var description: Label = host.screen.get_node("ActiveCard/BattleDescription")
 		_check(description.size.x <= 466 and description.size.y <= 139 and description.get_line_count() * description.get_line_height() <= 139, "battle description fits left column " + card.id)
+		if card.id == "act2_broken_signpost":
+			for copy: String in [host.PRINTED_PREVIEWS.for_card(card), description.text]:
+				_check(copy.to_lower().contains("копейщик") and copy.to_lower().contains("арбалетчик"), "Broken Signpost names both attackers")
 		if card.id == "act2_false_pass":
 			for copy: String in [host.PRINTED_PREVIEWS.for_card(card), description.text]:
 				_check(copy.to_lower().contains("головорез") and copy.to_lower().contains("арбалетчик"), "False Pass names both attackers")
@@ -450,6 +453,14 @@ func _verify_approved_arenas(host: Control) -> void:
 			for hint: Label in [b.combat_plan_controller.ui.field_hint, b.combat_plan_controller.ui.board_hint]:
 				_check(hint.text.contains("два арбалетчика") and hint.get_theme_font("font").get_string_size(hint.text, HORIZONTAL_ALIGNMENT_LEFT, -1, hint.get_theme_font_size("font_size")).x <= hint.size.x, "Yard second wave fits both planning views")
 		elif card.id == "act2_broken_signpost":
+			for lead in 3:
+				for i in 3:
+					b.units[i].position = Vector2(440 - 100 * ((i - lead + 3) % 3), 370)
+				b._process_role_effects(0.0)
+				var name_at_front: String = b.units[lead].display_name
+				_check(b.role_notice.visible and b.role_notice.text == "КОПЕЙЩИК → " + name_at_front + "    АРБАЛЕТЧИК → " + name_at_front, "Signpost follows the nearest hero")
+			for hint: Label in [b.combat_plan_controller.ui.field_hint, b.combat_plan_controller.ui.board_hint]:
+				_check(hint.text == b.encounter.planning_hint and hint.text.contains("ближайшего"), "Signpost opening advice in both views")
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CROSSBOW, deck.SPEARMAN]) and b.role_notice.text.contains("КОПЕЙЩИК"), "ordinary deck crossbow and spear")
 		elif card.id == "act2_night_collectors":
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CUTTHROAT, deck.SHIELD]) and b.objective_actor.visual_role == "royal_deserter_shield" and b.role_notice.text.contains("ГОЛОВОРЕЗ"), "ordinary deck cutthroat preserves runner")
