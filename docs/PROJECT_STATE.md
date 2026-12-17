@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act II · V29 QA only · 2026-12-17** [Knight reach](qa/arena_scale_pass/v29/README.md) Reviewed the six remaining Knight strikes on the two grain roads. Linux 54 and Windows 18 headless pairs matched V28.
+
 **Act II · V28 QA only · 2026-12-17** [Sight lines](qa/arena_scale_pass/v28/README.md) Both grain roads retain zero allied overlaps. Crossbow contact 11/11 at all three rates. Linux 54 and Windows 18 headless pairs matched V27.
 
 **Act II · V27 QA only · 2026-12-17** [Shield angle](qa/arena_scale_pass/v27/README.md) Shield approach verified in 54 Linux and 18 Windows headless pairs. Native Linux captures only.

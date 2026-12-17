@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Act II · V29 QA only · 2026-12-17** [Knight reach](qa/arena_scale_pass/v29/README.md) F6 res://scenes/dev/act2_reach_v29.tscn. All 46 Knight damage events per rate now have silhouette contact versus 40 in V28. The native granary second shield hit now shows sword against helmet. No allied overlap, leader overdraw or Knight caption drift in these cases. Next review enemy attacks, especially the cleaver against the Ranger at 93.9 projected pixels versus 74.6 logical at 60 Hz. Campaign unchanged.
+
 **Act II · V28 QA only · 2026-12-17** [Sight lines](qa/arena_scale_pass/v28/README.md) F6 res://scenes/dev/act2_sight_v28.tscn. Inspect the four cleaver, one medic and one shield strikes without silhouette contact at 60 Hz before campaign adoption.
 
 **Act II · V27 QA only · 2026-12-17** [Shield angle](qa/arena_scale_pass/v27/README.md) F6 res://scenes/dev/act2_angle_v27.tscn. At 60 Hz near-column pair ticks fell from 1273 to 416, while any shared ink was essentially flat (2056 to 2058). Shield contact at damage was 24/25 in both runs. The granary leader line still crosses the Knight near tick 280. Next isolate that connector and inspect the crossbow strikes without shared ink. Campaign unchanged.
