@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.56 · 4e6ec91 (2026-12-17)** The optional [3D hall](qa/TABLE_3D_PROTOTYPE.md) bends the hanging standards in seven bands with continuous wave timing. A critically damped pressure response smooths changes between the five phases. Gameplay, save data and the main scene are untouched.
+
 **Table 3D V0.55 · a8721bf (2026-12-17)** The optional [3D hall](qa/TABLE_3D_PROTOTYPE.md) has gathered banners with raised piping, a shallow cord between the studs and asymmetric wear. The shade on the rear wall follows the gusts. No changes to progression, interactions, the main scene or the player camera.
 
 **Table 3D V0.54 · 9a2c0fd (2026-12-17)** The [Table 3D prototype](qa/TABLE_3D_PROTOTYPE.md) now has two bracket-mounted standards with different ragged hems. The five existing castle phases drive their wind and lighting. No gameplay, progression, production scene or input changes.
