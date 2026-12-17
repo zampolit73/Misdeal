@@ -22,6 +22,9 @@ func _process(delta: float) -> void:
 	ground_pass.queue_redraw()
 	while not steps.is_empty() and seconds-steps.front().time > 0.84:
 		steps.pop_front()
+	_collect_steps()
+
+func _collect_steps() -> void:
 	for actor: BattleUnit in units:
 		if not is_instance_valid(actor) or not actor.alive: continue
 		var foot: Vector2 = _ritual_stage.display_point(actor)+CONTACT
@@ -66,19 +69,22 @@ func _paint_ground() -> void:
 			ground_pass.draw_texture_rect(sprite.texture,sprite.get_rect(),false,dye)
 	ground_pass.draw_set_transform_matrix(Transform2D.IDENTITY)
 	for mark in steps:
-		var age: float = (seconds-mark.time)/0.84
-		var fade := 1.0-smoothstep(0.2,1.0,age)
-		var at: Vector2 = mark.pos
-		var dir: Vector2 = mark.dir
-		var soil := Color(0.12,0.07,0.04,fade*0.39)
-		ground_pass.draw_line(at,at+dir*9.0,soil,3)
-		ground_pass.draw_line(at+dir*12,at+dir*15,soil,3)
-		if age > 0.64: continue
-		var t := age/0.64
-		var tint := Color("cc8644") if forest else Color("fff1d6")
-		tint.a = (1.0-t)*0.64
-		for i in 5:
-			var hop := (6.0+i*2.7)*sin(PI*t)
-			var drift := dir*(8.0+t*(9+i*5))+Vector2(0,(i%3-1)*3*mark.side-hop)
-			var point := (at+drift).round()
-			ground_pass.draw_rect(Rect2(point,Vector2(4+i%3,2+i%2)),tint)
+		_paint_mark(mark,forest)
+
+func _paint_mark(mark: Dictionary, forest: bool) -> void:
+	var age: float = (seconds-mark.time)/0.84
+	var fade := 1.0-smoothstep(0.2,1.0,age)
+	var at: Vector2 = mark.pos
+	var dir: Vector2 = mark.dir
+	var soil := Color(0.12,0.07,0.04,fade*0.39)
+	ground_pass.draw_line(at,at+dir*9.0,soil,3)
+	ground_pass.draw_line(at+dir*12,at+dir*15,soil,3)
+	if age > 0.64: return
+	var t := age/0.64
+	var tint := Color("cc8644") if forest else Color("fff1d6")
+	tint.a = (1.0-t)*0.64
+	for i in 5:
+		var hop := (6.0+i*2.7)*sin(PI*t)
+		var drift := dir*(8.0+t*(9+i*5))+Vector2(0,(i%3-1)*3*mark.side-hop)
+		var point := (at+drift).round()
+		ground_pass.draw_rect(Rect2(point,Vector2(4+i%3,2+i%2)),tint)
