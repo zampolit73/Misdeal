@@ -408,9 +408,18 @@ func _details(stage: Node) -> void:
 		# at a fixed angle so lip and beard motion can be compared.
 		var dealer = stage.body_study
 		var bundles := dealer.rig.get_node_or_null("ChinBundles") as MeshInstance3D
-		if bundles == null or bundles.mesh.surface_get_array_len(0)!=2880:
+		var chin_end := 144*20
+		var whisker_end := chin_end+192*30
+		var vertex_count := whisker_end+369*18
+		if bundles == null or bundles.mesh.surface_get_array_len(0)!=vertex_count or bundles.mesh.surface_get_array_index_len(0)!=13872*3:
 			_fail("chin geometry")
 			return
+		var groom := bundles.mesh.surface_get_arrays(0)
+		for vertex: int in range(chin_end,vertex_count):
+			var joint: int = dealer.head if vertex<whisker_end else dealer.beard
+			if groom[Mesh.ARRAY_BONES][vertex*4]!=joint or groom[Mesh.ARRAY_WEIGHTS][vertex*4]<0.999:
+				_fail("side lock binding")
+				return
 		cam.position = Vector3(-0.23,3.57,2.70)
 		cam.look_at(Vector3(0.0,3.54,-2.19))
 		cam.fov = 18.0
@@ -437,7 +446,7 @@ func _details(stage: Node) -> void:
 				if face.get_region(roi).save_webp(path,false)!=OK:
 					_fail("mouth capture")
 					return
-		print("LIVE_MOUTH_PASS 62 samples, 144 bundles, paired press and release")
+		print("LIVE_MOUTH_PASS 62 samples, 144 chin, 192 whiskers, 369 beard roots, paired press and release")
 		stage.inspected = old_focus
 		stage.clock = old_time
 		stage._process(0.0)
