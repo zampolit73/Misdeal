@@ -844,6 +844,8 @@ func _payment_text(gold: int) -> String:
 	return "−%d золота · останется %d" % [-gold, remaining]
 
 func _choice_restriction(option: Dictionary, gold: int) -> String:
+	if route.active.id == "act2_no_banners_fire" and option.id == "hire" and route.facts.has("guide"):
+		return "Проводник уже есть"
 	if option.id == "treat" and route.active.id == RED_RULES.HEALER and not RED_RULES.needs_treatment(state):
 		return "Лечение не требуется"
 	if option.has("relic") and state.has_artifact(option.relic):

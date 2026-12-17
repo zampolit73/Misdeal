@@ -111,6 +111,9 @@ func _load_selected_encounter() -> EncounterData:
 	if fight.has("target"):
 		var index := int(fight.target)
 		data.enemy_names[index] = "Дозорный" if data.enemy_unit_paths[index] == SCOUT or fight.get("quiet_wave", false) else "Бегущий налётчик"
+	if road_card.id == "act2_watchtower_whistle":
+		data.planning_hint = "До свистка %d сек. · цель — дозорный" % int(fight.time)
+		data.planning_hint_detail = "Кольцо под дозорным показывает, сколько времени осталось до сигнала."
 	var wave: String = fight.get("wave", "")
 	if road_card.id == RUN.BOSS_ID and road_facts.has("deserters_left"):
 		wave = "g"
@@ -442,14 +445,15 @@ func _update_objective() -> void:
 	if objective_recovered:
 		objective_panel.text = "ПЕРЕХВАТ УДАЛСЯ"
 	elif left > 0.0:
-		objective_panel.text = ("ДОЗОРНЫЙ · ПЕРЕХВАТ %.1f сек." if is_instance_valid(objective_actor) and objective_actor.visual_role == "road_scout" else "ПЕРЕХВАТ · %.1f сек.") % left
+		objective_panel.text = ("ДОЗОРНЫЙ · ПЕРЕХВАТ %.1f сек." if is_instance_valid(objective_actor) and objective_actor.visual_role == "road_scout" else "ПЕРЕХВАТ · %.1f сек.") % (ceilf(left * 10.0) / 10.0)
 	else:
 		objective_panel.text = "ВРЕМЯ ИСТЕКЛО · бой продолжается"
 
 # The optional intercept target is the actual authored scout, not every scout.
 # Read-only countdown: do not modify the objective clock, targeting or reward.
 func _update_scout_objective_cue(left: float) -> void:
-	var active := scout_objective_visual and combat_live and not battle_finished and not objective_recovered and left > 0.0 and is_instance_valid(objective_actor) and objective_actor.alive and objective_actor.visual_role == "road_scout"
+	var deploying: bool = road_card.id == "act2_watchtower_whistle" and combat_elapsed == 0.0
+	var active := scout_objective_visual and (combat_live or deploying) and not battle_finished and not objective_recovered and left > 0.0 and is_instance_valid(objective_actor) and objective_actor.alive and objective_actor.visual_role == "road_scout"
 	if not active:
 		if is_instance_valid(_scout_ring):
 			_scout_ring.hide()

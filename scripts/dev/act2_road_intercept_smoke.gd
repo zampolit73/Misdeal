@@ -31,6 +31,19 @@ func _run() -> void:
 		root.add_child(deck)
 		_check(deck.start_review(3, 713, mode != 0), "isolated setup")
 		deck.route.active = watch
+		deck._show_card()
+		deck.start_battle()
+		await process_frame
+		var tower: Control = deck.battle
+		_check(tower._scout_ring.visible and tower._scout_ring.get_parent() == tower.objective_actor, "deployment marks only the scout")
+		_check(tower.encounter.planning_hint.contains("8 сек."), "watchtower deadline in planning")
+		tower.combat_live = true
+		tower.combat_elapsed = 7.99
+		tower._update_objective()
+		_check(tower.objective_panel.text.contains("0.1") and tower._scout_ring.visible, "positive time never displays zero")
+		tower.combat_elapsed = 8.0
+		tower._update_objective()
+		_check(not tower._scout_ring.visible and tower.objective_panel.text.contains("ИСТЕКЛО"), "ring clears at deadline")
 		deck.route.resolve_fight(state, true, mode != 1)
 		_check(deck.route.facts.has("quiet_road") == (mode != 1), "earlier objective actually recorded")
 		deck.route.active = horn
@@ -53,6 +66,9 @@ func _run() -> void:
 		_check(horn == original and deck.route.active == original, "authored data untouched")
 		deck.free()
 		await process_frame
+	await root.get_node("SoundDirector").release_for_exit()
+	OS.delay_msec(160)
+	await process_frame
 	print("ROAD_INTERCEPT: %d/%d checks" % [checks - failures, checks])
 	if failures == 0:
 		print("ROAD_INTERCEPT_PASS")

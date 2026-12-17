@@ -188,6 +188,8 @@ func _apply_road_favor(entry: Dictionary) -> void:
 	entry.road_saving = entry.gold - original
 
 func _available(state: Node, option: Dictionary) -> bool:
+	if active.id == "act2_no_banners_fire" and option.id == "hire" and facts.has("guide"):
+		return false
 	match active.id:
 		RIVER.LEDGER, RIVER.HEALER:
 			return RIVER.available(state, active.id, option.id)

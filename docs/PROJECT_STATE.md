@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.42 · 2026-12-17** [Campfire and watchtower](qa/travel_road_v5/campfire_watchtower.md). All five VIII outcomes restored offer IX with toll_book and the prior infirmary choice intact. The campfire prevents duplicate guide hire.
+
 **Travel 2.41 · 2026-12-17** [Healer and wave orders](qa/travel_road_v5/healer_orders.md). Both VII routes restored offer VIII. Healthy parties default to leaving the healer. The second-wave Support order targeted the field medic in both tested profiles.
 
 **Travel 2.40 · 2026-12-17** [Trap and book cues](qa/travel_road_v5/intercept_clock.md). VI telegraphs show the book carrier and snare timers. Verified four result reloads, book cutoff and Shieldbond guard. Deck 3465/3465, city 824/824, saves 391/391, roles 324/324, GUT 36/36.

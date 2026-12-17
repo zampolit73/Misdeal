@@ -390,7 +390,7 @@
     "id": "act2_watchtower_whistle",
     "art_path": "res://assets/pixel/act2_southern_road/cards/act2_watchtower_whistle.webp",
     "title": "Свист с вышки",
-    "description": "Остановите дозорного, пока он ещё держит сигнальный свисток.",
+    "description": "До свистка 8 секунд. Успейте убить дозорного. Если он подаст сигнал, бой продолжится.",
     "tier": 1,
     "number": 17,
     "fight": {
@@ -469,7 +469,7 @@
       {
         "id": "escort",
         "choice_art": "res://assets/pixel/events/act2/choices/act2_no_banners_fire/escort.webp",
-        "choice_preview": "Беглецы получат припасы и покинут стоянку. Отряд найдёт проводника.",
+        "choice_preview": "Беглецы покажут дорогу. Во второй волне Гарт выйдет без арбалетчика.",
         "label": "Дать припасы беглецам",
         "gold": -7,
         "flags": [
@@ -481,7 +481,7 @@
       {
         "id": "hire",
         "choice_art": "res://assets/pixel/events/act2/choices/act2_no_banners_fire/hire.webp",
-        "choice_preview": "Договориться с беглецами, чтобы они показали дорогу.",
+        "choice_preview": "Беглецы покажут дорогу. Арбалетчик останется с Гартом.",
         "label": "Нанять проводников",
         "gold": -4,
         "flags": [
@@ -493,7 +493,8 @@
         "id": "pass",
         "choice_art": "res://assets/pixel/events/act2/choices/act2_no_banners_fire/pass.webp",
         "choice_preview": "Не заключать сделку. Беглецы останутся у огня.",
-        "label": "Оставить их у костра"
+        "label": "Оставить их у костра",
+        "result_copy": "Беглецы остались у костра"
       }
     ]
   },

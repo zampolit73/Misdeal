@@ -1,6 +1,6 @@
 extends SceneTree
 ## Checks the actual F6 card -> committed resolver -> film -> next offer path.
-const PLAYER := preload("res://scripts/dev/act2_travel_batch2_player.gd")
+var player_script: GDScript
 const FOREST := preload("res://scripts/travel/act2_batch3_motion.gd")
 const EVENT_IDS := ["act2_forest_share", "act2_hunter_shelter", "act2_no_banners_fire"]
 const DECK := "res://scenes/dev/act2_southern_road_deck.tscn"
@@ -36,6 +36,7 @@ func _snapshot(host: Control) -> Dictionary:
 	}
 
 func _run() -> void:
+	player_script = load("res://scripts/dev/act2_travel_batch2_player.gd")
 	var host: Control = (load(DECK) as PackedScene).instantiate()
 	root.add_child(host)
 	var cases := 0
@@ -54,7 +55,7 @@ func _run() -> void:
 				if not _check(host.choose_event(branch.id) and host.phase == "travel","resolved event starts travel: "+profile.id+"/"+branch.id):
 					continue
 				var movie: Control = host.screen.get_child(0)
-				if not _check(movie.get_script() == PLAYER and movie.stage.get_script() == FOREST,"uses layered candidate, not old card art"):
+				if not _check(movie.get_script() == player_script and movie.stage.get_script() == FOREST,"uses layered candidate, not old card art"):
 					continue
 				_check(movie.stage.available and movie.stage.event_id == profile.id and movie.stage.action == branch.id and movie.stage.roles == host.state.party_roles,"exact profile, resolved outcome and roster")
 				_check(host.state.get_event_outcome(profile.id) == branch.id and host.route.history.size()==before.history.size()+1 and host.route.active.is_empty(),"one committed result")
@@ -63,10 +64,17 @@ func _run() -> void:
 					_check(is_equal_approx(float(host.state.hero_current_hp[role]),float(before.hp[role])+float(branch.get("heal",0))),"exact heal")
 				for flag in branch.get("flags",[]):
 					_check(host.route.facts.has(flag),"actual story flag")
+				if profile.id == "act2_no_banners_fire":
+					var boss: Control = host.DECK_BATTLE.new()
+					boss.road_card = host.RUN.BOSS
+					boss.road_facts = host.route.facts
+					var roster: PackedStringArray = boss._load_selected_encounter().second_wave_names
+					_check(roster == PackedStringArray(["Гарт"] if branch.id == "escort" else ["Гарт", "Арбалетчик"]), "campfire determines Gart escort")
+					boss.free()
 				var after := _snapshot(host)
 				_check(not host.choose_event(branch.id),"cannot replay choice during film")
 				_check(movie.caption==host.last_message and movie.text.text.contains(profile.title),"real result caption / opening title")
-				movie._process(PLAYER.FILM.IN_END)
+				movie._process(player_script.FILM.IN_END)
 				_check(movie.text.text==host.last_message and _snapshot(host)==after,"film reveals actual summary without mutating state")
 				if branch.id == "rest":
 					movie.stage.seek(4.3)
@@ -75,7 +83,7 @@ func _run() -> void:
 				var emitted := [0]
 				movie.finished.connect(func(): emitted[0]+=1)
 				if count == 2:
-					movie._process(PLAYER.FILM.FILM_END)
+					movie._process(player_script.FILM.FILM_END)
 				else:
 					movie.find_child("Continue",true,false).pressed.emit()
 				movie._finish()
@@ -91,7 +99,7 @@ func _run() -> void:
 	host.state.gold=0
 	var gated := _snapshot(host)
 	_check(not host.choose_event("reserve") and host.phase=="card" and _snapshot(host)==gated,"unaffordable reserve cannot resolve or open travel")
-	var rejected := PLAYER.new()
+	var rejected: Control = player_script.new()
 	_check(not rejected.prepare("act2_forest_share",["knight"],"invalid","",FOREST) and rejected.stage==null,"unsupported film safely refuses")
 	rejected.free()
 	# Commit a genuine event first, then exercise routing without a supported film.
@@ -100,6 +108,19 @@ func _run() -> void:
 	var committed := _snapshot(host)
 	host._continue_after("act2_forest_share",summary,"invalid")
 	_check(host.phase=="offer" and host.route.offered.size()==2 and _snapshot(host)==committed,"unsupported presentation never blocks committed result")
+	host._show_start()
+	_check(host.start_review(3,713), "existing guide setup")
+	host.route.facts["guide"] = true
+	_check(_offer(host, "act2_no_banners_fire"), "campfire with guide")
+	var row: Node = host.screen.get_node("EventChoices")
+	_check(row.get_node("hire").disabled and row.get_node("hire/Copy/Availability").text == "Проводник уже есть", "explain duplicate guide")
+	var snapshot := _snapshot(host)
+	_check(not host.choose_event("hire") and _snapshot(host) == snapshot, "no repeat guide charge")
+	_check(host.choose_event("escort") and host.route.facts.has("deserters_left") and host.state.gold == snapshot.gold - 7, "escort still weakens Gart")
 	host.free()
+	await process_frame
+	await root.get_node("SoundDirector").release_for_exit()
+	OS.delay_msec(160)
+	await process_frame
 	print("TRAVEL II forest deck: %d/%d checks; %d failures; %d cases" % [checks-failures,checks,failures,cases])
 	quit(0 if failures==0 else 1)
