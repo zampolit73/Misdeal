@@ -33,7 +33,12 @@ func save_frame() -> void:
 	frame_number += 1
 
 func finish_capture() -> void:
-	for i in 26: await process_frame
+	for i in 36:
+		await process_frame
+		var shown: bool = current.get_node("ResultOverlay").visible
+		if i == 0 or i == 14 or i == 35:
+			print("RESULT ", version_index, " ", i, " ", shown)
+			assert(shown == (version_index == 0 or i == 35))
 	recording = false
 	print("FRAMES ", version_index, " ", frame_number)
 
