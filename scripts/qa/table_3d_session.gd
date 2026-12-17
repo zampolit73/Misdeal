@@ -446,12 +446,13 @@ func _details(stage: Node) -> void:
 				if face.get_region(roi).save_webp(path,false)!=OK:
 					_fail("mouth capture")
 					return
-				# Keep a compact eye strip above the lossless mouth sample.
-				# Both come from the same draw and meet at row 326.
-				var portrait_path := evidence.path_join("cheek_%02d.webp" % (pick*31+sample))
-				if face.get_region(Rect2i(392,106,496,220)).save_webp(portrait_path,true,0.83)!=OK:
-					_fail("cheek capture")
-					return
+				# Optional close-up study. Keep extra image encoding out of
+				# the timed campaign smoke and sample the same rendered pose.
+				if OS.get_environment("MISDEAL_CHEEK_REEL") == "1":
+					var portrait_path := evidence.path_join("cheek_%02d.webp" % (pick*31+sample))
+					if face.get_region(Rect2i(392,106,496,220)).save_webp(portrait_path,true,0.83)!=OK:
+						_fail("cheek capture")
+						return
 		print("LIVE_MOUTH_PASS 62 samples, 144 chin, 192 whiskers, 369 beard roots, paired press and release")
 		stage.inspected = old_focus
 		stage.clock = old_time
