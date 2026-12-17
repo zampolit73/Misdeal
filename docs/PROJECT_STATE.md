@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.37 · 2026-12-17** [Third offer and healing previews](qa/travel_road_v5/road_healing.md). Verified Mill Channel and both Borrowed Bed choices through Continue. Healing cards project capped party recovery and list individual gains in inspection. Cards 2067/2067, travel 446/446, saves 391/391.
+
 **Travel 2.36 · 2026-12-17** [Southern Road battle results](qa/travel_road_v5/road_battle.md). Act II save retries keep battle rewards visible and restore safe Last Deal controls. Confirmed card-level resume and one payout. Campaign smoke 391/391, GUT 75/75.
 
 **Travel 2.35 · 2026-12-17** [First Southern Road payment](qa/travel_road_v5/road_payment.md). Paid choices show projected gold and exact shortfalls. Verified write rollback, one debit and stable next pair. Campaign smoke 378/378, focused GUT 19/19.

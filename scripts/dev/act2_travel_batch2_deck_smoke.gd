@@ -55,6 +55,10 @@ func _run() -> void:
 					await process_frame
 					_check(host.phase == "offer","prior travel still returns to offers")
 				_check(_offer(host, profile.id),"select actual offered card")
+				if branch.heal > 0:
+					var choice: Button = host.screen.get_node("EventChoices/" + branch.id)
+					var expected := "+%d HP отряду" % (count * int(branch.heal))
+					_check(choice.accessibility_description.contains(expected), "healing preview for party of %d" % count)
 				var before := _snapshot(host)
 				if not _check(host.choose_event(branch.id) and host.phase == "travel","resolved event starts travel: "+profile.id+"/"+branch.id):
 					continue
@@ -104,5 +108,10 @@ func _run() -> void:
 	host._continue_after("act2_silent_millstone",summary,"invalid")
 	_check(host.phase=="offer" and host.route.offered.size()==2 and _snapshot(host)==committed,"unsupported presentation never blocks committed result")
 	host.free()
+	await process_frame
+	# Fixed FPS can finish the last deal before the audio mixer releases its voices.
+	await root.get_node("SoundDirector").release_for_exit()
+	OS.delay_msec(160)
+	await process_frame
 	print("TRAVEL II deck: %d/%d checks; %d failures; %d cases" % [checks-failures,checks,failures,cases])
 	quit(0 if failures==0 else 1)

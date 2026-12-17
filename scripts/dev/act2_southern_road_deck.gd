@@ -679,7 +679,7 @@ func _show_card() -> void:
 		if option.has("debt"):
 			copy_option += " · долг %d золота" % int(option.debt)
 		if option.has("heal"):
-			copy_option += " · до +%d HP каждому" % int(option.heal)
+			copy_option += " · " + String(_healing_preview(option.heal).summary)
 		var choice := _button(panel, copy_option, Rect2(542, 168 + 65 * index, 470, 52), choose_event.bind(option.id))
 		choice.disabled = not option.enabled
 		choice.clip_text = true
@@ -746,9 +746,10 @@ func _show_illustrated_event(data: Dictionary, options: Array[Dictionary]) -> vo
 			outcome.append(value)
 			effects.append({"text": value, "ink": CARD_SKIN.UNIFIED.NEGATIVE})
 		if option.has("heal"):
-			var value := "До +%d HP каждому" % int(option.heal)
-			outcome.append(value)
-			effects.append({"text": value, "ink": CARD_SKIN.UNIFIED.POSITIVE})
+			var healing := _healing_preview(option.heal)
+			outcome.append(healing.summary)
+			outcome.append(healing.details)
+			effects.append({"text": healing.summary, "ink": CARD_SKIN.UNIFIED.POSITIVE if healing.total > 0.0 else CARD_SKIN.UNIFIED.MUTED})
 		if option.has("relic"):
 			var relic := state.get_artifact(option.relic) as ArtifactData
 			if relic != null:
@@ -789,6 +790,21 @@ func _show_illustrated_event(data: Dictionary, options: Array[Dictionary]) -> vo
 	stats.tooltip_text += "\n" + _status()
 	for index in cards.size():
 		cards[index].pressed.connect(choose_event.bind(options[index].id))
+
+# Match change_hero_hp without mutating the party while browsing choices.
+func _healing_preview(amount: float) -> Dictionary:
+	var total := 0.0
+	var gains := PackedStringArray()
+	for role in state.party_roles:
+		var missing: float = state.get_hero_max_hp(role) - state.get_hero_current_hp(role)
+		var gain := clampf(missing, 0.0, amount)
+		total += gain
+		gains.append("%s +%s" % [ROLES.get(role, role), String.num(gain, 1).trim_suffix(".0")])
+	return {
+		"total": total,
+		"summary": "+%s HP отряду" % String.num(total, 1).trim_suffix(".0") if total > 0.0 else "Отряд здоров",
+		"details": " · ".join(gains),
+	}
 
 func _payment_text(gold: int) -> String:
 	if gold >= 0:

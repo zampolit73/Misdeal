@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.37 · 2026-12-17** [Third offer and healing previews](qa/travel_road_v5/road_healing.md). All three branches resumed at Two Uniforms / Fisher Smokehouse. Next follow offer IV through the chapter transition. Check the meal at different missing HP and preserve village rations and the optional carter flag.
+
 **Travel 2.36 · 2026-12-17** [Southern Road battle results](qa/travel_road_v5/road_battle.md). Verified Night Collectors from deployment through interrupted combat and victory reload. Next follow Mill Channel / Borrowed Bed from the restored third offer, including the prior village rations outcome and any event-to-travel transition.
 
 **Travel 2.35 · 2026-12-17** [First Southern Road payment](qa/travel_road_v5/road_payment.md). First event payment and second offer verified through Continue. Next exercise the first Southern Road battle from offer through formation, interrupted combat and reward reload.

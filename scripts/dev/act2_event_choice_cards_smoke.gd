@@ -58,6 +58,8 @@ func _run() -> void:
 			_check(not button.disabled, "supplied road resource or fact unlocks " + option.id)
 			deck.route.facts.clear()
 			deck._show_card()
+		if event.id == "act2_borrowed_bed":
+			_check_healing(deck)
 		if event.id == "act2_grain_ledger":
 			_check_ledger_discount(deck)
 
@@ -97,6 +99,25 @@ func _run() -> void:
 	print("ACT II event choice cards: %d events, %d choices, %d/%d checks" % [events, choices, checks - failures, checks])
 	quit(1 if failures > 0 or events == 0 else 0)
 
+func _check_healing(deck: Control) -> void:
+	var state: Node = deck.state
+	state.recruit_companion("ranger", "QA")
+	state.recruit_companion("mage", "QA")
+	for role in state.party_roles:
+		state.record_battle_health(role, state.get_hero_max_hp(role))
+	state.change_hero_hp("knight", -25.0)
+	state.change_hero_hp("ranger", -3.5)
+	var before: Dictionary = state.hero_current_hp.duplicate()
+	deck._show_card()
+	var rest: Button = deck.screen.get_node("EventChoices/rest")
+	var help: Button = deck.screen.get_node("EventChoices/help")
+	_check(rest.get_node("Copy/Effect0").text == "+23.5 HP отряду", "paid healing capped per hero")
+	_check(help.get_node("Copy/Effect0").text == "+11.5 HP отряду", "free healing capped per hero")
+	_check(rest.accessibility_description.contains("Рыцарь +20") and rest.accessibility_description.contains("Следопыт +3.5") and rest.accessibility_description.contains("Маг +0"), "reader includes all three heroes")
+	_check(state.hero_current_hp == before and state.gold == 100, "reading the card changes nothing")
+	var result: String = deck.route.resolve_event(state, "rest")
+	_check(result.contains("+23.5 HP") and state.gold == 91 and state.get_hero_current_hp("ranger") == state.get_hero_max_hp("ranger"), "actual healing matches preview")
+
 func _check_ledger_discount(deck: Control) -> void:
 	var path := "EventChoices/check"
 	deck.state.gold = 5
@@ -106,7 +127,7 @@ func _check_ledger_discount(deck: Control) -> void:
 	deck.state.set_event_outcome("act2_bread_with_crown", "pay_for_family")
 	deck._show_card()
 	button = deck.screen.get_node(path) as Button
-	_check(not button.disabled and button.get_node("Copy/Cost").text == "5 золота", "the miller's lead updates the live ledger price and gate")
+	_check(not button.disabled and button.get_node("Copy/Cost").text == "−5 золота · останется 0", "the miller's lead updates the live ledger price and gate")
 
 
 func _inspect(deck: Control, event: Dictionary, gold: int) -> void:
@@ -132,7 +153,14 @@ func _inspect(deck: Control, event: Dictionary, gold: int) -> void:
 			seen_art[option.choice_art] = true
 		_check(button.disabled != option.enabled, "real rule gate: " + label)
 		var cost := int(option.get("gold", 0))
-		_check(button.get_node("Copy/Cost").text == ("%d золота" % -cost if cost < 0 else "Без платы"), "live cost: " + label)
+		var expected_cost := "Без платы"
+		if cost < 0:
+			expected_cost = "−%d золота · останется %d" % [-cost, gold + cost] if gold + cost >= 0 else "%d золота" % -cost
+		_check(button.get_node("Copy/Cost").text == expected_cost, "live cost: " + label)
+		if gold + cost < 0:
+			_check(button.get_node("Copy/Availability").text == "Не хватает %d золота" % (-cost - gold), "shortfall: " + label)
+		if option.has("heal"):
+			_check(button.get_node("Copy/Effect0").text == "Отряд здоров", "no phantom healing at full health: " + label)
 		_check(button.get_node("Copy/Action").text == option.label, "real action label: " + label)
 		_check(not button.get_node("Copy/Outcome").text.is_empty(), "outcome copy: " + label)
 		var typed_rows: Array = button.get_meta("event_effect_rows", [])
