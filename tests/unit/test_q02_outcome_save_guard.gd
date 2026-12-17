@@ -231,3 +231,42 @@ func test_altar_memory_survives_continue_and_a_later_empty_well() -> void:
 		altar.queue_free()
 		well.queue_free()
 		await get_tree().process_frame
+
+func test_resumed_wager_bonus_retries_without_second_upgrade() -> void:
+	RunState.current_offer_ids.assign(["death_wager", "ash_rest"])
+	assert_true(RunState.choose_card("death_wager"))
+	RunState.last_battle_won = true
+	if RunState.is_major_upgrade_due_for_active_card():
+		assert_true(RunState.claim_major_upgrade(RunState.get_major_upgrade_offer_ids()[0]))
+	var options := RunState.get_bonus_upgrade_offer_ids()
+	assert_true(service.write_slot(RunState, SAVE.REWARD, "bonus_upgrade"))
+	var pending: Dictionary = service.read_slot(RunState)
+	assert_eq(service.continue_scene(RunState, pending), SAVE.REWARD)
+	var reward := REWARD.instantiate()
+	add_child_autofree(reward)
+	assert_eq(reward.reward_mode, "bonus_upgrade")
+	assert_eq(reward.option_ids[0], options[0])
+	var button: Button = reward._development.get_node("Option0")
+	_block_write()
+	button.pressed.emit()
+	button.pressed.emit()
+	await get_tree().create_timer(0.3).timeout
+	var retry := _retry(reward)
+	assert_not_null(retry)
+	if retry == null: return
+	retry.pressed.emit()
+	assert_eq(service.read_slot(RunState), pending)
+	assert_true(probe.paths.is_empty())
+	assert_eq(RunState.extra_hero_upgrade_ids, [options[0]])
+	_unblock_write()
+	retry.pressed.emit()
+	await get_tree().create_timer(0.4).timeout
+	assert_eq(probe.paths, [SAVE.TABLE])
+	assert_eq(service.read_slot(RunState, slot_path + ".bak"), pending)
+	assert_eq(service.continue_scene(RunState, service.read_slot(RunState)), SAVE.TABLE)
+	assert_eq(RunState.extra_hero_upgrade_ids, [options[0]])
+	assert_eq(RunState.hero_upgrade_ids.count(options[0]), 1)
+	assert_eq(RunState.resolved_card_ids.count("death_wager"), 1)
+	assert_eq(RunState.gold, pending.state.gold)
+	reward.queue_free()
+	await get_tree().process_frame

@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.28 · 2026-12-17** [Death Wager save verification](qa/travel_road_v5/wager_exit.md). Act I Save & Exit retains the last distinct backup on an unchanged reward choice. Repeated Continue kept both bonus choices in order. Double press and failed-write recovery granted one upgrade. Save schemas unchanged.
+
 **Travel 2.27 · 2026-12-17** [Continue and backup retention](qa/travel_road_v5/continue_replay.md). Act I idle autosave no longer replaces the backup with an unchanged slot after a pause save or cold Continue. All 24 menu replays retained the shown offers and the promised return. Later unseen draws can vary. No save schema, RNG or Act II changes.
 
 **Travel 2.26 · 2026-12-17** [Hold a marked offer](qa/travel_road_v5/hold_marked.md). The Hold button previews loss of the seal and warns when this would unlock Defiance. Confirmation survives pointer exit. Non-combat timing copy accounts for mandatory battles. No changes to the deck, refusal rules or save fields.

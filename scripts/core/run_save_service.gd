@@ -154,6 +154,18 @@ func write_campaign(state: Node, source: Dictionary, route: RefCounted, phase: S
 	var data: Dictionary = load("res://scripts/core/act2_campaign_save.gd").snapshot(state,source,route,phase,message,formation)
 	return _write_data(state,data,expected)
 
+# An explicit save still refreshes the primary slot. Retain the last distinct
+# checkpoint when Save & Exit follows an autosave of the same Act I choice.
+func _needs_backup(state: Node, previous: Dictionary, data: Dictionary) -> bool:
+	if data.version != SCHEMA:
+		return true
+	var comparable := data.duplicate()
+	comparable.saved_at = previous.saved_at
+	if comparable != previous:
+		return true
+	# A missing or unreadable backup must be rebuilt from the validated primary.
+	return read_slot(state, path + ".bak").is_empty()
+
 func _write_data(state: Node, data: Dictionary, expected_previous: Dictionary = {}) -> bool:
 	if not validate(data,state):
 		error_message = "Сейчас нельзя создать безопасное сохранение."
@@ -193,7 +205,7 @@ func _write_data(state: Node, data: Dictionary, expected_previous: Dictionary = 
 		if read_slot(state) != previous:
 			error_message = "Сохранение изменилось во время записи."
 			return false
-		if DirAccess.copy_absolute(path,path+".bak") != OK:
+		if _needs_backup(state, previous, data) and DirAccess.copy_absolute(path,path+".bak") != OK:
 			error_message = "Не удалось создать резервную копию."
 			return false
 	if DirAccess.rename_absolute(temp,path) != OK:

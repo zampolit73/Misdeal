@@ -231,3 +231,50 @@ func test_next_run_keeps_collection_and_failed_reset_keeps_run() -> void:
 	assert_false(service.prepare_new_game())
 	assert_eq(FileAccess.get_file_as_bytes(service.path),previous)
 	assert_eq(MEMORY.instance().unlocked,["SG13"])
+
+func test_repeat_bonus_save_keeps_wager_until_claim() -> void:
+	service.path = "user://bonus_%d.json" % Time.get_ticks_usec()
+	var backup: String = service.path + ".bak"
+	RunState.current_offer_ids.assign(["death_wager", "ash_rest"])
+	assert_true(RunState.choose_card("death_wager"))
+	RunState.last_battle_won = true
+	if RunState.is_major_upgrade_due_for_active_card():
+		assert_true(RunState.claim_major_upgrade(RunState.get_major_upgrade_offer_ids()[0]))
+	assert_true(service.write_slot(RunState, SAVE.REWARD, "death_wager"))
+	var wager := FileAccess.get_file_as_bytes(service.path)
+	var options := RunState.get_bonus_upgrade_offer_ids()
+	assert_false(options.is_empty())
+	assert_true(service.write_slot(RunState, SAVE.REWARD, "bonus_upgrade"))
+	assert_true(service.write_slot(RunState, SAVE.REWARD, "bonus_upgrade"))
+	assert_true(FileAccess.get_file_as_bytes(backup) == wager, "Repeated save lost the wager")
+	var resumed: Dictionary = service.read_slot(RunState)
+	assert_eq(service.continue_scene(RunState, resumed), SAVE.REWARD)
+	assert_eq(service.resume_phase, "bonus_upgrade")
+	assert_eq(RunState.get_bonus_upgrade_offer_ids(), options)
+	assert_true(RunState.claim_bonus_upgrade(options[0]))
+	RunState.complete_active_card()
+	assert_true(service.write_slot(RunState))
+	assert_eq(service.read_slot(RunState, backup), resumed)
+	assert_eq(service.continue_scene(RunState, service.read_slot(RunState)), SAVE.TABLE)
+	assert_eq(RunState.extra_hero_upgrade_ids, [options[0]])
+	assert_eq(RunState.hero_upgrade_ids.count(options[0]), 1)
+	assert_eq(RunState.resolved_card_ids.count("death_wager"), 1)
+	for file in [service.path, backup]:
+		DirAccess.remove_absolute(file)
+
+func test_repeat_save_rebuilds_missing_or_invalid_backup() -> void:
+	service.path = "user://repair_%d.json" % Time.get_ticks_usec()
+	var backup: String = service.path + ".bak"
+	RunState.get_offer_cards()
+	assert_true(service.write_slot(RunState))
+	for damaged in [false, true]:
+		if damaged:
+			var file := FileAccess.open(backup, FileAccess.WRITE)
+			file.store_string("{}")
+			file.close()
+		var original := FileAccess.get_file_as_bytes(service.path)
+		assert_true(service.write_slot(RunState))
+		assert_true(FileAccess.get_file_as_bytes(backup) == original)
+		assert_eq(service.error_message, "")
+	for file in [service.path, backup]:
+		DirAccess.remove_absolute(file)
