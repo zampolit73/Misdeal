@@ -22,7 +22,11 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 			var radius := sqrt(maxf(0.0,86.0*86.0-middle.length_squared()))
 			var normal := Vector2(axis.y,-axis.x).normalized()
 			if normal.x<0.0: normal = -normal
-			var outside := origin+middle+normal*minf(50.0,radius)
+			# Leave room for a short step into the Knight's downswing.
+			# Bound the opposite (caster-facing) reach by the same circle.
+			var lateral := minf(32.0,radius)
+			var slack := sqrt(maxf(0.0,86.0*86.0-lateral*lateral))-middle.length()
+			var outside := origin+middle+normal*lateral-axis.normalized()*clampf(slack,0.0,8.0)
 			var aligned := 1.0-smoothstep(24.0,72.0,absf(axis.x))
 			var gap := maxf(guard.position.distance_to(knight.position),guard.position.distance_to(caster.position))
 			var near := 1.0-smoothstep(86.0,168.0,gap)
