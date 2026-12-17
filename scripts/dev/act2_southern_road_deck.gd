@@ -460,7 +460,7 @@ func _offer_card(data: Dictionary, position: Vector2, slot: int) -> Button:
 	if data.id == RUN.BOSS_ID:
 		kind = "БОСС"
 	var copies := {
-		"Title": data.title, "Type": kind, "Description": OFFER_COPY.short_description(PRINTED_PREVIEWS.for_card(data), 56),
+		"Title": data.title, "Type": kind, "Description": OFFER_COPY.short_description(PRINTED_PREVIEWS.for_card(data, route.facts), 56),
 		"Hint": "ПРИНЯТЬ ВЫЗОВ" if data.id == RUN.BOSS_ID else "ВЫБРАТЬ", "Mark": ""
 	}
 	for key: String in copies:
@@ -507,6 +507,11 @@ func _offer_input(event: InputEvent, button: Button, data: Dictionary, kind: Str
 	if not button.disabled and (secondary_click or keyboard) and _inspect_card(button, data, kind):
 		button.accept_event()
 
+func _card_description(data: Dictionary) -> String:
+	if data.id == RUN.BOSS_ID:
+		return data.description + " " + PRINTED_PREVIEWS.for_card(data, route.facts)
+	return data.description
+
 func _inspect_card(button: Button, data: Dictionary, kind: String) -> bool:
 	if phase != "offer" or _offer_modal_open():
 		return false
@@ -514,7 +519,7 @@ func _inspect_card(button: Button, data: Dictionary, kind: String) -> bool:
 	var reader := READER.instantiate() as Control
 	reader.name = "JourneyCardReader"
 	_mount_modal(reader, button)
-	reader.call("present", data.title, kind, data.description, button.get_node("Art").texture)
+	reader.call("present", data.title, kind, _card_description(data), button.get_node("Art").texture)
 	return true
 
 func _offer_modal_open() -> bool:
@@ -654,7 +659,7 @@ func _show_card() -> void:
 	illustration.position = Vector2(7, 7)
 	illustration.size = Vector2(460, 230)
 
-	var copy: String = data.description
+	var copy := _card_description(data)
 	if data.id == "act2_signal_horn":
 		copy = "До сигнала %d сек. " % int(data.fight.time) + copy
 	if data.id == RED_RULES.LEDGER:
@@ -819,6 +824,8 @@ func _show_illustrated_event(data: Dictionary, options: Array[Dictionary]) -> vo
 	# A healthy party should not default to the paid donation.
 	if data.id == RED_RULES.HEALER and not RED_RULES.needs_treatment(state):
 		row.get_node("leave").grab_focus()
+	elif data.id == "act2_detainee_yard" and not row.get_node("back_way").disabled:
+		row.get_node("back_way").grab_focus()
 	stats.tooltip_text += "\n" + _status()
 	for index in cards.size():
 		cards[index].pressed.connect(choose_event.bind(options[index].id))

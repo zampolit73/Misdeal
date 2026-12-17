@@ -191,8 +191,12 @@ func _fight(host: Control, state: Node, id: String, formation := 0, party_count 
 	var ranged_target_seen := false
 	var knight_target_seen := false
 	var banner_seen := false
+	var medic_clock_seen := false
 	var wave_two := false
 	while not b.battle_finished and Time.get_ticks_msec() < deadline:
+		if id == "act2_sealed_granary" and b.combat_live and is_instance_valid(medic) and medic.alive and not medic_clock_seen:
+			b._process_role_effects(0.0)
+			medic_clock_seen = b.granary_medic == medic and b.role_notice.text.contains(b._objective_seconds(medic.support_cooldown) + " сек.")
 		if is_instance_valid(cutthroat) and cutthroat.alive and is_instance_valid(cutthroat.target):
 			if cutthroat.target.visual_role in ["ranger", "mage"]:
 				ranged_target_seen = true
@@ -207,6 +211,10 @@ func _fight(host: Control, state: Node, id: String, formation := 0, party_count 
 			wave_two = true
 		await process_frame
 	_check(b.battle_finished, "real fight resolves")
+	if id == "act2_sealed_granary":
+		_check(medic_clock_seen and b.encounter.planning_hint.contains("Поддержка"), "live granary cooldown and targeting advice")
+		if state.last_battle_won:
+			_check(b.role_notice.text.contains("ЛЕКАРЬ ПАЛ"), "medic countdown stops on death")
 	if spear != null:
 		_check(max_spear_reach[0] > 75.0, "native spear strike beyond usual melee range")
 	if cutthroat != null:

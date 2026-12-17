@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.46 · 2026-12-17** [Granary and yard](docs/qa/travel_road_v5/granary_yard.md). Prioritized free release when a guide is available. Added the granary medic cooldown and a route-specific preview of Gart’s second wave.
+
 **Travel 2.45 · 2026-12-17** [Gart and convoy](docs/qa/travel_road_v5/gart_convoy.md). Marked the grain and ration carriers during deployment. Updated Gart’s offer, payment checks and travel scene to reflect earlier rescues.
 
 **Travel 2.44 · 2026-12-17** [Horn and guard](docs/qa/travel_road_v5/horn_guard.md). Clarified the horn deadline, second-wave escort and guard lanes. Fixed text overflowing the Southern Road battle card column.

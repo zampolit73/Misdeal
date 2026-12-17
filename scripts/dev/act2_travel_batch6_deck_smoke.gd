@@ -119,6 +119,10 @@ func _case(host: Control, profile: Dictionary, choice: String, count: int) -> vo
 				return
 	if not _check(_offer(host,profile.id),"choose actual offered card"):
 		return
+	if choice == "back_way":
+		await process_frame
+		var row: Node = host.screen.get_node("EventChoices")
+		_check(row.get_node("back_way").has_focus() and not row.get_node("ransom").disabled, "guide defaults to free release and preserves paid choice")
 	var before := _snapshot(host)
 	var expected_cost: int=COSTS.get(choice,0)
 	for option in host.route.options(host.state):
@@ -191,6 +195,17 @@ func _run() -> void:
 	_blocked(host,"back_way","no guide")
 	host.state.gold=9
 	_blocked(host,"ransom","ransom needs ten")
+	host.state.gold = 10
+	_check(host.choose_event("ransom") and host.state.gold == 0 and host.route.facts.has("family_released"), "exact ransom frees family")
+	await _finish_movie(host)
+	_check(_fixture(host, 3), "no gold with guide")
+	if await _prior_event(host, "act2_no_banners_fire", "hire", "guide"):
+		host.state.gold = 0
+		_check(_offer(host, YARD), "yard after campfire")
+		await process_frame
+		_check(host.screen.get_node("EventChoices/back_way").has_focus(), "campfire guide works at zero gold")
+		_check(host.choose_event("back_way") and host.state.gold == 0 and host.route.facts.has("family_released"), "free release at zero gold")
+		await _finish_movie(host)
 	_check(_fixture(host,1) and _offer(host,FLAG),"rent gate")
 	host.state.gold=8
 	_blocked(host,"rent","rent needs nine")

@@ -260,6 +260,15 @@ func _verify_table(host: Control) -> void:
 		host.route.active = {}
 		host._show_offers()
 	_check(host.route.deal() == offers, "checking all 45 approved faces keeps the offer pair")
+	for solo in [false, true]:
+		var facts := {"deserters_left": true} if solo else {}
+		var boss: Control = host.DECK_BATTLE.new()
+		boss.road_card = RUN.BOSS
+		boss.road_facts = facts
+		var wave: PackedStringArray = boss._load_selected_encounter().second_wave_names
+		var preview: String = host.PRINTED_PREVIEWS.for_card(RUN.BOSS, facts)
+		_check(preview.contains("арбалетчик") == wave.has("Арбалетчик") and preview.contains("один") == (wave.size() == 1), "boss preview matches actual reserve")
+		boss.free()
 
 func _check_printed_offer(host: Control, offer: Button, card: Dictionary) -> void:
 	var printed := preload("res://scripts/ui/tarot_printed_face.gd")
@@ -271,6 +280,8 @@ func _check_printed_offer(host: Control, offer: Button, card: Dictionary) -> voi
 	var seal := offer.get_node("PrintedFooterSeal") as TextureRect
 	var frame := offer.get_node("DS3CardFrame") as TextureRect
 	var body := String(host.PRINTED_PREVIEWS.COPY.get(card.id, ""))
+	if card.id == RUN.BOSS_ID and host.route.facts.has("deserters_left"):
+		body = host.PRINTED_PREVIEWS.for_card(card, host.route.facts)
 	_check(not body.is_empty() and body.length() <= 56 and copy.text == body, "complete printed preview: " + card.id)
 	_check(copy.get_visible_line_count() == copy.get_line_count() and heading.get_visible_line_count() == heading.get_line_count(), "visible printed copy: " + card.id)
 	_check(not heading.get_rect().intersects(copy.get_rect()) and not copy.get_rect().intersects(hint.get_rect()), "printed text separation: " + card.id)

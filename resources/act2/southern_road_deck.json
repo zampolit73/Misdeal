@@ -789,11 +789,11 @@
     "id": "act2_sealed_granary",
     "art_path": "res://assets/pixel/act2_southern_road/cards/act2_sealed_granary.webp",
     "title": "Запечатанный амбар",
-    "description": "Гарнизонный щитоносец удерживает дверь. Лекарь лечит его, арбалетчик прикрывает амбар.",
+    "description": "Щитоносец держит дверь, арбалетчик прикрывает амбар. Лекарь восстанавливает здоровье раненым союзникам рядом.",
     "tier": 2,
     "number": 33,
-    "planning_hint": "Сначала сближение · лекарь за щитом, стрелок прикрывает.",
-    "planning_hint_detail": "Не бросайте переднюю линию ради лекаря. Начните с Натиска на ближайших; когда открылась линия атаки, можно сменить цель дальних бойцов.",
+    "planning_hint": "Цель — лекарь · приоритет «Поддержка»",
+    "planning_hint_detail": "Оставьте бойца у щитоносца. Чтобы атаковать лекаря издали, выберите для стрелка приоритет «Поддержка».",
     "fight": {
       "pattern": "smc",
       "reward": 9,
@@ -852,7 +852,7 @@
     "id": "act2_detainee_yard",
     "art_path": "res://assets/pixel/act2_southern_road/cards/act2_detainee_yard.webp",
     "title": "Двор задержанных",
-    "description": "Люди Гарта держат семьи до уплаты долга.",
+    "description": "Стража требует выкуп за задержанных. Если у отряда есть проводник, он выведет их бесплатно.",
     "tier": 2,
     "number": 36,
     "options": [
@@ -870,7 +870,7 @@
       {
         "id": "back_way",
         "choice_art": "res://assets/pixel/events/act2/choices/act2_detainee_yard/back_way.webp",
-        "choice_preview": "Воспользоваться дорогой беглецов, чтобы увести задержанных.",
+        "choice_preview": "Проводник выведет задержанных через тайный проход без выкупа.",
         "label": "Провести их дорогой беглецов",
         "requires": [
           "guide"
@@ -884,7 +884,8 @@
         "id": "pass",
         "choice_art": "res://assets/pixel/events/act2/choices/act2_detainee_yard/pass.webp",
         "choice_preview": "Покинуть двор, оставив задержанных за оградой.",
-        "label": "Оставить двор"
+        "label": "Уйти без задержанных",
+        "result_copy": "Задержанные остались за оградой"
       }
     ]
   },

@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.46 · 2026-12-17** [Granary and yard](qa/travel_road_v5/granary_yard.md). Continue at XIII (act2_gart_xiii). Check both actual second-wave arrivals, axe and rage cues, result retry and grain ending eligibility.
+
 **Travel 2.45 · 2026-12-17** [Gart and convoy](qa/travel_road_v5/gart_convoy.md). Next check XII (act2_sealed_granary and act2_detainee_yard), guide availability, medic, single XIII offer and persistence of deserters_left and transport.
 
 **Travel 2.44 · 2026-12-17** [Horn and guard](qa/travel_road_v5/horn_guard.md). Next check XI (act2_gart_last_offer and act2_convoy_in_ditch), costs, carrier objective and restoration of XII.

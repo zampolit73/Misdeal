@@ -33,10 +33,10 @@ const COPY := {
 	"act2_closing_market": "После заслона тент откроет нижний ряд.",
 	"act2_convoy_in_ditch": "Перехватите носильщика с щитом за 9 секунд.",
 	"act2_carters_in_ditch": "Замените колесо или наймите другую подводу.",
-	"act2_sealed_granary": "Лекарь лечит щитоносца. Арбалетчик прикрывает.",
+	"act2_sealed_granary": "Лекарь помогает раненым рядом. Его прикрывает стрелок.",
 	"act2_white_flag": "Караван просит довезти раненых до заставы.",
 	"act2_burning_hay": "За заслоном дым редеет. Стрелок меняет линию.",
-	"act2_detainee_yard": "Люди Гарта держат семьи до уплаты долга.",
+	"act2_detainee_yard": "Проводник может вывести задержанных без выкупа.",
 	"act2_price_of_protection": "Оспорьте сбор по книге или списку должников.",
 	"act2_guard_change": "Под знаменем враги атакуют на 25% чаще.",
 	"act2_signal_horn": "Сорвите сигнал, и арбалетчик выйдет без щитоносца.",
@@ -46,8 +46,10 @@ const COPY := {
 	"act2_false_pass": "Переодетая стража. Стрелок ждёт во дворе.",
 	"act2_two_captains_yard": "Один капитан держит строй, другой ведёт стрелков.",
 	"act2_gart_last_offer": "Гарт предлагает оставить возчиков у ворот.",
-	"act2_gart_xiii": "Разбейте заслон Гарта. Освободите возчиков и обоз.",
+	"act2_gart_xiii": "Во второй волне выйдут Гарт и арбалетчик.",
 }
 
-static func for_card(data: Dictionary) -> String:
+static func for_card(data: Dictionary, facts: Dictionary = {}) -> String:
+	if data.id == "act2_gart_xiii" and facts.has("deserters_left"):
+		return "Беглецы ушли. Во второй волне Гарт выйдет один."
 	return String(COPY.get(data.id, data.description))

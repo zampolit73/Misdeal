@@ -72,6 +72,7 @@ var snared: BattleUnit
 var snared_factor := 1.0
 var snare_left := 0.0
 var banner_actor: BattleUnit
+var granary_medic: BattleUnit
 var banner_links: Dictionary = {}
 var banner_intervals: Dictionary = {}
 var trap_hits := 0
@@ -278,7 +279,12 @@ func _setup_role_notice() -> void:
 	elif CUTTHROAT in paths:
 		role_notice.text = "ГОЛОВОРЕЗ · ищет стрелка или мага; перехватите рыцарем."
 	elif MEDIC in paths:
-		role_notice.text = "ЛЕКАРЬ · лечит рядом; не бросайте переднюю линию." if road_card.fight.get("garrison", false) else "ЛЕКАРЬ · лечит союзника; назначьте его первой целью."
+		role_notice.text = "ЛЕКАРЬ · лечит раненых союзников рядом"
+		if road_card.id == "act2_sealed_granary":
+			for actor: BattleUnit in units:
+				if actor.team == 1 and actor.visual_role == "road_field_medic":
+					granary_medic = actor
+					break
 	elif BANNER in paths:
 		role_notice.text = "ЗНАМЕНОСЕЦ · ускоряет атаки рядом; сначала сближение." if road_card.fight.get("garrison", false) else "ЗНАМЕНОСЕЦ · ускоряет атаки рядом; поставьте его целью."
 		for actor: BattleUnit in units:
@@ -322,6 +328,8 @@ func _process_role_effects(delta: float) -> void:
 		_restore_snare()
 		_clear_banner()
 		return
+	if is_instance_valid(granary_medic) and granary_medic.alive:
+		role_notice.text = "ЛЕКАРЬ · до попытки лечения %s сек." % _objective_seconds(granary_medic.support_cooldown)
 	if is_instance_valid(trap_marker):
 		_update_trap(delta)
 	if is_instance_valid(banner_actor):
@@ -496,6 +504,8 @@ func _update_intercept_cue(left: float) -> void:
 func _on_unit_died(dead_unit: BattleUnit) -> void:
 	if dead_unit == objective_actor and is_instance_valid(_intercept_ring):
 		_intercept_ring.hide()
+	if is_instance_valid(granary_medic) and dead_unit == granary_medic:
+		role_notice.text = "ЛЕКАРЬ ПАЛ · лечение прекращено"
 	if is_instance_valid(banner_actor) and dead_unit == banner_actor:
 		_clear_banner()
 		role_notice.text = "ЗНАМЕНОСЕЦ ПАЛ · усиление снято"
