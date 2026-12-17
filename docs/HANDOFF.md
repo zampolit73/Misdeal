@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.55 · 2026-12-17** [Burning Hay](qa/travel_road_v5/burning_hay.md). Next check Three Stone Knocks. Trace the medic’s healing, target selection, priority label and the crossbowman’s opening target.
+
 **Travel 2.54 · 2026-12-17** [Two Captains Yard](qa/travel_road_v5/captains_yard.md). Next inspect Burning Hay, its card and reserve wording, splash range and the firepot warning after deployment.
 
 **Travel 2.53 · 2026-12-17** [Water Gate duo](qa/travel_road_v5/water_gate_duo.md). Next inspect the banner-to-double-crossbow transition at Two Captains Yard, including separate priorities and stale target cleanup.

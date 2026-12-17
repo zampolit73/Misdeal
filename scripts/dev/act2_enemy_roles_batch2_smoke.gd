@@ -172,6 +172,7 @@ func _fight(host: Control, state: Node, id: String) -> void:
 			actor = _find_role(b, role)
 			if actor != null:
 				firepot_seen = true
+				_check(not b.role_notice.visible, "no reserve or deployment warning after firepot arrives")
 				_verify_actor(actor, role)
 				_check(actor.splash_radius == 72 and is_equal_approx(actor.splash_damage_multiplier, 0.55) and actor._get_attack_style() == "ranged", "firepot native ranged splash")
 				actor.diagnostic_attack.connect(func(_attacker: BattleUnit, _target: BattleUnit): strike_victims.clear())

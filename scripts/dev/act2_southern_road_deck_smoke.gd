@@ -355,6 +355,9 @@ func _verify_approved_arenas(host: Control) -> void:
 		await process_frame
 		var description: Label = host.screen.get_node("ActiveCard/BattleDescription")
 		_check(description.size.x <= 466 and description.size.y <= 139 and description.get_line_count() * description.get_line_height() <= 139, "battle description fits left column " + card.id)
+		if card.id == "act2_burning_hay":
+			var preview: String = host.PRINTED_PREVIEWS.for_card(card)
+			_check(preview.contains("поджигатель") and description.text.contains("поджигатель") and description.text.contains("рядом"), "Burning Hay print and reader describe the firepot")
 		if not expected.has(card.id):
 			continue
 		if card.id == "act2_guard_change":
@@ -393,6 +396,23 @@ func _verify_approved_arenas(host: Control) -> void:
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.TRAPPER, deck.SHIELD]) and is_instance_valid(b.trap_marker) and b.trap_marker.visible and b.role_notice.text.contains("СИЛОК"), "ordinary deck trapper visible before battle")
 		elif card.id == "act2_burning_hay":
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD]) and b.encounter.second_wave_unit_paths == PackedStringArray([deck.FIREPOT]) and b.encounter.second_wave_hint.contains("горшки"), "ordinary deck firepot reserve and counterplay")
+			_check(b.role_notice.visible and b.role_notice.text.contains("РЕЗЕРВЕ"), "firepot announced before first wave")
+			b._begin_wave_intermission()
+			var primary: BattleUnit = b.units[0]
+			var neighbor: BattleUnit = b.units[1]
+			primary.position = Vector2(440, 370)
+			neighbor.position = Vector2(368, 370)
+			b.units[2].position = Vector2(200, 370)
+			b._refresh_wave_briefing()
+			_check(b.role_notice.visible and b.role_notice.text.contains(primary.display_name) and b.role_notice.text.contains(neighbor.display_name) and not b.role_notice.text.contains(b.units[2].display_name), "firepot preview includes only allies at most 72 px from first target")
+			neighbor.position.x -= 1
+			b._refresh_wave_briefing()
+			_check(not b.role_notice.visible, "firepot warning clears at 73 px")
+			neighbor.position.x += 1
+			b._refresh_wave_briefing()
+			_check(b.role_notice.visible, "moving back to the edge restores the warning")
+			for hint: Label in [b.combat_plan_controller.ui.field_hint, b.combat_plan_controller.ui.board_hint]:
+				_check(hint.text.contains("поджигатель") and hint.text.contains("Рыцаря") and hint.get_theme_font("font").get_string_size(hint.text, HORIZONTAL_ALIGNMENT_LEFT, -1, hint.get_theme_font_size("font_size")).x <= hint.size.x, "Burning Hay advice fits deployment views")
 		elif card.id == "act2_two_captains_yard":
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD, deck.BANNER]) and b.encounter.second_wave_unit_paths == PackedStringArray([deck.CROSSBOW, deck.CROSSBOW]) and is_instance_valid(b.banner_actor) and b.banner_actor.uses_polished_enemy_art and b.banner_actor.is_support_role(), "ordinary deck banner and unchanged reserve")
 			var front: BattleUnit = b.units[0]

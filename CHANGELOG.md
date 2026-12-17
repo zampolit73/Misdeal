@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.55 · 2026-12-17** [Burning Hay](docs/qa/travel_road_v5/burning_hay.md). Burning Hay now identifies the firepot thrower and highlights allies at risk during redeployment.
+
 **Travel 2.54 · 2026-12-17** [Two Captains Yard](docs/qa/travel_road_v5/captains_yard.md). Two Captains Yard now previews which heroes the two crossbowmen will target as the player repositions the party.
 
 **Travel 2.53 · 2026-12-17** [Water Gate duo](docs/qa/travel_road_v5/water_gate_duo.md). Water Gate now clears the defeated spearman’s notice and suggests how to reach the incoming crossbowman before wave II.

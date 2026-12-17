@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.55 · 2026-12-17** [Burning Hay](qa/travel_road_v5/burning_hay.md). Verified the 72 px splash edge and 18 live two-wave fights. The warning describes deployment and clears before combat.
+
 **Travel 2.54 · 2026-12-17** [Two Captains Yard](qa/travel_road_v5/captains_yard.md). The two crossbowmen’s opening targets matched the preview in both formations at 30/60/120 Hz. Banner removal and single payout verified.
 
 **Travel 2.53 · 2026-12-17** [Water Gate duo](qa/travel_road_v5/water_gate_duo.md). Both heroes acquired the spear at 30/60/120 Hz. Switching the Knight to Assault at intermission kept both heroes alive in all three tested runs.

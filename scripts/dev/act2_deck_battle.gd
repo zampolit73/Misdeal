@@ -75,6 +75,7 @@ var banner_actor: BattleUnit
 var granary_medic: BattleUnit
 var gart_actor: BattleUnit
 var _axe_radius := 0.0
+var _firepot_radius := 0.0
 var banner_links: Dictionary = {}
 var banner_intervals: Dictionary = {}
 var trap_hits := 0
@@ -149,7 +150,9 @@ func _load_selected_encounter() -> EncounterData:
 			data.second_wave_planning_hint = "Лекарь во второй волне · приоритет «Поддержка»"
 			data.wave_two_status = "ВОЛНА II · Полевой лекарь лечит своих."
 		if FIREPOT in data.second_wave_unit_paths:
-			data.second_wave_hint = "Поджигатель бросает горшки. Разведите героев по разным линиям."
+			data.second_wave_hint = "Поджигатель бросает горшки с огнём. Разведите бойцов, чтобы пламя не задело соседей."
+			data.second_wave_planning_hint = "Волна II · поджигатель. Разведите бойцов."
+			data.wave_intermission_status = "ПЕРЕДЫШКА · Из дыма выходит поджигатель."
 			data.wave_two_status = "ВОЛНА II · Горшки бьют по площади."
 		if road_card.id == RUN.BOSS_ID:
 			data.planning_hint = "Сначала щитоносец и арбалетчик"
@@ -292,7 +295,8 @@ func _setup_role_notice() -> void:
 	elif CLEAVER in paths:
 		role_notice.text = "РУБАКА · сильный одиночный удар; держите его у рыцаря."
 	elif FIREPOT in encounter.second_wave_unit_paths:
-		role_notice.text = "ПОДЖИГАТЕЛЬ В РЕЗЕРВЕ · рассредоточьте отряд."
+		_firepot_radius = (load(FIREPOT) as UnitData).splash_radius
+		role_notice.text = "ПОДЖИГАТЕЛЬ В РЕЗЕРВЕ · огонь бьёт по площади."
 	elif SPEARMAN in paths:
 		role_notice.text = "КОПЕЙЩИК · держит дистанцию; используйте дальний урон."
 	elif CUTTHROAT in paths:
@@ -506,9 +510,28 @@ func _update_snare_ring() -> void:
 	_snare_ring.points = _support_ellipse(maxf(24.0, snared.body_radius + 7.0), 9.0, clampf(snare_left / TRAP_DURATION, 0.0, 1.0))
 	_snare_ring.show()
 
+# Formation preview only. BattleUnit evaluates the actual impact after movement.
+func _preview_firepot() -> void:
+	var primary := _nearest_hero_to_second_wave_spawn(0)
+	var nearby := PackedStringArray()
+	if primary != null:
+		for ally: BattleUnit in units:
+			if ally.team == 0 and ally.alive and ally != primary and ally.global_position.distance_to(primary.global_position) <= _firepot_radius:
+				nearby.append(ally.display_name)
+	role_notice.visible = not nearby.is_empty()
+	if role_notice.visible:
+		nearby.insert(0, primary.display_name)
+		role_notice.text = "В зоне риска · " + ", ".join(nearby)
+
+
 func _refresh_wave_briefing() -> void:
 	super._refresh_wave_briefing()
-	if not wave_intermission or road_card.get("id") != "act2_two_captains_yard" or not is_instance_valid(role_notice):
+	if not wave_intermission or not is_instance_valid(role_notice):
+		return
+	if _firepot_radius > 0.0:
+		_preview_firepot()
+		return
+	if road_card.get("id") != "act2_two_captains_yard":
 		return
 	# Reuse the projected spawns and nearest living ally rule of the classic preview.
 	var near := _nearest_hero_to_second_wave_spawn(0)
@@ -523,6 +546,21 @@ func _refresh_wave_briefing() -> void:
 
 
 func _begin_wave_intermission() -> void:
+	# Set advice before the planner rebuilds both deployment views.
+	if _firepot_radius > 0.0:
+		var survivors := 0
+		var knight_alive := false
+		for actor: BattleUnit in units:
+			if actor.team == 0 and actor.alive:
+				survivors += 1
+				if actor.visual_role == "knight":
+					knight_alive = true
+		if survivors == 1:
+			encounter.second_wave_planning_hint = "Волна II · поджигатель бросает горшки с огнём."
+			encounter.second_wave_hint = "Из дыма выходит поджигатель. Он бросает горшки с огнём."
+		elif knight_alive:
+			encounter.second_wave_planning_hint = "Волна II · поджигатель. Поставьте Рыцаря впереди."
+			encounter.second_wave_hint = "Поставьте Рыцаря впереди, а остальных отведите назад. Огонь задевает соседей цели."
 	super._begin_wave_intermission()
 	# The spear is gone. The field and planning board now show the reserve.
 	if wave_intermission and road_card.id == "act2_water_gate" and is_instance_valid(role_notice):
@@ -530,7 +568,7 @@ func _begin_wave_intermission() -> void:
 
 func _start_second_wave() -> void:
 	super._start_second_wave()
-	if battle_wave_index == 2 and road_card.id == "act2_two_captains_yard" and is_instance_valid(role_notice):
+	if battle_wave_index == 2 and is_instance_valid(role_notice) and (_firepot_radius > 0.0 or road_card.id == "act2_two_captains_yard"):
 		role_notice.hide()
 	if battle_wave_index == 2 and is_instance_valid(objective_panel):
 		objective_panel.hide()

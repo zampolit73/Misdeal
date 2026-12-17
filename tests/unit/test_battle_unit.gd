@@ -140,3 +140,19 @@ func test_fractional_lethal_damage_after_mitigation_is_not_overstated() -> void:
 	assert_eq(texts, ["-<1"])
 	assert_eq(unit.hp, 0.0)
 	assert_false(unit.alive)
+
+func test_firepot_splash_uses_inclusive_distance_from_primary_target() -> void:
+	var primary := _knight()
+	var edge := _knight()
+	var outside := _knight()
+	edge.position = primary.position + Vector2(0, 72)
+	outside.position = primary.position - Vector2(0, 73)
+	var thrower := UNIT_SCENE.instantiate() as BattleUnit
+	thrower.configure(preload("res://resources/units/road_firepot.tres"), 1, primary.position + Vector2(180, 0))
+	primary.get_parent().add_child(thrower)
+	thrower.set_process(false)
+	thrower.target = primary
+	thrower._attack_target()
+	assert_almost_eq(primary.max_hp - primary.hp, 12.0, 0.001, "primary hit")
+	assert_almost_eq(edge.max_hp - edge.hp, 6.6, 0.001, "55 percent at 72 px")
+	assert_eq(outside.hp, outside.max_hp, "no damage at 73 px")
