@@ -246,7 +246,7 @@ func _cabinet_detail(cam: Camera3D) -> void:
 			window.queue_free()
 			_fail("cabinet angle")
 			return
-	# Two close studies of the display bindings, still lit by the room.
+	# Three close studies of the display bindings, still lit by the room.
 	window.size = Vector2i(1320,1080)
 	var distance := 4.0
 	lens.set_perspective(rad_to_deg(2.0*atan(540.0/(distance*815.0))),cam.near,cam.far)
@@ -254,7 +254,9 @@ func _cabinet_detail(cam: Camera3D) -> void:
 		var y := 1.79 if archive else 2.98
 		var target := Vector3(-7.42,y,-3.545-0.29*y-(0.295 if archive else 0.025))
 		for view: int in range(3):
-			var yaw: float = [1.14,0.78,2.12][view]
+			var yaw: float = [1.14,0.78,2.24][view]
+			# The reverse sightline crosses the rear arcade. Clip it before the shelf.
+			lens.near = distance-0.75 if view==2 else cam.near
 			lens.global_position = target+Vector3(distance*sin(yaw),0.1333*distance,distance*cos(yaw))
 			lens.look_at(target)
 			lens.rotate_object_local(Vector3.BACK,-0.208)
