@@ -394,6 +394,14 @@ func _chin_bundles() -> ArrayMesh:
 	_feather_roots(brush,rng,next)
 	return brush.commit()
 
+func _add_hair_vertex(brush: SurfaceTool, point: Vector3, normal: Vector3, joint: int, tone: float, t: float) -> void:
+	brush.set_bones(PackedInt32Array([joint,0,0,0]))
+	brush.set_weights(PackedFloat32Array([1,0,0,0]))
+	brush.set_normal(normal.normalized())
+	brush.set_uv(Vector2(tone,t))
+	brush.set_uv2(Vector2(0.5+point.x,1.0-point.y/3.0))
+	brush.add_vertex(point)
+
 # Follow the moustache guides in tools/table_3d/dealer_body.py. Keep
 # these on Head like their opaque cores, including during the discard.
 func _sweep_whiskers(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) -> int:
@@ -419,12 +427,7 @@ func _sweep_whiskers(brush: SurfaceTool, rng: RandomNumberGenerator, first: int)
 				var across := Vector3(side*(0.032+0.423*pow(t,1.8)),0.141*pow(t,-0.24)+0.019*u,0).normalized()
 				for edge: int in [-1,1]:
 					var point := Vector3(side*x,y,z)+across*(edge*radius)
-					brush.set_bones(PackedInt32Array([head,0,0,0]))
-					brush.set_weights(PackedFloat32Array([1,0,0,0]))
-					brush.set_normal(Vector3(side*t*0.48,0.12,1.0).normalized())
-					brush.set_uv(Vector2(tone,f))
-					brush.set_uv2(Vector2(0.5+point.x,1.0-point.y/3.0))
-					brush.add_vertex(point)
+					_add_hair_vertex(brush,point,Vector3(side*t*0.48,0.12,1.0),head,tone,f)
 				if station>0:
 					for offset: int in [0,2,1,1,2,3]:
 						brush.add_index(first-2+offset)
@@ -458,12 +461,7 @@ func _feather_roots(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) 
 				var radius := width*(0.12+0.88*smoothstep(0,0.31,f))*(1.0-0.97*f*f)
 				for edge: int in [-1,1]:
 					var point := Vector3(x+edge*radius,y,z)
-					brush.set_bones(PackedInt32Array([beard,0,0,0]))
-					brush.set_weights(PackedFloat32Array([1,0,0,0]))
-					brush.set_normal(Vector3(u*0.6,-0.13,1).normalized())
-					brush.set_uv(Vector2(tone,f))
-					brush.set_uv2(Vector2(0.5+point.x,1.0-point.y/3.0))
-					brush.add_vertex(point)
+					_add_hair_vertex(brush,point,Vector3(u*0.6,-0.13,1),beard,tone,f)
 				if station>0:
 					for index: int in [0,2,1,1,2,3]:
 						brush.add_index(first-2+index)
