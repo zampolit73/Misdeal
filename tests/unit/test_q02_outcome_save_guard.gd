@@ -391,3 +391,91 @@ func test_elite_resume_with_empty_pool_only_awards_gold_once() -> void:
 	assert_eq(slot.state.resolved_card_ids.count("crypt_guard"), 1)
 	reward.queue_free()
 	await get_tree().process_frame
+
+func _open_merchant(gold: int = 200) -> Control:
+	ARCHIVE.shared.open_profile(slot_path + ".archive")
+	RunState.cards_resolved = 8
+	RunState.gold = gold
+	RunState.camp_stop = {
+		"slot": 8,
+		"stock": ["relic/usurer_key", "relic/dead_mans_shield", "upgrade/knight", "heal"],
+		"sold": []
+	}
+	assert_true(service.write_slot(RunState))
+	var panel := preload("res://scripts/table/camp_stop_panel.gd").new()
+	add_child_autofree(panel)
+	return panel
+
+func _merchant_enter() -> void:
+	for down in [true, false]:
+		var event := InputEventKey.new()
+		event.keycode = KEY_ENTER
+		event.pressed = down
+		get_viewport().push_input(event, true)
+
+func test_merchant_fast_enter_does_not_buy_the_next_focused_item() -> void:
+	var panel = _open_merchant()
+	var shop = panel._merchant
+	shop._offers["relic/usurer_key"].button.grab_focus()
+	_merchant_enter()
+	assert_eq(RunState.gold, 150)
+	assert_true(shop._offers["relic/dead_mans_shield"].button.has_focus())
+	_merchant_enter()
+	assert_eq(RunState.gold, 150, "Auto-focus must not turn a double Enter into two purchases")
+	assert_eq(service.read_slot(RunState).state.artifact_ids, ["usurer_key"])
+	shop._offers["upgrade/knight"].button.grab_focus()
+	_merchant_enter()
+	assert_eq(RunState.gold, 105, "Explicit navigation allows a different purchase")
+	assert_eq(RunState.extra_hero_upgrade_ids.size(), 1)
+
+func test_merchant_failed_checkout_restores_price_then_commits_once() -> void:
+	var panel = _open_merchant()
+	var shop = panel._merchant
+	var original: Dictionary = service.read_slot(RunState)
+	var key: Button = shop._offers["relic/usurer_key"].button
+	var shield: Dictionary = shop._offers["relic/dead_mans_shield"]
+	_block_write()
+	key.pressed.emit()
+	assert_false(panel._message.text.is_empty())
+	assert_eq(service.snapshot(RunState).state, original.state)
+	assert_eq(service.read_slot(RunState), original)
+	assert_false(key.disabled)
+	assert_eq(shield.price.text, "50 ЗОЛОТА")
+	assert_true(ARCHIVE.shared.relics.is_empty())
+	_unblock_write()
+	key.pressed.emit()
+	key.pressed.emit()
+	assert_eq(service.read_slot(RunState, slot_path + ".bak"), original)
+	var purchase: Dictionary = service.read_slot(RunState)
+	assert_eq(purchase.state.gold, 150)
+	assert_eq(purchase.state.camp_stop.sold, ["relic/usurer_key"])
+	assert_eq(shield.price.text, "40 ЗОЛОТА")
+	assert_eq(shop._offers["upgrade/knight"].price.text, "45 ЗОЛОТА")
+	assert_eq(ARCHIVE.shared.relics, {"usurer_key": true})
+	panel.free()
+	RunState.reset_run()
+	assert_eq(service.continue_scene(RunState, purchase), SAVE.TABLE)
+	assert_eq(RunState.camp_stop.stock, original.state.camp_stop.stock)
+	var reopened := preload("res://scripts/table/camp_stop_panel.gd").new()
+	add_child_autofree(reopened)
+	assert_true(reopened._merchant._offers["relic/usurer_key"].button.disabled)
+	assert_eq(reopened._merchant._offers["relic/dead_mans_shield"].price.text, "40 ЗОЛОТА")
+	assert_eq(RunState.artifact_ids, ["usurer_key"])
+	assert_eq(RunState.gold, 150)
+
+func test_merchant_fast_enter_does_not_exit_after_last_affordable_item() -> void:
+	var panel = _open_merchant(50)
+	var shop = panel._merchant
+	shop._offers["relic/usurer_key"].button.grab_focus()
+	_merchant_enter()
+	assert_eq(RunState.gold, 0)
+	assert_true(shop._leave.has_focus())
+	_merchant_enter()
+	assert_false(RunState.camp_stop.is_empty())
+	assert_eq(service.read_slot(RunState).state.camp_stop.sold, ["relic/usurer_key"])
+	# Expire the repeat window without sleeping in the test suite.
+	shop._guard_until = 0
+	_merchant_enter()
+	assert_true(RunState.camp_stop.is_empty())
+	assert_true(service.read_slot(RunState).state.camp_stop.is_empty())
+	assert_eq(RunState.cards_resolved, 8)

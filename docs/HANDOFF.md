@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.31 · 2026-12-17** [Merchant checkout](qa/travel_road_v5/merchant_checkout.md). Merchant purchase, rollback and reload verified. Next check the paid healing and training paths with wounded companions and a failed write. Verify HP, extra tier, sold status and the return to IX. Inspect the GUT child warning in test_build_relics.gd separately.
+
 **Travel 2.30 · 2026-12-17** [Elite trophy preview](qa/travel_road_v5/elite_preview.md). Crypt Guard preview and fallback gold are covered. Next verify Save & Exit at a merchant camp after a purchase. Compare stock, gold, owned relics and archive on Continue, including a failed checkout write. Check the latest PR smoke result.
 
 **Travel 2.29 · 2026-12-17** [Relic recovery and shader checks](qa/travel_road_v5/wager_relic.md). Death Wager relic retry and independent archive recovery are covered. Next follow the elite trophy selection through Save & Exit, Continue and claim. Verify the offered pool and distinguish preview selection from an acquired relic. Check PR smoke and the Act II exit cleanup log.

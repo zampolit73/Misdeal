@@ -75,4 +75,4 @@ func _choose(action: String) -> void:
 		_message.text = "Осталось %d золота." % RunState.gold
 		if not delta.is_empty(): _message.text += " " + delta
 		_message.tooltip_text = BUILD.changes(before, after)
-		_action_buttons = _merchant.refresh()
+		_action_buttons = _merchant.refresh(true)

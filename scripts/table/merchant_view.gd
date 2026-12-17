@@ -8,6 +8,7 @@ const STOPS := preload("res://scripts/core/run_camp_stops.gd")
 const RELIC_FEEDBACK := preload("res://scripts/reward/relic_reward_feedback.gd")
 const DESIGN := preload("res://assets/pixel/ui/merchant_v2/layout_1280x720.json")
 const PLATE := preload("res://assets/pixel/ui/merchant_v2/merchant_plate.webp")
+const REPEAT_GUARD_MS := 300
 const BONE := Color("e5c8ab")
 const INK := Color("251810")
 const MUTED := Color("7a5d4b")
@@ -17,6 +18,8 @@ var _stats: Array[Label] = []
 var _offers: Dictionary = {}
 var _items: Array[Button] = []
 var _leave: Button
+var _auto_focus: Button
+var _guard_until := 0
 
 
 func build(title: String, intro: String) -> void:
@@ -54,7 +57,23 @@ func build(title: String, intro: String) -> void:
 	refresh()
 
 
-func refresh() -> Array[Button]:
+func _input(event: InputEvent) -> void:
+	# A second accept can otherwise buy the next item or close the shop.
+	if _auto_focus == null or not event.is_action_pressed("ui_accept", true):
+		return
+	if Time.get_ticks_msec() < _guard_until and _auto_focus.has_focus():
+		get_viewport().set_input_as_handled()
+
+
+func _focus_after_refresh(button: Button, purchased: bool) -> void:
+	button.grab_focus()
+	if purchased and button.has_focus():
+		_auto_focus = button
+		_guard_until = Time.get_ticks_msec() + REPEAT_GUARD_MS
+		button.focus_exited.connect(func() -> void: _auto_focus = null, CONNECT_ONE_SHOT)
+
+
+func refresh(purchased: bool = false) -> Array[Button]:
 	var values := ["ЗОЛОТО  %d" % RunState.gold, "ОТРЯД  %d/3" % RunState.get_party_size(),
 		"РАЗВИТИЕ  %d" % RunState.hero_upgrade_ids.size(), "ДОП.  " + RunState.get_extra_upgrade_progress_text(),
 		"РЕЛИКВИИ  %d" % RunState.artifact_ids.size()]
@@ -84,9 +103,9 @@ func refresh() -> Array[Button]:
 	if not _leave.has_focus() and (focused not in _items or focused.disabled):
 		for button in _items:
 			if not button.disabled:
-				button.grab_focus()
+				_focus_after_refresh(button, purchased)
 				return _items
-		_leave.grab_focus()
+		_focus_after_refresh(_leave, purchased)
 	return _items
 
 
