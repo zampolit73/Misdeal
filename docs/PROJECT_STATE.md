@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act II · V27 QA only · 2026-12-17** [Shield angle](qa/arena_scale_pass/v27/README.md) Shield approach verified in 54 Linux and 18 Windows headless pairs. Native Linux captures only.
+
 **Act II · V26 QA only · 2026-12-17** [Knight clearance](qa/arena_scale_pass/v26/README.md) V26 keeps the passing lane open and groups the Knight caption with HP. 33556 paired ticks matched V25.
 
 **Act II · V25 QA only · 2026-12-17** [Hero spacing](qa/arena_scale_pass/v25/README.md) The Knight takes the far side past ranged allies in the two grain road previews. 33556 simulation ticks matched V24.

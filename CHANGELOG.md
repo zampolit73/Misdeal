@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II · V27 QA only · 2026-12-17** [Shield angle](docs/qa/arena_scale_pass/v27/README.md) Moved the shield to the outside of shared melee contacts in two isolated grain road fights.
+
 **Act II · V26 QA only · 2026-12-17** [Knight clearance](docs/qa/arena_scale_pass/v26/README.md) Adjusted Knight turn clearance and name placement in two isolated grain road encounters.
 
 **Act II · V25 QA only · 2026-12-17** [Hero spacing](docs/qa/arena_scale_pass/v25/README.md) Staged the Knight passing allies and tracked hero silhouette intersections on both grain roads in F6.
