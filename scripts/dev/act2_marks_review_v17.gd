@@ -43,6 +43,15 @@ func measure(b: Control) -> Array:
 			if overlap(x,y.tag) or overlap(y,x.tag): stats[3]+=1
 	return stats
 
+func still_ticks() -> Array:
+	return [60,138,174,228,278]
+
+func clip_ticks() -> int:
+	return 300
+
+func matches_plate(b: Control) -> bool:
+	return b.battle_backdrop.texture is ImageTexture
+
 func capture(b: Control, version: String, n: int, stream: FileAccess) -> void:
 	var clock: float = b.combat_elapsed
 	paused = true
@@ -51,7 +60,7 @@ func capture(b: Control, version: String, n: int, stream: FileAccess) -> void:
 	var frame := root.get_texture().get_image()
 	assert(clock==b.combat_elapsed and frame.get_size()==size)
 	frame.convert(Image.FORMAT_RGB8)
-	if n in [999,60,138,174,228,278]:
+	if n==999 or n in still_ticks():
 		var status := frame.save_png(args[0].path_join("%s_%03d.png" % [version,n]))
 		assert(status==OK)
 	if n!=999 and stream!=null:
@@ -87,7 +96,7 @@ func compare(key: String, party: Array) -> void:
 		b.isolated_encounter_review = true
 		root.add_child(b)
 		for f in 12: await process_frame
-		assert(b.encounter.encounter_id==key and b.battle_backdrop.texture is ImageTexture)
+		assert(b.encounter.encounter_id==key and matches_plate(b))
 		assert(is_instance_valid(b._ritual_stage)==expects_stage(version))
 		var stream: FileAccess
 		if native:
@@ -120,15 +129,15 @@ func compare(key: String, party: Array) -> void:
 			if not b.combat_live: continue
 			var frame_counts := measure(b)
 			for i in stats.size(): stats[i]+=frame_counts[i]
-			if native and n<300:
+			if native and n<clip_ticks():
 				if b.combat_elapsed+0.0001<float(n)/60.0: continue
 				assert(absf(b.combat_elapsed-float(n)/60.0)<0.0001)
-				if n%2==0 and (stream!=null or n in [60,138,174,228,278]):
+				if n%2==0 and (stream!=null or n in still_ticks()):
 					await capture(b,clips,n,stream)
 			n += 1
 		assert(b.battle_finished and count==reference.size())
 		if stream!=null:
-			assert(stream.get_position()==150*1280*720*3)
+			assert(stream.get_position()==(clip_ticks()>>1)*1280*720*3)
 			stream.close()
 		var index := 0 if version=="before" else 1
 		for i in stats.size():
