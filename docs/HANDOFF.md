@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.26 · 2026-12-17** [Marked hold and Continue](qa/travel_road_v5/hold_marked.md). All three protected cards returned on time after reloading. Future neighbours differed from uninterrupted play on both revisions. Next check the same saved hand through the real menu twice. Separate changes to visible or previously revealed cards from later random draws. Do not alter RNG or the save schema without establishing the intended contract.
+
 **Travel 2.25 · 2026-12-17** [Marked return](qa/travel_road_v5/held_mark.md) covers both sides of III, including Continue, focus and double activation. Next check the opposite sequence. Hold a card that already has a mark, then take its neighbour. Verify the refusal count, Defiance, the absence of a stale seal and the next return through Continue. Reproduce a fault before changing rules. The separate Death Wager work below remains independent.
 
 **Death Wager upper swing · 2026-12-16** [Line / Staged complete](qa/DEATH_WAGER_UPPER.md) for the 78 recorded battles. Next reproduce pack / Staged with Jack in seeds 773 at 120 Hz, tick 1342, and 2837 at 60 Hz, tick 671. The upper Thrall is left of the Knight in simulation and right of him on screen. Check facing and available space. Retain both 120 Hz controls, 2473 and 3779.

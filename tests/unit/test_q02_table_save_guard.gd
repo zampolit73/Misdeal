@@ -212,3 +212,50 @@ func test_held_return_with_mark_keeps_terms_and_focus_after_continue(mark_index 
 		if not restored:
 			RunState.reset_run()
 			assert_eq(service.continue_scene(RunState, slot), SAVE.TABLE)
+
+func test_holding_mark_declines_once_and_preserves_partner(prior = use_parameters([0, 1])) -> void:
+	RunState.cards_resolved = 2
+	RunState.defiance_refusal_count = prior
+	var marked := RunState.wizard_mark_card_id
+	var partner := RunState.current_offer_ids[1]
+	var gold := RunState.gold
+	var table := TABLE.instantiate()
+	add_child_autofree(table)
+	await get_tree().create_timer(1.5).timeout
+	var hold: Button = table.hold_a_button
+	var before: Dictionary = service.snapshot(RunState).state
+	hold.mouse_entered.emit()
+	var preview: String = table.wizard_line.text
+	assert_string_contains(preview, "Неповиновение" if prior == 1 else "сниму печать")
+	hold.mouse_exited.emit()
+	assert_eq(table.wizard_line.text, table.default_wizard_line)
+	hold.grab_focus()
+	assert_eq(table.wizard_line.text, preview)
+	assert_eq(service.snapshot(RunState).state, before)
+	hold.pressed.emit()
+	hold.pressed.emit()
+	await get_tree().create_timer(1.2).timeout
+	assert_eq(get_viewport().gui_get_focus_owner(), table.offer_b_button)
+	assert_eq(RunState.held_card_id, marked)
+	assert_false(table.offer_a_button.get_node("Mark").visible)
+	assert_string_contains(table.wizard_line.text, "Печать снята")
+	assert_eq(table.wizard_line.text.contains("Неповиновение"), prior == 1)
+	table._on_offer_button_mouse_entered(table.offer_b_button)
+	table._on_offer_button_mouse_exited(table.offer_b_button)
+	assert_eq(table.wizard_line.text, table.default_wizard_line)
+	assert_true(service.write_slot(RunState))
+	var slot: Dictionary = service.read_slot(RunState)
+	table.queue_free()
+	await get_tree().process_frame
+	RunState.reset_run()
+	assert_eq(service.continue_scene(RunState, slot), SAVE.TABLE)
+	assert_eq(RunState.held_card_id, marked)
+	assert_false(RunState.hold_offer_card(marked))
+	assert_true(RunState.choose_card(partner))
+	assert_eq(RunState.wizard_mark_card_id, "")
+	assert_eq(RunState.defiance_refusal_count, 1 - prior)
+	assert_eq(RunState.defiance_order_ready, prior == 1)
+	assert_eq(RunState.get_wizard_memory_count("wizard_mark_decline"), 1)
+	assert_eq(RunState.get_wizard_memory_count("defiance_ready"), prior)
+	assert_eq(RunState.gold, gold)
+	assert_false(RunState.wizard_mark_danger_active)

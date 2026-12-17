@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.26 · 2026-12-17** [Hold a marked offer](qa/travel_road_v5/hold_marked.md). The Hold button previews loss of the seal and warns when this would unlock Defiance. Confirmation survives pointer exit. Non-combat timing copy accounts for mandatory battles. No changes to the deck, refusal rules or save fields.
+
 **Travel 2.25 · 2026-12-17** [Wizard mark on a return deal](qa/travel_road_v5/held_mark.md). The Table names the held card and distinguishes the two positions of the seal. Hover, keyboard focus and inspection show the same gold and enemy damage. Existing save, reward and combat rules remain intact.
 
 **Death Wager upper swing · 2026-12-16** [Upper Thrall](qa/DEATH_WAGER_UPPER.md) reached the Knight on all 390 measured line / Staged hits, bringing both Thralls to 702 of 702 in that set. All formations combined reached 1,554 of 1,712 in 299 pairs with unchanged simulation, outcomes and half-hidden tick counts. The QA build passed 584 unit tests.
