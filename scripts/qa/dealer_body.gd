@@ -339,6 +339,9 @@ void vertex(){
 	float squeeze=(0.005*side+0.006*muscle.w)*lower;
 	// Bend the free ends only. Both the opaque locks and the fine
 	// filaments use the same bind coordinates and deformation.
+	float sweep=smoothstep(0.08,0.15,ax)*(1.0-smoothstep(0.19,0.24,ax))
+		*smoothstep(1.54,1.66,y)*(1.0-smoothstep(1.78,1.83,y));
+	VERTEX.y+=hair_weight*sweep*(0.012*grin-0.003*mouth.z);
 	float free_end=hair_weight*(1.0-smoothstep(1.15,1.71,y));
 	float group=sin(26.0*x+3.4*y);
 	VERTEX.x+=free_end*(follow_through.x*(0.86+0.14*group)+0.003*group);
@@ -357,7 +360,8 @@ func _chin_bundles() -> ArrayMesh:
 	brush.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 61187
-	for strand: int in range(144):
+	const CHIN_COUNT := 144
+	for strand: int in range(CHIN_COUNT):
 		var u := (strand+rng.randf())/72.0-1.0
 		var side := absf(u)
 		var turn := rng.randf_range(-0.009,0.009)
@@ -386,7 +390,44 @@ func _chin_bundles() -> ArrayMesh:
 				var a := strand*20+(station-1)*2
 				for offset: int in [0,2,1,1,2,3]:
 					brush.add_index(a+offset)
+	_sweep_whiskers(brush,rng,CHIN_COUNT*20)
 	return brush.commit()
+
+# Follow the moustache guides in tools/table_3d/dealer_body.py. Keep
+# these on Head like their opaque cores, including during the discard.
+func _sweep_whiskers(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) -> void:
+	for side: int in [-1,1]:
+		for strand: int in range(96):
+			var u := (strand+rng.randf())/96.0
+			var guide := roundi(u*16.0)
+			var phase := rng.randf_range(0.0,TAU)
+			var width := rng.randf_range(0.00065,0.00162)
+			var tone := rng.randf_range(0.035,0.78)
+			var depth := rng.randf_range(0.004,0.018)
+			var finish := rng.randf_range(0.89,1.065)
+			for station: int in range(15):
+				var f := station/14.0
+				var t := lerpf(0.18,finish,f)
+				var x := 0.002+0.186*pow(t,0.76)+0.019*u*t+0.007*sin(3*u+6*t)
+				var y := 1.841-0.074*u-0.032*t-0.151*pow(t,2.8)+0.009*cos(7*t+2*u)
+				y += 0.005*side+0.006*sin(5*guide+5*t)+0.005*sin(phase+7*t)
+				var z := 0.827+0.037*sin(t*PI)-0.051*t+0.014*u+0.009*cos(guide*3)+0.044*pow(t,4)
+				z += depth+0.004*sin(phase+9*t)
+				var radius := width*smoothstep(-0.05,0.19,f)*(1.0-0.97*f*f)
+				# Rotate the ribbon across the bend from horizontal to vertical.
+				var across := Vector3(side*(0.032+0.423*pow(t,1.8)),0.141*pow(t,-0.24)+0.019*u,0).normalized()
+				for edge: int in [-1,1]:
+					var point := Vector3(side*x,y,z)+across*(edge*radius)
+					brush.set_bones(PackedInt32Array([head,0,0,0]))
+					brush.set_weights(PackedFloat32Array([1,0,0,0]))
+					brush.set_normal(Vector3(side*t*0.48,0.12,1.0).normalized())
+					brush.set_uv(Vector2(tone,f))
+					brush.set_uv2(Vector2(0.5+point.x,1.0-point.y/3.0))
+					brush.add_vertex(point)
+				if station>0:
+					for offset: int in [0,2,1,1,2,3]:
+						brush.add_index(first-2+offset)
+				first += 2
 
 func _fit_chin(wisps: ShaderMaterial) -> void:
 	var patch := rig.get_node_or_null("ChinBundles") as MeshInstance3D
@@ -622,7 +663,7 @@ shader_type spatial;
 render_mode cull_disabled, blend_mix, depth_draw_never, shadows_disabled;
 """ + FACE_MOTION + """
 void fragment(){
-	// One material for all 656 tapered strips. Tone is constant per hair.
+	// Shared material for chin, moustache and guard hairs. Tone is constant per hair.
 	float x=UV2.x-0.5;
 	float y=(1.0-UV2.y)*3.0;
 	float side=smoothstep(0.16,0.34,abs(x));
