@@ -47,6 +47,86 @@ func _filter_maps(meshes: Array[Node]) -> void:
 						filtered[texture] = texture
 			mat.albedo_texture = filtered[source]
 
+# Match the seven-sided sweeps in dealer_body.py by bind position.
+# The export may reorder vertices or split normals between triangles.
+func _lock_station(guide: int, station: int) -> Vector3:
+	var u := guide/22.0
+	var t := station/15.0
+	var start := 1.68+0.285*u*u+0.006*cos(guide*4)
+	var end := 1.082+0.196*pow(absf(u),1.85)+0.037*sin(7*guide)+0.023*cos(1.7*guide)
+	var curl := 0.023*sin(t*10+u*4)+0.009*sin(14*t+guide*0.67)
+	var x := 0.294*u*(1.0-0.43*pow(t,2.25))+curl*t+0.011*sin(PI*t)*u+0.008*sin(11*t+3*u)
+	var z := 0.849-0.167*u*u+0.057*t+0.018*cos(7*t+guide)+0.020*sin(PI*t*1.3+u*5)
+	return Vector3(x,lerpf(start,end,t),z-0.062*pow(maxf(0,1-t*7),2))
+
+func _shape_locks() -> void:
+	var source := portrait.mesh as ArrayMesh
+	if source == null or source.get_blend_shape_count()!=0:
+		return
+	var shaped := ArrayMesh.new()
+	var rings := 0
+	for surface: int in range(source.get_surface_count()):
+		var data := source.surface_get_arrays(surface)
+		var finish := source.surface_get_material(surface)
+		if finish != null and finish.resource_name in ["IronGrey","Charcoal","Silver"]:
+			rings += _taper_rings(data)
+		shaped.add_surface_from_arrays(source.surface_get_primitive_type(surface),data)
+		shaped.surface_set_material(surface,finish)
+		shaped.surface_set_name(surface,source.surface_get_name(surface))
+	# Leave substitute heads untouched if their topology differs.
+	if rings == 41*4:
+		portrait.mesh = shaped
+		print("DEALER_LOCKS_FIT ",rings)
+	else:
+		push_warning("Dealer lock fit skipped, matched %d rings" % rings)
+
+func _taper_rings(data: Array) -> int:
+	var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+	var lookup := {}
+	for i: int in range(points.size()):
+		var p := points[i]
+		if p.y<1.48 or p.y>1.96 or p.z<0.54:
+			continue
+		var key := Vector3i((p*10000.0).round())
+		if not lookup.has(key):
+			lookup[key] = []
+		lookup[key].append(i)
+	var count := 0
+	for guide: int in range(-20,21):
+		for station: int in range(4):
+			var center := _lock_station(guide,station)
+			var axis := _lock_station(guide,station+1)-_lock_station(guide,maxi(0,station-1))
+			var across := Vector3(-axis.y,axis.x,0).normalized()
+			var t := station/15.0
+			var radius := 0.027*(1.0-pow(t,1.89))*minf(1,0.48+7*t)+0.00032
+			var indices: Array[int] = []
+			for corner: int in range(7):
+				var a := TAU*corner/7.0
+				var ref := center+radius*(across*cos(a)+Vector3.BACK*0.70*sin(a))
+				var key := Vector3i((ref*10000.0).round())
+				# Include neighbours at a quantization boundary.
+				var found := false
+				for offset in [Vector3i.ZERO,Vector3i.UP,Vector3i.DOWN,Vector3i.LEFT,Vector3i.RIGHT,Vector3i.BACK,Vector3i.FORWARD]:
+					for index: int in lookup.get(key+offset,[]):
+						if points[index].distance_squared_to(ref)<1e-10:
+							indices.append(index)
+							found = true
+					if found:
+						break
+				if not found:
+					indices.clear()
+					break
+			if indices.is_empty():
+				continue
+			var f := station/4.0
+			var taper := 0.085+0.915*smoothstep(-0.09,1.0,f)
+			var inset := Vector3(0.009*sin(guide*3.7),0.018+0.009*cos(guide*4.2),-0.020)
+			for index: int in indices:
+				points[index] = center+(points[index]-center)*taper+inset*(1.0-f)*(1.0-f)
+			count += 1
+	data[Mesh.ARRAY_VERTEX] = points
+	return count
+
 func mount() -> bool:
 	var doc := GLTFDocument.new()
 	var state := GLTFState.new()
@@ -76,6 +156,7 @@ func mount() -> bool:
 		wrists.append(rig.find_bone("Wrist"+suffix))
 	if lids.has(-1) or irises.has(-1) or brows.has(-1) or beard < 0 or eyes.has(-1) or digits.has(-1) or chest < 0 or elbows.has(-1) or wrists.has(-1):
 		return false
+	_shape_locks()
 	var meshes := model.find_children("*", "MeshInstance3D", true, false)
 	_filter_maps(meshes)
 	var skin := ShaderMaterial.new()
