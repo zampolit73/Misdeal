@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II · V25 QA only · 2026-12-17** [Hero spacing](docs/qa/arena_scale_pass/v25/README.md) Staged the Knight passing allies and tracked hero silhouette intersections on both grain roads in F6.
+
 **Act II · V24 QA only · 2026-12-17** [Field medic](docs/qa/arena_scale_pass/v24/README.md) Reserved fighter silhouettes and foot rings when placing the field medic caption in the granary review.
 
 **Act II · V23 QA only · 2026-12-17** [Grain roads](docs/qa/arena_scale_pass/v23/README.md) Added a rainy field and a sunlit granary yard to the F6 arena review.

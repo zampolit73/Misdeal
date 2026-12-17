@@ -1,0 +1,120 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SAMPLE act2_sack_under_canvas ["knight", "ranger", "mage"] before [87, 30, 55, 0, 0, 0] ticks 191
+CONTACT royal_deserter_shield mage actual 73.8 drawn 80.8
+CONTACT knight royal_deserter_shield actual 78.2 drawn 80.8
+SAMPLE act2_sack_under_canvas ["knight", "ranger", "mage"] after [0, 0, 0, 0, 0, 0] ticks 191
+SAMPLE act2_sack_under_canvas ["ranger", "mage", "knight"] before [0, 0, 29, 0, 0, 0] ticks 199
+CONTACT road_cleaver knight actual 76.7 drawn 77.7
+CONTACT knight road_cleaver actual 76.7 drawn 77.7
+CONTACT knight road_cleaver actual 76.7 drawn 77.7
+CONTACT royal_deserter_shield knight actual 75.8 drawn 76.1
+CONTACT knight royal_deserter_shield actual 75.8 drawn 76.1
+CONTACT royal_deserter_shield knight actual 75.8 drawn 76.1
+CONTACT knight royal_deserter_shield actual 75.8 drawn 76.1
+SAMPLE act2_sack_under_canvas ["ranger", "mage", "knight"] after [0, 4, 0, 0, 0, 0] ticks 199
+SAMPLE act2_sack_under_canvas ["mage", "knight", "ranger"] before [107, 0, 5, 0, 0, 0] ticks 184
+CONTACT road_cleaver ranger actual 74.0 drawn 74.0
+CONTACT knight road_cleaver actual 75.1 drawn 72.8
+CONTACT knight royal_deserter_shield actual 45.9 drawn 80.8
+SAMPLE act2_sack_under_canvas ["mage", "knight", "ranger"] after [30, 0, 0, 0, 0, 0] ticks 184
+SAMPLE act2_sack_under_canvas ["knight", "ranger"] before [67, 0, 0, 0, 0, 0] ticks 178
+CONTACT knight royal_deserter_shield actual 74.5 drawn 80.8
+SAMPLE act2_sack_under_canvas ["knight", "ranger"] after [0, 0, 0, 0, 0, 0] ticks 178
+SAMPLE act2_sack_under_canvas ["knight", "mage"] before [0, 90, 0, 0, 0, 0] ticks 208
+CONTACT knight royal_deserter_shield actual 76.7 drawn 80.8
+CONTACT royal_deserter_shield mage actual 75.8 drawn 80.9
+CONTACT knight royal_deserter_shield actual 65.4 drawn 80.8
+SAMPLE act2_sack_under_canvas ["knight", "mage"] after [0, 0, 0, 0, 0, 0] ticks 208
+SAMPLE act2_sack_under_canvas ["ranger", "mage"] before [0, 0, 8, 0, 0, 0] ticks 206
+CONTACT royal_deserter_shield mage actual 74.8 drawn 74.8
+SAMPLE act2_sack_under_canvas ["ranger", "mage"] after [0, 0, 0, 0, 0, 0] ticks 206
+SAMPLE act2_sack_under_canvas ["knight"] before [0, 0, 0, 0, 0, 0] ticks 211
+CONTACT road_cleaver knight actual 74.0 drawn 74.9
+CONTACT knight road_cleaver actual 74.0 drawn 74.9
+CONTACT knight road_cleaver actual 74.0 drawn 74.9
+CONTACT royal_deserter_shield knight actual 75.6 drawn 76.3
+CONTACT knight royal_deserter_shield actual 75.6 drawn 76.3
+CONTACT royal_deserter_shield knight actual 75.6 drawn 76.3
+CONTACT knight royal_deserter_shield actual 75.6 drawn 76.3
+SAMPLE act2_sack_under_canvas ["knight"] after [0, 0, 0, 0, 0, 0] ticks 211
+SAMPLE act2_sack_under_canvas ["ranger"] before [0, 0, 0, 0, 0, 0] ticks 207
+SAMPLE act2_sack_under_canvas ["ranger"] after [0, 0, 0, 0, 0, 0] ticks 207
+SAMPLE act2_sack_under_canvas ["mage"] before [0, 0, 0, 0, 0, 0] ticks 226
+CONTACT royal_deserter_shield mage actual 75.2 drawn 75.2
+SAMPLE act2_sack_under_canvas ["mage"] after [0, 0, 0, 0, 0, 0] ticks 226
+ROOM act2_sack_under_canvas [[261, 30], [120, 4], [97, 0], [0, 0], [0, 0], [0, 0]]
+SAMPLE act2_sealed_granary ["knight", "ranger", "mage"] before [84, 127, 146, 0, 0, 0] ticks 307
+CONTACT royal_deserter_shield mage actual 74.6 drawn 80.8
+CONTACT royal_deserter_shield mage actual 71.9 drawn 80.7
+CONTACT knight royal_deserter_shield actual 77.6 drawn 80.8
+CONTACT knight road_deserter_crossbow actual 75.8 drawn 76.2
+CONTACT knight road_deserter_crossbow actual 75.8 drawn 76.2
+SAMPLE act2_sealed_granary ["knight", "ranger", "mage"] after [0, 73, 0, 0, 0, 0] ticks 307
+SAMPLE act2_sealed_granary ["ranger", "mage", "knight"] before [0, 8, 211, 0, 0, 0] ticks 411
+CONTACT knight royal_deserter_shield actual 75.4 drawn 76.1
+CONTACT royal_deserter_shield knight actual 75.4 drawn 76.1
+CONTACT knight royal_deserter_shield actual 75.4 drawn 76.1
+CONTACT royal_deserter_shield knight actual 75.4 drawn 76.1
+CONTACT knight royal_deserter_shield actual 75.4 drawn 76.1
+CONTACT royal_deserter_shield knight actual 72.0 drawn 72.7
+CONTACT knight royal_deserter_shield actual 58.5 drawn 71.0
+CONTACT road_field_medic knight actual 68.9 drawn 71.0
+CONTACT knight road_field_medic actual 68.9 drawn 71.0
+CONTACT knight road_deserter_crossbow actual 75.0 drawn 76.0
+CONTACT knight road_deserter_crossbow actual 75.0 drawn 76.0
+SAMPLE act2_sealed_granary ["ranger", "mage", "knight"] after [0, 19, 0, 0, 0, 0] ticks 411
+SAMPLE act2_sealed_granary ["mage", "knight", "ranger"] before [178, 0, 79, 0, 0, 0] ticks 311
+CONTACT knight royal_deserter_shield actual 75.7 drawn 80.8
+CONTACT royal_deserter_shield ranger actual 74.5 drawn 81.2
+CONTACT knight royal_deserter_shield actual 77.1 drawn 80.8
+CONTACT royal_deserter_shield ranger actual 75.5 drawn 80.8
+CONTACT knight road_field_medic actual 72.1 drawn 70.9
+CONTACT knight road_deserter_crossbow actual 75.4 drawn 75.9
+CONTACT knight road_deserter_crossbow actual 75.4 drawn 75.9
+SAMPLE act2_sealed_granary ["mage", "knight", "ranger"] after [44, 0, 0, 0, 0, 0] ticks 311
+SAMPLE act2_sealed_granary ["knight", "ranger"] before [170, 0, 0, 0, 0, 0] ticks 336
+CONTACT royal_deserter_shield ranger actual 72.9 drawn 80.7
+CONTACT knight royal_deserter_shield actual 78.7 drawn 80.8
+CONTACT royal_deserter_shield ranger actual 65.7 drawn 80.9
+CONTACT knight royal_deserter_shield actual 77.4 drawn 80.8
+CONTACT road_field_medic ranger actual 68.7 drawn 68.7
+CONTACT knight road_field_medic actual 49.4 drawn 71.0
+CONTACT knight road_deserter_crossbow actual 75.7 drawn 76.2
+SAMPLE act2_sealed_granary ["knight", "ranger"] after [56, 0, 0, 0, 0, 0] ticks 336
+SAMPLE act2_sealed_granary ["knight", "mage"] before [0, 165, 0, 0, 0, 0] ticks 326
+CONTACT royal_deserter_shield mage actual 74.2 drawn 80.7
+CONTACT knight royal_deserter_shield actual 77.7 drawn 80.8
+CONTACT royal_deserter_shield mage actual 56.8 drawn 80.9
+CONTACT knight royal_deserter_shield actual 78.7 drawn 80.8
+CONTACT road_field_medic mage actual 68.1 drawn 68.1
+CONTACT knight road_field_medic actual 52.9 drawn 71.0
+CONTACT knight road_deserter_crossbow actual 74.2 drawn 74.7
+SAMPLE act2_sealed_granary ["knight", "mage"] after [0, 66, 0, 0, 0, 0] ticks 326
+SAMPLE act2_sealed_granary ["ranger", "mage"] before [0, 0, 71, 0, 0, 0] ticks 325
+CONTACT royal_deserter_shield mage actual 74.8 drawn 74.8
+CONTACT road_field_medic mage actual 68.2 drawn 68.2
+SAMPLE act2_sealed_granary ["ranger", "mage"] after [0, 0, 0, 0, 0, 0] ticks 325
+SAMPLE act2_sealed_granary ["knight"] before [0, 0, 0, 0, 0, 0] ticks 447
+CONTACT knight royal_deserter_shield actual 77.6 drawn 78.5
+CONTACT royal_deserter_shield knight actual 75.4 drawn 76.3
+CONTACT knight royal_deserter_shield actual 75.4 drawn 76.3
+CONTACT royal_deserter_shield knight actual 75.4 drawn 76.3
+CONTACT knight royal_deserter_shield actual 75.4 drawn 76.3
+CONTACT knight royal_deserter_shield actual 75.0 drawn 76.0
+CONTACT road_field_medic knight actual 69.5 drawn 71.0
+CONTACT knight road_field_medic actual 69.5 drawn 71.0
+CONTACT knight road_field_medic actual 69.5 drawn 71.0
+CONTACT knight road_deserter_crossbow actual 76.3 drawn 77.1
+CONTACT knight road_deserter_crossbow actual 73.9 drawn 74.7
+CONTACT knight road_deserter_crossbow actual 73.9 drawn 74.7
+SAMPLE act2_sealed_granary ["knight"] after [0, 0, 0, 0, 0, 0] ticks 447
+SAMPLE act2_sealed_granary ["ranger"] before [0, 0, 0, 0, 0, 0] ticks 290
+CONTACT royal_deserter_shield ranger actual 75.5 drawn 75.5
+SAMPLE act2_sealed_granary ["ranger"] after [0, 0, 0, 0, 0, 0] ticks 290
+SAMPLE act2_sealed_granary ["mage"] before [0, 0, 0, 0, 0, 0] ticks 341
+CONTACT royal_deserter_shield mage actual 74.5 drawn 74.5
+CONTACT road_field_medic mage actual 68.6 drawn 68.6
+SAMPLE act2_sealed_granary ["mage"] after [0, 0, 0, 0, 0, 0] ticks 341
+ROOM act2_sealed_granary [[432, 100], [300, 158], [507, 0], [0, 0], [0, 0], [0, 0]]
+V25 OK 18 pairs 4904 ticks
