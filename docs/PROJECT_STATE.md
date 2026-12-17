@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.65 · a3d5ab5 / cea2636 (2026-12-17)** [Dealer expression](qa/TABLE_3D_PROTOTYPE.md) follows the existing discard clock on each side. The model, skin shading and lid response are in a3d5ab5. Optional capture in cea2636. No changes to saves, gameplay, GLB or 2D campaign.
+
 **Table 3D V0.64 · 0edfb6e (2026-12-17)** The [3D dealer](qa/TABLE_3D_PROTOTYPE.md) now uses the shared facial deformation to place the inner moustache roots and vary coverage during the grin. No change to timings, the GLB or game state.
 
 **Table 3D V0.63 · ff5628d (2026-12-17)** The [3D dealer](qa/TABLE_3D_PROTOTYPE.md) reshapes 164 cross-sections once during mount. Existing GLB, hair strips, poses and default 2D campaign unchanged. Windows, preview and live tests passed.

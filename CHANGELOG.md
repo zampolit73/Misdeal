@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.65 · a3d5ab5 / cea2636 (2026-12-17)** The QA dealer now lifts the cheek, tightens the lower eyelid and raises one brow with the chosen corner of his mouth.
+
 **Table 3D V0.64 · 0edfb6e (2026-12-17)** Seated the QA dealer’s moustache under the nose, curved the lower fringe around the moving mouth and narrowed corner occlusion.
 
 **Table 3D V0.63 · ff5628d (2026-12-17)** Tapered 41 opaque beard locks on the QA wizard. The cheek and lip borders now break into finer points.

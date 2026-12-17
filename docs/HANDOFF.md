@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.65 · a3d5ab5 / cea2636 (2026-12-17)** On qa/table-3d-prototype run F6 scenes/qa/table_3d_run.tscn. Compare study_032–095 and both card turns. Inspect the narrow near eye and angular outer lid at maximum squint before adding more expression. For fixed close-ups set MISDEAL_CHEEK_REEL=1 alongside MISDEAL_DEALER_REEL=1 in the 1280x720 capture. Physical GPU review open.
+
 **Table 3D V0.64 · 0edfb6e (2026-12-17)** On qa/table-3d-prototype run F6 scenes/qa/table_3d_run.tscn. Compare mouth_14 and mouth_45 against V0.63. The dark recess in 45 persists. Check cheek depth and corner coverage at the raised lip before changing lighting. Check expression at normal distance and physical GPU cost.
 
 **Table 3D V0.63 · ff5628d (2026-12-17)** On qa/table-3d-prototype run F6 scenes/qa/table_3d_run.tscn. Compare mouth_14 and mouth_45 to V0.62. The stepped beard line is reduced. Dark recesses remain beneath the raised moustache and the two inner tips near the nose have blunt edges. Inspect under both turns before adjusting opaque moustache guides. No physical GPU profile yet.
