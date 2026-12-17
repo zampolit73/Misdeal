@@ -47,6 +47,14 @@ func run() -> void:
 	RenderingServer.frame_post_draw.connect(save_frame)
 	await compare(key, PARTIES[0])
 	RenderingServer.frame_post_draw.disconnect(save_frame)
+	current = null
+	history.clear()
+	previous.clear()
+	slots.clear()
+	images.clear()
 	await root.get_node("SoundDirector").release_for_exit()
+	# Let delayed death sounds and scene timers expire before shutting down.
+	for i in 180: await process_frame
+	OS.delay_msec(180)
 	print("CAPTURE OK ", ticks)
 	quit()

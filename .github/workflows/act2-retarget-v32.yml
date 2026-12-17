@@ -40,13 +40,13 @@ jobs:
             sudo apt-get install -y -qq ffmpeg
           fi
           for side in 0 1; do touch "$raw/$side.rgb"; done
-          timeout 600s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$g" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/act2_retarget_capture_v32.gd -- "$raw" 2>&1 | tee "$d/capture.log"
+          timeout 600s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$g" --path . --verbose --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/act2_retarget_capture_v32.gd -- "$raw" 2>&1 | tee "$d/capture.log"
           grep -q "CAPTURE OK" "$d/capture.log"
-          ! grep -Eq 'SCRIPT ERROR|Assertion failed|ERROR:' "$d/capture.log" || exit 1
           for side in 0 1; do
             ffmpeg -loglevel error -f rawvideo -pix_fmt rgb24 -s 1280x720 -r 60 -i "$raw/$side.rgb" -c:v libx264rgb -crf 0 -preset fast "$d/$side.mkv"
           done
           (cd "$d" && sha256sum *.mkv > frames.sha256)
+          ! grep -Eq 'SCRIPT ERROR|Assertion failed|ERROR:' "$d/capture.log" || exit 1
           for hz in 60 30 120; do
             timeout 600s "$g" --headless --path . --fixed-fps "$hz" --script res://scripts/dev/act2_retarget_review_v32.gd 2>&1 | tee "$d/trace-$hz.log"
             grep -q "V32 OK 44 pairs" "$d/trace-$hz.log"
