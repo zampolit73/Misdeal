@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Act II · V32 QA only · 2026-12-17** [Retargeting](qa/arena_scale_pass/v32/README.md) F6 res://scenes/dev/act2_retarget_v32.tscn. Next capture the wounded Mage trio on Sack under Canvas around the shield turn and Knight hit. Keep campaign unchanged pending visual review.
+
 **Act II · V31 QA only · 2026-12-17** [Melee recovery](qa/arena_scale_pass/v31/README.md) F6 res://scenes/dev/act2_recovery_v31.tscn. Inspect granary shield recovery and seek natural target changes with other seeds. Keep campaign unchanged pending review.
 
 **Act II · V30 QA only · 2026-12-17** [Enemy melee](qa/arena_scale_pass/v30/README.md) F6 res://scenes/dev/act2_lunge_v30.tscn. Review solo Knight at the granary and the cleaver against Ranger on the road. Next inspect full-speed recovery during simultaneous attacks and lower-edge target switches. Campaign unchanged.

@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II · V32 QA only · 2026-12-17** [Retargeting](docs/qa/arena_scale_pass/v32/README.md) Eased enemy redirects and restored Knight contact against a turning shield in the isolated grain road review.
+
 **Act II · V31 QA only · 2026-12-17** [Melee recovery](docs/qa/arena_scale_pass/v31/README.md) Smoothed enemy recovery on both grain road previews and added a forced shield redirect regression check.
 
 **Act II · V30 QA only · 2026-12-17** [Enemy melee](docs/qa/arena_scale_pass/v30/README.md) Adjusted enemy melee windups and kept fighters above the lower viewport edge in two Act II previews.

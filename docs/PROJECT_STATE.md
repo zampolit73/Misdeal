@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act II · V32 QA only · 2026-12-17** [Retargeting](qa/arena_scale_pass/v32/README.md) V32 restored the two missed sprite contacts in the wounded Mage fixture while retaining all 606 logged melee contacts across 132 paired battles. Peak displacement during AI redirects stayed at V31 levels.
+
 **Act II · V31 QA only · 2026-12-17** [Melee recovery](qa/arena_scale_pass/v31/README.md) Both grain roads preserve all recorded melee contacts. At 60 Hz the maximum post-hit step fell from 8.58 to 7.13 px. Redirect coverage is forced only.
 
 **Act II · V30 QA only · 2026-12-17** [Enemy melee](qa/arena_scale_pass/v30/README.md) Grain road previews keep living sprites in frame, reducing clipped actor ticks from 323 to zero at 60 Hz. All 32 enemy melee and 46 Knight contacts retained.
