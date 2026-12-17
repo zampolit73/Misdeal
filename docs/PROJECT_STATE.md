@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.54 · 9a2c0fd (2026-12-17)** The [Table 3D prototype](qa/TABLE_3D_PROTOTYPE.md) now has two bracket-mounted standards with different ragged hems. The five existing castle phases drive their wind and lighting. No gameplay, progression, production scene or input changes.
+
 **Table 3D V0.53 · 5747249 (2026-12-17)** The optional [Table 3D](qa/TABLE_3D_PROTOTYPE.md) now has geometric stitching, matte cut paper, localized gilt wear and stack-height-driven contact shadows. Window tint reaches the rolled lip and fittings. Existing deck size, camera, interaction and gameplay remain on their previous paths.
 
 **Table 3D V0.52 · 6643159 (2026-12-17)** The optional [Table 3D](qa/TABLE_3D_PROTOTYPE.md) now uses a turned walnut and brass edge, tooled leather and fitted pile stops. Retained tray footprints, card count logic, seated camera, hall and approved artwork. Prototype only.

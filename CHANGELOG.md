@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.54 · 9a2c0fd (2026-12-17)** Rebuilt both hall banners with four loops per crossbar, brass fittings, gathered edges and frayed tips. Moved the folds off the sun cross and added a woven border with directional highlights. Wind builds through the deal and lifts the cloth more sharply on XIII.
+
 **Table 3D V0.53 · 5747249 (2026-12-17)** Sewed the leather border of the 3D prototype with 216 raised stitches. Dimmed the deck edges and brass, changed the grain of the hide and tied the softness and reach of the pile shadows to their actual height.
 
 **Table 3D V0.52 · 6643159 (2026-12-17)** Rebuilt the QA table edge as a stepped walnut profile with rolled metal bands and rosette studs. Added a graduated ring on the leather, mitred tray fittings, aged paper edges and a pressed lining border. Reduced card offsets to clear the side stops.
