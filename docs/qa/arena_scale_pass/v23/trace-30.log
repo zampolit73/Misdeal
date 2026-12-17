@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SAMPLE act2_sack_under_canvas ["knight", "ranger", "mage"] before [0, 0, 0, 0, 0, 172] ticks 191
+SAMPLE act2_sack_under_canvas ["knight", "ranger", "mage"] after [0, 0, 0, 0, 0, 172] ticks 191
+SAMPLE act2_sack_under_canvas ["ranger", "mage", "knight"] before [0, 0, 0, 0, 0, 29] ticks 199
+SAMPLE act2_sack_under_canvas ["ranger", "mage", "knight"] after [0, 0, 0, 0, 0, 29] ticks 199
+SAMPLE act2_sack_under_canvas ["mage", "knight", "ranger"] before [0, 0, 0, 0, 0, 112] ticks 184
+SAMPLE act2_sack_under_canvas ["mage", "knight", "ranger"] after [0, 0, 0, 0, 0, 112] ticks 184
+SAMPLE act2_sack_under_canvas ["knight", "ranger"] before [0, 0, 0, 0, 0, 67] ticks 178
+SAMPLE act2_sack_under_canvas ["knight", "ranger"] after [0, 0, 0, 0, 0, 67] ticks 178
+SAMPLE act2_sack_under_canvas ["knight", "mage"] before [0, 0, 0, 0, 0, 90] ticks 208
+SAMPLE act2_sack_under_canvas ["knight", "mage"] after [0, 0, 0, 0, 0, 90] ticks 208
+SAMPLE act2_sack_under_canvas ["ranger", "mage"] before [0, 0, 0, 0, 0, 8] ticks 206
+SAMPLE act2_sack_under_canvas ["ranger", "mage"] after [0, 0, 0, 0, 0, 8] ticks 206
+SAMPLE act2_sack_under_canvas ["knight"] before [0, 0, 0, 0, 0, 0] ticks 211
+SAMPLE act2_sack_under_canvas ["knight"] after [0, 0, 0, 0, 0, 0] ticks 211
+SAMPLE act2_sack_under_canvas ["ranger"] before [0, 0, 0, 0, 0, 0] ticks 207
+SAMPLE act2_sack_under_canvas ["ranger"] after [0, 0, 0, 0, 0, 0] ticks 207
+SAMPLE act2_sack_under_canvas ["mage"] before [0, 0, 0, 0, 0, 0] ticks 226
+SAMPLE act2_sack_under_canvas ["mage"] after [0, 0, 0, 0, 0, 0] ticks 226
+ROOM act2_sack_under_canvas [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [478, 478]]
+SAMPLE act2_sealed_granary ["knight", "ranger", "mage"] before [0, 0, 0, 0, 31, 357] ticks 307
+SAMPLE act2_sealed_granary ["knight", "ranger", "mage"] after [0, 0, 0, 0, 31, 357] ticks 307
+SAMPLE act2_sealed_granary ["ranger", "mage", "knight"] before [0, 0, 0, 0, 64, 219] ticks 411
+SAMPLE act2_sealed_granary ["ranger", "mage", "knight"] after [0, 0, 0, 0, 64, 219] ticks 411
+SAMPLE act2_sealed_granary ["mage", "knight", "ranger"] before [0, 0, 0, 0, 32, 257] ticks 311
+SAMPLE act2_sealed_granary ["mage", "knight", "ranger"] after [0, 0, 0, 0, 32, 257] ticks 311
+SAMPLE act2_sealed_granary ["knight", "ranger"] before [0, 0, 0, 0, 37, 170] ticks 336
+SAMPLE act2_sealed_granary ["knight", "ranger"] after [0, 0, 0, 0, 37, 170] ticks 336
+SAMPLE act2_sealed_granary ["knight", "mage"] before [0, 0, 0, 0, 29, 165] ticks 326
+SAMPLE act2_sealed_granary ["knight", "mage"] after [0, 0, 0, 0, 29, 165] ticks 326
+SAMPLE act2_sealed_granary ["ranger", "mage"] before [0, 0, 0, 0, 36, 71] ticks 325
+SAMPLE act2_sealed_granary ["ranger", "mage"] after [0, 0, 0, 0, 36, 71] ticks 325
+SAMPLE act2_sealed_granary ["knight"] before [0, 0, 0, 0, 35, 0] ticks 447
+SAMPLE act2_sealed_granary ["knight"] after [0, 0, 0, 0, 35, 0] ticks 447
+SAMPLE act2_sealed_granary ["ranger"] before [0, 0, 0, 0, 63, 0] ticks 290
+SAMPLE act2_sealed_granary ["ranger"] after [0, 0, 0, 0, 63, 0] ticks 290
+SAMPLE act2_sealed_granary ["mage"] before [0, 0, 0, 0, 62, 0] ticks 341
+SAMPLE act2_sealed_granary ["mage"] after [0, 0, 0, 0, 62, 0] ticks 341
+ROOM act2_sealed_granary [[0, 0], [0, 0], [0, 0], [0, 0], [389, 389], [1239, 1239]]
+V23 OK 18 pairs 4904 ticks

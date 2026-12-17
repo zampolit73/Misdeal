@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 21.1.8, 256 bits)
+
+SAMPLE act2_sack_under_canvas ["knight", "ranger", "mage"] before [0, 0, 0, 0, 0, 336] ticks 377
+SAMPLE act2_sack_under_canvas ["knight", "ranger", "mage"] after [0, 0, 0, 0, 0, 336] ticks 377
+ROOM act2_sack_under_canvas [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [336, 336]]
+SAMPLE act2_sealed_granary ["knight", "ranger", "mage"] before [0, 0, 0, 0, 61, 709] ticks 600
+SAMPLE act2_sealed_granary ["knight", "ranger", "mage"] after [0, 0, 0, 0, 61, 709] ticks 600
+ROOM act2_sealed_granary [[0, 0], [0, 0], [0, 0], [0, 0], [61, 61], [709, 709]]
+V23 OK 2 pairs 977 ticks

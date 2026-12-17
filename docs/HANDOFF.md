@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Act II · V23 QA only · 2026-12-17** [Grain roads](qa/arena_scale_pass/v23/README.md) F6 `res://scenes/dev/act2_grain_v23.tscn`. Review the wet rut and threshold at normal speed. Next check the field medic caption against the crossbowman at tick 120 in the granary (960×540). Campaign adoption remains separate.
+
 **Act II · V22 QA only · 2026-12-17** [White Dust damage](qa/arena_scale_pass/v22/README.md) F6 `res://scenes/dev/act2_damage_v22.tscn`. Review White Dust at 2.30 s with the full party. Pine Marks is the unchanged control. Campaign adoption remains separate.
 
 **Act II · V21 QA only · 2026-12-17** [Road light](qa/arena_scale_pass/v21/README.md) F6 `res://scenes/dev/act2_light_v21.tscn`. Compare the two backdrops with V20 at normal speed before selecting the lighting pass. Campaign adoption remains separate.

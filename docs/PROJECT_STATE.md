@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act II · V23 QA only · 2026-12-17** [Grain roads](qa/arena_scale_pass/v23/README.md) Sack under Canvas and Sealed Granary now have a weather and light preview. 33556 paired ticks matched against the V7 art controls.
+
 **Act II · V22 QA only · 2026-12-17** [White Dust damage](qa/arena_scale_pass/v22/README.md) White Dust holds fading damage contrast through more of the reserved lane. 31771 paired ticks matched against the V21 control.
 
 **Act II · V21 QA only · 2026-12-17** [Road light](qa/arena_scale_pass/v21/README.md) Pine Marks and White Dust now have distinct lighting in F6. 31771 ticks matched against the V20 control.

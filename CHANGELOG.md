@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II · V23 QA only · 2026-12-17** [Grain roads](docs/qa/arena_scale_pass/v23/README.md) Added a rainy field and a sunlit granary yard to the F6 arena review.
+
 **Act II · V22 QA only · 2026-12-17** [White Dust damage](docs/qa/arena_scale_pass/v22/README.md) Adjusted White Dust damage opacity and extended replay checks to floating caption geometry.
 
 **Act II · V21 QA only · 2026-12-17** [Road light](docs/qa/arena_scale_pass/v21/README.md) Added moving canopy light and a passing cloud to the isolated road review.
