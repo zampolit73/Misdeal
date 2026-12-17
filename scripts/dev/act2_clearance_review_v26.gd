@@ -11,10 +11,10 @@ func matches_plate(b: Control) -> bool:
 	return b.battle_backdrop.texture == load(b._active_arena_profile().plate)
 
 func still_ticks() -> Array:
-	return [120,200,230,250,280]
+	return [120,200,240,280,340]
 
 func clip_ticks() -> int:
-	return 282
+	return 360
 
 var drift := [0,0]
 var seen := [0,0]
@@ -45,6 +45,8 @@ func measure(b: Control) -> Array:
 	if medic == null or not medic.name_label.is_visible_in_tree(): return counts
 	var label := medic.name_label.get_global_rect()
 	var bar := medic.health_bar.get_global_rect()
+	label.position += b._ritual_stage._delta_at(medic)
+	bar.position += b._ritual_stage._delta_at(medic)
 	bar.position.x -= 15.0
 	bar.size.x += 15.0
 	for actor: BattleUnit in b.units:

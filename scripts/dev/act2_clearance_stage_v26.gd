@@ -1,5 +1,34 @@
 extends "res://scripts/dev/act2_flank_stage_v25.gd"
 
+# Resolve the last step of the opponent in the same projected lane.
+# Strip the previous correction before V17 updates the shield's own route.
+var pursuit := {}
+
+func _advance(living: Array[BattleUnit], dt: float) -> void:
+	var knight: BattleUnit
+	for actor in living:
+		if actor.visual_role=="knight": knight = actor
+		if pursuit.has(actor):
+			offsets[actor] = Vector2(offsets[actor])-Vector2(pursuit[actor])
+	super._advance(living,dt)
+	for actor in living:
+		if actor.team!=1: continue
+		var prior := Vector2(pursuit.get(actor,Vector2.ZERO))
+		var goal := Vector2.ZERO
+		if is_instance_valid(knight) and (knight.target==actor or (actor.target==knight and actor.attack_range<100)):
+			var near := 1.0-smoothstep(86.0,186.0,actor.position.distance_to(knight.position))
+			var gap := display_point(actor)-display_point(knight)
+			var reach := gap.limit_length(84.0)
+			if is_instance_valid(actor.target) and actor.target in support and actor.target.alive and actor.attack_range<100:
+				# Preserve the second contact when a cleaver threatens a caster.
+				var other := display_point(actor.target)-display_point(knight)
+				var middle := other*0.5
+				reach = middle+(reach-middle).limit_length(maxf(0.0,88.0-middle.length()))
+			goal = (reach-gap)*near
+		var shift := prior.move_toward(goal,234.0*dt)
+		pursuit[actor] = shift
+		offsets[actor] = Vector2(offsets.get(actor,Vector2.ZERO))+shift
+
 # Keep the pass open through the final turn. The V17 goal can move
 # horizontally toward a shoulder, so sample both ends of that step.
 func _guide(unit: BattleUnit, goal: Vector2, step: float) -> void:
@@ -22,11 +51,11 @@ func _guide(unit: BattleUnit, goal: Vector2, step: float) -> void:
 			goal.y = (display_point(knight).y+24.0-unit.position.y)*near
 	super._guide(unit,goal,step)
 
-func _knight_block(actor: BattleUnit) -> bool:
-	return actor.visual_role=="knight" and actor.name_label.is_visible_in_tree() and actor.health_bar.is_visible_in_tree()
+func _paired_block(actor: BattleUnit) -> bool:
+	return (actor.visual_role=="knight" or battle._join_enemy_caption(actor)) and actor.name_label.is_visible_in_tree() and actor.health_bar.is_visible_in_tree()
 
 func _labels(living: Array[BattleUnit]) -> void:
-	# Keep the stationary medic on V24. Reserve projected bodies and rings.
+	# Include the medic in projected placement. Reserve projected bodies and rings.
 	var occupied: Array[Rect2] = []
 	for actor in living:
 		var sprite := actor.art_sprite
@@ -41,15 +70,12 @@ func _labels(living: Array[BattleUnit]) -> void:
 		var half := Vector2(maxf(22.0,actor.body_radius*1.05)+7.0,10.0)
 		occupied.append(Rect2(actor.global_position+_delta_at(actor)+Vector2(0,BattleUnit.FLOOR_CONTACT_Y)-half,half*2))
 	for actor in living:
-		if battle._join_enemy_caption(actor):
-			occupied.append(battle._joined_enemy_readout(actor,occupied))
-			continue
 		var hp := actor.health_bar
 		if not hp.is_visible_in_tree(): continue
 		var shift := _delta_at(actor)
 		var pad := Vector2(15,5)
 		var anchor := actor.global_position + shift + actor.health_bar_anchor - pad
-		if _knight_block(actor):
+		if _paired_block(actor):
 			var label := actor.name_label
 			var size: Vector2 = battle._name_readout_extent(label)
 			var rise := size.y+5.0
@@ -66,7 +92,7 @@ func _labels(living: Array[BattleUnit]) -> void:
 		actor.place_health_readout(bar.position+pad-shift)
 		occupied.append(bar)
 	for actor in living:
-		if battle._join_enemy_caption(actor) or _knight_block(actor): continue
+		if _paired_block(actor): continue
 		var label := actor.name_label
 		if not label.is_visible_in_tree(): continue
 		var size: Vector2 = battle._name_readout_extent(label)
