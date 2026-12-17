@@ -1,0 +1,109 @@
+name: Act II road angle V27
+on:
+  push:
+    branches: [qa/act2-angle-v27]
+    paths:
+      - '.github/workflows/act2-angle-v27.yml'
+      - 'scripts/dev/act2_angle*v27.gd'
+      - 'scripts/dev/act2_marks_review_v17.gd'
+      - 'scenes/dev/act2_angle_v27.tscn'
+      - 'docs/qa/arena_scale_pass/v27/*.webp'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare hero paths on Sack under Canvas and Sealed Granary
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/act2-v27"
+          raw="$RUNNER_TEMP/finale"
+          mkdir -p "$d" "$raw"
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          git rev-parse HEAD > "$d/revision.txt"
+          # Avoid importing QA reports as localization resources on this temporary runner.
+          for csv in docs/qa/*.csv; do
+            test -e "$csv.import" || printf '[remap]\n\nimporter="keep"\n' > "$csv.import"
+          done
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          g=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          export XDG_DATA_HOME=$(mktemp -d)
+          timeout 300s "$g" --headless --path . --import > "$d/import.log" 2>&1
+          for width in 1280 960; do
+            height=$((width*9/16))
+            mkdir -p "$d/$width"
+            timeout 720s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$g" --path . --windowed --resolution "${width}x${height}" --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/act2_angle_review_v27.gd -- "$d/$width" "$raw" "$width" 2>&1 | tee "$d/$width/capture.log"
+            grep -q 'V27 OK 2 pairs' "$d/$width/capture.log"
+            ! grep -Ei 'SCRIPT ERROR|Assertion failed|Shader Error|Shader compilation failed|ERROR:' "$d/$width/capture.log" || exit 1
+          done
+          (cd "$d" && sha256sum */*.png > frames.sha256)
+          test "$(find "$d/1280" -name '*.png' | wc -l)" -eq 24
+          test "$(find "$d/960" -name '*.png' | wc -l)" -eq 24
+          for track in act2_{sack_under_canvas,sealed_granary}_{before,after}; do
+            size=$(stat -c%s "$raw/$track.rgb")
+            test "$size" -eq "$((141 * 1280 * 720 * 3))"
+            ffmpeg -nostdin -loglevel error -f rawvideo -pixel_format rgb24 -video_size 1280x720 -framerate 30 -i "$raw/$track.rgb" -c:v libx264rgb -crf 0 -preset veryfast -threads 2 -an "$d/$track.mkv"
+            sha256sum "$raw/$track.rgb" | cut -d' ' -f1 > "$d/$track.sha256"
+          done
+          (cd "$d" && sha256sum *.mkv > clips.sha256)
+          for hz in 60 30 120; do
+            timeout 360s "$g" --headless --path . --fixed-fps "$hz" --script res://scripts/dev/act2_angle_review_v27.gd 2>&1 | tee "$d/trace-$hz.log"
+            grep -q "V27 OK 18 pairs" "$d/trace-$hz.log"
+            ! grep -Eq 'SCRIPT ERROR|Assertion failed|ERROR:' "$d/trace-$hz.log" || exit 1
+          done
+          python3 scripts/dev/check_licenses.py --inventory 2>&1 | tee "$d/inventory.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: act2-angle-v27
+          path: ${{ runner.temp }}/act2-v27/
+          retention-days: 7
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay 18 pairs on Windows at 60 Hz
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $d = "$env:RUNNER_TEMP/win27"
+          New-Item -Type Directory -Path $d | Out-Null
+          $zip = "Godot_v4.7.2-stable_win64.exe.zip"
+          $release = gh api repos/godotengine/godot/releases/tags/4.7.2-stable | ConvertFrom-Json
+          $asset = $release.assets | Where-Object name -eq $zip
+          if ($asset.digest -notmatch '^sha256:[0-9a-f]{64}$') { throw "Missing release digest" }
+          Invoke-WebRequest -Uri $asset.browser_download_url -OutFile "$env:RUNNER_TEMP/$zip"
+          $digest = (Get-FileHash "$env:RUNNER_TEMP/$zip").Hash
+          if ("sha256:$digest" -ne $asset.digest) { throw "Digest mismatch" }
+          $digest | Set-Content "$d/sha256.txt"
+          Expand-Archive "$env:RUNNER_TEMP/$zip" "$env:RUNNER_TEMP/godot"
+          $g = "$env:RUNNER_TEMP/godot/Godot_v4.7.2-stable_win64_console.exe"
+          Get-ChildItem docs/qa/*.csv | ForEach-Object {
+            $path = $_.FullName + '.import'
+            if (!(Test-Path $path)) { "[remap]`n`nimporter=`"keep`"" | Set-Content $path }
+          }
+          & $g --headless --path . --import *> "$d/import.log"
+          if ($LASTEXITCODE) { throw "Import failed" }
+          & $g --headless --path . --fixed-fps 60 --script res://scripts/dev/act2_angle_review_v27.gd *> "$d/windows.log"
+          if ($LASTEXITCODE -or !(Select-String 'V27 OK 18 pairs' "$d/windows.log") -or (Select-String 'ERROR:|Assertion failed' "$d/windows.log")) { throw "Windows replay failed" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-angle-v27
+          path: ${{ runner.temp }}/win27/
+          retention-days: 7
