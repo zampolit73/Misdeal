@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.58 · 2026-12-17** [False Pass](docs/qa/travel_road_v5/false_pass.md). False Pass names both ambushers and shows their targets as the party moves.
+
 **Travel 2.57 · 2026-12-17** [Signal Horn](docs/qa/travel_road_v5/horn_aim.md). Signal Horn shows who the crossbowman is aiming at as the party redeploys.
 
 **Travel 2.56 · 2026-12-17** [Three Stone Knocks](docs/qa/travel_road_v5/three_stone_knocks.md). Three Stone Knocks shows the crossbowman's opening target during deployment and the medic's cooldown in wave II.

@@ -1090,7 +1090,7 @@
     "id": "act2_false_pass",
     "art_path": "res://assets/pixel/act2_southern_road/cards/act2_false_pass.webp",
     "title": "Ложный пропуск",
-    "description": "Переодетая стража держит подход. Её стрелок ждёт во дворе.",
+    "description": "Под видом стражи во дворе затаились арбалетчик и головорез. Головорез бросается на ближайшего Следопыта или Мага.",
     "tier": 2,
     "number": 43,
     "fight": {

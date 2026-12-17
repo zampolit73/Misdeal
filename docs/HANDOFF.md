@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.58 · 2026-12-17** [False Pass](qa/travel_road_v5/false_pass.md). Next inspect Guard Change. Verify the banner's actual beneficiaries and attack interval in both formations and cleanup after its bearer falls.
+
 **Travel 2.57 · 2026-12-17** [Signal Horn](qa/travel_road_v5/horn_aim.md). Next inspect False Pass. Compare card and print wording to the cutthroat and crossbowman, then verify interception and ranged target selection.
 
 **Travel 2.56 · 2026-12-17** [Three Stone Knocks](qa/travel_road_v5/three_stone_knocks.md). Next check Signal Horn. Compare the projected opening target with the first shot for both the intercepted scout and expired timer.

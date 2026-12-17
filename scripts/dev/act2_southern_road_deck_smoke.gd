@@ -355,6 +355,9 @@ func _verify_approved_arenas(host: Control) -> void:
 		await process_frame
 		var description: Label = host.screen.get_node("ActiveCard/BattleDescription")
 		_check(description.size.x <= 466 and description.size.y <= 139 and description.get_line_count() * description.get_line_height() <= 139, "battle description fits left column " + card.id)
+		if card.id == "act2_false_pass":
+			for copy: String in [host.PRINTED_PREVIEWS.for_card(card), description.text]:
+				_check(copy.to_lower().contains("головорез") and copy.to_lower().contains("арбалетчик"), "False Pass names both attackers")
 		if card.id == "act2_burning_hay":
 			var preview: String = host.PRINTED_PREVIEWS.for_card(card)
 			_check(preview.contains("поджигатель") and description.text.contains("поджигатель") and description.text.contains("рядом"), "Burning Hay print and reader describe the firepot")
@@ -474,6 +477,13 @@ func _verify_approved_arenas(host: Control) -> void:
 			_check(b.encounter.planning_hint.contains("25%") and is_equal_approx(1.0 / deck.BANNER_INTERVAL_FACTOR, 1.25), "banner advice matches rate")
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD, deck.CROSSBOW, deck.BANNER]) and b.encounter.alternate_enemy_positions.size() == 3 and is_instance_valid(b.banner_actor), "ordinary deck banner with both formations")
 		elif card.id == "act2_false_pass":
+			for i in 3:
+				b.units[i].position = Vector2(440 - i * 100, 370)
+			b._process_role_effects(0.0)
+			_check(b.role_notice.text == "ГОЛОВОРЕЗ → " + b.units[1].display_name + "    АРБАЛЕТЧИК → " + b.units[0].display_name, "False Pass split targets")
+			b.units[2].position.x = 410
+			b._process_role_effects(0.0)
+			_check(b.role_notice.text.begins_with("ГОЛОВОРЕЗ → " + b.units[2].display_name), "False Pass follows closer mage")
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CROSSBOW, deck.CUTTHROAT]) and b.role_notice.text.contains("ГОЛОВОРЕЗ"), "ordinary deck crossbow and cutthroat")
 		elif card.id == RUN.BOSS_ID:
 			_check(not b.role_notice.visible, "no axe warning during first wave")
