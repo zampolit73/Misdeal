@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.50 · 2026-12-17** [Last Deal on resume](qa/travel_road_v5/last_deal_resume.md). Next win a paid rematch, reopen the next combat card and verify single rewards, cleared receipt and no second offer on later loss.
+
 **Travel 2.49 · 2026-12-17** [Defeat and new-game recovery](qa/travel_road_v5/defeat_reset.md). Next test early road defeat with an unused last deal. Cover refusal, payment, interrupted writes and resuming the rematch.
 
 **Travel 2.48 · 2026-12-17** [Chronicle and split](qa/travel_road_v5/chronicle_split.md). Next verify early Act II defeat across restart and both new-game options with existing memory and multiple history rows.

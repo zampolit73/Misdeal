@@ -690,6 +690,11 @@ func _show_card() -> void:
 			formation.size = Vector2(470, 47)
 			RESULT_STYLE._style_action(formation, Rect2(542, 173, 470, 47), false, 18, true)
 		var advance := _button(panel, "РАССТАВИТЬ ОТРЯД", Rect2(542, 260, 470, 56), start_battle)
+		if campaign_live and CAMPAIGN_SAVE.is_paid_rematch(campaign_persisted):
+			var receipt := _label(panel, "Повторный бой оплачен\n" + state.last_deal_payment_text,
+				Rect2(542, 344, 470, 139), 19)
+			receipt.name = "DealReceipt"
+			advance.accessibility_name = advance.text + ". " + receipt.text
 		advance.grab_focus()
 		return
 
@@ -1018,13 +1023,13 @@ func _retry_result_save() -> void:
 func _accept_campaign_last_deal() -> void:
 	if campaign_battle_phase!="last_deal" or not state.last_deal_pending: return
 	var before:=_transaction()
-	if not state.accept_last_deal() or not _commit_campaign("card","Последняя сделка оплачена"):
+	if not state.accept_last_deal() or not _commit_campaign("card",CAMPAIGN_SAVE.PAID_MESSAGE):
 		_rollback(before)
 		battle.last_deal_accept_button.disabled=false
 		battle.last_deal_refuse_button.disabled=false
 		_show_deal_save_error()
 		return
-	last_message="Последняя сделка оплачена"
+	last_message=CAMPAIGN_SAVE.PAID_MESSAGE
 	_cleanup_campaign_battle()
 	_show_card()
 	_open_battle()

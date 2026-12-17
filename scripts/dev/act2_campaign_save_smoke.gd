@@ -325,6 +325,8 @@ func _run() -> void:
 		var review: Button = host.battle.combat_plan_controller.review_button
 		_check(review.has_focus() and not review.get_rect().intersects(host.battle.last_deal_accept_button.get_rect()), "retried deal retains safe separate review")
 		if _check(not pending.is_empty() and pending.phase=="last_deal" and pending.state.last_deal_pending,"real pending Last Deal: "+service.error_message):
+			await _mount("res://scenes/main/main.tscn")
+			_check(view.status_label.text.contains("Последняя сделка ждёт решения") and not view.get_node("ContinueButton").disabled, "menu identifies pending choice")
 			if await _reopen():
 				_check(host.battle.battle_finished and host.battle.last_deal_accept_button.visible,"offer UI restored")
 				_check(state.last_deal_offer_artifact_id==pending.state.last_deal_offer_artifact_id,"same payment on reload")
@@ -338,7 +340,14 @@ func _run() -> void:
 				var paid:=_read()
 				_check(paid.phase=="card" and paid.state.last_deal_used and not paid.state.last_deal_pending,"payment committed before retry: "+service.error_message)
 				_check(not paid.state.artifact_ids.has(pending.state.last_deal_offer_artifact_id),"relic paid once")
+				await _mount("res://scenes/main/main.tscn")
+				_check(view.status_label.text.contains("Повторный бой оплачен"), "menu distinguishes a paid rematch")
 				if await _reopen():
+					var receipt := host.screen.find_child("DealReceipt",true,false) as Label
+					_check(receipt != null and receipt.text.contains(paid.state.last_deal_payment_text), "restored card shows actual price")
+					var later := paid.duplicate(true)
+					later.message = "Победа"
+					_check(not CODEC.is_paid_rematch(later), "used deal alone never marks later cards as paid")
 					host.start_battle()
 					if _check(is_instance_valid(host.battle),"paid retry restored"):
 						host.battle._finish_battle(false)

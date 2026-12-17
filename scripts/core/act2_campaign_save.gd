@@ -7,6 +7,8 @@ const SAVE := preload("res://scripts/core/run_save_service.gd")
 const MEMORY := preload("res://scripts/memory/memory_profile.gd")
 const SCENE := "res://scenes/campaign/act2_campaign.tscn"
 const VERSION := 4
+# Existing v4 payment checkpoint. Used only for display, never to authorize a retry.
+const PAID_MESSAGE := "Последняя сделка оплачена"
 const PHASES := ["offer","card","last_deal","epilogue","done"]
 const MUTABLE := ["gold","hero_current_hp","artifact_ids","event_outcomes","deals_survived",
 	"wizard_debt_active","wizard_memory_counts","wizard_memory_pending_event","wizard_memory_pending_detail",
@@ -45,6 +47,9 @@ static func restore_route(route: RefCounted, saved: Dictionary) -> void:
 	route.defeated = saved.defeated
 	route.boss_won = saved.boss_won
 	route.ending = saved.ending
+
+static func is_paid_rematch(data: Dictionary) -> bool:
+	return data.get("phase") == "card" and data.get("message") == PAID_MESSAGE and data.state.last_deal_used
 
 static func snapshot(state: Node, source: Dictionary, route: RefCounted, phase: String, message: String, formation: int) -> Dictionary:
 	var prepared := ENTRY.prepare(state, source)

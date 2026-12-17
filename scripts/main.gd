@@ -2,6 +2,7 @@ extends Control
 
 const SCENE_ROUTER := preload("res://scripts/core/scene_router.gd")
 const SYSTEM_DIALOG := preload("res://scripts/ui/system_dialog.gd")
+const ROAD_SAVE := preload("res://scripts/core/act2_campaign_save.gd")
 const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
 const MENU_TYPE := preload("res://scripts/class_select/class_select_card_skin.gd")
 const PRIMARY := preload("res://assets/pixel/main/menu_v2/primary.webp")
@@ -129,7 +130,12 @@ func _setup_save_menu() -> void:
 	if not data.is_empty() and not data.finished:
 		var road: bool=data.version==service.CAMPAIGN_SCHEMA
 		var count: int=data.road.history.size() if road else data.state.cards_resolved
-		_set_menu_status("%s · Акт %s · %d/12\nСохранено: %s" % [{"knight":"Рыцарь","ranger":"Следопыт","mage":"Маг"}[data.state.protagonist_role],"II" if road else "I",count,_menu_save_time(data.saved_at)])
+		var progress := "%d/12" % count
+		if road and data.phase == "last_deal":
+			progress += " · Последняя сделка ждёт решения"
+		elif road and ROAD_SAVE.is_paid_rematch(data):
+			progress += " · Повторный бой оплачен"
+		_set_menu_status("%s · Акт %s · %s\nСохранено: %s" % [{"knight":"Рыцарь","ranger":"Следопыт","mage":"Маг"}[data.state.protagonist_role],"II" if road else "I",progress,_menu_save_time(data.saved_at)])
 	elif not data.is_empty() and not resume.disabled:
 		status_label.text="Акт I завершён · Южная дорога ждёт"
 
