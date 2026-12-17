@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.62 · 7195af0 (2026-12-17)** Added tapered moustache and cheek strands to the QA dealer. The raised corner carries the moustache through the discard.
+
 **Table 3D V0.61 · b2eb48d / 47885e1 (2026-12-17)** Added 144 tapered chin strands to the QA wizard and reshaped the lip rolls. The mouth tightens before one corner rises during the discard. Added a fixed-angle expression check for both choices.
 
 **Table 3D V0.60 · 0648eb1 (2026-12-17)** Refined the QA wizard's beard, amber eyes and gaze during card inspection. Added a close inspection of the face to the native capture run.
