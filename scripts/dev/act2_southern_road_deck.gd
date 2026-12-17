@@ -655,17 +655,16 @@ func _show_card() -> void:
 	illustration.size = Vector2(460, 230)
 
 	var copy: String = data.description
+	if data.id == "act2_signal_horn":
+		copy = "До сигнала %d сек. " % int(data.fight.time) + copy
 	if data.id == RED_RULES.LEDGER:
 		var lead: String = RUN.GART_BREAD.story_context(state).grain_source_lead
 		if lead == "three_yards_miller_witness":
 			copy += "\nМельник подскажет, какую печать сверить. Копии пока нет."
-	_label(panel, copy, Rect2(32, 344, 466, 139), 19)
+	_label(panel, copy, Rect2(32, 344, 466, 139), 19).name = "BattleDescription"
 	_label(panel, _status(true), Rect2(542, 83, 470, 66), 15)
 	var status_label := panel.get_child(panel.get_child_count() - 1) as Label
 	status_label.name = "ActivePartyStatus"
-	# Assign the final width after wrapping is enabled: the initial one-line
-	# minimum otherwise expands the label beyond the painted panel.
-	status_label.size = Vector2(470, 66)
 	if data.has("fight"):
 		if data.id == RUN.BOSS_ID:
 			_label(panel, "Широкий удар топора задевает бойцов рядом с целью. При 50% здоровья Гарт впадает в ярость.", Rect2(542, 151, 470, 100), 18)
@@ -674,8 +673,12 @@ func _show_card() -> void:
 		if data.fight.get("alternate", false) or granary_preview:
 			formation = OptionButton.new()
 			formation.name = "EnemyFormation"
-			formation.add_item("Лекарь за щитом" if granary_preview else "Прямая позиция")
-			formation.add_item("Лекарь на ближнем фланге" if granary_preview else "Боковой подход")
+			if data.id == "act2_guard_change":
+				formation.add_item("Арбалетчик на дальней линии")
+				formation.add_item("Арбалетчик на ближней линии")
+			else:
+				formation.add_item("Лекарь за щитом" if granary_preview else "Прямая позиция")
+				formation.add_item("Лекарь на ближнем фланге" if granary_preview else "Боковой подход")
 			if campaign_live: formation.select(campaign_formation)
 			panel.add_child(formation)
 			formation.position = Vector2(542, 173)
@@ -1213,11 +1216,10 @@ func _panel(bounds: Rect2) -> Panel:
 	panel.size = bounds.size
 	return panel
 
-func _label(parent: Control, copy: String, bounds: Rect2, points: int) -> void:
+func _label(parent: Control, copy: String, bounds: Rect2, points: int) -> Label:
 	var label := Label.new()
-	label.text = copy
-	label.position = bounds.position
 	label.size = bounds.size
+	label.position = bounds.position
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -1226,6 +1228,10 @@ func _label(parent: Control, copy: String, bounds: Rect2, points: int) -> void:
 	label.add_theme_color_override("font_color", MENU.BONE if points >= 24 else MENU.COPY)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(label)
+	label.text = copy
+	# Apply bounds after wrapping and font metrics to avoid a single-line minimum.
+	label.size = bounds.size
+	return label
 
 func _button(parent: Control, copy: String, bounds: Rect2, action: Callable, primary := true) -> Button:
 	var button := Button.new()

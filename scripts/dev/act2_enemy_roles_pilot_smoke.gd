@@ -129,9 +129,16 @@ func _fight(host: Control, state: Node, id: String, expire_clock: bool) -> void:
 			if not scout_card:
 				var plan_ui = b.combat_plan_controller.ui
 				_check(plan_ui.board_hint.text.contains("Поддержка") and plan_ui.field_hint.text == plan_ui.board_hint.text, "wave II medic advice in both views")
+			elif id == "act2_signal_horn":
+				var ui = b.combat_plan_controller.ui
+				var roster := "арбалетчик и щитоносец" if expire_clock else "арбалетчик"
+				_check(ui.board_hint.text == "Волна II · " + roster and ui.field_hint.text == ui.board_hint.text, "actual horn reserve in both views")
+				_check(b.objective_panel.text == ("СИГНАЛ ПОДАН" if expire_clock else "ПЕРЕХВАТ УДАЛСЯ"), "signal outcome during intermission")
 			b.fight_button.pressed.emit()
 		if b.battle_wave_index == 2 and not checked_wave:
 			checked_wave = true
+			if id == "act2_signal_horn":
+				_check(not b.objective_panel.visible, "first-wave clock cleared during reinforcement combat")
 			var alive_enemies: Array[BattleUnit] = []
 			for actor: BattleUnit in b.units:
 				if actor.alive and actor.team == 1:

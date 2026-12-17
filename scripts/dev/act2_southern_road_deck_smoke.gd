@@ -318,12 +318,19 @@ func _verify_approved_arenas(host: Control) -> void:
 	var all_cards: Array = RUN.CATALOG.data.duplicate()
 	all_cards.append(RUN.BOSS)
 	for card in all_cards:
-		if not expected.has(card.id):
+		if not card.has("fight"):
 			continue
 		# Direct fixture: the normal deck's card and start_battle path, not the
 		# pilot subclass or an injected texture. Do not resolve a synthetic win.
 		host.route.active = card
 		host._show_card()
+		await process_frame
+		var description: Label = host.screen.get_node("ActiveCard/BattleDescription")
+		_check(description.size.x <= 466 and description.size.y <= 139 and description.get_line_count() * description.get_line_height() <= 139, "battle description fits left column " + card.id)
+		if not expected.has(card.id):
+			continue
+		if card.id == "act2_guard_change":
+			_check(host.formation.get_item_text(0).contains("дальней") and host.formation.get_item_text(1).contains("ближней"), "guard choices identify crossbow lanes")
 		host.start_battle()
 		await process_frame
 		var b: Control = host.battle
@@ -371,6 +378,8 @@ func _verify_approved_arenas(host: Control) -> void:
 		elif card.id == "act2_sealed_granary":
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD, deck.MEDIC, deck.CROSSBOW]) and b.role_notice.text.contains("ЛЕКАРЬ"), "ordinary deck shield and medic")
 		elif card.id == "act2_guard_change":
+			_check(b.encounter.enemy_positions[1].y < b.encounter.alternate_enemy_positions[1].y, "crossbow lane matches selector")
+			_check(b.encounter.planning_hint.contains("25%") and is_equal_approx(1.0 / deck.BANNER_INTERVAL_FACTOR, 1.25), "banner advice matches rate")
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD, deck.CROSSBOW, deck.BANNER]) and b.encounter.alternate_enemy_positions.size() == 3 and is_instance_valid(b.banner_actor), "ordinary deck banner with both formations")
 		elif card.id == "act2_false_pass":
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CROSSBOW, deck.CUTTHROAT]) and b.role_notice.text.contains("ГОЛОВОРЕЗ"), "ordinary deck crossbow and cutthroat")

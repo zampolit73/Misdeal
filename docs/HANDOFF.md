@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.44 · 2026-12-17** [Horn and guard](qa/travel_road_v5/horn_guard.md). Next check XI (act2_gart_last_offer and act2_convoy_in_ditch), costs, carrier objective and restoration of XII.
+
 **Travel 2.43 · 2026-12-17** [Toll and carters](qa/travel_road_v5/toll_carters.md). Next start at X (act2_signal_horn and act2_guard_change). Check quiet_road, the horn reserve, both guard formations and restoration of XI.
 
 **Travel 2.42 · 2026-12-17** [Campfire and watchtower](qa/travel_road_v5/campfire_watchtower.md). Continue from IX (act2_price_of_protection and act2_carters_in_ditch). Check payments, guide and carter_helped consequences, and restore offer X.

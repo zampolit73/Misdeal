@@ -123,6 +123,11 @@ func _load_selected_encounter() -> EncounterData:
 		data.second_wave_positions = PackedVector2Array(FORMATIONS[(int(fight.formation) + 1) % 3].slice(0, wave.length()))
 		data.second_wave_hint = "Вторая группа выходит с соседней линии."
 		data.wave_intermission_status = "ПЕРЕДЫШКА · проверьте новую линию противника."
+		if fight.get("quiet_wave", false):
+			if data.planning_hint.is_empty():
+				data.planning_hint = "До сигнала %d сек. · цель — дозорный" % int(fight.time)
+				data.planning_hint_detail = "Успейте убить дозорного, чтобы арбалетчик вышел без щитоносца."
+			_describe_horn_reserve(data)
 		if MEDIC in data.second_wave_unit_paths:
 			data.second_wave_hint = "Лекарь лечит раненых рядом. Охота позволит сосредоточиться на нём."
 			data.second_wave_planning_hint = "Лекарь во второй волне · приоритет «Поддержка»"
@@ -134,6 +139,11 @@ func _load_selected_encounter() -> EncounterData:
 			data.second_wave_hint = "Гарт: широкий удар топора. Разведите бойцов; при 50% здоровья — ярость."
 			data.wave_two_status = "ВОЛНА II — Гарт. Берегитесь широкого удара топора."
 	return data
+
+func _describe_horn_reserve(data: EncounterData) -> void:
+	var roster := " и ".join(data.second_wave_names).to_lower()
+	data.second_wave_planning_hint = "Волна II · " + roster
+	data.second_wave_hint = "Дозорный подал сигнал. Арбалетчика прикрывает щитоносец." if SHIELD in data.second_wave_unit_paths else "Сигнал сорван. Арбалетчик остался без прикрытия."
 
 func _paths(pattern: String) -> Array[String]:
 	var paths: Array[String] = []
@@ -437,8 +447,13 @@ func _update_snare_ring() -> void:
 	_snare_ring.points = _support_ellipse(maxf(24.0, snared.body_radius + 7.0), 9.0, clampf(snare_left / TRAP_DURATION, 0.0, 1.0))
 	_snare_ring.show()
 
+func _start_second_wave() -> void:
+	super._start_second_wave()
+	if battle_wave_index == 2 and is_instance_valid(objective_panel):
+		objective_panel.hide()
+
 func _update_objective() -> void:
-	if not is_instance_valid(objective_panel):
+	if not is_instance_valid(objective_panel) or not objective_panel.visible:
 		return
 	var left := maxf(0.0, float(road_card.fight.time) - combat_elapsed)
 	_update_scout_objective_cue(left)
@@ -446,13 +461,15 @@ func _update_objective() -> void:
 		objective_panel.text = "ПЕРЕХВАТ УДАЛСЯ"
 	elif left > 0.0:
 		objective_panel.text = ("ДОЗОРНЫЙ · ПЕРЕХВАТ %.1f сек." if is_instance_valid(objective_actor) and objective_actor.visual_role == "road_scout" else "ПЕРЕХВАТ · %.1f сек.") % (ceilf(left * 10.0) / 10.0)
+	elif road_card.fight.get("quiet_wave", false):
+		objective_panel.text = "СИГНАЛ ПОДАН"
 	else:
 		objective_panel.text = "ВРЕМЯ ИСТЕКЛО · бой продолжается"
 
 # The optional intercept target is the actual authored scout, not every scout.
 # Read-only countdown: do not modify the objective clock, targeting or reward.
 func _update_scout_objective_cue(left: float) -> void:
-	var deploying: bool = road_card.id == "act2_watchtower_whistle" and combat_elapsed == 0.0
+	var deploying := not combat_started
 	var active := scout_objective_visual and (combat_live or deploying) and not battle_finished and not objective_recovered and left > 0.0 and is_instance_valid(objective_actor) and objective_actor.alive and objective_actor.visual_role == "road_scout"
 	if not active:
 		if is_instance_valid(_scout_ring):
@@ -484,6 +501,7 @@ func _on_unit_died(dead_unit: BattleUnit) -> void:
 			encounter.second_wave_unit_paths = encounter.second_wave_unit_paths.slice(0, 1)
 			encounter.second_wave_names = encounter.second_wave_names.slice(0, 1)
 			encounter.second_wave_positions = encounter.second_wave_positions.slice(0, 1)
+			_describe_horn_reserve(encounter)
 	super._on_unit_died(dead_unit)
 
 func _finish_battle(player_won: bool) -> void:

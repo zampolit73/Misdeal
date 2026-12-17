@@ -52,10 +52,14 @@ func _run() -> void:
 		_check(int(effective.fight.time) == expected and horn == original, "conditional window and catalog isolation")
 		deck._show_card()
 		await process_frame
+		var description: Label = deck.screen.get_node("ActiveCard/BattleDescription")
+		_check(description.text.contains("%d сек." % expected) and description.size.x <= 466 and description.size.y <= 139, "effective horn deadline fits card")
 		deck.start_battle()
 		await process_frame
 		var battle: Control = deck.battle
 		_check(int(battle.road_card.fight.time) == expected, "real battle receives effective window")
+		_check(battle._scout_ring.visible and battle._scout_ring.get_parent() == battle.objective_actor, "horn target marked before combat")
+		_check(battle.encounter.planning_hint.contains("%d сек." % expected), "effective window shown in planning")
 		_check(battle.objective_panel.text.contains("%.1f" % float(expected)), "actual objective text")
 		_check(battle.encounter.second_wave_unit_paths.size() == 2, "reserve unchanged until intercept")
 		# Controlled boundary probe; no natural victory or balance claim.

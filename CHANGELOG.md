@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.44 · 2026-12-17** [Horn and guard](docs/qa/travel_road_v5/horn_guard.md). Clarified the horn deadline, second-wave escort and guard lanes. Fixed text overflowing the Southern Road battle card column.
+
 **Travel 2.43 · 2026-12-17** [Toll and carters](docs/qa/travel_road_v5/toll_carters.md). Blocked repeat guide and wagon charges at the toll and ditch. Clarified the two ways to dispute the toll and the spare wheel requirement.
 
 **Travel 2.42 · 2026-12-17** [Campfire and watchtower](docs/qa/travel_road_v5/campfire_watchtower.md). Explained how campfire choices affect Gart, blocked redundant guide hire and marked the watchtower scout during deployment. The timer stays above zero until the deadline.
