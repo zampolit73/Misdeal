@@ -263,6 +263,28 @@ func _cabinet_detail(cam: Camera3D) -> void:
 			window.queue_free()
 			_fail(file)
 			return
+	# Inspect the live trays and turned edge without moving the player camera.
+	window.size = Vector2i(1280,800)
+	for index: int in range(3):
+		var side := -1.0 if index==0 else 1.0
+		var target := Vector3(side*STAGE.Joinery.PILE_X,1.19,STAGE.Joinery.PILE_Z)
+		var offset := Vector3(side*0.41,1.41,1.94)
+		var file := "tray_draw.webp" if index==0 else "tray_discard.webp"
+		if index==2:
+			file = "turned_rim.webp"
+			target = Vector3(0.72,0.995,4.17)
+			offset = Vector3(-0.68,0.754,1.86)
+		lens.global_position = target+offset
+		lens.look_at(target)
+		lens.set_perspective(24.0 if index!=2 else 29.0,cam.near,cam.far)
+		window.render_target_update_mode = SubViewport.UPDATE_ONCE
+		await RenderingServer.frame_post_draw
+		shot = window.get_texture().get_image()
+		if shot==null or shot.get_size()!=window.size or shot.save_webp(evidence.path_join(file),false)!=OK:
+			window.queue_free()
+			_fail(file)
+			return
+	print("LIVE_JOINERY_PASS 1280x800 draw, discard and rim")
 	print("LIVE_GALLERY_PASS 1230x1440 west and east")
 	print("LIVE_FOLIOS_PASS 1320x1080 Squad and Archive at two angles")
 	window.queue_free()

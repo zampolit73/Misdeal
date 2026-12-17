@@ -337,12 +337,17 @@ void fragment(){
 	float fray=smoothstep(0.43,0.52,max(abs(p.x),abs(p.y)-0.27));
 	vec3 leather_finish=vec3(0.147,0.093,0.068)*(0.67+0.46*pores+0.15*stain);
 	leather_finish+=vec3(0.16,0.084,0.026)*pores*fray;
-	vec3 foil=vec3(0.91,0.55,0.21)*(0.79+0.21*pores);
+	float border=max(abs(p.x)-0.433,abs(p.y)-0.701);
+	float rules=stroke(border,0.006)+stroke(border-0.031,0.004);
+	gild=max(gild,0.76*rules);
+	float relief=gild*0.17+0.097*fray*pores;
+	NORMAL=normalize(NORMAL+vec3(-dFdx(relief),dFdy(relief),0.0));
+	vec3 foil=vec3(0.96,0.612,0.24)*(0.74+0.26*pores);
 	ALBEDO=mix(leather_finish,foil,gild);
 	ROUGHNESS=mix(0.88,0.49,gild);
 	METALLIC=gild*0.42;
 	SPECULAR=0.045;
-	EMISSION=leather_finish*0.76+foil*gild*(0.32+0.14*pores);
+	EMISSION=leather_finish*0.76+foil*gild*(0.48+0.21*pores);
 }
 """
 	var finish := ShaderMaterial.new()
@@ -356,22 +361,25 @@ void fragment(){
 			_box(parent,Vector3(size.x-2*inset,0.009,0.004),Vector3(0,side*(size.y/2-inset),0.004),foil)
 
 func _build_table() -> void:
+	# The live table has its own turned rim. Retain the approved painted disk,
+	# physical contact height and legacy drape silhouette.
+	if not _mount_art_tabletop():
+		super._build_table()
+		return
+	var oak := fittings_3d.edge_material(false)
+	_cylinder(self,4.082,4.082,0.354,Vector3(0,0.899,0),oak,144)
+	fittings_3d.rim(self)
 	var first := get_child_count()
-	super._build_table()
-	var brass_trim := fittings_3d.edge_material(true)
-	var dark_oak := fittings_3d.edge_material(false)
+	_drape()
 	for i: int in range(first,get_child_count()):
-		var item := get_child(i) as Node3D
-		if item != null:
-			var enlarge := Vector3(1.09,1.0,1.09)
-			item.position *= enlarge
-			item.scale *= enlarge
-			if item is MeshInstance3D and item.material_override == gold:
-				item.material_override = brass_trim
-			elif item is MeshInstance3D and item.material_override == wood:
-				item.material_override = dark_oak
+		var cloth := get_child(i) as Node3D
+		cloth.scale *= Vector3(1.067,1.0,1.067)
+	for x: float in [-2.725,2.725]:
+		for z: float in [-1.744,1.744]:
+			_cylinder(self,0.272,0.36,0.8,Vector3(x,0.4,z),oak,16)
 	var top := get_node_or_null("ApprovedArtTabletop") as MeshInstance3D
 	if top != null:
+		top.scale = Vector3(1.09,1.0,1.09)
 		var mat := top.material_override as StandardMaterial3D
 		var leather_finish := ShaderMaterial.new()
 		leather_finish.shader = Shader.new()
@@ -417,7 +425,12 @@ void fragment(){
 	float stain=grain(p*3.6);
 	float pixel_length=max(fwidth(p.x),fwidth(p.y));
 	pores=mix(pores,0.5,smoothstep(0.008,0.025,pixel_length));
-	float patina=0.68+0.19*pores+0.22*wear+0.24*stain;
+	float cloud=grain(p*1.53+vec2(0.56*wear,0.44*stain));
+	float pebble=grain(p*vec2(42.0,49.0)+1.74*wear+0.64*stain);
+	float split=1.0-smoothstep(0.019,0.093,abs(pebble-0.48));
+	float tooth=1.0-smoothstep(0.006,0.021,pixel_length);
+	float patina=0.63+0.18*pores+0.24*wear+0.16*stain+0.23*cloud;
+	patina*=1.0-0.18*split*tooth;
 	// Keep the D416 crescents, lettering and scuffs. End the painting
 	// inside the binding to exclude the old deck holders at its edges.
 	vec3 print_color=texture(artwork,UV).rgb;
@@ -440,7 +453,19 @@ void fragment(){
 	float line=groove(radius-4.221,0.009,aa)+0.66*groove(radius-4.363,0.013,aa);
 	float diamond=groove(abs(radius-4.294)+0.11*abs(sin(arc))-0.042,0.008,aa);
 	float foil=clamp(0.6*stitch+line+0.6*diamond,0.0,1.0)*(0.46+0.38*wear+0.16*pores);
-	vec3 inlay=vec3(0.57,0.324,0.129);
+	// Compass graduations in a recessed border. Four large points
+	// alternate with smaller cuts. Fade ticks before they alias.
+	float tick=abs(sin(angle*96.0));
+	float broad=pow(abs(cos(angle*12.0)),12.0);
+	float notch=groove(radius-4.064,0.028+0.035*broad,aa);
+	float minute=1.0-smoothstep(0.09,0.19+aa*14.0,tick);
+	float rule=groove(radius-3.969,0.008,aa)+groove(radius-4.155,0.007,aa);
+	float scale=clamp(minute*notch+rule*0.58,0.0,1.0);
+	float wheel=groove(radius-4.059,0.109,aa);
+	hide*=1.0-0.29*wheel;
+	float leaf_loss=smoothstep(0.12,0.75,0.61*wear+0.39*pores);
+	foil=clamp(foil+scale*(0.51+0.37*leaf_loss),0.0,1.0);
+	vec3 inlay=mix(vec3(0.412,0.163,0.054),vec3(0.76,0.459,0.169),leaf_loss);
 	vec3 eye=normalize(CAMERA_POSITION_WORLD-position_ws);
 	vec3 halfway=normalize(normalize(vec3(sign(p.x)*2.80,3.39,-2.57)-position_ws)+eye);
 	float gleam=pow(max(0.0,halfway.y),41.0);
@@ -458,11 +483,16 @@ void fragment(){
 	vec3 sky=mix(vec3(0.074,0.105,0.162),vec3(0.31,0.056,0.019),red_sky);
 	float sky_glint=0.41*exp(-0.97*pow(abs(abs(p.x)-2.34+0.23*(p.y+1.24)),2.0)-1.46*pow(abs(p.y+1.69),2.0));
 	vec3 reflected=(sky*(1.34*rake+sky_glint)+vec3(0.155,0.067,0.023)*wax*breath)*(0.28+0.44*pores+0.41*wear+0.39*foil);
-	float height=0.18*wear+0.066*pores+0.12*stain-0.08*line-0.047*seal;
+	float height=0.16*wear+0.063*pores+0.12*stain-0.08*line-0.057*seal;
+	height+=0.081*(pebble-split)*tooth-0.078*scale-0.057*wheel;
+	float grazing=clamp(0.63+0.32*cloud+0.18*stain,0.0,1.0);
+	hide*=vec3(1.04,0.949,0.923)*grazing;
+	hide+=vec3(0.092,0.039,0.013)*seal*patina;
+	reflected*=0.91+0.26*pebble;
 	NORMAL=normalize(NORMAL+vec3(-dFdx(height),dFdy(height),0.0)*0.49);
 	ALBEDO=mix(hide*0.58,inlay*0.61,foil)*occlusion;
 	EMISSION=(mix(hide*0.78,inlay*0.73,foil)+vec3(1.0,0.55,0.23)*shine*breath+reflected)*occlusion;
-	ROUGHNESS=mix(0.80-0.18*wear,0.46,foil);
+	ROUGHNESS=mix(0.83-0.19*wear-0.083*cloud,0.42,foil);
 	METALLIC=foil*0.40;
 	SPECULAR=0.039+0.035*wear;
 }

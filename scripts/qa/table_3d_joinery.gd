@@ -119,10 +119,34 @@ func pile(parent: Node3D, side: float) -> Node3D:
 	# A low, open brass rail leaves both ends clear for drawing a card.
 	for x: float in [-1.0,1.0]:
 		for z: float in [-1.0,1.0]:
-			var foot := flat.translated(Vector3(x*0.414,LINING,z*0.515))
-			_plate(foot,0.0,Vector2(0.051,0.268),0.045,0.017,0.009,Finish.BRASS,0.92)
-			_plate(foot.translated(Vector3(-x*0.06,0,z*0.107)),0.0,Vector2(0.134,0.045),0.045,0.014,0.009,Finish.BRASS)
-			_pin(foot,Vector3(-x*0.007,0.045,z*0.096),0.020)
+			# A mitred L with one continuous bevel. Keep the centre open.
+			var corner := PackedVector2Array([Vector2(0.438,0.381),Vector2(0.438,0.603),
+				Vector2(0.398,0.648),Vector2(0.272,0.648),Vector2(0.272,0.603),
+				Vector2(0.389,0.603),Vector2(0.389,0.381)])
+			var inset := PackedVector2Array([Vector2(0.430,0.389),Vector2(0.430,0.600),
+				Vector2(0.395,0.640),Vector2(0.280,0.640),Vector2(0.280,0.611),
+				Vector2(0.397,0.611),Vector2(0.397,0.389)])
+			var cap := PackedVector3Array()
+			for k: int in range(7):
+				var n := (k+1)%7
+				var a := Vector3(corner[k].x*x,LINING,corner[k].y*z)
+				var b := Vector3(corner[n].x*x,LINING,corner[n].y*z)
+				var e := Vector3(inset[k].x*x,LINING+0.045,inset[k].y*z)
+				var f := Vector3(inset[n].x*x,LINING+0.045,inset[n].y*z)
+				cap.append(e)
+				var raise := Vector3.UP*0.035
+				_tool.set_uv2(Vector2(Finish.BRASS,0.69))
+				if x*z>0: _face(a,b,b+raise,a+raise)
+				else: _face(b,a,a+raise,b+raise)
+				_tool.set_uv2(Vector2(Finish.BRASS,1.29))
+				if x*z>0: _face(a+raise,b+raise,f,e)
+				else: _face(b+raise,a+raise,e,f)
+			_tool.set_uv2(Vector2(Finish.BRASS,0.92))
+			_tool.set_normal(Vector3.UP)
+			for k: int in [0,1,5,0,5,6,1,2,5,2,3,5,3,4,5]:
+				_tool.add_vertex(cap[k])
+			for offset: Vector2 in [Vector2(0.414,0.414),Vector2(0.413,0.591),Vector2(0.302,0.625)]:
+				_pin(flat,Vector3(x*offset.x,LINING+0.045,z*offset.y),0.013)
 	var tray := _attach(parent,"DrawPile" if side < 0 else "DiscardPile",Vector3(side*PILE_X,LEATHER_Y,PILE_Z),-side*PILE_YAW)
 	# Scale from the point of contact with the leather. Leaves, stops,
 	# liner and upper card all inherit the same transform.
@@ -158,13 +182,13 @@ func display(draw: int,discard: int) -> void:
 		var height := LINING
 		for leaf: int in range(limit):
 			var phase := leaf+0.43*i
-			var layer := Transform3D(Basis(Vector3.UP,sin(phase*1.81)*0.012),Vector3(sin(phase)*0.005,0,cos(phase*1.61)*0.006))
+			var layer := Transform3D(Basis(Vector3.UP,sin(phase*1.81)*0.004),Vector3(sin(phase)*0.002,0,cos(phase*1.61)*0.010))
 			var top := leaf==limit-1
 			if top:
 				layer = Transform3D.IDENTITY
 			var h := 0.011 if leaf<6 else 0.00375
 			var stock := Finish.EDGE if leaf%6==3 or top else Finish.PAPER
-			_plate(layer,height,Vector2(1.03,1.57)*PILE_SCALE,h,0.030,h*0.23,stock,0.84+0.19*sin(phase*1.94))
+			_plate(layer,height,Vector2(1.03,1.57)*PILE_SCALE,h,0.030,h*0.23,stock,0.92+0.17*sin(phase*1.94)+0.06*cos(phase*0.57))
 			height += h
 		stack.mesh = _tool.commit()
 		_tool.clear()
@@ -220,12 +244,26 @@ void fragment(){
 		foil+=1.0-smoothstep(0.018,0.018+aa,stars);
 		float shade=1.0-smoothstep(0.29,0.441,max(abs(st.x),abs(st.y)-0.21));
 		color=vec3(0.205,0.038,0.050)*(0.36+0.64*shade)*(0.69+0.33*wear+0.21*pits);
+		vec2 hem=abs(st)-vec2(0.316,0.526);
+		float welt=length(max(hem,vec2(0.0)))+min(max(hem.x,hem.y),0.0);
+		float thread=1.0-smoothstep(0.003,0.004+aa,abs(welt-0.048));
+		float pleat=grain(st*vec2(8.0,48.0)+wear*0.65);
+		color*=0.82+0.36*pleat;
+		color+=vec3(0.316,0.149,0.053)*thread*(0.46+0.47*wear);
 		color+=vec3(0.41,0.238,0.093)*(0.74*blind+0.91*foil)*(0.55+0.45*wear);
 		lustre=0.16+0.29*blind;
 	}else if(finish.x<3.5){
-		color=vec3(0.61,0.377,0.201)*(0.6+0.33*wear+0.26*pits);
+		float run=local_p.x+local_p.z;
+		float burnish=grain(vec2(run*4.39,local_p.y*22.0));
+		float leaf=mix(0.71,1.16,burnish);
+		float blind=1.0-smoothstep(0.22,0.39,abs(local_p.x));
+		float fleck=smoothstep(0.64,0.84,wear+0.18*pits);
+		color=mix(vec3(0.395,0.193,0.086),vec3(0.84,0.568,0.273),0.24+0.53*wear+0.21*blind);
+		color*=leaf*(0.91+0.12*pits);
+		color+=vec3(0.15,0.092,0.034)*fleck;
+		lustre=0.13*fleck;
 	}else if(finish.x<4.5){
-		color=vec3(0.185,0.079,0.047);
+		color=vec3(0.224,0.097,0.049)*(0.68+0.49*wear);
 	}else{
 		color=vec3(0.103,0.066,0.059)*(0.79+0.46*wear);
 	}
@@ -238,12 +276,60 @@ void fragment(){
 }
 """
 
+# The radial profile is in world metres. UV2 records the finish and the
+# value of each cut. The inset disk and the drape tuck under its returns.
+func rim(parent: Node3D) -> void:
+	_tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var profile := PackedVector4Array([
+		Vector4(4.069,1.054,0,0.42),Vector4(4.075,1.086,0,0.48),
+		Vector4(4.086,1.097,1,0.96),Vector4(4.103,1.097,1,1.16),
+		Vector4(4.113,1.085,1,0.47),Vector4(4.125,1.085,0,0.36),
+		Vector4(4.146,1.104,0,1.07),Vector4(4.212,1.113,0,1.20),
+		Vector4(4.223,1.105,0,0.65),Vector4(4.233,1.105,1,0.94),
+		Vector4(4.247,1.117,1,1.29),Vector4(4.269,1.117,1,1.07),
+		Vector4(4.284,1.103,1,0.68),Vector4(4.293,1.089,0,0.51),
+		Vector4(4.328,1.084,0,1.34),Vector4(4.356,1.064,0,1.25),
+		Vector4(4.368,1.036,0,1.14),Vector4(4.368,1.016,0,0.87),
+		Vector4(4.347,0.995,0,0.54),Vector4(4.341,0.984,1,0.78),
+		Vector4(4.353,0.967,1,1.24),Vector4(4.353,0.958,1,0.89),
+		Vector4(4.317,0.938,0,0.47),Vector4(4.317,0.801,0,0.91),
+		Vector4(4.343,0.779,0,0.61),Vector4(4.353,0.762,1,0.86),
+		Vector4(4.347,0.749,1,1.09),Vector4(4.312,0.715,0,0.88),
+		Vector4(4.027,0.715,0,0.45)])
+	for j: int in range(240):
+		var a := Vector3(cos(TAU*j/240),0,sin(TAU*j/240))
+		var b := Vector3(cos(TAU*(j+1)/240),0,sin(TAU*(j+1)/240))
+		for k: int in range(1,profile.size()):
+			var start := profile[k-1]
+			var end := profile[k]
+			_tool.set_uv2(Vector2(end.z,end.w))
+			_face(a*start.x+Vector3.UP*start.y,a*end.x+Vector3.UP*end.y,
+				b*end.x+Vector3.UP*end.y,b*start.x+Vector3.UP*start.y)
+	# A rosette washer, dark rebate and peened head at each joint.
+	for j: int in range(32):
+		var theta := TAU*j/32.0
+		var radial := Vector3(cos(theta),0,sin(theta))
+		var frame := Transform3D(Basis(Vector3.UP.cross(radial),PI*0.5),radial*4.314+Vector3.UP*0.871)
+		for k: int in range(16):
+			var a := Vector3.RIGHT.rotated(Vector3.UP,TAU*k/16)
+			var b := Vector3.RIGHT.rotated(Vector3.UP,TAU*(k+1)/16)
+			var ra := 0.077 if k%2==0 else 0.052
+			var rb := 0.129-ra
+			_tool.set_uv2(Vector2(1,0.64+0.38*(k%2)))
+			_face(frame*(a*ra),frame*(a*0.035+Vector3.UP*0.017),
+				frame*(b*0.035+Vector3.UP*0.017),frame*(b*rb))
+		_pin(frame,Vector3.UP*0.013,0.037)
+	_tool.index()
+	var lip := _attach(parent,"TurnedRim",Vector3.ZERO,0.0)
+	lip.material_override = edge_material(false)
+
 func edge_material(metal: bool) -> ShaderMaterial:
 	var mat := ShaderMaterial.new()
 	mat.shader = Shader.new()
 	mat.shader.code = """
 shader_type spatial;
 uniform bool brass;
+varying vec2 cut;
 varying vec3 p;
 varying vec3 axis;
 float hash_at(vec2 v){
@@ -259,6 +345,7 @@ float mottling(vec2 p0){
 void vertex(){
 	p=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 	axis=normalize(MODEL_NORMAL_MATRIX*NORMAL);
+	cut=UV2;
 }
 void fragment(){
 	float a=atan(p.z,p.x+0.0001);
@@ -270,22 +357,47 @@ void fragment(){
 	float band=pow(0.5+0.5*cos(5.0*a-0.53),14.0);
 	float ridge=pow(0.5+0.5*cos(3.0*a+0.28),8.0);
 	float high=clamp(0.5+0.5*axis.y,0.0,1.0);
-	if(brass){
+	float weight=cut.y>0.0?cut.y:1.0;
+	float radial=length(p.xz);
+	vec3 view_dir=normalize(CAMERA_POSITION_WORLD-p);
+	vec3 half_dir=normalize(view_dir+normalize(vec3(sign(p.x)*3.25,3.84,-1.25)-p));
+	float sparkle=pow(max(dot(half_dir,axis),0.0),36.0);
+	float incidence=pow(1.0-clamp(abs(dot(NORMAL,VIEW)),0.0,1.0),2.0);
+	if(brass||cut.x>0.5){
 		// Glancing warm light runs across the high spots of the rolled lip.
 		float rim=pow(1.0-clamp(abs(dot(NORMAL,VIEW)),0.0,1.0),2.0);
 		float bright=0.11+0.27*high+0.24*rim+0.35*pow(high,9.0)+0.93*band*(0.28+0.72*high);
-		vec3 amber=vec3(0.74,0.41,0.155)*polish;
+		float age=smoothstep(0.47,0.81,stain+0.27*chips);
+		vec3 amber=mix(vec3(0.46,0.185,0.064),vec3(0.90,0.562,0.246),age)*polish;
+		amber*=weight;
 		ALBEDO=amber*0.63;
 		EMISSION=amber*bright*pool+vec3(0.25,0.135,0.073)*rim*chips+vec3(0.19,0.17,0.19)*ridge*polish*high;
+		EMISSION+=vec3(0.54,0.31,0.129)*sparkle*polish*weight;
 		METALLIC=0.71;
 		ROUGHNESS=0.31+0.27*(1.0-polish);
 	}else{
-		float veins=mottling(q*vec2(2.7,104.0)+1.37*stain);
-		vec3 walnut=vec3(0.273,0.122,0.062)*(0.58+0.61*veins)*polish;
-		ALBEDO=walnut*0.71;
-		EMISSION=walnut*(0.43+0.32*pool+0.46*high+0.31*band);
-		METALLIC=0.03;
-		ROUGHNESS=0.56+0.16*stain;
+		// Quarter-sawn segments, with figure curving around small knots.
+		float arc=a*5.09295818;
+		float board=floor(arc);
+		float seam=min(fract(arc),1.0-fract(arc));
+		float joint=smoothstep(0.002,0.019,seam);
+		float seed=hash_at(vec2(board,4.13));
+		float run=(fract(arc)-0.48)*0.848;
+		float w=p.y-0.51*(radial-4.16)+0.073*seed;
+		vec2 knot=vec2((run-0.15+seed*0.31)*0.35,w-0.98);
+		float curl=exp(-dot(knot,knot)*97.0);
+		float fiber=w*86.0+0.98*stain+0.72*sin(run*5.5+seed*6.28)+2.66*curl;
+		float veins=mottling(vec2(run*3.14+seed*39.0,fiber));
+		float ray=0.5+0.5*cos(3.7*fiber+veins*3.15);
+		float pore=smoothstep(0.58,0.93,veins);
+		vec3 walnut=mix(vec3(0.139,0.043,0.025),vec3(0.46,0.208,0.09),
+			0.29*stain+0.46*veins+0.16*ray+0.09*seed);
+		walnut*=weight*(0.53+0.47*joint)*(1.0-0.26*pore)*(0.84+0.23*chips);
+		ALBEDO=walnut*0.72;
+		EMISSION=walnut*(0.52+0.42*pool+0.43*high+0.29*band);
+		EMISSION+=vec3(0.38,0.218,0.116)*(0.39*sparkle+0.24*incidence)*(0.51+0.49*veins)*weight;
+		METALLIC=0.02;
+		ROUGHNESS=0.41+0.17*stain+0.12*pore;
 	}
 }
 """
