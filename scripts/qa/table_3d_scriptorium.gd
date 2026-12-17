@@ -16,6 +16,11 @@ const Builder := preload("res://scripts/qa/table_3d_stonework.gd")
 var _air := Builder.new()
 var hits: Array[PackedVector3Array] = []
 
+const DRAUGHT := [0.23,0.34,0.46,0.58,1.0]
+var _wind_clock := -1.0
+var _wind_force := 0.23
+var _wind_rate := 0.0
+
 func build() -> void:
 	name = "Scriptorium"
 	begin()
@@ -43,7 +48,25 @@ func build() -> void:
 	pane.generate_mipmaps()
 	finish.set_shader_parameter("history",ImageTexture.create_from_image(pane))
 
-func light(t: float,phase: int,focus: Vector3,found: Color) -> void:
+# Exact critically damped response. Phase changes alter pressure without
+# retiming the waves. A replay seek samples the settled pose directly.
+func banner_pressure(t: float,phase: int,seek := false) -> float:
+	var target: float = DRAUGHT[clampi(phase,0,4)]
+	var dt := t-_wind_clock
+	if seek or _wind_clock<0.0 or dt<0.0:
+		_wind_force=target
+		_wind_rate=0.0
+	elif dt>0.0:
+		var gap := _wind_force-target
+		var slope := _wind_rate+5.0*gap
+		var decay := exp(-5.0*dt)
+		_wind_force=target+(gap+slope*dt)*decay
+		_wind_rate=(_wind_rate-5.0*slope*dt)*decay
+	_wind_clock=t
+	return _wind_force
+
+func light(t: float,phase: int,focus: Vector3,found: Color,seek := false) -> void:
+	finish.set_shader_parameter("wind_force",banner_pressure(t,phase,seek))
 	furniture.light(t,phase,focus)
 	_air.finish.set_shader_parameter("hours",t)
 	_air.finish.set_shader_parameter("night",float(phase))
@@ -402,6 +425,7 @@ uniform vec4 wall_plane;
 uniform vec3 west_wick;
 uniform float hours;
 uniform float night;
+uniform float wind_force;
 uniform vec3 hovered;
 uniform float restored;
 varying vec3 p;
@@ -419,6 +443,14 @@ float grain(vec2 s){
 }
 float pool(vec3 d){return exp(-dot(d,d));}
 float line(float x,float w){return 1.0-smoothstep(w,w+0.011,abs(x));}
+float cloth_pressure(float side){
+	return wind_force*(0.68+0.32*sin(hours*1.29+side*0.77));
+}
+float cloth_sway(float side,float fall){
+	float h=clamp(fall/1.98,0.0,1.0);
+	return cloth_pressure(side)*h*h*(0.137+0.096*sin(hours*1.85+side*1.31-3.4*h)
+		+0.034*sin(3.43*hours+side*1.51-5.0*h));
+}
 void vertex(){
 	if(abs(UV2.x-10.0)<0.2){
 		float t=hours*(1.25+night*0.44)+UV2.y;
@@ -430,23 +462,30 @@ void vertex(){
 			VERTEX.x+=edge*wind*(0.059*sin(t*0.93-UV.y*3.9)+0.012*curl);
 			VERTEX.y+=edge*wind*0.043*curl;
 		}else{
-			// The window-side edge takes the draught first. A delayed
-			// travelling curl lifts the tips, leaving all four mounts still.
+			// Undo the room shear. Bend from hem to shoulder in the rest
+			// frame, so each lower section inherits the weight above it.
 			float side=sign(UV2.y);
 			float u=(UV.x-0.5)*side;
-			float v=UV.y;
-			float free_end=smoothstep(0.068,1.0,v);
-			float beat=hours*(1.47+0.39*night)+side*1.31;
-			float gust=0.58+0.42*sin(beat*0.534+side*0.79);
-			float strength=(0.26+0.097*night+0.26*step(3.9,night))*(0.68+0.54*gust);
-			float roll=beat-5.3*v+2.6*u;
-			float lobe=sin(roll)+0.33*sin(roll*1.91+u*4.2+v);
-			float pull=strength*free_end;
-			float lift=pull*(0.095+0.071*lobe+0.024*sin(beat*2.7+u*16.0))*v;
-			VERTEX.x-=side*pull*(0.092+0.089*sin(roll*0.79+v)+0.021*cos(beat*1.64+u*5.8));
-			VERTEX.z+=pull*(0.10+0.18*lobe+0.034*cos(18.0*u+beat-v*5.0));
-			VERTEX.y+=lift;
-			VERTEX.z-=lift*0.29;
+			float fall=3.47-VERTEX.y;
+			float sway=cloth_sway(side,fall);
+			float force_scale=cloth_pressure(side);
+			vec2 yz=vec2(VERTEX.y,VERTEX.z+0.29*VERTEX.y-0.615);
+			for(int j=6;j>=0;j--){
+				float band=float(j)/6.0;
+				float hinge=0.283*float(j);
+				float flex=smoothstep(0.0,0.21,fall-hinge);
+				float slow=sin(hours*1.85+side*1.31-5.23*band+0.33*u);
+				float fast=sin(3.43*hours-7.9*band+side*1.51+1.14*u);
+				float bend=force_scale*flex*((j==0?0.071:0.014)
+					+(0.078+0.049*band)*slow+(0.032+0.046*band)*fast);
+				vec2 pivot=vec2(3.47-hinge,-5.59+0.03*hinge);
+				vec2 delta_yz=yz-pivot;
+				yz=pivot+cos(bend)*delta_yz+sin(bend)*vec2(delta_yz.y,-delta_yz.x);
+			}
+			yz.x+=0.65*sway*sway/max(fall,0.1);
+			VERTEX.x-=side*sway;
+			VERTEX.y=yz.x;
+			VERTEX.z=yz.y-0.29*yz.x+0.615;
 		}
 	}
 	if(abs(UV2.x-8.0)<0.1){
@@ -542,11 +581,7 @@ void fragment(){
 		float behind=pool(vec3((q.x-4.03)*2.16,(p.y-2.71)*0.76,(p.z+5.96)*3.0));
 		// Soft penumbra on the wall, displaced away from the window.
 		if(wall>0.0 && abs(q.x-3.91)<1.03){
-			float fall=clamp((3.715-p.y)/2.17,0.0,1.0);
-			float pulse=hours*(1.47+0.39*night)+side*1.31;
-			float draft=(0.26+0.097*night+0.26*step(3.9,night))*
-				(0.68+0.54*(0.58+0.42*sin(pulse*0.534+side*0.79)));
-			float dx=draft*smoothstep(0.068,1.0,fall)*(0.092+0.089*sin((pulse-5.3*fall-1.3)*0.79+fall));
+			float dx=cloth_sway(side,3.47-p.y);
 			float outline=1.0-smoothstep(0.418,0.626,abs(q.x-3.913+dx));
 			float drop=smoothstep(1.244,1.751,p.y)*(1.0-smoothstep(3.65,3.87,p.y));
 			behind=max(behind*0.75,0.90*wall*outline*drop);
@@ -776,7 +811,12 @@ void fragment(){
 			float yarn=visible_yarn*(0.068*warp+0.057*weft+0.054*weft*warp);
 			float wear=0.83+0.20*fleck-0.22*fade-0.12*chip;
 			float slope=cloth_axis.x*sign(value);
-			float facet=clamp(0.58+0.41*cloth_axis.z+0.52*slope,0.24,1.32);
+			// Cool grazing light from above and warm bounce from the
+			// sill separate inward folds from edges lifted by the wind.
+			float facing_sky=max(0.0,dot(cloth_axis,normalize(vec3(0.88*side,0.48,0.18))));
+			float facing_lamp=max(0.0,dot(cloth_axis,normalize(vec3(0.66*side,-0.62,0.32))));
+			float fold_shade=smoothstep(-0.058,0.043,p.z+5.608-0.053*UV.y*UV.y);
+			float facet=clamp(0.50+0.37*cloth_axis.z+0.46*slope+0.14*fold_shade,0.24,1.32);
 			float velvet=pow(1.0-abs(cloth_axis.z),1.7);
 			float glint=pow(max(0.0,dot(cloth_axis,normalize(vec3(0.46*sign(value),0.19,0.87)))),9.0);
 			float sill=smoothstep(-0.45,0.44,sign(value)*k.x);
@@ -787,9 +827,11 @@ void fragment(){
 			float under_tab=1.0-smoothstep(0.038,0.082,anchor_d);
 			cloth*=1.0-0.58*under_tab*(1.0-smoothstep(0.051,0.084,UV.y));
 			cloth+=vec3(0.128,0.014,0.017)*glint+sky_edge*sill*(0.31*velvet+0.39*glint);
-			cloth+=vec3(0.047,0.017,0.008)*fade;
+			cloth+=sky_edge*facing_sky*facing_sky*sill*0.36;
+			cloth+=vec3(0.149,0.047,0.013)*flicker*fade*(0.29+facing_lamp*sill);
+			cloth*=0.86+0.14*fold_shade;
 			vec3 bullion=mix(vec3(0.64,0.324,0.086),vec3(1.0,0.735,0.349),glint);
-			bullion*=wear*(0.45+0.58*facet);
+			bullion*=wear*(0.36+0.59*facet+0.15*facing_sky+0.16*facing_lamp*fade*flicker);
 			// Couching stitches run around the disk, across the upright and along the selvedge.
 			float around=1.0-smoothstep(0.026,0.055,abs(radius_mark-0.216));
 			float stitch=mix(sin(745.0*UV.y+15.0*UV.x),cos(79.0*az),around);

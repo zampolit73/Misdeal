@@ -147,7 +147,7 @@ func _update_castle() -> void:
 		phase = preview_phase
 	var hover := memory_glass.emphasis if memory_glass != null else Vector3.ZERO
 	var found := memory_glass.glass_color() if memory_glass != null else Color.TRANSPARENT
-	hall.light(night_clock,phase,hover,found)
+	hall.light(night_clock,phase,hover,found,preview_phase>=0)
 	watch.advance(night_clock,phase,RunState.has_castle_fact(RunState.CASTLE_FACT_MARCH),
 		RunState.has_castle_fact(RunState.CASTLE_FACT_SILENCED))
 	if _hide_material != null:

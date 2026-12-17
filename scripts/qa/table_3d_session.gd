@@ -160,6 +160,23 @@ func _study_castle(stage: Node) -> void:
 	if scatter==null or tiles==null:
 		_fail("missing gallery shaders")
 		return
+	# Exercise the live spring independently of settled gallery stills.
+	for hz: int in [30,60,120]:
+		var initial: float = stage.hall.banner_pressure(0.0,3,true)
+		var current: float = stage.hall.banner_pressure(0.0,4)
+		if not is_equal_approx(current,initial):
+			_fail("banner snapped at phase change")
+			return
+		for frame_idx: int in range(1,hz+1):
+			var next_load: float = stage.hall.banner_pressure(float(frame_idx)/hz,4)
+			if next_load<current or next_load>1.0:
+				_fail("unstable banner pressure")
+				return
+			current=next_load
+		if absf(current-(1.0-(1.0-initial)*6.0*exp(-5.0)))>0.0001:
+			_fail("banner response depends on frame rate")
+			return
+	print("LIVE_WIND_PASS 30 60 120")
 	var thresholds := [0,0,0,1,1,1,2,2,2,3,3,3,4]
 	for resolved: int in range(13):
 		if STAGE.Vigil.phase_for(resolved,resolved==12) != thresholds[resolved]:
@@ -178,6 +195,7 @@ func _study_castle(stage: Node) -> void:
 			await _frame("castle_%d_%02d" % [phase,i])
 	stage.preview_phase = -1
 	stage.night_clock = saved_night
+	stage.hall.banner_pressure(saved_night,STAGE.Vigil.phase_for(count,RunState.is_boss_due()),true)
 	stage.clock = saved_clock
 	stage._process(0.0)
 	if RunState.current_offer_ids!=before or RunState.cards_resolved!=count:
