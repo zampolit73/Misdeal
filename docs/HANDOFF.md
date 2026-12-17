@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Act II · V26 QA only · 2026-12-17** [Knight clearance](qa/arena_scale_pass/v26/README.md) F6 res://scenes/dev/act2_clearance_v26.tscn. All three medic checks are clean. At each rate 46 Knight strikes were recorded. Maximum drawn center distances are 86.8, 89.1 and 86.3 px respectively vs 80.8 px in V25. Opponents now step toward the Knight for close attacks. Check weapon tips and the new medic placement in Windows F6 before adoption. Campaign unchanged.
+
 **Act II · V25 QA only · 2026-12-17** [Hero spacing](qa/arena_scale_pass/v25/README.md) F6 `res://scenes/dev/act2_flank_v25.tscn`. Compare the approach at 3.33 seconds on both roads. Review apparent weapon reach during target switches before campaign adoption.
 
 **Act II · V24 QA only · 2026-12-17** [Field medic](qa/arena_scale_pass/v24/README.md) F6 `res://scenes/dev/act2_granary_v24.tscn`. At 2.0 seconds compare the medic name and arbalest ring against V23. Check ally spacing separately. Campaign adoption remains separate.

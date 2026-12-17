@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act II · V26 QA only · 2026-12-17** [Knight clearance](qa/arena_scale_pass/v26/README.md) V26 keeps the passing lane open and groups the Knight caption with HP. 33556 paired ticks matched V25.
+
 **Act II · V25 QA only · 2026-12-17** [Hero spacing](qa/arena_scale_pass/v25/README.md) The Knight takes the far side past ranged allies in the two grain road previews. 33556 simulation ticks matched V24.
 
 **Act II · V24 QA only · 2026-12-17** [Field medic](qa/arena_scale_pass/v24/README.md) The granary medic now keeps name and HP together in F6. 33556 paired ticks matched against the V23 controls.

@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 21.1.8, 256 bits)
+
+CONTACT royal_deserter_shield mage actual 75.3 drawn 80.7
+CONTACT knight royal_deserter_shield actual 79.9 drawn 80.8
+SAMPLE act2_sack_under_canvas ["knight", "ranger", "mage"] before [0, 0, 0, 0, 0, 0] ticks 377
+CONTACT royal_deserter_shield mage actual 75.3 drawn 73.7
+CONTACT knight royal_deserter_shield actual 79.9 drawn 73.4
+SAMPLE act2_sack_under_canvas ["knight", "ranger", "mage"] after [0, 0, 0, 0, 0, 0] ticks 377
+ROOM act2_sack_under_canvas [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]
+CONTACT royal_deserter_shield mage actual 75.9 drawn 80.8
+CONTACT royal_deserter_shield mage actual 73.9 drawn 80.8
+CONTACT knight royal_deserter_shield actual 79.5 drawn 80.8
+CONTACT knight road_deserter_crossbow actual 75.4 drawn 75.8
+CONTACT knight road_deserter_crossbow actual 75.4 drawn 75.8
+SAMPLE act2_sealed_granary ["knight", "ranger", "mage"] before [0, 129, 0, 0, 0, 0] ticks 600
+CONTACT royal_deserter_shield mage actual 75.9 drawn 80.8
+CONTACT royal_deserter_shield mage actual 73.9 drawn 73.4
+CONTACT knight royal_deserter_shield actual 79.5 drawn 73.4
+CONTACT knight road_deserter_crossbow actual 75.4 drawn 84.0
+CONTACT knight road_deserter_crossbow actual 75.4 drawn 84.0
+SAMPLE act2_sealed_granary ["knight", "ranger", "mage"] after [0, 0, 0, 0, 0, 0] ticks 600
+ROOM act2_sealed_granary [[0, 0], [129, 0], [0, 0], [0, 0], [0, 0], [0, 0]]
+CAPTION [514, 0] of [881, 881]
+V26 OK 2 pairs 977 ticks
