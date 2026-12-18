@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**V32 QA · 2026-12-18** [Visual review 3fef7502](qa/arena_scale_pass/v32/README.md). Full-health RKM and MK captures verified. RKM friendly overlap fixed but high sword misses remain in both parties.
+
 **V32 QA · 2026-12-18** [Granary rosters 0684b15a](qa/arena_scale_pass/v32/README.md). 123 paired roster trials matched. V32 has 893/893 melee contacts, zero caption issues and zero friendly overlaps in the measured Granary samples. Native KRM at both sizes passed.
 
 **V32 QA · 2026-12-18** [Granary captions 850e6b19](https://github.com/zampolit73/Misdeal/actions/runs/50257259805). Shield name avoids the fallen Mage at both native sizes. V31 31/82 vs V32 0/82 per size, 25 attacks matched and 132 pairs passed.
