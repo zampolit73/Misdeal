@@ -91,6 +91,12 @@ func _review_rosters() -> void:
 			roster_cases += 1
 	assert(roster_cases == 41 and pairs == roster_cases)
 	await root.get_node("SoundDirector").release_for_exit()
+	slots.clear()
+	history.clear()
+	previous.clear()
+	images.clear()
+	for frame in 180: await process_frame
+	OS.delay_msec(180)
 	print("ROSTER OK ", pairs, " pairs ", ticks, " ticks ", clipped)
 	quit()
 
