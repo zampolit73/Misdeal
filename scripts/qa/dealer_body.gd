@@ -583,6 +583,42 @@ func _feather_roots(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) 
 						brush.add_index(first-2+index)
 				first += 2
 
+# Follow the same brow arc as dealer_body.py. Short upright hairs
+# at the bridge gradually turn into swept, tapered temple hairs.
+func _brow_fibres() -> ArrayMesh:
+	var brush := SurfaceTool.new()
+	brush.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 69018
+	var first := 0
+	for i: int in range(2):
+		var side := -1.0 if i==0 else 1.0
+		for strand: int in range(118):
+			var root := 0.036+0.172*pow((strand+rng.randf())/118.0,1.53)
+			var turn := smoothstep(0.032,0.11,root)
+			var span := rng.randf_range(0.024,0.057)*(0.63+0.37*turn)
+			var height := rng.randf_range(-0.011,0.014)
+			var bend := rng.randf_range(0.006,0.016)
+			var tone := rng.randf_range(0.05,0.81)
+			var width := rng.randf_range(0.00065,0.00148)
+			var depth := rng.randf_range(0.004,0.015)
+			for j: int in range(8):
+				var f := j/7.0
+				var x := root+span*f*(turn+(1.0-turn)*f)
+				var q := (x-0.043)/0.208
+				var y := 2.079+height+0.031*sin(q*2.65)-0.019*q*q+side*0.004
+				y += bend*sin(PI*f)+(0.018-0.027*turn)*(f-0.45)
+				var z := 0.789-0.135*q*q+0.026*sin(PI*q)-0.025*q+depth+0.005*sin(PI*f)
+				var w := width*(0.16+0.84*smoothstep(0,0.25,f))*(1.0-0.94*f*f)
+				for edge: int in [-1,1]:
+					var point := Vector3(side*(x-edge*w*(1.0-turn)*(1.0-f)),y+w*edge,z)
+					_add_hair_vertex(brush,point,Vector3(side*q,0.2,1),brows[i],tone,f)
+				if j>0:
+					for index: int in [0,2,1,1,2,3]:
+						brush.add_index(first-2+index)
+				first += 2
+	return brush.commit()
+
 func _fit_chin(wisps: ShaderMaterial) -> void:
 	var patch := rig.get_node_or_null("ChinBundles") as MeshInstance3D
 	if patch == null:
@@ -594,6 +630,16 @@ func _fit_chin(wisps: ShaderMaterial) -> void:
 		patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		rig.add_child(patch)
 	patch.material_override = wisps
+	var fibres := rig.get_node_or_null("BrowFibres") as MeshInstance3D
+	if fibres == null:
+		fibres = MeshInstance3D.new()
+		fibres.name = "BrowFibres"
+		fibres.mesh = _brow_fibres()
+		fibres.skin = patch.skin
+		fibres.skeleton = NodePath("..")
+		fibres.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		rig.add_child(fibres)
+	fibres.material_override = wisps
 
 func reveal_head(ink: Material) -> void:
 	# Preserve the modeled eyes, skin, lips and hair as distinct lit surfaces.
@@ -689,6 +735,10 @@ void fragment(){
 	float cap_fold=wrinkle(lid_dist-0.013,0.004);
 	cap_skin*=0.73+0.21*wrinkle(lid_dist-0.006,0.006)-0.23*cap_fold;
 	texel=mix(texel,cap_skin,cap_mask*flesh);
+	// Ease the printed eyebrow above the animated roots.
+	float brow_band=feature(vec2((abs(x)-0.144)*11.0,(y-2.111)*40.0));
+	float brow_skin=flesh*brow_band*(1.0-smoothstep(0.04,0.21,dot(texel,vec3(0.333))));
+	texel=mix(texel,texture(sculpt,vec2(0.5+x*1.26,0.192+0.36*(2.11-y)),0.65).rgb,0.58*brow_skin);
 	vec3 grey=vec3(dot(texel,vec3(0.23,0.64,0.13)));
 	// The existing face map supplies pigmentation and fine height. Let
 	// the animated compression change the shape of the wrinkle shadows.
@@ -715,10 +765,14 @@ void fragment(){
 	skin*=vec3(1.0+0.047*flush,1.0-0.043*flush,1.0-0.042*flush);
 	skin*=vec3(1.0)-vec3(0.12,0.21,0.22)*crease;
 	skin*=mix(vec3(1.0),vec3(0.93,0.93,1.036),orbital);
+	// Retain broad skin colour while softening high frequency atlas grain.
+	vec3 base_skin=texture(sculpt,mapped,1.55).rgb;
+	float plane=flesh*(1.0-socket)*smoothstep(1.79,1.94,y)*(1.0-brow_band);
+	skin+=0.25*plane*(base_skin-texel);
 	float grain=1.0-smoothstep(0.0021,0.0064,footprint);
 	float relief=grey.r*0.83-0.085*crease;
 	vec2 delta=vec2(-dFdx(relief),dFdy(relief));
-	vec3 softened=normalize(NORMAL+vec3(clamp(delta,vec2(-0.11),vec2(0.11)),0.0)*grain*1.22);
+	vec3 softened=normalize(NORMAL+vec3(clamp(delta,vec2(-0.11),vec2(0.11)),0.0)*grain*0.88);
 	NORMAL=normalize(mix(NORMAL,softened,flesh));
 	float veil=hood*(0.17+0.83*center)*(1.0-0.15*socket);
 	vec3 diffuse=skin*(0.49+0.42*warm+0.033*nose)*veil*ao;
@@ -739,6 +793,15 @@ void fragment(){
 	vec3 sheen=vec3(0.079,0.061,0.044)*gloss*(0.38+shine_zone)*(0.26+0.74*COLOR.g);
 	scatter+=veil*flesh*(skin*vec3(0.32,0.141,0.096)*transmission+sheen+
 		vec3(0.057,0.102,0.167)*edge_light*(0.20+0.80*COLOR.b)+skin*orbital*0.108);
+	// Candle at frame left and window at frame right. Preserve the
+	// occlusion below the brow and the hood shadow across the forehead.
+	float face_gate=flesh*smoothstep(1.74,1.91,y)*(1.0-0.64*socket);
+	float window_side=smoothstep(-0.012,0.209,x);
+	float window_wrap=clamp(dot(skin_n,normalize(vec3(0.86,0.32,0.45))),0.0,1.0);
+	float temple_rim=window_wrap*window_side*(0.30+0.70*COLOR.b);
+	float amber_wrap=wrap*(1.0-window_side)*(0.32+0.68*COLOR.g);
+	scatter+=face_gate*hood*(skin*vec3(0.33,0.158,0.078)*amber_wrap*ao
+		+(skin*vec3(0.14,0.32,0.62)+vec3(0.013,0.023,0.044))*temple_rim);
 	diffuse*=1.0-flesh*(0.14*nose+0.064*cheek*warm);
 	vec3 silver=mix(texel,grey,0.83)*vec3(1.02,1.035,1.10);
 	// A few long grizzled streaks follow the direction of growth. Fade
@@ -886,7 +949,7 @@ void fragment(){
 	float brow=smoothstep(1.96,2.044,y);
 	float silver=smoothstep(0.05,0.98,UV.x);
 	float root=smoothstep(0.0,0.33,UV.y);
-	float strand=(0.135+silver*0.343)*(0.63+0.37*root)*(1.0-0.49*brow);
+	float strand=(0.135+silver*0.343)*(0.63+0.37*root)*(1.0-0.38*brow);
 	float edge=smoothstep(0.06,0.27,x);
 	vec3 tint=mix(vec3(1.0,0.88,0.75),vec3(0.71,0.83,1.0),edge);
 	// Integrate the projected width of the tapered tips over the opaque
