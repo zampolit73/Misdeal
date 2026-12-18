@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.70 · 3eeae30 (2026-12-18)** On qa/table-3d-prototype run F6 scenes/qa/table_3d_run.tscn. Compare dealer_expression and study_032–095 to V0.69. Short straight ends remain above the outer brow. Check whether the ends come from the base skin map by isolating the hair surface before further changes. Physical GPU testing remains open.
+
 **Table 3D V0.69 · 710a1a9 (2026-12-18)** F6 scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Compare dealer_expression and study_032–095 to V0.68. Check the dark even upper edge at the temple end of each brow. Inspect the opaque base and texture before adding hairs. Physical GPU profiling open.
 
 **Table 3D V0.68 · ee82f47 (2026-12-18)** On qa/table-3d-prototype F6 scenes/qa/table_3d_run.tscn, compare eyes_00, eyes_15 and eyes_46 against V0.67. At left peak the reflection is faint. Brow hairs still terminate abruptly near the bridge. Prioritize the brow silhouette at portrait scale. Physical GPU review remains open.

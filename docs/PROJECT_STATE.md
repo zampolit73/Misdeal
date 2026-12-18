@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.70 · 3eeae30 (2026-12-18)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) uses a shaped nasal root, paired brow ridges and a turn-dependent hood penumbra. No rig, GLB, timing or campaign changes.
+
 **Table 3D V0.69 · 710a1a9 (2026-12-18)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) uses a single new BrowFibres mesh, the existing filament material and both brow bones. Face shading changed, GLB and game rules unchanged.
 
 **Table 3D V0.68 · ee82f47 (2026-12-18)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) shades upper eyelids from orbital skin and offsets iris reflections with gaze. No change to the GLB, bones, timing or campaign rules.
