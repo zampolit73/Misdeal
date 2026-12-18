@@ -1,0 +1,33 @@
+name: Gart 276
+on:
+  push:
+    branches: [qa/gart-276]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - run: |
+          "$GODOT" --headless --editor --import --quit > /tmp/import.log 2>&1 || { tail -50 /tmp/import.log; exit 1; }
+          grep 'SCRIPT ERROR' /tmp/import.log || true
+      - run: |
+          mkdir /tmp/out
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+          for SIZE in 960x540 1280x720 1920x1080; do
+            export SIZE XDG_DATA_HOME=$(mktemp -d) LIBGL_ALWAYS_SOFTWARE=1
+            timeout 240 xvfb-run -a -s "-screen 0 2048x1200x24" "$GODOT" --rendering-method gl_compatibility --audio-driver Dummy --resolution "$SIZE" --fixed-fps 30 -s res://scripts/dev/gart_276.gd
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gart-hud
+          path: /tmp/out
