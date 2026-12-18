@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.73 · f7bbdb5 (2026-12-18)** F6 scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Compare 08_portrait and study_000–095 to V0.72. Inspect the still angular outer locks and darker silver on a physical GPU before further shading changes.
+
 **Table 3D V0.72 · 98efbda (2026-12-18)** F6 scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Compare 08_portrait and study_032–095 to V0.71. Check shadow above brows and lining visibility on physical GPU. Watch the 330s software rendering budget on future runs.
 
 **Table 3D V0.71 · 6f29507 (2026-12-18)** F6 scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Compare 08_portrait, study_032–095, eyes_05 and eyes_36 with V0.70. Assess the stiff apex and dark inner lining of the hood at normal scale before further surface work. Check hardware performance on Windows.

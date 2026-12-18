@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.73 · f7bbdb5 (2026-12-18)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) filters light ridges on facial hair, fades fine tips and curves the lower beard in the shared vertex shader. Source mesh and facial rig unchanged.
+
 **Table 3D V0.72 · 98efbda (2026-12-18)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) reshapes four hood surfaces together at mount time. V0.71 facial motion, rig and source GLB are unchanged.
 
 **Table 3D V0.71 · 6f29507 (2026-12-18)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) samples filtered skin colour, ties brow and nose response to the discard and adds filtered jacquard relief to the outer hood. Original GLB, choice timing, campaign and default 2D table preserved.
