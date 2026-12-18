@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**V32 QA · 2026-12-18** [Blade recovery 0bfb10e7](https://github.com/zampolit73/Misdeal/actions/runs/50308500892). Keep on qa/act2-retarget-v32. Next inspect MKR counterstrike in motion, including injured setup. All 123 roster pairs passed, 264/264 blade contacts.
+
 **V32 QA · 2026-12-18** [Blade review 3730459c](https://github.com/zampolit73/Misdeal/actions/runs/50266412614). Supersedes the RKM/MK high blade finding. Seven shield strikes checked at damage. Next inspect recovery from the pitched cell and other orders before promotion.
 
 **V32 QA · 2026-12-18** [Visual review 3fef7502](qa/arena_scale_pass/v32/README.md). Hold promotion. Next fix Knight blade vs shield, RKM frames 228 / 296 / 355 and MK 290. Whole sprite overlap was a false positive.
