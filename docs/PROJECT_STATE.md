@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**V32 QA · 2026-12-18** [Granary 919741b5](https://github.com/zampolit73/Misdeal/actions/runs/50246577026). Paired F6 passed 25 attacks and same redirect time. 132 headless pairs passed. Only finish differs visually here.
+
 **Act II · V32 QA only · 2026-12-18** [Paired preview](https://github.com/zampolit73/Misdeal/commit/41d81e2d5b6373c416d35699b8d354b88ab98921) Paired playback checks attacker and target slots and roles. Local Godot 4.8 doubles passed matching, mismatched and cancelled runs. The archived 132 pairs predate this picker.
 
 **Act II · V32 QA only · 2026-12-18** [Replay picker](https://github.com/zampolit73/Misdeal/commit/fce139a34fc733b76d0bb8701b74635a5e3ef9ff) Two wounded Mage auto-battle options in the V32 arena picker. Isolated menu test passed with doubles. Native 4.7.2 comparison pending.
