@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.65 · 2026-12-18** [White Dust](qa/travel_road_v5/white_dust.md). White Dust tracks the two crossbowmen independently of the shield bearer. All 24 first shots matched their displayed targets.
+
 **Travel 2.64 · 2026-12-18** [Pine Marks](qa/travel_road_v5/pine_marks.md). Pine Marks distinguishes split and shared crossbow targets. All 24 opening shots matched the preview across twelve fights.
 
 **Travel 2.63 · 2026-12-18** [Flour on Boots](qa/travel_road_v5/flour_lanes.md). Flour on Boots now names the guards on both lanes and previews their targets. Isolated healer film setup and table teardown have also been corrected.

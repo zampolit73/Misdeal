@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.65 · 2026-12-18** [White Dust](docs/qa/travel_road_v5/white_dust.md). White Dust shows when the two crossbowmen share a target and how to split their fire.
+
 **Travel 2.64 · 2026-12-18** [Pine Marks](docs/qa/travel_road_v5/pine_marks.md). Pine Marks identifies both crossbowmen and shows whether they target the same hero.
 
 **Travel 2.63 · 2026-12-18** [Flour on Boots](docs/qa/travel_road_v5/flour_lanes.md). Flour on Boots shows which hero each guard targets. Solo heroes receive separate advice.

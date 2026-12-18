@@ -73,7 +73,8 @@ var snared_factor := 1.0
 var snare_left := 0.0
 var banner_actor: BattleUnit
 var medic_actor: BattleUnit
-const PAIRED_ENCOUNTERS := ["act2_false_pass", "act2_broken_signpost", "act2_sack_under_canvas", "act2_mill_channel", "act2_flour_on_boots", "act2_pine_marks"]
+const DOUBLE_CROSSBOW := ["act2_pine_marks", "act2_white_dust"]
+const PAIRED_ENCOUNTERS := ["act2_false_pass", "act2_broken_signpost", "act2_sack_under_canvas", "act2_mill_channel", "act2_flour_on_boots"] + DOUBLE_CROSSBOW
 var paired_melee: BattleUnit
 var paired_partner: BattleUnit
 var _shown_blade_target: BattleUnit
@@ -317,7 +318,9 @@ func _setup_role_notice() -> void:
 				fighters += 1
 				has_knight = has_knight or actor.visual_role == "knight"
 				has_ranged = has_ranged or actor.visual_role in ["ranger", "mage"]
-			elif road_card.id == "act2_pine_marks":
+			elif road_card.id in DOUBLE_CROSSBOW:
+				if actor.visual_role != "road_deserter_crossbow":
+					continue
 				# Preserve left and right spawn identities throughout combat.
 				if paired_partner == null or actor.position.x > paired_partner.position.x:
 					paired_melee = paired_partner
@@ -328,7 +331,7 @@ func _setup_role_notice() -> void:
 				paired_partner = actor
 			else:
 				paired_melee = actor
-		if road_card.id == "act2_pine_marks" and fighters == 1:
+		if road_card.id in DOUBLE_CROSSBOW and fighters == 1:
 			encounter.planning_hint = "Оба арбалетчика целятся в вашего бойца."
 			encounter.planning_hint_detail = "Пока у отряда один боец, оба арбалетчика выбирают его."
 		if road_card.id == "act2_flour_on_boots" and fighters == 1:
@@ -437,7 +440,7 @@ func _update_pair_notice() -> void:
 		return
 	_shown_blade_target = blade
 	_shown_partner_target = partner_target
-	if road_card.id == "act2_pine_marks":
+	if road_card.id in DOUBLE_CROSSBOW:
 		role_notice.visible = blade != null or partner_target != null
 		if blade != null and blade == partner_target:
 			role_notice.text = "Оба арбалетчика → " + blade.display_name

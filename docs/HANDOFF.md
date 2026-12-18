@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.65 · 2026-12-18** [White Dust](qa/travel_road_v5/white_dust.md). Next inspect Night Collectors. Check the cutthroat's target against the carrier's 11-second objective, including the reward and the timeout path.
+
 **Travel 2.64 · 2026-12-18** [Pine Marks](qa/travel_road_v5/pine_marks.md). Next inspect White Dust. Check opening aim for the two crossbowmen behind the shield bearer, focus fire, and cleanup as each shooter falls.
 
 **Travel 2.63 · 2026-12-18** [Flour on Boots](qa/travel_road_v5/flour_lanes.md). Next inspect Pine Marks. Check the two crossbowmen’s opening targets, whether both can focus on one hero and how the player can split their fire.
