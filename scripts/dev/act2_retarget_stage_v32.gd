@@ -64,8 +64,12 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 		if is_instance_valid(opponent) and opponent.alive and opponent.visual_role in ["royal_deserter_shield", "road_field_medic"]:
 			var gap := display_point(opponent) - display_point(knight)
 			var near := 1.0 - smoothstep(82.0, 141.0, knight.position.distance_to(opponent.position))
-			var diagonal := smoothstep(34.0, 52.0, gap.x) * smoothstep(20.0, 36.0, gap.y)
-			stride = (gap - Vector2(46.0, 22.0)).max(Vector2.ZERO).limit_length(39.0) * near * diagonal
+			var diagonal := smoothstep(50.0, 61.0, gap.x) * smoothstep(40.0, 48.0, gap.y)
+			if opponent.visual_role == "road_field_medic":
+				diagonal = smoothstep(47.0, 55.0, gap.x) * smoothstep(0.0, 10.0, gap.y)
+			# Close primarily along the blade axis without dropping into
+			# the caster lane below. Ease out when pursuit breaks.
+			stride = Vector2(maxf(0.0, gap.x - 39.0), clampf(gap.y - 38.0, 0.0, 10.0)) * near * diagonal
 		knight_stride = knight_stride.move_toward(stride, 355.0 * dt)
 		offsets[knight] = Vector2(offsets.get(knight, Vector2.ZERO)) + knight_stride
 
