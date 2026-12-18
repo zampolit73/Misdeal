@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**V32 QA · 2026-12-18** [Granary 919741b5](https://github.com/zampolit73/Misdeal/actions/runs/50246577026). F6 paired Granary validated. Next separate shield from Ranger during recovery (frames 100–185), preserve contact. No campaign changes.
+
 **Act II · V32 QA only · 2026-12-18** [Rendered review](qa/arena_scale_pass/v32/README.md) supersedes pending capture notes. Push runs 50125768787 and 50244770111 produced identical decoded frame streams for each side. Knight strike visible for V32, result delayed 20 frames. Next exercise actual paired menu and Sealed Granary. Use event=push for run queries. No campaign promotion.
 
 **Act II · V32 QA only · 2026-12-18** [Paired preview](https://github.com/zampolit73/Misdeal/commit/41d81e2d5b6373c416d35699b8d354b88ab98921) F6 scenes/dev/act2_retarget_v32.tscn → V31 → V32 paired option → Sack under Canvas. Let both battles finish. Return to menu after V32 for hit order. Verify shield turns from Mage to Knight around 4.52s at 60 Hz and inspect contact and finishing readouts. Archived traces rechecked, fresh native capture still pending.
