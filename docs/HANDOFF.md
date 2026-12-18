@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.67 · 2026-12-18** [Convoy in the Ditch](qa/travel_road_v5/convoy_grain.md). Next inspect Sealed Granary. Check the field medic's actual recipients, the crossbow target and the grain_reserved outcome while keeping the existing cooldown visible.
+
 **Travel 2.66 · 2026-12-18** [Night Collectors](qa/travel_road_v5/night_collectors.md). Next inspect Convoy in the Ditch. Check the cleaver's target, the carrier's nine-second deadline and the grain outcome separately from the victory payment.
 
 **Travel 2.65 · 2026-12-18** [White Dust](qa/travel_road_v5/white_dust.md). Next inspect Night Collectors. Check the cutthroat's target against the carrier's 11-second objective, including the reward and the timeout path.
