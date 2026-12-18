@@ -35,8 +35,16 @@ func _ready() -> void:
 	var is_receipt: bool = encounter.encounter_id == RULES.RECEIPT
 	battle_backdrop.texture = load(RECEIPT_PLATE if is_receipt else MARKET_PLATE)
 	_set_enemy_label("ЛЮДИ ПЕРЕПРАВЫ" if is_receipt else "ЛЮДИ РЫНКА")
+	objective_caption = Label.new()
+	objective_caption.add_theme_color_override("font_color", Color("f2d6a6"))
+	objective_caption.add_theme_color_override("font_shadow_color", Color("17100c"))
+	objective_caption.add_theme_constant_override("shadow_offset_y", 2)
+	objective_caption.position = Vector2(25, 130)
+	objective_caption.z_index = 15
+	add_child(objective_caption)
 	if not is_receipt:
 		_add_market_screen()
+		_refresh_market_notice()
 		if market_motion_preview:
 			set_market_motion(true)
 		return
@@ -57,13 +65,6 @@ func _ready() -> void:
 		book_ring.z_as_relative = false
 		book_ring.position = Vector2(0, BattleUnit.FLOOR_CONTACT_Y)
 		toll_leader.add_child(book_ring)
-	objective_caption = Label.new()
-	objective_caption.add_theme_color_override("font_color", Color("f2d6a6"))
-	objective_caption.add_theme_color_override("font_shadow_color", Color("17100c"))
-	objective_caption.add_theme_constant_override("shadow_offset_y", 2)
-	objective_caption.position = Vector2(25, 130)
-	objective_caption.z_index = 15
-	add_child(objective_caption)
 	_refresh_book_notice()
 
 func _add_market_screen() -> void:
@@ -124,13 +125,36 @@ func _advance_market_motion(delta: float) -> void:
 func _begin_wave_intermission() -> void:
 	super._begin_wave_intermission()
 	if is_instance_valid(market_screen) and wave_intermission:
+		objective_caption.hide()
 		var lift := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		lift.tween_property(market_screen, "scale:y", 0.18, 0.45)
 
 func _process(delta: float) -> void:
 	super._process(delta)
 	_advance_market_motion(delta)
-	_refresh_book_notice()
+	if encounter.encounter_id == RULES.MARKET:
+		_refresh_market_notice()
+	else:
+		_refresh_book_notice()
+
+func _refresh_market_notice() -> void:
+	if battle_finished or not is_instance_valid(objective_caption):
+		return
+	if wave_intermission:
+		objective_caption.hide()
+		return
+	var lines := PackedStringArray()
+	for actor: BattleUnit in units:
+		if actor.team != 1 or not actor.alive:
+			continue
+		var aimed := actor.target if combat_started else actor._find_preferred_enemy()
+		if is_instance_valid(aimed) and aimed.alive:
+			var title := "Щитоносец"
+			if actor.visual_role == "road_deserter_crossbow":
+				title = "Верхний стрелок" if battle_wave_index == 1 else "Нижний стрелок"
+			lines.append(title + " → " + aimed.display_name)
+	objective_caption.visible = not lines.is_empty()
+	objective_caption.text = "    ".join(lines)
 
 func _refresh_book_notice() -> void:
 	if not is_instance_valid(objective_caption) or battle_finished:
