@@ -2,7 +2,7 @@ extends RefCounted
 ## Presentation-only copy; never mutate route catalog or full reader.
 const COPY := {
 	"act2_southern_ruts": "Под разбитой подводой прячется дезертир.",
-	"act2_two_uniforms": "Обойдите щитоносца, чтобы добраться до стрелка.",
+	"act2_two_uniforms": "Щитоносец и арбалетчик. Каждый целится в ближайшего.",
 	"act2_sack_under_canvas": "У мешка в засаде ждут рубака и щитоносец.",
 	"act2_broken_signpost": "Перекрёсток держат копейщик и арбалетчик.",
 	"act2_wheel_wager": "Деньги сейчас. Доля следующей награды волшебнику.",
