@@ -381,6 +381,7 @@ void fragment(){
 const FACE_MOTION := """
 uniform vec4 muscle;
 uniform vec3 mouth;
+uniform float gaze_shift;
 uniform float eye_shell;
 uniform float socket_skin;
 uniform float hair_weight;
@@ -607,6 +608,7 @@ uniform float painted;
 uniform float locks;
 uniform float flesh;
 uniform float vermilion;
+
 """ + FACE_MOTION + """
 // Sample a band of real skin below the painted eye. The original
 // glTF maps several rows to the same texel to avoid the painted iris.
@@ -676,6 +678,17 @@ void fragment(){
 		lid_sample=texture(sculpt,lower_lid_uv(x,y),0.35).rgb;
 	}
 	texel=mix(texel,lid_sample,repair*flesh);
+	// Follow the curved upper rim with a band of forehead skin above
+	// the painted eye. Avoid the single clamped atlas row under the brow.
+	float lid_u=(abs(x)-0.137)/0.064;
+	float lid_arc=2.044+0.017*max(0.0,1.0-lid_u*lid_u)+0.002*lid_u+0.002*sign(x);
+	float lid_dist=y-lid_arc;
+	float cap_mask=rim_side*smoothstep(2.041,2.054,y)*(1.0-smoothstep(2.068,2.095,y));
+	vec2 cap_uv=vec2(0.5+1.26*x,(380.0-915.0*lid_dist)/1536.0);
+	vec3 cap_skin=texture(sculpt,cap_uv,0.48).rgb;
+	float cap_fold=wrinkle(lid_dist-0.013,0.004);
+	cap_skin*=0.86+0.18*wrinkle(lid_dist-0.006,0.006)-0.23*cap_fold;
+	texel=mix(texel,cap_skin,cap_mask*flesh);
 	vec3 grey=vec3(dot(texel,vec3(0.23,0.64,0.13)));
 	// The existing face map supplies pigmentation and fine height. Let
 	// the animated compression change the shape of the wrinkle shadows.
@@ -804,17 +817,19 @@ void fragment(){
 		float opening=1.0-smoothstep(0.58,1.06,oval);
 		// Continue the model's actual eyelid atlas across its recessed
 		// corners, including the slack lower edge on a sideways glance.
-		float atlas_y=429.0+(2.044-y)*1398.0;
-		atlas_y=y<2.043?max(474.0,atlas_y):min(390.0,atlas_y);
-		vec2 lid_uv=vec2(0.5+x*1.26,atlas_y/1536.0);
-		vec3 lid_base=texture(sculpt,lid_uv,0.42).rgb;
+		vec3 lid_base=cap_skin;
 		float lower_skin=1.0-smoothstep(2.034,2.044,y);
 		vec3 eyelid=mix(lid_base,lid_sample,lower_skin)*vec3(0.68,0.66,0.69)*veil;
 		eyelid*=1.0+lower_skin*(0.18*ridge_light-0.08*wrinkle(margin,0.003));
 		eyelid+=vec3(0.024,0.012,0.009)*smoothstep(0.45,0.96,u)*veil;
-		float wet=(1.0-0.67*smoothstep(0.25,1.0,oval))*(1.0-0.48*smoothstep(-0.3,1.0,v));
-		ALBEDO=mix(eyelid,vec3(0.34,0.28,0.225)*wet,opening);
-		EMISSION=mix(eyelid*0.48,vec3(0.165,0.138,0.116)*wet,opening);
+		// Lid shadow crosses the curved sclera. Retain a warmer medial
+		// corner and a cooler reflection from the window on the other side.
+		float shade=1.0-0.68*smoothstep(-0.28,0.83,lid_v+0.28*u*u);
+		float wet=shade*(1.0-0.69*smoothstep(0.05,1.09,oval));
+		float warmth=1.0-smoothstep(-0.9,0.1,u);
+		vec3 white=mix(vec3(0.28,0.262,0.26),vec3(0.32,0.214,0.168),warmth);
+		ALBEDO=mix(eyelid,white*wet,opening);
+		EMISSION=mix(eyelid*0.48,white*wet*0.43,opening);
 		// Warm the tear duct and carry a short, filtered reflection
 		// along the lower eyelid without drawing a line over the iris.
 		float duct=feature(vec2((u+0.83)*5.5,(v+0.05)*2.8));
@@ -838,13 +853,20 @@ void fragment(){
 		float light=1.0-smoothstep(-0.42,0.81,lens_uv.y);
 		float amber=pupil*border*(0.27+0.73*light)*(1.0+0.18*spokes);
 		float collarette=wrinkle(r-0.51,0.078)*pupil;
-		float reflection=feature((lens_uv-vec2(-0.26*sign(x),0.34))*vec2(2.6,5.0));
+		// Evaluate the reflections on all iris surfaces, including the
+		// old glint geometry. Let them shift against the pupil during turns.
+		vec2 lens=vec2(lens_uv.x*sign(x),lens_uv.y);
+		vec2 lamp=lens-vec2(-0.32-0.19*gaze_shift,0.24+0.09*abs(gaze_shift));
+		float radius=max(0.129,0.66*fwidth(lens.x));
+		float glint_energy=0.01664/(radius*radius);
+		float candle=feature(lamp/vec2(radius,1.32*radius))*glint_energy;
+		float reflection=feature((lens-vec2(0.36-0.16*gaze_shift,0.24))*vec2(3.5,5.7));
 		vec3 iris_color=vec3(0.019,0.011,0.008)+vec3(0.39,0.17,0.034)*amber;
 		iris_color+=vec3(0.092,0.041,0.008)*collarette*light;
 		iris_color+=vec3(0.037,0.056,0.081)*reflection;
-		float glimmer=step(0.72,pigment.r);
-		ALBEDO=mix(iris_color*0.68,ALBEDO,glimmer);
-		EMISSION=mix(iris_color,EMISSION*1.25,glimmer);
+		iris_color+=vec3(0.98,0.76,0.49)*candle;
+		ALBEDO=iris_color*0.58;
+		EMISSION=iris_color;
 		SPECULAR=0.10;
 		ROUGHNESS=0.38;
 	}
@@ -955,6 +977,7 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	mouth_pose = Vector3(tension*(1.0-0.92*skew),tension*(0.08+0.92*skew),press+0.12*attended)
 	for layer in face_layers:
 		layer.set_shader_parameter("mouth",mouth_pose)
+		layer.set_shader_parameter("gaze_shift",glance)
 		layer.set_shader_parameter("muscle",expression)
 		layer.set_shader_parameter("follow_through",drift)
 	for i: int in range(2):
