@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**V32 QA · 2026-12-18** [Ranger clearance dfd1e6db](https://github.com/zampolit73/Misdeal/actions/runs/50249306771). Granary Ranger clearance validated in F6 at 1280. Next check 960 label movement and feet on frames 89–223. Await review before campaign adoption.
+
 **V32 QA · 2026-12-18** [Granary 919741b5](https://github.com/zampolit73/Misdeal/actions/runs/50246577026). F6 paired Granary validated. Next separate shield from Ranger during recovery (frames 100–185), preserve contact. No campaign changes.
 
 **Act II · V32 QA only · 2026-12-18** [Rendered review](qa/arena_scale_pass/v32/README.md) supersedes pending capture notes. Push runs 50125768787 and 50244770111 produced identical decoded frame streams for each side. Knight strike visible for V32, result delayed 20 frames. Next exercise actual paired menu and Sealed Granary. Use event=push for run queries. No campaign promotion.
