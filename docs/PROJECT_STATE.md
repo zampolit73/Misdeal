@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**V32 QA · 2026-12-18** [Granary footwork f3c4569a](https://github.com/zampolit73/Misdeal/actions/runs/50253243896). Granary Ranger step and reserved name passed at 960×540, 22 → 0 label jumps over 10 px on 168 samples. 132 headless pairs passed.
+
 **V32 QA · 2026-12-18** [Ranger clearance dfd1e6db](https://github.com/zampolit73/Misdeal/actions/runs/50249306771). Granary Ranger sidestep in QA preview, 25 attacks unchanged, 132 headless pairs passed.
 
 **V32 QA · 2026-12-18** [Granary 919741b5](https://github.com/zampolit73/Misdeal/actions/runs/50246577026). Paired F6 passed 25 attacks and same redirect time. 132 headless pairs passed. Only finish differs visually here.
