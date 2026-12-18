@@ -125,7 +125,8 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 		var lift := 0.0
 		if guard_rise > 0.0 and is_instance_valid(guard) and guard.alive and guard.target == ranger:
 			var separation := display_point(ranger) - display_point(guard)
-			lift = guard_rise * smoothstep(38.0, 62.0, separation.y)
+			var closing_strike := 1.0 - smoothstep(0.0, 0.14, guard.attack_cooldown)
+			lift = guard_rise * smoothstep(38.0, 62.0, separation.y) * closing_strike
 		var shift := Vector2(move_toward(prior.x, -space * release, 220.0 * dt),
 			move_toward(prior.y, -lift, 235.0 * dt))
 		boot_pose.erase(ranger)
