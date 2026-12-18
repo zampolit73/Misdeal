@@ -68,6 +68,7 @@ var role_notice: Label
 var trap_marker: Polygon2D
 var trap_armed := false
 var trap_consumed := false
+var _trapper_fallen := false
 var snared: BattleUnit
 var snared_factor := 1.0
 var snare_left := 0.0
@@ -299,7 +300,7 @@ func _setup_role_notice() -> void:
 		_axe_radius = data.splash_radius
 		role_notice.hide()
 	elif TRAPPER in paths:
-		role_notice.text = "СИЛОК · обойдите круг. Замедление на 1,8 с."
+		role_notice.text = "СИЛОК · обойдите овал по краю тропы."
 		_create_trap_marker()
 	elif CLEAVER in paths and road_card.id not in PAIRED_ENCOUNTERS:
 		role_notice.text = "РУБАКА · сильный одиночный удар; держите его у рыцаря."
@@ -522,6 +523,10 @@ func _process_role_effects(delta: float) -> void:
 	if is_instance_valid(banner_actor):
 		_update_banner()
 
+func _inside_trap(pos: Vector2) -> bool:
+	var d := pos - TRAP_CENTER
+	return pow(d.x / TRAP_HALF_WIDTH, 2) + pow(d.y / TRAP_HALF_HEIGHT, 2) <= 1.0
+
 func _update_trap(delta: float) -> void:
 	if is_instance_valid(snared):
 		snare_left -= delta
@@ -541,12 +546,11 @@ func _update_trap(delta: float) -> void:
 		role_notice.text = "СИЛОК · взведётся через %s с" % _objective_seconds(TRAP_ARM_TIME - combat_elapsed)
 		return
 	trap_marker.color = Color(0.81, 0.29, 0.12, 0.21)
-	role_notice.text = "СИЛОК ГОТОВ · замедляет первого героя в зоне."
+	role_notice.text = "ЛОВЧИЙ ПАЛ · силок всё ещё взведён" if _trapper_fallen else "СИЛОК ГОТОВ · замедлит первого героя в овале."
 	for actor: BattleUnit in units:
 		if not actor.alive or actor.team != 0 or actor.visual_role == "jack":
 			continue
-		var d := actor.position - TRAP_CENTER
-		if pow(d.x / TRAP_HALF_WIDTH, 2) + pow(d.y / TRAP_HALF_HEIGHT, 2) > 1.0:
+		if not _inside_trap(actor.position):
 			continue
 		trap_consumed = true
 		trap_hits += 1
@@ -569,11 +573,12 @@ func _restore_snare() -> void:
 	if is_instance_valid(_snare_ring):
 		_snare_ring.hide()
 	if is_instance_valid(snared):
+		var recovered := snared.alive and snare_left <= 0.0
 		snared.wave_move_speed_multiplier = snared_factor
 		snared = null
 		snare_left = 0.0
 		if is_instance_valid(role_notice) and trap_consumed and not battle_finished:
-			role_notice.text = "СИЛОК ИСЧЕРПАН"
+			role_notice.text = "СИЛОК ИСЧЕРПАН · скорость восстановлена" if recovered else "СИЛОК ИСЧЕРПАН"
 
 func _in_banner_range(actor: BattleUnit) -> bool:
 	return actor.position.distance_to(banner_actor.position) <= BANNER_RADIUS
@@ -802,6 +807,8 @@ func _update_intercept_cue(left: float) -> void:
 	_intercept_ring.show()
 
 func _on_unit_died(dead_unit: BattleUnit) -> void:
+	if dead_unit.team == 1 and dead_unit.visual_role == "road_trapper":
+		_trapper_fallen = true
 	if road_card.id in PAIRED_ENCOUNTERS:
 		_update_pair_notice()
 	if dead_unit == objective_actor and is_instance_valid(_intercept_ring):
