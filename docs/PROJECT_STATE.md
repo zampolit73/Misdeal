@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.72 · 98efbda (2026-12-18)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) reshapes four hood surfaces together at mount time. V0.71 facial motion, rig and source GLB are unchanged.
+
 **Table 3D V0.71 · 6f29507 (2026-12-18)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) samples filtered skin colour, ties brow and nose response to the discard and adds filtered jacquard relief to the outer hood. Original GLB, choice timing, campaign and default 2D table preserved.
 
 **Table 3D V0.70 · 3eeae30 (2026-12-18)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) uses a shaped nasal root, paired brow ridges and a turn-dependent hood penumbra. No rig, GLB, timing or campaign changes.

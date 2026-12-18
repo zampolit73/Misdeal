@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.72 · 98efbda (2026-12-18)** Lowered and offset the wizard’s hood crown, folded the cloth at the temples and tinted the inner lining dark wine.
+
 **Table 3D V0.71 · 6f29507 (2026-12-18)** Softened cheek lighting, introduced a brief questioning brow response and gave the wizard’s hood a directional velvet sheen.
 
 **Table 3D V0.70 · 3eeae30 (2026-12-18)** Softened the QA wizard’s brow tails and nasal bridge and linked forehead shading to the head turn.
