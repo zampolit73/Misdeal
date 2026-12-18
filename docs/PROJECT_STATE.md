@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**V32 QA · 2026-12-18** [Ranger clearance dfd1e6db](https://github.com/zampolit73/Misdeal/actions/runs/50249306771). Granary Ranger sidestep in QA preview, 25 attacks unchanged, 132 headless pairs passed.
+
 **V32 QA · 2026-12-18** [Granary 919741b5](https://github.com/zampolit73/Misdeal/actions/runs/50246577026). Paired F6 passed 25 attacks and same redirect time. 132 headless pairs passed. Only finish differs visually here.
 
 **Act II · V32 QA only · 2026-12-18** [Paired preview](https://github.com/zampolit73/Misdeal/commit/41d81e2d5b6373c416d35699b8d354b88ab98921) Paired playback checks attacker and target slots and roles. Local Godot 4.8 doubles passed matching, mismatched and cancelled runs. The archived 132 pairs predate this picker.
