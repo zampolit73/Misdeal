@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**V32 QA · 2026-12-18** [Granary captions 850e6b19](https://github.com/zampolit73/Misdeal/actions/runs/50257259805). Shield name avoids the fallen Mage at both native sizes. V31 31/82 vs V32 0/82 per size, 25 attacks matched and 132 pairs passed.
+
 **V32 QA · 2026-12-18** [Granary footwork f3c4569a](https://github.com/zampolit73/Misdeal/actions/runs/50253243896). Granary Ranger step and reserved name passed at 960×540, 22 → 0 label jumps over 10 px on 168 samples. 132 headless pairs passed.
 
 **V32 QA · 2026-12-18** [Ranger clearance dfd1e6db](https://github.com/zampolit73/Misdeal/actions/runs/50249306771). Granary Ranger sidestep in QA preview, 25 attacks unchanged, 132 headless pairs passed.
