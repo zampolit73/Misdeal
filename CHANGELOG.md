@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**V32 QA · 2026-12-18** [Granary captions 850e6b19](https://github.com/zampolit73/Misdeal/actions/runs/50257259805). Place the shield caption beside the falling Mage and guide it back under the selection ring in the isolated preview.
+
 **V32 QA · 2026-12-18** [Granary footwork f3c4569a](https://github.com/zampolit73/Misdeal/actions/runs/50253243896). Use C3 walk poses on the Ranger sidestep and reserve space for the name below the selection ring in the Act II QA preview.
 
 **V32 QA · 2026-12-18** [Ranger clearance dfd1e6db](https://github.com/zampolit73/Misdeal/actions/runs/50249306771). Separate Ranger and shield between strikes after retarget in the isolated Act II preview.
