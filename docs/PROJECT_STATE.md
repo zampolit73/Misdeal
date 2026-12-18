@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.68 · ee82f47 (2026-12-18)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) shades upper eyelids from orbital skin and offsets iris reflections with gaze. No change to the GLB, bones, timing or campaign rules.
+
 **Table 3D V0.67 · 9934572 (2026-12-18)** The [dealer](qa/TABLE_3D_PROTOTYPE.md) now samples a curved band of skin under the lids. The outer socket uses a localized vertex offset and reflected light. No changes to the GLB, blink timing, card logic or campaign state.
 
 **Table 3D V0.66 · d83985e (2026-12-18)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) has a curved eye opening, reduced lid compression and depth-adjusted iris travel. Existing blink, GLB, campaign and 2D fallback retained.

@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.68 · ee82f47 (2026-12-18)** On qa/table-3d-prototype F6 scenes/qa/table_3d_run.tscn, compare eyes_00, eyes_15 and eyes_46 against V0.67. At left peak the reflection is faint. Brow hairs still terminate abruptly near the bridge. Prioritize the brow silhouette at portrait scale. Physical GPU review remains open.
+
 **Table 3D V0.67 · 9934572 (2026-12-18)** On qa/table-3d-prototype run F6 scenes/qa/table_3d_run.tscn. Check eyes_00, eyes_15, eyes_46 against V0.66. Lower lids now read better. Inspect remaining hard dark edges of the upper lid near the nose during the turn and blink before further edits. Physical GPU review remains open.
 
 **Table 3D V0.66 · d83985e (2026-12-18)** On qa/table-3d-prototype use F6 scenes/qa/table_3d_run.tscn. Inspect eyes_00, eyes_15 and eyes_46. Outer corners still have dark triangular wedges and the lower lid shows vertical stretch. Check socket geometry and atlas mapping before further aperture changes. Physical GPU review pending.

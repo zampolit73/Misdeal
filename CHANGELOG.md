@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.68 · ee82f47 (2026-12-18)** Shaped the QA wizard’s upper eyelid fold and varied the sclera shadow and amber reflections during card inspection.
+
 **Table 3D V0.67 · 9934572 (2026-12-18)** Rounded the wizard’s outer eye sockets and softened vertical bands below both eyes in the QA table.
 
 **Table 3D V0.66 · d83985e (2026-12-18)** Reduced the wizard’s squint during card turns and adjusted the iris and catchlights to follow the eye surface.
