@@ -42,7 +42,7 @@ func _run() -> void:
 		_check(b.wave_intermission,"break")
 		for i in 12:await process_frame
 		await capture("break")
-		b.fight_button.pressed.emit()
+		b.combat_plan_controller.start_planned_battle()
 		for frame in 2000:
 			await process_frame
 			if b.combat_live and is_instance_valid(b.gart_actor):break
@@ -51,8 +51,13 @@ func _run() -> void:
 		for i in 400:
 			await process_frame
 			if b.battle_finished:break
-			if i in [10,60,100,140,180,225]:await capture(str(i))
-			if i==30:
+			if OS.get_environment("SIZE")=="1280x720":
+				await RenderingServer.frame_post_draw
+				root.get_texture().get_image().save_jpg("/tmp/frames/%04d.jpg" % i,0.94)
+				if i in [10,60,100,140,180,225,270]:
+					root.get_texture().get_image().save_png("/tmp/out/1280x720-"+str(i)+".png")
+			elif i in [10,60,100,140,180,225,270]:await capture(str(i))
+			if i==30 and OS.get_environment("SIZE")!="1280x720":
 				var old=[]
 				for u in b.units:old.append([u.position,u.target])
 				for j in 4:party[j].position=Vector2(580+(j%2)*42,350+floor(j/2.0)*48)
@@ -65,6 +70,10 @@ func _run() -> void:
 				for j in b.units.size():
 					b.units[j].position=old[j][0]
 					b.units[j].target=old[j][1]
+		if not b.battle_finished:
+			for enemy in b.units:
+				if enemy.team==1 and enemy.alive:enemy.take_damage(9999.0)
+		for j in 35:await process_frame
 		host.queue_free()
 		await process_frame
 	await root.get_node("SoundDirector").release_for_exit()

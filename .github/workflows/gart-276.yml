@@ -19,13 +19,14 @@ jobs:
           "$GODOT" --headless --editor --import --quit > /tmp/import.log 2>&1 || { tail -50 /tmp/import.log; exit 1; }
           grep 'SCRIPT ERROR' /tmp/import.log || true
       - run: |
-          mkdir /tmp/out
+          mkdir /tmp/out /tmp/frames
           sudo apt-get update -qq
-          sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri ffmpeg
           for SIZE in 960x540 1280x720 1920x1080; do
             export SIZE XDG_DATA_HOME=$(mktemp -d) LIBGL_ALWAYS_SOFTWARE=1
             timeout 240 xvfb-run -a -s "-screen 0 2048x1200x24" "$GODOT" --rendering-method gl_compatibility --audio-driver Dummy --resolution "$SIZE" --fixed-fps 30 -s res://scripts/dev/gart_276.gd
           done
+          ffmpeg -loglevel error -framerate 30 -i /tmp/frames/%04d.jpg -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart /tmp/out/Misdeal_Gart_276.mp4
       - uses: actions/upload-artifact@v4
         if: always()
         with:
