@@ -25,11 +25,14 @@ func refine_transition(actor: BattleUnit, point: Vector2, prior: Dictionary, tar
 var duel_step := {}
 var duel_goal := {}
 
+var knight_stride := Vector2.ZERO
 var ranger_clearance := {}
 var boot_pose := {}
 
 func _advance(living: Array[BattleUnit], dt: float) -> void:
 	for actor in living:
+		if actor.visual_role == "knight" and knight_stride != Vector2.ZERO:
+			offsets[actor] = Vector2(offsets[actor]) - knight_stride
 		if ranger_clearance.has(actor):
 			offsets[actor] = Vector2(offsets[actor]) - Vector2(ranger_clearance[actor])
 		if duel_step.has(actor):
@@ -51,6 +54,20 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 		var step := Vector2(duel_step.get(actor, Vector2.ZERO)).move_toward(goal, 155.0 * dt)
 		duel_step[actor] = step
 		offsets[actor] = Vector2(offsets.get(actor, Vector2.ZERO)) + step
+
+	# The rear Knight reaches a diagonal opponent later than the lead.
+	# Restore the base projection on the next tick, as for the shield.
+	for knight in living:
+		if knight.visual_role != "knight": continue
+		var opponent := knight.target
+		var stride := Vector2.ZERO
+		if is_instance_valid(opponent) and opponent.alive and opponent.visual_role in ["royal_deserter_shield", "road_field_medic"]:
+			var gap := display_point(opponent) - display_point(knight)
+			var near := 1.0 - smoothstep(82.0, 141.0, knight.position.distance_to(opponent.position))
+			var diagonal := smoothstep(34.0, 52.0, gap.x) * smoothstep(20.0, 36.0, gap.y)
+			stride = (gap - Vector2(46.0, 22.0)).max(Vector2.ZERO).limit_length(39.0) * near * diagonal
+		knight_stride = knight_stride.move_toward(stride, 355.0 * dt)
+		offsets[knight] = Vector2(offsets.get(knight, Vector2.ZERO)) + knight_stride
 
 	# Leave the shared Knight/shield line intact. Give the bow room
 	# between melee strikes, returning before either attacker connects.
@@ -85,6 +102,17 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 		offsets[ranger] = Vector2(offsets.get(ranger, Vector2.ZERO)) + shift
 
 func _reserve_caption(living: Array[BattleUnit], occupied: Array[Rect2]) -> BattleUnit:
+	# Keep fallen bodies in the layout while their painted pose is still visible.
+	for fallen: BattleUnit in battle.units:
+		if not is_instance_valid(fallen) or fallen.alive or fallen.modulate.a <= 0.05: continue
+		var art := fallen.art_sprite
+		if not art.is_visible_in_tree() or art.texture == null: continue
+		var ink: Rect2 = battle._mill_painted(art.texture)
+		if art.flip_h: ink.position.x = art.texture.get_width() - ink.end.x
+		ink.position += art.get_rect().position
+		ink = art.global_transform * ink
+		ink.position += _delta_at(fallen)
+		occupied.append(ink)
 	if not is_instance_valid(guard) or not recovering.has(guard): return null
 	for unit in living:
 		if unit.visual_role != "ranger" or not unit.name_label.is_visible_in_tree(): continue
