@@ -127,6 +127,56 @@ func _taper_rings(data: Array) -> int:
 	data[Mesh.ARRAY_VERTEX] = points
 	return count
 
+# Shape every panel in the same rest frame, including the folded
+# return, so split material boundaries still share their positions.
+func _hood_cut(p: Vector3) -> Vector3:
+	if p.y<=1.52:
+		return p
+	var weight := smoothstep(1.52,1.92,p.y)*smoothstep(-0.50,0.16,p.z)
+	var upper := smoothstep(2.08,2.47,p.y)
+	var lip := smoothstep(0.52,0.99,p.z)
+	var peak := exp(-pow(p.x*6.4,2.0))*smoothstep(2.10,2.29,p.y)
+	var tilt := 0.085*upper+0.023*peak
+	var drop := -0.056*peak-0.046*upper+0.074*p.x*upper
+	# Broad diagonal tension folds trail back from either temple.
+	var flank := smoothstep(0.24,0.50,absf(p.x))
+	var seam := p.y+0.45*p.z+0.13*p.x
+	var roll := 0.047*exp(-pow((seam-2.41)*8.5,2.0))-0.033*exp(-pow((seam-2.25)*11.0,2.0))
+	roll += 0.032*exp(-pow((seam-2.07)*9.0,2.0))
+	roll *= flank*smoothstep(-0.07,0.47,p.z)*(1.0-0.65*lip)
+	var curl := 0.043*sin(8.0*p.x+0.63)*lip*smoothstep(2.01,2.30,p.y)
+	return p+weight*Vector3(tilt+signf(p.x)*roll,drop+0.30*roll,0.57*roll+curl)
+
+func _fit_hood(part: MeshInstance3D) -> void:
+	var source := part.mesh as ArrayMesh
+	if source==null or source.get_blend_shape_count()>0:
+		return
+	var shaped := ArrayMesh.new()
+	for surface: int in range(source.get_surface_count()):
+		var data := source.surface_get_arrays(surface)
+		var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+		var normals: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
+		for i: int in range(points.size()):
+			var p := points[i]
+			if p.y<=1.52:
+				continue
+			var q := _hood_cut(p)
+			var basis := Basis(_hood_cut(p+Vector3.RIGHT*0.001)-q,
+				_hood_cut(p+Vector3.UP*0.001)-q,_hood_cut(p+Vector3.BACK*0.001)-q)
+			basis = basis.scaled(Vector3.ONE*1000.0)
+			if basis.determinant()<0.12:
+				push_warning("Hood deformation skipped: compressed fold")
+				return
+			normals[i] = (basis.inverse().transposed()*normals[i]).normalized()
+			points[i] = q
+		data[Mesh.ARRAY_VERTEX] = points
+		data[Mesh.ARRAY_NORMAL] = normals
+		shaped.add_surface_from_arrays(source.surface_get_primitive_type(surface),data)
+		shaped.surface_set_material(surface,source.surface_get_material(surface))
+		shaped.surface_set_name(surface,source.surface_get_name(surface))
+	part.mesh = shaped
+	print("DEALER_HOOD_FIT ",shaped.get_surface_count())
+
 func mount() -> bool:
 	var doc := GLTFDocument.new()
 	var state := GLTFState.new()
@@ -365,13 +415,25 @@ void fragment(){
 			# The hood lining is occluded from the hall. Prevent the blue
 			# environment reflection from outlining the cheeks.
 			if mesh.name == &"Cowl":
+				_fit_hood(mesh as MeshInstance3D)
 				for i: int in range(mesh.mesh.get_surface_count()):
 					var mat := mesh.mesh.surface_get_material(i)
 					if mat != null and mat.resource_name == "Shadow":
-						var lining := StandardMaterial3D.new()
-						lining.cull_mode = BaseMaterial3D.CULL_DISABLED
-						lining.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-						lining.albedo_color = Color("09050a")
+						var lining := ShaderMaterial.new()
+						lining.shader = Shader.new()
+						lining.shader.code = """
+shader_type spatial;
+render_mode cull_disabled, unshaded;
+varying vec3 rest;
+void vertex(){ rest=VERTEX; }
+void fragment(){
+	float edge=smoothstep(0.36,0.86,rest.z);
+	float grazing=1.0-abs(dot(NORMAL,VIEW));
+	float roll=0.72+0.28*grazing;
+	vec3 silk=mix(vec3(0.100,0.024,0.019),vec3(0.045,0.019,0.047),smoothstep(-0.3,0.3,rest.x));
+	ALBEDO=vec3(0.003,0.0015,0.003)+silk*edge*roll;
+}
+"""
 						mesh.set_surface_override_material(i, lining)
 	return meshes.size() == 10
 
