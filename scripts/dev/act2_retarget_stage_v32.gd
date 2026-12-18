@@ -143,6 +143,7 @@ func _reserve_caption(living: Array[BattleUnit], occupied: Array[Rect2]) -> Batt
 # Draw a distance-indexed walk only over resting or walking cells.
 # A one-shot may still report attack while displaying its idle recovery.
 func _labels(living: Array[BattleUnit]) -> void:
+	_present_cut(living)
 	_present_boot_pose()
 	super._labels(living)
 
@@ -205,3 +206,95 @@ func _place_caption(actor: BattleUnit, anchor: Vector2, extent: Vector2, occupie
 		desired.x = lerpf(last_fall_caption.x, normal.position.x, smoothstep(0.07, 0.32, elapsed))
 		return battle._readout_rect(desired, extent, occupied, false)
 	return normal
+
+# D412 Knight contact cell, 96 px. Pivot at the glove, leaving the
+# boots, shield and torso fixed. Cache only angles actually used.
+const GRIP := Vector2(58.5, 43.5)
+const EDGE := Vector2(30.5, 11.8)
+var blade_cells := {}
+var blade_masks := {}
+var swing_target: BattleUnit
+var swing_turn := -1
+var blade_samples := 0
+
+func mount(host: Control, impacts := false, ranged := false, swords := false) -> void:
+	super.mount(host, impacts, ranged, swords)
+	for actor: BattleUnit in host.units:
+		if actor.visual_role == "knight": actor.diagnostic_attack.connect(_start_cut)
+
+func _start_cut(_knight: BattleUnit, victim: BattleUnit) -> void:
+	swing_target = victim
+	swing_turn = -1
+
+func _cut_texture(cell: Texture2D, degrees: int) -> Texture2D:
+	if degrees == 0: return cell
+	if blade_cells.has(degrees): return blade_cells[degrees]
+	var src := cell.get_image()
+	if src.is_compressed(): src.decompress()
+	if src.get_size() != Vector2i(96,96): return cell
+	var dst := src.duplicate() as Image
+	# Reconstruct the narrow strip of shield hidden by the horizontal blade.
+	for x in range(61, 91):
+		var center := roundi(43.5 + (x - 58.5) * 0.39)
+		for y in range(center - 4, center + 4):
+			var fill := Color.TRANSPARENT
+			if x <= 69: fill = src.get_pixel(x, center + 5)
+			dst.set_pixel(x, y, fill)
+	var angle := deg_to_rad(float(degrees))
+	for y in range(41, 79):
+		for x in range(52, 92):
+			var source := GRIP + (Vector2(x + 0.5, y + 0.5) - GRIP).rotated(-angle)
+			if source.x < 61.0 or source.x >= 90.0: continue
+			if absf(source.y - GRIP.y - (source.x - GRIP.x) * 0.39) > 3.1: continue
+			var pixel := src.get_pixel(floori(source.x), floori(source.y))
+			if pixel.a >= 0.5: dst.set_pixel(x, y, pixel)
+	blade_cells[degrees] = ImageTexture.create_from_image(dst)
+	return blade_cells[degrees]
+
+func _cell_transform(unit: BattleUnit) -> Transform2D:
+	var sprite := unit.art_sprite
+	var world := sprite.global_transform
+	world.origin += _delta_at(unit)
+	world = world.translated_local(sprite.get_rect().position)
+	if sprite.flip_h:
+		world.origin += world.x * sprite.texture.get_width()
+		world.x = -world.x
+	return world
+
+func _blade_hits(relative: Transform2D, mask: Image, degrees: int) -> int:
+	var hits := 0
+	var edge := EDGE.rotated(deg_to_rad(float(degrees)))
+	for i in range(9, 32):
+		var q := relative * (GRIP + edge * (float(i) / 31.0))
+		if q.x >= 0 and q.x < mask.get_width() and q.y >= 0 and q.y < mask.get_height():
+			if mask.get_pixel(floori(q.x), floori(q.y)).a >= 0.5: hits += 1
+	return hits
+
+func _present_cut(living: Array[BattleUnit]) -> void:
+	if not is_instance_valid(swing_target) or swing_target.visual_role != "royal_deserter_shield": return
+	for actor in living:
+		if actor.visual_role != "knight" or actor.frame_state != "attack": continue
+		var frames := actor.sprite_frames
+		var base := frames.get_frame_texture("attack", 3)
+		var current := actor.art_sprite.texture
+		if current != base and current != frames.get_frame_texture("attack", 4): return
+		var tex := swing_target.art_sprite.texture
+		if not blade_masks.has(tex):
+			var ink := tex.get_image()
+			if ink.is_compressed(): ink.decompress()
+			blade_masks[tex] = ink
+		var relative := _cell_transform(swing_target).affine_inverse() * _cell_transform(actor)
+		if swing_turn < 0:
+			swing_turn = 0
+			var best := _blade_hits(relative, blade_masks[tex], 0)
+			for turn in range(4, 73, 4):
+				if best >= 4: break
+				var n := _blade_hits(relative, blade_masks[tex], turn)
+				if n > best:
+					best = n
+					swing_turn = turn
+		blade_samples = _blade_hits(relative, blade_masks[tex], swing_turn)
+		if swing_turn > 0:
+			actor.art_sprite.texture = _cut_texture(base, swing_turn)
+			actor._sync_rim_visual()
+		return
