@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**V32 QA · 2026-12-18** [Blade recovery 0bfb10e7](https://github.com/zampolit73/Misdeal/actions/runs/50308500892). Sealed Granary: 15 orders, 123 pairs, 264/264 Knight blade contacts and zero allied overlaps. Native blade check 11/11 across three orders. QA branch only.
+
 **V32 QA · 2026-12-18** [Blade review 3730459c](https://github.com/zampolit73/Misdeal/actions/runs/50266412614). Native Granary RKM and MK sword/target overlap 7 of 7 at damage. 123 roster pairs unchanged. Preview only.
 
 **V32 QA · 2026-12-18** [Visual review 3fef7502](qa/arena_scale_pass/v32/README.md). Full-health RKM and MK captures verified. RKM friendly overlap fixed but high sword misses remain in both parties.
