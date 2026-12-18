@@ -28,6 +28,7 @@ func _labels(living: Array[BattleUnit]) -> void:
 		occupied.append(ink)
 		var half := Vector2(maxf(22.0,actor.body_radius*1.05)+7.0,10.0)
 		occupied.append(Rect2(actor.global_position+_delta_at(actor)+Vector2(0,BattleUnit.FLOOR_CONTACT_Y)-half,half*2))
+	var reserved := _reserve_caption(living, occupied)
 	for actor in living:
 		if battle._join_enemy_caption(actor):
 			occupied.append(battle._joined_enemy_readout(actor,occupied))
@@ -41,7 +42,7 @@ func _labels(living: Array[BattleUnit]) -> void:
 		actor.place_health_readout(bar.position+pad-shift)
 		occupied.append(bar)
 	for actor in living:
-		if battle._join_enemy_caption(actor): continue
+		if actor == reserved or battle._join_enemy_caption(actor): continue
 		var label := actor.name_label
 		if not label.is_visible_in_tree(): continue
 		var size: Vector2 = battle._name_readout_extent(label)
@@ -52,3 +53,6 @@ func _labels(living: Array[BattleUnit]) -> void:
 		label.global_position = rect.position-shift
 		occupied.append(rect)
 	battle._layout_float_readouts(occupied)
+
+func _reserve_caption(_living: Array[BattleUnit], _occupied: Array[Rect2]) -> BattleUnit:
+	return null
