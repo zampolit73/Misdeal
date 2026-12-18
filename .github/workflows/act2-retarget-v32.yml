@@ -44,8 +44,8 @@ jobs:
             for hz in 60 30 120; do
               timeout 600s "$g" --headless --path . --fixed-fps "$hz" --script res://scripts/dev/act2_retarget_review_v32.gd -- rosters 2>&1 | tee "$d/rosters-$hz.log"
               grep -q "ROSTER OK 41 pairs" "$d/rosters-$hz.log"
-              ! grep -Eq 'SCRIPT ERROR|Assertion failed|ERROR:' "$d/rosters-$hz.log" || exit 1
             done
+            if grep -Eq 'SCRIPT ERROR|Assertion failed|ERROR:' "$d"/rosters-*.log; then exit 1; fi
             exit 0
           fi
           raw="$RUNNER_TEMP/render32"
