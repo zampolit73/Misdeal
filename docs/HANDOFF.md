@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.67 · 9934572 (2026-12-18)** On qa/table-3d-prototype run F6 scenes/qa/table_3d_run.tscn. Check eyes_00, eyes_15, eyes_46 against V0.66. Lower lids now read better. Inspect remaining hard dark edges of the upper lid near the nose during the turn and blink before further edits. Physical GPU review remains open.
+
 **Table 3D V0.66 · d83985e (2026-12-18)** On qa/table-3d-prototype use F6 scenes/qa/table_3d_run.tscn. Inspect eyes_00, eyes_15 and eyes_46. Outer corners still have dark triangular wedges and the lower lid shows vertical stretch. Check socket geometry and atlas mapping before further aperture changes. Physical GPU review pending.
 
 **Table 3D V0.65 · a3d5ab5 / cea2636 (2026-12-17)** On qa/table-3d-prototype run F6 scenes/qa/table_3d_run.tscn. Compare study_032–095 and both card turns. Inspect the narrow near eye and angular outer lid at maximum squint before adding more expression. For fixed close-ups set MISDEAL_CHEEK_REEL=1 alongside MISDEAL_DEALER_REEL=1 in the 1280x720 capture. Physical GPU review open.

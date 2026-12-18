@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.67 · 9934572 (2026-12-18)** Rounded the wizard’s outer eye sockets and softened vertical bands below both eyes in the QA table.
+
 **Table 3D V0.66 · d83985e (2026-12-18)** Reduced the wizard’s squint during card turns and adjusted the iris and catchlights to follow the eye surface.
 
 **Table 3D V0.65 · a3d5ab5 / cea2636 (2026-12-17)** The QA dealer now lifts the cheek, tightens the lower eyelid and raises one brow with the chosen corner of his mouth.
