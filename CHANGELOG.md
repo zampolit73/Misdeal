@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.66 · 2026-12-18** [Night Collectors](docs/qa/travel_road_v5/night_collectors.md). Night Collectors tracks the cutthroat and collector, and explains when the party can still recover the ration.
+
 **Travel 2.65 · 2026-12-18** [White Dust](docs/qa/travel_road_v5/white_dust.md). White Dust shows when the two crossbowmen share a target and how to split their fire.
 
 **Travel 2.64 · 2026-12-18** [Pine Marks](docs/qa/travel_road_v5/pine_marks.md). Pine Marks identifies both crossbowmen and shows whether they target the same hero.

@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.66 · 2026-12-18** [Night Collectors](qa/travel_road_v5/night_collectors.md). Night Collectors shows both targets and distinguishes interception from the final ration award. The 11-second deadline and victory payment were checked separately.
+
 **Travel 2.65 · 2026-12-18** [White Dust](qa/travel_road_v5/white_dust.md). White Dust tracks the two crossbowmen independently of the shield bearer. All 24 first shots matched their displayed targets.
 
 **Travel 2.64 · 2026-12-18** [Pine Marks](qa/travel_road_v5/pine_marks.md). Pine Marks distinguishes split and shared crossbow targets. All 24 opening shots matched the preview across twelve fights.
