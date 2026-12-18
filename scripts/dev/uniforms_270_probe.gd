@@ -9,7 +9,6 @@ func _run() -> void:
 			if card.id=="act2_two_uniforms":host.route.active=card
 		host._show_card()
 		await process_frame
-		if layout%2==1 and host.formation.item_count>1:host.formation.select(1)
 		host.start_battle()
 		await process_frame
 		var b=host.battle
@@ -19,12 +18,24 @@ func _run() -> void:
 		assert(b.encounter.planning_hint.contains("ближайшего"))
 		print("SPAWN ",layout," ",shield.position," ",bow.position," ",b.role_notice.text)
 		var saved=b.units[0].position
+		var second=b.units[1].position
+		for i in 2:
+			b.units[i].position=Vector2(480,shield.position.y)
+			b.units[1-i].position=Vector2(480,bow.position.y)
+			b._process_role_effects(0.0)
+			print("SPLIT ",b.role_notice.text)
+			assert(b.role_notice.text=="ЩИТОНОСЕЦ → "+b.units[i].display_name+"    АРБАЛЕТЧИК → "+b.units[1-i].display_name)
+		b.units[0].position=saved
+		b.units[1].position=second
 		for i in 3:
 			var pos=b.units[i].position
 			b.units[i].position=Vector2(600,260)
 			b._process_role_effects(0.0)
 			assert(b.role_notice.visible and b.role_notice.text=="ЩИТОНОСЕЦ → "+b.units[i].display_name+"    АРБАЛЕТЧИК → "+b.units[i].display_name)
 			b.units[i].position=pos
+		if layout==1:
+			b.units[0].position=b.units[2].position
+			b.units[2].position=saved
 		b.combat_plan_controller.start_planned_battle()
 		var seen=false
 		var single=false
