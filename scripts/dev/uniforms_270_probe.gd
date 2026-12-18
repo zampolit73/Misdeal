@@ -19,20 +19,24 @@ func _run() -> void:
 		print("SPAWN ",layout," ",shield.position," ",bow.position," ",b.role_notice.text)
 		var saved=b.units[0].position
 		var second=b.units[1].position
+		var third=b.units[2].position
+		b.units[2].position=Vector2(180,380)
 		for i in 2:
 			b.units[i].position=Vector2(480,shield.position.y)
 			b.units[1-i].position=Vector2(480,bow.position.y)
 			b._process_role_effects(0.0)
 			print("SPLIT ",b.role_notice.text)
 			assert(b.role_notice.text=="ЩИТОНОСЕЦ → "+b.units[i].display_name+"    АРБАЛЕТЧИК → "+b.units[1-i].display_name)
-		b.units[0].position=saved
-		b.units[1].position=second
+		for hero in 3:b.units[hero].position=Vector2(210,330+hero*40)
 		for i in 3:
 			var pos=b.units[i].position
-			b.units[i].position=Vector2(600,260)
+			b.units[i].position=Vector2(445,380)
 			b._process_role_effects(0.0)
 			assert(b.role_notice.visible and b.role_notice.text=="ЩИТОНОСЕЦ → "+b.units[i].display_name+"    АРБАЛЕТЧИК → "+b.units[i].display_name)
 			b.units[i].position=pos
+		b.units[0].position=saved
+		b.units[1].position=second
+		b.units[2].position=third
 		if layout==1:
 			b.units[0].position=b.units[2].position
 			b.units[2].position=saved
