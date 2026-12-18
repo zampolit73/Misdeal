@@ -355,6 +355,9 @@ func _verify_approved_arenas(host: Control) -> void:
 		await process_frame
 		var description: Label = host.screen.get_node("ActiveCard/BattleDescription")
 		_check(description.size.x <= 466 and description.size.y <= 139 and description.get_line_count() * description.get_line_height() <= 139, "battle description fits left column " + card.id)
+		if card.id == "act2_pine_marks":
+			for copy: String in [host.PRINTED_PREVIEWS.for_card(card), description.text]:
+				_check(copy.to_lower().contains("два арбалетчика"), "Pines names both shooters")
 		if card.id == "act2_flour_on_boots":
 			for copy: String in [host.PRINTED_PREVIEWS.for_card(card), description.text]:
 				_check(copy.to_lower().contains("арбалетчик") and copy.to_lower().contains("щитоносец"), "Flour names both guards")
@@ -421,6 +424,18 @@ func _verify_approved_arenas(host: Control) -> void:
 			_check(editor.get_item_text(3) == "Поддержка", "support priority matches editor")
 			for hint: Label in [b.combat_plan_controller.ui.field_hint, b.combat_plan_controller.ui.board_hint]:
 				_check(hint.text.contains("«Поддержка»") and hint.get_theme_font("font").get_string_size(hint.text, HORIZONTAL_ALIGNMENT_LEFT, -1, hint.get_theme_font_size("font_size")).x <= hint.size.x, "Knocks advice fits deployment views")
+		elif card.id == "act2_pine_marks":
+			_check(b.paired_melee.position.x < b.paired_partner.position.x and b.encounter.enemy_unit_paths == PackedStringArray([deck.CROSSBOW, deck.CROSSBOW]), "Pines distinct shooters")
+			b.units[2].position = Vector2(220, 370)
+			for upper in 2:
+				b.units[upper].position = Vector2(440, 335)
+				b.units[1 - upper].position = Vector2(440, 405)
+				b._process_role_effects(0.0)
+				_check(b.role_notice.visible and b.role_notice.text == "Левый арбалетчик → %s    Правый → %s" % [b.units[1 - upper].display_name, b.units[upper].display_name], "Pines split and swap")
+				_check(b.role_notice.get_theme_font("font").get_string_size(b.role_notice.text, HORIZONTAL_ALIGNMENT_LEFT, -1, b.role_notice.get_theme_font_size("font_size")).x <= 750, "Pines line fits")
+			b.units[1].position.x = 300
+			b._process_role_effects(0.0)
+			_check(b.role_notice.text == "Оба арбалетчика → " + b.units[0].display_name, "Pines shared target")
 		elif card.id == "act2_flour_on_boots":
 			_check(b.paired_partner.position.y < b.paired_melee.position.y and b.encounter.enemy_unit_paths == PackedStringArray([deck.CROSSBOW, deck.SHIELD]), "Flour guards match far and near lanes")
 			b.units[2].position = Vector2(220, 375)
