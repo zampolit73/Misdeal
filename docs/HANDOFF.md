@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.76 · 2026-12-18** [Gart visual check](qa/travel_road_v5/gart_visual.md). HUD clearance checked at three sizes. Next inspect melee overlap around Jack and Gart at six seconds in the 720p capture.
+
 **Travel 2.75 · 2026-12-18** [Gart party coverage](qa/travel_road_v5/gart_parties.md). Next inspect the live HUD during Gart’s second wave with Jack and the reserve archer. Check label clearance against the full battle interface at different viewport sizes.
 
 **Travel 2.74 · 2026-12-18** [Gart XIII](qa/travel_road_v5/gart_targets.md). Next check the Gart XIII notices with solo heroes, pairs and Jack. Verify label fit and actual splash recipients against the damage events.
