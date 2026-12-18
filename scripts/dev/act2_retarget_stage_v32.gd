@@ -131,6 +131,9 @@ func _restore_boot_pose(unit: BattleUnit, original: Texture2D, cell: Texture2D) 
 		unit.art_sprite.texture = original
 		unit._sync_rim_visual()
 
+var last_fall_caption := Vector2.ZERO
+var last_fall_time := -1.0
+
 # Living actors already reserve their ink. Preserve the same exclusion
 # for the Mage as the last pose rolls out below the shield.
 func _place_caption(actor: BattleUnit, anchor: Vector2, extent: Vector2, occupied: Array[Rect2]) -> Rect2:
@@ -151,5 +154,13 @@ func _place_caption(actor: BattleUnit, anchor: Vector2, extent: Vector2, occupie
 		var beside := anchor
 		beside.x = maxf(body.end.x + 9.0, anchor.x + extent.x * 0.5 + 55.0)
 		beside.y -= 28.0
-		return battle._readout_rect(beside, extent, blocked, false)
-	return super._place_caption(actor, anchor, extent, occupied)
+		var clear: Rect2 = battle._readout_rect(beside, extent, blocked, false)
+		last_fall_time = battle.combat_elapsed
+		last_fall_caption = clear.position
+		return clear
+	var normal := super._place_caption(actor, anchor, extent, occupied)
+	var elapsed: float = battle.combat_elapsed - last_fall_time
+	if last_fall_time >= 0.0 and elapsed < 0.32:
+		var desired := last_fall_caption.lerp(normal.position, smoothstep(0.0, 0.32, elapsed))
+		return battle._readout_rect(desired, extent, occupied, false)
+	return normal
