@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.75 · 2026-12-18** [Gart party coverage](qa/travel_road_v5/gart_parties.md). Gart’s axe warning refreshes at impact and fits the full party with Jack and a reserve archer in the tested font.
+
 **Travel 2.74 · 2026-12-18** [Gart XIII](qa/travel_road_v5/gart_targets.md). Gart XIII shows opening targets, the actual reserve roster and allies at risk of axe splash around the current target.
 
 **Travel 2.73 · 2026-12-18** [Closing Market](qa/travel_road_v5/market_rows.md). Closing Market now explains that both opening enemies must fall and shows targets for each row.
