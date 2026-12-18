@@ -60,7 +60,13 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 		for foe in living:
 			if foe.team == ranger.team or foe.attack_range >= 100.0 or foe.target != ranger: continue
 			var gap := display_point(foe) - display_point(ranger)
-			release = minf(release, smoothstep(0.10, 0.41, foe.attack_cooldown))
+			# A distant medic can have a ready attack throughout pursuit.
+			# Only yield the lane as that attacker actually closes in.
+			var reach := foe.attack_range + ranger.body_radius
+			var distance := foe.position.distance_to(ranger.position)
+			var closing := 1.0 - smoothstep(reach + 12.0, reach + 52.0, distance)
+			var ready := 1.0 - smoothstep(0.10, 0.41, foe.attack_cooldown)
+			release = minf(release, 1.0 - closing * ready)
 			if foe.visual_role != "royal_deserter_shield" or float(redirect_time.get(foe, 10.0)) >= 2.4 or not recovering.has(foe): continue
 			var age := float(redirect_time[foe])
 			var weight := smoothstep(0.0, 0.30, age) * (1.0 - smoothstep(2.0, 2.4, age))
@@ -68,6 +74,6 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 			weight *= smoothstep(0.0, 18.0, gap.x)
 			space = maxf(space, clampf(80.0 - gap.x, 0.0, 38.0) * weight)
 		var prior := Vector2(ranger_clearance.get(ranger, Vector2.ZERO))
-		var shift := prior.move_toward(Vector2(-space * release, 0.0), 185.0 * dt)
+		var shift := prior.move_toward(Vector2(-space * release, 0.0), 220.0 * dt)
 		ranger_clearance[ranger] = shift
 		offsets[ranger] = Vector2(offsets.get(ranger, Vector2.ZERO)) + shift
