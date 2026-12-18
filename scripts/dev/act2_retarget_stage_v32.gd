@@ -26,6 +26,7 @@ var duel_step := {}
 var duel_goal := {}
 
 var ranger_clearance := {}
+var boot_pose := {}
 
 func _advance(living: Array[BattleUnit], dt: float) -> void:
 	for actor in living:
@@ -75,5 +76,37 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 			space = maxf(space, clampf(80.0 - gap.x, 0.0, 38.0) * weight)
 		var prior := Vector2(ranger_clearance.get(ranger, Vector2.ZERO))
 		var shift := prior.move_toward(Vector2(-space * release, 0.0), 220.0 * dt)
+		boot_pose.erase(ranger)
+		if absf(shift.x - prior.x) > 40.0 * dt:
+			# Reverse the planted-foot sequence when backing away.
+			boot_pose[ranger] = clampi(int(-shift.x / 9.5), 0, 3)
+			boot_pose[ranger] = 4 - int(boot_pose[ranger])
 		ranger_clearance[ranger] = shift
 		offsets[ranger] = Vector2(offsets.get(ranger, Vector2.ZERO)) + shift
+
+func _labels(living: Array[BattleUnit]) -> void:
+	var anchors := {}
+	for unit in living:
+		if unit.visual_role != "ranger": continue
+		if is_instance_valid(guard) and guard.alive and guard.target == unit and recovering.has(guard):
+			anchors[unit] = unit.name_label_anchor_y
+			unit.name_label_anchor_y = BattleUnit.FLOOR_CONTACT_Y + 13.0
+		if boot_pose.has(unit) and unit.frame_state == "idle" and not unit.attack_animating:
+			var frames := unit.sprite_frames
+			if frames == null or frames.get_frame_count("walk") != 6: continue
+			var original := unit.art_sprite.texture
+			for i in frames.get_frame_count("idle"):
+				if frames.get_frame_texture("idle", i) != original: continue
+				var cell := frames.get_frame_texture("walk", int(boot_pose[unit]))
+				unit.art_sprite.texture = cell
+				unit._sync_rim_visual()
+				RenderingServer.frame_post_draw.connect(_restore_boot_pose.bind(unit, original, cell), CONNECT_ONE_SHOT)
+				break
+	super._labels(living)
+	for unit: BattleUnit in anchors:
+		unit.name_label_anchor_y = anchors[unit]
+
+func _restore_boot_pose(unit: BattleUnit, original: Texture2D, cell: Texture2D) -> void:
+	if is_instance_valid(unit) and unit.art_sprite.texture == cell:
+		unit.art_sprite.texture = original
+		unit._sync_rim_visual()
