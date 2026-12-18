@@ -125,7 +125,7 @@ func _labels(living: Array[BattleUnit]) -> void:
 		var size: Vector2 = battle._name_readout_extent(label)
 		var shift := _delta_at(actor)
 		var anchor := actor.global_position+shift+Vector2(-size.x*0.5,actor.name_label_anchor_y)
-		var rect: Rect2 = battle._readout_rect(anchor,size,occupied,false)
+		var rect := _place_caption(actor, anchor, size, occupied)
 		label.size = size
 		label.global_position = rect.position-shift
 		occupied.append(rect)
@@ -133,3 +133,6 @@ func _labels(living: Array[BattleUnit]) -> void:
 
 func _reserve_caption(_living: Array[BattleUnit], _occupied: Array[Rect2]) -> BattleUnit:
 	return null
+
+func _place_caption(_actor: BattleUnit, anchor: Vector2, extent: Vector2, occupied: Array[Rect2]) -> Rect2:
+	return battle._readout_rect(anchor, extent, occupied, false)
