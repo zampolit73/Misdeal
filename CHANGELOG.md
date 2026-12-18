@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II · V32 QA only · 2026-12-18** [Replay picker](https://github.com/zampolit73/Misdeal/commit/fce139a34fc733b76d0bb8701b74635a5e3ef9ff) The V32 F6 menu can launch V31 and V32 with a 1 HP Mage in the trio. Normal party choices and campaign unchanged.
+
 **Act II · V32 QA only · 2026-12-17** [Retargeting](docs/qa/arena_scale_pass/v32/README.md) Eased enemy redirects and restored Knight contact against a turning shield in the isolated grain road review.
 
 **Act II · V31 QA only · 2026-12-17** [Melee recovery](docs/qa/arena_scale_pass/v31/README.md) Smoothed enemy recovery on both grain road previews and added a forced shield redirect regression check.
