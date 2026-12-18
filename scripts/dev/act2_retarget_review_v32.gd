@@ -42,9 +42,64 @@ func track_motion(actor: BattleUnit, b: Control, _side: int) -> void:
 		previous[actor] = target_id
 	super.track_motion(actor, b, version_index)
 
+var roster_review := false
+var roster_counts := {}
+var roster_cases := 0
+
+func measure(b: Control) -> Array:
+	var result := super.measure(b)
+	if not roster_review: return result
+	var data := {}
+	for actor: BattleUnit in b.units:
+		if is_instance_valid(actor) and actor.art_sprite.is_visible_in_tree() and actor.modulate.a > 0.05:
+			data[actor] = pose(actor, b._ritual_stage)
+	for actor: BattleUnit in data:
+		if not actor.alive or not actor.name_label.is_visible_in_tree(): continue
+		var tag: Rect2 = data[actor].tag
+		if not Rect2(0, 0, 1280, 720).encloses(tag):
+			_count_issue("edge:" + actor.visual_role)
+		for other: BattleUnit in data:
+			if other == actor: continue
+			if other.alive and other.name_label.is_visible_in_tree() and slots[actor] < slots[other] and tag.intersects(data[other].tag):
+				_count_issue("names:" + actor.visual_role + ":" + other.visual_role)
+			if overlap(data[other], tag):
+				_count_issue(("live:" if other.alive else "fallen:") + actor.visual_role + ":" + other.visual_role)
+	return result
+
+func _count_issue(key: String) -> void:
+	roster_counts[key] = int(roster_counts.get(key, 0)) + 1
+
+func finish_capture() -> void:
+	if roster_review:
+		print("LABELS ", version_index, " ", JSON.stringify(roster_counts))
+		roster_counts.clear()
+
+func _review_rosters() -> void:
+	roster_review = true
+	var key := "act2_sealed_granary"
+	var parties := PARTIES.duplicate(true)
+	parties.append_array([["ranger","knight"], ["mage","knight"], ["mage","ranger"],
+		["knight","mage","ranger"], ["ranger","knight","mage"], ["mage","ranger","knight"]])
+	group_counts[key] = [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]
+	for mode in ["standard","alternate","wounded"]:
+		injured = mode == "wounded"
+		trial_seed = 941 if mode == "alternate" else 283
+		for party: Array in parties:
+			if injured and not party.has("mage"): continue
+			print("ROSTER ", mode, " ", JSON.stringify(party))
+			await compare(key, party)
+			roster_cases += 1
+	assert(roster_cases == 41 and pairs == roster_cases)
+	await root.get_node("SoundDirector").release_for_exit()
+	print("ROSTER OK ", pairs, " pairs ", ticks, " ticks ", clipped)
+	quit()
+
 func run() -> void:
 	for frame in 12: await process_frame
 	root.size = size
+	if "rosters" in args:
+		await _review_rosters()
+		return
 	for mode in ["standard", "alternate", "wounded", "forced"]:
 		injured = mode == "wounded"
 		forced = mode == "forced"
