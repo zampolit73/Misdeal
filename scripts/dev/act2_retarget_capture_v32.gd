@@ -63,6 +63,8 @@ func run() -> void:
 	for side in 2:
 		version_index = side
 		frame_number = 0
+		var covered := 0
+		var checked := 0
 		var changed_target := false
 		var seen_mage := false
 		var finished := 0
@@ -82,6 +84,20 @@ func run() -> void:
 				if seen_mage and not changed_target and actor.target.visual_role == "ranger":
 					changed_target = true
 					print("TURN ", side, " ", t, " frame ", frame_number)
+			if t >= 2.65 and t <= 4.2:
+				var mage: BattleUnit
+				var shield: BattleUnit
+				for unit: BattleUnit in trial.units:
+					if not is_instance_valid(unit): continue
+					if unit.visual_role == "mage": mage = unit
+					if unit.visual_role == "royal_deserter_shield": shield = unit
+				if is_instance_valid(mage) and is_instance_valid(shield) and not mage.alive and mage.art_sprite.is_visible_in_tree() and shield.name_label.is_visible_in_tree():
+					var fallen := pose(mage, trial._ritual_stage)
+					var caption: Rect2 = pose(shield, trial._ritual_stage).tag
+					var obscured := overlap(fallen, caption)
+					checked += 1
+					covered += int(obscured)
+					print("CAPTION ", side, " ", frame_number, " ", caption.position, " ", mage.modulate.a, " ", int(obscured))
 			if t >= 2.75 and t <= 5.55:
 				for hero: BattleUnit in trial.units:
 					if not is_instance_valid(hero) or hero.visual_role != "ranger": continue
@@ -102,7 +118,8 @@ func run() -> void:
 				print("GRANARY ", side, " frames ", frame_number, " end ", t)
 				complete = true
 				break
-		if not complete or not changed_target:
+		print("FALL ", side, " ", covered, " of ", checked)
+		if not complete or not changed_target or checked < 10 or (side == 1 and covered > 0):
 			push_error("Granary replay incomplete or shield did not redirect")
 			quit(1)
 			return
