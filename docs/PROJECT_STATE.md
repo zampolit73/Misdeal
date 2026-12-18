@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act II · V32 QA only · 2026-12-18** [Replay picker](https://github.com/zampolit73/Misdeal/commit/fce139a34fc733b76d0bb8701b74635a5e3ef9ff) Two wounded Mage auto-battle options in the V32 arena picker. Isolated menu test passed with doubles. Native 4.7.2 comparison pending.
+
 **Act II · V32 QA only · 2026-12-17** [Retargeting](qa/arena_scale_pass/v32/README.md) V32 restored the two missed sprite contacts in the wounded Mage fixture while retaining all 606 logged melee contacts across 132 paired battles. Peak displacement during AI redirects stayed at V31 levels.
 
 **Act II · V31 QA only · 2026-12-17** [Melee recovery](qa/arena_scale_pass/v31/README.md) Both grain roads preserve all recorded melee contacts. At 60 Hz the maximum post-hit step fell from 8.58 to 7.13 px. Redirect coverage is forced only.
