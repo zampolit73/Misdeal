@@ -49,35 +49,7 @@ jobs:
               grep -q "ROSTER OK 41 pairs" "$d/rosters-$hz.log"
             done
             if grep -Eq 'SCRIPT ERROR|Assertion failed|ERROR:' "$d"/rosters-*.log; then exit 1; fi
-            for hz in 60 30 120; do grep -Eq '^EDGE_TOTAL [1-9][0-9]* MISSED 0
-          raw="$RUNNER_TEMP/render32"
-          mkdir -p "$raw"
-          if ! command -v ffmpeg >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq ffmpeg
-          fi
-          for side in 0 1; do touch "$raw/$side.rgb"; done
-          timeout 1100s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$g" --path . --windowed --resolution ${{ matrix.resolution }} --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/act2_retarget_capture_v32.gd -- "$raw" ${{ matrix.width }} 2>&1 | tee "$d/capture.log"
-          grep -q "CAPTURE OK" "$d/capture.log"
-          for side in 0 1; do
-            ffmpeg -loglevel error -f rawvideo -pix_fmt rgb24 -s ${{ matrix.resolution }} -r 60 -i "$raw/$side.rgb" -c:v libx264rgb -crf 0 -preset fast "$d/$side.mkv"
-          done
-          (cd "$d" && sha256sum *.mkv > frames.sha256)
-          ! grep -Eq 'SCRIPT ERROR|Assertion failed|ERROR:' "$d/capture.log" || exit 1
-          case "${{ matrix.width }}" in MK|RKM|RK) exit 0 ;; esac
-          for hz in 60 30 120; do
-            timeout 600s "$g" --headless --path . --fixed-fps "$hz" --script res://scripts/dev/act2_retarget_review_v32.gd 2>&1 | tee "$d/trace-$hz.log"
-            grep -q "V32 OK 44 pairs" "$d/trace-$hz.log"
-            ! grep -Eq 'SCRIPT ERROR|Assertion failed|ERROR:' "$d/trace-$hz.log" || exit 1
-          done
-          python3 scripts/dev/check_licenses.py --inventory 2>&1 | tee "$d/inventory.log"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: act2-retarget-v32-${{ matrix.width }}
-          path: ${{ runner.temp }}/act2-v32/
-          retention-days: 7
- "$d/rosters-$hz.log"; done
+            for hz in 60 30 120; do grep -Eq '^EDGE_TOTAL [1-9][0-9]* MISSED 0$' "$d/rosters-$hz.log"; done
             exit 0
           fi
           raw="$RUNNER_TEMP/render32"
