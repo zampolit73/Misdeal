@@ -77,7 +77,7 @@ func run() -> void:
 				if not is_instance_valid(actor) or actor.visual_role != "royal_deserter_shield": continue
 				if not is_instance_valid(actor.target): continue
 				if actor.target.visual_role == "mage": seen_mage = true
-				if seen_mage and not changed_target and actor.target.visual_role == "knight":
+				if seen_mage and not changed_target and actor.target.visual_role == "ranger":
 					changed_target = true
 					print("TURN ", side, " ", t, " frame ", frame_number)
 			if trial.battle_finished:
@@ -86,7 +86,7 @@ func run() -> void:
 					var visible: bool = trial.get_node("ResultOverlay").visible
 					print("RESULT ", side, " ", finished, " ", visible)
 					assert(visible == (side == 0 or finished == 36))
-			recording = (t >= 1.7 and t <= 4.7) or t >= 8.5 or finished > 0
+			recording = t >= 1.7 or finished > 0
 			save_frame()
 			if finished == 36:
 				print("GRANARY ", side, " frames ", frame_number, " end ", t)
