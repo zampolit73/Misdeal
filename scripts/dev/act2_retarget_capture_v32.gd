@@ -47,6 +47,8 @@ func finish_capture() -> void:
 	print("FRAMES ", version_index, " ", frame_number)
 
 func run() -> void:
+	if "960" in args: size = Vector2i(960, 540)
+	print("VIEWPORT ", size)
 	if args.size() > 1 and args[1] == "canvas":
 		await run_canvas()
 		return
@@ -80,6 +82,14 @@ func run() -> void:
 				if seen_mage and not changed_target and actor.target.visual_role == "ranger":
 					changed_target = true
 					print("TURN ", side, " ", t, " frame ", frame_number)
+			if t >= 2.75 and t <= 5.55:
+				for hero: BattleUnit in trial.units:
+					if not is_instance_valid(hero) or hero.visual_role != "ranger": continue
+					var stage: Node2D = trial._ritual_stage
+					var label_pos: Vector2 = hero.name_label.global_position + stage._delta_at(hero)
+					var pose_id := -1
+					if side == 1: pose_id = int(stage.boot_pose.get(hero, -1))
+					print("FOOT ", side, " ", frame_number, " ", hero.frame_state, " ", pose_id, " ", label_pos, " ", stage.display_point(hero))
 			if trial.battle_finished:
 				finished += 1
 				if finished in [1, 15, 36]:
