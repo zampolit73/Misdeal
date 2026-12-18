@@ -424,6 +424,33 @@ func _verify_approved_arenas(host: Control) -> void:
 			_check(editor.get_item_text(3) == "Поддержка", "support priority matches editor")
 			for hint: Label in [b.combat_plan_controller.ui.field_hint, b.combat_plan_controller.ui.board_hint]:
 				_check(hint.text.contains("«Поддержка»") and hint.get_theme_font("font").get_string_size(hint.text, HORIZONTAL_ALIGNMENT_LEFT, -1, hint.get_theme_font_size("font_size")).x <= hint.size.x, "Knocks advice fits deployment views")
+		elif card.id == "act2_white_dust":
+			var left: BattleUnit = b.paired_melee
+			var right: BattleUnit = b.paired_partner
+			_check(left != right and left.position.x < right.position.x and left.visual_role == "road_deserter_crossbow" and right.visual_role == "road_deserter_crossbow", "Dust excludes the shield from paired fire")
+			b.units[2].position = Vector2(220, 375)
+			for upper in 2:
+				b.units[upper].position = Vector2(440, 345)
+				b.units[1 - upper].position = Vector2(440, 415)
+				b._process_role_effects(0.0)
+				_check(b.role_notice.visible and b.role_notice.text == "Левый арбалетчик → %s    Правый → %s" % [b.units[1 - upper].display_name, b.units[upper].display_name], "Dust exchanges targets")
+			for hint: Label in [b.combat_plan_controller.ui.field_hint, b.combat_plan_controller.ui.board_hint]:
+				_check(hint.text == b.encounter.planning_hint and hint.get_theme_font("font").get_string_size(hint.text, HORIZONTAL_ALIGNMENT_LEFT, -1, hint.get_theme_font_size("font_size")).x <= hint.size.x, "Dust advice fits")
+			b.units[1].position.x = 300
+			b._process_role_effects(0.0)
+			_check(b.role_notice.text == "Оба арбалетчика → " + b.units[0].display_name, "Dust shared aim")
+			for first: BattleUnit in [left, right]:
+				first.alive = false
+				b._update_pair_notice()
+				_check(b.role_notice.visible and b.role_notice.text == "Арбалетчик → " + b.units[0].display_name, "Dust loses either shooter")
+				first.alive = true
+				b._update_pair_notice()
+			left.alive = false
+			right.alive = false
+			b._update_pair_notice()
+			_check(not b.role_notice.visible, "Dust clears both names with shield still alive")
+			left.alive = true
+			right.alive = true
 		elif card.id == "act2_pine_marks":
 			_check(b.paired_melee.position.x < b.paired_partner.position.x and b.encounter.enemy_unit_paths == PackedStringArray([deck.CROSSBOW, deck.CROSSBOW]), "Pines distinct shooters")
 			b.units[2].position = Vector2(220, 370)
