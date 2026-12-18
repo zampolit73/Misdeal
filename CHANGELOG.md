@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**V32 QA · 2026-12-18** [Visual review 3fef7502](docs/qa/arena_scale_pass/v32/README.md). Added full-health MK and RKM paired captures for manual blade contact review.
+
 **V32 QA · 2026-12-18** [Granary rosters 0684b15a](docs/qa/arena_scale_pass/v32/README.md). Expanded preview tests to 15 Granary orders. Adjusted diagonal Knight reach, forward Mage spacing and caption clearance around fallen units.
 
 **V32 QA · 2026-12-18** [Granary captions 850e6b19](https://github.com/zampolit73/Misdeal/actions/runs/50257259805). Place the shield caption beside the falling Mage and guide it back under the selection ring in the isolated preview.
