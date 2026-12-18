@@ -84,27 +84,43 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 		ranger_clearance[ranger] = shift
 		offsets[ranger] = Vector2(offsets.get(ranger, Vector2.ZERO)) + shift
 
-func _labels(living: Array[BattleUnit]) -> void:
-	var anchors := {}
+func _reserve_caption(living: Array[BattleUnit], occupied: Array[Rect2]) -> BattleUnit:
+	if not is_instance_valid(guard) or not recovering.has(guard): return null
 	for unit in living:
-		if unit.visual_role != "ranger": continue
-		if is_instance_valid(guard) and guard.alive and guard.target == unit and recovering.has(guard):
-			anchors[unit] = unit.name_label_anchor_y
-			unit.name_label_anchor_y = BattleUnit.FLOOR_CONTACT_Y + 13.0
-		if boot_pose.has(unit) and unit.frame_state == "idle" and not unit.attack_animating:
-			var frames := unit.sprite_frames
-			if frames == null or frames.get_frame_count("walk") != 6: continue
-			var original := unit.art_sprite.texture
-			for i in frames.get_frame_count("idle"):
-				if frames.get_frame_texture("idle", i) != original: continue
+		if unit.visual_role != "ranger" or not unit.name_label.is_visible_in_tree(): continue
+		var label := unit.name_label
+		var extent: Vector2 = battle._name_readout_extent(label)
+		var shift := _delta_at(unit)
+		var anchor := unit.global_position + shift + Vector2(-extent.x * 0.5, BattleUnit.FLOOR_CONTACT_Y + 14.0)
+		var slot := Rect2(anchor, extent)
+		if not Rect2(8, 145, 1264, 449).encloses(slot): return null
+		for obstacle in occupied:
+			if slot.grow(2).intersects(obstacle): return null
+		label.size = extent
+		label.global_position = slot.position - shift
+		occupied.append(slot)
+		return unit
+	return null
+
+# Draw a distance-indexed walk only over resting or walking cells.
+# A one-shot may still report attack while displaying its idle recovery.
+func _submit() -> void:
+	super._submit()
+	if DisplayServer.get_name() == "headless" or RenderingServer.frame_post_draw.is_connected(_restore_boot_pose): return
+	for unit: BattleUnit in support:
+		if not boot_pose.has(unit): continue
+		if not is_instance_valid(unit) or not unit.alive or unit.frame_state == "hit": continue
+		var frames := unit.sprite_frames
+		if frames == null or frames.get_frame_count("walk") != 6: continue
+		var original := unit.art_sprite.texture
+		for state in ["idle", "walk"]:
+			for i in frames.get_frame_count(state):
+				if frames.get_frame_texture(state, i) != original: continue
 				var cell := frames.get_frame_texture("walk", int(boot_pose[unit]))
 				unit.art_sprite.texture = cell
 				unit._sync_rim_visual()
 				RenderingServer.frame_post_draw.connect(_restore_boot_pose.bind(unit, original, cell), CONNECT_ONE_SHOT)
-				break
-	super._labels(living)
-	for unit: BattleUnit in anchors:
-		unit.name_label_anchor_y = anchors[unit]
+				return
 
 func _restore_boot_pose(unit: BattleUnit, original: Texture2D, cell: Texture2D) -> void:
 	if is_instance_valid(unit) and unit.art_sprite.texture == cell:
