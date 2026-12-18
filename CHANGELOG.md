@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.69 · 2026-12-18** [Snare on the Trail](docs/qa/travel_road_v5/snare_recovery.md). Snare on the Trail warns that the trap survives its owner and reports when the hero regains normal speed.
+
 **Travel 2.68 · 2026-12-18** [Sealed Granary](docs/qa/travel_road_v5/granary_recipients.md). Sealed Granary shows which wounded enemies the medic can heal and who the crossbowman is targeting.
 
 **Travel 2.67 · 2026-12-18** [Convoy in the Ditch](docs/qa/travel_road_v5/convoy_grain.md). Convoy in the Ditch distinguishes the shield carrier from the cleaver and explains how to save the grain.

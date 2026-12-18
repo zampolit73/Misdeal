@@ -116,6 +116,14 @@ func _fight(host: Control, state: Node, id: String) -> void:
 			_verify_actor(actor, role)
 			if role == "road_cleaver":
 				_check(actor.attack_interval == 1.95 and actor.splash_radius == 0.0, "slow heavy single-target attack")
+	if role == "road_trapper":
+		var center: Vector2 = b.trap_marker.position - Vector2(0, BattleUnit.FLOOR_CONTACT_Y)
+		_check(center == ROLES.TRAP_CENTER, "rope centered at foot contact")
+		for index in [0, 12, 24, 36]:
+			var edge: Vector2 = b.trap_marker.polygon[index]
+			_check(b._inside_trap(center + edge), "rope cardinal edge included")
+			_check(not b._inside_trap(center + edge + edge.normalized()), "one pixel outside rope")
+		_check(not b._inside_trap(center + Vector2(55, 22)), "ellipse excludes bounding box corners")
 	var snare_seen := false
 	var banner_seen := false
 	var firepot_seen := false

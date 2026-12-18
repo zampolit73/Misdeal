@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.69 · 2026-12-18** [Snare on the Trail](qa/travel_road_v5/snare_recovery.md). Next inspect Two Uniforms. Follow the native encounter path and compare card advice with actual shield and crossbow targeting.
+
 **Travel 2.68 · 2026-12-18** [Sealed Granary](qa/travel_road_v5/granary_recipients.md). Next inspect Snare on the Trail. Compare the displayed trap circle with the trigger radius, first victim, slowdown and recovery after the trapper dies.
 
 **Travel 2.67 · 2026-12-18** [Convoy in the Ditch](qa/travel_road_v5/convoy_grain.md). Next inspect Sealed Granary. Check the field medic's actual recipients, the crossbow target and the grain_reserved outcome while keeping the existing cooldown visible.
