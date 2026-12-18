@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.68 · 2026-12-18** [Sealed Granary](docs/qa/travel_road_v5/granary_recipients.md). Sealed Granary shows which wounded enemies the medic can heal and who the crossbowman is targeting.
+
 **Travel 2.67 · 2026-12-18** [Convoy in the Ditch](docs/qa/travel_road_v5/convoy_grain.md). Convoy in the Ditch distinguishes the shield carrier from the cleaver and explains how to save the grain.
 
 **Travel 2.66 · 2026-12-18** [Night Collectors](docs/qa/travel_road_v5/night_collectors.md). Night Collectors tracks the cutthroat and collector, and explains when the party can still recover the ration.

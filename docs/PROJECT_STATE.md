@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.68 · 2026-12-18** [Sealed Granary](qa/travel_road_v5/granary_recipients.md). Sealed Granary now shows wounded allies in healing range and the crossbow target. Victory records the grain reserve. Defeat preserves an existing reserve.
+
 **Travel 2.67 · 2026-12-18** [Convoy in the Ditch](qa/travel_road_v5/convoy_grain.md). Convoy in the Ditch now tracks both attackers. Controlled checks confirmed the strict nine-second cutoff and independent victory payment.
 
 **Travel 2.66 · 2026-12-18** [Night Collectors](qa/travel_road_v5/night_collectors.md). Night Collectors shows both targets and distinguishes interception from the final ration award. The 11-second deadline and victory payment were checked separately.
