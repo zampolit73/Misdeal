@@ -120,7 +120,14 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 			weight *= smoothstep(0.0, 18.0, gap.x)
 			space = maxf(space, clampf(80.0 - gap.x, 0.0, 38.0) * weight)
 		var prior := Vector2(ranger_clearance.get(ranger, Vector2.ZERO))
-		var shift := prior.move_toward(Vector2(-space * release, 0.0), 220.0 * dt)
+		# Keep the second side of a shared melee in reach. Follow only
+		# the vertical lift while the shield is bearing down on the bow.
+		var lift := 0.0
+		if guard_rise > 0.0 and is_instance_valid(guard) and guard.alive and guard.target == ranger:
+			var separation := display_point(ranger) - display_point(guard)
+			lift = guard_rise * smoothstep(38.0, 62.0, separation.y)
+		var shift := Vector2(move_toward(prior.x, -space * release, 220.0 * dt),
+			move_toward(prior.y, -lift, 235.0 * dt))
 		boot_pose.erase(ranger)
 		if absf(shift.x - prior.x) > 40.0 * dt:
 			# Reverse the planted-foot sequence when backing away.
