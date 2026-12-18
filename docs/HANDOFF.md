@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.74 · 2026-12-18** [Gart XIII](qa/travel_road_v5/gart_targets.md). Next check the Gart XIII notices with solo heroes, pairs and Jack. Verify label fit and actual splash recipients against the damage events.
+
 **Travel 2.73 · 2026-12-18** [Closing Market](qa/travel_road_v5/market_rows.md). Next inspect Gart XIII. Compare the opening pair and its targets against the reserve changes from deserters_left and the axe warning.
 
 **Travel 2.72 · 2026-12-18** [False Receipt](qa/travel_road_v5/receipt_book.md). Next inspect Closing Market. Check the opening shield, awning transition and lower row against the native Red Sails encounter.

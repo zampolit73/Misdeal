@@ -166,9 +166,10 @@ func _load_selected_encounter() -> EncounterData:
 			data.wave_two_status = "ВОЛНА II · Горшки бьют по площади."
 		if road_card.id == RUN.BOSS_ID:
 			data.planning_hint = "Сначала щитоносец и арбалетчик"
-			data.planning_hint_detail = "Гарт выйдет после первой волны. Перед его выходом можно переставить отряд."
+			var reserve := "Гарт и арбалетчик" if CROSSBOW in data.second_wave_unit_paths else "Гарт один"
+			data.planning_hint_detail = "Во второй волне — %s. Перед ней можно переставить отряд." % reserve
 			data.second_wave_planning_hint = "Разведите бойцов · топор заденет соседей"
-			data.second_wave_hint = "Гарт бьёт по цели и всем рядом с ней. При 50% здоровья он впадает в ярость."
+			data.second_wave_hint = "%s. Топор заденет соседей цели. При 50%% здоровья Гарт впадает в ярость." % reserve
 			data.wave_two_status = "ВОЛНА II — Гарт. Берегитесь широкого удара топора."
 	return data
 
@@ -298,7 +299,14 @@ func _setup_role_notice() -> void:
 	if road_card.id == RUN.BOSS_ID:
 		var data := load(GART_UNIT) as UnitData
 		_axe_radius = data.splash_radius
+		for actor: BattleUnit in units:
+			if actor.team == 1:
+				if actor.visual_role == "royal_deserter_shield":
+					paired_melee = actor
+				elif actor.visual_role == "road_deserter_crossbow":
+					paired_partner = actor
 		role_notice.hide()
+		_update_pair_notice()
 	elif TRAPPER in paths:
 		role_notice.text = "СИЛОК · обойдите овал по краю тропы."
 		_create_trap_marker()
@@ -430,11 +438,31 @@ func _update_gart_notice() -> void:
 		role_notice.visible = not pair.is_empty()
 		if role_notice.visible:
 			role_notice.text = "Под один удар могут попасть " + pair
-	elif is_instance_valid(gart_actor) and gart_actor.alive:
-		role_notice.show()
-		role_notice.text = "ГАРТ В ЯРОСТИ · удары сильнее и чаще" if gart_actor.enraged else "ГАРТ · при 50% здоровья впадёт в ярость"
+	elif battle_wave_index == 1:
+		_update_pair_notice()
 	else:
-		role_notice.hide()
+		var lines := PackedStringArray()
+		if is_instance_valid(gart_actor) and gart_actor.alive:
+			var status := "ГАРТ В ЯРОСТИ" if gart_actor.enraged else "ГАРТ"
+			var primary := _paired_target(gart_actor)
+			if primary != null:
+				status += " → " + primary.display_name
+				var nearby := PackedStringArray()
+				for ally: BattleUnit in units:
+					if ally.team == 0 and ally.alive and ally != primary and ally.global_position.distance_to(primary.global_position) <= _axe_radius:
+						nearby.append(ally.display_name)
+				if not nearby.is_empty():
+					status += " · Под ударом ещё " + ", ".join(nearby)
+			else:
+				status += " · удары сильнее и чаще" if gart_actor.enraged else " · ярость при 50% здоровья"
+			lines.append(status)
+		for actor: BattleUnit in units:
+			if actor.team == 1 and actor.visual_role == "road_deserter_crossbow":
+				var aimed := _paired_target(actor)
+				if aimed != null:
+					lines.append("Арбалетчик → " + aimed.display_name)
+		role_notice.visible = not lines.is_empty()
+		role_notice.text = "    ".join(lines)
 
 func _paired_target(actor: BattleUnit) -> BattleUnit:
 	if not is_instance_valid(actor) or not actor.alive:

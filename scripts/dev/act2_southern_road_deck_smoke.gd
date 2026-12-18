@@ -644,7 +644,8 @@ func _verify_approved_arenas(host: Control) -> void:
 			_check(b.role_notice.text.begins_with("ГОЛОВОРЕЗ → " + b.units[2].display_name), "False Pass follows closer mage")
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CROSSBOW, deck.CUTTHROAT]) and b.role_notice.text.contains("ГОЛОВОРЕЗ"), "ordinary deck crossbow and cutthroat")
 		elif card.id == RUN.BOSS_ID:
-			_check(not b.role_notice.visible, "no axe warning during first wave")
+			_check(b.role_notice.visible and b.role_notice.text.contains("ЩИТОНОСЕЦ →") and b.role_notice.text.contains("АРБАЛЕТЧИК →") and not b.role_notice.text.contains("ГАРТ"), "opening targets without premature axe warning")
+			_check(b.encounter.second_wave_hint.contains("арбалетчик") == b.encounter.second_wave_unit_paths.has(deck.CROSSBOW), "Gart deployment matches reserve")
 			var heroes := []
 			for actor in b.units:
 				if actor.team == 0:
