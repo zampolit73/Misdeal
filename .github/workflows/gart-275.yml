@@ -23,11 +23,11 @@ jobs:
             export XDG_DATA_HOME=$(mktemp -d)
             timeout 650 "$GODOT" --headless --fixed-fps "$2" -s res://scripts/dev/$1.gd > /tmp/$1-$2.log 2>&1
           }
-          for hz in 30 60 120; do check gart_275_probe "$hz" & done
+          for hz in 30 60 120; do check gart_275_probe "$hz" & check gart_275_contact "$hz" & done
           for suite in act2_southern_road_deck_smoke act2_enemy_roles_batch2_smoke act2_campaign_save_smoke; do check "$suite" 60 & done
           wait
           for file in /tmp/*-*.log; do echo "$file"; tail -60 "$file"; done
-          for hz in 30 60 120; do grep 'GART COMPLETE' /tmp/gart_275_probe-$hz.log; done
+          for hz in 30 60 120; do grep 'CONTACT COMPLETE' /tmp/gart_275_contact-$hz.log; grep 'GART COMPLETE' /tmp/gart_275_probe-$hz.log; done
           grep '0 failures' /tmp/act2_southern_road_deck_smoke-60.log
           grep '0 failures' /tmp/act2_campaign_save_smoke-60.log
           grep '0 failures' /tmp/act2_enemy_roles_batch2_smoke-60.log

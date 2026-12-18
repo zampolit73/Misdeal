@@ -20,7 +20,6 @@ var missed=0
 var jack_hits=0
 func _capture(_source,_victim,b):
 	last_text=b.role_notice.text.split("    ")[0]
-	b._update_gart_notice()
 	snapshot=b.role_notice.text.split("    ")[0]
 	_width(b.role_notice)
 	losses.clear()
@@ -67,7 +66,7 @@ func _run() -> void:
 		if code=="krmj":
 			var label=b.role_notice
 			var original=label.text
-			label.text="ГАРТ В ЯРОСТИ → Джек · Под ударом ещё Рыцарь, Следопыт, Маг    Арбалетчик → Следопыт"
+			label.text="ГАРТ В ЯРОСТИ → Джек · Топор → Рыцарь, Следопыт, Маг    Арбалетчик → Следопыт"
 			_width(label)
 			label.text=original
 		b.combat_plan_controller.start_planned_battle()
@@ -99,5 +98,6 @@ func _run() -> void:
 	await root.get_node("SoundDirector").release_for_exit()
 	OS.delay_msec(250)
 	print("WIDTH ",widest," ",longest," attacks=",attacks," jack=",jack_hits," changed=",changed," mismatch=",missed)
+	_check(missed==0 and changed==0 and jack_hits>0 and attacks>0,"live recipient agreement")
 	if failures==0:print("GART COMPLETE ",checks)
 	quit(1 if failures else 0)

@@ -243,6 +243,8 @@ func _spawn_unit(data: UnitData, team: int, spawn_position: Vector2, name_overri
 	if team == 1 and data.visual_role == "gart":
 		gart_actor = units.back()
 		gart_actor.boss_enraged.connect(_on_gart_enraged)
+		# Movement or retargeting can occur after the HUD tick, before impact.
+		gart_actor.diagnostic_attack.connect(_update_gart_notice.unbind(2))
 
 func _on_gart_enraged(_gart: BattleUnit) -> void:
 	# The human commander uses phase stats without Bone Warden summons,
@@ -452,7 +454,7 @@ func _update_gart_notice() -> void:
 					if ally.team == 0 and ally.alive and ally != primary and ally.global_position.distance_to(primary.global_position) <= _axe_radius:
 						nearby.append(ally.display_name)
 				if not nearby.is_empty():
-					status += " · Под ударом ещё " + ", ".join(nearby)
+					status += " · Топор → " + ", ".join(nearby)
 			else:
 				status += " · удары сильнее и чаще" if gart_actor.enraged else " · ярость при 50% здоровья"
 			lines.append(status)
