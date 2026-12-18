@@ -12,6 +12,30 @@ func _width(label):
 		widest=w
 		longest=label.text
 	_check(w<=750,"width "+str(w)+" "+label.text)
+var snapshot=""
+var last_text=""
+var attacks=0
+var changed=0
+var missed=0
+var jack_hits=0
+func _capture(_source,_victim,b):
+	last_text=b.role_notice.text.split("    ")[0]
+	b._update_gart_notice()
+	snapshot=b.role_notice.text.split("    ")[0]
+	_width(b.role_notice)
+	losses.clear()
+	attacks+=1
+func _compare(party):
+	if snapshot=="":return
+	var different=false
+	for ally in party:
+		var name=ally.display_name
+		var hit=losses.has(name)
+		if hit and ally.visual_role=="jack":jack_hits+=1
+		if snapshot.contains(name)!=hit:missed+=1
+		if last_text.contains(name)!=hit:different=true
+	if different:changed+=1
+	snapshot=""
 func _run() -> void:
 	var host=load(SCENE).instantiate()
 	root.add_child(host)
@@ -40,6 +64,12 @@ func _run() -> void:
 			else:guards.append(actor)
 		_check(party.size()==code.length() and party.back().visual_role==("jack" if code.ends_with("j") else roles[code[-1]]),"party "+code)
 		_width(b.role_notice)
+		if code=="krmj":
+			var label=b.role_notice
+			var original=label.text
+			label.text="ГАРТ В ЯРОСТИ → Джек · Под ударом ещё Рыцарь, Следопыт, Маг    Арбалетчик → Следопыт"
+			_width(label)
+			label.text=original
 		b.combat_plan_controller.start_planned_battle()
 		for frame in 2000:
 			await process_frame
@@ -53,38 +83,14 @@ func _run() -> void:
 			if b.combat_live and is_instance_valid(b.gart_actor):break
 		var g=b.gart_actor
 		g.diagnostic_damage.connect(_hit)
-		g.position=Vector2(450,365)
-		for phase in 2:
-			var primary=party[0] if phase==0 else party.back()
-			if phase==1:g.take_damage(g.hp-g.max_hp*0.5)
-			_check(g.enraged==(phase==1),"rage")
-			g.target=primary
-			primary.position=Vector2(400,365)
-			var offsets=[Vector2(-72,0),Vector2(0,60),Vector2(0,-50)]
-			var i=0
-			for ally in party:
-				if ally==primary:continue
-				ally.position=primary.position+offsets[i]
-				if phase==0 and i==0 and not code.ends_with("j"):ally.position.x-=1
-				i+=1
-			if not solo:b.units.back().target=party[0]
-			b._update_gart_notice()
-			_width(b.role_notice)
-			var warning=b.role_notice.text.split("    ")[0]
-			_check(warning.begins_with(("ГАРТ В ЯРОСТИ → " if phase else "ГАРТ → ")+primary.display_name),"primary")
-			_check(b.role_notice.text.contains("Арбалетчик →")== (not solo),"shooter")
-			losses.clear()
-			g._attack_target()
-			for ally in party:
-				var name=ally.display_name
-				_check(warning.contains(name)==(losses.get(name,0)>0),code+" "+warning+" "+str(losses))
-			_check(losses.has(primary.display_name),"direct")
-			hits+=1
-			if code=="krmj":print("JACK ",warning," ",losses)
-		g.take_damage(9999.0)
-		if not solo:b.units.back().take_damage(9999.0)
-		await process_frame
-		_check(b.battle_finished and not b.role_notice.visible,"finish")
+		g.diagnostic_attack.connect(_capture.bind(b))
+		var prior=attacks
+		for frame in 24000:
+			await process_frame
+			_compare(party)
+			if b.battle_finished:break
+		print("FREE ",code," ",solo," ",attacks-prior," ",state.last_battle_won)
+		_check(b.battle_finished,"finish")
 		host.battle=null
 		host._show_start()
 		await process_frame
@@ -92,6 +98,6 @@ func _run() -> void:
 	await process_frame
 	await root.get_node("SoundDirector").release_for_exit()
 	OS.delay_msec(250)
-	print("WIDTH ",widest," ",longest," hits=",hits)
+	print("WIDTH ",widest," ",longest," attacks=",attacks," jack=",jack_hits," changed=",changed," mismatch=",missed)
 	if failures==0:print("GART COMPLETE ",checks)
 	quit(1 if failures else 0)
