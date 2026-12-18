@@ -1,12 +1,18 @@
 # Act II · Retarget V32 · 2026-12-17
 
+## Rendered review · 2026-12-18
+
+[Push run 50125768787](https://github.com/zampolit73/Misdeal/actions/runs/50125768787) at 3444ef90, Godot 4.7.2 Linux GL compatibility, 1280×720, fixed 60 Hz. Both lossless files passed frames.sha256. Capture harness, wounded trio on Sack under Canvas. Both clips contain 129 frames (zero-based). Shield switches Mage → Knight at 4.517 s. Knight lands the last hit at 5.267 s in both trials. On frame 92 V31 already shows Victory. V32 shows blade contact, −7 and the shield collapsing without floating HP labels. Victory first appears at frame 112, 20 frames later. Checked the title region across both clips and reviewed the hit and fall visually. No timing change to combat. check32.py passed on the same artifact's 132 pairs.
+
+This run predates the paired menu. It validates the isolated battle renderer only. Next verify the F6 picker itself and inspect the granary before any promotion. The V32 finish delay only applies to isolated review.
+
 V32 restored the two missed sprite contacts in the wounded Mage fixture while retaining all 606 logged melee contacts across 132 paired battles. Peak displacement during AI redirects stayed at V31 levels.
 
 Both standard seeds produced zero redirects. The wounded setup produced three AI redirects per rate. The diagonal step restores the last Knight strike on Sack under Canvas at 60 and 120 Hz. Aggregate displacement variation during these AI redirects grew slightly (up to 8.7%). In the separate forced fixtures the maximum step fell at all three rates but the 30 Hz 95th percentile rose from 6.019 to 7.141 px. Review in motion before promotion.
 
 [Code](https://github.com/zampolit73/Misdeal/commit/fc04bee2f7c3d7885ee18056dffc3b6add816b42) · [Actions](https://github.com/zampolit73/Misdeal/actions/runs/50103697297) · [Logs](https://github.com/zampolit73/Misdeal/actions/runs/50103697297/artifacts/17139233118) (7 days).
 
-Godot 4.7.2 Linux headless, comparing [V31](../v31/README.md) with V32. Run python check32.py . from this directory. The F6 scene is res://scenes/dev/act2_retarget_v32.tscn. The wounded and forced fixtures are only in the automated review. No native capture, Windows or campaign verification for V32.
+Godot 4.7.2 Linux headless, comparing [V31](../v31/README.md) with V32. Run python check32.py . from this directory. The F6 scene is res://scenes/dev/act2_retarget_v32.tscn. The wounded and forced fixtures are only in the automated review. This earlier headless run did not cover rendering, Windows or campaign play.
 
 Each rate includes 18 standard pairs, 18 alternate pairs (seed reset to 941 after party setup), six pairs starting with Mage HP set to one at the first snapshot and two forced redirects. Standard seed 283. Both versions use the same test state. Per-tick simulation snapshots include target slots, health, position and attack clocks. Contact uses opaque sprite overlap on damage, not a blade mask. Each V32 melee hit must overlap.
 
