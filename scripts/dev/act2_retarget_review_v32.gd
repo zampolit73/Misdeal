@@ -49,6 +49,12 @@ var roster_cases := 0
 func measure(b: Control) -> Array:
 	var result := super.measure(b)
 	if not roster_review: return result
+	if result[1] > 0 and version_index == 1:
+		var points := {}
+		for unit: BattleUnit in b.units:
+			if is_instance_valid(unit) and unit.alive:
+				points[unit.visual_role] = b._ritual_stage.display_point(unit)
+		print("CROSS ", b.combat_elapsed, " ", points)
 	var data := {}
 	for actor: BattleUnit in b.units:
 		if is_instance_valid(actor) and actor.art_sprite.is_visible_in_tree() and actor.modulate.a > 0.05:
