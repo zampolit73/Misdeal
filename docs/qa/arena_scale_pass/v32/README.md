@@ -1,5 +1,13 @@
 # Act II · Retarget V32 · 2026-12-17
 
+## Visual review of RKM and MK · 2026-12-18
+
+[Run 50264243726](https://github.com/zampolit73/Misdeal/actions/runs/50264243726) at 3fef7502, Linux Godot 4.7.2 GL, 1280×720 fixed 60 Hz. Standard seed, formation 0, full HP, direct paired harness. Both MK and RKM lossless pairs verified by SHA-256. All twelve V32 Knight damage frames reviewed, plus adjacent frames around the two selected strikes. Hold promotion.
+
+- RKM (Ranger, Knight, Mage), 660 frames per side. Friendly Knight/Mage overlaps dropped from 25 samples to zero. At frame 296 (4.167 s combat time) the Knight is projected 21 px higher and the sword now passes above the helmet. Frame 228 (3.033 s) also shows a clear gap. Preserve the separation but correct the attack pose.
+- MK (Mage, Knight), 893 frames per side. Third strike at frame 290 (4.067 s) reduces the gap but the blade still clears the helmet at damage. The actors overlap near their lower silhouettes.
+- The previous 893/893 result is whole-sprite intersection at diagnostic damage, not proof of blade contact. Compare weapon pixels to target ink during the swing in future work. Check RKM 228, 296 and 355, MK 290. Preserve ranged units, damage, target order and timing.
+
 ## Granary roster coverage · 2026-12-18
 
 [Run 50262630010](https://github.com/zampolit73/Misdeal/actions/runs/50262630010) · [revision 0684b15a](https://github.com/zampolit73/Misdeal/commit/0684b15a7f4daab1be6c09debb5075e504647df4) · [roster traces](https://github.com/zampolit73/Misdeal/actions/runs/50262630010/artifacts/17211905965)
