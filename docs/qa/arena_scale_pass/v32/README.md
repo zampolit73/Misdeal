@@ -1,5 +1,40 @@
 # Act II · Retarget V32 · 2026-12-17
 
+## Granary roster coverage · 2026-12-18
+
+[Run 50262630010](https://github.com/zampolit73/Misdeal/actions/runs/50262630010) · [revision 0684b15a](https://github.com/zampolit73/Misdeal/commit/0684b15a7f4daab1be6c09debb5075e504647df4) · [roster traces](https://github.com/zampolit73/Misdeal/actions/runs/50262630010/artifacts/17211905965)
+
+Godot 4.7.2 Linux headless. Run scripts/dev/act2_retarget_review_v32.gd with --fixed-fps 30, 60 and 120 and user argument -- rosters. Formation 0. K Knight, R Ranger, M Mage. First letter is protagonist, others are recruitment order. All 15 orders run with seeds 283 and 941. All 11 containing Mage also start a third trial with Mage at 1 HP. V31 and V32 snapshots matched for 103640 ticks across 123 pairs. The additional native checks at 960×540 and 1280×720 cover the wounded KRM fixture only.
+
+| Order | Pairs | V32 melee | V31 misses | V32 misses | V31 caption issues | V32 caption issues | V31 hero overlaps | V32 hero overlaps |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| K | 6 | 78 | 0 | 0 | 0 | 0 | 0 | 0 |
+| M | 9 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| R | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| KM | 9 | 91 | 1 | 0 | 150 | 0 | 0 | 0 |
+| KR | 6 | 42 | 0 | 0 | 1 | 0 | 0 | 0 |
+| MK | 9 | 99 | 7 | 0 | 0 | 0 | 0 | 0 |
+| MR | 9 | 21 | 0 | 0 | 702 | 0 | 0 | 0 |
+| RK | 6 | 66 | 6 | 0 | 0 | 0 | 0 | 0 |
+| RM | 9 | 24 | 0 | 0 | 1114 | 0 | 0 | 0 |
+| KMR | 9 | 54 | 0 | 0 | 140 | 0 | 0 | 0 |
+| KRM | 9 | 54 | 0 | 0 | 256 | 0 | 0 | 0 |
+| MKR | 9 | 63 | 0 | 0 | 1388 | 0 | 0 | 0 |
+| MRK | 9 | 99 | 3 | 0 | 0 | 0 | 0 | 0 |
+| RKM | 9 | 82 | 5 | 0 | 681 | 0 | 124 | 0 |
+| RMK | 9 | 99 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Total | 123 | 893 | 22 | 0 | 4432 | 0 | 124 | 0 |
+
+Misses count melee damage events without a visible sprite intersection. Caption issues and friendly silhouette overlaps count pair observations per simulation tick, so one persistent overlap contributes many samples. All V31 caption issues above involved fallen actors. This is automated geometry coverage, not an aesthetic verdict. The V32 preview reserves fallen silhouettes and adjusts the projected approach to the shield and medic. The forward Mage correction fixed the residual RKM crossing. No balance or campaign change.
+
+Trace SHA-256
+
+```
+82e3fae822e2b28070bcb3fcc5f8b293731bbeaf52cbc30053b5b842c34f327d  rosters-120.log
+8ad743268e6154d4579f1d8059ecec1e4f1a6b9e94198c75f7f84529d880712e  rosters-30.log
+bf31575a3fc3fb864cdf78ef0126649ea89ea0b8b0c225e279269425383306aa  rosters-60.log
+```
+
 **V32 QA · 2026-12-18** [Granary captions 850e6b19](https://github.com/zampolit73/Misdeal/actions/runs/50257259805). Godot 4.7.2 Linux native paired F6, 60 Hz at 960×540 and 1280×720. Shield label rectangle vs Mage source pixels alpha ≥0.5 during visible fall, including the faded pose. V31 31/82 overlaps, V32 0/82 at each size. Direct return 712056a6 failed with eight intersections. The final 320 ms path descends first and then moves under the ring. Peak return step from frame 121 decreased from 114.02 (ec32fd0c) to 9.79 design px. Compact RGB changed only on frames 68–139 vs f3c4569a. Both clips per size verified by SHA-256. 25 attack slots/targets matched. All 132 headless pairs passed with unchanged traces.
 
 **V32 QA · 2026-12-18** [Granary footwork f3c4569a](https://github.com/zampolit73/Misdeal/actions/runs/50253243896). 960×540 fixed 60 Hz Godot 4.7.2. Baseline ba483a9d vs f3c4569a, side 1, 168 Ranger label samples from 2.75 to 5.55s. Euclidean delta on projected label origin ×0.75, >10 px transitions 22 → 0, maximum 269.64 → 4.12 px. V26 allocator now reserves the slot before HP when free. C3 walk poses on projected travel only, skip hit and live release. Native frames around 92 show changed stance, not a measurement of foot lock. 25 attack pairs matched and three traces identical to dfd1e6db. SHA-256 passed for both clips.
