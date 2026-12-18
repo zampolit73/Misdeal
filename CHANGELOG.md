@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.70 · 2026-12-18** [Two Uniforms](docs/qa/travel_road_v5/two_uniforms.md). Two Uniforms shows who the shield bearer and crossbowman are targeting during deployment and combat.
+
 **Travel 2.69 · 2026-12-18** [Snare on the Trail](docs/qa/travel_road_v5/snare_recovery.md). Snare on the Trail warns that the trap survives its owner and reports when the hero regains normal speed.
 
 **Travel 2.68 · 2026-12-18** [Sealed Granary](docs/qa/travel_road_v5/granary_recipients.md). Sealed Granary shows which wounded enemies the medic can heal and who the crossbowman is targeting.

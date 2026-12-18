@@ -76,7 +76,7 @@ var banner_actor: BattleUnit
 var medic_actor: BattleUnit
 var granary_crossbow: BattleUnit
 const DOUBLE_CROSSBOW := ["act2_pine_marks", "act2_white_dust"]
-const PAIRED_ENCOUNTERS := ["act2_false_pass", "act2_broken_signpost", "act2_sack_under_canvas", "act2_mill_channel", "act2_flour_on_boots", "act2_night_collectors", "act2_convoy_in_ditch"] + DOUBLE_CROSSBOW
+const PAIRED_ENCOUNTERS := ["act2_two_uniforms", "act2_false_pass", "act2_broken_signpost", "act2_sack_under_canvas", "act2_mill_channel", "act2_flour_on_boots", "act2_night_collectors", "act2_convoy_in_ditch"] + DOUBLE_CROSSBOW
 var paired_melee: BattleUnit
 var paired_partner: BattleUnit
 var _shown_blade_target: BattleUnit

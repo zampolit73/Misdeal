@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.70 · 2026-12-18** [Two Uniforms](qa/travel_road_v5/two_uniforms.md). Two Uniforms previews each enemy’s nearest opponent and follows live targets through the death of either enemy.
+
 **Travel 2.69 · 2026-12-18** [Snare on the Trail](qa/travel_road_v5/snare_recovery.md). Snare on the Trail now warns when the trap remains armed after the trapper falls. Twelve fights triggered it once each.
 
 **Travel 2.68 · 2026-12-18** [Sealed Granary](qa/travel_road_v5/granary_recipients.md). Sealed Granary now shows wounded allies in healing range and the crossbow target. Victory records the grain reserve. Defeat preserves an existing reserve.

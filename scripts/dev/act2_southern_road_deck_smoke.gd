@@ -376,6 +376,9 @@ func _verify_approved_arenas(host: Control) -> void:
 		if card.id == "act2_burning_hay":
 			var preview: String = host.PRINTED_PREVIEWS.for_card(card)
 			_check(preview.contains("поджигатель") and description.text.contains("поджигатель") and description.text.contains("рядом"), "Burning Hay print and reader describe the firepot")
+		if card.id == "act2_two_uniforms":
+			for copy: String in [host.PRINTED_PREVIEWS.for_card(card), description.text]:
+				_check(copy.contains("Щитоносец") and copy.contains("арбалетчик") and copy.contains("ближайшего"), "Two Uniforms names both enemies and nearest targeting")
 		if not expected.has(card.id):
 			continue
 		if card.id == "act2_guard_change":
