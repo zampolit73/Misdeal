@@ -25,12 +25,14 @@ func refine_transition(actor: BattleUnit, point: Vector2, prior: Dictionary, tar
 var duel_step := {}
 var duel_goal := {}
 
+var guard_rise := 0.0
 var knight_stride := Vector2.ZERO
 var ranger_clearance := {}
 var boot_pose := {}
 
 func _advance(living: Array[BattleUnit], dt: float) -> void:
 	for actor in living:
+		if actor == guard: offsets[actor] = Vector2(offsets.get(actor, Vector2.ZERO)) + Vector2(0, guard_rise)
 		if actor.visual_role == "knight" and knight_stride != Vector2.ZERO:
 			offsets[actor] = Vector2(offsets[actor]) - knight_stride
 		if ranger_clearance.has(actor):
@@ -78,6 +80,22 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 			stride.y -= clampf(132.0 - separation.y, 0.0, 28.0) * aligned
 		knight_stride = knight_stride.move_toward(stride, 355.0 * dt)
 		offsets[knight] = Vector2(offsets.get(knight, Vector2.ZERO)) + knight_stride
+
+	# On a steep diagonal the tip can fall short even at maximum pitch.
+	# Close the projected depth during approach and through the swing.
+	if is_instance_valid(guard) and guard.alive:
+		var rise := 0.0
+		for fighter in living:
+			if fighter.visual_role != "knight" or fighter.target != guard: continue
+			var depth := display_point(guard).y - display_point(fighter).y
+			var weight := 1.0 - smoothstep(82.0, 142.0, fighter.position.distance_to(guard.position))
+			var until := fighter.attack_cooldown
+			var since := fighter.attack_interval - until
+			var incoming := 1.0 - smoothstep(0.05, 0.26, until)
+			var hold := 1.0 - smoothstep(0.09, 0.27, since)
+			rise = clampf(depth - 41.0, 0.0, 32.0) * weight * maxf(incoming, hold)
+		guard_rise = move_toward(guard_rise, rise, 235.0 * dt)
+		offsets[guard] = Vector2(offsets.get(guard, Vector2.ZERO)) - Vector2(0, guard_rise)
 
 	# Leave the shared Knight/shield line intact. Give the bow room
 	# between melee strikes, returning before either attacker connects.
