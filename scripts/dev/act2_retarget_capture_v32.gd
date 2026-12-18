@@ -12,7 +12,7 @@ func configure_trial(b: Control, version: String) -> void:
 	recording = false
 
 func snapshot(b: Control) -> PackedByteArray:
-	if b.combat_elapsed >= 3.70: recording = true
+	if "MK" in args or "RKM" in args or b.combat_elapsed >= 3.70: recording = true
 	return super.snapshot(b)
 
 func strike(attacker: BattleUnit, victim: BattleUnit, amount: float, stage: Node2D) -> void:
@@ -49,8 +49,8 @@ func finish_capture() -> void:
 func run() -> void:
 	if "960" in args: size = Vector2i(960, 540)
 	print("VIEWPORT ", size)
-	if args.size() > 1 and args[1] == "canvas":
-		await run_canvas()
+	if "canvas" in args or "MK" in args or "RKM" in args:
+		await run_direct_pair()
 		return
 	for frame in 12: await process_frame
 	root.size = size
@@ -134,15 +134,19 @@ func run() -> void:
 	print("CAPTURE OK granary")
 	quit()
 
-func run_canvas() -> void:
+func run_direct_pair() -> void:
 	for frame in 12: await process_frame
 	assert(DisplayServer.get_name() != "headless")
 	root.size = size
-	injured = true
-	var key := "act2_sack_under_canvas"
+	injured = "canvas" in args
+	var key := "act2_sack_under_canvas" if injured else "act2_sealed_granary"
+	var party: Array = PARTIES[0]
+	if "MK" in args: party = ["mage", "knight"]
+	if "RKM" in args: party = ["ranger", "knight", "mage"]
+	print("PARTY ", party, " wounded ", injured)
 	group_counts[key] = [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]
 	RenderingServer.frame_post_draw.connect(save_frame)
-	await compare(key, PARTIES[0])
+	await compare(key, party)
 	RenderingServer.frame_post_draw.disconnect(save_frame)
 	current = null
 	history.clear()
