@@ -294,7 +294,11 @@ func _present_cut(living: Array[BattleUnit]) -> void:
 					best = n
 					swing_turn = turn
 		blade_samples = _blade_hits(relative, blade_masks[tex], swing_turn)
-		if swing_turn > 0:
-			actor.art_sprite.texture = _cut_texture(base, swing_turn)
+		# Preserve the contact beat. Follow through toward the downward
+		# resting sword before the hand retracts into the authored idle.
+		var progress := smoothstep(0.033, 0.126, actor.frame_time)
+		var turn_back := roundi(lerpf(float(swing_turn), 56.0, progress) / 4.0) * 4
+		if turn_back > 0:
+			actor.art_sprite.texture = _cut_texture(base, turn_back)
 			actor._sync_rim_visual()
 		return
