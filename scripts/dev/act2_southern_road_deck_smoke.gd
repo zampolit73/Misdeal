@@ -578,6 +578,18 @@ func _verify_approved_arenas(host: Control) -> void:
 				_check(hint.text.contains("Натиск") and hint.text.contains("арбалетчика"), "Water Gate reserve advice in both deployment views")
 				_check(hint.get_theme_font("font").get_string_size(hint.text, HORIZONTAL_ALIGNMENT_LEFT, -1, hint.get_theme_font_size("font_size")).x <= hint.size.x, "reserve advice fits its label")
 		elif card.id == "act2_convoy_in_ditch":
+			_check(b.paired_partner == b.objective_actor and b.paired_melee.visual_role == "road_cleaver", "Convoy timer tracks the carrier alone")
+			for lead in 3:
+				for i in 3:
+					b.units[i].position = Vector2(440 - 100 * ((i - lead + 3) % 3), 370)
+				b._process_role_effects(0.0)
+				var front: String = b.units[lead].display_name
+				_check(b.role_notice.visible and b.role_notice.text == "РУБАКА → " + front + "    НОСИЛЬЩИК → " + front, "Convoy updates both attackers")
+			b.combat_elapsed = 9.0
+			b._update_objective()
+			_check(b.objective_panel.text.contains("ЗЕРНО ПОТЕРЯНО") and not b.objective_recovered, "Convoy expires exactly at nine seconds")
+			b.combat_elapsed = 0.0
+			b._update_objective()
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CLEAVER, deck.SHIELD]) and b.objective_actor.visual_role == "royal_deserter_shield", "ordinary deck cleaver preserves carrier")
 		elif card.id == "act2_sealed_granary":
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD, deck.MEDIC, deck.CROSSBOW]) and b.role_notice.text.contains("ЛЕКАРЬ"), "ordinary deck shield and medic")
