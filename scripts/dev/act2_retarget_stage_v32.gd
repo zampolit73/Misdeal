@@ -91,7 +91,7 @@ func _reserve_caption(living: Array[BattleUnit], occupied: Array[Rect2]) -> Batt
 		var label := unit.name_label
 		var extent: Vector2 = battle._name_readout_extent(label)
 		var shift := _delta_at(unit)
-		var anchor := unit.global_position + shift + Vector2(-extent.x * 0.5, BattleUnit.FLOOR_CONTACT_Y + 14.0)
+		var anchor := unit.global_position + shift + Vector2(-extent.x * 0.5, BattleUnit.FLOOR_CONTACT_Y + 17.0)
 		var slot := Rect2(anchor, extent)
 		if not Rect2(8, 145, 1264, 449).encloses(slot): return null
 		for obstacle in occupied:
@@ -104,8 +104,11 @@ func _reserve_caption(living: Array[BattleUnit], occupied: Array[Rect2]) -> Batt
 
 # Draw a distance-indexed walk only over resting or walking cells.
 # A one-shot may still report attack while displaying its idle recovery.
-func _submit() -> void:
-	super._submit()
+func _labels(living: Array[BattleUnit]) -> void:
+	_present_boot_pose()
+	super._labels(living)
+
+func _present_boot_pose() -> void:
 	if DisplayServer.get_name() == "headless" or RenderingServer.frame_post_draw.is_connected(_restore_boot_pose): return
 	for unit: BattleUnit in support:
 		if not boot_pose.has(unit): continue
@@ -113,9 +116,10 @@ func _submit() -> void:
 		var frames := unit.sprite_frames
 		if frames == null or frames.get_frame_count("walk") != 6: continue
 		var original := unit.art_sprite.texture
-		for state in ["idle", "walk"]:
+		for state in ["idle", "walk", "attack"]:
 			for i in frames.get_frame_count(state):
 				if frames.get_frame_texture(state, i) != original: continue
+				if state == "attack" and (i != 0 or unit.frame_time < 0.15): continue
 				var cell := frames.get_frame_texture("walk", int(boot_pose[unit]))
 				unit.art_sprite.texture = cell
 				unit._sync_rim_visual()
