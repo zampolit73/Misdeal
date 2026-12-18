@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**V32 QA · 2026-12-18** [Blade review 3730459c](https://github.com/zampolit73/Misdeal/actions/runs/50266412614). Supersedes the RKM/MK high blade finding. Seven shield strikes checked at damage. Next inspect recovery from the pitched cell and other orders before promotion.
+
 **V32 QA · 2026-12-18** [Visual review 3fef7502](qa/arena_scale_pass/v32/README.md). Hold promotion. Next fix Knight blade vs shield, RKM frames 228 / 296 / 355 and MK 290. Whole sprite overlap was a false positive.
 
 **V32 QA · 2026-12-18** [Granary rosters 0684b15a](qa/arena_scale_pass/v32/README.md). All 15 Granary orders checked. Next visually inspect RKM and MK at native speed for stride and caption stability before rollout. Only wounded KRM had rendered F6 playback in this run.
