@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.71 · 6f29507 (2026-12-18)** Softened cheek lighting, introduced a brief questioning brow response and gave the wizard’s hood a directional velvet sheen.
+
 **Table 3D V0.70 · 3eeae30 (2026-12-18)** Softened the QA wizard’s brow tails and nasal bridge and linked forehead shading to the head turn.
 
 **Table 3D V0.69 · 710a1a9 (2026-12-18)** Feathered both moving brows, softened skin grain and balanced candle and window light on the QA wizard.
