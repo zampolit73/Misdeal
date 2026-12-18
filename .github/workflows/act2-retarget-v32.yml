@@ -11,6 +11,12 @@ permissions:
   contents: read
 jobs:
   compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {width: 960, resolution: 960x540}
+          - {width: 1280, resolution: 1280x720}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -40,10 +46,10 @@ jobs:
             sudo apt-get install -y -qq ffmpeg
           fi
           for side in 0 1; do touch "$raw/$side.rgb"; done
-          timeout 600s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$g" --path . --windowed --resolution 960x540 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/act2_retarget_capture_v32.gd -- "$raw" 960 2>&1 | tee "$d/capture.log"
+          timeout 600s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$g" --path . --windowed --resolution ${{ matrix.resolution }} --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/act2_retarget_capture_v32.gd -- "$raw" ${{ matrix.width }} 2>&1 | tee "$d/capture.log"
           grep -q "CAPTURE OK" "$d/capture.log"
           for side in 0 1; do
-            ffmpeg -loglevel error -f rawvideo -pix_fmt rgb24 -s 960x540 -r 60 -i "$raw/$side.rgb" -c:v libx264rgb -crf 0 -preset fast "$d/$side.mkv"
+            ffmpeg -loglevel error -f rawvideo -pix_fmt rgb24 -s ${{ matrix.resolution }} -r 60 -i "$raw/$side.rgb" -c:v libx264rgb -crf 0 -preset fast "$d/$side.mkv"
           done
           (cd "$d" && sha256sum *.mkv > frames.sha256)
           ! grep -Eq 'SCRIPT ERROR|Assertion failed|ERROR:' "$d/capture.log" || exit 1
@@ -56,6 +62,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: act2-retarget-v32
+          name: act2-retarget-v32-${{ matrix.width }}
           path: ${{ runner.temp }}/act2-v32/
           retention-days: 7
