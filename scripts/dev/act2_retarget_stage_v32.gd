@@ -130,3 +130,26 @@ func _restore_boot_pose(unit: BattleUnit, original: Texture2D, cell: Texture2D) 
 	if is_instance_valid(unit) and unit.art_sprite.texture == cell:
 		unit.art_sprite.texture = original
 		unit._sync_rim_visual()
+
+# Living actors already reserve their ink. Preserve the same exclusion
+# for the Mage as the last pose rolls out below the shield.
+func _place_caption(actor: BattleUnit, anchor: Vector2, extent: Vector2, occupied: Array[Rect2]) -> Rect2:
+	if actor != guard: return super._place_caption(actor, anchor, extent, occupied)
+	for mage: BattleUnit in support:
+		if not is_instance_valid(mage) or mage.visual_role != "mage" or mage.alive: continue
+		var art := mage.art_sprite
+		if not art.is_visible_in_tree() or art.texture == null or mage.modulate.a <= 0.17: continue
+		var body: Rect2 = battle._mill_painted(art.texture)
+		if art.flip_h: body.position.x = art.texture.get_width() - body.end.x
+		body.position += art.get_rect().position
+		body = art.global_transform * body
+		body.position += _delta_at(mage)
+		if not body.grow(48.0).intersects(Rect2(anchor, extent)): continue
+		var blocked := occupied.duplicate()
+		blocked.append(body.grow(4.0))
+		# Keep a stable side even as the width of the death frames changes.
+		var beside := anchor
+		beside.x = maxf(body.end.x + 9.0, anchor.x + extent.x * 0.5 + 55.0)
+		beside.y -= 28.0
+		return battle._readout_rect(beside, extent, blocked, false)
+	return super._place_caption(actor, anchor, extent, occupied)
