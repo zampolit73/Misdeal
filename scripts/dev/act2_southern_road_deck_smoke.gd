@@ -382,6 +382,10 @@ func _verify_approved_arenas(host: Control) -> void:
 		if card.id == "act2_watchtower_whistle":
 			for copy: String in [host.PRINTED_PREVIEWS.for_card(card), description.text]:
 				_check(copy.to_lower().contains("дозорный") and copy.to_lower().contains("щитоносец") and copy.contains("8 секунд"), "Watchtower shows both guards and deadline")
+		if card.id == "act2_false_receipt":
+			var brief: String = host.PRINTED_PREVIEWS.for_card(card)
+			_check(brief.contains("9 с") and brief.contains("выиграйте бой"), "Receipt separates deadline from victory")
+			_check(description.text.contains("кольце") and description.text.contains("выиграйте бой"), "Receipt identifies the marked leader and win condition")
 		if not expected.has(card.id):
 			continue
 		if card.id == "act2_guard_change":
