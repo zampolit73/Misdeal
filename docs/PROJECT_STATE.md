@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.71 · 2026-12-18** [Watchtower Whistle](qa/travel_road_v5/watchtower_signal.md). Watchtower Whistle shows the shield bearer’s target alongside the countdown and reports whether the scout signalled.
+
 **Travel 2.70 · 2026-12-18** [Two Uniforms](qa/travel_road_v5/two_uniforms.md). Two Uniforms previews each enemy’s nearest opponent and follows live targets through the death of either enemy.
 
 **Travel 2.69 · 2026-12-18** [Snare on the Trail](qa/travel_road_v5/snare_recovery.md). Snare on the Trail now warns when the trap remains armed after the trapper falls. Twelve fights triggered it once each.

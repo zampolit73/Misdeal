@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.71 · 2026-12-18** [Watchtower Whistle](qa/travel_road_v5/watchtower_signal.md). Next inspect False Receipt. Check the marked leader, nine-second cutoff and toll book on the native Red Sails battle path.
+
 **Travel 2.70 · 2026-12-18** [Two Uniforms](qa/travel_road_v5/two_uniforms.md). Next inspect Watchtower Whistle. Check the scout deadline, the surviving shield and quiet_road on both sides of eight seconds.
 
 **Travel 2.69 · 2026-12-18** [Snare on the Trail](qa/travel_road_v5/snare_recovery.md). Next inspect Two Uniforms. Follow the native encounter path and compare card advice with actual shield and crossbow targeting.
