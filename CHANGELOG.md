@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.63 · 2026-12-18** [Flour on Boots](docs/qa/travel_road_v5/flour_lanes.md). Flour on Boots shows which hero each guard targets. Solo heroes receive separate advice.
+
 **Travel 2.62 · 2026-12-17** [Mill Channel](docs/qa/travel_road_v5/mill_channel_targets.md). Mill Channel names both guards, shows their targets and warns that the crossbowman can shoot at close range when cornered.
 
 **Travel 2.61 · 2026-12-17** [Sack under Canvas](docs/qa/travel_road_v5/sack_targets.md). Sack under Canvas now identifies the ambushers, explains the cleaver's single-target attack and tracks both enemies' targets.

@@ -69,6 +69,9 @@ func _ready() -> void:
 					for fact in option.get("requires", []):
 						route.facts[fact] = true
 					break
+			if data.id == "act2_river_healer" and choice == "treat":
+				# The isolated treatment film needs an injured party member.
+				state.change_hero_hp(state.party_roles[0], -1)
 			for option: Dictionary in route.options(state):
 				if option.id == choice:
 					state.gold = maxi(state.gold, -int(option.get("gold", 0)))

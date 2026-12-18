@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.63 · 2026-12-18** [Flour on Boots](qa/travel_road_v5/flour_lanes.md). Flour on Boots now names the guards on both lanes and previews their targets. Isolated healer film setup and table teardown have also been corrected.
+
 **Travel 2.62 · 2026-12-17** [Mill Channel](qa/travel_road_v5/mill_channel_targets.md). Mill Channel previews both enemies. The crossbowman's first shot matched the displayed target in nine fights. Retreat stopped within one step of the platform edge.
 
 **Travel 2.61 · 2026-12-17** [Sack under Canvas](qa/travel_road_v5/sack_targets.md). Sack under Canvas previews the cleaver and shield bearer. All seven observed cleaver hits in nine initial fights affected the displayed target only.

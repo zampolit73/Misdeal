@@ -73,7 +73,7 @@ var snared_factor := 1.0
 var snare_left := 0.0
 var banner_actor: BattleUnit
 var medic_actor: BattleUnit
-const PAIRED_ENCOUNTERS := ["act2_false_pass", "act2_broken_signpost", "act2_sack_under_canvas", "act2_mill_channel"]
+const PAIRED_ENCOUNTERS := ["act2_false_pass", "act2_broken_signpost", "act2_sack_under_canvas", "act2_mill_channel", "act2_flour_on_boots"]
 var paired_melee: BattleUnit
 var paired_partner: BattleUnit
 var _shown_blade_target: BattleUnit
@@ -311,14 +311,19 @@ func _setup_role_notice() -> void:
 	elif road_card.id in PAIRED_ENCOUNTERS:
 		var has_knight := false
 		var has_ranged := false
+		var fighters := 0
 		for actor: BattleUnit in units:
 			if actor.team == 0:
+				fighters += 1
 				has_knight = has_knight or actor.visual_role == "knight"
 				has_ranged = has_ranged or actor.visual_role in ["ranger", "mage"]
 			elif actor.visual_role == "road_deserter_crossbow" or (actor.visual_role == "royal_deserter_shield" and CLEAVER in paths):
 				paired_partner = actor
 			else:
 				paired_melee = actor
+		if road_card.id == "act2_flour_on_boots" and fighters == 1:
+			encounter.planning_hint = "Оба противника целятся в вашего бойца."
+			encounter.planning_hint_detail = "Арбалетчик держит дальний проход, щитоносец — ближний."
 		if road_card.id == "act2_false_pass" and has_knight and has_ranged:
 			encounter.planning_hint = "Выдвиньте Рыцаря навстречу головорезу."
 			encounter.planning_hint_detail = "Когда Рыцарь подойдёт вплотную, головорез переключится на него."

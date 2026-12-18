@@ -355,6 +355,9 @@ func _verify_approved_arenas(host: Control) -> void:
 		await process_frame
 		var description: Label = host.screen.get_node("ActiveCard/BattleDescription")
 		_check(description.size.x <= 466 and description.size.y <= 139 and description.get_line_count() * description.get_line_height() <= 139, "battle description fits left column " + card.id)
+		if card.id == "act2_flour_on_boots":
+			for copy: String in [host.PRINTED_PREVIEWS.for_card(card), description.text]:
+				_check(copy.to_lower().contains("арбалетчик") and copy.to_lower().contains("щитоносец"), "Flour names both guards")
 		if card.id == "act2_mill_channel":
 			for copy: String in [host.PRINTED_PREVIEWS.for_card(card), description.text]:
 				_check(copy.to_lower().contains("арбалетчик") and copy.to_lower().contains("щитоносец"), "Mill names both guards")
@@ -418,6 +421,17 @@ func _verify_approved_arenas(host: Control) -> void:
 			_check(editor.get_item_text(3) == "Поддержка", "support priority matches editor")
 			for hint: Label in [b.combat_plan_controller.ui.field_hint, b.combat_plan_controller.ui.board_hint]:
 				_check(hint.text.contains("«Поддержка»") and hint.get_theme_font("font").get_string_size(hint.text, HORIZONTAL_ALIGNMENT_LEFT, -1, hint.get_theme_font_size("font_size")).x <= hint.size.x, "Knocks advice fits deployment views")
+		elif card.id == "act2_flour_on_boots":
+			_check(b.paired_partner.position.y < b.paired_melee.position.y and b.encounter.enemy_unit_paths == PackedStringArray([deck.CROSSBOW, deck.SHIELD]), "Flour guards match far and near lanes")
+			b.units[2].position = Vector2(220, 375)
+			for far_index in 2:
+				b.units[far_index].position = Vector2(440, 335)
+				b.units[1 - far_index].position = Vector2(440, 415)
+				b._process_role_effects(0.0)
+				_check(b.role_notice.visible and b.role_notice.text == "ЩИТОНОСЕЦ → " + b.units[1 - far_index].display_name + "    АРБАЛЕТЧИК → " + b.units[far_index].display_name, "Flour splits aim and follows lane swap")
+			b.units[0].position.x = 275
+			b._process_role_effects(0.0)
+			_check(b.role_notice.text == "ЩИТОНОСЕЦ → " + b.units[1].display_name + "    АРБАЛЕТЧИК → " + b.units[1].display_name, "Flour concentrated aim")
 		elif card.id == "act2_mill_channel":
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD, deck.CROSSBOW]), "Mill preserves shield and crossbow")
 			for lead in 3:
