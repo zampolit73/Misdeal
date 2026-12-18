@@ -549,6 +549,18 @@ func _verify_approved_arenas(host: Control) -> void:
 				_check(hint.text == b.encounter.planning_hint and hint.text.contains("ближайшего"), "Signpost opening advice in both views")
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CROSSBOW, deck.SPEARMAN]) and b.role_notice.text.contains("КОПЕЙЩИК"), "ordinary deck crossbow and spear")
 		elif card.id == "act2_night_collectors":
+			_check(b.paired_partner == b.objective_actor and b.paired_melee.visual_role == "road_cutthroat", "Collectors keep the timed carrier distinct from the hunter")
+			b.units[0].position = Vector2(440, 370)
+			for near_index in [1, 2]:
+				b.units[near_index].position = Vector2(340, 370)
+				b.units[3 - near_index].position = Vector2(220, 370)
+				b._process_role_effects(0.0)
+				_check(b.role_notice.visible and b.role_notice.text == "ГОЛОВОРЕЗ → %s    СБОРЩИК → %s" % [b.units[near_index].display_name, b.units[0].display_name], "Collectors preview nearest ranged hero and shield target")
+			b.combat_elapsed = 11.0
+			b._update_objective()
+			_check(b.objective_panel.text.contains("ПАЁК ПОТЕРЯН") and not b.objective_recovered, "Collectors deadline is exclusive")
+			b.combat_elapsed = 0.0
+			b._update_objective()
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CUTTHROAT, deck.SHIELD]) and b.objective_actor.visual_role == "royal_deserter_shield" and b.role_notice.text.contains("ГОЛОВОРЕЗ"), "ordinary deck cutthroat preserves runner")
 		elif card.id == "act2_water_gate":
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SPEARMAN]) and b.encounter.second_wave_unit_paths == PackedStringArray([deck.CROSSBOW]), "ordinary deck spear with unchanged reserve")

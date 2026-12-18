@@ -163,7 +163,7 @@
     "id": "act2_night_collectors",
     "art_path": "res://assets/pixel/act2_southern_road/cards/act2_night_collectors.webp",
     "title": "Сборщики по ночам",
-    "description": "Сборщик с щитом уносит деревенский паёк. Убейте его за 11 секунд, чтобы вернуть припасы.",
+    "description": "Головорез прикрывает сборщика с щитом. Чтобы вернуть паёк, убейте сборщика за 11 секунд и выиграйте бой.",
     "tier": 0,
     "number": 8,
     "fight": {

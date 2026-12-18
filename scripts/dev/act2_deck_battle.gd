@@ -74,7 +74,7 @@ var snare_left := 0.0
 var banner_actor: BattleUnit
 var medic_actor: BattleUnit
 const DOUBLE_CROSSBOW := ["act2_pine_marks", "act2_white_dust"]
-const PAIRED_ENCOUNTERS := ["act2_false_pass", "act2_broken_signpost", "act2_sack_under_canvas", "act2_mill_channel", "act2_flour_on_boots"] + DOUBLE_CROSSBOW
+const PAIRED_ENCOUNTERS := ["act2_false_pass", "act2_broken_signpost", "act2_sack_under_canvas", "act2_mill_channel", "act2_flour_on_boots", "act2_night_collectors"] + DOUBLE_CROSSBOW
 var paired_melee: BattleUnit
 var paired_partner: BattleUnit
 var _shown_blade_target: BattleUnit
@@ -327,7 +327,7 @@ func _setup_role_notice() -> void:
 					paired_partner = actor
 				else:
 					paired_melee = actor
-			elif actor.visual_role == "road_deserter_crossbow" or (actor.visual_role == "royal_deserter_shield" and CLEAVER in paths):
+			elif actor.visual_role == "road_deserter_crossbow" or (actor.visual_role == "royal_deserter_shield" and (CLEAVER in paths or CUTTHROAT in paths)):
 				paired_partner = actor
 			else:
 				paired_melee = actor
@@ -337,6 +337,10 @@ func _setup_role_notice() -> void:
 		if road_card.id == "act2_flour_on_boots" and fighters == 1:
 			encounter.planning_hint = "Оба противника целятся в вашего бойца."
 			encounter.planning_hint_detail = "Арбалетчик держит дальний проход, щитоносец — ближний."
+		if road_card.id == "act2_night_collectors":
+			encounter.planning_hint_detail = "Кольцо под сборщиком показывает время до потери пайка. Головорез охотится за Следопытом и Магом."
+			if has_knight and has_ranged:
+				encounter.planning_hint_detail += " Рыцарь может перехватить головореза вблизи."
 		if road_card.id == "act2_false_pass" and has_knight and has_ranged:
 			encounter.planning_hint = "Выдвиньте Рыцаря навстречу головорезу."
 			encounter.planning_hint_detail = "Когда Рыцарь подойдёт вплотную, головорез переключится на него."
@@ -716,10 +720,12 @@ func _update_objective() -> void:
 	var left := maxf(0.0, float(road_card.fight.time) - combat_elapsed)
 	_update_intercept_cue(left)
 	if objective_recovered:
-		objective_panel.text = "ПЕРЕХВАТ УДАЛСЯ"
+		objective_panel.text = "СБОРЩИК ПЕРЕХВАЧЕН · выиграйте бой за паёк" if road_card.id == "act2_night_collectors" else "ПЕРЕХВАТ УДАЛСЯ"
 	elif left > 0.0:
 		var target_name := String(encounter.enemy_names[int(road_card.fight.target)])
 		objective_panel.text = "%s · ПЕРЕХВАТ %.1f сек." % [target_name.to_upper(), ceilf(left * 10.0) / 10.0]
+	elif road_card.id == "act2_night_collectors":
+		objective_panel.text = "ПАЁК ПОТЕРЯН · бой продолжается"
 	elif road_card.fight.get("quiet_wave", false):
 		objective_panel.text = "СИГНАЛ ПОДАН"
 	else:
