@@ -73,6 +73,7 @@ var snared_factor := 1.0
 var snare_left := 0.0
 var banner_actor: BattleUnit
 var medic_actor: BattleUnit
+var granary_crossbow: BattleUnit
 const DOUBLE_CROSSBOW := ["act2_pine_marks", "act2_white_dust"]
 const PAIRED_ENCOUNTERS := ["act2_false_pass", "act2_broken_signpost", "act2_sack_under_canvas", "act2_mill_channel", "act2_flour_on_boots", "act2_night_collectors", "act2_convoy_in_ditch"] + DOUBLE_CROSSBOW
 var paired_melee: BattleUnit
@@ -357,6 +358,11 @@ func _setup_role_notice() -> void:
 		role_notice.text = "ЛЕКАРЬ · лечит раненых союзников рядом"
 		if road_card.id == "act2_sealed_granary":
 			_bind_medic()
+			for actor: BattleUnit in units:
+				if actor.team == 1 and actor.visual_role == "road_deserter_crossbow":
+					granary_crossbow = actor
+					break
+			_update_granary_notice()
 	elif BANNER in paths:
 		role_notice.text = "ЗНАМЕНОСЕЦ · ускоряет атаки рядом; сначала сближение." if road_card.fight.get("garrison", false) else "ЗНАМЕНОСЕЦ · ускоряет атаки рядом; поставьте его целью."
 		for actor: BattleUnit in units:
@@ -465,8 +471,39 @@ func _update_pair_notice() -> void:
 	if role_notice.visible:
 		role_notice.text = "    ".join(lines)
 
+func _granary_wounded() -> PackedStringArray:
+	var names := PackedStringArray()
+	if not is_instance_valid(medic_actor) or not medic_actor.alive:
+		return names
+	for ally: BattleUnit in units:
+		if ally == medic_actor or ally.team != medic_actor.team or not ally.alive or ally.hp >= ally.max_hp:
+			continue
+		if medic_actor.global_position.distance_to(ally.global_position) <= medic_actor.support_heal_radius:
+			names.append(ally.display_name)
+	return names
+
+func _update_granary_notice() -> void:
+	if battle_finished:
+		return
+	var text := "ЛЕКАРЬ ПАЛ · лечение прекращено"
+	if is_instance_valid(medic_actor) and medic_actor.alive:
+		text = "ЛЕКАРЬ · лечит раненых рядом"
+		if combat_live:
+			# Current eligibility only. Units may move before the next attempt.
+			var wounded := _granary_wounded()
+			var nearby := "нет раненых рядом" if wounded.is_empty() else ", ".join(wounded)
+			text = "ЛЕКАРЬ · %s сек. · %s" % [_objective_seconds(medic_actor.support_cooldown), nearby]
+	var aimed := _paired_target(granary_crossbow)
+	if aimed != null:
+		text += "    Арбалетчик → " + aimed.display_name
+	if role_notice.text != text:
+		role_notice.text = text
+
 func _process_role_effects(delta: float) -> void:
 	if not is_instance_valid(role_notice):
+		return
+	if road_card.id == "act2_sealed_granary":
+		_update_granary_notice()
 		return
 	if road_card.id in PAIRED_ENCOUNTERS:
 		_update_pair_notice()
@@ -774,6 +811,8 @@ func _on_unit_died(dead_unit: BattleUnit) -> void:
 		role_notice.hide()
 	if is_instance_valid(medic_actor) and dead_unit == medic_actor:
 		role_notice.text = "ЛЕКАРЬ ПАЛ · лечение прекращено"
+	if road_card.id == "act2_sealed_granary":
+		_update_granary_notice()
 	if road_card.id == "act2_guard_change" and banner_intervals.has(dead_unit):
 		_restore_banner_actor(dead_unit)
 		_guard_banner_notice()

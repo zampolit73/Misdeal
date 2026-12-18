@@ -592,6 +592,27 @@ func _verify_approved_arenas(host: Control) -> void:
 			b._update_objective()
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CLEAVER, deck.SHIELD]) and b.objective_actor.visual_role == "royal_deserter_shield", "ordinary deck cleaver preserves carrier")
 		elif card.id == "act2_sealed_granary":
+			for lead in 3:
+				for i in 3:
+					b.units[i].position = Vector2(440 - 100 * ((i - lead + 3) % 3), 370)
+				b._process_role_effects(0.0)
+				_check(b.role_notice.text.ends_with("Арбалетчик → " + b.units[lead].display_name), "Granary follows nearest target")
+			var healer: BattleUnit = b.medic_actor
+			var guard: BattleUnit = b.units[3]
+			var shooter: BattleUnit = b.granary_crossbow
+			var start_pos := guard.position
+			_check(b._granary_wounded().is_empty(), "full health needs no healing")
+			guard.hp -= 20
+			shooter.hp -= 20
+			healer.hp -= 20
+			b.units[0].hp -= 20
+			guard.position = healer.position - Vector2(205, 0)
+			_check(b._granary_wounded() == PackedStringArray([guard.display_name, shooter.display_name]), "Granary names both wounded allies including range edge")
+			guard.position.x -= 1
+			_check(b._granary_wounded() == PackedStringArray([shooter.display_name]), "Granary excludes guard outside radius")
+			guard.position = start_pos
+			for actor: BattleUnit in [guard, shooter, healer, b.units[0]]:
+				actor.hp += 20
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD, deck.MEDIC, deck.CROSSBOW]) and b.role_notice.text.contains("ЛЕКАРЬ"), "ordinary deck shield and medic")
 		elif card.id == "act2_guard_change":
 			_check(b.encounter.enemy_positions[1].y < b.encounter.alternate_enemy_positions[1].y, "crossbow lane matches selector")
