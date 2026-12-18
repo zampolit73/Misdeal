@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.69 · 710a1a9 (2026-12-18)** Feathered both moving brows, softened skin grain and balanced candle and window light on the QA wizard.
+
 **Table 3D V0.68 · ee82f47 (2026-12-18)** Shaped the QA wizard’s upper eyelid fold and varied the sclera shadow and amber reflections during card inspection.
 
 **Table 3D V0.67 · 9934572 (2026-12-18)** Rounded the wizard’s outer eye sockets and softened vertical bands below both eyes in the QA table.
