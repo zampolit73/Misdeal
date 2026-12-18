@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**V32 QA · 2026-12-18** [Ranger clearance dfd1e6db](https://github.com/zampolit73/Misdeal/actions/runs/50249306771). Separate Ranger and shield between strikes after retarget in the isolated Act II preview.
+
 **V32 QA · 2026-12-18** [Granary 919741b5](https://github.com/zampolit73/Misdeal/actions/runs/50246577026). Added automatic Sealed Granary F6 paired replay capture and natural Ranger redirect check.
 
 **Act II · V32 QA only · 2026-12-18** [Paired preview](https://github.com/zampolit73/Misdeal/commit/41d81e2d5b6373c416d35699b8d354b88ab98921) Added sequential V31 and V32 wounded Mage battles and attack order feedback to the isolated arena picker.
