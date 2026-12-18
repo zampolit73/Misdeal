@@ -446,6 +446,12 @@ func _details(stage: Node) -> void:
 				if face.get_region(roi).save_webp(path,false)!=OK:
 					_fail("mouth capture")
 					return
+				# Inspect the lid margins at rest, compression and peak turn.
+				if sample in [0,5,15]:
+					var eye_path := evidence.path_join("eyes_%02d.webp" % (pick*31+sample))
+					if face.get_region(Rect2i(392,206,496,120)).save_webp(eye_path,false)!=OK:
+						_fail("eye capture")
+						return
 				# Optional close-up study. Keep extra image encoding out of
 				# the timed campaign smoke and sample the same rendered pose.
 				if OS.get_environment("MISDEAL_CHEEK_REEL") == "1":

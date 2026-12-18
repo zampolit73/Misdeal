@@ -428,7 +428,7 @@ void vertex(){
 		*smoothstep(1.598,1.684,y)*(1.0-smoothstep(1.696,1.723,y));
 	VERTEX.z-=0.014*tuck;
 	VERTEX.y-=0.006*tuck;
-	float squeeze=(0.005*side+0.006*muscle.w)*lower;
+	float squeeze=(0.0035*side+0.004*muscle.w)*lower;
 	// Bend the free ends only. Both the opaque locks and the fine
 	// filaments use the same bind coordinates and deformation.
 	// Tuck the inner moustache guides under the nose. Keep the
@@ -763,17 +763,23 @@ void fragment(){
 		// UV2 belongs to the eye itself so this aperture closes on a blink.
 		float u=(abs(x)-0.137)/0.064;
 		float v=(y-2.043-0.002*u-0.002*sign(x))/0.021;
-		float oval=u*u+v*v;
+		// Follow the curved lash line. Fade the sclera into the lid
+		// before the outer edge reaches the recessed socket.
+		float canthus=abs(u);
+		float vault=1.0-0.31*smoothstep(0.28,1.0,canthus);
+		float lid_v=(v-0.055*(1.0-u*u))/vault;
+		float oval=u*u+lid_v*lid_v;
 		// Blend to the recessed eyelid outside the corneal aperture. A
 		// discard here left a black triangular gap at each outer corner.
-		float opening=1.0-smoothstep(0.64,1.09,oval);
+		float opening=1.0-smoothstep(0.58,1.06,oval);
 		// Continue the model's actual eyelid atlas across its recessed
 		// corners, including the slack lower edge on a sideways glance.
 		float atlas_y=429.0+(2.044-y)*1398.0;
 		atlas_y=y<2.043?max(474.0,atlas_y):min(390.0,atlas_y);
 		vec2 lid_uv=vec2(0.5+x*1.26,atlas_y/1536.0);
 		vec3 eyelid=texture(sculpt,lid_uv,0.42).rgb*vec3(0.68,0.66,0.69)*veil;
-		float wet=(1.0-0.59*smoothstep(0.25,1.0,oval))*(1.0-0.48*smoothstep(-0.3,1.0,v));
+		eyelid+=vec3(0.024,0.012,0.009)*smoothstep(0.45,0.96,u)*veil;
+		float wet=(1.0-0.67*smoothstep(0.25,1.0,oval))*(1.0-0.48*smoothstep(-0.3,1.0,v));
 		ALBEDO=mix(eyelid,vec3(0.34,0.28,0.225)*wet,opening);
 		EMISSION=mix(eyelid*0.48,vec3(0.165,0.138,0.116)*wet,opening);
 		// Warm the tear duct and carry a short, filtered reflection
@@ -922,12 +928,16 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		var raised := maxf(0.0,side*head_follow)
 		# Pair the lid with the same lip corner. Blink still owns full closure.
 		var gather := mouth_pose[i]
-		var squint := 0.006*gather + 0.0025*glance_down + 0.0025*maxf(0.0,-side*head_follow) + 0.004*beat
+		var squint := 0.0035*gather + 0.0015*glance_down + 0.0012*maxf(0.0,-side*head_follow) + 0.002*beat
 		# Lid and lash move together. The sclera closes toward the lower rim.
 		_offset(lids[i],Vector3(0,-0.044*blink-squint*(1.0-blink),0.007*blink))
 		_offset(eyes[i],Vector3(0,-0.017*blink,0))
 		rig.set_bone_pose_scale(eyes[i],Vector3(1.0,1.0-0.985*blink,1.0))
-		_offset(irises[i],Vector3(0.012*glance*(1.0-0.35*return_gaze),-0.0021*glance_down+0.0009*breath,0.003-0.0015*side*glance))
+		# Keep the pupil and its two catchlights on the corneal arc.
+		var gaze_x := 0.013*glance*(1.0-0.35*return_gaze)
+		var gaze_y := -0.0036*glance_down+0.00065*breath
+		var recession := (gaze_x*gaze_x+gaze_y*gaze_y)/(2.0*0.082)
+		_offset(irises[i],Vector3(gaze_x,gaze_y,0.003-0.0015*side*glance-recession))
 		var arch := 0.012*gather-0.006*mouth_pose[1-i]+0.040*raised-0.011*attended-0.012*beat+0.005*breath*side-0.004*blink
 		_offset(brows[i],Vector3(-side*0.008*pressure,arch,0.004*raised))
 	rig.set_bone_pose_rotation(beard,Quaternion(Vector3.RIGHT,0.013*sin(time*1.9)+beat*0.047))
