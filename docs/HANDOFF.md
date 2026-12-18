@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**V32 QA · 2026-12-18** [Granary rosters 0684b15a](qa/arena_scale_pass/v32/README.md). All 15 Granary orders checked. Next visually inspect RKM and MK at native speed for stride and caption stability before rollout. Only wounded KRM had rendered F6 playback in this run.
+
 **V32 QA · 2026-12-18** [Granary captions 850e6b19](https://github.com/zampolit73/Misdeal/actions/runs/50257259805). Granary fall and footwork now verified at 960 and 1280. Next check other formations for caption crowding before promotion. No campaign rollout.
 
 **V32 QA · 2026-12-18** [Granary footwork f3c4569a](https://github.com/zampolit73/Misdeal/actions/runs/50253243896). Granary 960×540 passed. Next review the shield caption over the fallen Mage near frame 95 and check 1280 after footwork. Keep isolated.
