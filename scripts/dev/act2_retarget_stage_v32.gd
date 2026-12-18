@@ -70,6 +70,12 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 			# Close primarily along the blade axis without dropping into
 			# the caster lane below. Ease out when pursuit breaks.
 			stride = Vector2(maxf(0.0, gap.x - 39.0), clampf(gap.y - 38.0, 0.0, 10.0)) * near * diagonal
+		# A forward Mage can stand directly below the blade. Keep the
+		# Knight's boots above that hood as both close on the same guard.
+		if support.size() == 2 and is_instance_valid(support[1]) and support[1].alive and support[1].visual_role == "mage":
+			var separation := display_point(support[1]) - display_point(knight) - stride
+			var aligned := 1.0 - smoothstep(42.0, 86.0, absf(separation.x))
+			stride.y -= clampf(132.0 - separation.y, 0.0, 28.0) * aligned
 		knight_stride = knight_stride.move_toward(stride, 355.0 * dt)
 		offsets[knight] = Vector2(offsets.get(knight, Vector2.ZERO)) + knight_stride
 
