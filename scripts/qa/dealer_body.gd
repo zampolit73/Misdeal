@@ -594,20 +594,20 @@ func _brow_fibres() -> ArrayMesh:
 	for i: int in range(2):
 		var side := -1.0 if i==0 else 1.0
 		for strand: int in range(118):
-			var root := 0.036+0.172*pow((strand+rng.randf())/118.0,1.53)
+			var root := 0.037+0.171*pow((strand+rng.randf())/118.0,1.19)
 			var turn := smoothstep(0.032,0.11,root)
 			var span := rng.randf_range(0.024,0.057)*(0.63+0.37*turn)
 			var height := rng.randf_range(-0.011,0.014)
-			var bend := rng.randf_range(0.006,0.016)
+			var bend := rng.randf_range(0.001,0.005)
 			var tone := rng.randf_range(0.05,0.81)
-			var width := rng.randf_range(0.00065,0.00148)
-			var depth := rng.randf_range(0.004,0.015)
+			var width := rng.randf_range(0.00049,0.00107)
+			var depth := rng.randf_range(0.003,0.011)
 			for j: int in range(8):
 				var f := j/7.0
-				var x := root+span*f*(turn+(1.0-turn)*f)
+				var x := root+span*f*(0.62+0.38*(turn+(1.0-turn)*f))
 				var q := (x-0.043)/0.208
 				var y := 2.079+height+0.031*sin(q*2.65)-0.019*q*q+side*0.004
-				y += bend*sin(PI*f)+(0.018-0.027*turn)*(f-0.45)
+				y += bend*sin(PI*f)+(0.012-0.018*turn)*(f-0.45)
 				var z := 0.789-0.135*q*q+0.026*sin(PI*q)-0.025*q+depth+0.005*sin(PI*f)
 				var w := width*(0.16+0.84*smoothstep(0,0.25,f))*(1.0-0.94*f*f)
 				for edge: int in [-1,1]:
@@ -800,8 +800,8 @@ void fragment(){
 	float window_wrap=clamp(dot(skin_n,normalize(vec3(0.86,0.32,0.45))),0.0,1.0);
 	float temple_rim=window_wrap*window_side*(0.30+0.70*COLOR.b);
 	float amber_wrap=wrap*(1.0-window_side)*(0.32+0.68*COLOR.g);
-	scatter+=face_gate*hood*(skin*vec3(0.33,0.158,0.078)*amber_wrap*ao
-		+(skin*vec3(0.14,0.32,0.62)+vec3(0.013,0.023,0.044))*temple_rim);
+	scatter+=face_gate*hood*(skin*vec3(0.21,0.118,0.064)*amber_wrap*ao
+		+(skin*vec3(0.13,0.28,0.51)+vec3(0.013,0.023,0.044))*temple_rim);
 	diffuse*=1.0-flesh*(0.14*nose+0.064*cheek*warm);
 	vec3 silver=mix(texel,grey,0.83)*vec3(1.02,1.035,1.10);
 	// A few long grizzled streaks follow the direction of growth. Fade
