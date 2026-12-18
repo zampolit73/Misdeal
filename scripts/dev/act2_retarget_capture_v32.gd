@@ -12,7 +12,7 @@ func configure_trial(b: Control, version: String) -> void:
 	recording = false
 
 func snapshot(b: Control) -> PackedByteArray:
-	if "MK" in args or "RKM" in args or b.combat_elapsed >= 3.70: recording = true
+	if "MK" in args or "RKM" in args or "RK" in args or b.combat_elapsed >= 3.70: recording = true
 	return super.snapshot(b)
 
 var blade_frame := -100
@@ -68,7 +68,7 @@ func finish_capture() -> void:
 func run() -> void:
 	if "960" in args: size = Vector2i(960, 540)
 	print("VIEWPORT ", size)
-	if "canvas" in args or "MK" in args or "RKM" in args:
+	if "canvas" in args or "MK" in args or "RKM" in args or "RK" in args:
 		await run_direct_pair()
 		return
 	for frame in 12: await process_frame
@@ -160,6 +160,7 @@ func run_direct_pair() -> void:
 	injured = "canvas" in args
 	var key := "act2_sack_under_canvas" if injured else "act2_sealed_granary"
 	var party: Array = PARTIES[0]
+	if "RK" in args: party = ["ranger", "knight"]
 	if "MK" in args: party = ["mage", "knight"]
 	if "RKM" in args: party = ["ranger", "knight", "mage"]
 	print("PARTY ", party, " wounded ", injured)
