@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.64 · 2026-12-18** [Pine Marks](qa/travel_road_v5/pine_marks.md). Next inspect White Dust. Check opening aim for the two crossbowmen behind the shield bearer, focus fire, and cleanup as each shooter falls.
+
 **Travel 2.63 · 2026-12-18** [Flour on Boots](qa/travel_road_v5/flour_lanes.md). Next inspect Pine Marks. Check the two crossbowmen’s opening targets, whether both can focus on one hero and how the player can split their fire.
 
 **Travel 2.62 · 2026-12-17** [Mill Channel](qa/travel_road_v5/mill_channel_targets.md). Next inspect Flour on Boots. Compare the two lanes at the mill gates with the shield and crossbow placement, including split opening targets.
