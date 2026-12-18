@@ -9,6 +9,7 @@ const BOOK_LIMIT := 9.0
 const MARKET_SHADER := preload("res://shaders/closing_market_pilot.gdshader")
 
 var toll_leader: BattleUnit
+var toll_guard: BattleUnit
 var book_recovered := false
 var objective_caption: Label
 var book_ring: Line2D
@@ -39,9 +40,14 @@ func _ready() -> void:
 		if market_motion_preview:
 			set_market_motion(true)
 		return
+	# Both slots use the same shield resource. Bind the authored names at spawn.
 	for actor in units:
-		if actor.team == 1:
+		if actor.team != 1:
+			continue
+		if actor.display_name == encounter.enemy_names[1]:
 			toll_leader = actor
+		elif actor.display_name == encounter.enemy_names[0]:
+			toll_guard = actor
 	if is_instance_valid(toll_leader):
 		book_ring = Line2D.new()
 		book_ring.name = "BookInterceptTime"
@@ -51,15 +57,14 @@ func _ready() -> void:
 		book_ring.z_as_relative = false
 		book_ring.position = Vector2(0, BattleUnit.FLOOR_CONTACT_Y)
 		toll_leader.add_child(book_ring)
-		_update_book_ring()
 	objective_caption = Label.new()
 	objective_caption.add_theme_color_override("font_color", Color("f2d6a6"))
 	objective_caption.add_theme_color_override("font_shadow_color", Color("17100c"))
 	objective_caption.add_theme_constant_override("shadow_offset_y", 2)
-	objective_caption.text = "КНИГА ПОБОРОВ · главарь отмечен кольцом · 9 с"
 	objective_caption.position = Vector2(25, 130)
 	objective_caption.z_index = 15
 	add_child(objective_caption)
+	_refresh_book_notice()
 
 func _add_market_screen() -> void:
 	if battle_backdrop.texture == null:
@@ -125,15 +130,24 @@ func _begin_wave_intermission() -> void:
 func _process(delta: float) -> void:
 	super._process(delta)
 	_advance_market_motion(delta)
-	if not is_instance_valid(objective_caption) or not combat_started or battle_finished:
+	_refresh_book_notice()
+
+func _refresh_book_notice() -> void:
+	if not is_instance_valid(objective_caption) or battle_finished:
 		return
 	_update_book_ring()
+	var status := "КНИГА ПОБОРОВ · главарь отмечен кольцом · 9 с"
 	if book_recovered:
-		objective_caption.text = "КНИГА У ОТРЯДА · завершите бой"
+		status = "ГЛАВАРЬ ПАЛ · победите, чтобы забрать книгу"
 	elif combat_elapsed >= BOOK_LIMIT:
-		objective_caption.text = "КНИГА УШЛА НА ПАРОМ · бой продолжается"
-	else:
-		objective_caption.text = "ПЕРЕХВАТИТЕ ГЛАВАРЯ · %s с" % _objective_seconds(BOOK_LIMIT - combat_elapsed)
+		status = "КНИГУ УВЕЗЛИ · бой продолжается"
+	elif combat_started:
+		status = "ПЕРЕХВАТИТЕ ГЛАВАРЯ · %s с" % _objective_seconds(BOOK_LIMIT - combat_elapsed)
+	if is_instance_valid(toll_guard) and toll_guard.alive:
+		var aimed := toll_guard.target if combat_started else toll_guard._find_preferred_enemy()
+		if is_instance_valid(aimed) and aimed.alive:
+			status += "    Щитоносец → " + aimed.display_name
+	objective_caption.text = status
 
 func _update_book_ring() -> void:
 	if not is_instance_valid(book_ring):

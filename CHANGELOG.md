@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.72 · 2026-12-18** [False Receipt](docs/qa/travel_road_v5/receipt_book.md). False Receipt shows the guard target and explains that collecting the toll book requires victory after intercepting the leader.
+
 **Travel 2.71 · 2026-12-18** [Watchtower Whistle](docs/qa/travel_road_v5/watchtower_signal.md). Watchtower Whistle shows the shield bearer’s target alongside the countdown and reports whether the scout signalled.
 
 **Travel 2.70 · 2026-12-18** [Two Uniforms](docs/qa/travel_road_v5/two_uniforms.md). Two Uniforms shows who the shield bearer and crossbowman are targeting during deployment and combat.
