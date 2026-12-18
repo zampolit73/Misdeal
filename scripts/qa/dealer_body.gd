@@ -533,8 +533,8 @@ void vertex(){
 	VERTEX.y+=hair_weight*sweep*(0.012*grin-0.003*mouth.z);
 	float free_end=hair_weight*(1.0-smoothstep(1.15,1.71,y));
 	float group=sin(26.0*x+3.4*y);
-	VERTEX.x+=free_end*(follow_through.x*(0.86+0.14*group)+0.003*group);
-	VERTEX.z+=free_end*(follow_through.y+0.004*group);
+	VERTEX.x+=free_end*(follow_through.x*(0.86+0.14*group)+0.009*group+0.005*sin(13.0*y-19.0*x));
+	VERTEX.z+=free_end*(follow_through.y+0.008*group);
 	VERTEX.y+=front*(lift+squeeze-0.008*crease-0.009*jaw*muscle.z);
 	VERTEX.x+=front*smoothstep(0.0,0.036,ax)*sign(x)*(side*(0.010*corner+0.006*nose)-0.005*crease);
 	VERTEX.z+=front*(side*(0.013*cheek+0.004*nose)+0.005*crease+0.52*squeeze);
@@ -769,7 +769,7 @@ void fragment(){
 	float footprint=2.0*abs(VERTEX.z)/(VIEWPORT_SIZE.y*abs(PROJECTION_MATRIX[1][1]));
 	float far_field=smoothstep(0.0031,0.0077,footprint);
 	vec3 jaw=normalize(vec3(x*2.65,-0.16,1.0));
-	n=normalize(mix(n,jaw,locks*(0.56+0.22*far_field)));
+	n=normalize(mix(n,jaw,locks*(0.69+0.16*far_field)));
 	NORMAL=normalize(mat3(VIEW_MATRIX)*n);
 	float key=clamp(0.21+0.79*dot(n,normalize(vec3(-0.76,0.51,0.81))),0.0,1.0);
 	float sky=max(0.0,dot(n,normalize(vec3(0.88,0.51,-0.21))));
@@ -792,7 +792,7 @@ void fragment(){
 		// Retain dark channels between locks while rolling off single
 		// bright hairs. Mip levels cover the painted texture, not the silhouette.
 		vec3 clump=texture(sculpt,mapped,1.82+0.55*far_field).rgb;
-		texel=mix(texel,clump,0.48+0.20*far_field);
+		texel=mix(texel,clump,0.64+0.14*far_field);
 		texel=texel*1.11/(vec3(1.0)+0.55*texel);
 	}
 	float rim_side=smoothstep(0.050,0.085,abs(x))*(1.0-smoothstep(0.216,0.248,abs(x)));
@@ -914,9 +914,11 @@ void fragment(){
 	float waves=sin(76.0*root+0.83*sin(43.0*root+2.1*y));
 	float cleft=feature(vec2((x+0.012*sin(17.0*y))*30.0,(y-1.596)*8.0));
 	float lip_shadow=feature(vec2(x*9.2,(y-1.705)*22.0));
-	float band=feature(vec2((y-1.46-0.13*waves-0.21*x)*5.8,x*2.8));
-	depth*=1.0+coarse*(0.098*waves-0.25*cleft-0.32*lip_shadow);
+	float band=feature(vec2((y-1.46-0.064*waves-0.21*x)*4.6,x*2.8));
+	depth*=1.0+coarse*(0.062*waves-0.25*cleft-0.32*lip_shadow);
 	silver+=coarse*(vec3(0.034,0.037,0.045)+band*vec3(0.046,0.045,0.043));
+	// Compress the brightest ridges while retaining dark separations.
+	silver=mix(silver,silver*1.18/(vec3(1.0)+1.12*silver),coarse);
 	vec3 hair=silver*depth*(0.44+0.37*warm+0.19*bounce);
 	vec3 glint=silver*depth*(vec3(0.35,0.28,0.24)*warm+vec3(0.215,0.212,0.22)
 		+vec3(0.18,0.26,0.39)*cool+vec3(0.10,0.073,0.055)*bounce);
@@ -1055,6 +1057,8 @@ void fragment(){
 	float taper=(0.23+0.77*min(1.0,UV.y*6.0))*(1.0-0.97*UV.y*UV.y);
 	float coverage=clamp(0.00285*taper/max(footprint,0.0001),0.0,1.0);
 	ALPHA=coverage*(0.86-0.36*distant)*mix(0.67,1.0,brow);
+	// Give the finer hairs a soft belly and let the tips recede.
+	strand*=mix(0.70+0.21*sin(3.14159*UV.y),1.0,brow);
 	strand=mix(strand,0.33*(1.0-0.54*brow),0.39*distant);
 	float rim=0.45+0.55*abs(dot(NORMAL,VIEW));
 	ALBEDO=tint*strand*(0.39+0.14*rim);
