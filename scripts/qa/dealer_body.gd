@@ -382,6 +382,7 @@ const FACE_MOTION := """
 uniform vec4 muscle;
 uniform vec3 mouth;
 uniform float eye_shell;
+uniform float socket_skin;
 uniform float hair_weight;
 uniform vec2 follow_through;
 void vertex(){
@@ -390,6 +391,12 @@ void vertex(){
 	float ax=abs(x);
 	// Recess the temporal edge behind the lid, even at full lateral gaze.
 	VERTEX.z-=eye_shell*(0.002+0.026*smoothstep(0.170,0.209,ax));
+	// Round the temporal rim without moving the cornea, iris or lash.
+	float rim_x=(ax-0.207)*46.0;
+	float rim_y=(y-2.026-0.32*(ax-0.20))*46.0;
+	float rim_pad=socket_skin*smoothstep(0.56,0.65,VERTEX.z)*exp(-rim_x*rim_x-rim_y*rim_y);
+	VERTEX.z+=0.012*rim_pad;
+	VERTEX.y+=0.003*rim_pad;
 	float side=mix(muscle.x,muscle.y,smoothstep(-0.036,0.036,x));
 	float cheek=exp(-pow(abs((ax-0.162)*10.5),2.0)-pow(abs((y-1.94)*13.0),2.0));
 	float corner=exp(-pow(abs((ax-0.093)*13.3),2.0)-pow(abs((y-1.746)*13.7),2.0));
@@ -601,6 +608,13 @@ uniform float locks;
 uniform float flesh;
 uniform float vermilion;
 """ + FACE_MOTION + """
+// Sample a band of real skin below the painted eye. The original
+// glTF maps several rows to the same texel to avoid the painted iris.
+vec2 lower_lid_uv(float x,float y){
+	float curve=0.95*(abs(x)-0.139)*(abs(x)-0.139);
+	float row=488.0+950.0*(2.026-min(y,2.044)+curve);
+	return vec2(0.5+1.26*x,row/1536.0);
+}
 float feature(vec2 delta){
 	return exp(-dot(delta,delta));
 }
@@ -653,6 +667,15 @@ void fragment(){
 		texel=mix(texel,clump,0.48+0.20*far_field);
 		texel=texel*1.11/(vec3(1.0)+0.55*texel);
 	}
+	float rim_side=smoothstep(0.050,0.085,abs(x))*(1.0-smoothstep(0.216,0.248,abs(x)));
+	float lid_skin=rim_side*smoothstep(1.982,2.010,y)*(1.0-smoothstep(2.034,2.044,y));
+	float temple=feature(vec2((abs(x)-0.205)*37.0,(y-2.024-0.36*(abs(x)-0.20))*43.0));
+	float repair=max(lid_skin,temple);
+	vec3 lid_sample=texel;
+	if(flesh>0.5 || eye_shell>0.5){
+		lid_sample=texture(sculpt,lower_lid_uv(x,y),0.35).rgb;
+	}
+	texel=mix(texel,lid_sample,repair*flesh);
 	vec3 grey=vec3(dot(texel,vec3(0.23,0.64,0.13)));
 	// The existing face map supplies pigmentation and fine height. Let
 	// the animated compression change the shape of the wrinkle shadows.
@@ -729,6 +752,13 @@ void fragment(){
 	vec3 under=mix(pigment.rgb*veil,mix(diffuse,hair,locks),painted);
 	ALBEDO=mix(under,pigment.rgb*0.71,shine);
 	EMISSION=mix(scatter,glint,locks)*painted+pigment.rgb*shine*(0.30+0.21*shine);
+	// Continue cheek bounce over the recessed outer rim. Keep a narrow
+	// occlusion just below the lash and roll the lower lid into the bag.
+	float margin=y-2.024-2.2*(ax-0.137)*(ax-0.137);
+	float ridge_light=wrinkle(margin+0.009,0.007);
+	vec3 reflected=lid_sample*vec3(0.305,0.213,0.185)*(0.73+0.27*warm)*hood;
+	EMISSION=mix(EMISSION,reflected,0.82*flesh*temple);
+	EMISSION+=flesh*lid_skin*ridge_light*vec3(0.016,0.009,0.007);
 	SPECULAR=mix(0.105*veil*ao,0.015,locks)+0.15*shine;
 	ROUGHNESS=0.73+0.25*locks-0.37*shine-0.19*flesh*shine_zone;
 	SPECULAR+=0.106*flesh*shine_zone*veil;
@@ -777,7 +807,10 @@ void fragment(){
 		float atlas_y=429.0+(2.044-y)*1398.0;
 		atlas_y=y<2.043?max(474.0,atlas_y):min(390.0,atlas_y);
 		vec2 lid_uv=vec2(0.5+x*1.26,atlas_y/1536.0);
-		vec3 eyelid=texture(sculpt,lid_uv,0.42).rgb*vec3(0.68,0.66,0.69)*veil;
+		vec3 lid_base=texture(sculpt,lid_uv,0.42).rgb;
+		float lower_skin=1.0-smoothstep(2.034,2.044,y);
+		vec3 eyelid=mix(lid_base,lid_sample,lower_skin)*vec3(0.68,0.66,0.69)*veil;
+		eyelid*=1.0+lower_skin*(0.18*ridge_light-0.08*wrinkle(margin,0.003));
 		eyelid+=vec3(0.024,0.012,0.009)*smoothstep(0.45,0.96,u)*veil;
 		float wet=(1.0-0.67*smoothstep(0.25,1.0,oval))*(1.0-0.48*smoothstep(-0.3,1.0,v));
 		ALBEDO=mix(eyelid,vec3(0.34,0.28,0.225)*wet,opening);
@@ -875,6 +908,7 @@ void fragment(){
 		face_layers.append(mat)
 		mat.set_shader_parameter("eye_shell",1.0 if source.resource_name == "Sclera" else 0.0)
 		mat.set_shader_parameter("vermilion",1.0 if source.resource_name == "Vermilion" else 0.0)
+		mat.set_shader_parameter("socket_skin",1.0 if source.resource_name == "Weathered" else 0.0)
 		mat.set_shader_parameter("flesh",1.0 if source.resource_name == "Weathered" else 0.0)
 		mat.set_shader_parameter("painted",1.0 if source.albedo_texture != null else 0.0)
 		var hair_weight := 1.0 if source.resource_name in ["IronGrey","Charcoal","Silver"] else 0.0
