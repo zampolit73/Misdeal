@@ -1,5 +1,7 @@
 # Act II · Retarget V32 · 2026-12-17
 
+**V32 QA · 2026-12-18** [Blade review 3730459c](https://github.com/zampolit73/Misdeal/actions/runs/50266412614). Standard full-health 1280×720 60 Hz native RKM and MK. D412 Knight attack cell 3 now pivots the blade from the glove on shield strikes. Both 600+ frame pairs passed checksums. Compared V32 before 3fef7502 and after 3730459c. All seven damage frames visually checked. Sampled shared opaque sword and shield-unit pixels along the blade centerline at damage. RKM frame / extra rotation / shared samples: 228/52°/4, 296/32°/3, 355/16°/4. MK: 168/0°/14, 230/0°/10, 290/24°/8, 355/8°/3. These samples test the target sprite, not a shield-only mask. Original damage, positions, timing and target logs match except new BLADE entries. All three roster logs byte-identical to 0684b15a. The 893 melee check still measures whole-sprite overlap. Do not extrapolate the seven blade checks. Next inspect blade recovery into idle and extend weapon-specific coverage beyond these orders.
+
 ## Visual review of RKM and MK · 2026-12-18
 
 [Run 50264243726](https://github.com/zampolit73/Misdeal/actions/runs/50264243726) at 3fef7502, Linux Godot 4.7.2 GL, 1280×720 fixed 60 Hz. Standard seed, formation 0, full HP, direct paired harness. Both MK and RKM lossless pairs verified by SHA-256. All twelve V32 Knight damage frames reviewed, plus adjacent frames around the two selected strikes. Hold promotion.
