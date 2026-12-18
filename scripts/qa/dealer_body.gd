@@ -678,16 +678,16 @@ void fragment(){
 		lid_sample=texture(sculpt,lower_lid_uv(x,y),0.35).rgb;
 	}
 	texel=mix(texel,lid_sample,repair*flesh);
-	// Follow the curved upper rim with a band of forehead skin above
+	// Follow the curved upper rim with a mirrored strip of orbital skin below
 	// the painted eye. Avoid the single clamped atlas row under the brow.
 	float lid_u=(abs(x)-0.137)/0.064;
 	float lid_arc=2.044+0.017*max(0.0,1.0-lid_u*lid_u)+0.002*lid_u+0.002*sign(x);
 	float lid_dist=y-lid_arc;
 	float cap_mask=rim_side*smoothstep(2.041,2.054,y)*(1.0-smoothstep(2.068,2.095,y));
-	vec2 cap_uv=vec2(0.5+1.26*x,(380.0-915.0*lid_dist)/1536.0);
+	vec2 cap_uv=vec2(0.5+1.26*x,(485.0+680.0*clamp(lid_dist,-0.014,0.048))/1536.0);
 	vec3 cap_skin=texture(sculpt,cap_uv,0.48).rgb;
 	float cap_fold=wrinkle(lid_dist-0.013,0.004);
-	cap_skin*=0.86+0.18*wrinkle(lid_dist-0.006,0.006)-0.23*cap_fold;
+	cap_skin*=0.73+0.21*wrinkle(lid_dist-0.006,0.006)-0.23*cap_fold;
 	texel=mix(texel,cap_skin,cap_mask*flesh);
 	vec3 grey=vec3(dot(texel,vec3(0.23,0.64,0.13)));
 	// The existing face map supplies pigmentation and fine height. Let
@@ -856,9 +856,9 @@ void fragment(){
 		// Evaluate the reflections on all iris surfaces, including the
 		// old glint geometry. Let them shift against the pupil during turns.
 		vec2 lens=vec2(lens_uv.x*sign(x),lens_uv.y);
-		vec2 lamp=lens-vec2(-0.32-0.19*gaze_shift,0.24+0.09*abs(gaze_shift));
-		float radius=max(0.129,0.66*fwidth(lens.x));
-		float glint_energy=0.01664/(radius*radius);
+		vec2 lamp=lens-vec2(-0.32-0.10*gaze_shift,0.22-0.12*abs(gaze_shift));
+		float radius=max(0.15,0.58*fwidth(lens.x));
+		float glint_energy=0.0225/(radius*radius);
 		float candle=feature(lamp/vec2(radius,1.32*radius))*glint_energy;
 		float reflection=feature((lens-vec2(0.36-0.16*gaze_shift,0.24))*vec2(3.5,5.7));
 		vec3 iris_color=vec3(0.019,0.011,0.008)+vec3(0.39,0.17,0.034)*amber;
