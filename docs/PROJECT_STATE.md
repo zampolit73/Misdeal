@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**V32 QA · 2026-12-18** [Granary rosters 0684b15a](qa/arena_scale_pass/v32/README.md). 123 paired roster trials matched. V32 has 893/893 melee contacts, zero caption issues and zero friendly overlaps in the measured Granary samples. Native KRM at both sizes passed.
+
 **V32 QA · 2026-12-18** [Granary captions 850e6b19](https://github.com/zampolit73/Misdeal/actions/runs/50257259805). Shield name avoids the fallen Mage at both native sizes. V31 31/82 vs V32 0/82 per size, 25 attacks matched and 132 pairs passed.
 
 **V32 QA · 2026-12-18** [Granary footwork f3c4569a](https://github.com/zampolit73/Misdeal/actions/runs/50253243896). Granary Ranger step and reserved name passed at 960×540, 22 → 0 label jumps over 10 px on 168 samples. 132 headless pairs passed.
