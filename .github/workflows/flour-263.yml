@@ -1,0 +1,34 @@
+name: Flour 263
+on:
+  push:
+    branches: [qa/flour-263]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - run: |
+          "$GODOT" --headless --editor --import --quit > /tmp/import.log 2>&1 || { tail -50 /tmp/import.log; exit 1; }
+          grep 'SCRIPT ERROR' /tmp/import.log || true
+      - run: |
+          check() {
+            export XDG_DATA_HOME=$(mktemp -d)
+            timeout 260 "$GODOT" --headless --fixed-fps "$2" -s res://scripts/dev/$1.gd > /tmp/$1-$2.log 2>&1
+          }
+          for hz in 30 60 120; do check flour_263_probe "$hz" & done
+          for suite in act2_southern_road_deck_smoke qa_hub_routes_smoke act2_campaign_save_smoke; do check "$suite" 60 & done
+          wait
+          for file in /tmp/*-*.log; do echo "$file"; tail -30 "$file"; done
+          for hz in 30 60 120; do grep 'FLOUR COMPLETE' /tmp/flour_263_probe-$hz.log; done
+          grep '0 failures' /tmp/act2_southern_road_deck_smoke-60.log
+          grep '0 failures' /tmp/act2_campaign_save_smoke-60.log
+          grep '1650/1650' /tmp/qa_hub_routes_smoke-60.log
+          ! grep -E 'SCRIPT ERROR|^ERROR:' /tmp/*-*.log

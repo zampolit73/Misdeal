@@ -1109,7 +1109,7 @@ func _set_wizard_line(message: String) -> void:
 
 
 func _restore_wizard_line() -> void:
-	if selection_locked:
+	if selection_locked or not is_inside_tree():
 		return
 	var focused := get_viewport().gui_get_focus_owner()
 	if focused in [hold_a_button, hold_b_button] and can_open_table_modal() and _choice_save_error.is_empty():
