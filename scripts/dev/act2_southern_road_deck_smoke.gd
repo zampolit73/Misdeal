@@ -379,6 +379,9 @@ func _verify_approved_arenas(host: Control) -> void:
 		if card.id == "act2_two_uniforms":
 			for copy: String in [host.PRINTED_PREVIEWS.for_card(card), description.text]:
 				_check(copy.contains("Щитоносец") and copy.contains("арбалетчик") and copy.contains("ближайшего"), "Two Uniforms names both enemies and nearest targeting")
+		if card.id == "act2_watchtower_whistle":
+			for copy: String in [host.PRINTED_PREVIEWS.for_card(card), description.text]:
+				_check(copy.to_lower().contains("дозорный") and copy.to_lower().contains("щитоносец") and copy.contains("8 секунд"), "Watchtower shows both guards and deadline")
 		if not expected.has(card.id):
 			continue
 		if card.id == "act2_guard_change":
@@ -409,6 +412,8 @@ func _verify_approved_arenas(host: Control) -> void:
 			_check(floor.has_point(actor.position), "actor feet on accepted floor")
 		if card.id in ["act2_watchtower_whistle", "act2_signal_horn"]:
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SCOUT, deck.SHIELD]) and b.objective_actor.visual_role == "road_scout" and b.objective_actor.uses_polished_enemy_art, "normal deck spawns the exact scout atlas on the same target")
+			if card.id == "act2_watchtower_whistle":
+				_check(b.objective_panel.text.contains("до свистка") and b.objective_panel.text.contains("Щитоносец →"), "Watchtower shows shield aim alongside timer")
 		elif card.id == "act2_three_stone_knocks":
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD]) and b.encounter.second_wave_unit_paths == PackedStringArray([deck.CROSSBOW, deck.MEDIC]) and b.encounter.second_wave_hint.contains("«Поддержка»"), "normal deck reserves the medic and explains its counterplay")
 			_check(b.role_notice.visible and b.role_notice.text.contains("В РЕЗЕРВЕ"), "reserve announced before shield fight")

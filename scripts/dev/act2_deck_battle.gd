@@ -763,6 +763,20 @@ func _update_objective() -> void:
 		return
 	var left := maxf(0.0, float(road_card.fight.time) - combat_elapsed)
 	_update_intercept_cue(left)
+	if road_card.id == "act2_watchtower_whistle":
+		var status := "ДОЗОРНЫЙ · до свистка %.1f сек." % (ceilf(left * 10.0) / 10.0)
+		if objective_recovered:
+			status = "СИГНАЛ СОРВАН · выиграйте бой"
+		elif left <= 0.0:
+			status = "СИГНАЛ ПОДАН · бой продолжается"
+		for actor: BattleUnit in units:
+			if actor.team == 1 and actor.visual_role == "royal_deserter_shield":
+				var aimed := _paired_target(actor)
+				if aimed != null:
+					status += "    Щитоносец → " + aimed.display_name
+				break
+		objective_panel.text = status
+		return
 	if objective_recovered:
 		match road_card.id:
 			"act2_convoy_in_ditch":
