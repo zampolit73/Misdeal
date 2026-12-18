@@ -383,6 +383,7 @@ uniform vec4 muscle;
 uniform vec3 mouth;
 uniform float gaze_shift;
 uniform float head_turn;
+uniform vec2 appraisal;
 uniform float eye_shell;
 uniform float socket_skin;
 uniform float hair_weight;
@@ -416,6 +417,10 @@ void vertex(){
 	float tail=hair_weight*smoothstep(0.151,0.242,ax)*smoothstep(2.058,2.094,y);
 	VERTEX.z-=0.021*tail;
 	VERTEX.y-=0.010*tail;
+	// Inner brow compression and an alar lift on the side of the sneer.
+	float twitch=mix(appraisal.x,appraisal.y,smoothstep(-0.025,0.025,x));
+	VERTEX.y+=twitch*(0.008*ridge_pair+0.006*nose*front);
+	VERTEX.x+=sign(x)*twitch*front*0.004*nose;
 	float lift=side*(0.025*corner+0.014*cheek+0.009*nose);
 	// Press, pull one corner and release the lower lip. Use a single
 	// displacement field across skin, vermilion, moustache and beard.
@@ -773,8 +778,9 @@ void fragment(){
 	crease+=(wrinkle(outer+0.34*(ax-0.19),0.0023)+wrinkle(outer-0.37*(ax-0.19),0.0020))
 		*fan*(0.23+0.51*lift+0.26*muscle.w+0.53*draw_side);
 	crease+=orbital*(wrinkle(bag,0.0034)+0.61*wrinkle(bag+0.014,0.0027))*(0.35+0.45*muscle.w);
+	float reaction=mix(appraisal.x,appraisal.y,smoothstep(-0.025,0.025,x));
 	float pinch=ax-0.020-0.16*(y-2.096)-0.003*sin(73.0*y);
-	crease+=wrinkle(pinch,0.0042)*feature(vec2(x*10.0,(y-2.132)*17.0))*(0.36+0.58*muscle.z);
+	crease+=wrinkle(pinch,0.0042)*feature(vec2(x*10.0,(y-2.132)*17.0))*(0.36+0.58*muscle.z+0.41*reaction);
 	vec3 skin=mix(texel,grey,0.33)*vec3(0.93,1.018,1.106);
 	skin*=1.0+(0.28+0.72*draw_side)*(0.19*roll_plane-0.21*hollow);
 	float nasal_root=feature(vec2(x*25.0,(y-2.053)*31.0));
@@ -788,6 +794,12 @@ void fragment(){
 	vec3 base_skin=texture(sculpt,mapped,1.55).rgb;
 	float plane=flesh*(1.0-socket)*smoothstep(1.79,1.94,y)*(1.0-brow_band);
 	skin+=0.25*plane*(base_skin-texel);
+	// Diffuse the low-frequency red component across the cheek;
+	// leave the original pore relief and lip border intact.
+	float tissue=plane*cheek*0.64+flesh*nose*0.27;
+	vec3 dermis=texture(sculpt,mapped,2.75).rgb;
+	skin+=tissue*vec3(0.46,0.24,0.15)*(dermis-base_skin);
+	skin*=1.0+vec3(0.09,-0.018,-0.026)*tissue*(0.52+0.48*draw_side);
 	float grain=1.0-smoothstep(0.0021,0.0064,footprint);
 	float relief=grey.r*0.83-0.085*crease;
 	vec2 delta=vec2(-dFdx(relief),dFdy(relief));
@@ -806,7 +818,7 @@ void fragment(){
 	vec3 skin_n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
 	float wrap=clamp((dot(skin_n,incident)+0.46)/1.46,0.0,1.0);
 	float transmission=wrap*(1.0-warm)*(0.42+0.58*COLOR.r);
-	float shine_zone=clamp(nose+cheek*0.66+0.42*orbital,0.0,1.0);
+	float shine_zone=clamp(nose+cheek*0.43+0.42*orbital,0.0,1.0);
 	float edge_light=pow(max(0.0,dot(skin_n,normalize(vec3(0.94,0.31,0.23)))),3.0);
 	float gloss=pow(clamp(dot(skin_n,normalize(incident+view_n)),0.0,1.0),21.0);
 	vec3 sheen=vec3(0.079,0.061,0.044)*gloss*(0.38+shine_zone)*(0.26+0.74*COLOR.g);
@@ -821,6 +833,8 @@ void fragment(){
 	float amber_wrap=wrap*(1.0-window_side)*(0.32+0.68*COLOR.g);
 	scatter+=face_gate*hood*(skin*vec3(0.21,0.118,0.064)*amber_wrap*ao
 		+(skin*vec3(0.13,0.28,0.51)+vec3(0.013,0.023,0.044))*temple_rim);
+	float scatter_wrap=4.0*wrap*(1.0-wrap);
+	scatter+=tissue*veil*scatter_wrap*(skin*vec3(0.21,0.087,0.046)+vec3(0.012,0.004,0.002));
 	diffuse*=1.0-flesh*(0.14*nose+0.064*cheek*warm);
 	vec3 silver=mix(texel,grey,0.83)*vec3(1.02,1.035,1.10);
 	// A few long grizzled streaks follow the direction of growth. Fade
@@ -1057,7 +1071,15 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	var skew := bias if selected<0 else lerpf(bias,float(selected),pull)
 	var tension := 0.52*attended+0.48*pull
 	mouth_pose = Vector3(tension*(1.0-0.92*skew),tension*(0.08+0.92*skew),press+0.12*attended)
+	# A brief questioning lift leads the discard. Release the opposite
+	# brow later. Both are analytic so a restored frame has no history.
+	var question := smoothstep(0.03,0.16,progress)*(1.0-smoothstep(0.16,0.37,progress))
+	var settle := smoothstep(0.49,0.62,progress)*(1.0-smoothstep(0.62,0.88,progress))
+	var study := smoothstep(0.12,0.39,glance_down)*(1.0-smoothstep(0.43,0.85,glance_down))
+	var cue := Vector2(1.0-skew,skew)
+	var appraisal := (cue*(question+0.36*study)+Vector2(cue.y,cue.x)*0.38*settle)*(1.0-blink)
 	for layer in face_layers:
+		layer.set_shader_parameter("appraisal",appraisal)
 		layer.set_shader_parameter("mouth",mouth_pose)
 		layer.set_shader_parameter("gaze_shift",glance)
 		layer.set_shader_parameter("head_turn",head_follow)
@@ -1078,7 +1100,7 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		var gaze_y := -0.0036*glance_down+0.00065*breath
 		var recession := (gaze_x*gaze_x+gaze_y*gaze_y)/(2.0*0.082)
 		_offset(irises[i],Vector3(gaze_x,gaze_y,0.003-0.0015*side*glance-recession))
-		var arch := 0.012*gather-0.006*mouth_pose[1-i]+0.040*raised-0.011*attended-0.012*beat+0.005*breath*side-0.004*blink
+		var arch := 0.016*appraisal[i]-0.005*appraisal[1-i]+0.012*gather-0.006*mouth_pose[1-i]+0.040*raised-0.011*attended-0.012*beat+0.005*breath*side-0.004*blink
 		_offset(brows[i],Vector3(-side*0.008*pressure,arch,0.004*raised))
 	rig.set_bone_pose_rotation(beard,Quaternion(Vector3.RIGHT,0.013*sin(time*1.9)+beat*0.047))
 	for index: int in range(digits.size()):

@@ -93,7 +93,11 @@ void fragment(){
 	// Perturb normals in screen space from the projected tension field.
 	// The relief fades at grazing angles where threads cover less than a pixel.
 	float attenuation=1.0-smoothstep(0.016,0.064,length(fwidth(p)));
-	float relief=gather+0.076*thread+0.047*nap;
+	// Emboss the existing woven pattern only on the hood shell.
+	float crown=hood*(1.0-border);
+	float jacquard=OUTPUT_IS_SRGB ? smoothstep(0.039,0.163,weave.g) : smoothstep(0.003,0.023,weave.g);
+	float visible=1.0-smoothstep(0.012,0.048,length(fwidth(UV)));
+	float relief=0.085*crown*visible*jacquard+gather+0.076*thread+0.047*nap;
 	vec2 fall=clamp(vec2(-dFdx(relief),dFdy(relief)),vec2(-0.25),vec2(0.25));
 	NORMAL=normalize(NORMAL+vec3(fall,0.0)*attenuation*(1.0-border)*1.30);
 	float tuft=0.80+(0.56*(nap-0.5)+0.22*thread)*(1.0-0.66*mantle);
@@ -171,7 +175,7 @@ void fragment(){
 	vec3 velvet_light=amber*vec3(0.42,0.232,0.134)+blue*vec3(0.53,0.86,1.24);
 	// The dark jacquard is woven into the velvet. Follow its existing UVs
 	// and fade the nap to its average where a full repeat shrinks away.
-	float petal=OUTPUT_IS_SRGB ? smoothstep(0.039,0.163,weave.g) : smoothstep(0.003,0.023,weave.g);
+	float petal=jacquard;
 	float detail=1.0-smoothstep(0.018,0.055,length(fwidth(UV)));
 	float damask_lift=mix(0.45,petal,detail);
 	// Wrap the window around the turned shoulder. Baked visibility keeps
@@ -180,6 +184,14 @@ void fragment(){
 	float edge_light=window_wrap*(0.44+0.56*grazing)+0.30*moon;
 	vec3 spill=vec3(0.048,0.068,0.105)*edge_light+vec3(0.085,0.055,0.030)*lamp;
 	velvet_light+=mantle*(spill+vec3(0.040,0.035,0.034))*(0.55+1.35*damask_lift);
+	// Velvet darkens face-on. The brushed pile catches a broad, cool
+	// window reflection and a shorter warm highlight on the opposite fold.
+	float brush_dir=abs(dot(world_n,normalize(vec3(0.32,0.92,-0.22))));
+	float plush=smoothstep(0.10,0.92,1.0-facing)*(0.46+0.54*brush_dir);
+	float hood_yarn=crown*(0.78+0.22*damask_lift);
+	velvet_light*=1.0-crown*(0.24-0.16*damask_lift);
+	velvet_light+=hood_yarn*plush*(vec3(0.29,0.148,0.078)*lamp+vec3(0.104,0.177,0.31)*window_wrap);
+	ROUGHNESS-=crown*(0.09*damask_lift+0.045*plush);
 	// Thread and silk reflect along the rolled edge, with broader
 	// highlights at a distance where several stitches share a pixel.
 	float shine=pow(max(0.0,dot(r,key_dir)),9.0-4.0*footprint);
