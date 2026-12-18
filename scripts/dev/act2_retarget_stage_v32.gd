@@ -25,8 +25,12 @@ func refine_transition(actor: BattleUnit, point: Vector2, prior: Dictionary, tar
 var duel_step := {}
 var duel_goal := {}
 
+var ranger_clearance := {}
+
 func _advance(living: Array[BattleUnit], dt: float) -> void:
 	for actor in living:
+		if ranger_clearance.has(actor):
+			offsets[actor] = Vector2(offsets[actor]) - Vector2(ranger_clearance[actor])
 		if duel_step.has(actor):
 			offsets[actor] = Vector2(offsets[actor]) - Vector2(duel_step[actor])
 	super._advance(living, dt)
@@ -46,3 +50,24 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 		var step := Vector2(duel_step.get(actor, Vector2.ZERO)).move_toward(goal, 155.0 * dt)
 		duel_step[actor] = step
 		offsets[actor] = Vector2(offsets.get(actor, Vector2.ZERO)) + step
+
+	# Leave the shared Knight/shield line intact. Give the bow room
+	# between melee strikes, returning before either attacker connects.
+	for ranger in living:
+		if ranger.visual_role != "ranger": continue
+		var space := 0.0
+		var release := 1.0
+		for foe in living:
+			if foe.team == ranger.team or foe.attack_range >= 100.0 or foe.target != ranger: continue
+			var gap := display_point(foe) - display_point(ranger)
+			release = minf(release, smoothstep(0.10, 0.41, foe.attack_cooldown))
+			if foe.visual_role != "royal_deserter_shield" or float(redirect_time.get(foe, 10.0)) >= 2.4 or not recovering.has(foe): continue
+			var age := float(redirect_time[foe])
+			var weight := smoothstep(0.0, 0.30, age) * (1.0 - smoothstep(2.0, 2.4, age))
+			weight *= 1.0 - smoothstep(75.0, 108.0, absf(gap.y))
+			weight *= smoothstep(0.0, 18.0, gap.x)
+			space = maxf(space, clampf(80.0 - gap.x, 0.0, 38.0) * weight)
+		var prior := Vector2(ranger_clearance.get(ranger, Vector2.ZERO))
+		var shift := prior.move_toward(Vector2(-space * release, 0.0), 185.0 * dt)
+		ranger_clearance[ranger] = shift
+		offsets[ranger] = Vector2(offsets.get(ranger, Vector2.ZERO)) + shift
