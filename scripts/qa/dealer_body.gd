@@ -382,6 +382,7 @@ const FACE_MOTION := """
 uniform vec4 muscle;
 uniform vec3 mouth;
 uniform float gaze_shift;
+uniform float head_turn;
 uniform float eye_shell;
 uniform float socket_skin;
 uniform float hair_weight;
@@ -406,6 +407,15 @@ void vertex(){
 	float jaw=exp(-pow(abs(x*6.1),2.0)-pow(abs((y-1.675)*16.0),2.0));
 	float front=smoothstep(0.42,0.65,VERTEX.z);
 	float crease=exp(-pow(abs(x*14.0),2.0)-pow(abs((y-2.112)*23.0),2.0))*muscle.z;
+	// Lift the paired brow ridges around a recessed nasal root.
+	float bridge=socket_skin*front*exp(-pow(ax*22.0,2.0)-pow(abs(y-2.056)*21.0,2.0));
+	float ridge_pair=socket_skin*front*exp(-pow(abs(ax-0.047)*29.0,2.0)-pow(abs(y-2.099)*18.0,2.0));
+	VERTEX.z+=ridge_pair*(0.009+0.008*muscle.z)-0.007*bridge;
+	VERTEX.x-=sign(x)*smoothstep(0.0,0.025,ax)*ridge_pair*0.005*muscle.z;
+	// Set the blunt outer cores back behind the tapered filaments.
+	float tail=hair_weight*smoothstep(0.151,0.242,ax)*smoothstep(2.058,2.094,y);
+	VERTEX.z-=0.021*tail;
+	VERTEX.y-=0.010*tail;
 	float lift=side*(0.025*corner+0.014*cheek+0.009*nose);
 	// Press, pull one corner and release the lower lip. Use a single
 	// displacement field across skin, vermilion, moustache and beard.
@@ -676,7 +686,10 @@ void fragment(){
 	// Rest-space coordinates stay on the face through turns. Only the
 	// occlusion is baked. Direct and grazing light follow the animated pose.
 	float center=1.0-smoothstep(0.14,0.32,abs(x));
-	float hood=1.0-0.69*smoothstep(2.091,2.275,y+abs(x)*0.20);
+	// Project the hood lip in bind space and bias its penumbra
+	// by the skull turn rather than the faster pupil movement.
+	float brim=y+0.91*x*x+0.024*x-0.13*x*head_turn;
+	float hood=1.0-0.76*smoothstep(2.086,2.258,brim);
 	float orbit=length(vec2((abs(x)-0.13)*9.2,(y-2.047)*17.0));
 	float socket=1.0-smoothstep(0.19,1.19,orbit);
 	float nose=exp(-pow(abs(x)*24.0,2.0)-pow(abs(y-1.94)*11.0,2.0));
@@ -737,8 +750,11 @@ void fragment(){
 	texel=mix(texel,cap_skin,cap_mask*flesh);
 	// Ease the printed eyebrow above the animated roots.
 	float brow_band=feature(vec2((abs(x)-0.144)*11.0,(y-2.111)*40.0));
-	float brow_skin=flesh*brow_band*(1.0-smoothstep(0.04,0.21,dot(texel,vec3(0.333))));
-	texel=mix(texel,texture(sculpt,vec2(0.5+x*1.26,0.192+0.36*(2.11-y)),0.65).rgb,0.58*brow_skin);
+	// Remove the straight painted strip beneath the moving hairs.
+	float brow_skin=flesh*smoothstep(0.039,0.087,abs(x))*(1.0-smoothstep(0.222,0.264,abs(x)))
+		*smoothstep(2.072,2.094,y)*(1.0-smoothstep(2.126,2.153,y));
+	vec3 brow_base=texture(sculpt,vec2(0.5+x*1.26,0.187+0.70*(2.111-y)),0.45).rgb;
+	texel=mix(texel,brow_base*(1.0-0.31*brow_band),0.94*brow_skin);
 	vec3 grey=vec3(dot(texel,vec3(0.23,0.64,0.13)));
 	// The existing face map supplies pigmentation and fine height. Let
 	// the animated compression change the shape of the wrinkle shadows.
@@ -761,6 +777,9 @@ void fragment(){
 	crease+=wrinkle(pinch,0.0042)*feature(vec2(x*10.0,(y-2.132)*17.0))*(0.36+0.58*muscle.z);
 	vec3 skin=mix(texel,grey,0.33)*vec3(0.93,1.018,1.106);
 	skin*=1.0+(0.28+0.72*draw_side)*(0.19*roll_plane-0.21*hollow);
+	float nasal_root=feature(vec2(x*25.0,(y-2.053)*31.0));
+	float brow_plane=feature(vec2((ax-0.045)*30.0,(y-2.098)*19.0));
+	skin*=1.0+0.14*brow_plane-0.18*nasal_root;
 	float flush=0.81*cheek+0.86*nose+0.28*nasolabial;
 	skin*=vec3(1.0+0.047*flush,1.0-0.043*flush,1.0-0.042*flush);
 	skin*=vec3(1.0)-vec3(0.12,0.21,0.22)*crease;
@@ -1041,6 +1060,7 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	for layer in face_layers:
 		layer.set_shader_parameter("mouth",mouth_pose)
 		layer.set_shader_parameter("gaze_shift",glance)
+		layer.set_shader_parameter("head_turn",head_follow)
 		layer.set_shader_parameter("muscle",expression)
 		layer.set_shader_parameter("follow_through",drift)
 	for i: int in range(2):
