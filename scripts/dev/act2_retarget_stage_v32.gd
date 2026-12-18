@@ -161,6 +161,9 @@ func _place_caption(actor: BattleUnit, anchor: Vector2, extent: Vector2, occupie
 	var normal := super._place_caption(actor, anchor, extent, occupied)
 	var elapsed: float = battle.combat_elapsed - last_fall_time
 	if last_fall_time >= 0.0 and elapsed < 0.32:
-		var desired := last_fall_caption.lerp(normal.position, smoothstep(0.0, 0.32, elapsed))
+		# Descend outside the shield ring before crossing under it.
+		var desired := last_fall_caption
+		desired.y = lerpf(last_fall_caption.y, normal.position.y, smoothstep(0.0, 0.12, elapsed))
+		desired.x = lerpf(last_fall_caption.x, normal.position.x, smoothstep(0.07, 0.32, elapsed))
 		return battle._readout_rect(desired, extent, occupied, false)
 	return normal
