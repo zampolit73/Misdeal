@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**V32 QA · 2026-12-18** [Granary 919741b5](https://github.com/zampolit73/Misdeal/actions/runs/50246577026). Added automatic Sealed Granary F6 paired replay capture and natural Ranger redirect check.
+
 **Act II · V32 QA only · 2026-12-18** [Paired preview](https://github.com/zampolit73/Misdeal/commit/41d81e2d5b6373c416d35699b8d354b88ab98921) Added sequential V31 and V32 wounded Mage battles and attack order feedback to the isolated arena picker.
 
 **Act II · V32 QA only · 2026-12-18** [Replay picker](https://github.com/zampolit73/Misdeal/commit/fce139a34fc733b76d0bb8701b74635a5e3ef9ff) The V32 F6 menu can launch V31 and V32 with a 1 HP Mage in the trio. Normal party choices and campaign unchanged.
