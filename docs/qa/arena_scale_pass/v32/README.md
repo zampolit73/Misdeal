@@ -1,5 +1,7 @@
 # Act II · Retarget V32 · 2026-12-17
 
+**V32 QA · 2026-12-18** [Granary 919741b5](https://github.com/zampolit73/Misdeal/actions/runs/50246577026). Linux Godot 4.7.2 1280×720 60 Hz. Both 600-frame clips passed SHA-256. Shield switched Mage to Ranger at 2.917s (frame 72). Knight at 2.383s belongs to forced test only, first run 26ac7d95 stopped on incorrect expectation. All 25 attack slots and roles match. Both end at 11.117s. RGB identical for frames 0–563, differences only at 564–599 around victory. No movement improvement here. Inspect frames 100–185 for shield/sword overlap with Ranger. Capture now drives paired F6 by default. Append canvas after output directory for original fixture.
+
 ## Rendered review · 2026-12-18
 
 [Push run 50125768787](https://github.com/zampolit73/Misdeal/actions/runs/50125768787) at 3444ef90, Godot 4.7.2 Linux GL compatibility, 1280×720, fixed 60 Hz. Both lossless files passed frames.sha256. Capture harness, wounded trio on Sack under Canvas. Both clips contain 129 frames (zero-based). Shield switches Mage → Knight at 4.517 s. Knight lands the last hit at 5.267 s in both trials. On frame 92 V31 already shows Victory. V32 shows blade contact, −7 and the shield collapsing without floating HP labels. Victory first appears at frame 112, 20 frames later. Checked the title region across both clips and reviewed the hit and fall visually. No timing change to combat. check32.py passed on the same artifact's 132 pairs.
