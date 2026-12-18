@@ -16,7 +16,32 @@ func configure_trial(b: Control, version: String) -> void:
 	var path := "act2_retarget_v32" if version_index else "act2_recovery_v31"
 	b.set_script(load("res://scripts/dev/" + path + ".gd"))
 
+var pending_knight: BattleUnit
+var pending_guard: BattleUnit
+var verified_cuts := 0
+var missed_cuts := 0
+
+# Damage is signalled before presentation. Read the final texture and
+# transforms at the next process_frame, before another simulation step.
+func _check_cut(stage: Node2D) -> void:
+	var turn: int = stage.swing_turn
+	var shared := 0
+	if turn >= 0 and is_instance_valid(pending_knight) and is_instance_valid(pending_guard):
+		var blade := pose(pending_knight, stage)
+		var body := pose(pending_guard, stage)
+		var basis: Transform2D = blade.inv.affine_inverse()
+		for i in range(9, 32):
+			var local := Vector2(58.5,43.5) + Vector2(30.5,11.8).rotated(deg_to_rad(float(turn))) * float(i)/31.0
+			var world := basis * local
+			if opaque(blade, world) and opaque(body, world): shared += 1
+	verified_cuts += 1
+	if shared == 0: missed_cuts += 1
+	print("EDGE ", turn, " ", shared, " ", stage.battle.combat_elapsed)
+	pending_knight = null
+	pending_guard = null
+
 func snapshot(b: Control) -> PackedByteArray:
+	if roster_review and pending_knight != null: _check_cut(b._ritual_stage)
 	if injured and not initialized:
 		for unit: BattleUnit in b.units:
 			if unit.team == 0 and unit.visual_role == "mage":
@@ -28,6 +53,9 @@ func snapshot(b: Control) -> PackedByteArray:
 func strike(attacker: BattleUnit, victim: BattleUnit, amount: float, stage: Node2D) -> void:
 	super.strike(attacker, victim, amount, stage)
 	if version_index == 1:
+		if roster_review and attacker.visual_role == "knight" and victim.visual_role == "royal_deserter_shield":
+			pending_knight = attacker
+			pending_guard = victim
 		var target_pose := pose(victim, stage)
 		assert(overlap(pose(attacker, stage), target_pose.rect, target_pose), "Missing melee contact")
 
@@ -103,6 +131,7 @@ func _review_rosters() -> void:
 	images.clear()
 	for frame in 180: await process_frame
 	OS.delay_msec(180)
+	print("EDGE_TOTAL ", verified_cuts, " MISSED ", missed_cuts)
 	print("ROSTER OK ", pairs, " pairs ", ticks, " ticks ", clipped)
 	quit()
 
