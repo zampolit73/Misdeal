@@ -15,9 +15,17 @@ func snapshot(b: Control) -> PackedByteArray:
 	if "MK" in args or "RKM" in args or b.combat_elapsed >= 3.70: recording = true
 	return super.snapshot(b)
 
+var blade_frame := -100
+var blade_actor: BattleUnit
+var blade_victim: BattleUnit
+
 func strike(attacker: BattleUnit, victim: BattleUnit, amount: float, stage: Node2D) -> void:
 	super.strike(attacker, victim, amount, stage)
 	if attacker.visual_role == "knight":
+		if victim.visual_role == "royal_deserter_shield":
+			blade_frame = frame_number
+			blade_actor = attacker
+			blade_victim = victim
 		print("BLOW ", version_index, " ", frame_number, " ", current.combat_elapsed, " ", stage.display_point(attacker), " ", stage.display_point(victim))
 
 func save_frame() -> void:
@@ -26,6 +34,17 @@ func save_frame() -> void:
 		for actor: BattleUnit in current.units:
 			if is_instance_valid(actor):
 				assert(not actor.name_label.is_visible_in_tree() and not actor.health_bar.is_visible_in_tree())
+	if version_index == 1 and frame_number == blade_frame and is_instance_valid(blade_actor) and is_instance_valid(blade_victim):
+		var stage: Node2D = current._ritual_stage
+		var turn: int = stage.swing_turn
+		var sword := pose(blade_actor, stage)
+		var victim_pose := pose(blade_victim, stage)
+		var basis: Transform2D = sword.inv.affine_inverse()
+		var samples := 0
+		for i in range(9, 32):
+			var point := basis * (Vector2(58.5,43.5) + Vector2(30.5,11.8).rotated(deg_to_rad(float(maxi(0,turn)))) * float(i)/31.0)
+			if opaque(sword, point) and opaque(victim_pose, point): samples += 1
+		print("BLADE ", frame_number, " turn ", turn, " shared ", samples)
 	var image := root.get_texture().get_image()
 	assert(image.get_size() == size)
 	image.convert(Image.FORMAT_RGB8)
