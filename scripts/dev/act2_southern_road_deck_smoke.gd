@@ -386,6 +386,10 @@ func _verify_approved_arenas(host: Control) -> void:
 			var brief: String = host.PRINTED_PREVIEWS.for_card(card)
 			_check(brief.contains("9 с") and brief.contains("выиграйте бой"), "Receipt separates deadline from victory")
 			_check(description.text.contains("кольце") and description.text.contains("выиграйте бой"), "Receipt identifies the marked leader and win condition")
+		if card.id == "act2_closing_market":
+			var market_copy: String = host.PRINTED_PREVIEWS.for_card(card)
+			_check(market_copy.contains("щитоносец и стрелок") and market_copy.contains("ещё один стрелок"), "Market previews both waves")
+			_check(description.text.contains("щитоносца и верхнего стрелка") and description.text.contains("Перестройте"), "Market explains clear and regroup")
 		if not expected.has(card.id):
 			continue
 		if card.id == "act2_guard_change":

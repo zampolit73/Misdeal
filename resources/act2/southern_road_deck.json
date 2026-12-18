@@ -727,7 +727,7 @@
     "id": "act2_closing_market",
     "art_path": "res://assets/pixel/act2_southern_road/cards/act2_closing_market.webp",
     "title": "Рынок закрывается",
-    "description": "После падения заслона тент поднимется и откроет нижний ряд.",
+    "description": "Одолейте щитоносца и верхнего стрелка. Тент поднимется. Перестройте отряд перед боем с нижним стрелком.",
     "tier": 1,
     "number": 30,
     "fight": {

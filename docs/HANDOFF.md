@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.73 · 2026-12-18** [Closing Market](qa/travel_road_v5/market_rows.md). Next inspect Gart XIII. Compare the opening pair and its targets against the reserve changes from deserters_left and the axe warning.
+
 **Travel 2.72 · 2026-12-18** [False Receipt](qa/travel_road_v5/receipt_book.md). Next inspect Closing Market. Check the opening shield, awning transition and lower row against the native Red Sails encounter.
 
 **Travel 2.71 · 2026-12-18** [Watchtower Whistle](qa/travel_road_v5/watchtower_signal.md). Next inspect False Receipt. Check the marked leader, nine-second cutoff and toll book on the native Red Sails battle path.

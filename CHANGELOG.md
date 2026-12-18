@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.73 · 2026-12-18** [Closing Market](docs/qa/travel_road_v5/market_rows.md). Closing Market now explains that both opening enemies must fall and shows targets for each row.
+
 **Travel 2.72 · 2026-12-18** [False Receipt](docs/qa/travel_road_v5/receipt_book.md). False Receipt shows the guard target and explains that collecting the toll book requires victory after intercepting the leader.
 
 **Travel 2.71 · 2026-12-18** [Watchtower Whistle](docs/qa/travel_road_v5/watchtower_signal.md). Watchtower Whistle shows the shield bearer’s target alongside the countdown and reports whether the scout signalled.
