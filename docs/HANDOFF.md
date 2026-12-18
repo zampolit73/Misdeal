@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**V32 QA · 2026-12-18** [Granary captions 850e6b19](https://github.com/zampolit73/Misdeal/actions/runs/50257259805). Granary fall and footwork now verified at 960 and 1280. Next check other formations for caption crowding before promotion. No campaign rollout.
+
 **V32 QA · 2026-12-18** [Granary footwork f3c4569a](https://github.com/zampolit73/Misdeal/actions/runs/50253243896). Granary 960×540 passed. Next review the shield caption over the fallen Mage near frame 95 and check 1280 after footwork. Keep isolated.
 
 **V32 QA · 2026-12-18** [Ranger clearance dfd1e6db](https://github.com/zampolit73/Misdeal/actions/runs/50249306771). Granary Ranger clearance validated in F6 at 1280. Next check 960 label movement and feet on frames 89–223. Await review before campaign adoption.
