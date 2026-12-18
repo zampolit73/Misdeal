@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Act II · V32 QA only · 2026-12-18** [Paired preview](https://github.com/zampolit73/Misdeal/commit/41d81e2d5b6373c416d35699b8d354b88ab98921) F6 scenes/dev/act2_retarget_v32.tscn → V31 → V32 paired option → Sack under Canvas. Let both battles finish. Return to menu after V32 for hit order. Verify shield turns from Mage to Knight around 4.52s at 60 Hz and inspect contact and finishing readouts. Archived traces rechecked, fresh native capture still pending.
+
 **Act II · V32 QA only · 2026-12-18** [Replay picker](https://github.com/zampolit73/Misdeal/commit/fce139a34fc733b76d0bb8701b74635a5e3ef9ff) F6 scenes/dev/act2_retarget_v32.tscn → Состав отряда → V31 then V32 → Sack under Canvas. Compare the shield pivot, final Knight hit and delayed modal. Verify the same target sequence against the capture harness before promotion. The picker uses the pilot party setup and live frame rate. Only menu routing, cancellation and HP assignment tested locally with doubles on Godot 4.8.
 
 **Act II · V32 QA only · 2026-12-17** [Retargeting](qa/arena_scale_pass/v32/README.md) F6 res://scenes/dev/act2_retarget_v32.tscn. Next capture the wounded Mage trio on Sack under Canvas around the shield turn and Knight hit. Keep campaign unchanged pending visual review.
