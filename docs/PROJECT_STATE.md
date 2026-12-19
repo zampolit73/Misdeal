@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.81 · 2026-12-19** [Gart pursuit and bite spacing](qa/travel_road_v5/gart_pursuit.md). Fixed lethal hit recovery and separated Jack from Gart at contact. All 48 paired traces matched.
+
 **Travel 2.80 · 2026-12-19** [Gart recovery](qa/travel_road_v5/gart_recovery.md). Smoother approach and recovery in Gart wave two. All 49 paired traces matched.
 
 **Travel 2.79 · 2026-12-19** [Gart melee contact](qa/travel_road_v5/gart_melee.md). Gart and Jack close visible melee gaps during the second wave. Three simulation traces matched.
