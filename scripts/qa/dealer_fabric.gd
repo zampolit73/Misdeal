@@ -55,7 +55,7 @@ void vertex(){
 	if(sleeve>0.5 && border<0.5){
 		vec2 panel=vec2(UV.x,1.0-UV.y)/repeat_scale;
 		pleat_height=drape(panel);
-		VERTEX+=NORMAL*(0.032*pleat_height);
+		VERTEX+=NORMAL*(0.021*pleat_height);
 	}
 }
 float grain(vec2 cell) {
@@ -217,6 +217,19 @@ void fragment(){
 	crest_thread+=0.66*(1.0-smoothstep(0.045,0.25+pixel,kite));
 	float dart=1.0-smoothstep(0.003,0.013+0.4*pixel,abs(crest_uv.x));
 	dart*=smoothstep(0.91,1.18,abs(crest_uv.y));
+	// Keep the face framing in oxblood. Below it, use midnight velvet
+	// and a restrained antique thread on the existing woven borders.
+	float coat=1.0-hood;
+	vec3 ink=vec3(0.39,0.75,1.04);
+	vec3 cloth_tint=mix(ink,vec3(0.52,0.81,1.05),shoulder);
+	vec3 thread_tint=vec3(0.44,0.75,0.87);
+	vec3 finish=mix(cloth_tint,thread_tint,border);
+	float wire=coat*(0.76*bound+0.54*gilt+0.13*cord);
+	vec3 brass=vec3(0.50,0.265,0.088);
+	ALBEDO=ALBEDO*mix(vec3(1.0),finish,coat)+wire*brass*0.42;
+	EMISSION*=mix(vec3(1.0),finish,coat);
+	EMISSION+=wire*brass*(0.39+0.57*lamp+0.22*moon+0.32*shine)*hollow;
+	EMISSION+=coat*(1.0-border)*plush*hollow*vec3(0.033,0.062,0.091)*(0.53+window_wrap);
 	float sewn=(crest_thread+0.32*dart)*hood*(1.0-border)*min(1.0,0.095/band_width);
 	EMISSION+=sewn*vec3(0.20,0.049,0.035)*(0.26+0.64*lamp+0.33*moon)*tuft*hollow;
 }

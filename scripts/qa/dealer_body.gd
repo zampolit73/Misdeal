@@ -147,7 +147,17 @@ func _hood_cut(p: Vector3) -> Vector3:
 	var curl := 0.043*sin(8.0*p.x+0.63)*lip*smoothstep(2.01,2.30,p.y)
 	return p+weight*Vector3(tilt+signf(p.x)*roll,drop+0.30*roll,0.57*roll+curl)
 
-func _fit_hood(part: MeshInstance3D) -> void:
+# Lower the double mantle over the armhole. Apply the same map to
+# the shaped edges and garnet settings before material overrides.
+func _garment_cut(p: Vector3, mantle: bool) -> Vector3:
+	if not mantle:
+		return _hood_cut(p)
+	var span := smoothstep(0.37,1.13,absf(p.x))
+	var cap := smoothstep(1.11,1.79,p.y)
+	var drop := span*cap
+	return p+Vector3(-0.046*signf(p.x)*drop,-0.166*drop,0.034*drop)
+
+func _fit_garment(part: MeshInstance3D, mantle: bool) -> void:
 	var source := part.mesh as ArrayMesh
 	if source==null or source.get_blend_shape_count()>0:
 		return
@@ -158,14 +168,14 @@ func _fit_hood(part: MeshInstance3D) -> void:
 		var normals: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
 		for i: int in range(points.size()):
 			var p := points[i]
-			if p.y<=1.52:
+			if p.y<=(1.11 if mantle else 1.52):
 				continue
-			var q := _hood_cut(p)
-			var basis := Basis(_hood_cut(p+Vector3.RIGHT*0.001)-q,
-				_hood_cut(p+Vector3.UP*0.001)-q,_hood_cut(p+Vector3.BACK*0.001)-q)
+			var q := _garment_cut(p,mantle)
+			var basis := Basis(_garment_cut(p+Vector3.RIGHT*0.001,mantle)-q,
+				_garment_cut(p+Vector3.UP*0.001,mantle)-q,_garment_cut(p+Vector3.BACK*0.001,mantle)-q)
 			basis = basis.scaled(Vector3.ONE*1000.0)
 			if basis.determinant()<0.12:
-				push_warning("Hood deformation skipped: compressed fold")
+				push_warning("Garment deformation skipped: compressed fold")
 				return
 			normals[i] = (basis.inverse().transposed()*normals[i]).normalized()
 			points[i] = q
@@ -175,7 +185,7 @@ func _fit_hood(part: MeshInstance3D) -> void:
 		shaped.surface_set_material(surface,source.surface_get_material(surface))
 		shaped.surface_set_name(surface,source.surface_get_name(surface))
 	part.mesh = shaped
-	print("DEALER_HOOD_FIT ",shaped.get_surface_count())
+	print("DEALER_MANTLE_FIT " if mantle else "DEALER_HOOD_FIT ",shaped.get_surface_count())
 
 func mount() -> bool:
 	var doc := GLTFDocument.new()
@@ -388,6 +398,8 @@ void fragment(){
 }
 """
 	for mesh: MeshInstance3D in meshes:
+		if mesh.name == &"Mantlet":
+			_fit_garment(mesh as MeshInstance3D,true)
 		if String(mesh.name).begins_with("Signets") or mesh.name == &"Mantlet":
 			for j: int in range(mesh.mesh.get_surface_count()):
 				var finish := mesh.mesh.surface_get_material(j) as StandardMaterial3D
@@ -415,7 +427,7 @@ void fragment(){
 			# The hood lining is occluded from the hall. Prevent the blue
 			# environment reflection from outlining the cheeks.
 			if mesh.name == &"Cowl":
-				_fit_hood(mesh as MeshInstance3D)
+				_fit_garment(mesh as MeshInstance3D,false)
 				for i: int in range(mesh.mesh.get_surface_count()):
 					var mat := mesh.mesh.surface_get_material(i)
 					if mat != null and mat.resource_name == "Shadow":
