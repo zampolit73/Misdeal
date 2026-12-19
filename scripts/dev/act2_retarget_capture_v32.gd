@@ -13,7 +13,13 @@ func configure_trial(b: Control, version: String) -> void:
 
 func snapshot(b: Control) -> PackedByteArray:
 	if "MKR" in args or "MKRw" in args or "MK" in args or "RKM" in args or "RK" in args or b.combat_elapsed >= 3.70: recording = true
-	return super.snapshot(b)
+	var first_wound := injured and not initialized
+	var state := super.snapshot(b)
+	if first_wound:
+		for actor: BattleUnit in b.units:
+			if actor.team == 0 and actor.visual_role == "mage":
+				actor.health_bar.set("value", actor.hp)
+	return state
 
 var blade_frame := -100
 var blade_actor: BattleUnit
@@ -22,6 +28,11 @@ var blade_victim: BattleUnit
 func strike(attacker: BattleUnit, victim: BattleUnit, amount: float, stage: Node2D) -> void:
 	super.strike(attacker, victim, amount, stage)
 	if attacker.visual_role == "royal_deserter_shield":
+		if "MKR" in args or "MKRw" in args:
+			for actor: BattleUnit in current.units:
+				if is_instance_valid(actor) and actor.visual_role == "mage":
+					print("MAGE_HP ", actor.hp, " HUD ", actor.health_bar.get("value"))
+					assert(actor.hp == 1 if injured else actor.hp > 1)
 		print("COUNTER ", version_index, " ", frame_number, " ", victim.visual_role, " ", stage.display_point(attacker), " ", stage.display_point(victim))
 	if attacker.visual_role == "knight":
 		if victim.visual_role == "royal_deserter_shield":
