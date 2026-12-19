@@ -410,8 +410,10 @@ func _details(stage: Node) -> void:
 		var bundles := dealer.rig.get_node_or_null("ChinBundles") as MeshInstance3D
 		var chin_end := 144*20
 		var whisker_end := chin_end+192*30
-		var vertex_count := whisker_end+369*18
-		if bundles == null or bundles.mesh.surface_get_array_len(0)!=vertex_count or bundles.mesh.surface_get_array_index_len(0)!=13872*3:
+		var tip_count := 20*7
+		var vertex_count := whisker_end+369*18+tip_count*12*2
+		var triangle_count := 13872+tip_count*11*2
+		if bundles == null or bundles.mesh.surface_get_array_len(0)!=vertex_count or bundles.mesh.surface_get_array_index_len(0)!=triangle_count*3:
 			_fail("chin geometry")
 			return
 		var groom := bundles.mesh.surface_get_arrays(0)
