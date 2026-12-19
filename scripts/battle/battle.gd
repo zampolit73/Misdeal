@@ -1450,8 +1450,11 @@ func _on_unit_health_critical(unit: BattleUnit) -> void:
 # Keep original positions whenever there is room, otherwise find the nearest
 # free lane and draw a short leader back to the unit's authored HP anchor.
 # No combat actor positions or targeting state are modified.
+func _caption_bounds() -> Rect2:
+	return Rect2(8.0, 145.0, 1264.0, 411.0)
+
 func _readout_rect(anchor: Vector2, extent: Vector2, occupied: Array[Rect2], prefer_up: bool) -> Rect2:
-	var area := Rect2(8.0, 145.0, 1264.0, 411.0)
+	var area := _caption_bounds()
 	anchor.x = clampf(anchor.x, area.position.x, area.end.x - extent.x)
 	anchor.y = clampf(anchor.y, area.position.y, area.end.y - extent.y)
 	var original := Rect2(anchor, extent)
@@ -1508,14 +1511,18 @@ func _joined_enemy_readout(unit: BattleUnit, occupied: Array[Rect2]) -> Rect2:
 	var bar_local := Rect2(Vector2(-bar_size.x * 0.5 - 15.0, -5.0), bar_size + Vector2(15.0, 10.0))
 	var name_local := Rect2(Vector2(-name_size.x * 0.5, -name_size.y - 2.0), name_size)
 	var block := bar_local.merge(name_local)
-	var origin := unit.global_position + unit.health_bar_anchor + Vector2(bar_size.x * 0.5, 0.0)
+	var origin := unit.global_position + _caption_shift(unit) + unit.health_bar_anchor + Vector2(bar_size.x * 0.5, 0.0)
 	var chosen := _readout_rect(origin + block.position, block.size, occupied, true)
-	var adjusted_origin := chosen.position - block.position
+	var adjusted_origin := chosen.position - block.position - _caption_shift(unit)
 	unit.place_health_readout(adjusted_origin - Vector2(bar_size.x * 0.5, 0.0))
 	label.size = name_size
 	label.global_position = adjusted_origin + name_local.position
 	return chosen
 
+
+# Canvas-only movement needs the same collision lanes as the rendered art.
+func _caption_shift(_unit: BattleUnit) -> Vector2:
+	return Vector2.ZERO
 
 func _layout_unit_captions() -> void:
 	if is_instance_valid(_ritual_stage) and _ritual_stage.layout():
@@ -1538,10 +1545,10 @@ func _layout_unit_captions() -> void:
 			occupied.append(_joined_enemy_readout(unit, occupied))
 			continue
 		# Include the team badge in collision detection, not just the bar.
-		var desired := unit.global_position + unit.health_bar_anchor - Vector2(15.0, 5.0)
+		var desired := unit.global_position + _caption_shift(unit) + unit.health_bar_anchor - Vector2(15.0, 5.0)
 		var extent := unit.health_bar.size + Vector2(15.0, 10.0)
 		var chosen := _readout_rect(desired, extent, occupied, true)
-		unit.place_health_readout(chosen.position + Vector2(15.0, 5.0))
+		unit.place_health_readout(chosen.position + Vector2(15.0, 5.0) - _caption_shift(unit))
 		occupied.append(chosen)
 	for unit in visible_units:
 		var label := unit.name_label
@@ -1550,10 +1557,10 @@ func _layout_unit_captions() -> void:
 		if _join_enemy_caption(unit) and unit.health_bar.is_visible_in_tree():
 			continue
 		var extent := _name_readout_extent(label)
-		var anchor := unit.global_position + Vector2(-extent.x * 0.5, unit.name_label_anchor_y)
+		var anchor := unit.global_position + _caption_shift(unit) + Vector2(-extent.x * 0.5, unit.name_label_anchor_y)
 		var chosen := _readout_rect(anchor, extent, occupied, false)
 		label.size = extent
-		label.global_position = chosen.position
+		label.global_position = chosen.position - _caption_shift(unit)
 		occupied.append(chosen)
 	# Last Rite is an encounter-local persistent threat cue. Use the same
 	# collision lanes as existing HP/name captions, before transient numbers.
