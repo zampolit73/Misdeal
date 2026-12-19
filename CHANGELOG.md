@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.75 · 96a0eef (2026-12-19)** Lowered the wizard’s double mantle, softened sleeve gathers and paired midnight velvet with aged gold trim.
+
 **Table 3D V0.74 · 0111127 (2026-12-19)** Staggered the lower beard silhouette and added 20 tapered tufts with individual flyaways.
 
 **Table 3D V0.73 · f7bbdb5 (2026-12-18)** Softened silver highlights in the wizard’s beard and moustache and bent the loose ends together with the fine hairs.

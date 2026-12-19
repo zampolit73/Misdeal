@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.75 · 96a0eef (2026-12-19)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) now fits shoulder cloth, bindings and pins in one bind-space pass. Cowl, face and beard appearance preserved. Costume candidate only.
+
 **Table 3D V0.74 · 0111127 (2026-12-19)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) now uses 140 extra skinned ribbons on the existing ChinBundles surface. The isolated campaign checks the expanded mesh and Beard bindings.
 
 **Table 3D V0.73 · f7bbdb5 (2026-12-18)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) filters light ridges on facial hair, fades fine tips and curves the lower beard in the shared vertex shader. Source mesh and facial rig unchanged.

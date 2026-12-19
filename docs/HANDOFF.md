@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.75 · 96a0eef (2026-12-19)** F6 scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Compare 01_offer, reel_000–119, 08_portrait and study_000–095 to V0.74. Check the cool highlight on screen-right sleeve and shoulder clearance on a physical GPU.
+
 **Table 3D V0.74 · 0111127 (2026-12-19)** F6 scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Compare 08_portrait and study_000–095 to V0.73. Assess flat interior locks below the mouth and fine edge stability on hardware. The table-distance change is subtle.
 
 **Table 3D V0.73 · f7bbdb5 (2026-12-18)** F6 scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Compare 08_portrait and study_000–095 to V0.72. Inspect the still angular outer locks and darker silver on a physical GPU before further shading changes.
