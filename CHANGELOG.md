@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.74 · 0111127 (2026-12-19)** Staggered the lower beard silhouette and added 20 tapered tufts with individual flyaways.
+
 **Table 3D V0.73 · f7bbdb5 (2026-12-18)** Softened silver highlights in the wizard’s beard and moustache and bent the loose ends together with the fine hairs.
 
 **Table 3D V0.72 · 98efbda (2026-12-18)** Lowered and offset the wizard’s hood crown, folded the cloth at the temples and tinted the inner lining dark wine.

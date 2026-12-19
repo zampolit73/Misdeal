@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.74 · 0111127 (2026-12-19)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) now uses 140 extra skinned ribbons on the existing ChinBundles surface. The isolated campaign checks the expanded mesh and Beard bindings.
+
 **Table 3D V0.73 · f7bbdb5 (2026-12-18)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) filters light ridges on facial hair, fades fine tips and curves the lower beard in the shared vertex shader. Source mesh and facial rig unchanged.
 
 **Table 3D V0.72 · 98efbda (2026-12-18)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) reshapes four hood surfaces together at mount time. V0.71 facial motion, rig and source GLB are unchanged.
