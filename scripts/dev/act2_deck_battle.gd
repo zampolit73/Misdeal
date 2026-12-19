@@ -1070,11 +1070,17 @@ func _gart_contact_shift(actor: BattleUnit, rest: Vector2) -> Vector2:
 		# victim or inherit motion from the other attacker's recovery.
 		if strike.size() == 2:
 			strike.append(_gart_reach(actor, strike[0], rest))
+			# A kill starts pursuit while the formation is relaxing. Blend
+			# from the impact point so the two velocities cannot stack.
+			if not pet and is_instance_valid(strike[0]) and not strike[0].alive:
+				strike.append(actor.position + rest + strike[2])
 		var elapsed := float(strike[1])
 		strike[1] += _gart_step
 		if strike[1] >= 0.28:
 			_gart_strikes.erase(actor)
 		var extension: Vector2 = strike[2]
+		if strike.size() == 4:
+			extension = strike[3] - actor.position - rest
 		return rest + extension * (1.0 - smoothstep(0.05, 0.28, elapsed))
 	elif is_instance_valid(victim) and victim.alive:
 		var gap := actor.position.distance_to(victim.position) - actor.attack_range - victim.body_radius
@@ -1087,11 +1093,11 @@ func _gart_reach(actor: BattleUnit, victim: BattleUnit, rest: Vector2) -> Vector
 	if not is_instance_valid(victim):
 		return Vector2.ZERO
 	var pet := actor.visual_role == "jack"
-	var reach := 54.0 if pet else 74.0
+	var reach := 57.0 if pet else 74.0
 	var side := -1.0 if victim.position.x < actor.position.x else 1.0
 	var delta := victim.position + victim.combat_art_shift - actor.position - rest
 	var dx := side * maxf(0.0, side * delta.x - reach)
-	var dy := clampf(delta.y + 28.0, -42.0, 0.0) if pet else clampf(delta.y - 27.0, -12.0, 14.0)
+	var dy := clampf(delta.y + 38.0, -42.0, 0.0) if pet else clampf(delta.y - 27.0, -12.0, 14.0)
 	return Vector2(dx, dy).limit_length(38.0 if pet else 54.0)
 
 
@@ -1100,6 +1106,7 @@ func _layout_unit_captions() -> void:
 		super._layout_unit_captions()
 		return
 	var active := combat_live and not battle_finished and is_instance_valid(gart_actor) and gart_actor.alive
+	var pet: BattleUnit
 	for actor: BattleUnit in units:
 		if not is_instance_valid(actor):
 			continue
@@ -1133,20 +1140,38 @@ func _layout_unit_captions() -> void:
 		if shift.is_zero_approx() and not _gart_offsets.has(actor):
 			continue
 		_gart_rest[actor] = shift
-		if active:
+		if active and actor.visual_role != "jack":
 			shift = _gart_contact_shift(actor, shift)
-		elif actor.visual_role == "jack":
+		elif not active and actor.visual_role == "jack":
 			# If Gart dies mid-bite, release the last rendered pose gradually.
 			shift = actor.combat_art_shift.move_toward(Vector2.ZERO, 300.0 * _gart_step)
-		_gart_offsets[actor] = shift
-		actor.combat_art_shift = shift
-		var pose := actor.transform
-		pose.origin += shift
-		RenderingServer.canvas_item_set_transform(actor.get_canvas_item(), pose)
-		RenderingServer.canvas_item_set_z_index(actor.get_canvas_item(), int(pose.origin.y))
+		if active and actor.visual_role == "jack":
+			pet = actor
+			continue
+		_project_gart_unit(actor, shift)
+	# Resolve the foreground lane against the current axe pose, even when
+	# Jack precedes Gart in the simulation order.
+	if pet != null:
+		var shift := _gart_contact_shift(pet, _gart_rest[pet])
+		if pet.target == gart_actor:
+			var boss := gart_actor.position + gart_actor.combat_art_shift
+			var gap := boss.x - pet.position.x - shift.x
+			var crowd := 1.0 - smoothstep(55.0, 76.0, gap)
+			shift.x -= maxf(0.0, 57.0 - gap)
+			shift.y += crowd * maxf(0.0, minf(462.0, boss.y + 39.0) - pet.position.y - shift.y)
+		shift = pet.combat_art_shift.move_toward(shift, 435.0 * _gart_step)
+		_project_gart_unit(pet, shift)
 	_jack_occlusion.project_offsets_only = true
 	_jack_occlusion.projected_offsets = _gart_offsets
 	super._layout_unit_captions()
+
+func _project_gart_unit(actor: BattleUnit, shift: Vector2) -> void:
+	_gart_offsets[actor] = shift
+	actor.combat_art_shift = shift
+	var pose := actor.transform
+	pose.origin += shift
+	RenderingServer.canvas_item_set_transform(actor.get_canvas_item(), pose)
+	RenderingServer.canvas_item_set_z_index(actor.get_canvas_item(), int(pose.origin.y))
 
 func _caption_shift(unit: BattleUnit) -> Vector2:
 	return _gart_offsets.get(unit, Vector2.ZERO)
