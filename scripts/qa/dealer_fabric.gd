@@ -55,7 +55,7 @@ void vertex(){
 	if(sleeve>0.5 && border<0.5){
 		vec2 panel=vec2(UV.x,1.0-UV.y)/repeat_scale;
 		pleat_height=drape(panel);
-		VERTEX+=NORMAL*(0.021*pleat_height);
+		VERTEX+=NORMAL*(0.016*pleat_height);
 	}
 }
 float grain(vec2 cell) {
@@ -117,7 +117,7 @@ void fragment(){
 	vec3 velvet=vec3(0.37,0.172,0.088)*wax+vec3(0.215,0.346,0.55)*moon;
 	float crest=max(0.0,gather);
 	float directional=0.55+0.45*abs(dot(world_n,normalize(vec3(0.55,0.81,0.34))));
-	vec3 rim=velvet*tuft*(0.36+1.27*grazing)*(0.94+0.33*crest);
+	vec3 rim=velvet*tuft*(0.29+0.66*grazing)*(0.94+0.33*crest);
 	rim+=crest*directional*(vec3(0.021,0.018,0.018)+vec3(0.063,0.036,0.018)*wax
 		+vec3(0.030,0.048,0.069)*moon);
 	// In the distance gold stitches share pixels with the red silk ground.
@@ -153,7 +153,7 @@ void fragment(){
 	satin=mix(satin,vec3(0.165,0.027,0.043)*tuft*(0.62+0.48*wax+0.21*moon),lining);
 	vec3 ground=cloth*vec3(0.66,0.79,1.02)*(1.0-0.13*hood);
 	ALBEDO=(mix(ground,satin*vec3(1.06,0.82,0.82),border)+vec3(0.084,0.026,0.020)*bound)*hollow;
-	SPECULAR=0.11+0.14*pile+0.12*gilt;
+	SPECULAR=0.065+0.065*pile+0.12*gilt;
 	METALLIC=0.15*gilt;
 	ROUGHNESS=0.94-0.13*nap-0.27*gilt;
 	float lamp=max(0.0,dot(world_n,normalize(vec3(-0.76,0.51,0.81))))*COLOR.g;
@@ -183,7 +183,7 @@ void fragment(){
 	float window_wrap=smoothstep(-0.85,0.65,dot(world_n,sky_dir))*(0.48+0.52*COLOR.b);
 	float edge_light=window_wrap*(0.44+0.56*grazing)+0.30*moon;
 	vec3 spill=vec3(0.048,0.068,0.105)*edge_light+vec3(0.085,0.055,0.030)*lamp;
-	velvet_light+=mantle*(spill+vec3(0.040,0.035,0.034))*(0.55+1.35*damask_lift);
+	velvet_light+=mantle*(spill+vec3(0.040,0.035,0.034))*(0.55+0.80*damask_lift);
 	// Velvet darkens face-on. The brushed pile catches a broad, cool
 	// window reflection and a shorter warm highlight on the opposite fold.
 	float brush_dir=abs(dot(world_n,normalize(vec3(0.32,0.92,-0.22))));
@@ -220,8 +220,8 @@ void fragment(){
 	// Keep the face framing in oxblood. Below it, use midnight velvet
 	// and a restrained antique thread on the existing woven borders.
 	float coat=1.0-hood;
-	vec3 ink=vec3(0.39,0.75,1.04);
-	vec3 cloth_tint=mix(ink,vec3(0.52,0.81,1.05),shoulder);
+	vec3 ink=vec3(0.67,0.76,0.87);
+	vec3 cloth_tint=mix(ink,vec3(0.66,0.76,0.86),shoulder);
 	vec3 thread_tint=vec3(0.44,0.75,0.87);
 	vec3 finish=mix(cloth_tint,thread_tint,border);
 	float wire=coat*(0.76*bound+0.54*gilt+0.13*cord);
@@ -229,7 +229,14 @@ void fragment(){
 	ALBEDO=ALBEDO*mix(vec3(1.0),finish,coat)+wire*brass*0.42;
 	EMISSION*=mix(vec3(1.0),finish,coat);
 	EMISSION+=wire*brass*(0.39+0.57*lamp+0.22*moon+0.32*shine)*hollow;
-	EMISSION+=coat*(1.0-border)*plush*hollow*vec3(0.033,0.062,0.091)*(0.53+window_wrap);
+	EMISSION+=coat*(1.0-border)*plush*hollow*vec3(0.031,0.040,0.054)*(0.53+window_wrap);
+	// Keep the shell and shoulders in the same dye family. Preserve
+	// the oxblood facing and let the nap soften the sleeve silhouette.
+	vec3 wool=mix(vec3(1.0),vec3(0.64,0.83,1.11),crown);
+	wool*=mix(vec3(1.0),vec3(1.0,0.91,0.73),sleeve*(1.0-border));
+	ALBEDO*=wool;
+	EMISSION*=wool;
+	EMISSION+=sleeve*(1.0-border)*vec3(0.012,0.011,0.013)*hollow*tuft;
 	float sewn=(crest_thread+0.32*dart)*hood*(1.0-border)*min(1.0,0.095/band_width);
 	EMISSION+=sewn*vec3(0.20,0.049,0.035)*(0.26+0.64*lamp+0.33*moon)*tuft*hollow;
 }

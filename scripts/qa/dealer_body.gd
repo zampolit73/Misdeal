@@ -145,7 +145,16 @@ func _hood_cut(p: Vector3) -> Vector3:
 	roll += 0.032*exp(-pow((seam-2.07)*9.0,2.0))
 	roll *= flank*smoothstep(-0.07,0.47,p.z)*(1.0-0.65*lip)
 	var curl := 0.043*sin(8.0*p.x+0.63)*lip*smoothstep(2.01,2.30,p.y)
-	return p+weight*Vector3(tilt+signf(p.x)*roll,drop+0.30*roll,0.57*roll+curl)
+	var q := p+weight*Vector3(tilt+signf(p.x)*roll,drop+0.30*roll,0.57*roll+curl)
+	# Pull the bell in behind the binding. Keep the brow opening clear.
+	var flank_fit := smoothstep(0.30,0.71,absf(q.x))*smoothstep(1.53,2.02,q.y)
+	var slack := smoothstep(2.21,2.63,q.y)*(1.0-smoothstep(0.62,1.0,q.z))
+	var bias := 0.014*sin(11.0*q.z+3.0*q.y+2.0*q.x)
+	q.x -= signf(q.x)*flank_fit*(0.105+bias)
+	q.x -= 0.053*slack
+	q.y -= 0.104*slack+0.061*flank_fit
+	q.z -= 0.087*slack+0.022*flank_fit
+	return q
 
 # Lower the double mantle over the armhole. Apply the same map to
 # the shaped edges and garnet settings before material overrides.
@@ -155,9 +164,30 @@ func _garment_cut(p: Vector3, mantle: bool) -> Vector3:
 	var span := smoothstep(0.37,1.13,absf(p.x))
 	var cap := smoothstep(1.11,1.79,p.y)
 	var drop := span*cap
-	return p+Vector3(-0.046*signf(p.x)*drop,-0.166*drop,0.034*drop)
+	var fall := smoothstep(0.60,1.23,absf(p.x))*smoothstep(0.52,1.39,p.y)
+	var lapel := smoothstep(0.18,0.68,p.z)*smoothstep(0.21,0.48,absf(p.x))
+	var line := absf(p.x)-0.29*p.y+0.052*signf(p.x)
+	var pleat := 0.036*sin(22.0*line+0.47)*lapel*(1.0-smoothstep(1.27,1.78,p.y))
+	return p+Vector3(-signf(p.x)*(0.046*drop+0.091*fall),-0.166*drop-0.174*fall,0.034*drop-0.057*fall+pleat)
 
-func _fit_garment(part: MeshInstance3D, mantle: bool) -> void:
+# A continuous field across seam duplicates keeps the woven cuff attached.
+func _sleeve_cut(p: Vector3) -> Vector3:
+	var x := absf(p.x)
+	var sign_x := signf(p.x)
+	var upper := smoothstep(0.53,1.04,x)*(1.0-smoothstep(0.96,1.54,x))
+	var arm := smoothstep(0.96,1.52,x)
+	var wrist := smoothstep(0.76,1.32,p.z)
+	var center := 1.36+0.36*clampf(p.z,0.0,1.04)
+	var gather := 0.016*sin(18.0*p.z+4.0*x+sign_x)*arm*(1.0-wrist)
+	var take_in := (x-center)*arm*(0.14+0.09*wrist)
+	var height := (p.y-0.46)*arm*(0.15+0.08*wrist)
+	var slope := upper*(0.052+0.16*smoothstep(0.78,1.54,p.y))
+	return p+Vector3(-sign_x*(take_in+0.036*upper),-height-slope+gather,-0.044*upper)
+
+func _cut_piece(p: Vector3, mantle: bool, sleeve: bool) -> Vector3:
+	return _sleeve_cut(p) if sleeve else _garment_cut(p,mantle)
+
+func _fit_garment(part: MeshInstance3D, mantle: bool, sleeve: bool = false) -> void:
 	var source := part.mesh as ArrayMesh
 	if source==null or source.get_blend_shape_count()>0:
 		return
@@ -168,11 +198,11 @@ func _fit_garment(part: MeshInstance3D, mantle: bool) -> void:
 		var normals: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
 		for i: int in range(points.size()):
 			var p := points[i]
-			if p.y<=(1.11 if mantle else 1.52):
+			if not mantle and not sleeve and p.y<=1.52:
 				continue
-			var q := _garment_cut(p,mantle)
-			var basis := Basis(_garment_cut(p+Vector3.RIGHT*0.001,mantle)-q,
-				_garment_cut(p+Vector3.UP*0.001,mantle)-q,_garment_cut(p+Vector3.BACK*0.001,mantle)-q)
+			var q := _cut_piece(p,mantle,sleeve)
+			var basis := Basis(_cut_piece(p+Vector3.RIGHT*0.001,mantle,sleeve)-q,
+				_cut_piece(p+Vector3.UP*0.001,mantle,sleeve)-q,_cut_piece(p+Vector3.BACK*0.001,mantle,sleeve)-q)
 			basis = basis.scaled(Vector3.ONE*1000.0)
 			if basis.determinant()<0.12:
 				push_warning("Garment deformation skipped: compressed fold")
@@ -185,7 +215,7 @@ func _fit_garment(part: MeshInstance3D, mantle: bool) -> void:
 		shaped.surface_set_material(surface,source.surface_get_material(surface))
 		shaped.surface_set_name(surface,source.surface_get_name(surface))
 	part.mesh = shaped
-	print("DEALER_MANTLE_FIT " if mantle else "DEALER_HOOD_FIT ",shaped.get_surface_count())
+	print("DEALER_FIT ",part.name," ",shaped.get_surface_count())
 
 # Three damped cloth guides share the head pivot, but rotate relative to
 # Chest. The scalp stays on Head and the lower return rests on the mantle.
@@ -595,6 +625,8 @@ void fragment(){
 }
 """
 	for mesh: MeshInstance3D in meshes:
+		if mesh.name in [&"SleeveL",&"SleeveR"]:
+			_fit_garment(mesh as MeshInstance3D,false,true)
 		if mesh.name == &"Mantlet":
 			_fit_garment(mesh as MeshInstance3D,true)
 		if String(mesh.name).begins_with("Signets") or mesh.name == &"Mantlet":
