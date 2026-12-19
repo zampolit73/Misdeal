@@ -1517,6 +1517,10 @@ func _joined_enemy_readout(unit: BattleUnit, occupied: Array[Rect2]) -> Rect2:
 	return chosen
 
 
+# Canvas-only movement needs the same collision lanes as the rendered art.
+func _caption_shift(_unit: BattleUnit) -> Vector2:
+	return Vector2.ZERO
+
 func _layout_unit_captions() -> void:
 	if is_instance_valid(_ritual_stage) and _ritual_stage.layout():
 		return
@@ -1538,10 +1542,10 @@ func _layout_unit_captions() -> void:
 			occupied.append(_joined_enemy_readout(unit, occupied))
 			continue
 		# Include the team badge in collision detection, not just the bar.
-		var desired := unit.global_position + unit.health_bar_anchor - Vector2(15.0, 5.0)
+		var desired := unit.global_position + _caption_shift(unit) + unit.health_bar_anchor - Vector2(15.0, 5.0)
 		var extent := unit.health_bar.size + Vector2(15.0, 10.0)
 		var chosen := _readout_rect(desired, extent, occupied, true)
-		unit.place_health_readout(chosen.position + Vector2(15.0, 5.0))
+		unit.place_health_readout(chosen.position + Vector2(15.0, 5.0) - _caption_shift(unit))
 		occupied.append(chosen)
 	for unit in visible_units:
 		var label := unit.name_label
@@ -1550,10 +1554,10 @@ func _layout_unit_captions() -> void:
 		if _join_enemy_caption(unit) and unit.health_bar.is_visible_in_tree():
 			continue
 		var extent := _name_readout_extent(label)
-		var anchor := unit.global_position + Vector2(-extent.x * 0.5, unit.name_label_anchor_y)
+		var anchor := unit.global_position + _caption_shift(unit) + Vector2(-extent.x * 0.5, unit.name_label_anchor_y)
 		var chosen := _readout_rect(anchor, extent, occupied, false)
 		label.size = extent
-		label.global_position = chosen.position
+		label.global_position = chosen.position - _caption_shift(unit)
 		occupied.append(chosen)
 	# Last Rite is an encounter-local persistent threat cue. Use the same
 	# collision lanes as existing HP/name captions, before transient numbers.

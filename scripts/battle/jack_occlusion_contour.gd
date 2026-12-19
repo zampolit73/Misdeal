@@ -4,6 +4,7 @@ extends RefCounted
 # Optional screen-space movement for blockers in the Cursed Armory. Jack stays
 # anchored to the floor. Other battles use the identity transform.
 var projected_offsets := {}
+var project_offsets_only := false
 var _images: Dictionary = {}
 var _edges: Dictionary = {}
 var _overlay: Sprite2D
@@ -60,7 +61,7 @@ func update(units: Array[BattleUnit], layer: Node, enabled: bool, floor_view := 
 		clear()
 		return
 	var rect := art.get_rect()
-	var projected := floor_view != Transform2D.IDENTITY or not projected_offsets.is_empty()
+	var projected := project_offsets_only or floor_view != Transform2D.IDENTITY
 	var pet_transform := art.global_transform
 	var pet_point := pet.position
 	if projected:

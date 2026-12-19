@@ -25,9 +25,14 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y xvfb xauth libgl1-mesa-dri ffmpeg
           export SIZE=1280x720 LIBGL_ALWAYS_SOFTWARE=1
+          for suite in act2_southern_road_deck_smoke act2_campaign_save_smoke act2_enemy_roles_batch2_smoke; do
+            XDG_DATA_HOME=$(mktemp -d) timeout 180 "$GODOT" --headless --fixed-fps 60 -s res://scripts/dev/$suite.gd > /tmp/$suite.log 2>&1
+            grep '0 failures' /tmp/$suite.log
+          done
           for MODE in after before; do
             export MODE XDG_DATA_HOME=$(mktemp -d)
             if [ "$MODE" = before ]; then
+              cp qa-b.txt scripts/battle/battle.gd
               cp /tmp/base-a scripts/dev/act2_deck_battle.gd
               cp /tmp/base-c scripts/battle/jack_occlusion_contour.gd
             fi

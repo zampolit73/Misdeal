@@ -1059,19 +1059,24 @@ func _layout_unit_captions() -> void:
 		var desired := Vector2.ZERO
 		if active:
 			var pressure := 0.0
+			var near_edge := 0.0
 			for other: BattleUnit in units:
 				if other == actor or not other.alive:
 					continue
 				var gap := (actor.position - other.position) * Vector2(1.0, 0.55)
-				pressure = maxf(pressure, 1.0 - smoothstep(65.0, 150.0, gap.length()))
+				var weight := 1.0 - smoothstep(65.0, 145.0, gap.length())
+				pressure = maxf(pressure, weight)
+				near_edge = maxf(near_edge, weight * (other.position.y - actor.position.y + 32.0))
 			match actor.visual_role:
-				"knight": desired = Vector2(-10, -22)
-				"ranger": desired = Vector2(-64, 6)
-				"mage": desired = Vector2(-42, 20)
-				"jack": desired = Vector2(3, 60)
-				"gart": desired = Vector2(26, -5)
+				"knight": desired = Vector2(4, -14)
+				"ranger": desired = Vector2(-62, 4)
+				"mage": desired = Vector2(-42, 24)
+				"jack": desired = Vector2(-12, 0)
+				"gart": desired = Vector2(20, -8)
 			desired *= pressure
-		shift = shift.move_toward(desired, 210.0 * _gart_step)
+			if actor.visual_role == "jack":
+				desired.y = minf(near_edge, minf(92.0, 462.0 - actor.position.y))
+		shift = shift.move_toward(desired, (300.0 if actor.visual_role == "jack" else 175.0) * _gart_step)
 		if shift.is_zero_approx() and not _gart_offsets.has(actor):
 			continue
 		_gart_offsets[actor] = shift
@@ -1079,5 +1084,9 @@ func _layout_unit_captions() -> void:
 		pose.origin += shift
 		RenderingServer.canvas_item_set_transform(actor.get_canvas_item(), pose)
 		RenderingServer.canvas_item_set_z_index(actor.get_canvas_item(), int(pose.origin.y))
+	_jack_occlusion.project_offsets_only = true
 	_jack_occlusion.projected_offsets = _gart_offsets
 	super._layout_unit_captions()
+
+func _caption_shift(unit: BattleUnit) -> Vector2:
+	return _gart_offsets.get(unit, Vector2.ZERO)
