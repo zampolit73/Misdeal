@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.83 · 2026-12-19** [Southern Road campaign pass](qa/travel_road_v5/road_playthrough.md). Next compare weaker inherited parties and pre-heal losses against the five-artifact baseline.
+
 **Travel 2.82 · 2026-12-19** [Gart opening and pursuit](qa/travel_road_v5/gart_opening.md). Both 2.81 follow-ups passed. No frames with Jack at least 30% hidden in the matrix. RMKJ pursuit step reduced at all three rates.
 
 **Travel 2.81 · 2026-12-19** [Gart pursuit and bite spacing](qa/travel_road_v5/gart_pursuit.md). Next inspect Jack crossing behind Mage during the opening KRMJ approach and RMKJ pursuit at 30 FPS.
