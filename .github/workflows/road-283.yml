@@ -1,0 +1,48 @@
+name: Southern Road 283
+on:
+  push:
+    branches: [qa/road-283]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - run: |
+          mkdir /tmp/out
+          "$GODOT" --headless --editor --import --quit > /tmp/import.log 2>&1 || { tail -50 /tmp/import.log; exit 1; }
+          grep -A2 'SCRIPT ERROR' /tmp/import.log || true
+      - run: |
+          if ! which xvfb-run; then
+            sudo apt-get update -qq
+            sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+          fi
+          export LIBGL_ALWAYS_SOFTWARE=1
+          for pair in full713 duo713 mage714 risk716 solo715; do
+            CASE=${pair%???} SEED=${pair: -3} XDG_DATA_HOME=$(mktemp -d) timeout 260 "$GODOT" --headless --fixed-fps 60 -s res://scripts/dev/road_283.gd >/tmp/out/$pair.log 2>&1 &
+          done
+          wait
+          for f in /tmp/out/*.log; do grep -E 'ROAD outcome|SCRIPT ERROR|ERROR: ACT' "$f" | head -10 || true; done
+          for c in full mage risk duo solo; do
+            log=$(ls /tmp/out/$c*.log|head -1)
+            if grep -q ' city checks=' "$log"; then break; fi
+          done
+          export CASE=$c
+          export SEED=$(basename "$log" .log | tail -c4)
+          if grep -q 'ROAD outcome' "$log"; then
+            CAP=1 XDG_DATA_HOME=$(mktemp -d) timeout 650 xvfb-run -a "$GODOT" --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --fixed-fps 60 -s res://scripts/dev/road_283.gd >/tmp/out/render.log 2>&1 || tail -30 /tmp/out/render.log
+          fi
+          for f in /tmp/out/*.log; do grep -q 'failures=0' "$f" || { tail -30 "$f";exit 1; };done
+          grep ' city checks=' /tmp/out/render.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: road-283
+          path: /tmp/out
