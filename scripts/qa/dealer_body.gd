@@ -1067,15 +1067,16 @@ func _wrap_point(u: float, v: float) -> Vector3:
 	var arc := sqrt(u*u+0.065)-0.255
 	var fall := 1.0-smoothstep(0.49,1.0,a)
 	var bias := 0.066*u+0.031*sin(4.7*u+0.6)
-	var y := 1.27+0.60*arc+bias-v*(0.49+0.18*fall+0.07*u)
-	var x := u*(0.78+0.23*v)+0.048*(1.0-a*a)*v
+	var y := 1.205+0.59*arc+bias-v*(0.49+0.18*fall+0.07*u)
+	var x := u*(0.70+0.13*v)+0.048*(1.0-a*a)*v
 	var t := v+0.094*sin(3.9*u+1.67*v)*sin(PI*v)
-	var folds := 0.054*exp(-pow((t-0.17)/0.115,2.0))
-	folds += 0.072*exp(-pow((t-0.49)/0.15,2.0))
-	folds += 0.044*exp(-pow((t-0.84)/0.135,2.0))
-	var z := 0.933-0.040*v-0.42*smoothstep(0.58,1.0,a)
+	var folds := 0.048*exp(-pow((t-0.17)/0.094,2.0))
+	folds += 0.050*exp(-pow((t-0.49)/0.123,2.0))
+	folds += 0.040*exp(-pow((t-0.84)/0.121,2.0))
+	var z := 0.933-0.040*v-0.68*smoothstep(0.64,0.98,a)
 	z -= 0.238*(1.0-smoothstep(0.06,0.34,a))*(1.0-smoothstep(0.28,0.57,v))
 	z += folds*(0.56+0.44*fall)-0.108*exp(-v*35.0)-0.092*exp((v-1.0)*34.0)
+	z += 0.012*sin(16*u+5*v)*sin(PI*v)+0.008*sin(28*u-9*v)
 	return Vector3(x,y,z)
 
 func _fit_wrap() -> void:
@@ -1112,6 +1113,7 @@ func _fit_wrap() -> void:
 	velvet.shader.code = """
 shader_type spatial;
 render_mode cull_disabled;
+uniform sampler2D jacquard_map : source_color,hint_default_black,filter_linear_mipmap,repeat_enable;
 void fragment(){
 	vec3 n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
 	float amber=max(0.0,dot(n,normalize(vec3(-0.82,0.83,0.45))));
@@ -1125,12 +1127,24 @@ void fragment(){
 	float yarn=sin(920.0*UV.x+5.0*sin(11.0*UV.y))*(1.0-smoothstep(0.001,0.006,fwidth(UV.x)));
 	vec3 dye=mix(vec3(0.062,0.054,0.073),vec3(0.13,0.023,0.022),selvage);
 	vec3 light=vec3(0.16,0.083,0.045)*amber+vec3(0.064,0.087,0.138)*sky;
-	ALBEDO=dye*shade*(0.85+0.06*yarn);
+	vec2 st=UV*vec2(3.6,1.16);
+	vec3 weave=texture(jacquard_map,st).rgb;
+	float fiber=fract(52.982*fract(dot(floor(st*420.0),vec2(0.06711,0.00584))))-0.5;
+	float nap=0.78+0.28*fiber*(1.0-smoothstep(0.002,0.008,length(fwidth(st))))+0.66*smoothstep(0.025,0.22,weave.r);
+	float edge=1.0-smoothstep(0.002,0.012+footprint,abs(UV.y-0.073));
+	ALBEDO=(dye+weave*0.26)*shade*(0.85+0.06*yarn)*nap;
 	EMISSION=shade*(dye*0.41+light*(0.81+0.45*velvet)+thread*vec3(0.34,0.18,0.075)*(0.42+amber));
+	EMISSION=EMISSION*nap+shade*(0.24*weave+vec3(0.038,0.033,0.049)+edge*vec3(0.185,0.086,0.037)*(0.51+amber));
 	ROUGHNESS=0.89;
 	SPECULAR=0.085;
 }
 """
+	var mantle := rig.get_node("Mantlet") as MeshInstance3D
+	for i: int in range(mantle.mesh.get_surface_count()):
+		var cloth := mantle.mesh.surface_get_material(i) as StandardMaterial3D
+		if cloth!=null and cloth.resource_name=="Aubergine" and cloth.albedo_texture!=null:
+			velvet.set_shader_parameter("jacquard_map",cloth.albedo_texture)
+			break
 	wrap.material_override = velvet
 	rig.add_child(wrap)
 
