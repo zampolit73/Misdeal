@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.82 · 2026-12-19** [Gart opening and pursuit](docs/qa/travel_road_v5/gart_opening.md). Both 2.81 follow-ups passed. No frames with Jack at least 30% hidden in the matrix. RMKJ pursuit step reduced at all three rates.
+
 **Travel 2.81 · 2026-12-19** [Gart pursuit and bite spacing](docs/qa/travel_road_v5/gart_pursuit.md). Fixed lethal hit recovery and separated Jack from Gart at contact. All 48 paired traces matched.
 
 **Travel 2.80 · 2026-12-19** [Gart recovery](docs/qa/travel_road_v5/gart_recovery.md). Smoother approach and recovery in Gart wave two. All 49 paired traces matched.

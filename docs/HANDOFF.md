@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.82 · 2026-12-19** [Gart opening and pursuit](qa/travel_road_v5/gart_opening.md). Both 2.81 follow-ups passed. No frames with Jack at least 30% hidden in the matrix. RMKJ pursuit step reduced at all three rates.
+
 **Travel 2.81 · 2026-12-19** [Gart pursuit and bite spacing](qa/travel_road_v5/gart_pursuit.md). Next inspect Jack crossing behind Mage during the opening KRMJ approach and RMKJ pursuit at 30 FPS.
 
 **Travel 2.80 · 2026-12-19** [Gart recovery](qa/travel_road_v5/gart_recovery.md). Next inspect the remaining recovery step regression for Ranger, Mage and Knight without Jack at 60 FPS.

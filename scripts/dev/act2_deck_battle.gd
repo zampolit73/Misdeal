@@ -1048,6 +1048,7 @@ func _mill_owner_score(candidate: Rect2, owner: BattleUnit, own_ink: Rect2, anch
 # in world space. Project each complete canvas item including shadow and HUD.
 var _gart_offsets: Dictionary = {}
 var _gart_step := 0.0
+var _gart_opening := 0.0
 
 # Close the remaining screen-space gap during the existing windup. Use
 # independent resting offsets so recovery never ratchets the party forward.
@@ -1076,12 +1077,15 @@ func _gart_contact_shift(actor: BattleUnit, rest: Vector2) -> Vector2:
 				strike.append(actor.position + rest + strike[2])
 		var elapsed := float(strike[1])
 		strike[1] += _gart_step
-		if strike[1] >= 0.28:
+		# Let the last part of a killing swing blend into pursuit.
+		var pursuit := strike.size() == 4
+		var release := 0.36 if pursuit else 0.28
+		if strike[1] >= release:
 			_gart_strikes.erase(actor)
 		var extension: Vector2 = strike[2]
-		if strike.size() == 4:
+		if pursuit:
 			extension = strike[3] - actor.position - rest
-		return rest + extension * (1.0 - smoothstep(0.05, 0.28, elapsed))
+		return rest + extension * (1.0 - smoothstep(0.025 if pursuit else 0.05, release, elapsed))
 	elif is_instance_valid(victim) and victim.alive:
 		var gap := actor.position.distance_to(victim.position) - actor.attack_range - victim.body_radius
 		blend = (1.0 - smoothstep(0.0, 0.19, actor.attack_cooldown)) * (1.0 - smoothstep(0.5, 32.0 if pet else 21.0, gap))
@@ -1107,6 +1111,9 @@ func _layout_unit_captions() -> void:
 		return
 	var active := combat_live and not battle_finished and is_instance_valid(gart_actor) and gart_actor.alive
 	var pet: BattleUnit
+	if active:
+		_gart_opening += _gart_step
+	var opening := 1.0 - smoothstep(0.32, 0.86, _gart_opening)
 	for actor: BattleUnit in units:
 		if not is_instance_valid(actor):
 			continue
@@ -1116,12 +1123,17 @@ func _layout_unit_captions() -> void:
 		var desired := Vector2.ZERO
 		if active:
 			var pressure := 0.0
+			var crossing := 0.0
 			var near_edge := 0.0
 			for other: BattleUnit in units:
 				if other == actor or not other.alive:
 					continue
 				var gap := (actor.position - other.position) * Vector2(1.0, 0.55)
 				var weight := 1.0 - smoothstep(65.0, 145.0, gap.length())
+				# Leave a path in front of the mage while Jack runs down
+				# from the back row. Fade the detour before the first bite.
+				if opening > 0.0 and actor.visual_role == "mage" and other.visual_role == "jack":
+					crossing = opening * smoothstep(0.0, 22.0, gap.y) * smoothstep(-24.0, 16.0, gap.x)
 				pressure = maxf(pressure, weight)
 				near_edge = maxf(near_edge, weight * (other.position.y - actor.position.y + 32.0))
 			match actor.visual_role:
@@ -1130,7 +1142,7 @@ func _layout_unit_captions() -> void:
 					# Keep the archer inside the visible blade arc when he is
 					# the primary victim. Ease back via the same rest limiter.
 					desired = Vector2(-40 if gart_actor.target == actor else -62, 4)
-				"mage": desired = Vector2(-42, 24)
+				"mage": desired = Vector2(-42, 24).lerp(Vector2(16, -15), crossing)
 				"jack": desired = Vector2(-12, 0)
 				"gart": desired = Vector2(20, -8)
 			desired *= pressure
