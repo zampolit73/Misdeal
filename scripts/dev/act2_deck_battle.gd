@@ -245,6 +245,10 @@ func _spawn_unit(data: UnitData, team: int, spawn_position: Vector2, name_overri
 		gart_actor.boss_enraged.connect(_on_gart_enraged)
 		# Movement or retargeting can occur after the HUD tick, before impact.
 		gart_actor.diagnostic_attack.connect(_update_gart_notice.unbind(2))
+		gart_actor.diagnostic_attack.connect(_remember_gart_strike)
+		for ally: BattleUnit in units:
+			if ally.visual_role == "jack":
+				ally.diagnostic_attack.connect(_remember_gart_strike)
 
 func _on_gart_enraged(_gart: BattleUnit) -> void:
 	# The human commander uses phase stats without Bone Warden summons,
@@ -1045,6 +1049,44 @@ func _mill_owner_score(candidate: Rect2, owner: BattleUnit, own_ink: Rect2, anch
 var _gart_offsets: Dictionary = {}
 var _gart_step := 0.0
 
+# Close the remaining screen-space gap during the existing windup. Use
+# independent resting offsets so recovery never ratchets the party forward.
+var _gart_rest: Dictionary = {}
+var _gart_strikes: Dictionary = {}
+
+func _remember_gart_strike(source: BattleUnit, victim: BattleUnit) -> void:
+	if battle_wave_index == 2:
+		_gart_strikes[source] = [victim, 0.0]
+
+func _gart_contact_shift(actor: BattleUnit, rest: Vector2) -> Vector2:
+	var pet := actor.visual_role == "jack"
+	if not pet and actor != gart_actor:
+		return rest
+	var victim := actor.target
+	var blend := 0.0
+	if _gart_strikes.has(actor):
+		var strike: Array = _gart_strikes[actor]
+		victim = strike[0]
+		blend = 1.0 - smoothstep(0.055, 0.25, float(strike[1]))
+		strike[1] += _gart_step
+		if strike[1] >= 0.25:
+			_gart_strikes.erase(actor)
+	elif is_instance_valid(victim) and victim.alive:
+		var gap := actor.position.distance_to(victim.position) - actor.attack_range - victim.body_radius
+		if gap <= 0.5:
+			blend = 1.0 - smoothstep(0.0, 0.17, actor.attack_cooldown)
+		elif actor.attack_cooldown <= 0.0:
+			blend = 1.0 - smoothstep(0.0, 14.0, gap)
+	if blend <= 0.0 or not is_instance_valid(victim):
+		return rest
+	var reach := 54.0 if pet else 74.0
+	var side := -1.0 if victim.position.x < actor.position.x else 1.0
+	var delta := victim.position + victim.combat_art_shift - actor.position - rest
+	var dx := side * maxf(0.0, side * delta.x - reach)
+	var dy := clampf(delta.y + 28.0, -42.0, 0.0) if pet else clampf(delta.y - 27.0, -12.0, 14.0)
+	return rest + Vector2(dx, dy).limit_length(38.0 if pet else 54.0) * blend
+
+
 func _layout_unit_captions() -> void:
 	if road_card.get("id", "") != RUN.BOSS_ID or battle_wave_index != 2:
 		super._layout_unit_captions()
@@ -1053,7 +1095,7 @@ func _layout_unit_captions() -> void:
 	for actor: BattleUnit in units:
 		if not is_instance_valid(actor):
 			continue
-		var shift: Vector2 = _gart_offsets.get(actor, Vector2.ZERO)
+		var shift: Vector2 = _gart_rest.get(actor, Vector2.ZERO)
 		if not actor.alive:
 			continue
 		var desired := Vector2.ZERO
@@ -1079,6 +1121,9 @@ func _layout_unit_captions() -> void:
 		shift = shift.move_toward(desired, (300.0 if actor.visual_role == "jack" else 175.0) * _gart_step)
 		if shift.is_zero_approx() and not _gart_offsets.has(actor):
 			continue
+		_gart_rest[actor] = shift
+		if active:
+			shift = _gart_contact_shift(actor, shift)
 		_gart_offsets[actor] = shift
 		actor.combat_art_shift = shift
 		var pose := actor.transform
