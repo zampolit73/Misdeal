@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.79 · 2026-12-19** [Gart melee contact](qa/travel_road_v5/gart_melee.md). Next check contact and recovery at 60 and 120 FPS, including parties without Jack.
+
 **Travel 2.78 · 2026-12-19** [Gart effect anchors](qa/travel_road_v5/gart_contact.md). Parent-layer combat effects now follow displaced fighters. Next inspect actual axe and bite animation contact against the rendered silhouettes.
 
 **Travel 2.77 · 2026-12-19** [Gart melee spacing](qa/travel_road_v5/gart_spacing.md). Jack is visible more often in the full-party test. Check alternate formations and contact alignment with the projected sprites.
