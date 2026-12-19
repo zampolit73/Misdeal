@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.79 · 4b21c61 (2026-12-19)** Smoothed the transverse rolls in both sleeves, redirected the elbow folds and softened the lapel turn above the shoulders.
+
 **Table 3D V0.78 · 0c8b6fd (2026-12-19)** Lowered the crown, narrowed the hood at the temples, sloped the double mantle and tapered both sleeves and cuffs. Reduced the blue velvet glare.
 
 **Table 3D V0.77 · ac338ef (2026-12-19)** Added shoulder contact and damped release for the two lower hood folds.

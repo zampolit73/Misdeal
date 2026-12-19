@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.79 · 4b21c61 (2026-12-19)** F6 scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Compare study_008, study_024 and 08_portrait with V0.78. Check the remaining fold just above each cuff and dark sleeve readability on hardware.
+
 **Table 3D V0.78 · 0c8b6fd (2026-12-19)** F6 scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Compare 01_offer, 08_portrait, study_008 and study_040–078 with V0.77. Check the remaining transverse rolls at the elbows, dark sleeve legibility and wrist clearance on hardware.
 
 **Table 3D V0.77 · ac338ef (2026-12-19)** F6 scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Alternate focus and release. Compare study_039 and study_073 with V0.76. Check grazing angles and seam clearance between probes on hardware.
