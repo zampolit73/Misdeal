@@ -21,9 +21,15 @@ func _check() -> void:
 	var dealer := BODY.new()
 	stage.add_child(dealer)
 	var start := Time.get_ticks_usec()
-	if not dealer.mount() or dealer.rig.get_bone_count() != 25 or not dealer.check_motion():
+	if not dealer.mount() or dealer.rig.get_bone_count() != 25+3 or not dealer.check_motion():
 		quit(4)
 		return
+	for label: String in ["HoodRim","HoodLeft","HoodRight"]:
+		var joint := dealer.rig.find_bone(label)
+		if joint<25 or dealer.rig.get_bone_parent(joint)!=dealer.chest:
+			push_error("Invalid cloth guide: "+label)
+			quit(4)
+			return
 	var mount_us := Time.get_ticks_usec()-start
 	var painted := 0
 	var groom := -1
