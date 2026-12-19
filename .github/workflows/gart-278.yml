@@ -1,0 +1,49 @@
+name: Gart 278
+on:
+  push:
+    branches: [qa/gart-278]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - run: |
+          "$GODOT" --headless --editor --import --quit > /tmp/import.log 2>&1 || { tail -50 /tmp/import.log; exit 1; }
+          grep 'SCRIPT ERROR' /tmp/import.log || true
+      - run: |
+          cp qa-a.txt /tmp/base-a
+          cp qa-u.txt /tmp/base-u
+          mkdir /tmp/out /tmp/{before,after}{krmj,rmkj,mkrj}
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri ffmpeg
+          export SIZE=1280x720 LIBGL_ALWAYS_SOFTWARE=1
+          for suite in act2_southern_road_deck_smoke act2_campaign_save_smoke act2_enemy_roles_batch2_smoke; do
+            XDG_DATA_HOME=$(mktemp -d) timeout 180 "$GODOT" --headless --fixed-fps 60 -s res://scripts/dev/$suite.gd > /tmp/$suite.log 2>&1
+            grep '0 failures' /tmp/$suite.log
+          done
+          for MODE in after before; do
+            export MODE XDG_DATA_HOME=$(mktemp -d)
+            if [ "$MODE" = before ]; then
+              cp /tmp/base-u scripts/battle/unit.gd
+              cp /tmp/base-a scripts/dev/act2_deck_battle.gd
+              
+            fi
+            timeout 420 xvfb-run -a "$GODOT" --rendering-method gl_compatibility --audio-driver Dummy --resolution "$SIZE" --fixed-fps 30 -s res://scripts/dev/gart_278.gd
+          done
+          for code in krmj rmkj mkrj; do
+            cmp /tmp/out/before$code.txt /tmp/out/after$code.txt
+            ffmpeg -loglevel error -framerate 30 -i /tmp/before$code/%04d.jpg -framerate 30 -i /tmp/after$code/%04d.jpg -filter_complex "[0:v]crop=760:400:260:238,drawtext=text='2.77':x=12:y=8:fontsize=19:fontcolor=white[old];[1:v]crop=760:400:260:238,drawtext=text='2.78':x=12:y=8:fontsize=19:fontcolor=white[new];[old][new]hstack" -c:v libx264 -crf 15 -pix_fmt yuv420p /tmp/out/$code.mp4
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gart-spacing
+          path: /tmp/out

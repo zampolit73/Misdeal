@@ -989,6 +989,15 @@ func _ritual_focus() -> Vector2:
 	return art_sprite.to_global(tip)
 
 
+# Parent-space displacement of the rendered unit, for effects drawn outside
+# its canvas item. Never used for movement, targeting or damage.
+var combat_art_shift := Vector2.ZERO
+
+func _effect_origin() -> Vector2:
+	if combat_art_shift == Vector2.ZERO:
+		return global_position
+	return (get_parent() as Node2D).to_global(position + combat_art_shift)
+
 func _readability_release_origin() -> Vector2:
 	if ANIMATION_LIBRARY.is_live_c3_hero_frames(visual_role, sprite_frames):
 		# From the approved 96px release cels: crystal tip / bow grip.
@@ -1378,7 +1387,7 @@ func _readability_windup(candidate: BattleUnit) -> void:
 		_clear_gart_prep()
 		return
 	if qa_active:
-		_readability_fx.show_windup(id, visual_role, global_position, candidate.global_position, attack_cooldown, splash_radius)
+		_readability_fx.show_windup(id, visual_role, _effect_origin(), candidate._effect_origin(), attack_cooldown, splash_radius)
 	if _readability_can_pose() and not _facing_pose_locked():
 		# A genuine preparation pose aims at the committed candidate, not
 		# the previous travel direction. The strike also faces its own victim.
@@ -2139,6 +2148,7 @@ func _attack_target() -> void:
 	if diagnostic_attack.has_connections():
 		diagnostic_attack.emit(self, primary_target)
 	var impact_position := primary_target.global_position
+	var effect_center := primary_target._effect_origin()
 	var pilot := _readability_active()
 	var local_ranged := _readability_ranged()
 	var gart_hits: Array[Vector2] = []
@@ -2166,18 +2176,18 @@ func _attack_target() -> void:
 	var primary_loss := before_damage - primary_target.hp
 	# Existing role accents describe confirmed contact, not a zero-loss hit.
 	if primary_loss > 0.0:
-		ATTACK_VISUALS.spawn(visual_role, get_parent(), primary_target.position)
+		ATTACK_VISUALS.spawn(visual_role, get_parent(), primary_target.position + primary_target.combat_art_shift)
 	if local_ranged:
-		_ranged_fx.ranged_contact(visual_role, global_position, _readability_release_origin(), impact_position, primary_loss > 0.0, false, primary_target)
+		_ranged_fx.ranged_contact(visual_role, _effect_origin(), _readability_release_origin() + (_effect_origin() - global_position), effect_center, primary_loss > 0.0, false, primary_target)
 	elif pilot:
 		if visual_role == "gart":
 			if primary_loss > 0.0:
-				gart_hits.append(impact_position)
+				gart_hits.append(effect_center)
 		else:
 			var shield_roles := ["knight", "crypt_guard", "bone_bailiff", "royal_deserter_shield"]
 			var mitigated := primary_target.visual_role in shield_roles \
 				and primary_loss < minf(before_damage, strike_damage) - 0.001
-			_readability_fx.contact(visual_role, global_position, impact_position, mitigated)
+			_readability_fx.contact(visual_role, _effect_origin(), effect_center, mitigated)
 
 	if strike_radius <= 0.0 or splash_damage_multiplier <= 0.0:
 		return
@@ -2194,7 +2204,7 @@ func _attack_target() -> void:
 
 		if unit.global_position.distance_to(impact_position) <= strike_radius:
 			var before_splash: float = unit.hp
-			var splash_position := unit.global_position
+			var splash_position := unit._effect_origin()
 			unit.take_damage(splash_damage, visual_role, global_position, self, local_ranged)
 			if diagnostic_damage.has_connections():
 				diagnostic_damage.emit(self, unit, before_splash - unit.hp)
@@ -2202,9 +2212,9 @@ func _attack_target() -> void:
 				if pilot and visual_role == "gart":
 					gart_hits.append(splash_position)
 				elif local_ranged:
-					_ranged_fx.ranged_contact(visual_role, global_position, Vector2.ZERO, splash_position, true, true)
+					_ranged_fx.ranged_contact(visual_role, _effect_origin(), Vector2.ZERO, splash_position, true, true)
 	if pilot and visual_role == "gart":
-		_readability_fx.gart_impact(impact_position, strike_radius, gart_hits)
+		_readability_fx.gart_impact(effect_center, strike_radius, gart_hits)
 
 func _apply_combat_hit_stop() -> void:
 	var duration := 0.045
@@ -2309,8 +2319,8 @@ func _spawn_attack_trace(primary_target: BattleUnit, color: Color, width: float)
 	trace.width = width
 	trace.default_color = color
 	trace.points = PackedVector2Array([
-		position + Vector2(0.0, -18.0),
-		primary_target.position + Vector2(0.0, -18.0),
+		position + combat_art_shift + Vector2(0.0, -18.0),
+		primary_target.position + primary_target.combat_art_shift + Vector2(0.0, -18.0),
 	])
 	trace.z_index = 1900
 	get_parent().add_child(trace)
@@ -2524,7 +2534,7 @@ func _show_float_readout(message: String, color: Color, font_size: int, rise: fl
 	label.add_to_group("combat_float_readouts")
 	# Stay by the original subject, not a possibly displaced health bar
 	# belonging to a dense cluster. Start above the authored health anchor.
-	anchor.global_position = global_position + Vector2(0.0, health_bar_anchor.y - 5.0)
+	anchor.global_position = _effect_origin() + Vector2(0.0, health_bar_anchor.y - 5.0)
 
 	var tween := anchor.create_tween()
 	tween.set_parallel(true)
@@ -2592,7 +2602,7 @@ func _spawn_impact_sparks(source_role: String, source_position: Vector2, strong_
 	if get_parent() == null:
 		return
 
-	var impact_position := position + Vector2(0.0, -18.0)
+	var impact_position := position + combat_art_shift + Vector2(0.0, -18.0)
 	var direction := Vector2.RIGHT
 	if source_position != Vector2.ZERO:
 		direction = source_position.direction_to(global_position)
@@ -2759,7 +2769,7 @@ func _spawn_death_fragments() -> void:
 		fragment.width = 2.6 if is_boss else 2.0
 		fragment.default_color = Color(0.82, 0.72, 0.56, 0.90)
 		fragment.points = PackedVector2Array([Vector2(-4.0, 0.0), Vector2(4.0, 0.0)])
-		fragment.position = position + Vector2(0.0, -10.0)
+		fragment.position = position + combat_art_shift + Vector2(0.0, -10.0)
 		fragment.rotation = float(index) * 0.73
 		fragment.z_index = 2040
 		get_parent().add_child(fragment)
