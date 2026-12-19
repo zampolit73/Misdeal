@@ -44,7 +44,7 @@ jobs:
             done
             wait
             for HZ in 30 60 120; do tail -12 /tmp/$MODE$HZ.log; grep 'DONE 0' /tmp/$MODE$HZ.log; done
-            VIDEO=1 HZ=30 timeout 720 xvfb-run -a "$GODOT" --rendering-method gl_compatibility --audio-driver Dummy --resolution "$SIZE" --fixed-fps 60 -s res://scripts/dev/gart_282.gd
+            VIDEO=1 HZ=30 timeout 720 xvfb-run -a "$GODOT" --rendering-method gl_compatibility --audio-driver Dummy --resolution "$SIZE" --fixed-fps 30 -s res://scripts/dev/gart_282.gd
           done
           for file in /tmp/out/after*.txt; do cmp "$file" "${file/after/before}"; done
           for code in krmj_video rmkj_video rmk_video; do
