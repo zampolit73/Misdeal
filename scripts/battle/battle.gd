@@ -1450,8 +1450,11 @@ func _on_unit_health_critical(unit: BattleUnit) -> void:
 # Keep original positions whenever there is room, otherwise find the nearest
 # free lane and draw a short leader back to the unit's authored HP anchor.
 # No combat actor positions or targeting state are modified.
+func _caption_bounds() -> Rect2:
+	return Rect2(8.0, 145.0, 1264.0, 411.0)
+
 func _readout_rect(anchor: Vector2, extent: Vector2, occupied: Array[Rect2], prefer_up: bool) -> Rect2:
-	var area := Rect2(8.0, 145.0, 1264.0, 411.0)
+	var area := _caption_bounds()
 	anchor.x = clampf(anchor.x, area.position.x, area.end.x - extent.x)
 	anchor.y = clampf(anchor.y, area.position.y, area.end.y - extent.y)
 	var original := Rect2(anchor, extent)
@@ -1508,9 +1511,9 @@ func _joined_enemy_readout(unit: BattleUnit, occupied: Array[Rect2]) -> Rect2:
 	var bar_local := Rect2(Vector2(-bar_size.x * 0.5 - 15.0, -5.0), bar_size + Vector2(15.0, 10.0))
 	var name_local := Rect2(Vector2(-name_size.x * 0.5, -name_size.y - 2.0), name_size)
 	var block := bar_local.merge(name_local)
-	var origin := unit.global_position + unit.health_bar_anchor + Vector2(bar_size.x * 0.5, 0.0)
+	var origin := unit.global_position + _caption_shift(unit) + unit.health_bar_anchor + Vector2(bar_size.x * 0.5, 0.0)
 	var chosen := _readout_rect(origin + block.position, block.size, occupied, true)
-	var adjusted_origin := chosen.position - block.position
+	var adjusted_origin := chosen.position - block.position - _caption_shift(unit)
 	unit.place_health_readout(adjusted_origin - Vector2(bar_size.x * 0.5, 0.0))
 	label.size = name_size
 	label.global_position = adjusted_origin + name_local.position

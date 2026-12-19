@@ -1090,3 +1090,15 @@ func _layout_unit_captions() -> void:
 
 func _caption_shift(unit: BattleUnit) -> Vector2:
 	return _gart_offsets.get(unit, Vector2.ZERO)
+
+func _caption_bounds() -> Rect2:
+	if not _gart_offsets.is_empty() and combat_live and not battle_finished:
+		return Rect2(8, 145, 1264, 490)
+	return super._caption_bounds()
+
+func _join_enemy_caption(unit: BattleUnit) -> bool:
+	# The knight stands behind the ranged line in this view. Keep his
+	# name above his bar instead of across the mage's face.
+	if not _gart_offsets.is_empty() and combat_live and unit.visual_role == "knight":
+		return true
+	return super._join_enemy_caption(unit)
