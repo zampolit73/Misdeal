@@ -533,6 +533,10 @@ void vertex(){
 	VERTEX.y+=hair_weight*sweep*(0.012*grin-0.003*mouth.z);
 	float free_end=hair_weight*(1.0-smoothstep(1.15,1.71,y));
 	float group=sin(26.0*x+3.4*y);
+	// Stagger the lower locks and their fine tips in the same bind space.
+	float fringe=free_end*(1.0-smoothstep(1.19,1.48,y));
+	VERTEX.y+=fringe*(0.022*sin(51.0*x+0.63)+0.012*sin(87.0*x-0.41));
+	VERTEX.x+=fringe*(0.012*sin(17.0*y+26.0*x)+0.048*x);
 	VERTEX.x+=free_end*(follow_through.x*(0.86+0.14*group)+0.009*group+0.005*sin(13.0*y-19.0*x));
 	VERTEX.z+=free_end*(follow_through.y+0.008*group);
 	VERTEX.y+=front*(lift+squeeze-0.008*crease-0.009*jaw*muscle.z);
@@ -655,6 +659,43 @@ func _feather_roots(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) 
 				for edge: int in [-1,1]:
 					var point := Vector3(x+edge*radius,y,z)
 					_add_hair_vertex(brush,point,Vector3(u*0.6,-0.13,1),beard,tone,f)
+				if station>0:
+					for index: int in [0,2,1,1,2,3]:
+						brush.add_index(first-2+index)
+				first += 2
+
+	_feather_ends(brush,rng,first)
+
+# Start inside the lower guide rings. Each tuft shares a bend, with one
+# longer, finer escape hair. Append to the same skinned surface.
+func _feather_ends(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) -> void:
+	for guide: int in [-22,-21,-19,-16,-14,-11,-8,-6,-3,0,2,5,7,10,13,16,18,20,21,22]:
+		var u := guide/22.0
+		var start := 1.68+0.285*u*u+0.006*cos(guide*4)
+		var end := 1.082+0.196*pow(absf(u),1.85)+0.037*sin(7*guide)+0.023*cos(1.7*guide)
+		var bend := rng.randf_range(-0.026,0.026)+0.022*u
+		var reach := rng.randf_range(0.019,0.063)
+		for strand: int in range(7):
+			var loose := strand==0
+			var spread := rng.randf_range(-0.014,0.014)
+			var length := reach+rng.randf_range(-0.018,0.012)+(0.029 if loose else 0.0)
+			var width := 0.00105 if loose else rng.randf_range(0.0014,0.0028)
+			var tone := rng.randf_range(0.16,0.77)
+			var root := rng.randf_range(0.40,0.64)
+			for station: int in range(12):
+				var f := station/11.0
+				var t := lerpf(root,1.0,f)
+				var curl := 0.023*sin(t*10+u*4)+0.009*sin(14*t+guide*0.67)
+				var x := 0.294*u*(1.0-0.43*pow(t,2.25))+curl*t+0.011*sin(PI*t)*u+0.008*sin(11*t+3*u)
+				x += bend*f+spread*(0.5+sin(PI*f))+0.017*u*sin(PI*f)
+				if loose:
+					x += 0.032*sin(PI*f)*signf(u)
+				var y := lerpf(start,end,t)-length*f*f
+				var z := 0.849-0.167*u*u+0.057*t+0.018*cos(7*t+guide)+0.020*sin(PI*t*1.3+u*5)
+				z += 0.016*sin(PI*f)+spread*f
+				var radius := width*(1.0-0.96*f*f)
+				for edge: int in [-1,1]:
+					_add_hair_vertex(brush,Vector3(x+edge*radius,y,z),Vector3(u*0.6,-0.13,1),beard,tone,f)
 				if station>0:
 					for index: int in [0,2,1,1,2,3]:
 						brush.add_index(first-2+index)
