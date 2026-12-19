@@ -416,6 +416,7 @@ func _create_trap_marker() -> void:
 		trap_marker.add_child(_trap_progress)
 
 func _process(delta: float) -> void:
+	_gart_step = minf(delta, 0.05)
 	super._process(delta)
 	_update_objective()
 	_process_role_effects(delta)
@@ -1037,3 +1038,46 @@ func _mill_owner_score(candidate: Rect2, owner: BattleUnit, own_ink: Rect2, anch
 	# Hard ownership priority stays intact. Prefer the authored anchor and
 	# avoid gratuitous lane hops; an unsafe old lane never gets retained.
 	return (100000.0 if risk > 0.0 else 0.0) + risk * 100.0 + own_gap * 0.5 + candidate.position.distance_to(anchor) * 2.0 + movement * 3.0
+
+
+# Gart's second wave only. Keep the simulation, hit tests and attack radius
+# in world space. Project each complete canvas item including shadow and HUD.
+var _gart_offsets: Dictionary = {}
+var _gart_step := 0.0
+
+func _layout_unit_captions() -> void:
+	if road_card.get("id", "") != RUN.BOSS_ID or battle_wave_index != 2:
+		super._layout_unit_captions()
+		return
+	var active := combat_live and not battle_finished and is_instance_valid(gart_actor) and gart_actor.alive
+	for actor: BattleUnit in units:
+		if not is_instance_valid(actor):
+			continue
+		var shift: Vector2 = _gart_offsets.get(actor, Vector2.ZERO)
+		if not actor.alive:
+			continue
+		var desired := Vector2.ZERO
+		if active:
+			var pressure := 0.0
+			for other: BattleUnit in units:
+				if other == actor or not other.alive:
+					continue
+				var gap := (actor.position - other.position) * Vector2(1.0, 0.55)
+				pressure = maxf(pressure, 1.0 - smoothstep(65.0, 150.0, gap.length()))
+			match actor.visual_role:
+				"knight": desired = Vector2(-10, -22)
+				"ranger": desired = Vector2(-64, 6)
+				"mage": desired = Vector2(-42, 20)
+				"jack": desired = Vector2(3, 60)
+				"gart": desired = Vector2(26, -5)
+			desired *= pressure
+		shift = shift.move_toward(desired, 210.0 * _gart_step)
+		if shift.is_zero_approx() and not _gart_offsets.has(actor):
+			continue
+		_gart_offsets[actor] = shift
+		var pose := actor.transform
+		pose.origin += shift
+		RenderingServer.canvas_item_set_transform(actor.get_canvas_item(), pose)
+		RenderingServer.canvas_item_set_z_index(actor.get_canvas_item(), int(pose.origin.y))
+	_jack_occlusion.projected_offsets = _gart_offsets
+	super._layout_unit_captions()

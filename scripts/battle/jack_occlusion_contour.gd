@@ -60,7 +60,7 @@ func update(units: Array[BattleUnit], layer: Node, enabled: bool, floor_view := 
 		clear()
 		return
 	var rect := art.get_rect()
-	var projected := floor_view != Transform2D.IDENTITY
+	var projected := floor_view != Transform2D.IDENTITY or not projected_offsets.is_empty()
 	var pet_transform := art.global_transform
 	var pet_point := pet.position
 	if projected:

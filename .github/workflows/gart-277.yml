@@ -1,0 +1,43 @@
+name: Gart 277
+on:
+  push:
+    branches: [qa/gart-277]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - run: |
+          "$GODOT" --headless --editor --import --quit > /tmp/import.log 2>&1 || { tail -50 /tmp/import.log; exit 1; }
+          grep 'SCRIPT ERROR' /tmp/import.log || true
+      - run: |
+          cp qa-a.txt /tmp/base-a
+          cp qa-c.txt /tmp/base-c
+          mkdir /tmp/out /tmp/before /tmp/after
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri ffmpeg
+          export SIZE=1280x720 LIBGL_ALWAYS_SOFTWARE=1
+          for MODE in after before; do
+            export MODE XDG_DATA_HOME=$(mktemp -d)
+            if [ "$MODE" = before ]; then
+              cp /tmp/base-a scripts/dev/act2_deck_battle.gd
+              cp /tmp/base-c scripts/battle/jack_occlusion_contour.gd
+            fi
+            timeout 200 xvfb-run -a "$GODOT" --rendering-method gl_compatibility --audio-driver Dummy --resolution "$SIZE" --fixed-fps 30 -s res://scripts/dev/gart_277.gd
+          done
+          ffmpeg -loglevel error -framerate 30 -i /tmp/after/%04d.jpg -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart /tmp/out/Misdeal_Gart_277.mp4
+          ffmpeg -loglevel error -framerate 30 -i /tmp/before/%04d.jpg -framerate 30 -i /tmp/after/%04d.jpg -filter_complex "[0:v]crop=640:370:340:248,drawtext=text='2.76':x=10:y=9:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.6[a];[1:v]crop=640:370:340:248,drawtext=text='2.77':x=10:y=9:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.6[b];[a][b]hstack" -c:v libx264 -crf 15 -pix_fmt yuv420p /tmp/out/Misdeal_Gart_277_AB.mp4
+          cmp /tmp/out/before.txt /tmp/out/after.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gart-spacing
+          path: /tmp/out
