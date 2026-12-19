@@ -1078,7 +1078,7 @@ func _gart_contact_shift(actor: BattleUnit, rest: Vector2) -> Vector2:
 		return rest + extension * (1.0 - smoothstep(0.05, 0.28, elapsed))
 	elif is_instance_valid(victim) and victim.alive:
 		var gap := actor.position.distance_to(victim.position) - actor.attack_range - victim.body_radius
-		blend = (1.0 - smoothstep(0.0, 0.19, actor.attack_cooldown)) * (1.0 - smoothstep(0.5, 16.0, gap))
+		blend = (1.0 - smoothstep(0.0, 0.19, actor.attack_cooldown)) * (1.0 - smoothstep(0.5, 32.0 if pet else 21.0, gap))
 	if blend <= 0.0 or not is_instance_valid(victim):
 		return rest
 	return rest + _gart_reach(actor, victim, rest) * blend
@@ -1119,7 +1119,10 @@ func _layout_unit_captions() -> void:
 				near_edge = maxf(near_edge, weight * (other.position.y - actor.position.y + 32.0))
 			match actor.visual_role:
 				"knight": desired = Vector2(4, -14)
-				"ranger": desired = Vector2(-62, 4)
+				"ranger":
+					# Keep the archer inside the visible blade arc when he is
+					# the primary victim. Ease back via the same rest limiter.
+					desired = Vector2(-40 if gart_actor.target == actor else -62, 4)
 				"mage": desired = Vector2(-42, 24)
 				"jack": desired = Vector2(-12, 0)
 				"gart": desired = Vector2(20, -8)

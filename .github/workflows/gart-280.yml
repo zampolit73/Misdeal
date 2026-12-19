@@ -21,7 +21,7 @@ jobs:
       - run: |
           cp qa-a.txt /tmp/base-a
           
-          mkdir /tmp/out /tmp/{before,after}{krmj,mkr}_video
+          mkdir /tmp/out /tmp/{before,after}{krmj,mkr,krj,r}_video
           sudo apt-get update -qq
           sudo apt-get install -y xvfb xauth libgl1-mesa-dri ffmpeg
           export SIZE=1280x720 LIBGL_ALWAYS_SOFTWARE=1
@@ -42,10 +42,10 @@ jobs:
             done
             wait
             for HZ in 30 60 120; do tail -6 /tmp/$MODE$HZ.log; grep 'DONE 0' /tmp/$MODE$HZ.log; done
-            VIDEO=1 HZ=60 timeout 500 xvfb-run -a "$GODOT" --rendering-method gl_compatibility --audio-driver Dummy --resolution "$SIZE" --fixed-fps 60 -s res://scripts/dev/gart_280.gd
+            VIDEO=1 HZ=60 timeout 720 xvfb-run -a "$GODOT" --rendering-method gl_compatibility --audio-driver Dummy --resolution "$SIZE" --fixed-fps 60 -s res://scripts/dev/gart_280.gd
           done
           for file in /tmp/out/after*.txt; do cmp "$file" "${file/after/before}"; done
-          for code in krmj_video mkr_video; do
+          for code in krmj_video mkr_video krj_video r_video; do
             ffmpeg -loglevel error -framerate 60 -i /tmp/before$code/%04d.jpg -framerate 60 -i /tmp/after$code/%04d.jpg -filter_complex "[0:v]crop=760:400:260:238,drawtext=text='2.79':x=12:y=8:fontsize=19:fontcolor=white[old];[1:v]crop=760:400:260:238,drawtext=text='2.80':x=12:y=8:fontsize=19:fontcolor=white[new];[old][new]hstack" -c:v libx264 -crf 15 -pix_fmt yuv420p /tmp/out/$code.mp4
           done
       - uses: actions/upload-artifact@v4

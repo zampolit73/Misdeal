@@ -25,7 +25,7 @@ func _run() -> void:
 	var hz=int(OS.get_environment("HZ"))
 	var video=OS.get_environment("VIDEO")=="1"
 	var orders=["krmj","rmkj","mkrj","krm","rmk","mkr","k","m","r","rj","kr","km","rm","krj","rmj"]
-	if video:orders=["krmj","mkr"]
+	if video:orders=["krmj","mkr","krj","r"]
 	for code in orders:
 		var solo=false
 		seed(713)
