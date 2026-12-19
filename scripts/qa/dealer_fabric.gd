@@ -235,8 +235,12 @@ void fragment(){
 	// the oxblood facing and let the nap soften the sleeve silhouette.
 	vec3 wool=mix(vec3(1.0),vec3(0.64,0.83,1.11),crown);
 	wool*=mix(vec3(1.0),vec3(1.0,0.91,0.73),sleeve*(1.0-border));
+	// Keep the facing in the shadow of the extended hood lip.
+	wool*=mix(vec3(1.0),vec3(0.63,0.72,0.85),hood*border);
 	ALBEDO*=wool;
 	EMISSION*=wool;
+	EMISSION+=hood*bound*vec3(0.29,0.146,0.061)*(0.35+lamp+0.28*moon)*hollow;
+	EMISSION+=coat*(1.0-border)*vec3(0.029,0.027,0.032)*hollow*(0.42+0.48*lamp+0.44*window_wrap);
 	EMISSION+=sleeve*(1.0-border)*vec3(0.012,0.011,0.013)*hollow*tuft;
 	float sewn=(crest_thread+0.32*dart)*hood*(1.0-border)*min(1.0,0.095/band_width);
 	EMISSION+=sewn*vec3(0.20,0.049,0.035)*(0.26+0.64*lamp+0.33*moon)*tuft*hollow;

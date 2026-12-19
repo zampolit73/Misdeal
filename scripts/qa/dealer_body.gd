@@ -154,6 +154,11 @@ func _hood_cut(p: Vector3) -> Vector3:
 	q.x -= 0.053*slack
 	q.y -= 0.104*slack+0.061*flank_fit
 	q.z -= 0.087*slack+0.022*flank_fit
+	var brim := smoothstep(0.56,0.99,p.z)*smoothstep(1.99,2.28,p.y)
+	q.z += 0.105*brim
+	q.y += 0.067*exp(-pow((p.x+0.027)*7.6,2.0))*brim-0.036*brim
+	q.x += 0.042*signf(p.x)*smoothstep(0.05,0.31,absf(p.x))*brim
+	q.y += 0.056*slack-0.039*slack*sin(p.x*8.0+1.21)
 	return q
 
 # Lower the double mantle over the armhole. Apply the same map to
@@ -1055,6 +1060,80 @@ func _fit_chin(wisps: ShaderMaterial) -> void:
 		rig.add_child(fibres)
 	fibres.material_override = wisps
 
+# A bias-cut shoulder wrap. The top edge returns under the beard and
+# the ends tuck under the mantle. All folds share one continuous surface.
+func _wrap_point(u: float, v: float) -> Vector3:
+	var a := absf(u)
+	var arc := sqrt(u*u+0.065)-0.255
+	var fall := 1.0-smoothstep(0.49,1.0,a)
+	var bias := 0.066*u+0.031*sin(4.7*u+0.6)
+	var y := 1.27+0.60*arc+bias-v*(0.49+0.18*fall+0.07*u)
+	var x := u*(0.78+0.23*v)+0.048*(1.0-a*a)*v
+	var t := v+0.094*sin(3.9*u+1.67*v)*sin(PI*v)
+	var folds := 0.054*exp(-pow((t-0.17)/0.115,2.0))
+	folds += 0.072*exp(-pow((t-0.49)/0.15,2.0))
+	folds += 0.044*exp(-pow((t-0.84)/0.135,2.0))
+	var z := 0.933-0.040*v-0.42*smoothstep(0.58,1.0,a)
+	z -= 0.238*(1.0-smoothstep(0.06,0.34,a))*(1.0-smoothstep(0.28,0.57,v))
+	z += folds*(0.56+0.44*fall)-0.108*exp(-v*35.0)-0.092*exp((v-1.0)*34.0)
+	return Vector3(x,y,z)
+
+func _fit_wrap() -> void:
+	if rig.get_node_or_null("ShoulderWrap")!=null:
+		return
+	var brush := SurfaceTool.new()
+	brush.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for j: int in range(41):
+		var v := j/40.0
+		for i: int in range(97):
+			var u := i/48.0-1.0
+			var p := _wrap_point(u,v)
+			var du := _wrap_point(u+0.001,v)-_wrap_point(u-0.001,v)
+			var dv := _wrap_point(u,v+0.001)-_wrap_point(u,v-0.001)
+			var pull := 0.15*smoothstep(0.08,0.43,absf(u))*(1.0-v)
+			brush.set_bones(PackedInt32Array([chest,hood_guides[1 if u<0 else 2],0,0]))
+			brush.set_weights(PackedFloat32Array([1.0-pull,pull,0,0]))
+			brush.set_uv(Vector2(0.5+0.5*u,v))
+			brush.set_normal(dv.cross(du).normalized())
+			brush.add_vertex(p)
+			if i>0 and j>0:
+				var k := j*97+i
+				for index: int in [k-98,k-97,k,k-98,k,k-1]:
+					brush.add_index(index)
+	var wrap := MeshInstance3D.new()
+	wrap.name = "ShoulderWrap"
+	wrap.mesh = brush.commit()
+	wrap.skin = rig.create_skin_from_rest_transforms()
+	wrap.skeleton = NodePath("..")
+	wrap.layers = portrait.layers
+	wrap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var velvet := ShaderMaterial.new()
+	velvet.shader = Shader.new()
+	velvet.shader.code = """
+shader_type spatial;
+render_mode cull_disabled;
+void fragment(){
+	vec3 n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
+	float amber=max(0.0,dot(n,normalize(vec3(-0.82,0.83,0.45))));
+	float sky=max(0.0,dot(n,normalize(vec3(0.66,0.73,0.25))));
+	float velvet=pow(1.0-clamp(abs(dot(NORMAL,VIEW)),0.0,1.0),2.0);
+	float hem=abs(UV.y-0.91);
+	float footprint=max(0.001,fwidth(UV.y));
+	float thread=(1.0-smoothstep(0.002,0.008+footprint,hem))*min(1.0,0.012/footprint);
+	float selvage=1.0-smoothstep(0.028,0.041+footprint,hem);
+	float shade=0.48+0.52*smoothstep(0.0,0.24,abs(UV.x-0.5)+0.21*UV.y);
+	float yarn=sin(920.0*UV.x+5.0*sin(11.0*UV.y))*(1.0-smoothstep(0.001,0.006,fwidth(UV.x)));
+	vec3 dye=mix(vec3(0.062,0.054,0.073),vec3(0.13,0.023,0.022),selvage);
+	vec3 light=vec3(0.16,0.083,0.045)*amber+vec3(0.064,0.087,0.138)*sky;
+	ALBEDO=dye*shade*(0.85+0.06*yarn);
+	EMISSION=shade*(dye*0.41+light*(0.81+0.45*velvet)+thread*vec3(0.34,0.18,0.075)*(0.42+amber));
+	ROUGHNESS=0.89;
+	SPECULAR=0.085;
+}
+"""
+	wrap.material_override = velvet
+	rig.add_child(wrap)
+
 func reveal_head(ink: Material) -> void:
 	# Preserve the modeled eyes, skin, lips and hair as distinct lit surfaces.
 	var shader := Shader.new()
@@ -1093,7 +1172,7 @@ void fragment(){
 	// Project the hood lip in bind space and bias its penumbra
 	// by the skull turn rather than the faster pupil movement.
 	float brim=y+0.91*x*x+0.024*x-0.13*x*head_turn;
-	float hood=1.0-0.76*smoothstep(2.086,2.258,brim);
+	float hood=1.0-0.81*smoothstep(2.064,2.234,brim);
 	float orbit=length(vec2((abs(x)-0.13)*9.2,(y-2.047)*17.0));
 	float socket=1.0-smoothstep(0.19,1.19,orbit);
 	float nose=exp(-pow(abs(x)*24.0,2.0)-pow(abs(y-1.94)*11.0,2.0));
@@ -1438,6 +1517,7 @@ void fragment(){
 		mat.set_shader_parameter("pigment",source.albedo_color)
 		mat.set_shader_parameter("shine",1.0 if source.resource_name in ["Iris","Catchlight"] else (0.37 if source.resource_name == "Sclera" else 0.0))
 		portrait.set_surface_override_material(index,mat)
+	_fit_wrap()
 	for part: String in ["Visage", "Cowl", "Mantlet"]:
 		(rig.find_child(part, true, false) as MeshInstance3D).show()
 
