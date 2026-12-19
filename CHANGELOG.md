@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Granary QA · 2026-12-19** [218f0b2c](https://github.com/zampolit73/Misdeal/actions/runs/50470981062). Added normal and wounded Mage/Knight/Ranger counterstrike captures and synchronized the wounded test HP bar.
+
 **V32 QA · 2026-12-18** [Blade recovery 0bfb10e7](https://github.com/zampolit73/Misdeal/actions/runs/50308500892). Smoothed Knight blade recovery and adjusted diagonal shield contact in the Sealed Granary preview. Ranger follows only during counterstrike approach.
 
 **V32 QA · 2026-12-18** [Blade review 3730459c](https://github.com/zampolit73/Misdeal/actions/runs/50266412614). Angle the Knight blade toward the shield opponent in the Act II preview. Log shared blade samples on native damage frames.
