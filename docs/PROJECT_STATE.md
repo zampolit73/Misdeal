@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.77 · ac338ef (2026-12-19)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) samples the tailored mantle and drives two additional fold bones on contact. The runtime rig has 25 imported bones and five guides.
+
 **Table 3D V0.76 · 4269dbd (2026-12-19)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) adds three motion guides at runtime to the 25 imported bones. All four hood surfaces share the response. The original GLB remains unchanged.
 
 **Table 3D V0.75 · 96a0eef (2026-12-19)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) now fits shoulder cloth, bindings and pins in one bind-space pass. Cowl, face and beard appearance preserved. Costume candidate only.
