@@ -167,8 +167,13 @@ func _garment_cut(p: Vector3, mantle: bool) -> Vector3:
 	var fall := smoothstep(0.60,1.23,absf(p.x))*smoothstep(0.52,1.39,p.y)
 	var lapel := smoothstep(0.18,0.68,p.z)*smoothstep(0.21,0.48,absf(p.x))
 	var line := absf(p.x)-0.29*p.y+0.052*signf(p.x)
-	var pleat := 0.036*sin(22.0*line+0.47)*lapel*(1.0-smoothstep(1.27,1.78,p.y))
-	return p+Vector3(-signf(p.x)*(0.046*drop+0.091*fall),-0.166*drop-0.174*fall,0.034*drop-0.057*fall+pleat)
+	var pleat := 0.024*sin(16.0*line+0.47)*lapel*(1.0-smoothstep(1.27,1.78,p.y))
+	# Let the lapel roll over the collarbone instead of flaring at the corner.
+	var roll := smoothstep(0.41,0.84,absf(p.x))*smoothstep(0.85,1.48,p.y)
+	roll *= smoothstep(0.14,0.66,p.z)
+	var bias := 0.80+0.20*signf(p.x)
+	pleat += roll*(0.035-0.066*smoothstep(0.62,0.95,absf(p.x)))
+	return p+Vector3(-signf(p.x)*(0.046*drop+0.091*fall+0.04*roll),-0.166*drop-0.174*fall-0.093*roll*bias,0.034*drop-0.057*fall+pleat)
 
 # A continuous field across seam duplicates keeps the woven cuff attached.
 func _sleeve_cut(p: Vector3) -> Vector3:
@@ -187,6 +192,52 @@ func _sleeve_cut(p: Vector3) -> Vector3:
 func _cut_piece(p: Vector3, mantle: bool, sleeve: bool) -> Vector3:
 	return _sleeve_cut(p) if sleeve else _garment_cut(p,mantle)
 
+# The first 44 warp stations end at the brass cuff seam. Filter along
+# each yarn, keeping the radial shape, UV seam and cuff endpoints intact.
+func _ease_sleeve(data: Array) -> void:
+	var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
+	var uv: PackedVector2Array = data[Mesh.ARRAY_TEX_UV]
+	var grid := {}
+	var rows := {}
+	for i: int in range(uv.size()):
+		var key := Vector2i(roundi(uv[i].x*2048),roundi((1.0-uv[i].y)*2048))
+		grid[key] = i
+		rows[key.y] = true
+	var order := rows.keys()
+	order.sort()
+	if order.size()<44:
+		push_warning("Missing sleeve stations")
+		return
+	var relaxed := points.duplicate()
+	var softened := normals.duplicate()
+	var changed := 0
+	for i: int in range(uv.size()):
+		var row := order.bsearch(roundi((1.0-uv[i].y)*2048))
+		if row<4 or row>39:
+			continue
+		var u := roundi(uv[i].x*2048)
+		var pos := Vector3.ZERO
+		var axis := Vector3.ZERO
+		var total := 0.0
+		for j: int in range(-4,5):
+			var sample_id: int = grid.get(Vector2i(u,order[row+j]),-1)
+			if sample_id<0:
+				continue
+			var w := float(5-absi(j))
+			pos += points[sample_id]*w
+			axis += normals[sample_id]*w
+			total += w
+		if total<24.9 or axis.length_squared()<0.001:
+			continue
+		var ease := smoothstep(4,11,row)*(1.0-smoothstep(35,40,row))
+		relaxed[i] = points[i].lerp(pos/total,0.83*ease)
+		softened[i] = normals[i].lerp(axis.normalized(),0.84*ease).normalized()
+		changed += 1
+	data[Mesh.ARRAY_VERTEX] = relaxed
+	data[Mesh.ARRAY_NORMAL] = softened
+	print("DEALER_SLEEVE_EASE ",changed)
+
 func _fit_garment(part: MeshInstance3D, mantle: bool, sleeve: bool = false) -> void:
 	var source := part.mesh as ArrayMesh
 	if source==null or source.get_blend_shape_count()>0:
@@ -194,6 +245,8 @@ func _fit_garment(part: MeshInstance3D, mantle: bool, sleeve: bool = false) -> v
 	var shaped := ArrayMesh.new()
 	for surface: int in range(source.get_surface_count()):
 		var data := source.surface_get_arrays(surface)
+		if sleeve and surface==0:
+			_ease_sleeve(data)
 		var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
 		var normals: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
 		for i: int in range(points.size()):

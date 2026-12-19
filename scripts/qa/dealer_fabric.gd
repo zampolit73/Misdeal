@@ -42,13 +42,14 @@ float drape(vec2 uv){
 	float breath=strain.y;
 	float grain=handed*cos(a);
 	float bias=0.012*sin(3.0*a+handed)+0.006*cos(5.0*a-0.23);
-	float drag=0.045*grain+bias+0.013*flex;
+
 	float cap=0.61*ridge((t-0.118-0.066*grain-bias-0.009*breath)/0.027);
 	cap+=0.42*ridge((t-0.180+0.051*grain-0.007*breath)/0.018);
-	float folds=0.78*ridge((t-0.406+drag-0.012*breath)/0.029);
-	folds+=ridge((t-0.499-0.57*drag-0.036*cos(2.0*a)+0.011*flex)/0.023);
-	folds+=0.71*ridge((t-0.595-0.056*grain-bias-0.016*flex)/0.036);
-	return over*(upper*cap+elbow*folds*(0.91+0.26*flex));
+	// A long diagonal pull ends in a short compression fold inside the arm.
+	float inside=smoothstep(-0.87,0.46,grain);
+	float folds=0.79*ridge((t-0.456+0.112*grain+bias-0.022*flex)/0.054);
+	folds+=0.65*inside*ridge((t-0.567-0.049*grain+0.009*breath)/0.035);
+	return over*(upper*cap*0.60+elbow*folds*(0.91+0.26*flex));
 }
 void vertex(){
 	pleat_height=0.0;
