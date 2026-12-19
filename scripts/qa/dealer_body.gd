@@ -195,6 +195,95 @@ var hood_last := -INF
 var hood_angles := [Vector2.ZERO,Vector2.ZERO,Vector2.ZERO]
 var hood_speed := [Vector2.ZERO,Vector2.ZERO,Vector2.ZERO]
 
+# Sample the top of the tailored mantle in bind space, including its
+# fractional Head weight. The folded return below the seam stays tucked.
+var contact_joints: Array[int] = []
+var contact_points: Array[Vector4] = []
+var shoulder_caps: Array[Vector4] = []
+var compression := Vector2.ZERO
+var contact_need := Vector2.ZERO
+
+func _fold_mix(p: Vector3) -> float:
+	var shoulder := smoothstep(0.44,0.54,absf(p.x))*smoothstep(1.55,1.82,p.y)
+	shoulder *= (1.0-smoothstep(1.98,2.25,p.y))*smoothstep(0.05,0.33,p.z)
+	var warp := p.y+0.43*p.z+0.12*p.x
+	return shoulder*(0.76+0.21*cos(23.0*(warp-2.10)))
+
+func _sample_shoulders(mantle: MeshInstance3D) -> void:
+	var peaks := {}
+	for surface: int in range(mantle.mesh.get_surface_count()):
+		var data := mantle.mesh.surface_get_arrays(surface)
+		var vertices: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+		var bones: PackedInt32Array = data[Mesh.ARRAY_BONES]
+		var weights: PackedFloat32Array = data[Mesh.ARRAY_WEIGHTS]
+		for i: int in range(vertices.size()):
+			var p := vertices[i]
+			if p.y<1.57 or absf(p.x)<0.37 or absf(p.x)>0.84 or p.z<0.14 or p.z>0.76:
+				continue
+			var cell := Vector2i(roundi(p.x/0.065),roundi(p.z/0.065))
+			if peaks.has(cell) and peaks[cell].y>=p.y:
+				continue
+			var share := 0.0
+			for k: int in range(i*4,i*4+4):
+				var slot := bones[k]
+				if mantle.skin.get_bind_name(slot)==&"Head" or (mantle.skin.get_bind_name(slot)==&"" and mantle.skin.get_bind_bone(slot)==head):
+					share += weights[k]
+			peaks[cell] = Vector4(p.x,p.y,p.z,share)
+	shoulder_caps.assign(peaks.values())
+	# Use only the exposed fold nearest the top in each longitudinal strip.
+	var samples := {}
+	for point: Vector4 in contact_points:
+		var height := _support(Vector3(point.x,point.y,point.z),shoulder_caps)
+		var gap := point.y-height
+		if gap<0.0 or gap>0.075:
+			continue
+		var strip := Vector2i(signi(roundi(point.x*10)),roundi(point.z/0.05))
+		if not samples.has(strip) or gap<samples[strip].w:
+			samples[strip] = Vector4(point.x,point.y,point.z,gap)
+	contact_points.assign(samples.values())
+	print("DEALER_COLLAR ",shoulder_caps.size()," samples ",contact_points.size())
+
+# Rounded caps under the sampled surface. A paraboloid avoids sharp
+# changes of the contact normal as a fold slides across a grid cell.
+func _support(p: Vector3, caps: Array[Vector4]) -> float:
+	var top := -1.0
+	for cap: Vector4 in caps:
+		var dx := p.x-cap.x
+		var dz := p.z-cap.z
+		top = maxf(top,cap.y-5.5*(dx*dx+dz*dz))
+	return top
+
+func _contact_hood(dt: float) -> void:
+	if contact_joints.size()!=2:
+		return
+	var rest := rig.get_bone_rest(head)
+	var inverse := rest.affine_inverse()
+	var skull := rig.get_bone_pose(head)*inverse
+	var caps: Array[Vector4] = []
+	for cap: Vector4 in shoulder_caps:
+		var p := Vector3(cap.x,cap.y,cap.z)
+		var q := p.lerp(skull*p,cap.w)
+		caps.append(Vector4(q.x,q.y,q.z,0.0))
+	contact_need = Vector2.ZERO
+	for i: int in range(2):
+		var guide := rig.get_bone_pose(hood_guides[i+1])
+		var moving := guide*inverse
+		var side := -1.0 if i==0 else 1.0
+		for point: Vector4 in contact_points:
+			if point.x*side<0.0:
+				continue
+			var p := Vector3(point.x,point.y,point.z)
+			var weight := 0.84*smoothstep(1.47,1.89,p.y)*smoothstep(-0.18,0.72,p.z)
+			var q := (skull*p).lerp(moving*p,weight)
+			var depth := _support(q,caps)+0.009-q.y
+			contact_need[i] = maxf(contact_need[i],depth/maxf(0.24,weight*_fold_mix(p)))
+		var goal := minf(0.145,contact_need[i])
+		# Fast unilateral stop, slow unloading of the gathered velvet.
+		var release := 0.0 if dt<0.0 or dt>0.25 else exp(-15.0*dt)
+		compression[i] = maxf(goal,lerpf(goal,compression[i],release))
+		guide.origin += Vector3(side*0.32,1.0,0.19)*compression[i]
+		rig.set_bone_pose(contact_joints[i],guide)
+
 func _bind_hood(part: MeshInstance3D) -> void:
 	var cloth := part.skin.duplicate() as Skin
 	var slot := -1
@@ -206,12 +295,15 @@ func _bind_hood(part: MeshInstance3D) -> void:
 		push_warning("Cowl has no head binding")
 		return
 	var base := cloth.get_bind_count()
-	for label: String in ["HoodRim","HoodLeft","HoodRight"]:
+	for label: String in ["HoodRim","HoodLeft","HoodRight","FoldLeft","FoldRight"]:
 		var joint := rig.add_bone(label)
 		rig.set_bone_parent(joint,chest)
 		rig.set_bone_rest(joint,rig.get_bone_rest(head))
 		rig.reset_bone_pose(joint)
-		hood_guides.append(joint)
+		if hood_guides.size()<3:
+			hood_guides.append(joint)
+		else:
+			contact_joints.append(joint)
 		cloth.add_bind(joint,cloth.get_bind_pose(slot))
 	var source := part.mesh as ArrayMesh
 	var shaped := ArrayMesh.new()
@@ -244,6 +336,13 @@ func _bind_hood(part: MeshInstance3D) -> void:
 			weights[k+1] = share*rim
 			weights[k+2] = share*flap
 			weights[k+3] = maxf(0.0,1.0-share)
+			var fold := _fold_mix(p)
+			if fold>0.0 and rim==0.0:
+				bones[k+1] = base+(3 if p.x<0 else 4)
+				weights[k+1] = share*flap*fold
+				weights[k+2] -= weights[k+1]
+				if fold>0.44 and share>0.999 and p.z>0.26 and p.z<0.68:
+					contact_points.append(Vector4(p.x,p.y,p.z,share))
 		data[Mesh.ARRAY_BONES] = bones
 		data[Mesh.ARRAY_WEIGHTS] = weights
 		shaped.add_surface_from_arrays(source.surface_get_primitive_type(surface),data)
@@ -282,6 +381,8 @@ func _settle_hood(time: float) -> void:
 		rig.set_bone_pose_position(joint,rig.get_bone_pose_position(head)+Vector3(0,lift-sag,0.014))
 		rig.set_bone_pose_scale(joint,rig.get_bone_pose_scale(head))
 		rig.set_bone_pose_rotation(joint,Quaternion(Vector3.UP,turn.x)*Quaternion(Vector3.RIGHT,turn.y))
+
+	_contact_hood(dt)
 
 func mount() -> bool:
 	var doc := GLTFDocument.new()
@@ -544,6 +645,7 @@ void fragment(){
 }
 """
 						mesh.set_surface_override_material(i, lining)
+	_sample_shoulders(model.find_child("Mantlet",true,false) as MeshInstance3D)
 	return meshes.size() == 10
 
 # Bind-space UV2 is shared by the skin, moustache, beard and guard hair.
@@ -1340,13 +1442,15 @@ func _offset(bone: int, delta: Vector3) -> void:
 	rig.set_bone_pose_position(bone,rig.get_bone_rest(bone).origin+delta)
 
 func check_motion() -> bool:
-	if hood_guides.size()!=3:
+	if hood_guides.size()!=3 or contact_joints.size()!=2 or contact_points.is_empty():
 		return false
 	aim(0.0,0.0)
 	hood_last = -INF
 	_settle_hood(0.0)
 	aim(0.17,0.04)
 	_settle_hood(0.05)
+	if not compression.is_finite() or compression.length()>0.206:
+		return false
 	if hood_angles[0].x<=hood_angles[1].x or hood_angles[0].x>=0.17:
 		return false
 	aim(0.0,0.0)
