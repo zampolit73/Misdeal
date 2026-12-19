@@ -187,6 +187,102 @@ func _fit_garment(part: MeshInstance3D, mantle: bool) -> void:
 	part.mesh = shaped
 	print("DEALER_MANTLE_FIT " if mantle else "DEALER_HOOD_FIT ",shaped.get_surface_count())
 
+# Three damped cloth guides share the head pivot, but rotate relative to
+# Chest. The scalp stays on Head and the lower return rests on the mantle.
+var hood_guides: Array[int] = []
+var hood_target := Vector2.ZERO
+var hood_last := -INF
+var hood_angles := [Vector2.ZERO,Vector2.ZERO,Vector2.ZERO]
+var hood_speed := [Vector2.ZERO,Vector2.ZERO,Vector2.ZERO]
+
+func _bind_hood(part: MeshInstance3D) -> void:
+	var cloth := part.skin.duplicate() as Skin
+	var slot := -1
+	for i: int in range(cloth.get_bind_count()):
+		if cloth.get_bind_name(i)==&"Head" or (cloth.get_bind_name(i)==&"" and cloth.get_bind_bone(i)==head):
+			slot = i
+			break
+	if slot<0:
+		push_warning("Cowl has no head binding")
+		return
+	var base := cloth.get_bind_count()
+	for label: String in ["HoodRim","HoodLeft","HoodRight"]:
+		var joint := rig.add_bone(label)
+		rig.set_bone_parent(joint,chest)
+		rig.set_bone_rest(joint,rig.get_bone_rest(head))
+		rig.reset_bone_pose(joint)
+		hood_guides.append(joint)
+		cloth.add_bind(joint,cloth.get_bind_pose(slot))
+	var source := part.mesh as ArrayMesh
+	var shaped := ArrayMesh.new()
+	for surface: int in range(source.get_surface_count()):
+		var data := source.surface_get_arrays(surface)
+		var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+		var bones: PackedInt32Array = data[Mesh.ARRAY_BONES]
+		var weights: PackedFloat32Array = data[Mesh.ARRAY_WEIGHTS]
+		for i: int in range(points.size()):
+			var k := i*4
+			var p := points[i]
+			var share := 0.0
+			var anchor := -1
+			for j: int in range(k,k+4):
+				if bones[j]==slot:
+					share += weights[j]
+				elif weights[j]>0.0:
+					anchor = bones[j]
+			if share<=0.0:
+				continue
+			var side := smoothstep(0.15,0.44,absf(p.x))*(1.0-smoothstep(2.11,2.43,p.y))
+			var free := smoothstep(1.47,1.89,p.y)*smoothstep(-0.18,0.72,p.z)
+			var rim := free*(1.0-side)*0.55
+			var flap := free*side*0.84
+			bones[k] = slot
+			bones[k+1] = base
+			bones[k+2] = base+(1 if p.x<0 else 2)
+			bones[k+3] = maxi(0,anchor)
+			weights[k] = share*(1.0-rim-flap)
+			weights[k+1] = share*rim
+			weights[k+2] = share*flap
+			weights[k+3] = maxf(0.0,1.0-share)
+		data[Mesh.ARRAY_BONES] = bones
+		data[Mesh.ARRAY_WEIGHTS] = weights
+		shaped.add_surface_from_arrays(source.surface_get_primitive_type(surface),data)
+		shaped.surface_set_material(surface,source.surface_get_material(surface))
+		shaped.surface_set_name(surface,source.surface_get_name(surface))
+	part.skin = cloth
+	part.mesh = shaped
+	print("DEALER_HOOD_GUIDES ",hood_guides.size()," surfaces ",shaped.get_surface_count())
+
+func _settle_hood(time: float) -> void:
+	var dt := time-hood_last
+	hood_last = time
+	for i: int in range(hood_guides.size()):
+		var side := 0.0 if i==0 else (-1.0 if i==1 else 1.0)
+		var goal := hood_target*(0.89 if i==0 else 0.63)
+		var freq := 22.0 if i==0 else 13.5+side*0.7
+		var angle: Vector2 = hood_angles[i]
+		var speed: Vector2 = hood_speed[i]
+		if dt<0.0 or dt>0.25:
+			angle = goal
+			speed = Vector2.ZERO
+		elif dt>0.0:
+			# Exact critical damping, including when the QA camera pauses.
+			var decay := exp(-freq*dt)
+			var offset := angle-goal
+			var impulse := speed+offset*freq
+			angle = goal+(offset+impulse*dt)*decay
+			speed = (speed-impulse*freq*dt)*decay
+		hood_angles[i] = angle
+		hood_speed[i] = speed
+		var drag := (angle-hood_target).limit_length(0.083 if i==0 else 0.135)
+		var turn := hood_target+drag
+		var joint := hood_guides[i]
+		var sag := 0.016 if i==0 else 0.038
+		var lift := clampf(side*drag.x*0.21,-0.024,0.024)
+		rig.set_bone_pose_position(joint,rig.get_bone_pose_position(head)+Vector3(0,lift-sag,0.014))
+		rig.set_bone_pose_scale(joint,rig.get_bone_pose_scale(head))
+		rig.set_bone_pose_rotation(joint,Quaternion(Vector3.UP,turn.x)*Quaternion(Vector3.RIGHT,turn.y))
+
 func mount() -> bool:
 	var doc := GLTFDocument.new()
 	var state := GLTFState.new()
@@ -428,6 +524,7 @@ void fragment(){
 			# environment reflection from outlining the cheeks.
 			if mesh.name == &"Cowl":
 				_fit_garment(mesh as MeshInstance3D,false)
+				_bind_hood(mesh as MeshInstance3D)
 				for i: int in range(mesh.mesh.get_surface_count()):
 					var mat := mesh.mesh.surface_get_material(i)
 					if mat != null and mat.resource_name == "Shadow":
@@ -1158,11 +1255,13 @@ void fragment(){
 		(rig.find_child(part, true, false) as MeshInstance3D).show()
 
 func aim(yaw: float, pitch: float, focus_yaw: float = INF) -> void:
+	hood_target = Vector2(yaw,pitch)
 	head_follow = clampf(yaw / 0.17,-1.0,1.0)
 	glance = clampf((yaw if is_inf(focus_yaw) else focus_yaw) * 8.0,-1.0,1.0)
 	rig.set_bone_pose_rotation(head, Quaternion(Vector3.UP, yaw) * Quaternion(Vector3.RIGHT, pitch))
 
 func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> void:
+	_settle_hood(time)
 	# Close sharply, hold, then open more slowly. Eye glints disappear
 	# with the iris instead of crossing the lash on a downward glance.
 	var phase_eye := fposmod(time,4.8)-2.0
@@ -1241,6 +1340,22 @@ func _offset(bone: int, delta: Vector3) -> void:
 	rig.set_bone_pose_position(bone,rig.get_bone_rest(bone).origin+delta)
 
 func check_motion() -> bool:
+	if hood_guides.size()!=3:
+		return false
+	aim(0.0,0.0)
+	hood_last = -INF
+	_settle_hood(0.0)
+	aim(0.17,0.04)
+	_settle_hood(0.05)
+	if hood_angles[0].x<=hood_angles[1].x or hood_angles[0].x>=0.17:
+		return false
+	aim(0.0,0.0)
+	for tick: int in range(1,25):
+		_settle_hood(0.05+tick/24.0)
+	for angle: Vector2 in hood_angles:
+		if not angle.is_finite() or angle.length()>0.001:
+			return false
+	hood_last = -INF
 	pose(0, -1, 0)
 	rig.force_update_all_bone_transforms()
 	pose(2.0,-1,0.0)
