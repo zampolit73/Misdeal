@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Granary QA · 2026-12-19** [218f0b2c](https://github.com/zampolit73/Misdeal/actions/runs/50470981062). Next isolate the shield rim vs Ranger at frame 216 in MKR and MKRw. Preserve second hit 304 and Knight contacts. Preview only.
+
 **V32 QA · 2026-12-18** [Blade recovery 0bfb10e7](https://github.com/zampolit73/Misdeal/actions/runs/50308500892). Keep on qa/act2-retarget-v32. Next inspect MKR counterstrike in motion, including injured setup. All 123 roster pairs passed, 264/264 blade contacts.
 
 **V32 QA · 2026-12-18** [Blade review 3730459c](https://github.com/zampolit73/Misdeal/actions/runs/50266412614). Supersedes the RKM/MK high blade finding. Seven shield strikes checked at damage. Next inspect recovery from the pitched cell and other orders before promotion.
