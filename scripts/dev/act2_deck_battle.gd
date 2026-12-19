@@ -1066,25 +1066,33 @@ func _gart_contact_shift(actor: BattleUnit, rest: Vector2) -> Vector2:
 	var blend := 0.0
 	if _gart_strikes.has(actor):
 		var strike: Array = _gart_strikes[actor]
-		victim = strike[0]
-		blend = 1.0 - smoothstep(0.055, 0.25, float(strike[1]))
+		# Lock the lunge once at impact. Recovery must not track a moving
+		# victim or inherit motion from the other attacker's recovery.
+		if strike.size() == 2:
+			strike.append(_gart_reach(actor, strike[0], rest))
+		var elapsed := float(strike[1])
 		strike[1] += _gart_step
-		if strike[1] >= 0.25:
+		if strike[1] >= 0.28:
 			_gart_strikes.erase(actor)
+		var extension: Vector2 = strike[2]
+		return rest + extension * (1.0 - smoothstep(0.05, 0.28, elapsed))
 	elif is_instance_valid(victim) and victim.alive:
 		var gap := actor.position.distance_to(victim.position) - actor.attack_range - victim.body_radius
-		if gap <= 0.5:
-			blend = 1.0 - smoothstep(0.0, 0.17, actor.attack_cooldown)
-		elif actor.attack_cooldown <= 0.0:
-			blend = 1.0 - smoothstep(0.0, 14.0, gap)
+		blend = (1.0 - smoothstep(0.0, 0.19, actor.attack_cooldown)) * (1.0 - smoothstep(0.5, 16.0, gap))
 	if blend <= 0.0 or not is_instance_valid(victim):
 		return rest
+	return rest + _gart_reach(actor, victim, rest) * blend
+
+func _gart_reach(actor: BattleUnit, victim: BattleUnit, rest: Vector2) -> Vector2:
+	if not is_instance_valid(victim):
+		return Vector2.ZERO
+	var pet := actor.visual_role == "jack"
 	var reach := 54.0 if pet else 74.0
 	var side := -1.0 if victim.position.x < actor.position.x else 1.0
 	var delta := victim.position + victim.combat_art_shift - actor.position - rest
 	var dx := side * maxf(0.0, side * delta.x - reach)
 	var dy := clampf(delta.y + 28.0, -42.0, 0.0) if pet else clampf(delta.y - 27.0, -12.0, 14.0)
-	return rest + Vector2(dx, dy).limit_length(38.0 if pet else 54.0) * blend
+	return Vector2(dx, dy).limit_length(38.0 if pet else 54.0)
 
 
 func _layout_unit_captions() -> void:
@@ -1124,6 +1132,9 @@ func _layout_unit_captions() -> void:
 		_gart_rest[actor] = shift
 		if active:
 			shift = _gart_contact_shift(actor, shift)
+		elif actor.visual_role == "jack":
+			# If Gart dies mid-bite, release the last rendered pose gradually.
+			shift = actor.combat_art_shift.move_toward(Vector2.ZERO, 300.0 * _gart_step)
 		_gart_offsets[actor] = shift
 		actor.combat_art_shift = shift
 		var pose := actor.transform
