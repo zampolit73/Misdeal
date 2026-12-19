@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.78 · 2026-12-19** [Gart effect anchors](docs/qa/travel_road_v5/gart_contact.md). Parent-layer combat effects now follow displaced fighters. Three formation traces matched.
+
 **Travel 2.77 · 2026-12-19** [Gart melee spacing](docs/qa/travel_road_v5/gart_spacing.md). Jack is visible more often in the full-party test. The recorded simulation trace matched the baseline.
 
 **Travel 2.76 · 2026-12-18** [Gart visual check](docs/qa/travel_road_v5/gart_visual.md). HUD clearance checked at three sizes. Next inspect melee overlap around Jack and Gart at six seconds in the 720p capture.

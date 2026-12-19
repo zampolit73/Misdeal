@@ -1080,6 +1080,7 @@ func _layout_unit_captions() -> void:
 		if shift.is_zero_approx() and not _gart_offsets.has(actor):
 			continue
 		_gart_offsets[actor] = shift
+		actor.combat_art_shift = shift
 		var pose := actor.transform
 		pose.origin += shift
 		RenderingServer.canvas_item_set_transform(actor.get_canvas_item(), pose)
