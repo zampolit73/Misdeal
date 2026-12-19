@@ -58,7 +58,8 @@ func fight(n: int) -> bool:
 func road() -> String:
 	var route_seed:=int(OS.get_environment("SEED"))
 	seed(route_seed)
-	if not await _start(5,false,false,route_seed):return "setup_error"
+	if not await _start(1 if tag=="duo" else 5,false,false,route_seed):return "setup_error"
+	print("ROAD jack ",state.get_event_outcome("jack"))
 	print("ROAD start ",tag," ",route_seed," ",state.party_roles," HP ",state.hero_current_hp)
 	for n in range(1,14):
 		if not _check(host.phase=="offer" and not host.route.offered.is_empty(),"offer "+str(n)):return "offer_error"
@@ -70,6 +71,11 @@ func road() -> String:
 			if c.has("fight")== (tag=="risk"):
 				card=c
 				break
+		if tag!="full":
+			for c in cards:
+				if c.id in ["act2_silent_millstone","act2_borrowed_bed","act2_night_collectors","act2_forest_share","act2_three_stone_knocks","act2_hunter_shelter","act2_price_of_protection","act2_sealed_granary","act2_convoy_in_ditch","act2_false_receipt","act2_rope_under_bridge"]:
+					card=c
+					break
 		print("ROAD card ",n," ",card.id," ",card.get("title","")," gold=",state.gold)
 		if not _check(host.choose_card(card.id),"select "+card.id):return "choice_error"
 		if n in [3,8,13]:
@@ -94,14 +100,15 @@ func road() -> String:
 		if n in [5,11,13]:
 			if not await _reopen():return "resume_error"
 	await snap("epilogue")
-	if not _check(host.choose_ending("city"),"city"):return "end_error"
+	var ending:="divide" if tag=="full" else "villages"
+	if not _check(host.choose_ending(ending),ending):return "end_error"
 	for j in 12:await process_frame
 	await snap("end")
 	var final:=_read()
-	_check(final.finished and final.road.ending=="city" and not service.can_continue(state,final),"terminal checkpoint")
+	_check(final.finished and final.road.ending==ending and not service.can_continue(state,final),"terminal checkpoint")
 	await _mount("res://scenes/main/main.tscn")
 	_check(view.get_node("ContinueButton").disabled,"menu finished")
-	return "city"
+	return ending
 
 func _run() -> void:
 	state=root.get_node("RunState")
