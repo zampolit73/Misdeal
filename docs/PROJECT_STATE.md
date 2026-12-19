@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.78 · 0c8b6fd (2026-12-19)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) uses a closer hood, dropped shoulders and slimmer sleeve geometry with more subdued highlights. Original rig and source GLB retained.
+
 **Table 3D V0.77 · ac338ef (2026-12-19)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) samples the tailored mantle and drives two additional fold bones on contact. The runtime rig has 25 imported bones and five guides.
 
 **Table 3D V0.76 · 4269dbd (2026-12-19)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) adds three motion guides at runtime to the 25 imported bones. All four hood surfaces share the response. The original GLB remains unchanged.

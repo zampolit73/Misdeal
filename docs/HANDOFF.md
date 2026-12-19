@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.78 · 0c8b6fd (2026-12-19)** F6 scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Compare 01_offer, 08_portrait, study_008 and study_040–078 with V0.77. Check the remaining transverse rolls at the elbows, dark sleeve legibility and wrist clearance on hardware.
+
 **Table 3D V0.77 · ac338ef (2026-12-19)** F6 scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Alternate focus and release. Compare study_039 and study_073 with V0.76. Check grazing angles and seam clearance between probes on hardware.
 
 **Table 3D V0.76 · 4269dbd (2026-12-19)** F6 scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Alternate card focus and release. Compare study_032–095 with V0.75 for subtle rim lag and settling at the temples. Check clearance on hardware. The pinned collar approximates contact without collision simulation.
