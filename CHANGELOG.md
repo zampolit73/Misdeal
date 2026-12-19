@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.76 · 4269dbd (2026-12-19)** Added damped motion to the hood rim and side folds while keeping the lower return anchored to the chest.
+
 **Table 3D V0.75 · 96a0eef (2026-12-19)** Lowered the wizard’s double mantle, softened sleeve gathers and paired midnight velvet with aged gold trim.
 
 **Table 3D V0.74 · 0111127 (2026-12-19)** Staggered the lower beard silhouette and added 20 tapered tufts with individual flyaways.
