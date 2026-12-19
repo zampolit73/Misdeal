@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.80 · eabaa25 (2026-12-20)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) now wears a skinned shoulder wrap and deeper hood. Existing mantle texture and rig reused. No external art imported.
+
 **Table 3D V0.79 · 4b21c61 (2026-12-19)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) filters the sleeve mesh along the arm at mount time and preserves the cuff seam. The collar rolls inward over each shoulder.
 
 **Table 3D V0.78 · 0c8b6fd (2026-12-19)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) uses a closer hood, dropped shoulders and slimmer sleeve geometry with more subdued highlights. Original rig and source GLB retained.
