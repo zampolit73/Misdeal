@@ -15,6 +15,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - {width: MKR, resolution: 1280x720}
+          - {width: MKRw, resolution: 1280x720}
           - {width: RK, resolution: 1280x720}
           - {width: RKM, resolution: 1280x720}
           - {width: MK, resolution: 1280x720}
@@ -66,7 +68,7 @@ jobs:
           done
           (cd "$d" && sha256sum *.mkv > frames.sha256)
           ! grep -Eq 'SCRIPT ERROR|Assertion failed|ERROR:' "$d/capture.log" || exit 1
-          case "${{ matrix.width }}" in MK|RKM|RK) exit 0 ;; esac
+          case "${{ matrix.width }}" in MKR|MKRw) grep -Eq '^COUNTER 1 [0-9]+ ranger ' "$d/capture.log" && exit 0 || exit 1 ;; MK|RKM|RK) exit 0 ;; esac
           for hz in 60 30 120; do
             timeout 600s "$g" --headless --path . --fixed-fps "$hz" --script res://scripts/dev/act2_retarget_review_v32.gd 2>&1 | tee "$d/trace-$hz.log"
             grep -q "V32 OK 44 pairs" "$d/trace-$hz.log"
