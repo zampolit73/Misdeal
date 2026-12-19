@@ -12,7 +12,7 @@ func configure_trial(b: Control, version: String) -> void:
 	recording = false
 
 func snapshot(b: Control) -> PackedByteArray:
-	if "MK" in args or "RKM" in args or "RK" in args or b.combat_elapsed >= 3.70: recording = true
+	if "MKR" in args or "MKRw" in args or "MK" in args or "RKM" in args or "RK" in args or b.combat_elapsed >= 3.70: recording = true
 	return super.snapshot(b)
 
 var blade_frame := -100
@@ -21,6 +21,8 @@ var blade_victim: BattleUnit
 
 func strike(attacker: BattleUnit, victim: BattleUnit, amount: float, stage: Node2D) -> void:
 	super.strike(attacker, victim, amount, stage)
+	if attacker.visual_role == "royal_deserter_shield":
+		print("COUNTER ", version_index, " ", frame_number, " ", victim.visual_role, " ", stage.display_point(attacker), " ", stage.display_point(victim))
 	if attacker.visual_role == "knight":
 		if victim.visual_role == "royal_deserter_shield":
 			blade_frame = frame_number
@@ -68,7 +70,7 @@ func finish_capture() -> void:
 func run() -> void:
 	if "960" in args: size = Vector2i(960, 540)
 	print("VIEWPORT ", size)
-	if "canvas" in args or "MK" in args or "RKM" in args or "RK" in args:
+	if "canvas" in args or "MKR" in args or "MKRw" in args or "MK" in args or "RKM" in args or "RK" in args:
 		await run_direct_pair()
 		return
 	for frame in 12: await process_frame
@@ -157,9 +159,10 @@ func run_direct_pair() -> void:
 	for frame in 12: await process_frame
 	assert(DisplayServer.get_name() != "headless")
 	root.size = size
-	injured = "canvas" in args
-	var key := "act2_sack_under_canvas" if injured else "act2_sealed_granary"
+	injured = "canvas" in args or "MKRw" in args
+	var key := "act2_sack_under_canvas" if "canvas" in args else "act2_sealed_granary"
 	var party: Array = PARTIES[0]
+	if "MKR" in args or "MKRw" in args: party = ["mage", "knight", "ranger"]
 	if "RK" in args: party = ["ranger", "knight"]
 	if "MK" in args: party = ["mage", "knight"]
 	if "RKM" in args: party = ["ranger", "knight", "mage"]
