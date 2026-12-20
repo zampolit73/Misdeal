@@ -8,15 +8,25 @@
       "role": "ui",
       "priority": 1,
       "goal": "Проверить перекрытие макушки волшебника полосой статуса в подготовке к бою",
-      "next": "На кадре F5 1280×720 в dbec37a виден край капюшона под панелью, макушка скрыта. Сравнить F5 в 960×540 с меню V0.83 и проверить позицию HUD в 3D без изменения 2D, раздачи и управления.",
+      "next": "Встроить одобренный D и 3–3–1–4 в 3D, проверить реплику, F4 и две ширины кадра.",
       "source": "docs/qa/TABLE_3D_PROTOTYPE.md",
-      "source_revision": "dbec37a1cb281eadc4b0fd049796c3bfed9cfe1f",
+      "source_revision": "b010f804d03febaa4eac6bafe9b8a2bf7b36c656",
       "gates": [
         "native",
         "visual"
       ],
       "needs": [],
-      "status": "todo"
+      "status": "in_progress",
+      "owner": "hud-d-3314",
+      "paths": [
+        "scripts/ui/hud_visual_v2.gd",
+        "scripts/table/table_scenery.gd",
+        "scripts/qa/table_view_smoke.gd",
+        "tests/unit/test_hud_visual_v2.gd",
+        "assets/ui/table_hud_d",
+        "THIRD_PARTY_ASSETS.json",
+        "docs/VISUAL_ASSET_REGISTRY.md"
+      ]
     },
     {
       "id": "TABLE-RETURN",
