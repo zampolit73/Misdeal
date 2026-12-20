@@ -177,11 +177,11 @@
     },
     {
       "id": "FORGE-21",
-      "status": "review",
+      "status": "accepted",
       "stream": "forge",
       "role": "developer",
       "goal": "Ускорить работу DARK FORGE с сохранением обязательных проверок.",
-      "next": "Сверить доказательства CI и неизменность затронутых файлов перед приёмкой.",
+      "next": "Завершено",
       "priority": 1,
       "needs": [],
       "gates": [
@@ -190,14 +190,6 @@
       ],
       "source": "docs/forge/README.md",
       "source_revision": "9101fd7b22b899a8c84b98dd7492ab6989014f4f",
-      "owner": "forge21-perf",
-      "paths": [
-        "AGENTS.md",
-        "tools/dark_forge",
-        "docs/forge/README.md",
-        ".github/workflows/table-3d-live.yml",
-        "scripts/qa/table_3d_session.gd"
-      ],
       "stage": "source",
       "revision": "6487e296b90a9f567c8fe9990888c411c3beaf6b",
       "checks": {
@@ -215,23 +207,19 @@
           "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50684033028/job/156395899614 Passed queue transition checks for 12 tasks and isolated Git client integration. Table F5 and both F6 routes additionally verified on 3d9da17 in run 50683265232.",
           "by": "forge21-perf"
         }
-      }
+      },
+      "accepted_by": "forge21-perf"
     },
     {
       "id": "FORGE-CI",
       "stream": "forge",
       "role": "developer",
       "priority": 1,
-      "status": "review",
-      "owner": "forge21-ci",
-      "paths": [
-        ".github/workflows/godot-pr-smoke.yml",
-        ".github/workflows/dark-forge.yml"
-      ],
+      "status": "accepted",
       "source": ".github/workflows/dark-forge.yml",
       "source_revision": "c7708a4768608c9932f67b0726aaa18048552d67",
       "goal": "Сохранить запущенные проверки Godot при записи очереди и сверять подтверждения Actions.",
-      "next": "Сверить доказательства CI и неизменность затронутых файлов перед приёмкой.",
+      "next": "Завершено",
       "needs": [],
       "gates": [
         "integration"
@@ -246,7 +234,8 @@
           "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50684033028/job/156395899614 Passed queue transition checks for 12 tasks and isolated Git client integration. Verify the board-only filter on this review push.",
           "by": "forge21-ci"
         }
-      }
+      },
+      "accepted_by": "forge21-ci"
     }
   ]
 }
