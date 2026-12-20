@@ -18,7 +18,7 @@ jobs:
       - run: |
           mkdir /tmp/out
           "$GODOT" --headless --editor --import --quit > /tmp/import.log 2>&1 || { tail -50 /tmp/import.log; exit 1; }
-          grep -A2 'SCRIPT ERROR' /tmp/import.log || true
+          if grep -A2 'SCRIPT ERROR' /tmp/import.log; then exit 1; fi
       - run: |
           for suite in act2_southern_road_deck_smoke act2_campaign_save_smoke act2_enemy_roles_batch2_smoke; do
             XDG_DATA_HOME=$(mktemp -d) timeout 240 "$GODOT" --headless --fixed-fps 60 -s res://scripts/dev/$suite.gd > /tmp/out/$suite.log 2>&1 || tail -16 /tmp/out/$suite.log

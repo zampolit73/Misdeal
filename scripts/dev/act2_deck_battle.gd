@@ -239,7 +239,7 @@ func _spawn_unit(data: UnitData, team: int, spawn_position: Vector2, name_overri
 		var ranged := data.visual_role == "road_deserter_crossbow"
 		# Patrols ramp up after the first chapter. Keep Gart's escort
 		# on its own curve so the boss and escort do not scale twice.
-		var escort := road_card.id == RUN.BOSS_ID
+		var escort: bool = road_card.id == RUN.BOSS_ID
 		data.max_hp = (41.0 if ranged else 69.0) + (8.0 if escort else 16.0) * tier
 		data.damage = (8.0 if ranged else 7.0) + (1.0 if escort else 3.0) * tier
 	super._spawn_unit(data, team, spawn_position, name_override)
