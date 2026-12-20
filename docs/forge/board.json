@@ -8,7 +8,7 @@
       "role": "ui",
       "priority": 1,
       "goal": "Проверить перекрытие макушки волшебника полосой статуса в подготовке к бою",
-      "next": "Сравнить 2D с dbec37a после F4 попиксельно, подтвердить обе ширины D и возврат из подъёма карты.",
+      "next": "Зафиксировать результаты F5 и освободить файлы интерфейса.",
       "source": "docs/qa/TABLE_3D_PROTOTYPE.md",
       "source_revision": "b010f804d03febaa4eac6bafe9b8a2bf7b36c656",
       "gates": [
@@ -16,7 +16,7 @@
         "visual"
       ],
       "needs": [],
-      "status": "in_progress",
+      "status": "review",
       "owner": "hud-d-3314",
       "paths": [
         "scripts/ui/hud_visual_v2.gd",
@@ -26,7 +26,25 @@
         "assets/ui/table_hud_d",
         "THIRD_PARTY_ASSETS.json",
         "docs/VISUAL_ASSET_REGISTRY.md"
-      ]
+      ],
+      "stage": "engine_integrated",
+      "revision": "9101fd7b22b899a8c84b98dd7492ab6989014f4f",
+      "checks": {
+        "native": {
+          "result": "PASS",
+          "revision": "9101fd7b22b899a8c84b98dd7492ab6989014f4f",
+          "by": "hud-d-3314",
+          "environment": "Godot 4.7.2 F5, Linux, Mesa llvmpipe",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50682649674/job/156391513255 F5_MENU_PASS F5_TABLE_PASS, F4 round trip and card lift."
+        },
+        "visual": {
+          "result": "PASS",
+          "revision": "9101fd7b22b899a8c84b98dd7492ab6989014f4f",
+          "by": "hud-d-3314",
+          "environment": "Self-review of table-f5 PNG captures at 1280×720 and 960×540",
+          "evidence": "Run 50682649674, table-f5. Hood clear, icons and live values present, raised offer clears caption. Misdeal_Table_2D.png matches dbec37a, SHA-256 fdd97de99104c89a169563429a5615f7979ce532be186a4672a550d1fb7aa592."
+        }
+      }
     },
     {
       "id": "TABLE-RETURN",

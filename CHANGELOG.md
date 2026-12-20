@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D · HUD D · 2026-12-21** [9101fd7](https://github.com/zampolit73/Misdeal/commit/9101fd7b22b899a8c84b98dd7492ab6989014f4f) moved progress and four live counters to the corners, added the approved 3–3–1–4 icons and placed the wizard line clear of raised cards. [F5](https://github.com/zampolit73/Misdeal/actions/runs/50682649674) includes 1280×720 and 960×540 captures, a lifted offer and a switch back to the painted table. No economy, save, deal or combat changes.
+
 **Table UI · 2026-12-21** [dbec37a](https://github.com/zampolit73/Misdeal/commit/dbec37a1cb281eadc4b0fd049796c3bfed9cfe1f) aligned both Hold actions and Fate Spread, separated the R hint, clarified the table metrics and dealer line, and gave 3D stack captions and live totals their own columns. F4 retains the original 2D painted captions. No changes to card text, saves or game rules. [F5, Godot 4.7.2](https://github.com/zampolit73/Misdeal/actions/runs/50676756861).
 
 **DARK FORGE 2.0 · 2026-12-21** [Coordination guide](docs/forge/README.md) and [queue](docs/forge/board.json) replace the stale global checkpoint. Preserve pre-migration state, handoff and roadmap verbatim. Add session reservations, revision-bound checks, two-client regression and a shared atlas profile. No gameplay, assets, saves or player permissions changed.
