@@ -2,7 +2,10 @@ import configparser
 import subprocess
 import unittest
 from pathlib import Path
-from smart_qa_select import classify
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from smart_qa_select import classify, changed_paths
+from import_cache import fingerprint, key, verify
 
 
 class ReportImportTests(unittest.TestCase):
@@ -22,6 +25,57 @@ class ReportImportTests(unittest.TestCase):
                 config = configparser.ConfigParser(interpolation=None)
                 config.read(root / meta, encoding="utf-8")
                 self.assertEqual(config.get("remap", "importer", fallback=""), '"keep"')
+
+
+class ForgeTests(unittest.TestCase):
+    def test_import_inputs(self):
+        base = b"blob a\tassets/hero.png\0"
+        for file in (b"project.godot", b"assets/hero.png.import", b"addons/x.gd",
+                     b"scripts/ci/install_godot_linux.sh", b"materials/a.tres"):
+            self.assertNotEqual(key(base), key(base + b"blob b\t" + file))
+        for file in (b"scripts/battle/battle.gd", b"docs/forge/board.json", b"CHANGELOG.md"):
+            self.assertEqual(key(base), key(base + b"blob c\t" + file))
+
+    def test_restore_rejects_partial_and_wrong_content(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory) / "imported"
+            stamp = root.with_suffix(".sha256")
+            for hit in (False, True):
+                root.mkdir()
+                resource = root / "hero.ctex"
+                resource.write_bytes(b"asset")
+                stamp.write_text(fingerprint(root))
+                self.assertTrue(verify(root, stamp, True))
+                if hit:
+                    resource.write_bytes(b"other")
+                self.assertFalse(verify(root, stamp, hit))
+                self.assertFalse(root.exists())
+
+    def test_mixed_scope_does_not_drop_visual(self):
+        files = ["scripts/ui/hud_visual_v2.gd", "resources/cards/example.tres"]
+        for paths in (files, files[::-1]):
+            self.assertEqual(classify(paths)["mode"], "visual")
+            self.assertIn("reward-upgrade", classify(paths)["scenes"])
+
+    def test_tooling_cannot_mask_runtime_or_unknown_paths(self):
+        files = ["tools/dark_forge/context.py", "docs/forge/board.json"]
+        self.assertEqual(classify(files)["mode"], "docs")
+        self.assertEqual(classify(files, "visual")["mode"], "visual")
+        for extra, mode in (("scripts/core/run_save_service.gd", "release"),
+                            ("tools/dark_forge/performance.py", "visual"),
+                            ("assets/ui/hud.png", "visual")):
+            self.assertEqual(classify(files + [extra])["mode"], mode)
+
+    @patch("smart_qa_select.subprocess.check_output")
+    def test_diff_failure_or_rename_keeps_release_checks(self, git):
+        git.side_effect = subprocess.CalledProcessError(1, "git")
+        self.assertEqual(classify(changed_paths("missing", "HEAD"))["mode"], "release")
+        git.side_effect = None
+        git.return_value = b"scripts/core/run_save_service.gd\0docs/example\nfile.md\0"
+        paths = changed_paths("old", "new")
+        self.assertIn("--no-renames", git.call_args.args[0])
+        self.assertEqual(len(paths), 2)
+        self.assertEqual(classify(paths)["mode"], "release")
 
 
 class SelectorTests(unittest.TestCase):

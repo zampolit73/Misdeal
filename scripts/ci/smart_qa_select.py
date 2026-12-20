@@ -7,7 +7,6 @@ Explicit RELEASE always runs the entire core set and all supported screen captur
 This does not alter/disable legacy stage-specific Actions.
 """
 import argparse
-import os
 import subprocess
 from pathlib import Path
 
@@ -27,6 +26,12 @@ def classify(paths, request="auto"):
     paths = [p.replace("\\", "/") for p in paths if p]
     if request not in ("auto", "fast", "visual", "release"):
         raise ValueError("Unknown QA mode: " + request)
+    coordination = {"tools/dark_forge/" + name for name in (
+        "forge.py", "context.py", "test_context.py", "test_forge.py", "test_performance.py")}
+    if request == "auto":
+        if paths and all(p in coordination for p in paths):
+            return dict(mode="docs", tests=[], scenes=[], reason="coordination tests only")
+        paths = [p for p in paths if p not in coordination]
     # Travel and arena Markdown reports can contain the same names as runtime assets.
     # Keep actual QA fixtures under docs/ eligible for the existing release rules.
     release_paths = [
@@ -39,15 +44,15 @@ def classify(paths, request="auto"):
         request = "release"
     if request == "release":
         return dict(mode="release", tests=list(ALL_TESTS),
-                    scenes=list(SCREENS), reason="manual full release review")
+                    scenes=list(SCREENS), reason="critical scope or requested release")
     if request in ("fast", "visual") and not paths:
         return dict(mode=request, tests=list(ALL_TESTS),
                     scenes=list(SCREENS) if request == "visual" else [],
                     reason="manual run without change scope")
     if not paths:
-        return dict(mode="fast", tests=list(ALL_TESTS), scenes=[],
-                    reason="no diff supplied; fail-safe full native checks")
-    if all((p.startswith("docs/") and not is_qa_csv(p)) or p in ("README.md", "CHANGELOG.md", "AGENTS.md")
+        return dict(mode="release", tests=list(ALL_TESTS), scenes=list(SCREENS),
+                    reason="missing or empty diff, full release matrix")
+    if request == "auto" and all((p.startswith("docs/") and not is_qa_csv(p)) or p in ("README.md", "CHANGELOG.md", "AGENTS.md")
            or (p.endswith(DOC_SUFFIXES) and not p.startswith("scripts/"))
            for p in paths):
         return dict(mode="docs", tests=[], scenes=[],
@@ -109,7 +114,7 @@ def classify(paths, request="auto"):
                            "scenes/event/")):
             tests.update(("table", "cards", "card-surfaces"))
             scenes.add("table")
-            want_visual = p.startswith("scenes/event/")
+            want_visual |= p.startswith("scenes/event/")
             if p == "resources/cards/firing_square.tres" or p == "scripts/data/encounter_data.gd":
                 scenes.update(("firing-square-break", "firing-square-crossfire"))
                 want_visual = True
@@ -144,8 +149,19 @@ def classify(paths, request="auto"):
     return dict(mode=mode,
                 tests=[t for t in ALL_TESTS if t in tests],
                 scenes=[s for s in SCREENS if s in scenes] if mode == "visual" else [],
-                reason="unclassified paths: " + ", ".join(unknown[:5]) if unknown
+                reason=f"{len(unknown)} unclassified paths, full visual checks" if unknown
                        else "recognized change scope")
+
+def changed_paths(base, head):
+    if not base or base == "0" * 40:
+        return []
+    try:
+        changes = subprocess.check_output(
+            ["git", "diff", "--no-renames", "--name-only", "-z", base, head, "--"])
+        return [name.decode("utf-8") for name in changes.split(b"\0") if name]
+    except (subprocess.CalledProcessError, UnicodeError):
+        return []
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -158,12 +174,8 @@ def main():
     args = parser.parse_args()
     if args.files is not None:
         paths = args.files
-    elif args.base:
-        paths = subprocess.check_output(
-            ["git", "diff", "--name-only", args.base + "..." + args.head],
-            text=True).splitlines()
     else:
-        paths = []
+        paths = changed_paths(args.base, args.head)
     result = classify(paths, args.mode)
     print("Misdeal QA: " + str(result))
     if args.output:

@@ -19,18 +19,18 @@ on:
           - visual
           - release
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 permissions:
   contents: read
 
 jobs:
-  godot-pr-smoke:
+  select:
     runs-on: ubuntu-latest
-    # A full release run includes native captures and their artifact upload.
-    timeout-minutes: 45
+    timeout-minutes: 10
+    outputs:
+      mode: ${{ steps.scope.outputs.mode }}
+      tests: ${{ steps.scope.outputs.tests }}
+      scenes: ${{ steps.scope.outputs.scenes }}
+      reason: ${{ steps.scope.outputs.reason }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,45 +55,26 @@ jobs:
           set -euo pipefail
           python3 scripts/ci/smart_qa_select.py --mode "$QA_MODE" --base "$BASE_SHA" \
             --head "$HEAD_SHA" --output "$GITHUB_OUTPUT"
-          echo "### Misdeal Smart QA — selected mode: $QA_MODE" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Misdeal Smart QA" >> "$GITHUB_STEP_SUMMARY"
+          grep -E '^(mode|tests|scenes|reason)=' "$GITHUB_OUTPUT" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Install checksum-verified Godot 4.7.2
-        if: steps.scope.outputs.mode != 'docs'
-        shell: bash
-        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
-
-      - name: Project import and GDScript parsing
+  unit-travel:
+    needs: select
+    if: needs.select.outputs.mode != 'docs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: smart-qa-unit-travel-${{ github.event.pull_request.number || github.run_id }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/forge-import
         id: project_import
-        if: steps.scope.outputs.mode != 'docs'
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/misdeal-smart-qa"
-          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
-          if ! timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/misdeal-smart-qa/import.log"; then
-            echo '❌ Godot import failed' >> "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
-          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/misdeal-smart-qa/import.log"; then
-            echo '❌ GDScript or Godot resource parse error' >> "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
-          echo '✅ Godot project import and GDScript parsing passed' >> "$GITHUB_STEP_SUMMARY"
-
-      - name: "Campaign Combat Planning rollout — every encounter and wave"
-        if: steps.scope.outputs.mode != 'docs'
-        shell: bash
-        run: |
-          set -euo pipefail
-          log="$RUNNER_TEMP/misdeal-smart-qa/campaign-planning.log"
-          timeout 170s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
-            --headless --path . --audio-driver Dummy \
-            --script res://scripts/dev/combat_planning_campaign_smoke.gd 2>&1 | tee "$log"
-          grep -Fq 'COMBAT_PLANNING_CAMPAIGN_NATIVE_PASS' "$log"
-          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|COMBAT_PLANNING_CAMPAIGN_FAIL' "$log"
+        with:
+          mode: ${{ needs.select.outputs.mode }}
+          writer: 'false'
 
       - name: GUT 9.7.1 real GDScript unit tests
-        if: steps.scope.outputs.mode != 'docs'
         shell: bash
         run: |
           set -euo pipefail
@@ -122,21 +103,83 @@ jobs:
           passes = re.search(r"(?m)^Passing Tests\s+(\d+)\s*$", text)
           assert runs and passes, "GUT test summary missing: likely failed to discover tests"
           count = int(runs.group(1))
-          assert count >= 13 and int(passes.group(1)) == count, (
-              f"expected at least 13 GUT cases, saw {count} / {passes.group(1)} passed"
+          assert count >= 614 and int(passes.group(1)) == count, (
+              f"expected at least 614 GUT cases, saw {count} / {passes.group(1)} passed"
           )
           assert "All tests passed!" in text, "GUT reported an incomplete run"
           print(f"GUT_VERIFIED_PASS: {count}/{count} real tests")
           PY
-          echo '✅ GUT 9.7.1: at least 13 real BattleUnit/RunState tests executed and passed.' >> "$GITHUB_STEP_SUMMARY"
+          echo '✅ GUT 9.7.1: at least 614 real unit tests executed and passed.' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check virtual display for Travel
+        if: ${{ !cancelled() && steps.project_import.outcome == 'success' }}
+        shell: bash
+        run: |
+          if ! command -v xvfb-run >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri
+          fi
+
+      - name: Cinematic Travel Batch 03 — art provenance and real event routes
+        if: ${{ !cancelled() && steps.project_import.outcome == 'success' }}
+        shell: bash
+        run: |
+          bash scripts/ci/capture_travel_batch03_native.sh "$RUNNER_TEMP/misdeal-smart-qa/visual/travel_batch03"
+
+      - name: Upload focused Batch 03 native evidence
+        if: ${{ !cancelled() && steps.project_import.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: misdeal-travel-batch03-native
+          path: ${{ runner.temp }}/misdeal-smart-qa/visual/travel_batch03/
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Retain unit and import evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: misdeal-gut-evidence
+          path: ${{ runner.temp }}/misdeal-smart-qa/*.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+  native:
+    needs: select
+    if: needs.select.outputs.mode != 'docs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: smart-qa-native-${{ github.event.pull_request.number || github.run_id }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/forge-import
+        id: project_import
+        with:
+          mode: ${{ needs.select.outputs.mode }}
+          writer: 'true'
+
+      - name: "Campaign Combat Planning rollout — every encounter and wave"
+        shell: bash
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/misdeal-smart-qa/campaign-planning.log"
+          timeout 170s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
+            --headless --path . --audio-driver Dummy \
+            --script res://scripts/dev/combat_planning_campaign_smoke.gd 2>&1 | tee "$log"
+          grep -Fq 'COMBAT_PLANNING_CAMPAIGN_NATIVE_PASS' "$log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|COMBAT_PLANNING_CAMPAIGN_FAIL' "$log"
 
       - name: Relevant native Godot smoke tests
-        if: steps.scope.outputs.mode != 'docs'
         shell: bash
         env:
-          TESTS: ${{ steps.scope.outputs.tests }}
-          MODE: ${{ steps.scope.outputs.mode }}
-          REASON: ${{ steps.scope.outputs.reason }}
+          TESTS: ${{ needs.select.outputs.tests }}
+          MODE: ${{ needs.select.outputs.mode }}
+          REASON: ${{ needs.select.outputs.reason }}
         run: |
           set -uo pipefail
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
@@ -178,7 +221,7 @@ jobs:
           fi
 
       - name: Approved heroes real Battle Reward Table route
-        if: steps.scope.outputs.mode != 'docs' && contains(steps.scope.outputs.tests, 'battle')
+        if: contains(needs.select.outputs.tests, 'battle')
         shell: bash
         run: |
           set -euo pipefail
@@ -189,7 +232,6 @@ jobs:
           ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|D273_COURT_RELEASE_ROUTE_FAIL' "$log"
 
       - name: D413 production squad dossier state and close smoke
-        if: steps.scope.outputs.mode != 'docs'
         shell: bash
         run: |
           set -euo pipefail
@@ -200,7 +242,7 @@ jobs:
           ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|D285_SQUAD_DOSSIER_FAIL' "$log"
 
       - name: Prepare GPU for requested VISUAL/RELEASE previews
-        if: steps.scope.outputs.mode == 'visual' || steps.scope.outputs.mode == 'release'
+        if: needs.select.outputs.mode == 'visual' || needs.select.outputs.mode == 'release'
         shell: bash
         run: |
           set -euo pipefail
@@ -211,7 +253,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/misdeal-smart-qa/visual"
 
       - name: Gameplay Core campaign checkpoints
-        if: steps.scope.outputs.mode == 'release'
+        if: needs.select.outputs.mode == 'release'
         shell: bash
         run: |
           set -euo pipefail
@@ -225,7 +267,7 @@ jobs:
           ! grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed' "$out/capture.log"
 
       - name: Gameplay progression — real XIII result and archival unlocks
-        if: steps.scope.outputs.mode == 'release'
+        if: needs.select.outputs.mode == 'release'
         shell: bash
         run: |
           set -euo pipefail
@@ -239,7 +281,7 @@ jobs:
           ! grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed' "$out/capture.log"
 
       - name: Capture D413 real squad dossier for all heroes
-        if: steps.scope.outputs.mode == 'visual' || steps.scope.outputs.mode == 'release'
+        if: needs.select.outputs.mode == 'visual' || needs.select.outputs.mode == 'release'
         shell: bash
         run: |
           set -euo pipefail
@@ -253,7 +295,7 @@ jobs:
           test -s "$out/mage.png"
 
       - name: D415 class choice portraits and actual confirmation route
-        if: (steps.scope.outputs.mode == 'visual' || steps.scope.outputs.mode == 'release') && contains(steps.scope.outputs.scenes, 'class-select')
+        if: (needs.select.outputs.mode == 'visual' || needs.select.outputs.mode == 'release') && contains(needs.select.outputs.scenes, 'class-select')
         shell: bash
         run: |
           set -euo pipefail
@@ -270,7 +312,7 @@ jobs:
           done
 
       - name: D416 exposed tabletop and actual card choice route
-        if: (steps.scope.outputs.mode == 'visual' || steps.scope.outputs.mode == 'release') && contains(steps.scope.outputs.scenes, 'table')
+        if: (needs.select.outputs.mode == 'visual' || needs.select.outputs.mode == 'release') && contains(needs.select.outputs.scenes, 'table')
         shell: bash
         run: |
           set -euo pipefail
@@ -287,7 +329,7 @@ jobs:
           done
 
       - name: D417 native UI motion and unchanged offers
-        if: steps.scope.outputs.mode == 'visual' || steps.scope.outputs.mode == 'release'
+        if: needs.select.outputs.mode == 'visual' || needs.select.outputs.mode == 'release'
         shell: bash
         run: |
           set -euo pipefail
@@ -311,10 +353,10 @@ jobs:
           done
 
       - name: Capture actual current Godot scene screenshots
-        if: steps.scope.outputs.mode == 'visual' || steps.scope.outputs.mode == 'release'
+        if: needs.select.outputs.mode == 'visual' || needs.select.outputs.mode == 'release'
         shell: bash
         env:
-          SCENES: ${{ steps.scope.outputs.scenes }}
+          SCENES: ${{ needs.select.outputs.scenes }}
         run: |
           set -euo pipefail
           read -ra scenes <<< "$SCENES"
@@ -350,7 +392,7 @@ jobs:
           PY
 
       - name: QA Hub real launch return and isolated profile
-        if: (steps.scope.outputs.mode == 'visual' || steps.scope.outputs.mode == 'release') && contains(steps.scope.outputs.scenes, 'qa-hub')
+        if: (needs.select.outputs.mode == 'visual' || needs.select.outputs.mode == 'release') && contains(needs.select.outputs.scenes, 'qa-hub')
         shell: bash
         run: |
           set -euo pipefail
@@ -372,7 +414,7 @@ jobs:
           ! grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|Failed to load script' "$out/capture.log"
 
       - name: Combat Planning isolated native pilot
-        if: steps.scope.outputs.mode == 'visual' || steps.scope.outputs.mode == 'release'
+        if: needs.select.outputs.mode == 'visual' || needs.select.outputs.mode == 'release'
         shell: bash
         env:
           PLANNING_BASE: ${{ github.event.pull_request.base.sha }}
@@ -393,7 +435,7 @@ jobs:
           ! grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|Failed to load script' "$out/capture.log"
 
       - name: D418 Jack event and real companion native route
-        if: steps.scope.outputs.mode == 'release'
+        if: needs.select.outputs.mode == 'release'
         shell: bash
         run: |
           set -euo pipefail
@@ -408,7 +450,7 @@ jobs:
           grep -Fq 'JACK_EVENT_NATIVE_PASS: 16' "$dest/capture.log"
 
       - name: Run save native menu and separate-process Continue
-        if: steps.scope.outputs.mode == 'release'
+        if: needs.select.outputs.mode == 'release'
         shell: bash
         run: |
           set -euo pipefail
@@ -425,7 +467,7 @@ jobs:
           grep -Fq NEW_GAME_MEMORY_RESET_PASS "$out/new-game.log"
 
       - name: A1V2 native memory collection and preserved Table
-        if: steps.scope.outputs.mode == 'release'
+        if: needs.select.outputs.mode == 'release'
         shell: bash
         run: |
           set -euo pipefail
@@ -445,7 +487,7 @@ jobs:
           ! grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed' "$out/capture.log"
 
       - name: RELEASE — complete production visual audit matrix
-        if: steps.scope.outputs.mode == 'release'
+        if: needs.select.outputs.mode == 'release'
         shell: bash
         run: |
           set -euo pipefail
@@ -461,7 +503,7 @@ jobs:
           test -s "$out/manifest.json"
 
       - name: RELEASE — full authored Battle and animation matrix
-        if: steps.scope.outputs.mode == 'release'
+        if: needs.select.outputs.mode == 'release'
         shell: bash
         run: |
           set -euo pipefail
@@ -488,7 +530,7 @@ jobs:
           echo '✅ RELEASE: 7 core + QA Hub, five native scene previews, 3 real Battle cases and 75 Court poses.' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Event Choice VNext native layout and keyboard acceptance
-        if: steps.scope.outputs.mode == 'release'
+        if: needs.select.outputs.mode == 'release'
         shell: bash
         run: |
           set -euo pipefail
@@ -508,7 +550,7 @@ jobs:
           done
 
       - name: Final five ordinary cards — actual choice routes and native gallery
-        if: steps.scope.outputs.mode == 'release'
+        if: needs.select.outputs.mode == 'release'
         shell: bash
         run: |
           set -euo pipefail
@@ -522,7 +564,7 @@ jobs:
           ! grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|Condition.*true' "$dest/capture.log"
 
       - name: Living Arenas — three native pilots and performance evidence
-        if: steps.scope.outputs.mode == 'release'
+        if: needs.select.outputs.mode == 'release'
         shell: bash
         run: |
           set -euo pipefail
@@ -540,7 +582,7 @@ jobs:
             ! grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed' "$dest/pixel-audit.log"
 
       - name: Living Arenas V3 — native Gallows motion and protected floor
-        if: steps.scope.outputs.mode == 'release'
+        if: needs.select.outputs.mode == 'release'
         shell: bash
         run: |
           set -euo pipefail
@@ -558,7 +600,7 @@ jobs:
           ! grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed' "$dest/pixel-audit.log"
 
       - name: D420 V2 — all 24 enemies at native battle scale
-        if: steps.scope.outputs.mode == 'release'
+        if: needs.select.outputs.mode == 'release'
         shell: bash
         run: |
           set -euo pipefail
@@ -573,7 +615,7 @@ jobs:
           ! grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed' "$dest/capture.log"
 
       - name: Cinematic travel native routes and skip
-        if: steps.scope.outputs.mode == 'release'
+        if: needs.select.outputs.mode == 'release'
         shell: bash
         run: |
           set -euo pipefail
@@ -650,27 +692,6 @@ jobs:
             test -f "$batch02/contact_sheet.png"
             if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|Shader compilation failed' "$batch02/capture.log"; then exit 1; fi
 
-      - name: Cinematic Travel Batch 03 — art provenance and real event routes
-        if: ${{ !cancelled() && steps.scope.outputs.mode != 'docs' && steps.project_import.outcome == 'success' }}
-        shell: bash
-        run: |
-          bash scripts/ci/capture_travel_batch03_native.sh "$RUNNER_TEMP/misdeal-smart-qa/visual/travel_batch03"
-
-      - name: Upload focused Batch 03 native evidence
-        if: ${{ !cancelled() && steps.scope.outputs.mode != 'docs' && steps.project_import.outcome == 'success' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: misdeal-travel-batch03-native
-          path: ${{ runner.temp }}/misdeal-smart-qa/visual/travel_batch03/
-          if-no-files-found: ignore
-          retention-days: 14
-          compression-level: 0
-
-      - name: Docs-only change (no Godot boot)
-        if: steps.scope.outputs.mode == 'docs'
-        shell: bash
-        run: echo '✅ Documentation-only PR — no Godot binaries, imports or graphics jobs needed.' >> "$GITHUB_STEP_SUMMARY"
-
       - name: Upload evidence even if a test failed
         if: always()
         uses: actions/upload-artifact@v4
@@ -679,3 +700,27 @@ jobs:
           path: ${{ runner.temp }}/misdeal-smart-qa/
           if-no-files-found: ignore
           retention-days: 14
+
+  godot-pr-smoke:
+    if: always()
+    needs: [select, unit-travel, native]
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Require every selected lane to succeed
+        env:
+          SELECTION: ${{ needs.select.result }}
+          MODE: ${{ needs.select.outputs.mode }}
+          UNIT: ${{ needs.unit-travel.result }}
+          NATIVE: ${{ needs.native.result }}
+        run: |
+          set -euo pipefail
+          echo "QA $MODE | selector $SELECTION | GUT and Travel $UNIT | native $NATIVE" >> "$GITHUB_STEP_SUMMARY"
+          test "$SELECTION" = success
+          case "$MODE" in
+            docs) expected=skipped ;;
+            fast|visual|release) expected=success ;;
+            *) exit 1 ;;
+          esac
+          test "$UNIT" = "$expected"
+          test "$NATIVE" = "$expected"
