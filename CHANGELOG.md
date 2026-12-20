@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**DARK FORGE 3.0 · 2026-12-21** Валерий Руссков. [Misdeal production guide](docs/forge/README.md). Plan related changes together with a single index and scoped checks. Require a pilot and item-level evidence for declared series. Recall art decisions and preserve failed reviews. Compare rendered scene metrics and D417 motion against a revision-specific technical reference. Add optional actor track budgets and paired Death Wager report checks. No changes to playable content or release authorization.
+
 **DARK FORGE 2.5 · 2026-12-21** Run native QA alongside GUT and Travel with a single required result. Verify cached imports, keep clean release runs, preserve visual checks for mixed diffs and enforce the 614-test floor. [Find callers, tests and prior evidence](docs/forge/README.md) by path, resume with pending checks and publish same-revision evidence together. Created by Валерий Руссков. No runtime or save changes.
 
 **DARK FORGE 2.1 · 2026-12-21** Route work by risk, keep reservations scoped to the original session and batch the queue's tracked inputs. Validate evidence on review and acceptance. Isolate board-only pushes from Godot smoke. [Table 3D](https://github.com/zampolit73/Misdeal/actions/runs/50683265232) exercises the campaign before the detailed capture, with independent time budgets and parallel resolutions. Preserve the manual full route, F5 and all gameplay contracts. [Guide](docs/forge/README.md).

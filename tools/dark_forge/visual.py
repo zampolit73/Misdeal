@@ -50,6 +50,9 @@ def tracks(data):
         boxes = frame["actors"]
         if not boxes or not math.isfinite(frame["ms"]) or frame["ms"] <= 0:
             raise ValueError("missing frame measurements")
+        if frame.get("planted"):
+            if not set(frame["planted"]) <= boxes.keys() or not math.isfinite(data["max_slide"]) or data["max_slide"] < 0:
+                raise ValueError("invalid planted tracks")
         if frame["ms"] > limits[4]:
             failures.append([i, "frame_budget"])
         for name, (x,y,w,h) in boxes.items():
@@ -59,6 +62,10 @@ def tracks(data):
                 failures.append([i, name, "scale"])
             if name in prior and math.dist((x,y), prior[name][:2]) > limits[2]:
                 failures.append([i, name, "motion"])
+            if name in frame.get("planted", []) and name in prior:
+                px, py, pw, ph = prior[name]
+                if math.dist((px+pw/2,py+ph), (x+w/2,y+h)) > data["max_slide"]:
+                    failures.append([i, name, "foot_slide"])
             for other, (u,v,a,b) in boxes.items():
                 if other <= name:
                     continue
@@ -105,7 +112,10 @@ def main():
     if not report["scenes"]:
         raise ValueError("no numbered scene captures")
     report["motion"] = motion(read(folder/"d417/modal-samples.json"), read(folder/"d417/timings.json"))
-    print("FORGE_MOTION", report["motion"])
+    if "motion" in ref and report["motion"]["max_y_step"] > ref["motion"]["max_y_step"] * 1.25 + 1:
+        report["comparison"]["modal"] = dict(review=["motion"])
+        print("::warning::Review modal motion against the reference")
+    print("FORGE_MOTION", json.dumps(report["motion"]))
     report["tracks"] = tracks(read(args.tracks)) if args.tracks else None
     (folder/"forge-visual.json").write_text(json.dumps(report, indent=2))
     if report["tracks"]:

@@ -1,0 +1,105 @@
+{
+  "creator": "Валерий Руссков",
+  "version": 1,
+  "art": [
+    {
+      "id": "visible-first",
+      "match": ["assets/*", "shaders/*", "scripts/ui/*", "scripts/table/*", "scripts/qa/*", "scripts/battle/*", "scenes/*", "tools/table_3d/*"],
+      "source": "docs/DECISIONS.md",
+      "anchor": "visible-first art quality",
+      "keep": "Проверять разницу в масштабе игры и на обычной скорости. Сохранять одобренные иллюстрации и узнаваемые силуэты.",
+      "avoid": "Микроправки теней и искр без заметной разницы, шум и случайный декор.",
+      "checks": ["visual", "native"]
+    },
+    {
+      "id": "table-d",
+      "match": ["scripts/ui/hud*", "scripts/table/*", "scripts/qa/table*", "assets/ui/table_hud_d/*", "scenes/table/*"],
+      "source": "docs/DECISIONS.md",
+      "anchor": "Table 3D · Layout D",
+      "keep": "Вариант D, значки 3–3–1–4, открытый капюшон, свободное место для поднятой карты, прежняя 2D-панель после F4.",
+      "avoid": "Перекрытие макушки, реплики и карточек. Не переносить управление раздачей из Table.",
+      "checks": ["layout", "visual", "native"]
+    },
+    {
+      "id": "dealer",
+      "match": ["scripts/qa/dealer*", "scripts/qa/table_3d*", "tools/table_3d/*", "shaders/*cloth*"],
+      "source": "docs/qa/TABLE_3D_PROTOTYPE.md",
+      "keep": "Сравнить с текущим волшебником в зале, проверить плечи, ткань, губы, бороду, руки и читаемость лица при движении.",
+      "avoid": "Проникновение ткани и изменение позы ради отдельного кадра.",
+      "checks": ["visual", "motion", "native"]
+    },
+    {
+      "id": "arena",
+      "match": ["*arena*", "scripts/battle/*", "assets/*units/*", "resources/encounters/*"],
+      "source": "docs/DECISIONS.md",
+      "anchor": "Arena scale · 2026-12-16",
+      "keep": "Масштаб окружения подгонять под отряд. Сохранять тактическую геометрию и видимость персонажей.",
+      "avoid": "Изменение боевых координат ради композиции. Проверить и одиночный бой, и тесный строй.",
+      "checks": ["visual", "native", "layout"]
+    },
+    {
+      "id": "travel",
+      "match": ["*travel*", "assets/pixel/events/*", "scripts/event/*"],
+      "source": "docs/qa/TRAVEL_I_II_NATIVE_REVIEW.md",
+      "keep": "Сверять с действующим Travel V5 и сценами своего акта. Сохранить путь событие, путешествие, стол.",
+      "avoid": "Смена стилистики всей серии по одному экспериментальному кадру.",
+      "checks": ["motion", "visual", "native"]
+    },
+    {
+      "id": "type",
+      "match": ["*font*", "*typography*", "scripts/ui/*", "*card*"],
+      "source": "docs/DECISIONS.md",
+      "anchor": "Liberation Serif selected",
+      "keep": "Сохранять утверждённую типографику. Проверить кириллицу и длинный текст в 960×540 и 1280×720.",
+      "avoid": "Нелицензированная замена шрифта и обрезка текста.",
+      "checks": ["visual", "layout"]
+    }
+  ],
+  "incidents": [
+    {
+      "id": "wager-contact",
+      "match": ["scripts/battle/*", "*wager*", "*thrall*"],
+      "source": "docs/qa/DEATH_WAGER_MOTION.md",
+      "cause": "Суммарный сдвиг после отскока и сближения ухудшал читаемость.",
+      "fix": "Ограничивать итоговое экранное смещение отдельно от расчёта боя.",
+      "prevent": "Сравнить контакт, пересечения и результаты тех же боёв при 30, 60 и 120 Гц.",
+      "checks": ["motion", "paired"]
+    },
+    {
+      "id": "hud-occlusion",
+      "match": ["scripts/ui/hud*", "scripts/table/*", "*table_3d*", "*table_view*", "*table_hud*"],
+      "source": "docs/PROJECT_STATE.md",
+      "cause": "Общая полоса занимала пространство над головой волшебника.",
+      "fix": "Сохранить свободный центр и поднимать реплику над картой.",
+      "prevent": "Проверить F5, подготовку к бою, подъём карты и возврат F4 с теми же предложениями в обоих размерах.",
+      "checks": ["visual", "native"]
+    },
+    {
+      "id": "csv-import",
+      "match": ["docs/qa/*.csv", "docs/qa/*.csv.import", "scripts/ci/*"],
+      "source": "scripts/ci/test_smart_qa_select.py",
+      "cause": "Godot может импортировать отчёты CSV как переводы.",
+      "fix": "Изолировать каталог либо сохранить метаданные Keep File.",
+      "prevent": "Запустить ReportImportTests до интеграции и проверить чистую рабочую копию.",
+      "checks": ["regression"]
+    },
+    {
+      "id": "mixed-visual",
+      "match": ["scripts/ci/*", ".github/workflows/*", "tools/dark_forge/*"],
+      "source": "scripts/ci/test_smart_qa_select.py",
+      "cause": "Последующая карта сбрасывала запрос снимков интерфейса.",
+      "fix": "Объединять обязательные проверки всех изменений.",
+      "prevent": "Проверить оба порядка файлов и неизвестный путь.",
+      "checks": ["regression", "integration"]
+    },
+    {
+      "id": "save-handoff",
+      "match": ["*run_save*", "*run_state*", "*scene_router*", "*campaign*"],
+      "source": "docs/RUN_SAVE_SYSTEM.md",
+      "cause": "Перезапись старого слота до подтверждения перехода оставляет риск потери забега.",
+      "fix": "Удерживать старый слот до подтверждения перехода.",
+      "prevent": "Проверить I → XIII → II, загрузку в новом процессе, состав, HP, золото и одноразовые флаги.",
+      "checks": ["campaign", "regression"]
+    }
+  ]
+}

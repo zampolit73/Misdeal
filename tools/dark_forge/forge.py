@@ -1,4 +1,4 @@
-"""DARK FORGE 2.5 — repository-backed, single-writer task dispatcher."""
+"""DARK FORGE 3.0 — repository-backed, single-writer task dispatcher."""
 import argparse
 import json
 import os
@@ -10,7 +10,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 import context
-from performance import plan
+import studio
 
 ROOT = Path(__file__).resolve().parents[2]
 BOARD = ROOT / "docs/forge/board.json"
@@ -165,6 +165,34 @@ def validate(board, sources=False):
             require(t["reason"].strip(), f"{k}: explain stop")
         if k == "RELEASE-Q08":
             require({"owner", "license"} <= set(t["gates"]), "release gates missing")
+        if "items" in t:
+            items = t["items"]
+            require(isinstance(items, list) and 1 <= len(items) <= studio.LIMIT and
+                    all(re.fullmatch(KEY, x) for x in items) and len(items) == len(set(items)),
+                    f"{k}: invalid series")
+            gate = "visual" if "visual" in t["gates"] else "integration"
+            require(gate in t["gates"], f"{k}: series needs visual or integration")
+            pilot = t.get("pilot")
+            if pilot is not None:
+                require(pilot["result"] == "PASS" and pilot["item"] == items[0] and
+                        re.fullmatch(SHA, pilot["revision"]) and all(pilot[f].strip()
+                        for f in ("by", "environment", "evidence")), f"{k}: invalid pilot")
+                path = proof_path(gate, pilot)
+                if path and sources and t["status"] in LIVE:
+                    files.add(path)
+            if t["status"] in {"review", "accepted"}:
+                require(pilot, f"{k}: missing pilot")
+                check = t["checks"].get(gate, {})
+                if check.get("result") == "PASS":
+                    details = check.get("items", {})
+                    require(set(details) == set(items) and all(isinstance(v, str) and v.strip()
+                            for v in details.values()), f"{k}: incomplete item evidence")
+        for failure in t.get("failures", []):
+            require(failure["gate"] in t["gates"] and re.fullmatch(SHA, failure["revision"])
+                    and failure["next"].strip() and failure["evidence"].strip()
+                    and isinstance(failure["paths"], list) and failure["paths"], "invalid failed review")
+            for item in failure["paths"]:
+                path_key(item)
         if t["status"] in {"review", "accepted"}:
             require(re.fullmatch(SHA, t["revision"]), f"{k}: revision")
             require(t["stage"] in {"spec", "source", "export", "engine_integrated", "build", "report", "concept"}, k)
@@ -226,7 +254,7 @@ def dispatch(board, paths, risks=(), task=None):
     conflicts = sorted(t["id"] for t in board["tasks"] if t["status"] in LIVE
                        and (not task or t["id"] != task["id"])
                        and any(overlaps(p, q) for p in paths for q in t["paths"]))
-    return dict(plan(paths, risks, task["gates"] if task else ()), reserved_by=conflicts)
+    return dict(studio.route(paths, risks, task["gates"] if task else ()), reserved_by=conflicts)
 
 
 def verify_transition(board, a, ref=None):
@@ -242,6 +270,8 @@ def apply(board, a):
         board["tasks"].append(dict(id=a.id, status="todo", stream=a.stream, role=a.role,
             goal=a.goal, next=a.next, priority=a.priority, needs=a.needs, gates=a.gates,
             source=a.source, source_revision=a.revision))
+        if a.items:
+            board["tasks"][-1]["items"] = a.items
     elif a.action == "focus":
         require(tasks[a.id]["status"] not in END, "closed task")
         board["focus"] = a.id
@@ -272,16 +302,25 @@ def apply(board, a):
                 t.update(status="review", revision=a.revision, stage=a.stage, checks=checks, next=a.next)
             elif a.action == "rework":
                 require(state == "review", "not in review")
+                for gate, check in t["checks"].items():
+                    if check["result"] == "FAIL":
+                        t.setdefault("failures", []).append(dict(gate=gate, revision=t["revision"],
+                            paths=t["paths"], evidence=check["evidence"], next=a.next))
+                t.pop("pilot", None)
                 t.update(status="in_progress", next=a.next)
                 for key in ("revision", "stage", "checks"):
                     t.pop(key)
             elif a.action == "checkpoint":
+                if a.pilot:
+                    require("items" in t and state == "in_progress", "pilot requires an active series")
+                    t["pilot"] = json.loads(a.pilot.read_text(encoding="utf-8"))
                 t.update(next=a.next)
             else:
                 if a.action == "accept":
                     require(state == "review" and a.revision == t["revision"], "stale approval")
                     t.update(status="accepted", accepted_by=a.owner, next="Завершено")
                 else:
+                    t.pop("pilot", None)
                     t.update(status={"release": "todo", "block": "blocked",
                                      "supersede": "superseded"}[a.action], reason=a.reason, next=a.next)
                     for key in ("revision", "stage", "checks"):
@@ -345,6 +384,28 @@ def integration(board, base):
                 require(t.get("resolution", "").strip(), f"{k}: missing resolution")
                 if k == "RELEASE-Q08":
                     require(t.get("approval", "").strip(), "missing Q08 approval")
+        if prior:
+            require(prior.get("items") == t.get("items"), f"{k}: series changed")
+        if t.get("items") and t != prior:
+            pilot = t.get("pilot")
+            if t["status"] in {"review", "accepted"}:
+                require(prior and prior.get("pilot") == pilot, f"{k}: publish pilot before review")
+            if pilot:
+                require(prior and prior["status"] in LIVE, f"{k}: reserve before pilot")
+                git("merge-base", "--is-ancestor", t["source_revision"], pilot["revision"])
+                gate = "visual" if "visual" in t["gates"] else "integration"
+                git("merge-base", "--is-ancestor", pilot["revision"], t.get("revision", "HEAD"))
+                if fetch:
+                    verify_runs(dict(revision=pilot["revision"], checks={gate: pilot}), fetch)
+        if prior and prior["status"] == "review" and t["status"] == "in_progress":
+            for gate, check in prior["checks"].items():
+                if check["result"] == "FAIL":
+                    require(any(f["gate"] == gate and f["revision"] == prior["revision"]
+                                and f["evidence"] == check["evidence"] and f["paths"] == prior["paths"]
+                                for f in t.get("failures", [])), f"{k}: retain failed review on rework")
+        if prior and prior.get("failures"):
+            saved = prior["failures"]
+            require(t.get("failures", [])[:len(saved)] == saved, f"{k}: failure history lost")
         if prior and prior["status"] in END:
             require(t == prior, f"{k}: closed history changed")
         if prior and prior["status"] in LIVE:
@@ -412,6 +473,17 @@ def parser():
     validation.add_argument("--tracked", action="store_true",
                             help="check source paths in HEAD for sparse CI checkouts")
     sub.add_parser("list")
+    batch = sub.add_parser("batch", help="Prepare independent work, optional static pilot and local GUT")
+    inputs = batch.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--paths", nargs="+")
+    inputs.add_argument("--base", help="Full SHA for a committed diff")
+    batch.add_argument("--index", type=Path)
+    batch.add_argument("--limit", type=int, default=10)
+    batch.add_argument("--risk", action="append", default=[])
+    batch.add_argument("--audit", action="store_true")
+    batch.add_argument("--godot", help="Optional Godot 4.7 executable for imported clean checkouts")
+    batch.add_argument("--id")
+    batch.add_argument("--owner")
     sub.add_parser("index", help="Emit a committed Godot dependency index as JSON")
     lookup = sub.add_parser("context", help="Inspect callers and candidate tests for tracked paths")
     lookup.add_argument("--paths", nargs="+", required=True)
@@ -441,7 +513,10 @@ def parser():
             s.add_argument("--next", required=True)
         if action in {"block", "release", "resume", "supersede"}:
             s.add_argument("--reason", required=True)
+        if action == "checkpoint":
+            s.add_argument("--pilot", type=Path, help="Verified first-item evidence JSON")
         if action == "add":
+            s.add_argument("--items", nargs="+", help="One homogeneous series, pilot first")
             for flag in ("stream", "role", "source", "goal"):
                 s.add_argument("--" + flag, required=True)
             s.add_argument("--priority", type=int, default=2)
@@ -473,7 +548,7 @@ def main():
     if a.action == "index":
         print(json.dumps(context.build(), ensure_ascii=False))
         return
-    if a.action not in ("next", "list", "validate", "plan", "context"):
+    if a.action not in ("next", "list", "validate", "plan", "context", "batch"):
         if a.publish:
             publish(a)
             return
@@ -494,13 +569,35 @@ def main():
         data = context.lookup(context.load_index(a.index), a.paths)
         data["historical_only"] = context.history(board["tasks"], a.paths)
         print(json.dumps(dict(data, plan=routing), ensure_ascii=False, indent=2))
-    elif a.action == "plan":
+    elif a.action in ("plan", "batch"):
         paths = a.paths
         if a.base:
             require(re.fullmatch(SHA, a.base), "expected full base SHA")
             paths = git("diff", "--no-renames", "--name-only", "-z", a.base, "HEAD").strip("\0").split("\0")
             require(paths != [""], "empty diff")
-        print(json.dumps(dispatch(board, paths, a.risk), indent=2))
+        if a.action == "plan":
+            print(json.dumps(dispatch(board, paths, a.risk), indent=2))
+            return
+        task = None
+        if a.id or a.owner:
+            require(a.id and a.owner, "use both task ID and owner")
+            task = choose(board, owner=a.owner, task_id=a.id)
+            require(task["status"] == "in_progress", "rework before editing a review")
+            require(all(any(path_key(p).startswith(path_key(q)) for q in task["paths"])
+                        for p in paths), "path outside reservation")
+        reservations = dispatch(board, paths, a.risk, task)["reserved_by"]
+        index = context.load_index(a.index)
+        packet = studio.prepare(index, paths, a.risk,
+                                task["gates"] if task else (), a.limit)
+        packet["reserved_by"] = reservations
+        packet["prior_failures"] = [f for t in tasks.values() for f in t.get("failures", [])
+                                    if any(overlaps(p, q) for p in paths for q in f["paths"])][-5:]
+        if a.audit or a.godot:
+            require(not reservations, "another session owns part of this batch")
+            packet["static_only"] = studio.audit(index, packet)
+        if a.godot:
+            packet["local_gut"] = studio.focused(packet, a.godot)
+        print(json.dumps(packet, ensure_ascii=False, indent=2))
     elif a.action == "list":
         for t in tasks.values():
             print("*" if t["id"] == board["focus"] else "-", t["id"], t["status"],
@@ -516,7 +613,11 @@ def main():
             git("merge-base", "--is-ancestor", t["revision"], "HEAD")
             changed = bool(git("--literal-pathspecs", "diff", "--name-only",
                                t["revision"], "HEAD", "--", *t["paths"]))
+        result["guidance"] = studio.recall(t.get("paths", []))
         result["cycle"] = context.cycle(t, result["waiting_for"], a.owner, changed)
+        if t.get("items") and result["cycle"]["action"] == "implement_and_verify":
+            result["cycle"]["work"] = t["items"][1:] if t.get("pilot") else t["items"][:1]
+            result["cycle"]["phase"] = "series" if t.get("pilot") else "pilot"
         if a.since:
             result["delta"] = brief_changes(a.since)
         print(json.dumps(result, ensure_ascii=False, indent=2))
