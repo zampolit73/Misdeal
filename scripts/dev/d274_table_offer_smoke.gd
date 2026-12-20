@@ -54,7 +54,15 @@ func _verify() -> void:
 		valid = valid and card.visible and not card.disabled
 		print("D274_CARD: ", card.name, " size=", card.size, " valid=", valid)
 	valid = valid and a.get_node("Art") is TextureRect and a.get_node("Hint") is Label
-	valid = valid and ha.position.is_equal_approx(Vector2(388 if OS.get_environment("MISDEAL_CARDS51") == "0" else 414, 247)) and hb.position.is_equal_approx(Vector2(776, 247))
+	# The wider Hold plates grow outwards. Keep both inside edges fixed.
+	var legacy := OS.get_environment("MISDEAL_CARDS51") == "0"
+	var spread := table.get_node("FateSpreadButton") as Button
+	valid = valid and ha.position.is_equal_approx(Vector2(388 if legacy else 398, 247))
+	valid = valid and hb.position.is_equal_approx(Vector2(776, 247))
+	valid = valid and ha.size.is_equal_approx(Vector2(116 if legacy else 106, 37))
+	valid = valid and hb.size.is_equal_approx(ha.size)
+	valid = valid and is_equal_approx(spread.position.x - ha.get_rect().end.x, 12.0)
+	valid = valid and is_equal_approx(hb.position.x - spread.get_rect().end.x, 12.0)
 	valid = valid and SKIN.short_description("Длинное описание должно быть доступно для просмотра на карте.") != ""
 	var lore := "ЛУННАЯ ПЕЧАТЬ\nСОБЫТИЕ\n\nВ погребальной чаше лежит серебряная печать. Она ещё помнит, кому должны были открыть склеп."
 	valid = valid and a.has_signal("inspect_requested") and b.has_signal("inspect_requested")
