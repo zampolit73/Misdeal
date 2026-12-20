@@ -7,7 +7,7 @@ func _initialize() -> void:
 		quit(1)
 		return
 	for file: String in ["tools/table_3d/body.glb", "scripts/qa/dealer_body.gd",
-			"scripts/qa/dealer_fabric.gd", "assets/pixel/table/d416_clean_center/table_clean.webp",
+			"scripts/qa/dealer_drape.gd", "scripts/qa/dealer_fabric.gd", "assets/pixel/table/d416_clean_center/table_clean.webp",
 			"tools/table_3d/run_smoke.gd"]:
 		if pack.add_file("res://"+file,args[0].path_join(file)) != OK:
 			quit(2)
