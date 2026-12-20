@@ -1,0 +1,160 @@
+{
+  "version": 2,
+  "focus": "TABLE-HUD",
+  "tasks": [
+    {
+      "id": "TABLE-HUD",
+      "stream": "table",
+      "role": "ui",
+      "priority": 1,
+      "goal": "Проверить перекрытие макушки волшебника полосой статуса в подготовке к бою",
+      "next": "Сначала проверить обновлённый HUD от fb4af7b. Сопоставить F5 в 960×540 и 1280×720 с меню V0.83, подтвердить или закрыть перекрытие до правок. Сохранить силуэт и фокус.",
+      "source": "docs/qa/TABLE_3D_PROTOTYPE.md",
+      "source_revision": "fb4af7b384dff9231cbcb7c917615bccb4c75db7",
+      "gates": [
+        "native",
+        "visual"
+      ],
+      "needs": [],
+      "status": "todo"
+    },
+    {
+      "id": "TABLE-RETURN",
+      "stream": "table",
+      "role": "qa",
+      "priority": 1,
+      "goal": "Проверить продолжение F5 после боевой награды",
+      "next": "В отдельном профиле пройти бой, получить награду, перезапустить, проверить сохранение и выбор F4. Отдельно проверить вход в акт II.",
+      "source": "docs/qa/TABLE_3D_PROTOTYPE.md",
+      "source_revision": "d6b9b9efa7ecdcd90a3d80dda33e8b987b68d04f",
+      "gates": [
+        "campaign"
+      ],
+      "needs": [],
+      "status": "todo"
+    },
+    {
+      "id": "TABLE-GPU",
+      "stream": "table",
+      "role": "tech-director",
+      "priority": 2,
+      "goal": "Измерить время кадра зала и плеч волшебника на целевой видеокарте",
+      "next": "Сопоставить одинаковый маршрут F5 с фиксированной камерой. Записать оборудование, p50/p95 и худший кадр. Данные headless не подходят.",
+      "source": "docs/qa/TABLE_3D_PROTOTYPE.md",
+      "source_revision": "d6b9b9efa7ecdcd90a3d80dda33e8b987b68d04f",
+      "gates": [
+        "hardware"
+      ],
+      "needs": [],
+      "status": "todo"
+    },
+    {
+      "id": "ACT1-WARDEN",
+      "stream": "act1",
+      "role": "balance",
+      "priority": 1,
+      "goal": "Проверить Стража, отряды с двумя шрамами и смену плана после поражения",
+      "next": "Сравнить парные попытки Мага и троек на тех же входах. Отделить смену плана от повторного броска. Не менять общий баланс без данных.",
+      "source": "docs/qa/act1_difficulty_285/README.md",
+      "source_revision": "d6b9b9efa7ecdcd90a3d80dda33e8b987b68d04f",
+      "gates": [
+        "paired"
+      ],
+      "needs": [],
+      "status": "todo"
+    },
+    {
+      "id": "ACT2-MAGE",
+      "stream": "act2",
+      "role": "balance",
+      "priority": 1,
+      "goal": "Проверить слабого Мага перед Гартом",
+      "next": "Сопоставить расстановку и сопровождение на 713, 715 и 759 при 0 и 2 реликвиях. Записать состав и фактический план обеих волн.",
+      "source": "docs/qa/travel_road_v5/normal.md",
+      "source_revision": "d6b9b9efa7ecdcd90a3d80dda33e8b987b68d04f",
+      "gates": [
+        "paired"
+      ],
+      "needs": [],
+      "status": "todo"
+    },
+    {
+      "id": "TYPO-FIT",
+      "stream": "type",
+      "role": "ui",
+      "priority": 2,
+      "goal": "Сверить статус типографики 2.4 и читаемость боевых чисел",
+      "next": "Сначала проверить новые результаты CI для Оружейной и Псарни. При необходимости повторить только недостающие проверки переноса и обрезки.",
+      "source": "docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md",
+      "source_revision": "d6b9b9efa7ecdcd90a3d80dda33e8b987b68d04f",
+      "gates": [
+        "layout"
+      ],
+      "needs": [],
+      "status": "todo"
+    },
+    {
+      "id": "ARENA-SCALE",
+      "stream": "arenas",
+      "role": "art-director",
+      "priority": 2,
+      "goal": "Сверить масштаб героев в аренах второго акта",
+      "next": "Сопоставить текущие кадры с утверждённым первым актом, дверь и линию ног с отрядом и Джеком. Сначала проверить последние принятые правки.",
+      "source": "docs/qa/arena_scale_pass/README.md",
+      "source_revision": "d6b9b9efa7ecdcd90a3d80dda33e8b987b68d04f",
+      "gates": [
+        "visual"
+      ],
+      "needs": [],
+      "status": "todo"
+    },
+    {
+      "id": "TRAVEL-REVIEW",
+      "stream": "travel",
+      "role": "technical-artist",
+      "priority": 2,
+      "goal": "Проверить движение отряда в дорожных сценах",
+      "next": "Сравнить актуальную запись в натуральном темпе и контакт персонажей с предметами. Не возобновлять уже закрытые правки.",
+      "source": "docs/qa/TRAVEL_I_II_NATIVE_REVIEW.md",
+      "source_revision": "d6b9b9efa7ecdcd90a3d80dda33e8b987b68d04f",
+      "gates": [
+        "motion"
+      ],
+      "needs": [],
+      "status": "todo"
+    },
+    {
+      "id": "COMBAT-JACK",
+      "stream": "combat",
+      "role": "technical-artist",
+      "priority": 2,
+      "goal": "Сверить видимость Джека при укусе и преследовании Гарта",
+      "next": "Проверить записи с разными составами на 30, 60 и 120 Гц. Сопоставить цели, урон и исходы с базой 2.82 до любой правки.",
+      "source": "docs/qa/travel_road_v5/gart_opening.md",
+      "source_revision": "d6b9b9efa7ecdcd90a3d80dda33e8b987b68d04f",
+      "gates": [
+        "motion",
+        "paired"
+      ],
+      "needs": [],
+      "status": "todo"
+    },
+    {
+      "id": "RELEASE-Q08",
+      "stream": "release",
+      "role": "producer",
+      "priority": 3,
+      "goal": "Сохранить паузу Q08 до отдельного поручения",
+      "next": "Перед выпуском подтвердить разрешение владельца, права и результат проверки --release.",
+      "source": "docs/LICENSE_POLICY.md",
+      "source_revision": "d6b9b9efa7ecdcd90a3d80dda33e8b987b68d04f",
+      "gates": [
+        "owner",
+        "license"
+      ],
+      "needs": [],
+      "status": "blocked",
+      "reason": "Решение владельца о паузе Q08"
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+"""DARK FORGE 2.0 — repository-backed, single-writer task dispatcher."""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from contextlib import contextmanager
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+BOARD = ROOT / "docs/forge/board.json"
+ROLES = {
+    "producer": "studio-producer", "orchestrator": "orchestrator",
+    "designer": "dark-fantasy-roguelike-designer", "artist": "dark-fantasy-game-artist",
+    "developer": "game-developer", "tech-director": "game-developer",
+    "balance": "qa-engineer", "qa": "qa-engineer", "ui": "game-ui-ux-designer",
+    "technical-artist": "technical-artist-animator", "audio": "audio-designer",
+    "visual": "anti-slop-inspector", "art-director": "art-director",
+    "character": "character-artist", "environment": "environment-artist",
+}
+LIVE = {"in_progress", "review"}
+END = {"accepted", "superseded"}
+SHA = r"[0-9a-f]{40}"
+KEY = r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}"
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def path_key(path):
+    require(isinstance(path, str) and all(
+        part not in ("", ".", "..") and part == part.strip()
+        for part in path.split("/")) and not re.search(r'[\\:*?"<>|\x00-\x1f]', path),
+        f"unsafe or ambiguous path {path!r}")
+    return path.casefold() + "/"
+
+
+def overlaps(a, b):
+    x, y = path_key(a), path_key(b)
+    return x.startswith(y) or y.startswith(x)
+
+
+def validate(board, sources=False):
+    require(board["version"] == 2 and isinstance(board["tasks"], list), "invalid board")
+    tasks = {t["id"]: t for t in board["tasks"]}
+    require(len(tasks) == len(board["tasks"]) and board["focus"] in tasks, "duplicate ID or missing focus")
+    owners = []
+    for k, t in tasks.items():
+        for field in ("goal", "next", "source"):
+            require(isinstance(t[field], str) and t[field].strip(), f"{k}: {field}")
+        require(re.fullmatch(SHA, t["source_revision"]), f"{k}: source revision")
+        require(t["role"] in ROLES and type(t["priority"]) is int and 0 <= t["priority"] <= 3, k)
+        require(t["status"] in LIVE | END | {"todo", "blocked"}, f"{k}: status")
+        for seq in (t["needs"], t["gates"]):
+            require(isinstance(seq, list) and len(seq) == len(set(seq)), f"{k}: list")
+        require(t["gates"] and all(re.fullmatch(KEY, x) for x in [k, t["stream"], *t["gates"]]), k)
+        require(set(t["needs"]) <= tasks.keys(), f"{k}: missing dependency")
+        path_key(t["source"])
+        if sources and t["status"] not in END:
+            present = (ROOT / t["source"]).is_file()
+            if sources == "tracked":
+                present = bool(git("--literal-pathspecs", "ls-tree", "--name-only",
+                                   "HEAD", "--", t["source"]).strip())
+            require(present, f"{k}: missing source")
+        if t["status"] in LIVE | {"accepted"}:
+            require(all(tasks[d]["status"] == "accepted" for d in t["needs"]), f"{k}: dependency pending")
+        if t["status"] in LIVE:
+            require(re.fullmatch(KEY, t["owner"]) and isinstance(t["paths"], list) and t["paths"], k)
+            for path in t["paths"]:
+                path_key(path)
+                require(not overlaps(path, BOARD.relative_to(ROOT).as_posix()), "board is shared metadata")
+                for other, prior in owners:
+                    require(not overlaps(path, prior), f"{k}: {path} already reserved by {other}")
+                owners.append((k, path))
+        else:
+            require("owner" not in t and "paths" not in t, f"{k}: stale reservation")
+        if t["status"] in {"blocked", "superseded"}:
+            require(t["reason"].strip(), f"{k}: explain stop")
+        if k == "RELEASE-Q08":
+            require({"owner", "license"} <= set(t["gates"]), "release gates missing")
+        if t["status"] in {"review", "accepted"}:
+            require(re.fullmatch(SHA, t["revision"]), f"{k}: revision")
+            require(t["stage"] in {"spec", "source", "export", "engine_integrated", "build", "report", "concept"}, k)
+            require(set(t["checks"]) <= set(t["gates"]), f"{k}: unexpected check")
+            for g, c in t["checks"].items():
+                require(c["result"] in {"PASS", "FAIL", "BLOCKED", "NOT RUN"} and
+                        c["revision"] == t["revision"] and all(c[f].strip() for f in
+                        ("evidence", "environment", "by")), f"{k}: invalid evidence {g}")
+                if g == "owner" and c["result"] == "PASS":
+                    require(c["environment"] == "owner-approval", "actual owner decision required")
+            if t["status"] == "accepted":
+                require(all(t["checks"].get(g, {}).get("result") == "PASS"
+                            for g in t["gates"]), f"{k}: checks incomplete")
+                require(t["accepted_by"].strip(), f"{k}: reviewer")
+    done = set()
+    while len(done) < len(tasks):
+        ready = {k for k, t in tasks.items() if set(t["needs"]) <= done} - done
+        require(ready, "dependency cycle")
+        done.update(ready)
+    return tasks
+
+
+def choose(board, stream=None, owner=None, task_id=None):
+    tasks = validate(board)
+    if task_id:
+        require(task_id in tasks, "unknown task")
+        return tasks[task_id]
+    matches = [t for t in tasks.values() if stream is None or t["stream"] == stream]
+    if owner:
+        mine = [t for t in matches if t.get("owner") == owner]
+        if mine:
+            return min(mine, key=lambda t: (t["priority"], t["id"]))
+    if stream is None:
+        focus = tasks[board["focus"]]
+        if focus["status"] not in END:
+            return focus
+    ready = [t for t in matches if t["status"] == "todo" and
+             all(tasks[d]["status"] == "accepted" for d in t["needs"])]
+    require(ready, "no ready task within scope")
+    return min(ready, key=lambda t: (t["priority"], t["id"] != board["focus"], t["id"]))
+
+
+def apply(board, a):
+    tasks = validate(board)
+    if a.action == "add":
+        require(a.id not in tasks, "duplicate ID")
+        board["tasks"].append(dict(id=a.id, status="todo", stream=a.stream, role=a.role,
+            goal=a.goal, next=a.next, priority=a.priority, needs=a.needs, gates=a.gates,
+            source=a.source, source_revision=a.revision))
+    elif a.action == "focus":
+        require(tasks[a.id]["status"] not in END, "closed task")
+        board["focus"] = a.id
+    else:
+        t = tasks[a.id]
+        state = t["status"]
+        if a.action == "claim":
+            require(state == "todo", "not available")
+            t.update(status="in_progress", owner=a.owner, paths=a.paths, source_revision=a.revision)
+        elif a.action == "resume":
+            require(state == "blocked" and a.reason.strip(), "need resolution")
+            if a.id == "RELEASE-Q08":
+                require(a.approval and a.approval.strip(), "Q08 needs explicit owner approval")
+                t["approval"] = a.approval
+            t.update(status="todo", resolution=a.reason)
+            t.pop("reason")
+        elif a.action == "check":
+            require(state == "review" and a.revision == t["revision"], "stale or missing review")
+            t["checks"][a.gate] = dict(result=a.result, revision=a.revision, evidence=a.evidence,
+                                         environment=a.environment, by=a.owner)
+        else:
+            require(state in LIVE and a.owner == t["owner"], "wrong session or inactive task")
+            if a.action == "submit":
+                require(state == "in_progress", "return to work before resubmitting")
+                t.update(status="review", revision=a.revision, stage=a.stage, checks={}, next=a.next)
+            elif a.action == "rework":
+                require(state == "review", "not in review")
+                t.update(status="in_progress", next=a.next)
+                for key in ("revision", "stage", "checks"):
+                    t.pop(key)
+            elif a.action == "checkpoint":
+                t.update(next=a.next)
+            else:
+                if a.action == "accept":
+                    require(state == "review" and a.revision == t["revision"], "stale approval")
+                    t.update(status="accepted", accepted_by=a.owner, next="Завершено")
+                else:
+                    t.update(status={"release": "todo", "block": "blocked",
+                                     "supersede": "superseded"}[a.action], reason=a.reason, next=a.next)
+                    for key in ("revision", "stage", "checks"):
+                        t.pop(key, None)
+                del t["owner"], t["paths"]
+    validate(board)
+
+
+@contextmanager
+def transaction(path):
+    lock = path.with_suffix(".lock")
+    with lock.open("x"):
+        tmp = None
+        try:
+            board = json.loads(path.read_text(encoding="utf-8"))
+            yield board
+            validate(board)
+            with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as f:
+                tmp = Path(f.name)
+                json.dump(board, f, ensure_ascii=False, indent=2)
+                f.write("\n")
+            os.replace(tmp, path)
+        finally:
+            if tmp:
+                tmp.unlink(missing_ok=True)
+            lock.unlink(missing_ok=True)
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True)
+
+
+def integration(board, base):
+    """Check recorded claims against intervening changes and accepted revisions."""
+    require(re.fullmatch(SHA, base), "expected full base SHA")
+    name = BOARD.relative_to(ROOT).as_posix()
+    if name not in git("ls-tree", "--name-only", base, "--", name).splitlines():
+        return
+    old = validate(json.loads(git("show", f"{base}:{name}")))
+    new = validate(board)
+    require(old.keys() <= new.keys(), "task history removed")
+    changed = git("diff", "--name-only", "--no-renames", "-z", base, "HEAD").strip("\0").split("\0")
+    for k, t in new.items():
+        prior = old.get(k)
+        if not prior:
+            require(t["status"] in {"todo", "blocked", "in_progress"}, f"{k}: missing review history")
+        if prior:
+            allowed = {
+                "todo": {"todo", "in_progress"},
+                "blocked": {"blocked", "todo"},
+                "in_progress": LIVE | {"blocked", "todo", "superseded"},
+                "review": LIVE | END | {"blocked", "todo"},
+                "superseded": {"superseded"}, "accepted": {"accepted"},
+            }
+            require(t["status"] in allowed[prior["status"]], f"{k}: invalid transition")
+            if prior["status"] == "blocked" and t["status"] == "todo":
+                require(t.get("resolution", "").strip(), f"{k}: missing resolution")
+                if k == "RELEASE-Q08":
+                    require(t.get("approval", "").strip(), "missing Q08 approval")
+        if prior and prior["status"] in END:
+            require(t == prior, f"{k}: closed history changed")
+        if prior and prior["status"] in LIVE:
+            for key in ("role", "goal", "gates", "needs", "source_revision", "stream"):
+                require(t[key] == prior[key], f"{k}: changed contract {key}")
+            if prior["status"] == t["status"] == "review":
+                require(t["revision"] == prior["revision"], f"{k}: rework required")
+            if t["status"] in LIVE:
+                require((t["owner"], t["paths"]) == (prior["owner"], prior["paths"]), f"{k}: reservation replaced")
+            hits = [p for p in changed if p and any(overlaps(p, q) for q in prior["paths"])]
+            if hits:
+                require(t["next"] != prior["next"] and t["status"] == "in_progress",
+                        f"{k}: reserved files changed without work checkpoint: {hits[:3]}")
+        if t["status"] == "accepted" and t != prior:
+            require(prior and prior["status"] == "review" and prior["revision"] == t["revision"]
+                    and prior["checks"] == t["checks"] and prior["gates"] == t["gates"],
+                    f"{k}: publish the checked review before acceptance")
+            revision = t["revision"]
+            git("merge-base", "--is-ancestor", revision, "HEAD")
+            require(not git("--literal-pathspecs", "diff", "--name-only", revision, "HEAD", "--", *prior["paths"]),
+                    f"{k}: result changed after review")
+
+
+def publish(a):
+    """Publish only one queue transition without editing the checkout or its index."""
+    name = BOARD.relative_to(ROOT).as_posix()
+    git("fetch", "--no-tags", "origin", "refs/heads/main")
+    base = git("rev-parse", "FETCH_HEAD").strip()
+    require(base == a.publish and re.fullmatch(SHA, base), "main moved: refresh and re-evaluate")
+    board = json.loads(git("show", f"{base}:{name}"))
+    if a.action == "claim":
+        require(a.revision == base, "claim must use the current main")
+    apply(board, a)
+    if a.action == "accept":
+        before = json.loads(git("show", f"{base}:{name}"))
+        current = validate(before)[a.id]
+        git("merge-base", "--is-ancestor", a.revision, base)
+        require(not git("--literal-pathspecs", "diff", "--name-only", a.revision, base,
+                        "--", *current["paths"]), "reviewed files changed")
+    if a.action == "add":
+        git("cat-file", "-e", f"{base}:{a.source}")
+    # A private temporary index excludes every staged or unstaged user edit.
+    with tempfile.TemporaryDirectory() as folder:
+        env = dict(os.environ, GIT_INDEX_FILE=str(Path(folder) / "index"))
+        def isolated(*args, data=None):
+            return subprocess.check_output(["git", *args], input=data, text=True,
+                                           cwd=ROOT, env=env).strip()
+        isolated("read-tree", base)
+        blob = isolated("hash-object", "-w", "--stdin",
+                        data=json.dumps(board, ensure_ascii=False, indent=2) + "\n")
+        isolated("update-index", "--add", "--cacheinfo", "100644", blob, name)
+        tree = isolated("write-tree")
+        sha = isolated("commit-tree", tree, "-p", base, "-m", f"Forge: {a.action} {a.id}")
+    git("push", "origin", f"{sha}:refs/heads/main")
+    print(sha, "published queue only. Refresh main before editing.")
+
+
+def parser():
+    p = argparse.ArgumentParser(description=__doc__)
+    sub = p.add_subparsers(dest="action", required=True)
+    validation = sub.add_parser("validate")
+    validation.add_argument("--base")
+    validation.add_argument("--tracked", action="store_true",
+                            help="check source paths in HEAD for sparse CI checkouts")
+    sub.add_parser("list")
+    n = sub.add_parser("next")
+    for flag in ("stream", "owner", "id"):
+        n.add_argument("--" + flag)
+    for action in ("add", "claim", "focus", "checkpoint", "submit", "check", "accept",
+                   "release", "block", "resume", "rework", "supersede"):
+        s = sub.add_parser(action)
+        s.add_argument("id")
+        s.add_argument("--publish", metavar="EXPECTED_MAIN_SHA",
+                       help="commit only this transition to origin/main, leave checkout untouched")
+        if action == "resume":
+            s.add_argument("--approval")
+        if action not in {"add", "focus", "resume"}:
+            s.add_argument("--owner", required=True)
+        if action in {"add", "claim", "submit", "check", "accept"}:
+            s.add_argument("--revision", required=True)
+        if action in {"add", "checkpoint", "submit", "rework", "release", "block", "supersede"}:
+            s.add_argument("--next", required=True)
+        if action in {"block", "release", "resume", "supersede"}:
+            s.add_argument("--reason", required=True)
+        if action == "add":
+            for flag in ("stream", "role", "source", "goal"):
+                s.add_argument("--" + flag, required=True)
+            s.add_argument("--priority", type=int, default=2)
+            s.add_argument("--needs", nargs="*", default=[])
+            s.add_argument("--gates", nargs="+", required=True)
+        if action == "claim":
+            s.add_argument("--paths", required=True, nargs="+")
+        if action == "submit":
+            s.add_argument("--stage", required=True)
+        if action == "check":
+            for flag in ("gate", "result", "environment", "evidence"):
+                s.add_argument("--" + flag, required=True)
+    return p
+
+
+def main():
+    a = parser().parse_args()
+    if a.action not in ("next", "list", "validate"):
+        if a.publish:
+            publish(a)
+            return
+        with transaction(BOARD) as board:
+            apply(board, a)
+        print(a.action, a.id, "local change only — publish with a normal fast-forward push")
+        return
+    board = json.loads(BOARD.read_text(encoding="utf-8"))
+    tasks = validate(board, sources=("tracked" if a.tracked else True)
+                     if a.action == "validate" else False)
+    if a.action == "validate":
+        if a.base:
+            integration(board, a.base)
+        print("PASS", len(tasks), "tasks")
+    elif a.action == "list":
+        for t in tasks.values():
+            print("*" if t["id"] == board["focus"] else "-", t["id"], t["status"],
+                  t.get("owner", "—"), t["role"], t["goal"])
+    else:
+        t = choose(board, a.stream, a.owner, a.id)
+        role = ROLES[t["role"]]
+        print(json.dumps(dict(t, specialist=role if role.startswith("dark-") else "dark-forge-" + role,
+                              waiting_for=[d for d in t["needs"] if tasks[d]["status"] != "accepted"]),
+                         ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError) as e:
+        sys.exit(f"STOP: {e}")

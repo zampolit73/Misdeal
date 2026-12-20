@@ -1,0 +1,10 @@
+{
+  "schema": "dark-forge-sprite-atlas-1",
+  "columns": 4,
+  "fps": 12,
+  "padding": 1,
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  }
+}

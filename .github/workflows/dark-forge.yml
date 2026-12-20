@@ -1,0 +1,35 @@
+name: DARK FORGE coordination
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coordination:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout: |
+            tools/dark_forge
+            docs/forge
+      - name: Validate task sources, reservations and transitions
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE" ] && [ "$BASE" != "0000000000000000000000000000000000000000" ]; then
+            python3 tools/dark_forge/forge.py validate --tracked --base "$BASE"
+          else
+            python3 tools/dark_forge/forge.py validate --tracked
+          fi
+      - name: Run offline dispatch, conflict and atlas tests
+        run: python3 -m unittest discover -s tools/dark_forge -p 'test_*.py'
+      - name: Report queue
+        run: python3 tools/dark_forge/forge.py list >> "$GITHUB_STEP_SUMMARY"

@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**DARK FORGE 2.0 · 2026-12-21** [Coordination guide](docs/forge/README.md) and [queue](docs/forge/board.json) replace the stale global checkpoint. Preserve pre-migration state, handoff and roadmap verbatim. Add session reservations, revision-bound checks, two-client regression and a shared atlas profile. No gameplay, assets, saves or player permissions changed.
+
 **Table 3D V0.83 · 2026-12-20** Shaped the dealer hood into a single raised crown, centred the brow opening and softened its returns around the cheeks. Kept the Act I difficulty reports out of translation imports.
 
 **Table 3D V0.82 · 2026-12-20** The seated dealer leans into each choice, keeps his supporting hand planted and draws the layered cape over moving shoulders. Front and rear hood pleats compress and release independently. Added a four-rate motion regression and updated the Windows test pack.
