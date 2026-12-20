@@ -156,7 +156,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: ${{ github.event_name == 'pull_request' && '0' || '1' }}
       - uses: ./.github/actions/forge-import
         id: project_import
         with:
@@ -390,6 +390,17 @@ jobs:
               assert struct.unpack(">II", content[16:24]) == (1280, 720)
               assert len(content) > 10000, image.name
           PY
+
+      - name: Check scene composition, palette, texture and modal motion
+        if: needs.select.outputs.mode == 'visual' || needs.select.outputs.mode == 'release'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install Pillow==13.0.0
+          ref=tools/dark_forge/reference.json
+          flags=()
+          if test -f "$ref"; then flags+=(--reference "$ref"); fi
+          python tools/dark_forge/visual.py "$RUNNER_TEMP/misdeal-smart-qa/visual" --revision "$GITHUB_SHA" "${flags[@]}"
 
       - name: QA Hub real launch return and isolated profile
         if: (needs.select.outputs.mode == 'visual' || needs.select.outputs.mode == 'release') && contains(needs.select.outputs.scenes, 'qa-hub')
