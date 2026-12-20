@@ -2,12 +2,12 @@ extends "res://scripts/dev/act2_campaign_save_smoke.gd"
 
 var tag := OS.get_environment("CASE")
 var capture := OS.get_environment("CAP") == "1"
-var roster := {"archer":["ranger"],"wizard":["mage"],"pair":["knight","mage"],"full":["ranger","mage","knight"],"duo":["ranger","knight"],"solo":["knight"],"mage":["mage","knight","ranger"],"risk":["knight","ranger","mage"]}
+var roster := {"casters":["mage","ranger"],"archer":["ranger"],"wizard":["mage"],"pair":["knight","mage"],"full":["ranger","mage","knight"],"duo":["ranger","knight"],"solo":["knight"],"mage":["mage","knight","ranger"],"risk":["knight","ranger","mage"]}
 var counter := 0
 var relics := int(OS.get_environment("RELICS"))
 var level := 0
-var boss_data := preload("res://resources/units/gart.tres")
-var variants := [[390,24],[390,24],[390,24],[365,23]]
+
+var variants := ["plan","formation","hunt","backline"]
 var random_state := 0
 
 func _finish(source: Node, _roles: Array, index: int) -> void:
@@ -25,6 +25,18 @@ func snap(label: String) -> void:
 	var img:=root.get_texture().get_image()
 	_check(img.save_jpg("/tmp/out/%s_%03d_%s.jpg" % [tag,counter,label],0.95)==OK,"capture")
 
+func launch(b: Control) -> void:
+	if level==3:
+		var positions:={"knight":Vector2(510,365),"ranger":Vector2(410,406),"mage":Vector2(360,334)}
+		for hero in b.units:
+			if hero.team==0 and hero.alive and positions.has(hero.visual_role):
+				hero.position=hero._clamp_to_placement_regions(positions[hero.visual_role])
+				hero.z_index=int(hero.position.y)
+	if level==2:b.hunt_order_button.pressed.emit()
+	else:b.formation_order_button.pressed.emit()
+	_check(b.tactical_order==("hunt" if level==2 else "formation"),"classic order selected")
+	b.fight_button.pressed.emit()
+
 func fight(n: int) -> bool:
 	host.start_battle()
 	await process_frame
@@ -32,9 +44,11 @@ func fight(n: int) -> bool:
 	var b:Control=host.battle
 	for j in 12:await process_frame
 	await snap("plan"+str(n))
-	if n==13 and level==1:b.formation_order_button.pressed.emit()
-	if n==13 and level==2:b.hunt_order_button.pressed.emit()
-	b.combat_plan_controller.start_planned_battle()
+	if n==13 and level>0:
+		b.combat_plan_controller.return_to_hub()
+		launch(b)
+	else:
+		b.combat_plan_controller.start_planned_battle()
 	var second:=false
 	var start_hp:=0.0
 	var maxpool:=0.0
@@ -50,7 +64,8 @@ func fight(n: int) -> bool:
 			second=true
 			for j in 12:await process_frame
 			await snap("reserve"+str(n))
-			b.combat_plan_controller.start_planned_battle()
+			if n==13 and level>0:launch(b)
+			else:b.combat_plan_controller.start_planned_battle()
 			live=0
 		if b.combat_live:
 			live+=1
@@ -69,7 +84,9 @@ func fight(n: int) -> bool:
 			boss_hp=maxf(u.hp,0.0)
 			boss_max=u.max_hp
 	print("METRIC ",JSON.stringify([tag,relics,n,level,state.last_battle_won,start_hp,pool,maxpool,down,boss_hp,boss_max,live,host.route.facts.has("deserters_left")]))
-	if n==13:return true
+	if n==13:
+		if level>0:_check(b.tactical_order==("hunt" if level==2 else "formation"),"classic order retained")
+		return true
 	print("ROAD fight ",n," ",host.campaign_battle_phase," second=",second," HP ",state.hero_current_hp)
 	await snap("result"+str(n))
 	if host.campaign_battle_phase=="last_deal":
@@ -110,10 +127,8 @@ func road() -> String:
 		if card.has("fight"):
 			if n==13:
 				var snapshot:=FileAccess.get_file_as_bytes(path)
-				for k in (variants.size() if tag in ["wizard","full","duo","risk"] else 1):
+				for k in variants.size():
 					level=k
-					boss_data.max_hp=variants[k][0]
-					boss_data.damage=variants[k][1]
 					var out:=FileAccess.open(path,FileAccess.WRITE)
 					out.store_buffer(snapshot)
 					out.close()
