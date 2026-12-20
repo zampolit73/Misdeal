@@ -242,27 +242,15 @@
       "stream": "forge",
       "role": "developer",
       "priority": 1,
-      "status": "review",
-      "owner": "forge25-perf",
+      "status": "accepted",
       "source": "docs/forge/README.md",
       "source_revision": "390749fdd840ddb2e8ce233b173eb3243331e17b",
       "goal": "Ускорить проверку и автономную разработку без потери покрытия и доказательств.",
-      "next": "Проверить опубликованные доказательства, неизменность файлов и закрыть FORGE-25.",
+      "next": "Завершено",
       "needs": [],
       "gates": [
         "regression",
         "integration"
-      ],
-      "paths": [
-        "tools/dark_forge",
-        "scripts/ci/smart_qa_select.py",
-        "scripts/ci/test_smart_qa_select.py",
-        "scripts/ci/import_cache.py",
-        ".github/actions/forge-import",
-        ".github/workflows/godot-pr-smoke.yml",
-        ".github/workflows/dark-forge.yml",
-        "docs/forge/README.md",
-        "AGENTS.md"
       ],
       "stage": "source",
       "revision": "91bb6101efd5dda2b27f048020b66973680b9004",
@@ -281,7 +269,8 @@
           "environment": "Self-check + GitHub Actions Linux, Python 3 and Git",
           "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50688169617 41 tests passed including sparse mapping, stale index rejection, task resumption, batched proof and isolated Git clients. Index covered 7875 tracked files and 4524 references. Smart QA ran 28 selector/cache tests. Table workflow 50688169669 passed F5, 960x540 and 1280x720 routes and inspection."
         }
-      }
+      },
+      "accepted_by": "forge25-perf"
     }
   ]
 }
