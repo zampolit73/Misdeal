@@ -105,6 +105,7 @@ func _check() -> void:
 	assert(not table.has_node("DealerHall") and table.get_node("Background").visible)
 	assert(not table.has_node("DeckCountMask/HallCaption"))
 	assert(not table.has_node("HudPanel/HallDecor") and table.get_node("HudPanel/MetricName4").visible)
+	assert(table.get_node("HudPanel/MetricName0").size.y == table.get_node("HudPanel/MetricName1").size.y)
 	await _shot("Misdeal_Table_2D")
 	await _key()
 	assert(table.has_node("DealerHall") and table.has_node("DeckCountMask/HallCaption"))

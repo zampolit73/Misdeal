@@ -266,8 +266,10 @@ static func refresh_table_stats(scene: Control, progress_override := "", conditi
 		var x := 24.0 + 121.6 * index
 		var name := panel.get_node("MetricName%d" % index) as Label
 		var value := panel.get_node("MetricValue%d" % index) as Label
-		_place(name, Rect2(x, 3 if has_conditions else 5, 121, 17))
+		# Restore the painted font first so the 16 px hall title cannot enlarge the row.
 		name.add_theme_font_size_override("font_size", 13 if has_conditions else 14)
+		name.update_minimum_size()
+		_place(name, Rect2(x, 3 if has_conditions else 5, 121, 17))
 		value.text = values[index]
 		_fit_single(value, Rect2(x, 17 if has_conditions else 21, 121, 24 if has_conditions else 27), 21 if has_conditions else 24, 14)
 		if index > 0:
