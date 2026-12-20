@@ -17,6 +17,11 @@ func _start() -> void:
 	if host != get_tree().current_scene or host.scene_file_path != expected or get_tree().root.has_node("QAHubSession"):
 		queue_free()
 		return
+	# Standalone --script capture drivers extend SceneTree and own their fixtures.
+	# The stock player loop and the F5 smoke autoload use the normal SceneTree.
+	if get_tree().get_script() != null:
+		queue_free()
+		return
 	if DisplayServer.get_name() == "headless" or OS.get_cmdline_user_args().has("--table-2d"):
 		queue_free()
 		return

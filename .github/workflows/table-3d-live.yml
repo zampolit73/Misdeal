@@ -75,6 +75,10 @@ jobs:
           mkdir -p evidence
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
           timeout 300s "$godot" --headless --path . --editor --import --quit >evidence/import.log 2>&1
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 60s xvfb-run -a "$godot" --path . --fixed-fps 60 --resolution 1280x720 --audio-driver Dummy --script res://scripts/dev/d417_capture_ui_motion.gd -- "$RUNNER_TEMP/d417-f5" 2>&1 | tee evidence/driver.log
+          grep -Fq D417_UI_MOTION_CAPTURE_PASS evidence/driver.log
+          if grep -Fq TABLE_3D_PROFILE evidence/driver.log; then exit 1; fi
+          export XDG_DATA_HOME="$RUNNER_TEMP/f5-player"
           sed -i '/^AchievementNotice=/a F5Smoke="*res://scripts/qa/table_view_smoke.gd"' project.godot
           LIBGL_ALWAYS_SOFTWARE=1 timeout 240s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 1280x720 2>&1 | tee evidence/player.log
           grep -Fq F5_TABLE_PASS evidence/player.log
