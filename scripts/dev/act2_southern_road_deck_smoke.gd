@@ -411,8 +411,8 @@ func _verify_approved_arenas(host: Control) -> void:
 					continue
 				var ranged: bool = actor.visual_role == "road_deserter_crossbow"
 				var garrison: bool = card.id != "act2_white_dust"
-				var expected_hp := (88.0 if ranged else 150.0) if garrison else (49.0 if ranged else 77.0)
-				var expected_damage := (15.0 if ranged else 13.0) if garrison else (9.0 if ranged else 8.0)
+				var expected_hp := (88.0 if ranged else 150.0) if garrison else (57.0 if ranged else 85.0)
+				var expected_damage := (15.0 if ranged else 13.0) if garrison else (11.0 if ranged else 10.0)
 				_check(is_equal_approx(actor.max_hp, expected_hp) and is_equal_approx(actor.damage, expected_damage), "scoped authored stats " + card.id)
 		if card.id == RUN.BOSS_ID:
 			_check(b.encounter.second_wave_names[0] == "Гарт" and b.encounter.second_wave_unit_paths[0] == deck.GART_UNIT, "ordinary deck uses the same unique Gart as F6 review")

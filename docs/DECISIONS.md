@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Southern Road 2.84 · 2026-12-20** [Normal difficulty](qa/travel_road_v5/normal.md). Owner requested normal difficulty. Apply a gradual patrol curve and moderate boss adjustment by default.
+
 **Table 3D V0.18 (2026-12-14)** The QA session mounts a replaceable 3D stage on the existing Table. One owner for card controls, checkpoints and travel prevents duplicate choices. Deck and discard values remain the live labels. F4 restores the original painting and positions. No production migration.
 
 **Table 3D V0.17b (2026-12-14)** The isolated hall reuses the city and standard from the existing D416 table master as material inputs. No replacement of the table with a screenshot. Both event resources are read-only. No RunState calls, save writes or F5 routing changes from this scene.

@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Southern Road 2.84 · 2026-12-20** [Normal difficulty](qa/travel_road_v5/normal.md). Middle and late patrols strengthened, Gart now 390 HP / 24 damage. Default-plan wins 31 → 29 of 32.
+
 **Table 3D integration · 2026-12-20** [Table 3D V0.81](qa/TABLE_3D_PROTOTYPE.md) is now included in `main` through 9135e52. The QA scene uses an isolated profile. The live campaign still starts in 2D.
 
 **Table 3D V0.81 · a8f6da7 (2026-12-20)** The [QA dealer](qa/TABLE_3D_PROTOTYPE.md) now uses filtered stitches, selective fading on exposed cloth and local brass patina. Costume geometry and motion remain at V0.80.

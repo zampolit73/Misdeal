@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Southern Road 2.84 · 2026-12-20** [Normal difficulty](docs/qa/travel_road_v5/normal.md). Middle and late patrols strengthened, Gart now 390 HP / 24 damage. Default-plan wins 31 → 29 of 32.
+
 **Table 3D integration · 2026-12-20** Integrated the 3D table, animated dealer, costume, environment, previews, source tools and provenance from `qa/table-3d-prototype` at 9135e52. F5 remains unchanged.
 
 **Table 3D V0.81 · a8f6da7 (2026-12-20)** Weathered raised velvet, stitched the wrap and facings, and aged the brass settings around the dealer’s garnets.
