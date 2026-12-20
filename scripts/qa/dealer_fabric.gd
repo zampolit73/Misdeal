@@ -242,6 +242,23 @@ void fragment(){
 	EMISSION+=hood*bound*vec3(0.29,0.146,0.061)*(0.35+lamp+0.28*moon)*hollow;
 	EMISSION+=coat*(1.0-border)*vec3(0.029,0.027,0.032)*hollow*(0.42+0.48*lamp+0.44*window_wrap);
 	EMISSION+=sleeve*(1.0-border)*vec3(0.012,0.011,0.013)*hollow*tuft;
+	// The nap is flattened where the raised yarn catches and rubs.
+	float rubbed=smoothstep(0.23,0.76,mottling+0.18*thread);
+	float high_pile=clamp(0.17+0.62*COLOR.r+0.66*crest-0.53*shadow,0.0,1.0);
+	float faded=rubbed*high_pile*(1.0-border)*hollow;
+	vec3 ash=vec3(0.088,0.071,0.063);
+	ALBEDO+=ash*faded*0.52;
+	EMISSION+=ash*faded*(0.46+0.48*lamp+0.27*window_wrap);
+	ROUGHNESS=clamp(ROUGHNESS-0.13*faded+0.084*gilt*rubbed,0.34,1.0);
+	// Resolve individual stitches near the camera, average their
+	// coverage as the embroidered band recedes to a few pixels.
+	float along=UV.x*14.0+0.17*sin(UV.x*5.7)+UV.y*1.35;
+	float spacing=fwidth(along);
+	float dash=mix(0.47,1.0-smoothstep(0.14,0.33,abs(fract(along)-0.50)),1.0-smoothstep(0.18,0.55,spacing));
+	float seam_dist=abs(abs(UV.y-0.5)-0.35+0.011*sin(9.0*UV.x));
+	float seam_mask=band*(1.0-smoothstep(0.008,0.022+0.56*footprint,seam_dist))*min(1.0,0.035/footprint);
+	EMISSION*=1.0-0.36*rubbed*(gilt+0.38*bound);
+	EMISSION+=seam_mask*dash*vec3(0.52,0.319,0.162)*(0.47+0.68*lamp+0.25*moon)*(0.82+0.23*nap);
 	float sewn=(crest_thread+0.32*dart)*hood*(1.0-border)*min(1.0,0.095/band_width);
 	EMISSION+=sewn*vec3(0.20,0.049,0.035)*(0.26+0.64*lamp+0.33*moon)*tuft*hollow;
 }

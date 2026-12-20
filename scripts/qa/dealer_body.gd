@@ -668,18 +668,24 @@ void fragment(){
 	filigree.shader.code = """
 shader_type spatial;
 render_mode cull_disabled;
+varying vec3 pin_rest;
+void vertex(){ pin_rest=VERTEX; }
 void fragment(){
 	vec3 n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
 	float key=max(0.0,dot(n,normalize(vec3(-0.68,0.53,0.48))));
 	float rim=max(0.0,dot(n,normalize(vec3(0.83,0.34,0.13))));
-	ALBEDO=vec3(0.44,0.244,0.097)*(0.53+0.47*COLOR.r);
-	ROUGHNESS=0.52;
-	METALLIC=0.53;
+	// Wear depends on the casting, independent of the viewing direction.
+	float spot=0.5+0.27*sin(dot(pin_rest,vec3(48.0,73.0,19.0)))+0.23*cos(dot(pin_rest,vec3(121.0,-56.0,35.0)));
+	float tarnish=smoothstep(0.32,0.90,spot+0.47*(1.0-COLOR.r));
+	ALBEDO=mix(vec3(0.50,0.301,0.135),vec3(0.087,0.103,0.079),tarnish)*(0.53+0.47*COLOR.r);
+	ROUGHNESS=mix(0.36,0.78,tarnish);
+	METALLIC=mix(0.69,0.24,tarnish);
 	SPECULAR=0.20;
 	vec3 r=normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL));
 	float glint=pow(max(0.0,dot(r,normalize(vec3(-0.81,0.57,0.22)))),8.0);
 	EMISSION=vec3(0.391,0.245,0.12)*(0.118+0.89*key*COLOR.g+0.22*COLOR.a)
 		+vec3(0.30,0.26,0.205)*rim*COLOR.b+vec3(1.10,0.82,0.48)*glint*COLOR.g;
+	EMISSION*=1.0-0.77*tarnish;
 }
 """
 	for mesh: MeshInstance3D in meshes:
@@ -1137,7 +1143,15 @@ void fragment(){
 	ALBEDO=(dye+weave*0.11)*shade*(0.85+0.06*yarn)*nap;
 	EMISSION=shade*(dye*0.41+light*(0.81+0.45*velvet)+thread*vec3(0.34,0.18,0.075)*(0.42+amber));
 	EMISSION=EMISSION*nap+shade*(0.085*weave+vec3(0.014,0.011,0.016)+edge*vec3(0.185,0.086,0.037)*(0.51+amber));
-	ROUGHNESS=0.89;
+	// Short slanted stitches and worn pile follow the pinned bias cut.
+	float pitch=UV.x*83.0+0.21*sin(UV.x*38.0)+11.0*(UV.y-0.079);
+	float width=max(0.001,fwidth(pitch));
+	float stitch=mix(0.46,1.0-smoothstep(0.15,0.31,abs(fract(pitch)-0.5)),1.0-smoothstep(0.17,0.55,width));
+	float lip=(1.0-smoothstep(0.003,0.008+footprint,abs(UV.y-0.091)))*min(1.0,0.011/footprint);
+	float worn=1.0-smoothstep(0.019,0.105,min(abs(fold-0.17),abs(fold-0.49)));
+	worn*=shade*(0.6+0.23*sin(UV.x*35.0)+0.17*cos(53.0*UV.x+fold));
+	EMISSION+=worn*vec3(0.063,0.052,0.049)+lip*stitch*vec3(0.45,0.286,0.134)*shade;
+	ROUGHNESS=0.89-0.14*worn;
 	SPECULAR=0.085;
 }
 """
