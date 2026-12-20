@@ -1,6 +1,6 @@
 # Misdeal — active roadmap
 
-**Table 3D integration · 2026-12-20** The isolated 3D study is integrated into `main`. Default campaign activation and physical GPU review remain separate.
+**Table 3D · F5 · 2026-12-20** Default F5 activation delivered for the menu and campaign. Next verify target hardware performance, save resume after battle rewards, Act II and availability of raw model and texture inputs in exported builds.
 
 **Table 3D V0.18 (2026-12-14)** Playable QA bridge verified through the event loop and entry into battle. Before promotion test battle completion, rewards, restart persistence in a dedicated profile, other heroes and Act II. Retain the 2D default pending art review.
 

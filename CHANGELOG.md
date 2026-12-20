@@ -1,8 +1,8 @@
 # Misdeal — changelog
 
-**Southern Road 2.84 · 2026-12-20** [Normal difficulty](docs/qa/travel_road_v5/normal.md). Middle and late patrols strengthened, Gart now 390 HP / 24 damage. Default-plan wins 31 → 29 of 32.
+**Table 3D · F5 · 2026-12-20** F5 opens the 3D castle with the animated dealer in the menu and at the campaign table. Switch back using the menu button or F4. The game remembers the choice across sessions. Marked the Southern Road difficulty report as a non-translation CSV. Kept legacy script capture fixtures in 2D and aligned Gart tests to the established 390 HP and 24 damage.
 
-**Table 3D integration · 2026-12-20** Integrated the 3D table, animated dealer, costume, environment, previews, source tools and provenance from `qa/table-3d-prototype` at 9135e52. F5 remains unchanged.
+**Southern Road 2.84 · 2026-12-20** [Normal difficulty](docs/qa/travel_road_v5/normal.md). Middle and late patrols strengthened, Gart now 390 HP / 24 damage. Default-plan wins 31 → 29 of 32.
 
 **Table 3D V0.81 · a8f6da7 (2026-12-20)** Weathered raised velvet, stitched the wrap and facings, and aged the brass settings around the dealer’s garnets.
 

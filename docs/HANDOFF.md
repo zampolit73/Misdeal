@@ -1,8 +1,8 @@
 # Misdeal — next session
 
-**Southern Road 2.84 · 2026-12-20** [Normal difficulty](qa/travel_road_v5/normal.md). Next inspect solo Mage with 0–2 relics on 713 and compare the escort choice before further tuning.
+**Table 3D · F5 · 2026-12-20** On `main` run F5, check the four live menu cards, then continue a save or select a hero. F4 toggles scenery when the table is idle. Check frame pacing on the target GPU, reward return and Act II. Use `-- --table-2d` for a one-launch fallback. F6 `scenes/qa/table_3d_run.tscn` still owns a disposable profile.
 
-**Table 3D integration · 2026-12-20** On `main`, open `scenes/qa/table_3d_run.tscn` with F6 for the [3D table and dealer](qa/TABLE_3D_PROTOTYPE.md). Source tip 9135e52. F5 remains the regular 2D game. Review on target hardware before changing the default. Other workstreams continue below.
+**Southern Road 2.84 · 2026-12-20** [Normal difficulty](qa/travel_road_v5/normal.md). Next inspect solo Mage with 0–2 relics on 713 and compare the escort choice before further tuning.
 
 **Table 3D V0.81 · a8f6da7 (2026-12-20)** F6 scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Compare 01_offer, 08_portrait and study_008/039/073/091 against V0.80. Check stitch stability during turns and pin readability on hardware.
 
