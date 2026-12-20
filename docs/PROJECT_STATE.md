@@ -28,6 +28,8 @@ F5 открывает трёхмерный зал. Переключатель F4
 
 ## Developer tools and CI
 
-[Очередь и проверки DARK FORGE](forge/README.md) · [Godot CI](CI_AUTOMATION.md) · [изолированный запуск F6](QA_HUB.md). Состояние очереди не влияет на игру.
+[DARK FORGE 2.1](forge/README.md) выбирает FAST, STANDARD или FULL по риску. Активная сессия восстанавливается по ID или владельцу. [Проверка стола на 3d9da17](https://github.com/zampolit73/Misdeal/actions/runs/50683265232) разделяет игровой маршрут и съёмку. F5 и этапы кампании F6 при 1280×720 и 960×540 прошли.
+
+[Очередь](forge/board.json) · [Godot CI](CI_AUTOMATION.md) · [изолированный запуск F6](QA_HUB.md). Состояние очереди не влияет на игру.
 
 [История до внедрения DARK FORGE 2.0](PROJECT_STATE_pre_DF2.md) · [снимок d6b9b9e](https://github.com/zampolit73/Misdeal/blob/d6b9b9efa7ecdcd90a3d80dda33e8b987b68d04f/docs/PROJECT_STATE.md)

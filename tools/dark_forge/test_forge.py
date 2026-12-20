@@ -40,7 +40,7 @@ class QueueTests(unittest.TestCase):
 
     def check(self, status="PASS", rev=OTHER):
         command(self.b, f"check HUD --owner qa --gate native --revision {rev} --result {status} "
-                        "--evidence qa/run --environment Godot")
+                        "--evidence test.md --environment Godot")
 
     def test_topic_over_focus(self):
         self.assertEqual(forge.choose(self.b)["id"], "HUD")
@@ -203,7 +203,7 @@ class IntegrationTests(unittest.TestCase):
                 publish(repo, f"submit HUD --owner alice --stage source --next inspect --revision {result} --publish {result}")
                 review = git("rev-parse", "origin/main")
                 publish(repo, f"check HUD --owner qa --revision {result} --gate native --result PASS "
-                              f"--environment Godot --evidence qa/run --publish {review}")
+                              f"--environment Godot --evidence test.md --publish {review}")
                 checked = git("rev-parse", "origin/main")
                 git("merge", "--ff-only", "origin/main")
                 publish(repo, f"accept HUD --owner alice --revision {result} --publish {checked}")

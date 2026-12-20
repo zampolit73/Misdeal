@@ -1,4 +1,4 @@
-"""DARK FORGE 2.0 — repository-backed, single-writer task dispatcher."""
+"""DARK FORGE 2.1 — repository-backed, single-writer task dispatcher."""
 import argparse
 import json
 import os
@@ -8,6 +8,8 @@ import sys
 import tempfile
 from contextlib import contextmanager
 from pathlib import Path
+
+from performance import plan
 
 ROOT = Path(__file__).resolve().parents[2]
 BOARD = ROOT / "docs/forge/board.json"
@@ -44,11 +46,95 @@ def overlaps(a, b):
     return x.startswith(y) or y.startswith(x)
 
 
+NATIVE = {"visual", "native", "motion", "hardware"}
+PROOF = NATIVE | {"campaign", "paired", "layout", "integration", "regression"}
+RUN_LINK = re.compile(r"https://github\.com/zampolit73/Misdeal/actions/runs/[1-9][0-9]*(?:/(?:job|artifacts)/[1-9][0-9]*)?(?:#\S+)?$")
+
+
+def proof_path(gate, check):
+    """Return a local proof path. A run URL is a locator, not human approval."""
+    if gate not in PROOF or check["result"] != "PASS":
+        return None
+    env = check["environment"].strip().lower()
+    if gate in NATIVE:
+        require(not re.search(r"headless|без графики|static.only|no.renderer", env),
+                f"{gate}: rendered evidence required")
+    ref = check["evidence"].split(maxsplit=1)[0]
+    if RUN_LINK.fullmatch(ref):
+        return None
+    path_key(ref)
+    if gate == "visual":
+        require(Path(ref).suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".mp4", ".webm"},
+                "visual: expected capture or Actions run")
+    if gate == "motion":
+        require(Path(ref).suffix.lower() in {".mp4", ".webm", ".gif", ".mov"},
+                "motion: expected recording or Actions run")
+    return ref
+
+
+def verify_runs(task, fetch):
+    """Match passed CI references to the submitted revision. Never follow a user URL."""
+    for gate, check in task["checks"].items():
+        if gate not in PROOF or check["result"] != "PASS":
+            continue
+        url = check["evidence"].split(maxsplit=1)[0]
+        if not RUN_LINK.fullmatch(url):
+            continue
+        parts = url.split("#")[0].split("/runs/")[1].split("/")
+        run = fetch("runs/" + parts[0])
+        require(run["head_sha"] == task["revision"], f"{gate}: wrong Actions revision")
+        if len(parts) == 3 and parts[1] == "job":
+            job = fetch("jobs/" + parts[2])
+            require(str(job["run_id"]) == parts[0] and job["conclusion"] == "success",
+                    f"{gate}: job missing, incomplete or failed")
+        else:
+            require(run["conclusion"] == "success", f"{gate}: incomplete or failed run")
+            if len(parts) == 3:
+                artifact = fetch("artifacts/" + parts[2])
+                require(str(artifact["workflow_run"]["id"]) == parts[0] and
+                        not artifact["expired"] and artifact["size_in_bytes"] > 0,
+                        f"{gate}: missing or expired artifact")
+
+
+def actions_reader(token):
+    from functools import lru_cache
+    from urllib.request import Request, urlopen
+
+    @lru_cache(maxsize=64)
+    def fetch(path):
+        req = Request("https://api.github.com/repos/zampolit73/Misdeal/actions/" + path,
+                      headers={"Authorization": "Bearer " + token,
+                               "Accept": "application/vnd.github+json"})
+        with urlopen(req, timeout=15) as response:
+            return json.load(response)
+    return fetch
+
+
+def verify_files(paths, ref=None):
+    if not paths:
+        return
+    if ref:
+        # One process for all unique inputs, including sparse CI checkouts.
+        rows = git("--literal-pathspecs", "ls-tree", "-l", "-z", ref, "--", *sorted(paths))
+        present = set()
+        for row in rows.split("\0"):
+            if row:
+                meta, path = row.split("\t", 1)
+                mode, kind, _, size = meta.split()
+                if mode in ("100644", "100755") and kind == "blob" and int(size) > 0:
+                    present.add(path)
+    else:
+        present = {p for p in paths if (ROOT / p).is_file() and not (ROOT / p).is_symlink()
+                   and (ROOT / p).resolve().is_relative_to(ROOT.resolve()) and (ROOT / p).stat().st_size}
+    require(paths <= present, f"missing or empty source/evidence: {sorted(paths - present)}")
+
+
 def validate(board, sources=False):
     require(board["version"] == 2 and isinstance(board["tasks"], list), "invalid board")
     tasks = {t["id"]: t for t in board["tasks"]}
     require(len(tasks) == len(board["tasks"]) and board["focus"] in tasks, "duplicate ID or missing focus")
     owners = []
+    files = set()
     for k, t in tasks.items():
         for field in ("goal", "next", "source"):
             require(isinstance(t[field], str) and t[field].strip(), f"{k}: {field}")
@@ -61,11 +147,7 @@ def validate(board, sources=False):
         require(set(t["needs"]) <= tasks.keys(), f"{k}: missing dependency")
         path_key(t["source"])
         if sources and t["status"] not in END:
-            present = (ROOT / t["source"]).is_file()
-            if sources == "tracked":
-                present = bool(git("--literal-pathspecs", "ls-tree", "--name-only",
-                                   "HEAD", "--", t["source"]).strip())
-            require(present, f"{k}: missing source")
+            files.add(t["source"])
         if t["status"] in LIVE | {"accepted"}:
             require(all(tasks[d]["status"] == "accepted" for d in t["needs"]), f"{k}: dependency pending")
         if t["status"] in LIVE:
@@ -90,12 +172,17 @@ def validate(board, sources=False):
                 require(c["result"] in {"PASS", "FAIL", "BLOCKED", "NOT RUN"} and
                         c["revision"] == t["revision"] and all(c[f].strip() for f in
                         ("evidence", "environment", "by")), f"{k}: invalid evidence {g}")
+                if t["status"] == "review":
+                    proof = proof_path(g, c)
+                    if proof and sources:
+                        files.add(proof)
                 if g == "owner" and c["result"] == "PASS":
                     require(c["environment"] == "owner-approval", "actual owner decision required")
             if t["status"] == "accepted":
                 require(all(t["checks"].get(g, {}).get("result") == "PASS"
                             for g in t["gates"]), f"{k}: checks incomplete")
                 require(t["accepted_by"].strip(), f"{k}: reviewer")
+    verify_files(files, "HEAD" if sources == "tracked" else None)
     done = set()
     while len(done) < len(tasks):
         ready = {k for k, t in tasks.items() if set(t["needs"]) <= done} - done
@@ -108,12 +195,20 @@ def choose(board, stream=None, owner=None, task_id=None):
     tasks = validate(board)
     if task_id:
         require(task_id in tasks, "unknown task")
-        return tasks[task_id]
+        task = tasks[task_id]
+        require(not stream or stream == task["stream"], "task belongs to another stream")
+        require(not owner or owner == task.get("owner"), "no matching reservation")
+        return task
     matches = [t for t in tasks.values() if stream is None or t["stream"] == stream]
     if owner:
         mine = [t for t in matches if t.get("owner") == owner]
-        if mine:
-            return min(mine, key=lambda t: (t["priority"], t["id"]))
+        require(len(mine) == 1, "missing or ambiguous reservation: use exact --id")
+        return mine[0]
+    if stream is not None:
+        active = [t for t in matches if t["status"] in LIVE]
+        require(len(active) <= 1, "multiple active tasks: use --owner or --id")
+        if active:
+            return active[0]
     if stream is None:
         focus = tasks[board["focus"]]
         if focus["status"] not in END:
@@ -122,6 +217,21 @@ def choose(board, stream=None, owner=None, task_id=None):
              all(tasks[d]["status"] == "accepted" for d in t["needs"])]
     require(ready, "no ready task within scope")
     return min(ready, key=lambda t: (t["priority"], t["id"] != board["focus"], t["id"]))
+
+
+def dispatch(board, paths, risks=(), task=None):
+    for path in paths:
+        path_key(path)
+    conflicts = sorted(t["id"] for t in board["tasks"] if t["status"] in LIVE
+                       and (not task or t["id"] != task["id"])
+                       and any(overlaps(p, q) for p in paths for q in t["paths"]))
+    return dict(plan(paths, risks, task["gates"] if task else ()), reserved_by=conflicts)
+
+
+def verify_transition(board, a, ref=None):
+    if a.action in {"check", "accept"}:
+        checks = validate(board)[a.id]["checks"]
+        verify_files({p for g, c in checks.items() if (p := proof_path(g, c))}, ref)
 
 
 def apply(board, a):
@@ -210,8 +320,12 @@ def integration(board, base):
     new = validate(board)
     require(old.keys() <= new.keys(), "task history removed")
     changed = git("diff", "--name-only", "--no-renames", "-z", base, "HEAD").strip("\0").split("\0")
+    token = os.environ.get("FORGE_ACTIONS_TOKEN")
+    fetch = actions_reader(token) if token else None
     for k, t in new.items():
         prior = old.get(k)
+        if fetch and t["status"] in {"review", "accepted"} and t != prior:
+            verify_runs(t, fetch)
         if not prior:
             require(t["status"] in {"todo", "blocked", "in_progress"}, f"{k}: missing review history")
         if prior:
@@ -244,6 +358,7 @@ def integration(board, base):
             require(prior and prior["status"] == "review" and prior["revision"] == t["revision"]
                     and prior["checks"] == t["checks"] and prior["gates"] == t["gates"],
                     f"{k}: publish the checked review before acceptance")
+            verify_files({p for g, c in prior["checks"].items() if (p := proof_path(g, c))}, "HEAD")
             revision = t["revision"]
             git("merge-base", "--is-ancestor", revision, "HEAD")
             require(not git("--literal-pathspecs", "diff", "--name-only", revision, "HEAD", "--", *prior["paths"]),
@@ -260,6 +375,7 @@ def publish(a):
     if a.action == "claim":
         require(a.revision == base, "claim must use the current main")
     apply(board, a)
+    verify_transition(board, a, base)
     if a.action == "accept":
         before = json.loads(git("show", f"{base}:{name}"))
         current = validate(before)[a.id]
@@ -292,7 +408,13 @@ def parser():
     validation.add_argument("--tracked", action="store_true",
                             help="check source paths in HEAD for sparse CI checkouts")
     sub.add_parser("list")
+    route = sub.add_parser("plan", help="Read-only risk and path check before writing")
+    scope = route.add_mutually_exclusive_group(required=True)
+    scope.add_argument("--paths", nargs="+")
+    scope.add_argument("--base", help="Full commit SHA for a committed diff against HEAD")
+    route.add_argument("--risk", action="append", default=[])
     n = sub.add_parser("next")
+    n.add_argument("--since", help="Summarize changes since a known session SHA")
     for flag in ("stream", "owner", "id"):
         n.add_argument("--" + flag)
     for action in ("add", "claim", "focus", "checkpoint", "submit", "check", "accept",
@@ -327,14 +449,25 @@ def parser():
     return p
 
 
+def brief_changes(previous):
+    """Small handoff delta. Do not infer that unchanged filenames imply passed QA."""
+    require(re.fullmatch(SHA, previous), "expected full previous SHA")
+    current = git("rev-parse", "HEAD").strip()
+    git("merge-base", "--is-ancestor", previous, current)
+    changed = git("diff", "--name-only", "--no-renames", "-z", previous, current)
+    paths = [p for p in changed.split("\0") if p]
+    return {"from": previous, "to": current, "changed": paths[:25], "total": len(paths)}
+
+
 def main():
     a = parser().parse_args()
-    if a.action not in ("next", "list", "validate"):
+    if a.action not in ("next", "list", "validate", "plan"):
         if a.publish:
             publish(a)
             return
         with transaction(BOARD) as board:
             apply(board, a)
+            verify_transition(board, a)
         print(a.action, a.id, "local change only — publish with a normal fast-forward push")
         return
     board = json.loads(BOARD.read_text(encoding="utf-8"))
@@ -344,6 +477,13 @@ def main():
         if a.base:
             integration(board, a.base)
         print("PASS", len(tasks), "tasks")
+    elif a.action == "plan":
+        paths = a.paths
+        if a.base:
+            require(re.fullmatch(SHA, a.base), "expected full base SHA")
+            paths = git("diff", "--no-renames", "--name-only", "-z", a.base, "HEAD").strip("\0").split("\0")
+            require(paths != [""], "empty diff")
+        print(json.dumps(dispatch(board, paths, a.risk), indent=2))
     elif a.action == "list":
         for t in tasks.values():
             print("*" if t["id"] == board["focus"] else "-", t["id"], t["status"],
@@ -351,9 +491,12 @@ def main():
     else:
         t = choose(board, a.stream, a.owner, a.id)
         role = ROLES[t["role"]]
-        print(json.dumps(dict(t, specialist=role if role.startswith("dark-") else "dark-forge-" + role,
-                              waiting_for=[d for d in t["needs"] if tasks[d]["status"] != "accepted"]),
-                         ensure_ascii=False, indent=2))
+        result = dict(t, plan=dispatch(board, t.get("paths", []), task=t),
+                      specialist=role if role.startswith("dark-") else "dark-forge-" + role,
+                      waiting_for=[d for d in t["needs"] if tasks[d]["status"] != "accepted"])
+        if a.since:
+            result["delta"] = brief_changes(a.since)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

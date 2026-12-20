@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+    # The coordination workflow validates these pushes, even during a game run.
+    paths-ignore: ['docs/forge/board.json']
   workflow_dispatch:
     inputs:
       mode:
@@ -18,7 +20,7 @@ on:
           - release
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 permissions:

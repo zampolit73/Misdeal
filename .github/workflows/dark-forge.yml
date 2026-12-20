@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   coordination:
@@ -22,6 +23,7 @@ jobs:
             docs/forge
       - name: Validate task sources, reservations and transitions
         env:
+          FORGE_ACTIONS_TOKEN: ${{ github.token }}
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           if [ -n "$BASE" ] && [ "$BASE" != "0000000000000000000000000000000000000000" ]; then
