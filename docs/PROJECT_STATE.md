@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.82 · 2026-12-20** The [dealer](qa/TABLE_3D_PROTOTYPE.md) on main now transfers weight through both shoulders, braces wrists with a two-link arm solve and carries a simulated mantle with split hood contacts. F5, isolated campaign, native preview and Windows dealer PCK passed.
+
 **Act I difficulty · 2026-12-20** [Campaign recheck](qa/act1_difficulty_285/README.md). 19/36 clears, Warden 19/31. Review two-scar trios and plan changes on paid retries. No gameplay changes.
 
 **Table 3D · F5 · 2026-12-20** F5 now opens the animated 3D hall in the existing player menu and campaign Table. The top-right menu button and F4 select 2D or 3D. The preference is stored separately from progress in `user://table_view.cfg`. [Godot 4.7.2 checks](https://github.com/zampolit73/Misdeal/actions/runs/50661407444) passed on c77f0d9: menu reload and live F4 round-trip at 1280×720, isolated event, restore and battle at 1280×720 and 960×540. The [447cd783 player check](https://github.com/zampolit73/Misdeal/actions/runs/50664614553/job/156334830911) also passed the D417 motion fixture and both F5 checks. GUT 612/612 and Travel Batch 03 72/72 on f33f1ae. Target GPU review remains open.
