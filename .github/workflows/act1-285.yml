@@ -1,0 +1,45 @@
+name: Act I difficulty 285
+on:
+  push:
+    branches: [qa/act1-check-285]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - run: |
+          mkdir /tmp/out
+          "$GODOT" --headless --editor --import --quit > /tmp/import.log 2>&1 || { tail -50 /tmp/import.log; exit 1; }
+          grep -A2 'SCRIPT ERROR' /tmp/import.log | head -20 || true
+      - run: |
+          cat >/tmp/run.sh <<'EOF'
+          export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-XXXXXX)
+          p=$3
+          if [ "$p" = risk ]; then p=baseline;export RISK=yes;fi
+          f=/tmp/out/$1-$2-$3-$4.log
+          timeout 190 "$GODOT" --headless --fixed-fps 60 --script res://scripts/dev/audit285.gd -- "$1" "$2" "$p" "$4" --table-2d > "$f" 2>&1
+          if ! grep -q '"status":"ended"' "$f";then tail -10 "$f"|cut -c1-170;exit 1;fi
+          echo ok $1 $2 $3 $4
+          EOF
+          bash /tmp/run.sh knight 29002 baseline assault
+          for n in 29002 29003 29004 29005;do
+            for r in ranger knight mage;do
+              for p in baseline recruit risk;do
+                if [ "$n-$r-$p" != 29002-knight-baseline ];then echo "$r $n $p assault";fi
+              done
+              echo "$r $n recruit staged"
+            done
+          done | xargs -P 4 -n4 bash /tmp/run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: act1-285
+          path: /tmp/out
