@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Act I difficulty · 2026-12-20** [Campaign recheck](qa/act1_difficulty_285/README.md). 19/36 clears, Warden 19/31. Review two-scar trios and plan changes on paid retries. No gameplay changes.
+
 **Table 3D · F5 · 2026-12-20** On `main` run F5, check the four live menu cards, then continue a save or select a hero. F4 toggles scenery when the table is idle. Check frame pacing on the target GPU, reward return and Act II. Use `-- --table-2d` for a one-launch fallback. F6 `scenes/qa/table_3d_run.tscn` still owns a disposable profile.
 
 **Southern Road 2.84 · 2026-12-20** [Normal difficulty](qa/travel_road_v5/normal.md). Next inspect solo Mage with 0–2 relics on 713 and compare the escort choice before further tuning.
