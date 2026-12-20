@@ -177,11 +177,11 @@
     },
     {
       "id": "FORGE-21",
-      "status": "in_progress",
+      "status": "review",
       "stream": "forge",
       "role": "developer",
       "goal": "Ускорить работу DARK FORGE с сохранением обязательных проверок.",
-      "next": "Сверить проверку очереди и результаты Godot, затем передать проверенную версию.",
+      "next": "Сверить доказательства CI и неизменность затронутых файлов перед приёмкой.",
       "priority": 1,
       "needs": [],
       "gates": [
@@ -197,14 +197,32 @@
         "docs/forge/README.md",
         ".github/workflows/table-3d-live.yml",
         "scripts/qa/table_3d_session.gd"
-      ]
+      ],
+      "stage": "source",
+      "revision": "6487e296b90a9f567c8fe9990888c411c3beaf6b",
+      "checks": {
+        "regression": {
+          "result": "PASS",
+          "revision": "6487e296b90a9f567c8fe9990888c411c3beaf6b",
+          "environment": "Self-check + GitHub Actions Linux, Python 3",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50684033028/job/156395899614 35/35 tests, including risk, missing evidence, wrong revision and collision cases.",
+          "by": "forge21-perf"
+        },
+        "integration": {
+          "result": "PASS",
+          "revision": "6487e296b90a9f567c8fe9990888c411c3beaf6b",
+          "environment": "Self-check + GitHub Actions Linux, Python 3",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50684033028/job/156395899614 Passed queue transition checks for 12 tasks and isolated Git client integration. Table F5 and both F6 routes additionally verified on 3d9da17 in run 50683265232.",
+          "by": "forge21-perf"
+        }
+      }
     },
     {
       "id": "FORGE-CI",
       "stream": "forge",
       "role": "developer",
       "priority": 1,
-      "status": "in_progress",
+      "status": "review",
       "owner": "forge21-ci",
       "paths": [
         ".github/workflows/godot-pr-smoke.yml",
@@ -213,11 +231,22 @@
       "source": ".github/workflows/dark-forge.yml",
       "source_revision": "c7708a4768608c9932f67b0726aaa18048552d67",
       "goal": "Сохранить запущенные проверки Godot при записи очереди и сверять подтверждения Actions.",
-      "next": "Проверить выбор заданий после записи очереди и неизменность проверки кампании.",
+      "next": "Сверить доказательства CI и неизменность затронутых файлов перед приёмкой.",
       "needs": [],
       "gates": [
         "integration"
-      ]
+      ],
+      "stage": "source",
+      "revision": "6487e296b90a9f567c8fe9990888c411c3beaf6b",
+      "checks": {
+        "integration": {
+          "result": "PASS",
+          "revision": "6487e296b90a9f567c8fe9990888c411c3beaf6b",
+          "environment": "Self-check + GitHub Actions Linux, Python 3",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50684033028/job/156395899614 Passed queue transition checks for 12 tasks and isolated Git client integration. Verify the board-only filter on this review push.",
+          "by": "forge21-ci"
+        }
+      }
     }
   ]
 }
