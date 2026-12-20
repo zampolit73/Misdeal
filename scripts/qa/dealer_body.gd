@@ -132,33 +132,48 @@ func _taper_rings(data: Array) -> int:
 func _hood_cut(p: Vector3) -> Vector3:
 	if p.y<=1.52:
 		return p
+	# Keep the load-bearing collar. Above it, cut a single raised crown
+	# and carry the bias of the cloth back from a near-centred face seam.
+	var hood := smoothstep(1.86,2.235,p.y)
+	var crown := smoothstep(2.18,2.63,p.y)
+	var forward := smoothstep(0.48,1.0,p.z)
+	var spine := exp(-pow((p.x+0.013)*4.7,2.0))
+	var arch := p
+	arch.x += 0.002*forward-0.042*crown*(1.0-forward)
+	arch.x -= signf(p.x)*smoothstep(0.21,0.59,absf(p.x))*(0.056+0.021*forward)
+	arch.y += 0.032*crown*spine-0.052*crown+0.024*p.x
+	arch.y -= forward*(0.023+0.035*spine)
+	arch.z += forward*(0.084+0.044*spine)-0.055*crown
+	var q := arch if hood>=1.0 else _collar_cut(p).lerp(arch,hood)
+	var binding := smoothstep(0.65,0.87,p.z)*smoothstep(1.52,1.74,p.y)
+	var taper := exp(-pow((p.y-1.766)*5.65,2.0))
+	q.x -= smoothstep(0.05,0.22,absf(p.x))*signf(p.x)*binding*taper*0.061
+	q.z += 0.016*taper*binding
+	# Fold running diagonally behind the band, fading into the crown.
+	var fall := p.y+0.48*p.z+0.10*p.x
+	var crest := exp(-pow((fall-2.626)*9.0,2.0))
+	var valley := exp(-pow((fall-2.486)*10.0,2.0))
+	var gather := (0.014*crest-0.012*valley)*smoothstep(0.16,0.40,absf(p.x))
+	gather *= smoothstep(1.88,2.12,p.y)*smoothstep(0.16,0.51,p.z)*(1.0-smoothstep(0.72,0.98,p.z))
+	q += Vector3(signf(p.x),0.36,0.64)*gather
+	return q
+
+func _collar_cut(p: Vector3) -> Vector3:
 	var weight := smoothstep(1.52,1.92,p.y)*smoothstep(-0.50,0.16,p.z)
-	var upper := smoothstep(2.08,2.47,p.y)
 	var lip := smoothstep(0.52,0.99,p.z)
-	var peak := exp(-pow(p.x*6.4,2.0))*smoothstep(2.10,2.29,p.y)
-	var tilt := 0.085*upper+0.023*peak
-	var drop := -0.056*peak-0.046*upper+0.074*p.x*upper
 	# Broad diagonal tension folds trail back from either temple.
 	var flank := smoothstep(0.24,0.50,absf(p.x))
 	var seam := p.y+0.45*p.z+0.13*p.x
 	var roll := 0.047*exp(-pow((seam-2.41)*8.5,2.0))-0.033*exp(-pow((seam-2.25)*11.0,2.0))
 	roll += 0.032*exp(-pow((seam-2.07)*9.0,2.0))
 	roll *= flank*smoothstep(-0.07,0.47,p.z)*(1.0-0.65*lip)
-	var curl := 0.043*sin(8.0*p.x+0.63)*lip*smoothstep(2.01,2.30,p.y)
-	var q := p+weight*Vector3(tilt+signf(p.x)*roll,drop+0.30*roll,0.57*roll+curl)
+	var q := p+weight*Vector3(signf(p.x)*roll,0.30*roll,0.57*roll)
 	# Pull the bell in behind the binding. Keep the brow opening clear.
 	var flank_fit := smoothstep(0.30,0.71,absf(q.x))*smoothstep(1.53,2.02,q.y)
-	var slack := smoothstep(2.21,2.63,q.y)*(1.0-smoothstep(0.62,1.0,q.z))
 	var bias := 0.014*sin(11.0*q.z+3.0*q.y+2.0*q.x)
 	q.x -= signf(q.x)*flank_fit*(0.105+bias)
-	q.x -= 0.053*slack
-	q.y -= 0.104*slack+0.061*flank_fit
-	q.z -= 0.087*slack+0.022*flank_fit
-	var brim := smoothstep(0.56,0.99,p.z)*smoothstep(1.99,2.28,p.y)
-	q.z += 0.105*brim
-	q.y += 0.067*exp(-pow((p.x+0.027)*7.6,2.0))*brim-0.036*brim
-	q.x += 0.042*signf(p.x)*smoothstep(0.05,0.31,absf(p.x))*brim
-	q.y += 0.056*slack-0.039*slack*sin(p.x*8.0+1.21)
+	q.y -= 0.061*flank_fit
+	q.z -= 0.022*flank_fit
 	return q
 
 # Lower the double mantle over the armhole. Apply the same map to
