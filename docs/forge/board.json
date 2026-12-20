@@ -8,7 +8,7 @@
       "role": "ui",
       "priority": 1,
       "goal": "Проверить перекрытие макушки волшебника полосой статуса в подготовке к бою",
-      "next": "Зафиксировать результаты F5 и освободить файлы интерфейса.",
+      "next": "Завершено",
       "source": "docs/qa/TABLE_3D_PROTOTYPE.md",
       "source_revision": "b010f804d03febaa4eac6bafe9b8a2bf7b36c656",
       "gates": [
@@ -16,17 +16,7 @@
         "visual"
       ],
       "needs": [],
-      "status": "review",
-      "owner": "hud-d-3314",
-      "paths": [
-        "scripts/ui/hud_visual_v2.gd",
-        "scripts/table/table_scenery.gd",
-        "scripts/qa/table_view_smoke.gd",
-        "tests/unit/test_hud_visual_v2.gd",
-        "assets/ui/table_hud_d",
-        "THIRD_PARTY_ASSETS.json",
-        "docs/VISUAL_ASSET_REGISTRY.md"
-      ],
+      "status": "accepted",
       "stage": "engine_integrated",
       "revision": "9101fd7b22b899a8c84b98dd7492ab6989014f4f",
       "checks": {
@@ -44,7 +34,8 @@
           "environment": "Self-review of table-f5 PNG captures at 1280×720 and 960×540",
           "evidence": "Run 50682649674, table-f5. Hood clear, icons and live values present, raised offer clears caption. Misdeal_Table_2D.png matches dbec37a, SHA-256 fdd97de99104c89a169563429a5615f7979ce532be186a4672a550d1fb7aa592."
         }
-      }
+      },
+      "accepted_by": "hud-d-3314"
     },
     {
       "id": "TABLE-RETURN",
