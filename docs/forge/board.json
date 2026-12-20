@@ -198,6 +198,26 @@
         ".github/workflows/table-3d-live.yml",
         "scripts/qa/table_3d_session.gd"
       ]
+    },
+    {
+      "id": "FORGE-CI",
+      "stream": "forge",
+      "role": "developer",
+      "priority": 1,
+      "status": "in_progress",
+      "owner": "forge21-ci",
+      "paths": [
+        ".github/workflows/godot-pr-smoke.yml",
+        ".github/workflows/dark-forge.yml"
+      ],
+      "source": ".github/workflows/dark-forge.yml",
+      "source_revision": "c7708a4768608c9932f67b0726aaa18048552d67",
+      "goal": "Сохранить запущенные проверки Godot при записи очереди и сверять подтверждения Actions.",
+      "next": "Изолировать запись очереди, проверить ссылку на результат для конкретной ревизии.",
+      "needs": [],
+      "gates": [
+        "integration"
+      ]
     }
   ]
 }
