@@ -545,14 +545,14 @@ func _refresh_hold_buttons(offers: Array[RunCardData]) -> void:
 		var offer := offer_buttons[index]
 		offer.focus_neighbor_top = offer.get_path_to(hold_button) if hold_button.visible else NodePath("")
 		hold_button.focus_neighbor_bottom = hold_button.get_path_to(offer)
-		hold_button.text = "УДЕРЖАТЬ"
+		hold_button.text = "Удержать"
 
 	if RunState.has_held_card():
 		for index in range(offers.size()):
 			if RunState.is_card_held(offers[index].card_id):
 				hold_buttons[index].visible = true
 				hold_buttons[index].disabled = true
-				hold_buttons[index].text = "УДЕРЖАНО"
+				hold_buttons[index].text = "Удержано"
 				for other_index in range(hold_buttons.size()):
 					if other_index != index:
 						hold_buttons[other_index].visible = false

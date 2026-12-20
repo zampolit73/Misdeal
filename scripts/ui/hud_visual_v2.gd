@@ -40,14 +40,14 @@ static func apply_table(scene: Control, progress_override := "", condition_overr
 	var source := scene.get_node("Stats") as Label
 	source.hide() # Keep the original aggregate text for existing consumers.
 	for index in METRIC_NAMES.size():
-		_make_label(panel, "MetricName%d" % index, String(METRIC_NAMES[index]), Rect2(0, 0, 1, 1), 13, BONE)
+		_make_label(panel, "MetricName%d" % index, String(METRIC_NAMES[index]), Rect2(0, 0, 1, 1), 14, Color("edd1aa"), true)
 		_make_label(panel, "MetricValue%d" % index, "", Rect2(0, 0, 1, 1), 24, GOLD, true)
 		if index > 0:
 			_rule(panel, "MetricRule%d" % index, Rect2(0, 0, 1, 32))
 	var conditions := _make_label(panel, "RunConditions", "", Rect2(24, 40, 608, 24), 12, COPY)
 	conditions.mouse_filter = Control.MOUSE_FILTER_PASS
 	_rule(panel, "ConditionRule", Rect2(24, 39, 608, 1)).hide()
-	_make_label(wizard, "Speaker", "ВОЛШЕБНИК", Rect2(18, 5, 104, 30), 13, GOLD, true, HORIZONTAL_ALIGNMENT_LEFT)
+	_make_label(wizard, "Speaker", "ВОЛШЕБНИК", Rect2(17, 5, 104, 30), 14, GOLD, true, HORIZONTAL_ALIGNMENT_LEFT)
 	_rule(wizard, "SpeakerRule", Rect2(123, 11, 1, 20))
 	refresh_table_stats(scene, progress_override, condition_override)
 	fit_wizard_line(scene.get_node("WizardLine") as Label)
@@ -78,8 +78,8 @@ static func refresh_table_stats(scene: Control, progress_override := "", conditi
 		var x := 24.0 + 121.6 * index
 		var name := panel.get_node("MetricName%d" % index) as Label
 		var value := panel.get_node("MetricValue%d" % index) as Label
-		_place(name, Rect2(x, 4 if has_conditions else 6, 121, 16))
-		name.add_theme_font_size_override("font_size", 12 if has_conditions else 13)
+		_place(name, Rect2(x, 3 if has_conditions else 5, 121, 17))
+		name.add_theme_font_size_override("font_size", 13 if has_conditions else 14)
 		value.text = values[index]
 		_fit_single(value, Rect2(x, 17 if has_conditions else 21, 121, 24 if has_conditions else 27), 21 if has_conditions else 24, 14)
 		if index > 0:
@@ -94,8 +94,9 @@ static func refresh_table_stats(scene: Control, progress_override := "", conditi
 
 
 static func fit_wizard_line(label: Label) -> void:
-	_style_text(label, 16, COPY, _font(false, true), HORIZONTAL_ALIGNMENT_LEFT)
-	_fit_copy(label, WIZARD_COPY, 16, 13, 2, COPY)
+	var ivory := Color("f2e5ce")
+	_style_text(label, 17, ivory, _font(false, true), HORIZONTAL_ALIGNMENT_LEFT)
+	_fit_copy(label, WIZARD_COPY, 17, 13, 2, ivory)
 
 
 static func apply_battle(scene: Control) -> void:

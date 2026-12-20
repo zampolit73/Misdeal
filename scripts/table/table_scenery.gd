@@ -1,5 +1,7 @@
 extends Node
 ## Shared presentation only. The host owns the deal, input and profile.
+const COUNTER_MENU := preload("res://scripts/ui/system_dialog.gd")
+const COUNTER_TYPE := preload("res://scripts/ui/misdeal_typography.gd")
 var menu_view := false
 var player_view := false
 var enabled := true
@@ -43,8 +45,8 @@ func _apply() -> void:
 		table.remove_child(stage)
 		stage.queue_free()
 	if not menu_view:
-		_place_counter("DeckCount", "КОЛОДА", 286)
-		_place_counter("DiscardCount", "СБРОС", 994)
+		_place_counter("DeckCount", "Колода", 286)
+		_place_counter("DiscardCount", "Сброс", 994)
 	for key: String in base_visibility:
 		table.get_node(key).visible = false if enabled else base_visibility[key]
 
@@ -65,21 +67,28 @@ func _place_counter(key: String, caption: String, center: float) -> void:
 	original_positions[key] = count.position
 	original_positions[key+"Mask"] = mask.position
 	mask.position = Vector2(center - mask.size.x * 0.5, 628)
-	count.position = Vector2(center + 44, 640) - count.size * 0.5
+	count.position = Vector2(center + 45, 640) - count.size * 0.5
 	plate = Label.new()
 	plate.name = "HallCaption"
 	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	plate.text = caption
-	plate.position = Vector2(mask.size.x * 0.5 - 68, -3)
-	plate.size = Vector2(136, 30)
+	plate.position = Vector2(mask.size.x * 0.5 - 76, -7)
+	plate.size = Vector2(152, 38)
 	plate.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	plate.add_theme_font_override("font", count.get_theme_font("font"))
-	plate.add_theme_font_size_override("font_size", 14)
-	plate.add_theme_color_override("font_color", Color("eac998"))
-	var border := StyleBoxFlat.new()
-	border.bg_color = Color("160e0b")
-	border.border_color = Color("926338")
-	border.set_border_width_all(1)
+	plate.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	plate.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	plate.add_theme_font_override("font", COUNTER_TYPE.face(true))
+	plate.add_theme_font_size_override("font_size", 17)
+	plate.add_theme_color_override("font_color", Color("e5c5a0"))
+	var border := COUNTER_MENU.plate_style(COUNTER_MENU.SECONDARY)
+	border.set_content_margin_all(0)
 	border.content_margin_left = 12
+	border.content_margin_right = 56
 	plate.add_theme_stylebox_override("normal", border)
 	mask.add_child(plate)
+	var rule := ColorRect.new()
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rule.position = Vector2(97, 10)
+	rule.size = Vector2(1, 18)
+	rule.color = Color("99734d")
+	plate.add_child(rule)

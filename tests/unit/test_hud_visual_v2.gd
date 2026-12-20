@@ -81,6 +81,28 @@ func test_table_grouped_actual_metrics_and_legacy_contour_coverage() -> void:
 	assert_almost_eq(table.offer_b_button.size, Vector2(211 if OS.get_environment("MISDEAL_CARDS51") == "0" else 185, 338), Vector2(0.01, 0.01))
 
 
+func test_table_command_row_fits_shortcut_and_both_hold_states() -> void:
+	var table := _table()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var spread := table.get_node("FateSpreadButton") as Button
+	var shortcut := spread.get_node("ShortcutKey") as Label
+	assert_eq(shortcut.text, "R")
+	assert_eq(shortcut.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	_fits(spread, shortcut)
+	for path in ["Cards/HoldAButton", "Cards/HoldBButton"]:
+		var hold := table.get_node(path) as Button
+		assert_eq(hold.position.y, spread.position.y)
+		assert_eq(hold.size.y, spread.size.y)
+		assert_false(hold.get_rect().intersects(spread.get_rect()))
+		assert_eq(hold.get_theme_font("font"), spread.get_theme_font("font"))
+		var room := hold.size.x - hold.get_theme_stylebox("normal").get_minimum_size().x
+		for caption in ["Удержать", "Удержано"]:
+			var extent := hold.get_theme_font("font").get_string_size(caption, HORIZONTAL_ALIGNMENT_CENTER, -1, hold.get_theme_font_size("font_size"))
+			assert_lte(extent.x, room, caption)
+			assert_lte(extent.y, hold.size.y, caption)
+
+
 func test_table_live_conditions_reflow_without_moving_dialogue_and_full_copy() -> void:
 	var table := _table()
 	var panel := table.get_node("HudPanel") as Panel

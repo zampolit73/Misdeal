@@ -21,6 +21,18 @@ func _key() -> void:
 		await get_tree().process_frame
 
 
+func _check_counters(table: Node) -> void:
+	for key in ["DeckCount", "DiscardCount"]:
+		var count := table.get_node(key) as Label
+		var caption := table.get_node(key + "Mask/HallCaption") as Label
+		assert(caption.mouse_filter == Control.MOUSE_FILTER_IGNORE)
+		assert(caption.get_theme_font("font") == count.get_theme_font("font"))
+		var center := count.get_global_rect().get_center()
+		assert(caption.get_global_rect().has_point(center))
+		assert(absf(center.y - caption.get_global_rect().get_center().y) < 1)
+		assert(count.get_theme_font_size("font_size") >= 18)
+
+
 func _check() -> void:
 	await get_tree().create_timer(1.1).timeout
 	var menu := get_tree().current_scene
@@ -49,6 +61,7 @@ func _check() -> void:
 		await get_tree().process_frame
 	assert(table.has_node("DealerHall") and table.can_open_table_modal())
 	var ids := RunState.current_offer_ids.duplicate()
+	_check_counters(table)
 	await _shot("Misdeal_Table_3D")
 	await _key()
 	assert(not table.has_node("DealerHall") and table.get_node("Background").visible)
@@ -57,5 +70,6 @@ func _check() -> void:
 	await _key()
 	assert(table.has_node("DealerHall") and table.has_node("DeckCountMask/HallCaption"))
 	assert(ids == RunState.current_offer_ids and table.can_open_table_modal())
+	_check_counters(table)
 	print("F5_TABLE_PASS")
 	get_tree().quit()
