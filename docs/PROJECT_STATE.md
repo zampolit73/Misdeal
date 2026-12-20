@@ -20,7 +20,9 @@
 
 F5 открывает трёхмерный зал. Переключатель F4 доступен в покое, предпочтение хранится в `user://table_view.cfg` отдельно от забега. В headless остаётся 2D. [Решения](DECISIONS.md) · [проверка F5](https://github.com/zampolit73/Misdeal/actions/runs/50661407444).
 
-[Волшебник V0.83](qa/TABLE_3D_PROTOTYPE.md) на 62b8543 получил новый силуэт капюшона поверх динамики V0.82. В V0.83 HUD частично закрывал его верх. После обновления HUD в [fb4af7b](https://github.com/zampolit73/Misdeal/commit/fb4af7b384dff9231cbcb7c917615bccb4c75db7) нужна повторная сверка. Измерение на целевой видеокарте остаётся открытым. [Общая проверка](https://github.com/zampolit73/Misdeal/actions/runs/50673243078) прошла после исправления импорта CSV в 6a5c677.
+[Волшебник V0.83](qa/TABLE_3D_PROTOTYPE.md) на 62b8543 получил новый силуэт капюшона поверх динамики V0.82. На кадре F5 в 1280×720 верх капюшона всё ещё закрывает панель показателей. Измерение на целевой видеокарте остаётся открытым. [Общая проверка](https://github.com/zampolit73/Misdeal/actions/runs/50673243078) прошла после исправления импорта CSV в 6a5c677.
+
+В [dbec37a](https://github.com/zampolit73/Misdeal/commit/dbec37a1cb281eadc4b0fd049796c3bfed9cfe1f) кнопки удержания и расклада выровнены, клавиша R выделена отдельно. В 3D подписи колоды и сброса отделены от чисел. Границы верхней панели и размеры карт сохранены. [F5, Godot 4.7.2](https://github.com/zampolit73/Misdeal/actions/runs/50676756861) · Переключение 3D → 2D → 3D прошло в 1280×720. [Общая проверка](https://github.com/zampolit73/Misdeal/actions/runs/50677244523) прошла на e76dbcd, GUT 613/613. [Геометрия кнопок](https://github.com/zampolit73/Misdeal/actions/runs/50677244503) проверена с зазорами 12 px. Отдельный прогон 3D-кампании дважды исчерпал 330 секунд после съёмки 96 кадров. Полный маршрут в 960×540 на этой ревизии не подтверждён.
 
 [Арены](qa/arena_scale_pass/README.md) · [Travel I и II](qa/TRAVEL_I_II_NATIVE_REVIEW.md) · [художественный аудит](qa/anti_slop_art_consistency/README.md). Публикация требует отдельного разрешения и [проверки прав](LICENSE_POLICY.md).
 

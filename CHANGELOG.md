@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table UI · 2026-12-21** [dbec37a](https://github.com/zampolit73/Misdeal/commit/dbec37a1cb281eadc4b0fd049796c3bfed9cfe1f) aligned both Hold actions and Fate Spread, separated the R hint, clarified the table metrics and dealer line, and gave 3D stack captions and live totals their own columns. F4 retains the original 2D painted captions. No changes to card text, saves or game rules. [F5, Godot 4.7.2](https://github.com/zampolit73/Misdeal/actions/runs/50676756861).
+
 **DARK FORGE 2.0 · 2026-12-21** [Coordination guide](docs/forge/README.md) and [queue](docs/forge/board.json) replace the stale global checkpoint. Preserve pre-migration state, handoff and roadmap verbatim. Add session reservations, revision-bound checks, two-client regression and a shared atlas profile. No gameplay, assets, saves or player permissions changed.
 
 **Table 3D V0.83 · 2026-12-20** Shaped the dealer hood into a single raised crown, centred the brow opening and softened its returns around the cheeks. Kept the Act I difficulty reports out of translation imports.
