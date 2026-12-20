@@ -3,6 +3,9 @@ on:
   push:
     branches: [main, qa/table-3d-prototype]
     paths:
+      - 'scripts/ui/hud_visual_v2.gd'
+      - 'assets/ui/table_hud_d/**'
+      - 'tools/dark_forge/performance.py'
       - 'scripts/qa/table_3d_run.gd'
       - 'scripts/qa/table_3d_session.gd'
       - 'scripts/qa/table_3d_stage.gd'
@@ -25,9 +28,22 @@ permissions:
 jobs:
   native:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [1280x720, 960x540]
+    env:
+      SIZE: ${{ matrix.size }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Select inspection scope
+        id: scope
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 tools/dark_forge/performance.py >> "$GITHUB_OUTPUT"
       - name: Install pinned Godot
         run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
       - name: Import and parse
@@ -37,8 +53,9 @@ jobs:
           mkdir -p evidence
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
           timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee evidence/import.log
-          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log; then exit 1; fi
       - name: Stress both shoulder contacts, free hems and planted hands
+        if: matrix.size == '1280x720'
         run: |
           set -euo pipefail
           /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tools/table_3d/check_drape.gd 2>&1 | tee evidence/drape.log
@@ -49,23 +66,48 @@ jobs:
         run: |
           set -euo pipefail
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
-          for size in 1280x720 960x540; do
-            export MISDEAL_LIVE_TABLE_QA="$PWD/evidence/$size"
-            mkdir -p "$MISDEAL_LIVE_TABLE_QA"
-            log="$MISDEAL_LIVE_TABLE_QA/native.log"
-            export MISDEAL_DEALER_REEL=0
-            if [[ "$size" == 1280x720 ]]; then export MISDEAL_DEALER_REEL=1; fi
-            LIBGL_ALWAYS_SOFTWARE=1 timeout 330s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution "$size" res://scenes/qa/table_3d_run.tscn 2>&1 | tee "$log"
-            grep -Fq 'LIVE_EVENT_PASS' "$log"
-            grep -Fq 'LIVE_TABLE_PASS' "$log"
-            if grep -Eq '^ERROR:|SCRIPT ERROR|LIVE_TABLE_FAIL|Shader compilation failed' "$log"; then exit 1; fi
-            if [[ "$size" == 1280x720 ]]; then test -s "$MISDEAL_LIVE_TABLE_QA/reel_119.png"; fi
-            test -s "$MISDEAL_LIVE_TABLE_QA/06_battle.png"
+          export MISDEAL_LIVE_TABLE_QA="$PWD/evidence/$SIZE"
+          mkdir -p "$MISDEAL_LIVE_TABLE_QA"
+          log="$MISDEAL_LIVE_TABLE_QA/native.log"
+          export MISDEAL_TABLE_SUITE=campaign MISDEAL_DEALER_REEL=0
+          if [[ "$SIZE" == 1280x720 ]]; then export MISDEAL_DEALER_REEL=1; fi
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 330s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution "$SIZE" res://scenes/qa/table_3d_run.tscn 2>&1 | tee "$log"
+          for marker in LIVE_EVENT_PASS LIVE_MEMORY_PASS LIVE_SHELF_PASS LIVE_TABLE_PASS; do
+            grep -Fq "$marker" "$log"
           done
+          if [[ "$SIZE" == 960x540 ]]; then grep -Fq LIVE_BINDINGS_PASS "$log"; fi
+          if grep -Eq '^ERROR:|SCRIPT ERROR|LIVE_TABLE_FAIL|Shader compilation failed' "$log"; then exit 1; fi
+          test -s "$MISDEAL_LIVE_TABLE_QA/06_battle.png"
+          echo "Campaign $SIZE passed in ${SECONDS}s. Capture requested: ${{ steps.scope.outputs.capture }}." >> "$GITHUB_STEP_SUMMARY"
+      - name: Inspect the hall and dealer on an independent clock
+        if: steps.scope.outputs.capture != 'false'
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          export XDG_DATA_HOME="$RUNNER_TEMP/capture-data"
+          export MISDEAL_LIVE_TABLE_QA="$PWD/evidence/$SIZE/inspection"
+          mkdir -p "$MISDEAL_LIVE_TABLE_QA"
+          log="$MISDEAL_LIVE_TABLE_QA/details.log"
+          export MISDEAL_TABLE_SUITE=capture MISDEAL_DEALER_REEL=0
+          if [[ "$SIZE" == 1280x720 ]]; then export MISDEAL_DEALER_REEL=1; fi
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 600s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution "$SIZE" res://scenes/qa/table_3d_run.tscn 2>&1 | tee "$log"
+          if grep -Eq '^ERROR:|SCRIPT ERROR|LIVE_TABLE_FAIL|Shader compilation failed' "$log"; then exit 1; fi
+          grep -Fq LIVE_CAPTURE_PASS "$log"
+          grep -Fq LIVE_CASTLE_PASS "$log"
+          if [[ "$SIZE" == 1280x720 ]]; then
+            grep -Fq 'LIVE_DEALER_STUDY_PASS 96' "$log"
+            grep -Fq LIVE_MOUTH_PASS "$log"
+            test -s "$MISDEAL_LIVE_TABLE_QA/reel_119.png"
+            test -s "$MISDEAL_LIVE_TABLE_QA/study_095.png"
+          else
+            test -s "$MISDEAL_LIVE_TABLE_QA/castle_4_47.webp"
+          fi
+          echo "Inspection $SIZE passed in ${SECONDS}s." >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: table-3d-live
+          name: table-3d-live-${{ matrix.size }}
           path: evidence/
 
   player:

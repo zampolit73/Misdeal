@@ -572,7 +572,11 @@ func _check() -> void:
 	if not _check_trays(0):
 		_fail("pile geometry at 01_offer")
 		return
-	if OS.get_environment("MISDEAL_DEALER_REEL") == "1":
+	var suite := OS.get_environment("MISDEAL_TABLE_SUITE")
+	if suite not in ["", "campaign", "capture"]:
+		_fail("invalid QA suite")
+		return
+	if suite != "campaign" and OS.get_environment("MISDEAL_DEALER_REEL") == "1":
 		# --fixed-fps 24 in CI only. Capture every rendered frame, no interpolation.
 		for frame: int in range(120):
 			if frame == 12:
@@ -594,7 +598,19 @@ func _check() -> void:
 		offer.focus_exited.emit()
 	await get_tree().create_timer(0.65).timeout
 	var old_scale: float = stage.previous_scale
-	await _details(stage)
+	if suite != "campaign":
+		var original_deal := RunState.current_offer_ids.duplicate()
+		await _details(stage)
+		if suite == "capture":
+			if RunState.current_offer_ids != original_deal or not stage.is_processing():
+				_fail("inspection changed the deal or left the stage paused")
+				return
+			print("LIVE_CAPTURE_PASS")
+			get_tree().current_scene.queue_free()
+			_bindings.clear()
+			await get_tree().process_frame
+			get_tree().quit()
+			return
 	var ids := RunState.current_offer_ids.duplicate()
 	var toggle := InputEventKey.new()
 	toggle.keycode = KEY_F4
