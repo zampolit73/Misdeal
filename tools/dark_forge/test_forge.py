@@ -42,6 +42,23 @@ class QueueTests(unittest.TestCase):
         command(self.b, f"check HUD --owner qa --gate native --revision {rev} --result {status} "
                         "--evidence test.md --environment Godot")
 
+    def test_batch_submit_preserves_each_gate_and_rejects_stale_evidence(self):
+        self.claim()
+        self.a["gates"].append("integration")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "checks.json"
+            args = f"submit HUD --owner alice --stage source --revision {OTHER} --next review --checks {path}"
+            proof = {gate: dict(revision=OTHER, result="PASS", by="qa", environment="Godot",
+                                evidence="test.md proof") for gate in self.a["gates"]}
+            path.write_text(json.dumps(proof))
+            command(self.b, args)
+            self.assertEqual(self.a["checks"], proof)
+            command(self.b, "rework HUD --owner alice --next correction")
+            proof["native"]["revision"] = REV
+            path.write_text(json.dumps(proof))
+            with self.assertRaisesRegex(ValueError, "invalid evidence"):
+                command(self.b, args)
+
     def test_topic_over_focus(self):
         self.assertEqual(forge.choose(self.b)["id"], "HUD")
         self.assertEqual(forge.choose(self.b, "act2")["id"], "MAGE")

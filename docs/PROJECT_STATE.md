@@ -28,7 +28,7 @@ F5 открывает трёхмерный зал. Переключатель F4
 
 ## Developer tools and CI
 
-[DARK FORGE 2.1](forge/README.md) выбирает FAST, STANDARD или FULL по риску. Активная сессия восстанавливается по ID или владельцу. [Проверка стола на 3d9da17](https://github.com/zampolit73/Misdeal/actions/runs/50683265232) разделяет игровой маршрут и съёмку. F5 и этапы кампании F6 при 1280×720 и 960×540 прошли.
+[DARK FORGE 2.5](forge/README.md) сохраняет FAST, STANDARD и FULL. Команда context показывает связи файлов и историю проверок. next с ID и владельцем возвращает оставшиеся критерии. В [Smart QA](../.github/workflows/godot-pr-smoke.yml) одновременно идут GUT с Travel и игровые сценарии. Итоговый статус требует обе проверки для изменений игры. Режим release всегда импортирует проект с нуля. [Проверка стола на 3d9da17](https://github.com/zampolit73/Misdeal/actions/runs/50683265232) разделяет игровой маршрут и съёмку. F5 и этапы кампании F6 при 1280×720 и 960×540 прошли.
 
 [Очередь](forge/board.json) · [Godot CI](CI_AUTOMATION.md) · [изолированный запуск F6](QA_HUB.md). Состояние очереди не влияет на игру.
 

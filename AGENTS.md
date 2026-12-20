@@ -2,7 +2,7 @@
 
 ## Start here
 
-**DARK FORGE 2.1.** Follow the current user request and its conversation topic first. Check the latest [main](https://github.com/zampolit73/Misdeal), [Handoff](docs/HANDOFF.md) and [Project State](docs/PROJECT_STATE.md). Use [the queue](docs/forge/board.json) and [dispatcher guide](docs/forge/README.md) for shared work. For resumption prefer `python3 tools/dark_forge/forge.py next --id ID` or `--owner SESSION`, then `--stream STREAM` if only the topic is known. Never adopt another owner or switch topics on a miss. Only when no topic is available use the queue focus. Never infer a new assignment from a historical entry. Do not resume Q08 or publish a build without explicit owner direction.
+**DARK FORGE 2.5.** Follow the current user request and its conversation topic first. Check the latest [main](https://github.com/zampolit73/Misdeal), [Handoff](docs/HANDOFF.md) and [Project State](docs/PROJECT_STATE.md). Use [the queue](docs/forge/board.json) and [dispatcher guide](docs/forge/README.md) for shared work. For resumption prefer `python3 tools/dark_forge/forge.py next --id ID` or `--owner SESSION`, then `--stream STREAM` if only the topic is known. Never adopt another owner or switch topics on a miss. Only when no topic is available use the queue focus. Never infer a new assignment from a historical entry. Do not resume Q08 or publish a build without explicit owner direction.
 
 Use the checked implementation for technical state and owner decisions for design and art. Review the relevant [Concept](docs/CONCEPT.md), [Roadmap](docs/ROADMAP.md), [Decisions](docs/DECISIONS.md) and [index](docs/INDEX.md). Verify connected GitHub tools before asking for files. [Reference Gap Closure](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md) supplies historical typography evidence only. Do not restart research from it.
 
@@ -10,11 +10,15 @@ Choose the smallest safe scope from the actual diff and impact. FAST handles one
 
 For parallel or multi-session edits, publish the reservation against current main before writing, one session per path. If a claim fails, reload and choose only within scope. No forced updates. Preserve the evidence and revision of each check. Use a lightweight direct path for single-session edits, respecting existing reservations. Keep all coordination metadata out of runtime.
 
+For an implementation request, finish the requested outcome in the current session. Identify the acceptance checks, inspect the affected files, implement, verify, fix real failures and follow the matching GitHub runs through completion. No routine "continue" prompt between steps. Stop at an actual blocker or an owner-only decision. Keep a reproducible checkpoint if blocked. No unattended work is implied after the session ends.
+
+For unfamiliar code use `python3 tools/dark_forge/forge.py context --paths PATH` to find references, consumers, likely tests and historical evidence. Inspect dynamic loading, autoloads and uncommitted edits separately. For a claimed task use `next --id ID --owner SESSION` and inspect cycle and pending gates. Group same-revision evidence with `submit --checks FILE`. Publish acceptance separately after the review checks succeed. A failed job may be retried separately for transient infrastructure failures on unchanged inputs. Fix reproducible failures and test the new revision.
+
 ## Work on Misdeal
 
 - Godot 4.7.x, typed GDScript, small data-driven changes using scenes and Resources. Prioritize the playable vertical slice. Fundamental design, C#/.NET, frameworks and new dependencies require user approval.
 - Inspect the current code before fixing a bug. Preserve working progression, combat and approved visuals. Follow the design rules in [Decisions](docs/DECISIONS.md), including D143, D167, D168, D238 and per-screen DS3 migration. Read the [design system](docs/DESIGN_SYSTEM.md) and [asset registry](docs/VISUAL_ASSET_REGISTRY.md) for visual work.
-- Use Russian for collaboration and applicable game UI, English for code and file, node, class and resource names. Use current installed DARK FORGE roles with these 2.1 rules. Historical 1.3 ZIPs are fallback references only.
+- Use Russian for collaboration and applicable game UI, English for code and file, node, class and resource names. Use current installed DARK FORGE roles with these 2.5 rules. Historical 1.3 ZIPs are fallback references only.
 - Submit authorized changes through GitHub in meaningful commits. Replace the relevant summary in Project State after significant work, put next actions in the queue, record dated history in Changelog, change Roadmap for priorities and Decisions for approvals. Keep Handoff short and stable. Keep dated records in the [archive](docs/archive/README.md). Give the user the specific Godot check when one is needed.
 - Report static, headless, native and player evidence by revision and scope. Use [F6 QA Hub](docs/QA_HUB.md) for isolated checks and F5 for the live campaign.
 

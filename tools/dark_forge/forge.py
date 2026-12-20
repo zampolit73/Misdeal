@@ -1,4 +1,4 @@
-"""DARK FORGE 2.1 — repository-backed, single-writer task dispatcher."""
+"""DARK FORGE 2.5 — repository-backed, single-writer task dispatcher."""
 import argparse
 import json
 import os
@@ -9,6 +9,7 @@ import tempfile
 from contextlib import contextmanager
 from pathlib import Path
 
+import context
 from performance import plan
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -229,7 +230,7 @@ def dispatch(board, paths, risks=(), task=None):
 
 
 def verify_transition(board, a, ref=None):
-    if a.action in {"check", "accept"}:
+    if a.action in {"submit", "check", "accept"}:
         checks = validate(board)[a.id]["checks"]
         verify_files({p for g, c in checks.items() if (p := proof_path(g, c))}, ref)
 
@@ -265,7 +266,10 @@ def apply(board, a):
             require(state in LIVE and a.owner == t["owner"], "wrong session or inactive task")
             if a.action == "submit":
                 require(state == "in_progress", "return to work before resubmitting")
-                t.update(status="review", revision=a.revision, stage=a.stage, checks={}, next=a.next)
+                checks = json.loads(a.checks.read_text(encoding="utf-8")) if a.checks else {}
+                require(isinstance(checks, dict) and all(isinstance(c, dict) for c in checks.values()),
+                        "expected a gate-to-check object")
+                t.update(status="review", revision=a.revision, stage=a.stage, checks=checks, next=a.next)
             elif a.action == "rework":
                 require(state == "review", "not in review")
                 t.update(status="in_progress", next=a.next)
@@ -408,6 +412,10 @@ def parser():
     validation.add_argument("--tracked", action="store_true",
                             help="check source paths in HEAD for sparse CI checkouts")
     sub.add_parser("list")
+    sub.add_parser("index", help="Emit a committed Godot dependency index as JSON")
+    lookup = sub.add_parser("context", help="Inspect callers and candidate tests for tracked paths")
+    lookup.add_argument("--paths", nargs="+", required=True)
+    lookup.add_argument("--index", type=Path, help="Optional matching Actions index")
     route = sub.add_parser("plan", help="Read-only risk and path check before writing")
     scope = route.add_mutually_exclusive_group(required=True)
     scope.add_argument("--paths", nargs="+")
@@ -443,6 +451,7 @@ def parser():
             s.add_argument("--paths", required=True, nargs="+")
         if action == "submit":
             s.add_argument("--stage", required=True)
+            s.add_argument("--checks", type=Path, help="Submit several same-revision checks in one review")
         if action == "check":
             for flag in ("gate", "result", "environment", "evidence"):
                 s.add_argument("--" + flag, required=True)
@@ -461,7 +470,10 @@ def brief_changes(previous):
 
 def main():
     a = parser().parse_args()
-    if a.action not in ("next", "list", "validate", "plan"):
+    if a.action == "index":
+        print(json.dumps(context.build(), ensure_ascii=False))
+        return
+    if a.action not in ("next", "list", "validate", "plan", "context"):
         if a.publish:
             publish(a)
             return
@@ -477,6 +489,11 @@ def main():
         if a.base:
             integration(board, a.base)
         print("PASS", len(tasks), "tasks")
+    elif a.action == "context":
+        routing = dispatch(board, a.paths)
+        data = context.lookup(context.load_index(a.index), a.paths)
+        data["historical_only"] = context.history(board["tasks"], a.paths)
+        print(json.dumps(dict(data, plan=routing), ensure_ascii=False, indent=2))
     elif a.action == "plan":
         paths = a.paths
         if a.base:
@@ -494,6 +511,12 @@ def main():
         result = dict(t, plan=dispatch(board, t.get("paths", []), task=t),
                       specialist=role if role.startswith("dark-") else "dark-forge-" + role,
                       waiting_for=[d for d in t["needs"] if tasks[d]["status"] != "accepted"])
+        changed = False
+        if t["status"] == "review":
+            git("merge-base", "--is-ancestor", t["revision"], "HEAD")
+            changed = bool(git("--literal-pathspecs", "diff", "--name-only",
+                               t["revision"], "HEAD", "--", *t["paths"]))
+        result["cycle"] = context.cycle(t, result["waiting_for"], a.owner, changed)
         if a.since:
             result["delta"] = brief_changes(a.since)
         print(json.dumps(result, ensure_ascii=False, indent=2))

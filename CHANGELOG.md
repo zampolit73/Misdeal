@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**DARK FORGE 2.5 · 2026-12-21** Run native QA alongside GUT and Travel with a single required result. Verify cached imports, keep clean release runs, preserve visual checks for mixed diffs and enforce the 614-test floor. [Find callers, tests and prior evidence](docs/forge/README.md) by path, resume with pending checks and publish same-revision evidence together. Created by Валерий Руссков. No runtime or save changes.
+
 **DARK FORGE 2.1 · 2026-12-21** Route work by risk, keep reservations scoped to the original session and batch the queue's tracked inputs. Validate evidence on review and acceptance. Isolate board-only pushes from Godot smoke. [Table 3D](https://github.com/zampolit73/Misdeal/actions/runs/50683265232) exercises the campaign before the detailed capture, with independent time budgets and parallel resolutions. Preserve the manual full route, F5 and all gameplay contracts. [Guide](docs/forge/README.md).
 
 **Table 3D · HUD D · 2026-12-21** [9101fd7](https://github.com/zampolit73/Misdeal/commit/9101fd7b22b899a8c84b98dd7492ab6989014f4f) moved progress and four live counters to the corners, added the approved 3–3–1–4 icons and placed the wizard line clear of raised cards. [F5](https://github.com/zampolit73/Misdeal/actions/runs/50682649674) includes 1280×720 and 960×540 captures, a lifted offer and a switch back to the painted table. No economy, save, deal or combat changes.

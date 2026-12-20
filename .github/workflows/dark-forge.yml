@@ -35,3 +35,26 @@ jobs:
         run: python3 -m unittest discover -s tools/dark_forge -p 'test_*.py'
       - name: Report queue
         run: python3 tools/dark_forge/forge.py list >> "$GITHUB_STEP_SUMMARY"
+      - name: Map Godot references and verify the main scene
+        run: |
+          set -euo pipefail
+          python3 tools/dark_forge/forge.py index > "$RUNNER_TEMP/forge-index.json"
+          python3 tools/dark_forge/forge.py context --paths project.godot --index "$RUNNER_TEMP/forge-index.json" > "$RUNNER_TEMP/forge-main.json"
+          python3 - "$RUNNER_TEMP" <<'PYTHON'
+          import json, sys
+          from pathlib import Path
+          root = Path(sys.argv[1])
+          scope = json.loads((root / "forge-main.json").read_text())
+          index = json.loads((root / "forge-index.json").read_text())
+          targets = index["links"]["project.godot"]
+          assert any(p.endswith(".tscn") for p in targets), "main scene absent from index"
+          print("FORGE_INDEX", scope["revision"], len(index["files"]), "files",
+                sum(map(len, index["links"].values())), "references")
+          PYTHON
+      - name: Publish revision-specific reference map
+        uses: actions/upload-artifact@v4
+        with:
+          name: forge-index
+          path: ${{ runner.temp }}/forge-index.json
+          if-no-files-found: error
+          retention-days: 7

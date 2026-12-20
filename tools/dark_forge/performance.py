@@ -1,4 +1,4 @@
-"""DARK FORGE 2.1. Select the cheapest safe path. No network or writes."""
+"""DARK FORGE 2.5. Select the cheapest safe path. No network or writes."""
 import os
 import re
 import subprocess
