@@ -1,5 +1,5 @@
 extends Node3D
-## Editor/CI study only. GLB is outside the player import graph.
+## Animated dealer shared by the player hall and the isolated study.
 var rig: Skeleton3D
 var elbows: Array[int] = []
 var wrists: Array[int] = []
@@ -290,12 +290,94 @@ var contact_points: Array[Vector4] = []
 var shoulder_caps: Array[Vector4] = []
 var compression := Vector2.ZERO
 var contact_need := Vector2.ZERO
+var front_folds: Array[int] = []
+var pressure_map: Array[Vector2] = [Vector2.ZERO,Vector2.ZERO]
+var contact_residual := 0.0
+
+func _freedom(p: Vector3) -> float:
+	return smoothstep(1.47,1.89,p.y)*smoothstep(-0.25,0.60,p.z)
+
+func _front_share(p: Vector3) -> float:
+	return smoothstep(0.36,0.59,p.z)*smoothstep(1.78,1.83,p.y)
+
+var drape := preload("res://scripts/qa/dealer_drape.gd").new()
+var cap_patches: Array[Vector4] = []
+var shoulder_shift: Array[Vector3] = [Vector3.ZERO,Vector3.ZERO]
+var torso := Vector3.ZERO
+var torso_speed := Vector3.ZERO
+var shoulder_lag := Vector2.ZERO
+var shoulder_speed := Vector2.ZERO
+
+# The eyes lead, the trunk follows. Integrate the weight shift before the
+# cloth step. Time jumps are camera cuts, not impulses.
+func _carry(time: float, breath: float, selected: int, beat: float) -> void:
+	var dt := time-hood_last
+	var drive := head_follow
+	var goal := Vector3(0.044*drive,0.013*breath-0.025*beat,0.029*breath+0.056*absf(drive)+0.098*beat)
+	var reach := Vector2(beat if selected==1 else 0.0,beat if selected==0 else 0.0)
+	var lift := reach*0.072+Vector2(-1.0,1.0)*drive*0.034+Vector2.ONE*breath*0.020
+	if dt<0.0 or dt>0.25:
+		torso = goal
+		torso_speed = Vector3.ZERO
+		shoulder_lag = lift
+		shoulder_speed = Vector2.ZERO
+	elif dt>0.0:
+		var steps := maxi(1,ceili(dt*120.0-0.00001))
+		var h := dt/steps
+		for tick in range(steps):
+			torso_speed += ((goal-torso)*118.0-torso_speed*17.0)*h
+			torso += torso_speed*h
+			shoulder_speed += ((lift-shoulder_lag)*196.0-shoulder_speed*19.5)*h
+			shoulder_lag += shoulder_speed*h
+	var roll := -0.33*torso.x
+	var twist := 0.72*torso.x+0.055*(reach.x-reach.y)
+	var turn := Quaternion(Vector3.UP,twist)*Quaternion(Vector3.BACK,roll)*Quaternion(Vector3.RIGHT,0.42*torso.z)
+	rig.set_bone_pose_rotation(chest,turn)
+	_offset(chest,torso*Vector3(0.61,1.0,0.28))
+	for i in range(2):
+		var side := -1.0 if i==0 else 1.0
+		shoulder_shift[i] = Vector3(side*breath*0.009,shoulder_lag[i],0.48*shoulder_lag[i]+0.046*reach[i])
+		_offset(rig.get_bone_parent(elbows[i]),shoulder_shift[i])
+	var frame := rig.get_bone_pose(chest)*rig.get_bone_rest(chest).affine_inverse()
+	drape.advance(rig,frame,shoulder_shift,dt)
+
+# Analytic two-link solve. Retain the authored bend plane and wrist roll,
+# including the live stage's elbow and wrist calibration. Both hands have
+# fixed table targets until the discard gesture explicitly lifts one.
+func _brace(i: int, sweep: float) -> void:
+	var shoulder := rig.get_bone_parent(elbows[i])
+	var upper := rig.get_bone_pose_position(elbows[i])
+	var lower := rig.get_bone_pose_position(wrists[i])
+	var inward := 1.0 if i==0 else -1.0
+	var swing := Quaternion(Vector3.UP,inward*0.14*sweep)*Quaternion(Vector3.RIGHT,-0.19*sweep)
+	var wrist_turn := Quaternion(Vector3.RIGHT,0.115*sweep)*Quaternion(Vector3.BACK,inward*0.12*sweep)
+	var anchor := rig.get_bone_global_rest(shoulder).origin
+	var target := anchor+upper+swing*lower
+	var root := rig.get_bone_pose(chest)*rig.get_bone_pose_position(shoulder)
+	var axis := target-root
+	var distance := maxf(0.001,axis.length())
+	axis /= distance
+	var along := (upper.length_squared()-lower.length_squared()+distance*distance)/(2.0*distance)
+	var bend := sqrt(maxf(0.0,upper.length_squared()-along*along))
+	var pole := (anchor+upper-root).slide(axis).normalized()
+	var elbow := root+axis*along+pole*bend
+	var a := _arc(upper.normalized(),(elbow-root).normalized())
+	var b := _arc((swing*lower).normalized(),(target-elbow).normalized())*swing
+	var parent := rig.get_bone_pose_rotation(chest)
+	rig.set_bone_pose_rotation(shoulder,(parent.inverse()*a).normalized())
+	rig.set_bone_pose_rotation(elbows[i],(a.inverse()*b).normalized())
+	rig.set_bone_pose_rotation(wrists[i],(b.inverse()*swing*wrist_turn).normalized())
+
+# Avoid the two-vector constructor snapping tiny arm corrections to identity.
+func _arc(a: Vector3, b: Vector3) -> Quaternion:
+	var axis := a.cross(b)
+	return Quaternion(axis.x,axis.y,axis.z,1.0+a.dot(b)).normalized()
 
 func _fold_mix(p: Vector3) -> float:
 	var shoulder := smoothstep(0.44,0.54,absf(p.x))*smoothstep(1.55,1.82,p.y)
 	shoulder *= (1.0-smoothstep(1.98,2.25,p.y))*smoothstep(0.05,0.33,p.z)
 	var warp := p.y+0.43*p.z+0.12*p.x
-	return shoulder*(0.76+0.21*cos(23.0*(warp-2.10)))
+	return shoulder*(0.83+0.15*cos(23.0*(warp-2.10)))
 
 func _sample_shoulders(mantle: MeshInstance3D) -> void:
 	var peaks := {}
@@ -344,33 +426,51 @@ func _support(p: Vector3, caps: Array[Vector4]) -> float:
 func _contact_hood(dt: float) -> void:
 	if contact_joints.size()!=2:
 		return
-	var rest := rig.get_bone_rest(head)
-	var inverse := rest.affine_inverse()
-	var skull := rig.get_bone_pose(head)*inverse
+	var chest_rest := rig.get_bone_rest(chest)
+	var inverse := rig.get_bone_global_rest(head).affine_inverse()
+	var skull := chest_rest*rig.get_bone_pose(head)*inverse
 	var caps: Array[Vector4] = []
 	for cap: Vector4 in shoulder_caps:
 		var p := Vector3(cap.x,cap.y,cap.z)
-		var q := p.lerp(skull*p,cap.w)
+		var q := (p+drape.offset(cap_patches[caps.size()])).lerp(skull*p,cap.w)
 		caps.append(Vector4(q.x,q.y,q.z,0.0))
 	contact_need = Vector2.ZERO
+	contact_residual = 0.0
 	for i: int in range(2):
 		var guide := rig.get_bone_pose(hood_guides[i+1])
-		var moving := guide*inverse
+		var moving := chest_rest*guide*inverse
 		var side := -1.0 if i==0 else 1.0
+		# Solve separate front and rear pleats. Release stored compression
+		# before projecting the two controls back above the moving garment.
+		var force := pressure_map[i]
+		force *= exp(-12.0*dt) if dt>=0.0 and dt<=0.25 else 0.0
+		var contacts: Array[Vector3] = []
 		for point: Vector4 in contact_points:
 			if point.x*side<0.0:
 				continue
 			var p := Vector3(point.x,point.y,point.z)
-			var weight := 0.84*smoothstep(1.47,1.89,p.y)*smoothstep(-0.18,0.72,p.z)
+			var weight := 0.84*_freedom(p)
 			var q := (skull*p).lerp(moving*p,weight)
-			var depth := _support(q,caps)+0.009-q.y
-			contact_need[i] = maxf(contact_need[i],depth/maxf(0.24,weight*_fold_mix(p)))
-		var goal := minf(0.145,contact_need[i])
-		# Fast unilateral stop, slow unloading of the gathered velvet.
-		var release := 0.0 if dt<0.0 or dt>0.25 else exp(-15.0*dt)
-		compression[i] = maxf(goal,lerpf(goal,compression[i],release))
-		guide.origin += Vector3(side*0.32,1.0,0.19)*compression[i]
+			var depth := _support(q,caps)+0.006-q.y
+			var front := _front_share(p)
+			var blend := Vector2(1.0-front,front)*weight*_fold_mix(p)
+			var gap := depth-blend.dot(force)
+			if gap>0.0:
+				force += blend*(gap/maxf(0.001,blend.length_squared()))
+			contacts.append(Vector3(blend.x,blend.y,depth))
+		contact_need[i] = maxf(force.x,force.y)
+		force = force.clamp(Vector2.ZERO,Vector2.ONE*0.22)
+		# Bound the gradient across the clasp without relaxing contact.
+		compression[i] = maxf(force.x,force.y)
+		force = force.max(Vector2.ONE*(compression[i]-0.095))
+		pressure_map[i] = force
+		for c: Vector3 in contacts:
+			contact_residual = maxf(contact_residual,c.z-c.x*force.x-c.y*force.y)
+		var front_pose := guide
+		guide.origin.y += force.x
+		front_pose.origin.y += force.y
 		rig.set_bone_pose(contact_joints[i],guide)
+		rig.set_bone_pose(front_folds[i],front_pose)
 
 func _bind_hood(part: MeshInstance3D) -> void:
 	var cloth := part.skin.duplicate() as Skin
@@ -383,15 +483,17 @@ func _bind_hood(part: MeshInstance3D) -> void:
 		push_warning("Cowl has no head binding")
 		return
 	var base := cloth.get_bind_count()
-	for label: String in ["HoodRim","HoodLeft","HoodRight","FoldLeft","FoldRight"]:
+	for label: String in ["HoodRim","HoodLeft","HoodRight","FoldLeft","FoldRight","FoldFrontL","FoldFrontR"]:
 		var joint := rig.add_bone(label)
 		rig.set_bone_parent(joint,chest)
 		rig.set_bone_rest(joint,rig.get_bone_rest(head))
 		rig.reset_bone_pose(joint)
 		if hood_guides.size()<3:
 			hood_guides.append(joint)
-		else:
+		elif contact_joints.size()<2:
 			contact_joints.append(joint)
+		else:
+			front_folds.append(joint)
 		cloth.add_bind(joint,cloth.get_bind_pose(slot))
 	var source := part.mesh as ArrayMesh
 	var shaped := ArrayMesh.new()
@@ -413,7 +515,10 @@ func _bind_hood(part: MeshInstance3D) -> void:
 			if share<=0.0:
 				continue
 			var side := smoothstep(0.15,0.44,absf(p.x))*(1.0-smoothstep(2.11,2.43,p.y))
-			var free := smoothstep(1.47,1.89,p.y)*smoothstep(-0.18,0.72,p.z)
+			# Finish the transfer from the neck seam before the contact
+			# band. This leaves a fourth influence for the forward pleat.
+			share = lerpf(share,1.0,smoothstep(1.65,1.78,p.y))
+			var free := _freedom(p)
 			var rim := free*(1.0-side)*0.55
 			var flap := free*side*0.84
 			bones[k] = slot
@@ -429,8 +534,12 @@ func _bind_hood(part: MeshInstance3D) -> void:
 				bones[k+1] = base+(3 if p.x<0 else 4)
 				weights[k+1] = share*flap*fold
 				weights[k+2] -= weights[k+1]
-				if fold>0.44 and share>0.999 and p.z>0.26 and p.z<0.68:
-					contact_points.append(Vector4(p.x,p.y,p.z,share))
+				if share>0.99999:
+					bones[k+3] = base+(5 if p.x<0 else 6)
+					weights[k+3] = weights[k+1]*_front_share(p)
+					weights[k+1] -= weights[k+3]
+					if fold>0.56 and p.z>0.26 and p.z<0.68:
+						contact_points.append(Vector4(p.x,p.y,p.z,share))
 		data[Mesh.ARRAY_BONES] = bones
 		data[Mesh.ARRAY_WEIGHTS] = weights
 		shaped.add_surface_from_arrays(source.surface_get_primitive_type(surface),data)
@@ -445,7 +554,12 @@ func _settle_hood(time: float) -> void:
 	hood_last = time
 	for i: int in range(hood_guides.size()):
 		var side := 0.0 if i==0 else (-1.0 if i==1 else 1.0)
-		var goal := hood_target*(0.89 if i==0 else 0.63)
+		var goal := hood_target*(0.92 if i==0 else 0.60)
+		# The lower lobes ride the shoulders. The crown stays close to the skull.
+		var carry := 0.24 if i==0 else 0.68
+		goal -= Vector2(torso_speed.x,torso_speed.z)*carry*0.31
+		if i>0:
+			goal.y -= shoulder_shift[i-1].y*0.32
 		var freq := 22.0 if i==0 else 13.5+side*0.7
 		var angle: Vector2 = hood_angles[i]
 		var speed: Vector2 = hood_speed[i]
@@ -453,19 +567,24 @@ func _settle_hood(time: float) -> void:
 			angle = goal
 			speed = Vector2.ZERO
 		elif dt>0.0:
-			# Exact critical damping, including when the QA camera pauses.
-			var decay := exp(-freq*dt)
+			# Analytic underdamped response. Preserve momentum on a reversal.
+			var decay_rate := freq*(0.79 if i==0 else 0.56)
+			var omega := sqrt(freq*freq-decay_rate*decay_rate)
+			var decay := exp(-decay_rate*dt)
 			var offset := angle-goal
-			var impulse := speed+offset*freq
-			angle = goal+(offset+impulse*dt)*decay
-			speed = (speed-impulse*freq*dt)*decay
+			var c := cos(omega*dt)
+			var s := sin(omega*dt)/omega
+			angle = goal+decay*(offset*c+(speed+offset*decay_rate)*s)
+			speed = decay*(speed*c-(speed*decay_rate+offset*freq*freq)*s)
 		hood_angles[i] = angle
 		hood_speed[i] = speed
 		var drag := (angle-hood_target).limit_length(0.083 if i==0 else 0.135)
 		var turn := hood_target+drag
 		var joint := hood_guides[i]
-		var sag := 0.016 if i==0 else 0.038
+		var sag := 0.013 if i==0 else 0.021
 		var lift := clampf(side*drag.x*0.21,-0.024,0.024)
+		if i>0:
+			lift += 0.44*shoulder_shift[i-1].y
 		rig.set_bone_pose_position(joint,rig.get_bone_pose_position(head)+Vector3(0,lift-sag,0.014))
 		rig.set_bone_pose_scale(joint,rig.get_bone_pose_scale(head))
 		rig.set_bone_pose_rotation(joint,Quaternion(Vector3.UP,turn.x)*Quaternion(Vector3.RIGHT,turn.y))
@@ -741,7 +860,13 @@ void fragment(){
 }
 """
 						mesh.set_surface_override_material(i, lining)
-	_sample_shoulders(model.find_child("Mantlet",true,false) as MeshInstance3D)
+	var mantle := model.find_child("Mantlet",true,false) as MeshInstance3D
+	_sample_shoulders(mantle)
+	drape.bind(mantle,rig,chest,head)
+	if drape.joints.size()!=drape.COUNT:
+		return false
+	for cap: Vector4 in shoulder_caps:
+		cap_patches.append(drape._patch(Vector3(cap.x,cap.y,cap.z)))
 	return meshes.size() == 10
 
 # Bind-space UV2 is shared by the skin, moustache, beard and guard hair.
@@ -1558,12 +1683,13 @@ func aim(yaw: float, pitch: float, focus_yaw: float = INF) -> void:
 	rig.set_bone_pose_rotation(head, Quaternion(Vector3.UP, yaw) * Quaternion(Vector3.RIGHT, pitch))
 
 func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> void:
-	_settle_hood(time)
 	# Close sharply, hold, then open more slowly. Eye glints disappear
 	# with the iris instead of crossing the lash on a downward glance.
 	var phase_eye := fposmod(time,4.8)-2.0
 	var blink := smoothstep(-0.087,-0.014,phase_eye)*(1.0-smoothstep(0.027,0.166,phase_eye))
 	var breath := 0.62*sin(time*1.52)+0.38*sin(time*1.17+0.82)
+	_carry(time,breath,selected,beat)
+	_settle_hood(time)
 	var return_gaze := smoothstep(0.30,0.39,fposmod(time,4.8))*(1.0-smoothstep(0.53,0.62,fposmod(time,4.8)))
 	var glance_down := absf(glance)
 	# Eyes lead the turn. The cheek and lip follow the slower neck,
@@ -1622,22 +1748,18 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		var phase := fposmod(time+float(index%4)*0.12+float(index/4)*2.5,5.0)
 		var lift := 1.0-smoothstep(0.0,0.36,absf(phase-1.42))
 		rig.set_bone_pose_rotation(digits[index],Quaternion(Vector3.RIGHT,-0.21*lift))
-	# Rotate the chest about the vertical to keep both hands supported.
-	rig.set_bone_pose_rotation(chest, Quaternion(Vector3.UP, 0.005*sin(time*1.35)))
 	for i: int in range(2):
 		var sweep := beat if selected >= 0 and selected != i else 0.0
 		if sleeves.size() == 2:
 			var load_side := left if i == 0 else right
 			sleeves[i].set_shader_parameter("strain",Vector2(sweep,breath+0.66*load_side))
-		var inward := 1.0 if i == 0 else -1.0
-		rig.set_bone_pose_rotation(elbows[i], Quaternion(Vector3.UP, inward*0.14*sweep) * Quaternion(Vector3.RIGHT, -0.19*sweep))
-		rig.set_bone_pose_rotation(wrists[i], Quaternion(Vector3.RIGHT, 0.115*sweep) * Quaternion(Vector3.BACK, inward*0.12*sweep))
+		_brace(i,sweep)
 
 func _offset(bone: int, delta: Vector3) -> void:
 	rig.set_bone_pose_position(bone,rig.get_bone_rest(bone).origin+delta)
 
 func check_motion() -> bool:
-	if hood_guides.size()!=3 or contact_joints.size()!=2 or contact_points.is_empty():
+	if hood_guides.size()!=3 or contact_joints.size()!=2 or front_folds.size()!=2 or contact_points.is_empty():
 		return false
 	aim(0.0,0.0)
 	hood_last = -INF
@@ -1681,6 +1803,7 @@ func check_motion() -> bool:
 			return false
 		if not rig.get_bone_global_pose(wrists[pick]).origin.is_equal_approx(rest[pick]):
 			return false
+	hood_last = -INF
 	pose(0, -1, 0)
 	rig.force_update_all_bone_transforms()
 	return rig.get_bone_global_pose(wrists[0]).origin.is_equal_approx(rest[0]) and rig.get_bone_global_pose(wrists[1]).origin.is_equal_approx(rest[1])

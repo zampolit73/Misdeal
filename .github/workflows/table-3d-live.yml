@@ -8,6 +8,8 @@ on:
       - 'scripts/qa/table_3d_stage.gd'
       - 'tools/table_3d/body.glb'
       - 'scripts/qa/dealer_body.gd'
+      - 'scripts/qa/dealer_drape.gd'
+      - 'tools/table_3d/check_drape.gd'
       - 'scripts/qa/dealer_fabric.gd'
       - 'scripts/qa/table_3d_hall.gd'
       - 'scenes/qa/table_3d_run.tscn'
@@ -36,6 +38,12 @@ jobs:
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
           timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee evidence/import.log
           ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+      - name: Stress both shoulder contacts, free hems and planted hands
+        run: |
+          set -euo pipefail
+          /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tools/table_3d/check_drape.gd 2>&1 | tee evidence/drape.log
+          grep -Fq "DEALER_MOTION fps=120" evidence/drape.log
+          if grep -Eq '^ERROR:|SCRIPT ERROR' evidence/drape.log; then exit 1; fi
       - name: Verify Table state, event resolution, checkpoint and combat
         shell: bash
         run: |

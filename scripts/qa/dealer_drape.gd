@@ -1,0 +1,177 @@
+extends RefCounted
+## Two shaped panels. Simulate the heavy folds in skeleton space, then skin
+## both layers, their piping and the metalwork with the same displacement field.
+const WIDTH := 3
+const ROWS := 5
+const PANEL := WIDTH * ROWS
+const COUNT := 2 * PANEL
+const STEP := 1.0 / 120.0
+var joints := PackedInt32Array()
+var rest := PackedVector3Array()
+var pos := PackedVector3Array()
+var velocity := PackedVector3Array()
+var delta_bind := PackedVector3Array()
+var previous := PackedVector3Array()
+var targets := PackedVector3Array()
+var mobility := PackedFloat32Array()
+var links: Array[Vector3] = []
+var ready := false
+
+# Across the shoulder from neck to hem. Down the front from back yoke
+# to lapel. Near the shoulder the pattern changes direction by 90 degrees.
+func _patch(p: Vector3) -> Vector4:
+	var x := absf(p.x)
+	var row := clampf(1.0+1.97*(p.z-0.19)+1.85*(1.66-p.y)-0.62*(x-0.53),0.0,4.0)
+	var col := clampf((x-lerpf(0.38,0.16,smoothstep(2.0,4.0,row)))/lerpf(0.36,0.225,smoothstep(2.0,4.0,row)),0.0,2.0)
+	var u := mini(1,int(col))
+	var v := mini(3,int(row))
+	var start := (0 if p.x<0 else PANEL)+v*WIDTH+u
+	col -= u
+	row -= v
+	if row+col>1.0:
+		return Vector4(start+WIDTH+1,-1,1.0-col,1.0-row)
+	return Vector4(start,1,col,row)
+
+func offset(patch: Vector4) -> Vector3:
+	var i := int(patch.x)
+	var stride := int(patch.y)
+	return delta_bind[i]*(1.0-patch.z-patch.w)+delta_bind[i+stride]*patch.z+delta_bind[i+stride*WIDTH]*patch.w
+
+func _link(a: int, b: int) -> void:
+	links.append(Vector3(a,b,rest[a].distance_to(rest[b])))
+
+func bind(part: MeshInstance3D, rig: Skeleton3D, chest: int, head: int) -> void:
+	var skin := part.skin.duplicate() as Skin
+	var base := skin.get_bind_count()
+	var head_slot := -1
+	for j in range(base):
+		if skin.get_bind_name(j)==&"Head" or (skin.get_bind_name(j)==&"" and skin.get_bind_bone(j)==head):
+			head_slot = j
+	if head_slot<0:
+		return
+	var inverse := rig.get_bone_global_rest(chest).affine_inverse()
+	var rails := [Vector3(0.35,1.77,-0.28),Vector3(0.39,1.85,0.19),
+		Vector3(0.39,1.69,0.58),Vector3(0.30,1.21,0.64),Vector3(0.16,0.53,0.60)]
+	var hems := [Vector3(1.03,1.26,-0.38),Vector3(1.12,1.28,0.22),
+		Vector3(1.04,1.18,0.65),Vector3(0.78,0.94,0.78),Vector3(0.58,0.47,0.69)]
+	for i in range(COUNT):
+		var row := floori(float(i%PANEL)/WIDTH)
+		var t := float(i%WIDTH)/2.0
+		var v: Vector3 = rails[row].lerp(hems[row],t)
+		if i%WIDTH==1:
+			v.y += 0.15 if row<3 else 0.04
+			v.z += 0.05
+		if i<PANEL:
+			v.x = -v.x
+		rest.append(v)
+		mobility.append(0.0 if row<2 or (row==2 and i%WIDTH==0) else 0.48+0.26*t+0.13*(row-2))
+		if row>0:
+			_link(i-WIDTH,i)
+		if i%WIDTH!=0:
+			_link(i-1,i)
+			if row>0:
+				_link(i-WIDTH,i-1)
+		var joint := rig.add_bone("MantleFold%d" % i)
+		rig.set_bone_parent(joint,chest)
+		rig.set_bone_rest(joint,Transform3D.IDENTITY)
+		rig.reset_bone_pose(joint)
+		skin.add_bind(joint,inverse)
+		joints.append(joint)
+	for buffer in [pos,velocity,delta_bind,previous,targets]:
+		buffer.resize(COUNT)
+	var source := part.mesh as ArrayMesh
+	var shaped := ArrayMesh.new()
+	for surface in range(source.get_surface_count()):
+		var data := source.surface_get_arrays(surface)
+		var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+		var bones: PackedInt32Array = data[Mesh.ARRAY_BONES]
+		var weights: PackedFloat32Array = data[Mesh.ARRAY_WEIGHTS]
+		for i in range(points.size()):
+			var k := i*4
+			var share := 0.0
+			for j in range(k,k+4):
+				if bones[j]==head_slot:
+					share += weights[j]
+			# Both panels meet on the back seam. Pin its lower join.
+			if absf(points[i].x)<0.05:
+				continue
+			var patch := _patch(points[i])
+			var index := base+int(patch.x)
+			var stride := int(patch.y)
+			bones[k] = index
+			bones[k+1] = index+stride
+			bones[k+2] = index+WIDTH*stride
+			bones[k+3] = head_slot
+			weights[k] = (1.0-share)*maxf(0.0,1.0-patch.z-patch.w)
+			weights[k+1] = (1.0-share)*patch.z
+			weights[k+2] = (1.0-share)*patch.w
+			weights[k+3] = share
+		data[Mesh.ARRAY_BONES] = bones
+		data[Mesh.ARRAY_WEIGHTS] = weights
+		shaped.add_surface_from_arrays(source.surface_get_primitive_type(surface),data)
+		shaped.surface_set_material(surface,source.surface_get_material(surface))
+		shaped.surface_set_name(surface,source.surface_get_name(surface))
+	part.skin = skin
+	part.mesh = shaped
+
+func advance(rig: Skeleton3D, frame: Transform3D, shoulders: Array[Vector3], dt: float) -> void:
+	if joints.size()!=COUNT:
+		return
+	var reset := not ready or dt<0.0 or dt>0.25
+	for i in range(COUNT):
+		var side := 0 if i<PANEL else 1
+		var row := floori(float(i%PANEL)/WIDTH)
+		var pull := float(i%WIDTH)*0.5
+		var shift := shoulders[side]*pull*(1.0-smoothstep(2.0,4.5,row))
+		targets[i] = frame*(rest[i]+shift)
+		if reset:
+			pos[i] = targets[i]
+			velocity[i] = Vector3.ZERO
+	if not reset and dt>0.0:
+		var steps := maxi(1,ceili(dt/STEP-0.00001))
+		var h := dt/steps
+		var damping := exp(-6.3*h)
+		var start := PackedVector3Array()
+		start.resize(COUNT)
+		var goal := PackedVector3Array()
+		goal.resize(COUNT)
+		for tick in range(steps):
+			var alpha := float(tick+1)/steps
+			for i in range(COUNT):
+				goal[i] = previous[i].lerp(targets[i],alpha)
+				start[i] = pos[i]
+				if mobility[i]==0.0:
+					pos[i] = goal[i]
+				else:
+					var stiffness := lerpf(295.0,82.0,mobility[i])
+					var force := (goal[i]-pos[i])*stiffness+Vector3.DOWN*3.8
+					pos[i] += velocity[i]*h*damping+force*h*h
+			# Unilateral stretch constraints allow the warp to buckle.
+			for iteration in range(2):
+				for edge in links:
+					var a := int(edge.x)
+					var b := int(edge.y)
+					var mass := mobility[a]+mobility[b]
+					if mass==0.0:
+						continue
+					var d := pos[b]-pos[a]
+					var length := d.length()
+					if length>edge.z*1.012:
+						var correction := d*((length-edge.z*1.012)/length/mass)
+						pos[a] += correction*mobility[a]
+						pos[b] -= correction*mobility[b]
+			for i in range(COUNT):
+				if mobility[i]==0.0:
+					continue
+				var local := frame.basis.transposed()*(pos[i]-goal[i])
+				# Backed by the moving shoulder above, ribcage below.
+				var normal := Vector3(0.28*signf(rest[i].x),0.74 if i%PANEL<9 else 0.0,1.0).normalized()
+				local += normal*maxf(0.0,-0.009-local.dot(normal))
+				pos[i] = goal[i]+frame.basis*local.limit_length(0.098)
+				velocity[i] = ((pos[i]-start[i])/h).limit_length(1.5)
+	ready = true
+	var inverse := frame.affine_inverse()
+	for i in range(COUNT):
+		previous[i] = targets[i]
+		delta_bind[i] = inverse*pos[i]-rest[i]
+		rig.set_bone_pose_position(joints[i],delta_bind[i])
