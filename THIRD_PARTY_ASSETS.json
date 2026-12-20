@@ -3994,6 +3994,25 @@
       "files": {
         "assets/qa/table_3d/stone_contacts.png": "d4f23c82fa2ad348f2416d7d7318e624c3cd13a5b9394415ce75f65dbbe834f3"
       }
+    },
+    {
+      "id": "table-hud-d-3314",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI image generation",
+      "revision": "Misdeal_D_Icons.html sha256 114ed0f8f8ee9d7631d3d7349c828d7aad1ca77adfd06a26f67c263ac13e2a3e, approved D3 D3 D1 D4",
+      "obtained_on": "2026-12-21",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original project generation from generic item descriptions for Misdeal. Owner supplied the embedded sprites and requested this exact reuse in the game. No third-party game assets, fonts or stock artwork added. Project-authorized integration only, no assertion of exclusivity or release clearance.",
+      "evidence": "docs/VISUAL_ASSET_REGISTRY.md",
+      "files": {
+        "assets/ui/table_hud_d/gold.png": "5b988975ffa15314b1ab95394c58f29e66a5684f149bf404f0e3a12987a2bc25",
+        "assets/ui/table_hud_d/party.png": "edee76868be44a4ff645d572807f6d77f50ee794ac22224c1204dad0ee32b009",
+        "assets/ui/table_hud_d/relics.png": "05399127ab00fe289a771101949a4f92160e4b98cbc2013f0af3a96ba80fa7cc",
+        "assets/ui/table_hud_d/upgrades.png": "e0de773ac51dc27bea0e259b6dbd7188a2a61a6ccabbad7eb411f90f8210a78e"
+      }
     }
   ],
   "release": {

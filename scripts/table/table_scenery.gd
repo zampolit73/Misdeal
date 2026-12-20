@@ -1,5 +1,6 @@
 extends Node
 ## Shared presentation only. The host owns the deal, input and profile.
+const TABLE_HUD := preload("res://scripts/ui/hud_visual_v2.gd")
 const COUNTER_MENU := preload("res://scripts/ui/system_dialog.gd")
 const COUNTER_TYPE := preload("res://scripts/ui/misdeal_typography.gd")
 var menu_view := false
@@ -45,6 +46,7 @@ func _apply() -> void:
 		table.remove_child(stage)
 		stage.queue_free()
 	if not menu_view:
+		TABLE_HUD.set_table_hall(table, enabled)
 		_place_counter("DeckCount", "Колода", 286)
 		_place_counter("DiscardCount", "Сброс", 994)
 	for key: String in base_visibility:

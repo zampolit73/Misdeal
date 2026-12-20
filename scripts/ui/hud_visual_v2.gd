@@ -32,6 +32,191 @@ const METRIC_NAMES := ["КАРТА", "ЗОЛОТО", "ОТРЯД", "РАЗВИТ
 
 
 
+# Layout D belongs to the live hall only. In the painted view the old plates
+# must still cover the baked-in lettering. Keep the same labels for both.
+const HALL_ICONS := ["gold", "party", "upgrades", "relics"]
+const ICON_X := [898, 1009, 1112, 1204]
+const ICON_SIZE := [27, 32, 30, 29]
+const RESOURCE_EDGES := [868, 974, 1079, 1172, 1270]
+const FIRST_HINT := "Выбери одну карту — другую сброшу. ПКМ — подробности."
+const FIRST_QUOTE := "«Выбери одну карту — другую сброшу»."
+
+
+static func set_table_hall(scene: Control, enabled: bool) -> void:
+	var panel := scene.get_node("HudPanel") as Panel
+	var wizard := scene.get_node("WizardLinePanel") as Panel
+	var label := scene.get_node("WizardLine") as Label
+	if enabled == panel.has_node("HallDecor"):
+		return
+	if enabled:
+		_frame_free(panel, Rect2(0, 0, 1280, 104))
+		_frame_free(wizard, Rect2(250, 286, 780, 40))
+		panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var art := Control.new()
+		art.name = "HallDecor"
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		panel.add_child(art)
+		panel.move_child(art, 0)
+		art.size = panel.size
+		_shade_rect(art, "ProgressShade", Rect2(-294, -78, 700, 194), true)
+		_shade_rect(art, "ResourcesShade", Rect2(656, -76, 988, 184), true)
+		var track := Control.new()
+		track.name = "Track"
+		track.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		art.add_child(track)
+		track.size = panel.size
+		track.draw.connect(_draw_track.bind(track, panel.get_node("MetricValue0")))
+		for i in HALL_ICONS.size():
+			var icon := TextureRect.new()
+			icon.name = "Icon%d" % (i + 1)
+			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+			icon.texture = load("res://assets/ui/table_hud_d/%s.png" % HALL_ICONS[i])
+			icon.mouse_filter = Control.MOUSE_FILTER_PASS
+			art.add_child(icon)
+			var d: int = ICON_SIZE[i]
+			_place(icon, Rect2(ICON_X[i] - floori(d * 0.5), 34 - floori(d * 0.5), d, d))
+		var shade := _shade_rect(wizard, "HallVoice", Rect2(-24, -6, 828, 52), true)
+		shade.draw.connect(_draw_voice.bind(shade, label))
+		# A projected card rises into the resting caption. Keep the words
+		# above the controls until the last lifted card actually settles.
+		for shadow in scene.get_node("Cards").get_children():
+			if String(shadow.name).ends_with("CastShadow"):
+				var update := _place_voice.bind(label)
+				if not shadow.visibility_changed.is_connected(update):
+					shadow.visibility_changed.connect(update)
+	else:
+		panel.get_node("HallDecor").free()
+		wizard.get_node("HallVoice").free()
+		_style_plate(panel, TABLE_STATS)
+		_style_plate(wizard, TABLE_WIZARD)
+		wizard.get_node("Speaker").show()
+		wizard.get_node("SpeakerRule").show()
+		for i in METRIC_NAMES.size():
+			var name := panel.get_node("MetricName%d" % i) as Label
+			name.text = METRIC_NAMES[i]
+			name.show()
+			if i > 0:
+				panel.get_node("MetricRule%d" % i).show()
+			var value := panel.get_node("MetricValue%d" % i) as Label
+			value.show()
+			value.accessibility_name = ""
+			value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			value.remove_theme_color_override("font_outline_color")
+			value.remove_theme_constant_override("outline_size")
+			value.add_theme_color_override("font_color", GOLD)
+			value.tooltip_text = ""
+			value.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label.remove_theme_constant_override("outline_size")
+		label.remove_theme_color_override("font_outline_color")
+		if label.text == FIRST_QUOTE:
+			label.text = FIRST_HINT
+	refresh_table_stats(scene)
+	var tip := label.tooltip_text
+	fit_wizard_line(label)
+	if not tip.is_empty():
+		label.tooltip_text = tip
+		label.mouse_filter = Control.MOUSE_FILTER_PASS
+
+
+static func _hall_metrics(panel: Panel, values: Array, condition_text: String) -> void:
+	var art := panel.get_node("HallDecor")
+	var title := panel.get_node("MetricName0") as Label
+	title.text = "XIII" if values[0] == "БОСС" else "КАРТА"
+	title.show()
+	title.add_theme_font_size_override("font_size", 16)
+	_place(title, Rect2(60, 18, 76, 28))
+	for i in values.size():
+		var value := panel.get_node("MetricValue%d" % i) as Label
+		value.show()
+		value.text = values[i]
+		value.tooltip_text = "%s   %s" % [METRIC_NAMES[i].capitalize(), values[i]]
+		value.accessibility_name = value.tooltip_text
+		value.mouse_filter = Control.MOUSE_FILTER_PASS
+		var bounds := Rect2(150, 16, 110, 32)
+		if i > 0:
+			var icon := art.get_node("Icon%d" % i) as TextureRect
+			icon.tooltip_text = value.tooltip_text
+			var x: int = ICON_X[i - 1] + 22
+			bounds = Rect2(x, 18, RESOURCE_EDGES[i] - x - 3, 32)
+		var point := 24 if i == 0 else 22
+		_battle_text(value, point, Color("ffda90"), _font(true), HORIZONTAL_ALIGNMENT_LEFT)
+		_fit_single(value, bounds, point, 14)
+	art.get_node("Track").queue_redraw()
+	var conditions := panel.get_node("RunConditions") as Label
+	conditions.text = condition_text
+	conditions.visible = not condition_text.is_empty()
+	if conditions.visible:
+		_fit_copy(conditions, Rect2(850, 59, 416, 40), 15, 12, 2, COPY)
+		conditions.tooltip_text = condition_text
+		conditions.mouse_filter = Control.MOUSE_FILTER_PASS
+
+
+static func _diamond(item: Control, center: Vector2, radius: float, lit: bool) -> void:
+	var points := PackedVector2Array()
+	for direction in [Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT]:
+		points.append(center + direction * radius)
+	item.draw_colored_polygon(points, Color("ffce6b") if lit else Color("271b14"))
+	points.append(points[0])
+	item.draw_polyline(points, Color("fff1bd") if lit else Color("bd9057"), 1.0, true)
+
+
+static func _draw_track(item: Control, value: Label) -> void:
+	item.draw_set_transform(Vector2(43, 32), -0.18)
+	item.draw_rect(Rect2(-10, -13, 19, 26), Color("311813"))
+	item.draw_rect(Rect2(-10, -13, 19, 26), GOLD, false, 1.5, true)
+	item.draw_rect(Rect2(-7, -10, 13, 20), ENGRAVING, false, 1.0, true)
+	_diamond(item, Vector2.ZERO, 4, true)
+	item.draw_set_transform(Vector2.ZERO)
+	var current := 12 if value.text == "БОСС" else value.text.get_slice("/", 0).to_int()
+	item.draw_line(Vector2(38, 56), Vector2(203, 56), Color("936139"))
+	for i in 12:
+		_diamond(item, Vector2(38 + 15 * i, 56), 5.6 if i + 1 == current else 4.0, i < current)
+	for i in range(1, 4):
+		var x: int = RESOURCE_EDGES[i]
+		item.draw_line(Vector2(x, 25), Vector2(x, 43), Color("785632"))
+	_fade_rule(item, Vector2(1065, 56), 205)
+
+
+static func _fade_rule(item: Control, center: Vector2, half_width: float, gap := 0.0) -> void:
+	for side in [-1, 1]:
+		var start := center + Vector2(side * gap, 0)
+		for i in 32:
+			var tint := GOLD
+			tint.a = (1.0 - i / 32.0) * 0.88
+			var step := Vector2(side * half_width / 32.0, 0)
+			item.draw_line(start + step * i, start + step * (i + 1), tint)
+
+
+static func _draw_voice(item: Control, label: Label) -> void:
+	if label.autowrap_mode != TextServer.AUTOWRAP_OFF:
+		return
+	var font := label.get_theme_font("font")
+	var width := font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x
+	var gap := width * 0.5 + 14.0
+	if gap > 353:
+		return
+	var center := item.size * 0.5
+	_fade_rule(item, center, 55, gap)
+	for side in [-1, 1]:
+		_diamond(item, center + Vector2(side * gap, 0), 3.5, true)
+
+
+static func _place_voice(label: Label) -> void:
+	var scene := label.get_parent()
+	var wizard := scene.get_node_or_null("WizardLinePanel") as Panel
+	if wizard == null or not wizard.has_node("HallVoice"):
+		return
+	var raised := false
+	for shadow in scene.get_node("Cards").get_children():
+		if String(shadow.name).ends_with("CastShadow") and shadow.visible:
+			raised = true
+			break
+	wizard.position.y = 202 if raised else 286
+	label.position.y = wizard.position.y + 1
+	wizard.get_node("HallVoice").queue_redraw()
+
+
 static func apply_table(scene: Control, progress_override := "", condition_override := "") -> void:
 	var panel := scene.get_node("HudPanel") as Panel
 	var wizard := scene.get_node("WizardLinePanel") as Panel
@@ -68,11 +253,14 @@ static func refresh_table_stats(scene: Control, progress_override := "", conditi
 	source.text = "%s     ЗОЛОТО %s     ОТРЯД %s     РАЗВИТИЕ %s     РЕЛИКВИИ %s" % [progress, values[1], values[2], values[3], values[4]]
 	if not condition_text.is_empty():
 		source.text += "     %s" % condition_text
+	panel.tooltip_text = source.text
+	if panel.has_node("HallDecor"):
+		_hall_metrics(panel, values, condition_text)
+		return
 	# Extra live conditions occupy the existing top margin, not the Wizard's
 	# face. The empty-state geometry is exactly the approved concept.
 	var has_conditions := not condition_text.is_empty()
 	_place(panel, Rect2(312, 0, 656, 67) if has_conditions else TABLE_STATS)
-	panel.tooltip_text = source.text
 	panel.mouse_filter = Control.MOUSE_FILTER_PASS
 	for index in METRIC_NAMES.size():
 		var x := 24.0 + 121.6 * index
@@ -94,6 +282,13 @@ static func refresh_table_stats(scene: Control, progress_override := "", conditi
 
 
 static func fit_wizard_line(label: Label) -> void:
+	if label.get_parent().has_node("WizardLinePanel/HallVoice"):
+		if label.text == FIRST_HINT:
+			label.text = FIRST_QUOTE
+		_battle_text(label, 20, Color("fff0d6"), _font(false, true), HORIZONTAL_ALIGNMENT_CENTER)
+		_fit_copy(label, Rect2(254, 287, 772, 38), 20, 15, 2, Color("fff0d6"))
+		_place_voice(label)
+		return
 	var ivory := Color("f2e5ce")
 	_style_text(label, 17, ivory, _font(false, true), HORIZONTAL_ALIGNMENT_LEFT)
 	_fit_copy(label, WIZARD_COPY, 17, 13, 2, ivory)

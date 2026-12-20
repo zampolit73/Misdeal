@@ -36,6 +36,39 @@ func _check_counters(table: Node) -> void:
 		assert(caption.horizontal_alignment == HORIZONTAL_ALIGNMENT_LEFT and left + ink.x <= 91)
 
 
+func _check_hall(table: Node) -> void:
+	var voice := table.get_node("WizardLine") as Label
+	assert(voice.position.y > 284 and voice.get_rect().end.y < 329)
+	assert(table.get_node("HudPanel").get_theme_stylebox("panel") is StyleBoxEmpty)
+	for i in range(1, 5):
+		var icon := table.get_node("HudPanel/HallDecor/Icon%d" % i) as TextureRect
+		assert(icon.is_visible_in_tree() and icon.texture != null and not icon.tooltip_text.is_empty())
+		assert(icon.get_global_rect().position.x > 850)
+	assert(table.get_node("HudPanel/MetricValue0").get_global_rect().end.x < 300)
+
+
+func _check_hall_sizes(table: Node) -> void:
+	var window := get_window()
+	var original := window.size
+	window.size = Vector2i(960, 540)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_check_hall(table)
+	await _shot("Misdeal_Table_D_960")
+	var card := table.get_node("Cards/BonePatrolCard") as Button
+	var lift := card.get_node("TableCardLift")
+	lift.pose(1, Vector2(-1, -1))
+	await get_tree().create_timer(0.27).timeout
+	var voice := table.get_node("WizardLine") as Label
+	assert(voice.get_rect().end.y < table.get_node("FateSpreadButton").position.y)
+	await _shot("Misdeal_Table_D_Lift")
+	lift.reset()
+	window.size = original
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_check_hall(table)
+
+
 func _check() -> void:
 	await get_tree().create_timer(1.1).timeout
 	var menu := get_tree().current_scene
@@ -65,14 +98,18 @@ func _check() -> void:
 	assert(table.has_node("DealerHall") and table.can_open_table_modal())
 	var ids := RunState.current_offer_ids.duplicate()
 	_check_counters(table)
+	_check_hall(table)
 	await _shot("Misdeal_Table_3D")
+	await _check_hall_sizes(table)
 	await _key()
 	assert(not table.has_node("DealerHall") and table.get_node("Background").visible)
 	assert(not table.has_node("DeckCountMask/HallCaption"))
+	assert(not table.has_node("HudPanel/HallDecor") and table.get_node("HudPanel/MetricName4").visible)
 	await _shot("Misdeal_Table_2D")
 	await _key()
 	assert(table.has_node("DealerHall") and table.has_node("DeckCountMask/HallCaption"))
 	assert(ids == RunState.current_offer_ids and table.can_open_table_modal())
 	_check_counters(table)
+	_check_hall(table)
 	print("F5_TABLE_PASS")
 	get_tree().quit()

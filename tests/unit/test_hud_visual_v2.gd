@@ -299,3 +299,47 @@ func test_cinematic_header_fits_authored_encounter_titles_and_progress() -> void
 		HUD.fit_battle_progress(battle.deal_label)
 		_assert_single_line(battle.deal_label)
 		assert_false(battle.deal_label.get_rect().intersects(battle.title_label.get_rect()), progress)
+
+
+func test_hall_d_keeps_live_metrics_clear_of_hood_and_restores_painted_view() -> void:
+	var table := _table()
+	await get_tree().process_frame
+	var panel := table.get_node("HudPanel") as Panel
+	var wizard := table.get_node("WizardLinePanel") as Panel
+	var voice := table.get_node("WizardLine") as Label
+	var offers := RunState.current_offer_ids.duplicate()
+	table._set_wizard_line(HUD.FIRST_HINT)
+	for cycle in 2:
+		HUD.set_table_hall(table, true)
+		HUD.set_table_hall(table, true)
+		assert_eq(voice.text, HUD.FIRST_QUOTE)
+		assert_gt(voice.position.y, table.get_node("FateSpreadButton").get_rect().end.y)
+		assert_lt(voice.get_rect().end.y, 329.0)
+		assert_false(wizard.get_node("Speaker").visible)
+		assert_eq(panel.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+		for i in range(1, 5):
+			var icon := panel.get_node("HallDecor/Icon%d" % i) as TextureRect
+			var count := panel.get_node("MetricValue%d" % i) as Label
+			assert_not_null(icon.texture)
+			assert_eq(icon.tooltip_text, count.tooltip_text)
+			assert_true(icon.tooltip_text.contains(HUD.METRIC_NAMES[i].capitalize()))
+			assert_gt(icon.position.x, 850.0)
+			assert_lte(icon.get_rect().end.x, count.position.x)
+			assert_lt(count.get_rect().end.x, HUD.RESOURCE_EDGES[i] * 1.0)
+			assert_false(panel.get_node("MetricName%d" % i).visible)
+		RunState.gold = 135 + cycle
+		RunState.cards_resolved = 9
+		RunState.wizard_debt_active = true
+		HUD.refresh_table_stats(table)
+		assert_eq(panel.get_node("MetricValue0").text, "10/12")
+		assert_eq(panel.get_node("MetricValue1").text, str(RunState.gold))
+		assert_true(panel.get_node("RunConditions").visible)
+		assert_eq(panel.get_node("RunConditions").tooltip_text, RunState.get_run_condition_text())
+		assert_gt(panel.get_node("RunConditions").position.x, 800.0)
+		HUD.set_table_hall(table, false)
+		_plate(wizard, HUD.TABLE_WIZARD)
+		assert_eq(voice.text, HUD.FIRST_HINT)
+		assert_false(panel.has_node("HallDecor"))
+		assert_true(panel.get_node("MetricName4").visible)
+		assert_true(panel.get_node("MetricValue4").visible)
+		assert_eq(RunState.current_offer_ids, offers)
