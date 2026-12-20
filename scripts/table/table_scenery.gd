@@ -75,14 +75,15 @@ func _place_counter(key: String, caption: String, center: float) -> void:
 	plate.position = Vector2(mask.size.x * 0.5 - 76, -7)
 	plate.size = Vector2(152, 38)
 	plate.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	plate.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	plate.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	plate.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	plate.add_theme_font_override("font", COUNTER_TYPE.face(true))
 	plate.add_theme_font_size_override("font_size", 17)
 	plate.add_theme_color_override("font_color", Color("e5c5a0"))
 	var border := COUNTER_MENU.plate_style(COUNTER_MENU.SECONDARY)
 	border.set_content_margin_all(0)
-	border.content_margin_left = 12
+	var caption_width := COUNTER_TYPE.face(true).get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
+	border.content_margin_left = roundf(54.0 - caption_width * 0.5)
 	border.content_margin_right = 56
 	plate.add_theme_stylebox_override("normal", border)
 	mask.add_child(plate)

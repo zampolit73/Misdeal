@@ -31,6 +31,9 @@ func _check_counters(table: Node) -> void:
 		assert(caption.get_global_rect().has_point(center))
 		assert(absf(center.y - caption.get_global_rect().get_center().y) < 1)
 		assert(count.get_theme_font_size("font_size") >= 18)
+		var ink := caption.get_theme_font("font").get_string_size(caption.text, HORIZONTAL_ALIGNMENT_LEFT, -1, caption.get_theme_font_size("font_size"))
+		var left := caption.get_theme_stylebox("normal").get_margin(SIDE_LEFT)
+		assert(caption.horizontal_alignment == HORIZONTAL_ALIGNMENT_LEFT and left + ink.x <= 91)
 
 
 func _check() -> void:

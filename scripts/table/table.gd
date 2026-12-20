@@ -202,9 +202,9 @@ func _apply_ui_kit() -> void:
 	hold_a_button.position = Vector2(388, 247)
 	hold_b_button.position = Vector2(776, 247)
 	if OS.get_environment("MISDEAL_CARDS51") != "0":
-		# Preserve the eight-pixel gutters around Fate and align the outer edges.
-		hold_a_button.size.x = 90
-		hold_b_button.size.x = 90
+		# Keep the inside gutters fixed. Give both short captions room at the cut corners.
+		hold_a_button.size.x = 106
+		hold_b_button.size.x = 106
 		hold_a_button.position.x = 504 - hold_a_button.size.x
 	CARD_DS3_SKIN.apply_table_backs(self)
 
