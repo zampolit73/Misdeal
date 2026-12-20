@@ -7,7 +7,7 @@ var counter := 0
 var relics := int(OS.get_environment("RELICS"))
 var level := 0
 var boss_data := preload("res://resources/units/gart.tres")
-var variants := [[340,22],[390,24],[430,25],[475,26]]
+var variants := [[390,24],[390,24],[390,24],[365,23]]
 var random_state := 0
 
 func _finish(source: Node, _roles: Array, index: int) -> void:
@@ -32,6 +32,8 @@ func fight(n: int) -> bool:
 	var b:Control=host.battle
 	for j in 12:await process_frame
 	await snap("plan"+str(n))
+	if n==13 and level==1:b.formation_order_button.pressed.emit()
+	if n==13 and level==2:b.hunt_order_button.pressed.emit()
 	b.combat_plan_controller.start_planned_battle()
 	var second:=false
 	var start_hp:=0.0
@@ -108,7 +110,7 @@ func road() -> String:
 		if card.has("fight"):
 			if n==13:
 				var snapshot:=FileAccess.get_file_as_bytes(path)
-				for k in variants.size():
+				for k in (variants.size() if tag in ["wizard","full","duo","risk"] else 1):
 					level=k
 					boss_data.max_hp=variants[k][0]
 					boss_data.damage=variants[k][1]

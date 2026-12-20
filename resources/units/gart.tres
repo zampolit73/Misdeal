@@ -6,8 +6,8 @@
 script = ExtResource("1")
 unit_name = "Гарт"
 visual_role = "gart"
-max_hp = 340.0
-damage = 22.0
+max_hp = 390.0
+damage = 24.0
 attack_interval = 1.0
 attack_range = 60.0
 splash_radius = 72.0
