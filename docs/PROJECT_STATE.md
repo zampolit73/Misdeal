@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.83 · 2026-12-20** [Dealer hood](qa/TABLE_3D_PROTOTYPE.md) now has a continuous tapered crown and a near-centred brow. The V0.82 solver remains live. F5, Windows pack, preview and 612 GUT tests passed.
+
 **Table 3D V0.82 · 2026-12-20** The [dealer](qa/TABLE_3D_PROTOTYPE.md) on main now transfers weight through both shoulders, braces wrists with a two-link arm solve and carries a simulated mantle with split hood contacts. F5, isolated campaign, native preview and Windows dealer PCK passed.
 
 **Act I difficulty · 2026-12-20** [Campaign recheck](qa/act1_difficulty_285/README.md). 19/36 clears, Warden 19/31. Review two-scar trios and plan changes on paid retries. No gameplay changes.

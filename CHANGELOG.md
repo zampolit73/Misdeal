@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.83 · 2026-12-20** Shaped the dealer hood into a single raised crown, centred the brow opening and softened its returns around the cheeks. Kept the Act I difficulty reports out of translation imports.
+
 **Table 3D V0.82 · 2026-12-20** The seated dealer leans into each choice, keeps his supporting hand planted and draws the layered cape over moving shoulders. Front and rear hood pleats compress and release independently. Added a four-rate motion regression and updated the Windows test pack.
 
 **Act I difficulty · 2026-12-20** [Campaign recheck](docs/qa/act1_difficulty_285/README.md). 19/36 clears, Warden 19/31. Review two-scar trios and plan changes on paid retries. No gameplay changes.
