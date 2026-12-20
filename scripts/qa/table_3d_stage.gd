@@ -1,0 +1,536 @@
+extends "res://scripts/qa/table_3d_hall.gd"
+## The real Table owns every card, modal, button, sound and state change.
+## Only the scenery is supplied here. No input or secondary offer loop.
+func _build_cards() -> void:
+	pass
+
+func _build_overlay() -> void:
+	pass
+
+func _unhandled_input(_event: InputEvent) -> void:
+	pass
+
+func _pick_card(_screen: Vector2) -> int:
+	return -1
+
+# Supersample the 3D layer only. UI and card hit targets stay in canvas pixels.
+var previous_scale := 1.0
+const MemoryGlass := preload("res://scripts/qa/table_3d_memory.gd")
+var memory_glass: MemoryGlass
+const Room := preload("res://scripts/qa/table_3d_scriptorium.gd")
+const Vigil := preload("res://scripts/qa/table_3d_vigil.gd")
+var hall := Room.new()
+var watch := Vigil.new()
+var night_clock := 0.0
+var preview_phase := -1
+var _window_key := OmniLight3D.new()
+var _cuff_rims: Array[OmniLight3D] = []
+var _alarm := OmniLight3D.new()
+const SEAT := 0.86
+const Joinery := preload("res://scripts/qa/table_3d_joinery.gd")
+var fittings_3d := Joinery.new()
+var _deck_value: Label
+var _discard_value: Label
+var _hide_material: ShaderMaterial
+
+func _exit_tree() -> void:
+	get_viewport().scaling_3d_scale = previous_scale
+
+func _ready() -> void:
+	previous_scale = get_viewport().scaling_3d_scale
+	if DisplayServer.get_name() != "headless":
+		get_viewport().scaling_3d_scale = maxf(previous_scale,1.5)
+	preview_art = "both"
+	preview_body = true
+	preview_head = true
+	preview_fabric = true
+	var memory := get_parent().get_node_or_null("MemoryTable/MemoryWindow") as Button
+	if memory != null:
+		memory_glass = MemoryGlass.new()
+	super._ready()
+	if memory_glass != null:
+		memory_glass.mount(get_parent(),hall.hits)
+		add_child(memory_glass)
+		# Set the seated eye line before the first input event.
+		camera.position.y -= SEAT
+		camera.look_at(Vector3(0,2.31-SEAT,-0.55))
+		memory_glass.follow(camera,0.0)
+	_update_castle()
+	set_process_unhandled_input(false)
+	if body_study != null:
+		wizard.scale.x *= 1.065
+		# Keep the left hand farther back, as in D416. Preserve the contact plane.
+		for i: int in range(2):
+			var rig := body_study.rig
+			var elbow: int = body_study.elbows[i]
+			var wrist: int = body_study.wrists[i]
+			rig.set_bone_pose_position(elbow,rig.get_bone_rest(elbow).origin+Vector3(0,-0.074,-0.10 if i == 0 else 0.025))
+			rig.set_bone_pose_position(wrist,rig.get_bone_rest(wrist).origin+Vector3(0,-0.169,-0.14 if i == 0 else 0.035))
+		body_study.rig.force_update_all_bone_transforms()
+		_update_contact()
+		body_study.rig.set_bone_pose_scale(body_study.head, Vector3(0.96,1.035,1.11))
+	_add_bay_light(Vector3(-1.42,3.32,-1.19),Color("ffdbad"),1.00,3.5)
+	_window_key.position = Vector3(1.75,3.85,-3.54)
+	_window_key.omni_range = 3.1
+	add_child(_window_key)
+	_add_bay_light(Vector3(0.54,3.93,-1.09),Color("9ac6f4"),0.43,2.60)
+	if body_study != null:
+		_hand_lighting()
+	add_child(reflection)
+	reflection.light_color = Color("ffaf5c")
+	reflection.omni_range = 3.4
+	reflection.light_energy = 0.0
+	var table := get_parent()
+	var index := 0
+	for button: Button in table.offer_buttons:
+		button.mouse_entered.connect(_look.bind(index))
+		button.focus_entered.connect(_look.bind(index))
+		button.mouse_exited.connect(_look.bind(-1))
+		button.focus_exited.connect(_look.bind(-1))
+		button.pressed.connect(_react.bind(button,index))
+		index += 1
+
+var dealer_keys: Array[OmniLight3D] = []
+
+func _hand_lighting() -> void:
+	const HAND_LAYER := 1 << 13
+	for part in body_study.rig.get_children():
+		if part is MeshInstance3D and (String(part.name).begins_with("Hand") or String(part.name).begins_with("Signets")):
+			part.layers |= HAND_LAYER
+	for side: float in [-1.0,1.0]:
+		var bounce := OmniLight3D.new()
+		bounce.light_cull_mask = HAND_LAYER
+		bounce.light_color = Color("ffd5a7") if side < 0.0 else Color("b7d1fc")
+		bounce.position = Vector3(side*3.74,2.14,-1.41)
+		bounce.omni_range = 2.36
+		bounce.light_energy = 1.72
+		add_child(bounce)
+		dealer_keys.append(bounce)
+		# Soft rim along the sleeve behind each wrist, outside card layers.
+		var graze := OmniLight3D.new()
+		graze.light_cull_mask = HAND_LAYER | (1 << 12)
+		graze.position = Vector3(3.13*side,2.77,-2.14)
+		graze.light_color = Color("ffaf61") if side < 0.0 else Color("94beed")
+		graze.light_energy = 1.18
+		graze.omni_range = 2.45
+		add_child(graze)
+		_cuff_rims.append(graze)
+
+func _look(index: int) -> void:
+	if selected == -1:
+		inspected = index
+
+func _react(button: Button, index: int) -> void:
+	# Table's signal was connected first. A rejected or unsaved choice
+	# must not trigger a dismissal.
+	if RunState.active_card_id == button.get_meta("card_id","") and get_parent().selection_locked:
+		selected = index
+		gesture_age = 0.0
+
+
+func _build_room() -> void:
+	bronze = _surface(Color("8d5634"),0.64,0.49,1)
+	hall.build()
+	add_child(hall)
+	watch.build()
+	add_child(watch)
+	_alarm.position = Vector3(0,3.56,-3.72)
+	_alarm.light_color = Color("ff5423")
+	_alarm.omni_range = 6.2
+	_alarm.light_energy = 0.0
+	add_child(_alarm)
+	print("TABLE_3D_HALL_PASS")
+
+func _update_castle() -> void:
+	var phase := Vigil.phase_for(RunState.cards_resolved,RunState.is_boss_due())
+	if preview_phase >= 0:
+		phase = preview_phase
+	var hover := memory_glass.emphasis if memory_glass != null else Vector3.ZERO
+	var found := memory_glass.glass_color() if memory_glass != null else Color.TRANSPARENT
+	hall.light(night_clock,phase,hover,found,preview_phase>=0)
+	watch.advance(night_clock,phase,RunState.has_castle_fact(RunState.CASTLE_FACT_MARCH),
+		RunState.has_castle_fact(RunState.CASTLE_FACT_SILENCED))
+	if _hide_material != null:
+		_hide_material.set_shader_parameter("red_sky",smoothstep(1.35,4.0,phase))
+		_hide_material.set_shader_parameter("breath",0.94+0.062*sin(night_clock*5.83)+0.052*cos(night_clock*9.37))
+	# The chapel side loses its blue rim first. Retain the warm reading
+	# key on the eyes, and use the existing lights to avoid extra passes.
+	var heat := smoothstep(1.35,4.0,phase)
+	var pulse := 0.94+0.09*sin(night_clock*4.26)+0.04*cos(night_clock*7.11)
+	fittings_3d.light(heat,pulse)
+	_alarm.light_energy = [0.0,0.0,0.37,1.24,2.64][phase]*pulse
+	_window_key.light_color = Color("83b6ff").lerp(Color("ff7035"),heat)
+	_window_key.light_energy = lerpf(2.82,3.68*pulse,heat)
+	for i: int in range(_cuff_rims.size()):
+		var west := i == 0
+		var cold := Color("ffb774") if west else Color("8ec3ff")
+		_cuff_rims[i].light_color = cold.lerp(Color("ff6830"),heat)
+		_cuff_rims[i].light_energy = lerpf(1.4,2.48*pulse,heat)
+		dealer_keys[i].light_color = (Color("ffd5a7") if west else Color("bddbff")).lerp(Color("ff9861"),heat*0.83)
+
+var reflection := OmniLight3D.new()
+var lean := 0.0
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	night_clock += delta
+	_sync_counts()
+	var focus := selected if selected >= 0 else inspected
+	var target := 0.0 if focus < 0 else (-1.0 if focus == 0 else 1.0)
+	lean = lerpf(lean,target,1.0-exp(-5.2*delta))
+	# Reproject the shelf and chapel controls after the final camera pose.
+	camera.position.x += lean*0.24
+	camera.position.y -= SEAT
+	camera.look_at(Vector3(0,2.31-SEAT,-0.55))
+	if memory_glass != null:
+		memory_glass.follow(camera,delta)
+	_update_castle()
+	reflection.position = Vector3(lean*1.57,2.05,0.52)
+	reflection.light_energy = absf(lean)*0.66
+	for i: int in range(dealer_keys.size()):
+		var phase := clock*5.7 + i*2.82
+		dealer_keys[i].light_energy = 1.72+0.105*sin(phase)+0.059*sin(phase*2.43)
+		dealer_keys[i].position.y = 2.14+0.027*sin(phase*1.41)
+
+func _book(pos: Vector3, _angle: float) -> void:
+	# Live hands rest on the leather itself. Keep the orbit study's book supports separate.
+	var shader := Shader.new()
+	shader.code = """
+shader_type spatial;
+render_mode unshaded, blend_mix, depth_draw_never, cull_disabled;
+uniform vec3 palm;
+uniform vec3 cast_offset;
+uniform vec3 thumb;
+uniform vec3 tip0;
+uniform vec3 tip1;
+uniform vec3 tip2;
+uniform vec3 tip3;
+uniform vec4 roots01;
+uniform vec4 roots23;
+varying vec3 world;
+void vertex(){world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;}
+float contact(vec3 tip){
+	vec2 p=(world.xz-tip.xy)/vec2(0.125,0.197);
+	return (1.0-smoothstep(0.06,1.0,dot(p,p)))*tip.z;
+}
+// Tapered penumbra between each animated knuckle and its pad.
+float cast_digit(vec2 base,vec3 tip){
+	vec2 axis=tip.xy-base;
+	float lift=cast_offset.z;
+	vec2 rel=world.xz-base-cast_offset.xy*(0.46+lift*0.38);
+	float u=clamp(dot(rel,axis)/max(dot(axis,axis),0.00001),0.0,1.0);
+	float width=mix(0.119,0.069,u)+0.15*lift;
+	float gap=length(rel-u*axis);
+	return (1.0-smoothstep(width*0.27,width*1.48,gap))*mix(0.52,0.13,lift/0.61)*(0.64+0.36*tip.z);
+}
+void fragment(){
+	vec2 v=(world.xz-palm.xy)/vec2(0.56,0.61);
+	ALBEDO=vec3(0.004,0.001,0.002);
+	float fingers=max(contact(thumb),max(max(contact(tip0),contact(tip1)),max(contact(tip2),contact(tip3))));
+	float shadow=(1.0-smoothstep(0.04,1.0,dot(v,v)))*0.71*palm.z;
+	// The elevated hand loses its contact shadow but still blocks
+	// the light from the nearest lantern. Spread the penumbra with lift.
+	vec2 displaced=(world.xz-palm.xy-cast_offset.xy)/(vec2(0.58,0.65)+cast_offset.z*0.18);
+	float penumbra=(1.0-smoothstep(0.02,1.0,dot(displaced,displaced)))*(0.36-0.21*cast_offset.z);
+	float digit_shade=max(max(cast_digit(roots01.xy,tip0),cast_digit(roots01.zw,tip1)),
+		max(cast_digit(roots23.xy,tip2),cast_digit(roots23.zw,tip3)));
+	penumbra=max(penumbra,digit_shade);
+	float density=shadow+(1.0-shadow)*fingers*0.91;
+	ALPHA=density+(1.0-density)*penumbra;
+}
+"""
+	var shadow := ShaderMaterial.new()
+	shadow.shader = shader
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(1.9,1.65)
+	var patch := _mesh(self,plane,Vector3(pos.x,1.103,pos.z),shadow)
+	patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	book_surfaces.append([shadow])
+
+func _update_contact() -> void:
+	if body_study == null:
+		return
+	var rig := body_study.rig
+	for i: int in range(book_surfaces.size()):
+		var wrist := rig.get_bone_global_pose(body_study.wrists[i])
+		# Measure lift on the wrist centerline. A lateral offset must not turn
+		# wrist roll into a false contact at the peak of the sweep.
+		var center := rig.to_global(wrist*Vector3(0,-0.105,0.365))
+		var palm_x := center.x + (-0.102 if i == 0 else 0.102)
+		var amount := 1.0-smoothstep(1.17,1.39,center.y)
+		for material: ShaderMaterial in book_surfaces[i]:
+			material.set_shader_parameter("palm",Vector3(palm_x,center.z,amount))
+			var lift := clampf(center.y-1.10,0.0,0.61)
+			var lantern := Vector2(signf(center.x)*5.72,-5.82)
+			var offset := (Vector2(center.x,center.z)-lantern).normalized()*(0.094+0.61*lift)
+			material.set_shader_parameter("cast_offset",Vector3(offset.x,offset.y,lift))
+			var thumb := rig.to_global(wrist*Vector3(-0.29 if i == 1 else 0.29,-0.137,0.454))
+			material.set_shader_parameter("thumb",Vector3(thumb.x,thumb.z,1.0-smoothstep(1.105,1.22,thumb.y)))
+			var first := Vector3.ZERO
+			for index: int in range(4):
+				var digit := rig.get_bone_global_pose(body_study.digits[4*i+index])
+				var knuckle := rig.to_global(digit.origin)
+				if index%2 == 0:
+					first = knuckle
+				else:
+					material.set_shader_parameter("roots01" if index==1 else "roots23",Vector4(first.x,first.z,knuckle.x,knuckle.z))
+				var side := -1.0 if i == 0 else 1.0
+				var reach: float = [0.419,0.454,0.409,0.328][index]
+				# Mirror the rest spread and hand_form scale in dealer_anatomy.py.
+				var bend: float = [-0.014,-0.002,0.010,0.032][index]
+				var asymmetry: float = [0.003,0.002,0.003,0.006][index]
+				var lateral := side*((index-1.5)*0.0287+1.148*(bend+side*asymmetry))
+				var tip := rig.to_global(digit*Vector3(lateral,-0.141,reach*1.025))
+				var darkness := 1.0-smoothstep(1.105,1.22,tip.y)
+				material.set_shader_parameter("tip"+str(index),Vector3(tip.x,tip.z,darkness))
+
+func _build_props() -> void:
+	# Bounced light from the two flanking lanterns.
+	for side: float in [-1.0,1.0]:
+		_add_bay_light(Vector3(side*2.7,2.9,-2.35),Color("ff9955"),0.54,3.1)
+
+	# Keep the two dealer contact materials in wrist order. The live scene
+	# owns its piles directly so no discovery by coordinates is required.
+	for side: float in [-1.0,1.0]:
+		_book(Vector3(side*2.65,1.09,-1.15),0.0)
+		var back := fittings_3d.pile(self,side)
+		_quad(back,BACK_ART,Vector2(1.03,1.57),Vector3.ZERO)
+	_deck_value = get_parent().get_node("DeckCount") as Label
+	_discard_value = get_parent().get_node("DiscardCount") as Label
+	_sync_counts()
+
+func _sync_counts() -> void:
+	var previous := fittings_3d.shown
+	fittings_3d.display(_deck_value.text.to_int(),_discard_value.text.to_int())
+	if previous!=fittings_3d.shown and _hide_material!=null:
+		_hide_material.set_shader_parameter("pile_height",fittings_3d.heights)
+
+func _quad(parent: Node3D, texture: Texture2D, size: Vector2, pos: Vector3) -> void:
+	super._quad(parent,texture,size,pos)
+	if texture != BACK_ART:
+		return
+	var face := parent.get_child(-1) as MeshInstance3D
+	var stamp := Shader.new()
+	stamp.code = """
+shader_type spatial;
+uniform sampler2D print_map : source_color, filter_linear_mipmap, repeat_disable;
+float grain(vec2 p) {
+	vec3 q=fract(vec3(p.xyx)*vec3(0.1031,0.1030,0.0973));
+	q+=dot(q,q.yzx+33.33);
+	return fract((q.x+q.y)*q.z);
+}
+float stroke(float d,float width) {
+	float aa=max(fwidth(d)*0.65,0.001);
+	return 1.0-smoothstep(width-aa,width+aa,abs(d));
+}
+void fragment(){
+	vec2 p=(UV-0.5)*vec2(1.03,1.57);
+	vec3 ink=texture(print_map,UV).rgb;
+	vec2 cut=abs(p)-vec2(0.476,0.746);
+	if (length(max(cut,vec2(0.0)))>0.039) discard;
+	float printMask=smoothstep(0.145,0.57,ink.r);
+	float radius=length(p);
+	float angle=atan(p.y,p.x+0.00001);
+	float band=stroke(radius-0.304,0.004)+stroke(radius-0.345,0.005);
+	float rays=stroke(radius-0.324,0.010)*smoothstep(0.25,0.85,cos(angle*32.0));
+	vec2 corner=abs(p)-vec2(0.426,0.694);
+	float clasp=stroke(length(corner)-0.12,0.009)*step(max(corner.x,corner.y),0.0);
+	float gild=clamp(printMask+0.68*band+0.54*rays+clasp,0.0,1.0);
+	float pores=grain(floor(UV*vec2(74.,114.)));
+	float stain=sin(p.x*21.+cos(p.y*15.))*sin(p.y*32.-p.x*13.);
+	float fray=smoothstep(0.43,0.52,max(abs(p.x),abs(p.y)-0.27));
+	vec3 leather_finish=vec3(0.147,0.093,0.068)*(0.67+0.46*pores+0.15*stain);
+	leather_finish+=vec3(0.16,0.084,0.026)*pores*fray;
+	float border=max(abs(p.x)-0.433,abs(p.y)-0.701);
+	float rules=stroke(border,0.006)+stroke(border-0.031,0.004);
+	gild=max(gild,0.76*rules);
+	float relief=gild*0.17+0.097*fray*pores;
+	NORMAL=normalize(NORMAL+vec3(-dFdx(relief),dFdy(relief),0.0));
+	vec3 foil=vec3(0.96,0.612,0.24)*(0.74+0.26*pores);
+	ALBEDO=mix(leather_finish,foil,gild);
+	ROUGHNESS=mix(0.88,0.49,gild);
+	METALLIC=gild*0.42;
+	SPECULAR=0.045;
+	EMISSION=leather_finish*0.76+foil*gild*(0.48+0.21*pores);
+}
+"""
+	var finish := ShaderMaterial.new()
+	finish.shader = stamp
+	finish.set_shader_parameter("print_map",texture)
+	face.material_override = finish
+	for inset: float in [0.042,0.081]:
+		var foil := gold if inset < 0.05 else bronze
+		for side: float in [-1.0,1.0]:
+			_box(parent,Vector3(0.009,size.y-2*inset,0.004),Vector3(side*(size.x/2-inset),0,0.004),foil)
+			_box(parent,Vector3(size.x-2*inset,0.009,0.004),Vector3(0,side*(size.y/2-inset),0.004),foil)
+
+func _build_table() -> void:
+	# The live table has its own turned rim. Retain the approved painted disk,
+	# physical contact height and legacy drape silhouette.
+	if not _mount_art_tabletop():
+		super._build_table()
+		return
+	var oak := fittings_3d.edge_material(false)
+	_cylinder(self,4.082,4.082,0.354,Vector3(0,0.899,0),oak,144)
+	fittings_3d.rim(self)
+	var first := get_child_count()
+	_drape()
+	for i: int in range(first,get_child_count()):
+		var cloth := get_child(i) as Node3D
+		cloth.scale *= Vector3(1.067,1.0,1.067)
+	for x: float in [-2.725,2.725]:
+		for z: float in [-1.744,1.744]:
+			_cylinder(self,0.272,0.36,0.8,Vector3(x,0.4,z),oak,16)
+	var top := get_node_or_null("ApprovedArtTabletop") as MeshInstance3D
+	if top != null:
+		top.scale = Vector3(1.09,1.0,1.09)
+		var mat := top.material_override as StandardMaterial3D
+		var leather_finish := ShaderMaterial.new()
+		leather_finish.shader = Shader.new()
+		leather_finish.shader.code = """
+shader_type spatial;
+render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
+uniform sampler2D artwork : source_color, filter_linear_mipmap, repeat_disable;
+uniform vec4 tray;
+uniform float corner;
+uniform vec2 turn;
+uniform vec2 pile_height;
+uniform float red_sky;
+uniform float breath = 1.0;
+varying vec3 position_ws;
+void vertex(){position_ws=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;}
+float hash21(vec2 v){
+	vec3 q=fract(v.xyx*vec3(0.1031,0.1030,0.0973));
+	q+=dot(q,q.yzx+33.33);
+	return fract((q.x+q.y)*q.z);
+}
+float grain(vec2 v){
+	vec2 q=floor(v);
+	vec2 f=fract(v);
+	f=f*f*(3.0-2.0*f);
+	return mix(mix(hash21(q),hash21(q+vec2(1,0)),f.x),
+		mix(hash21(q+vec2(0,1)),hash21(q+vec2(1)),f.x),f.y);
+}
+float groove(float d,float width,float aa){
+	return 1.0-smoothstep(width-aa,width+aa,abs(d));
+}
+float tray_distance(vec2 p){
+	// Mirror the two actual tray yaw angles in table space.
+	vec2 d=vec2(abs(p.x),p.y)-tray.xy;
+	vec2 local=vec2(dot(d,turn),dot(d,vec2(-turn.y,turn.x)));
+	vec2 q=abs(local)-tray.zw+corner;
+	return length(max(q,vec2(0.0)))+min(max(q.x,q.y),0.0)-corner;
+}
+void fragment(){
+	vec2 p=position_ws.xz;
+	float radius=length(p)*1.078;
+	float aa=max(0.004,fwidth(radius)*0.59);
+	float pores=grain(p*vec2(69.0,108.0));
+	float wear=grain(p*vec2(18.0,29.0));
+	float stain=grain(p*3.6);
+	float pixel_length=max(fwidth(p.x),fwidth(p.y));
+	pores=mix(pores,0.5,smoothstep(0.008,0.025,pixel_length));
+	float cloud=grain(p*1.53+vec2(0.56*wear,0.44*stain));
+	float pebble=grain(p*vec2(42.0,49.0)+1.74*wear+0.64*stain);
+	float split=1.0-smoothstep(0.019,0.093,abs(pebble-0.48));
+	float tooth=1.0-smoothstep(0.006,0.021,pixel_length);
+	// Broad dye variation and finer raised grain live at different scales.
+	vec2 sweep=vec2(0.83*p.x+0.51*p.y,0.83*p.y-0.51*p.x);
+	float fold=grain(sweep*vec2(3.7,15.0)+1.72*cloud+0.36*wear);
+	float pores_edge=smoothstep(0.39,0.74,fold)*tooth;
+	float patina=0.66+0.13*pores+0.18*wear+0.135*stain+0.24*cloud+0.093*fold;
+	patina*=1.0-0.18*split*tooth;
+	// Keep the D416 crescents, lettering and scuffs. End the painting
+	// inside the binding to exclude the old deck holders at its edges.
+	vec3 print_color=texture(artwork,UV).rgb;
+	float lip=smoothstep(3.91,4.13,radius);
+	// Keep the original red seal. Suppress the baked, low-resolution mottling
+	// between its strokes. The leather finish is continuous in world space.
+	float seal=smoothstep(0.17,0.48,print_color.r-0.65*print_color.g);
+	vec3 leather=mix(vec3(0.096,0.032,0.024),vec3(0.199,0.078,0.043),0.61*cloud+0.39*stain);
+	vec3 hide=mix(mix(leather,print_color*vec3(0.99,0.96,0.98),0.24+0.76*seal),vec3(0.147,0.055,0.030),lip);
+	float cut=groove(radius-3.89,0.021,aa)+groove(radius-4.14,0.019,aa);
+	hide*=1.0-0.58*cut;
+	float pressure=smoothstep(0.48,0.92,wear)*smoothstep(0.31,0.72,stain);
+	hide=hide*patina+vec3(0.029,0.017,0.016)+vec3(0.088,0.056,0.033)*pressure;
+	// A saddle stitch between two narrow foil rules. Fade under the
+	// nearest tray corners so the stitch does not cut across the cards.
+	float angle=atan(p.y,p.x+0.00001);
+	float arc=angle*36.0;
+	float step_mark=sin(arc*3.0);
+	float stitch=groove(radius-4.296,0.017,aa);
+	float puncture=1.0-smoothstep(0.09,0.36+aa*11.0,abs(step_mark));
+	hide*=1.0-stitch*(0.29+0.59*puncture);
+	float line=groove(radius-4.221,0.009,aa)+0.66*groove(radius-4.363,0.013,aa);
+	float diamond=groove(abs(radius-4.294)+0.11*abs(sin(arc))-0.042,0.008,aa);
+	float foil=clamp(line+0.61*diamond,0.0,1.0)*(0.46+0.38*wear+0.16*pores);
+	// Compass graduations in a recessed border. Four large points
+	// alternate with smaller cuts. Fade ticks before they alias.
+	float tick=abs(sin(angle*96.0));
+	float broad=pow(abs(cos(angle*12.0)),12.0);
+	float notch=groove(radius-4.064,0.028+0.035*broad,aa);
+	float minute=1.0-smoothstep(0.09,0.19+aa*14.0,tick);
+	float rule=groove(radius-3.969,0.008,aa)+groove(radius-4.155,0.007,aa);
+	float scale=clamp(minute*notch+rule*0.58,0.0,1.0);
+	float wheel=groove(radius-4.059,0.109,aa);
+	hide*=1.0-0.29*wheel;
+	float leaf_loss=smoothstep(0.12,0.75,0.61*wear+0.39*pores);
+	foil=clamp(foil+scale*(0.51+0.37*leaf_loss),0.0,1.0);
+	vec3 inlay=mix(vec3(0.412,0.163,0.054),vec3(0.76,0.459,0.169),leaf_loss);
+	vec3 eye=normalize(CAMERA_POSITION_WORLD-position_ws);
+	vec3 halfway=normalize(normalize(vec3(sign(p.x)*2.80,3.39,-2.57)-position_ws)+eye);
+	float gleam=pow(max(0.0,halfway.y),41.0);
+	vec2 light_delta=vec2(abs(p.x)-2.84,p.y+1.92)*vec2(1.35,0.78);
+	float pool=exp(-dot(light_delta,light_delta));
+	float shine=(0.066*gleam+0.23*pool+0.12*pool*pool)*(0.42+0.32*wear+0.26*pores);
+	float seat=tray_distance(p);
+	// Offset the occluder away from the nearest window. The empty well
+	// only casts the thin base shadow. A tall stack has a softer edge.
+	float lift=p.x<0.0?pile_height.x:pile_height.y;
+	vec2 direction=vec2(-sign(p.x)*0.44,1.0);
+	float cast_gap=tray_distance(p-direction*lift*0.84);
+	float penumbra=0.017+0.55*lift;
+	float cast_mask=1.0-smoothstep(-0.044,penumbra,cast_gap);
+	float occlusion=0.32+0.46*smoothstep(-0.014,0.052,seat)+0.22*smoothstep(0.0,0.19,seat);
+	occlusion*=1.0-(0.27+0.16*red_sky)*cast_mask;
+	// Broad pools from the lancets and a narrower broken reflection from
+	// the candles on the return. Only the burnished ridges pick up the sky.
+	vec2 streak=vec2(abs(p.x)-3.36+p.y*0.35,p.y+0.90);
+	vec2 taper=vec2(abs(p.x)-3.25-p.y*0.04,p.y-0.23);
+	float rake=exp(-streak.x*streak.x*3.57-streak.y*streak.y*0.42);
+	float wax=exp(-taper.x*taper.x*4.79-taper.y*taper.y*0.35);
+	vec3 sky=mix(vec3(0.074,0.105,0.162),vec3(0.31,0.056,0.019),red_sky);
+	float sky_glint=0.41*exp(-0.97*pow(abs(abs(p.x)-2.34+0.23*(p.y+1.24)),2.0)-1.46*pow(abs(p.y+1.69),2.0));
+	vec3 reflected=(sky*(1.34*rake+sky_glint)+vec3(0.155,0.067,0.023)*wax*breath)*(0.28+0.44*pores+0.41*wear+0.39*foil);
+	float height=0.16*wear+0.063*pores+0.12*stain-0.08*line-0.057*seal;
+	height+=0.112*(pebble-split)*tooth-0.078*scale-0.057*wheel;
+	height+=0.082*fold-0.103*stitch-0.071*puncture*stitch-0.085*cut;
+	float nap=clamp((dFdx(height)*sign(p.x)-dFdy(height))*1.33,-0.16,0.19);
+	hide*=1.0+nap+0.058*pores_edge;
+	// A broken, burnished halo outside the stamped ring.
+	float press=groove(radius-3.817,0.048,aa)*smoothstep(0.18,0.81,fold);
+	hide+=vec3(0.068,0.032,0.013)*press;
+	float grazing=clamp(0.63+0.32*cloud+0.18*stain,0.0,1.0);
+	hide*=vec3(1.04,0.949,0.923)*grazing;
+	hide+=vec3(0.092,0.039,0.013)*seal*patina;
+	reflected*=0.76+0.28*pebble+0.21*pores_edge;
+	float fresnel=pow(1.0-clamp(eye.y,0.0,1.0),2.0);
+	reflected+=sky*fresnel*(0.07+0.22*pressure+0.24*pores_edge);
+	NORMAL=normalize(NORMAL+vec3(-dFdx(height),dFdy(height),0.0)*0.49);
+	ALBEDO=mix(hide*0.58,inlay*0.61,foil)*occlusion;
+	EMISSION=(mix(hide*0.78,inlay*0.73,foil)+vec3(1.0,0.55,0.23)*shine*breath+reflected)*occlusion;
+	ROUGHNESS=mix(0.83-0.13*wear-0.08*cloud-0.12*pressure-0.16*press,0.42,foil);
+	METALLIC=foil*0.40;
+	SPECULAR=0.039+0.035*wear;
+}
+"""
+		var patch := mat.albedo_texture.get_image()
+		patch.generate_mipmaps()
+		leather_finish.set_shader_parameter("artwork",ImageTexture.create_from_image(patch))
+		var half_size := Joinery.TRAY*(0.5*Joinery.TRAY_SCALE)
+		leather_finish.set_shader_parameter("corner",Joinery.TRAY_RADIUS*Joinery.TRAY_SCALE)
+		leather_finish.set_shader_parameter("tray",Vector4(Joinery.PILE_X,Joinery.PILE_Z,half_size.x,half_size.y))
+		leather_finish.set_shader_parameter("turn",Vector2.from_angle(Joinery.PILE_YAW))
+		top.material_override=leather_finish
+		_hide_material=leather_finish
+		_hide_material.set_shader_parameter("pile_height",fittings_3d.heights)

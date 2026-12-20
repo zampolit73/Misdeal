@@ -1,3 +1,17 @@
+**Table 3D V0.48 · 07417b9 (2026-12-16)** The interactive journal and archive are original GDScript geometry. The only added binary is `tools/table_3d/folio_contact.bin`, a 1280 × 640 grayscale field baked from the bindings, SHA-256 `7741a6288917f8b346c3b3cb3d98fa99b642ecb59bed7754f78190aa07f0a1e9`. [Source and authorship](../tools/table_3d/PROVENANCE.md) · [Model checks](qa/TABLE_3D_PROTOTYPE.md). QA only.
+
+**Table 3D V0.35 (2026-12-15)** Recut open front, double shoulder panels, oxblood returns, paired garnet pins and a woven diamond border. The QA model at tools/table_3d/body.glb is 8,176,272 bytes, SHA-256 0362d2213991c2006141fcc620e44aeba4d69f837c20786ef07b3c27f6fc58a7. [Construction and hashes](../tools/table_3d/PROVENANCE.md). Same CC0 anatomical inputs and project source maps. No change to the default 2D table.
+
+**Table 3D V0.33 (2026-12-15)** The seated QA dealer in tools/table_3d/body.glb is now 8,085,140 bytes, SHA-256 26399a09a94e7a737413a3e992db5f8b4b169a3f02ba123eb393236dfb10249b. [Blender sources and provenance](../tools/table_3d/PROVENANCE.md) retain the existing CC0 anatomy and project maps. New guide-based strands, nail coordinates, skin weights and shader logic use no additional external source. The ten meshes use 25 joints, 177,744 triangles and 20 surfaces carrying baked visibility. The review studio adds 2,831 curve strands and a 4096×2048 embroidery repeat. Only the 1024×512 repeat and the 656 modeled strips are used for these features in the QA runtime. No distribution clearance.
+
+**Table 3D V0.32 (2026-12-15)** The optional table’s body.glb now includes four normalized visibility channels on 73,975 vertices. The first 6,641,500-byte export (V0.31) is the input to [bake_dealer_light.py](../tools/table_3d/bake_dealer_light.py). The underlying mesh, joints, UVs and three embedded maps are unchanged. The SHA-256 of the 6,940,720-byte output is 166d9434548fda7357d6a1c4fa2977109edd1f210670b253dda7660a8ff866ad. See [source record](../tools/table_3d/PROVENANCE.md), qa-dealer-hm08-031 and qa-dealer-body-014. No additional external assets. This is a shader-specific QA mesh.
+
+**Table 3D V0.31 (2026-12-15)** QA study only. The anatomical data for the aged head and hands is derived from two MakeHuman CC0 assets. See qa-dealer-hm08-031 for the excerpt and combined model, qa-dealer-body-014 for the unchanged project textures, and [provenance](../tools/table_3d/PROVENANCE.md) for pins, editing details and author credits. The third-party asset license does not relicense the Misdeal character.
+
+**Table 3D V0.30 (2026-12-15)** QA table only. See [creation record](../tools/table_3d/PROVENANCE.md) and qa-dealer-body-014. The GLB at 7c0fb76 includes new original procedural embroidery, skinned binding, hardware, cuff and face changes. The two V0.29 source images remain unchanged. No production approval.
+
+**Table 3D V0.29 (2026-12-15)** QA only. The seated dealer now contains original scripted geometry with two project-generated inputs. Exact source and GLB hashes, image briefs and review limits are in [the creation record](../tools/table_3d/PROVENANCE.md) and THIRD_PARTY_ASSETS.json (qa-dealer-body-014). No change to D416 or approved production art.
+
 ## Travel 2.20 · Well refusal · 2026-12-16
 
 Both cuff masks sample the original rim-grip pose. The registered stone front still hides the descending Mage. [Source hashes and review](qa/travel_road_v5/well_refusal.md).

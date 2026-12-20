@@ -1,0 +1,50 @@
+name: Windows dealer PCK smoke
+on:
+  push:
+    branches: [main, qa/table-3d-prototype]
+    paths:
+      - '.github/workflows/table-dealer-windows.yml'
+      - 'tools/table_3d/*smoke.gd'
+      - 'tools/table_3d/body.glb'
+      - 'scripts/qa/dealer_*.gd'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pack:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/table_3d
+            scripts/qa
+            assets/pixel/table/d416_clean_center
+      - name: Load a standalone dealer pack outside the checkout
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = Join-Path $env:RUNNER_TEMP 'dealer'
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          Set-Location $dir
+          $url = 'https://github.com/godotengine/godot/releases/download/4.7.2-stable'
+          $archive = 'Godot_v4.7.2-stable_win64.exe.zip'
+          Invoke-WebRequest "$url/$archive" -OutFile $archive
+          $sums = (Invoke-RestMethod "$url/SHA512-SUMS.txt")
+          $hash = (Get-FileHash $archive -Algorithm SHA512).Hash
+          if ($sums -notmatch "$hash\s+\*?$([regex]::Escape($archive))") { throw 'Godot digest mismatch' }
+          Expand-Archive $archive -DestinationPath .
+          $godot = (Get-ChildItem '*console.exe')[0].FullName
+          New-Item -ItemType Directory -Path build,isolated | Out-Null
+          Set-Content build/project.godot "config_version=5"
+          & $godot --headless --path build --script "$env:GITHUB_WORKSPACE/tools/table_3d/pack_smoke.gd" -- $env:GITHUB_WORKSPACE "$dir/isolated/dealer.pck"
+          if ($LASTEXITCODE -ne 0) { throw 'pack failed' }
+          Set-Location isolated
+          & $godot --headless --main-pack dealer.pck --script res://tools/table_3d/run_smoke.gd 2>&1 | Tee-Object check.log
+          if ($LASTEXITCODE -ne 0 -or !(Select-String 'DEALER_PACK_PASS os=Windows' check.log) -or (Select-String 'SCRIPT ERROR|^ERROR:' check.log)) { throw 'dealer check failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dealer-windows-log
+          path: ${{ runner.temp }}/dealer/isolated/check.log

@@ -1,0 +1,108 @@
+name: Table 3D prototype native preview
+on:
+  push:
+    branches: [main, qa/table-3d-prototype]
+    paths:
+      - 'scripts/qa/table_3d_playthrough.gd'
+      - 'scripts/qa/table_3d_hall.gd'
+      - 'scenes/qa/table_3d_hall.tscn'
+      - 'scripts/qa/dealer_body.gd'
+      - 'scripts/qa/dealer_fabric.gd'
+      - 'scenes/qa/table_3d_fabric_preview.tscn'
+      - 'tools/table_3d/body.glb'
+      - 'scenes/qa/table_3d_body_preview.tscn'
+      - 'scenes/qa/table_3d_head_preview.tscn'
+      - 'scripts/qa/table_3d_prototype.gd'
+      - 'scripts/qa/table_3d_wizard_asset_smoke.gd'
+      - 'scenes/qa/table_3d_prototype.tscn'
+      - '.github/workflows/table-3d-prototype.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and parse
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee evidence/import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+      - name: Capture actual 3D views
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          for size in 1280x720 960x540; do
+            mkdir -p "evidence/$size"
+            export MISDEAL_TABLE3D_CAPTURE="$PWD/evidence/$size"
+            LIBGL_ALWAYS_SOFTWARE=1 timeout 120s xvfb-run -a "$godot" --path . --audio-driver Dummy --resolution "$size" res://scenes/qa/table_3d_prototype.tscn 2>&1 | tee "evidence/$size/native.log"
+            grep -Fq 'TABLE_3D_NATIVE_CAPTURE_PASS' "evidence/$size/native.log"
+            grep -Fq 'TABLE_3D_INTERACTION_PASS' "evidence/$size/native.log"
+            grep -Fq 'TABLE_3D_FACE_CACHE_PASS 2' "evidence/$size/native.log"
+            grep -Fq 'TABLE_3D_ART_WIZARD_PASS' "evidence/$size/native.log"
+            ! grep -Fq 'TABLE_3D_ART_TABLE_PASS' "evidence/$size/native.log"
+            test -s "evidence/$size/table_3d_inspect.png"
+            ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "evidence/$size/native.log"
+            test -s "evidence/$size/table_3d_front.png"
+            test -s "evidence/$size/table_3d_angle.png"
+            mkdir -p "$PWD/evidence/body/$size"
+            export MISDEAL_TABLE3D_CAPTURE="$PWD/evidence/body/$size"
+            LIBGL_ALWAYS_SOFTWARE=1 timeout 120s xvfb-run -a "$godot" --path . --audio-driver Dummy --resolution "$size" res://scenes/qa/table_3d_body_preview.tscn 2>&1 | tee "$MISDEAL_TABLE3D_CAPTURE/native.log"
+            for tag in BODY INTERACTION CARD_FRAMING NATIVE_CAPTURE; do
+              grep -Fq "TABLE_3D_${tag}_PASS" "$MISDEAL_TABLE3D_CAPTURE/native.log"
+            done
+            ! grep -Eq 'ERROR:|SCRIPT ERROR|Parse Error|TABLE_3D_BODY_FAIL' "$MISDEAL_TABLE3D_CAPTURE/native.log"
+            export MISDEAL_TABLE3D_CAPTURE="$PWD/evidence/head/$size"
+            mkdir -p "$MISDEAL_TABLE3D_CAPTURE"
+            LIBGL_ALWAYS_SOFTWARE=1 timeout 120s xvfb-run -a "$godot" --path . --audio-driver Dummy --resolution "$size" res://scenes/qa/table_3d_head_preview.tscn 2>&1 | tee "$MISDEAL_TABLE3D_CAPTURE/native.log"
+            for tag in HEAD BODY INTERACTION CARD_FRAMING NATIVE_CAPTURE; do
+              grep -Fq "TABLE_3D_${tag}_PASS" "$MISDEAL_TABLE3D_CAPTURE/native.log"
+            done
+            if grep -Eq 'ERROR:|SCRIPT ERROR|Parse Error|Shader compilation failed' "$MISDEAL_TABLE3D_CAPTURE/native.log"; then exit 1; fi
+            export MISDEAL_TABLE3D_CAPTURE="$PWD/evidence/fabric/$size"
+            mkdir -p "$MISDEAL_TABLE3D_CAPTURE"
+            LIBGL_ALWAYS_SOFTWARE=1 timeout 120s xvfb-run -a "$godot" --path . --audio-driver Dummy --resolution "$size" res://scenes/qa/table_3d_fabric_preview.tscn 2>&1 | tee "$MISDEAL_TABLE3D_CAPTURE/native.log"
+            for tag in CONTACT FABRIC HEAD BODY INTERACTION CARD_FRAMING NATIVE_CAPTURE; do
+              grep -Fq "TABLE_3D_${tag}_PASS" "$MISDEAL_TABLE3D_CAPTURE/native.log"
+            done
+            if grep -Eq 'ERROR:|SCRIPT ERROR|Parse Error|Shader compilation failed' "$MISDEAL_TABLE3D_CAPTURE/native.log"; then exit 1; fi
+            export MISDEAL_TABLE3D_CAPTURE="$PWD/evidence/hall/$size"
+            mkdir -p "$MISDEAL_TABLE3D_CAPTURE"
+            LIBGL_ALWAYS_SOFTWARE=1 timeout 120s xvfb-run -a "$godot" --path . --audio-driver Dummy --resolution "$size" res://scenes/qa/table_3d_hall.tscn 2>&1 | tee "$MISDEAL_TABLE3D_CAPTURE/native.log"
+            for tag in HALL CONTACT FABRIC HEAD BODY INTERACTION CARD_FRAMING NATIVE_CAPTURE; do
+              grep -Fq "TABLE_3D_${tag}_PASS" "$MISDEAL_TABLE3D_CAPTURE/native.log"
+            done
+            if grep -Eq 'ERROR:|SCRIPT ERROR|Parse Error|Shader compilation failed' "$MISDEAL_TABLE3D_CAPTURE/native.log"; then exit 1; fi
+          done
+      - name: Validate replaceable wizard asset and idle clip
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 90s xvfb-run -a "$godot" --path . --audio-driver Dummy --script res://scripts/qa/table_3d_wizard_asset_smoke.gd 2>&1 | tee evidence/wizard_asset.log
+          grep -Fq 'TABLE_3D_WIZARD_ASSET_PASS' evidence/wizard_asset.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|TABLE_3D_WIZARD_ASSET_FAIL' evidence/wizard_asset.log
+      - name: Record actual hall input path
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          export MISDEAL_HALL_FRAMES="$PWD/evidence/play"
+          mkdir -p "$MISDEAL_HALL_FRAMES"
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 300s xvfb-run -a "$godot" --path . --audio-driver Dummy --resolution 960x540 --fixed-fps 24 --script res://scripts/qa/table_3d_playthrough.gd 2>&1 | tee evidence/path.log
+          grep -Fq 'TABLE_3D_PATH_PASS 192 native=true' evidence/path.log
+          test -s evidence/play/frame_191.jpg
+          if grep -Eq 'ERROR:|SCRIPT ERROR|Shader compilation failed' evidence/path.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: table-3d-native
+          path: evidence/

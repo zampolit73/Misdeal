@@ -1,5 +1,17 @@
 # Misdeal — active decision register
 
+**Table 3D V0.18 (2026-12-14)** The QA session mounts a replaceable 3D stage on the existing Table. One owner for card controls, checkpoints and travel prevents duplicate choices. Deck and discard values remain the live labels. F4 restores the original painting and positions. No production migration.
+
+**Table 3D V0.17b (2026-12-14)** The isolated hall reuses the city and standard from the existing D416 table master as material inputs. No replacement of the table with a screenshot. Both event resources are read-only. No RunState calls, save writes or F5 routing changes from this scene.
+
+**Table 3D V0.16b (2026-12-14)** Costume-only light and UV-bound cloth shader in the isolated preview. Contact is a wrist-driven attenuation of book materials, not a scene-wide shadow algorithm. Keep all prior entries intact. No campaign change.
+
+**Table 3D V0.15b (2026-12-14)** One eight-bone GLB for body and head previews. Keep the C artwork sampled in rest UV space and retain the former independent head for comparison. QA-only source checkout, no promotion to F5.
+
+**Table 3D V0.14b (2026-12-13)** Separate Blender study with GLTFDocument under tools/table_3d/.gdignore, source checkout only. Preserve standalone V0.13a and external PackedScene paths. No campaign or release asset decision.
+
+**Table 3D V0.13a (2026-12-13)** Retain wizard material C, original table and atmosphere off. Native A/B 49153278079 and 49153483731 showed little gain in the playing view. Atmospheric effects remain available in the preview scene. This is a reversible QA choice.
+
 **Death Wager upper swing · 2026-12-16** The [upper Thrall approach](qa/DEATH_WAGER_UPPER.md) requires a strike on the same Knight, room above the partner and a free recovery. Start at most 180 ms ahead of the swing and keep the existing facing, recoil priority and speed cap. The lower approach retains its 230 ms lead.
 
 **Death Wager crossing · 2026-12-16** The [early approach](qa/DEATH_WAGER_CROSSING.md) requires an open lane and a planted lower Thrall. Use actual strike facing through recovery and preserve combat timing and the existing motion cap.

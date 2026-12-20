@@ -3907,6 +3907,77 @@
         "assets/pixel/battle/arenas/act2_southern_road/sack_under_canvas_v7.webp": "2963cad5825f930c861d9ec89d5693147ffd469a6441ed0a6c74c1b9e6d15ed2",
         "assets/pixel/battle/arenas/act2_southern_road/sealed_granary_v7.webp": "c9b13df813f1e3a285e024be254d3094ca1ae2a3e72460f293917867116d4f0a"
       }
+    },
+    {
+      "id": "qa-dealer-body-014",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / Codex, Blender 4.3.2 and OpenAI ImageGen",
+      "revision": "V0.29 source maps retained for V0.31",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Both original, text-only first-party texture inputs and hashes retained from V0.29. The V0.31 model uses CC0 anatomy registered separately below. Review applicable output terms and final exports before release.",
+      "evidence": "tools/table_3d/PROVENANCE.md",
+      "files": {
+        "tools/table_3d/face.png": "cbbda5af5fbbd03c826bfbf3c38b6c9e2d17065590cd5e62f4639c73435a9dc2",
+        "tools/table_3d/brocade.png": "97c4831869ebf5abc39abf148350bc5211e6700db0ae8eaf694ab49b954fa269"
+      }
+    },
+    {
+      "id": "qa-dealer-hm08-031",
+      "status": "verified",
+      "origin": "third-party",
+      "author": "MakeHuman Team / Data Collection AB, Joel Palmius and Jonas Hauquier. Misdeal adaptation by Codex.",
+      "source_url": "https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "revision": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "CC0-1.0"
+      ],
+      "license_files": [
+        "licenses/makehuman-hm08/LICENSE.md",
+        "licenses/makehuman-hm08/LICENSE.ASSETS.md"
+      ],
+      "evidence": "tools/table_3d/PROVENANCE.md",
+      "notes": "License field covers upstream anatomical data only. Includes original Misdeal work and the two project textures from qa-dealer-body-014 in the QA GLB. V0.32 added visibility masks. V0.33 refits the hand patches and adds original skinned hair strips and nail UVs. V0.35 adds a project-authored split mantle, layered shoulder pattern, hood lining and diamond jacquard. No MakeHuman application code. No change to release gate.",
+      "files": {
+        "tools/table_3d/hm08.json": "34d61de9a245887e96ce47a74bf3f4c000692ebd5a569d018d12035a5dda7702",
+        "tools/table_3d/body.glb": "0362d2213991c2006141fcc620e44aeba4d69f837c20786ef07b3c27f6fc58a7"
+      }
+    },
+    {
+      "id": "qa-dealer-velvet-013",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / Codex",
+      "revision": "dc9b2210edeb661252dbbc6078f56a96bc0df880",
+      "obtained_on": "2026-12-13",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Project-authored source only. No third-party assets or templates. QA only, no distribution approval.",
+      "evidence": "tools/table_3d/PROVENANCE.md",
+      "files": {
+        "scripts/qa/dealer_velvet.gdshader": "71248823cc3f99114563b4529b45b4b30119a0686433a97eda5856317886ead7"
+      }
+    },
+    {
+      "id": "qa-table-folios-contact-059",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / Codex",
+      "revision": "V0.59 portrait bindings",
+      "obtained_on": "2026-12-17",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Scalar cavity field computed from the project's original GDScript meshes in Godot. No reference pixels, external models, source photographs or library textures are embedded. Internal QA only. Distribution review remains open.",
+      "evidence": "tools/table_3d/PROVENANCE.md",
+      "files": {
+        "tools/table_3d/folio_contact.bin": "d57b09b20e4aeaac8f6189853feed83b22327987418a56ff48a3e44a9ff7bb7a"
+      }
     }
   ],
   "release": {

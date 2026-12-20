@@ -1,0 +1,61 @@
+name: Table 3D grimoire in-scene A-B
+on:
+  push:
+    branches: [qa/table-3d-prototype]
+    paths:
+      - '.github/workflows/table-3d-grimoire-ab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Obtain exact quarantined GLB
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          curl --fail --location --proto '=https' --max-time 60 --max-filesize 5000000 -o "$RUNNER_TEMP/grimoire.glb" 'https://cdn.mint.gg/owned-artifacts/df9f7aa431477b9aeb422424cad1293294bdaa7726835b23379a1e7bfd2ab4a1'
+          echo "74a123f3db3e1563df3ed5281d424c766e83bead50d11d9582b674c43e02970a  $RUNNER_TEMP/grimoire.glb" | sha256sum -c
+      - name: Install pinned Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import existing project
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 300s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --import --quit 2>&1 | tee evidence/import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+      - name: Capture unchanged and replacement grimoire at both sizes
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          for variant in A B; do
+            unset MISDEAL_TABLE3D_GRIMOIRE
+            if [[ "$variant" == B ]]; then
+              export MISDEAL_TABLE3D_GRIMOIRE="$RUNNER_TEMP/grimoire.glb"
+            fi
+            for size in 1280x720 960x540; do
+              dir="$PWD/evidence/$variant/$size"
+              mkdir -p "$dir"
+              export MISDEAL_TABLE3D_CAPTURE="$dir"
+              LIBGL_ALWAYS_SOFTWARE=1 timeout 120s xvfb-run -a "$godot" --path . --audio-driver Dummy --resolution "$size" res://scenes/qa/table_3d_prototype.tscn 2>&1 | tee "$dir/native.log"
+              grep -Fq 'TABLE_3D_NATIVE_CAPTURE_PASS' "$dir/native.log"
+              grep -Fq 'TABLE_3D_INTERACTION_PASS' "$dir/native.log"
+              test -s "$dir/table_3d_inspect.png"
+              grep -Fq 'TABLE_3D_CARD_FRAMING_PASS' "$dir/native.log"
+              ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|TABLE_3D_GRIMOIRE_[A-Z_]+_FAIL' "$dir/native.log"
+              if [[ "$variant" == B ]]; then test "$(grep -Fc 'TABLE_3D_GRIMOIRE_MOUNT_PASS' "$dir/native.log")" -eq 2; else ! grep -Fq 'TABLE_3D_GRIMOIRE_MOUNT_PASS' "$dir/native.log"; fi
+              test -s "$dir/table_3d_front.png"
+              test -s "$dir/table_3d_angle.png"
+            done
+          done
+          printf '%s\n' "$GITHUB_SHA" > evidence/revision.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grimoire-in-scene-ab
+          path: evidence/

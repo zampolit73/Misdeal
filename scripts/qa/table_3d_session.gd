@@ -1,0 +1,756 @@
+extends Node
+const STAGE := preload("res://scripts/qa/table_3d_stage.gd")
+const SAVE := preload("res://scripts/core/run_save_service.gd")
+const TABLE := "res://scenes/table/table.tscn"
+var enabled := true
+var evidence := ""
+var base_visibility := {}
+var table: Control
+var original_positions := {}
+var _elapsed := 0.0
+# Keep immutable shelf resources across room changes only for this QA run.
+var _bindings: Dictionary = {}
+
+func _exit_tree() -> void:
+	_bindings.clear()
+
+
+func launch() -> void:
+	var session := get_parent()
+	if SAVE.instance() != session.qa_save or not session.qa_save.path.begins_with(session.sandbox+"/"):
+		_fail("profile isolation")
+		return
+	RunState.reset_run()
+	if not RunState.choose_protagonist("knight"):
+		_fail("knight unavailable")
+		return
+	evidence = OS.get_environment("MISDEAL_LIVE_TABLE_QA")
+	if not evidence.is_empty():
+		# Only the automated path pins the first deal.
+		RunState.current_offer_ids.assign(["lost_purse","bone_patrol"])
+
+	if get_tree().change_scene_to_file(TABLE) != OK:
+		_fail("table unavailable")
+	elif not evidence.is_empty():
+		_check()
+
+# SceneTransition also swaps current_scene directly after a threaded load.
+func _process(delta: float) -> void:
+	_elapsed += delta
+	var current := get_tree().current_scene
+	if current != null and (not is_instance_valid(table) or current != table) and current.scene_file_path in [TABLE, get_parent().HUB]:
+		_enter_scene()
+
+func _enter_scene() -> void:
+	var scene := get_tree().current_scene
+	if scene == null or scene.scene_file_path != TABLE:
+		if scene != null and scene.scene_file_path == get_parent().HUB:
+			queue_free()
+		return
+	table = scene as Control
+	original_positions.clear()
+	base_visibility.clear()
+	for key in ["Background","WizardBackdrop","TableVisual"]:
+		base_visibility[key] = table.get_node(key).visible
+	_apply()
+
+func _apply() -> void:
+	var stage := table.get_node_or_null("DealerHall")
+	if enabled and stage == null:
+		stage = STAGE.new()
+		stage.hall.furniture.folios.cache = _bindings
+		stage.name = "DealerHall"
+		stage.night_clock = _elapsed
+		table.add_child(stage)
+		if stage.body_study == null or stage.costume_surfaces != 10:
+			enabled = false
+	if not enabled and stage != null:
+		table.remove_child(stage)
+		stage.queue_free()
+	_place_counter("DeckCount", "КОЛОДА", 286)
+	_place_counter("DiscardCount", "СБРОС", 994)
+	for key: String in base_visibility:
+		table.get_node(key).visible = false if enabled else base_visibility[key]
+
+# The original 2D painting carries the captions. Keep the live labels and their pulses.
+func _place_counter(key: String, caption: String, center: float) -> void:
+	var count := table.get_node(key) as Label
+	var mask := table.get_node(key+"Mask") as ColorRect
+	var plate := mask.get_node_or_null("HallCaption") as Label
+	if not enabled:
+		if original_positions.has(key):
+			count.position = original_positions[key]
+			mask.position = original_positions[key+"Mask"]
+		if plate != null:
+			plate.free()
+		return
+	if plate != null:
+		return
+	original_positions[key] = count.position
+	original_positions[key+"Mask"] = mask.position
+	mask.position = Vector2(center - mask.size.x * 0.5, 628)
+	count.position = Vector2(center + 44, 640) - count.size * 0.5
+	plate = Label.new()
+	plate.name = "HallCaption"
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate.text = caption
+	plate.position = Vector2(mask.size.x * 0.5 - 68, -3)
+	plate.size = Vector2(136, 30)
+	plate.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	plate.add_theme_font_override("font", count.get_theme_font("font"))
+	plate.add_theme_font_size_override("font_size", 14)
+	plate.add_theme_color_override("font_color", Color("eac998"))
+	var border := StyleBoxFlat.new()
+	border.bg_color = Color("160e0b")
+	border.border_color = Color("926338")
+	border.set_border_width_all(1)
+	border.content_margin_left = 12
+	plate.add_theme_stylebox_override("normal", border)
+	mask.add_child(plate)
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F4 and not event.alt_pressed:
+		if is_instance_valid(table) and table == get_tree().current_scene and table.can_open_table_modal():
+			get_viewport().set_input_as_handled()
+			enabled = not enabled
+			_apply()
+
+func _fail(reason: String) -> void:
+	push_error("LIVE_TABLE_FAIL "+reason)
+	get_tree().quit(1)
+
+func _frame(id: String) -> void:
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		var shot := get_viewport().get_texture().get_image()
+		# Store the long castle reel without reducing its size or sample count.
+		if id.begins_with("castle_") and OS.get_environment("MISDEAL_DEALER_REEL")!="1":
+			if shot.save_webp(evidence.path_join(id+".webp"),false)!=OK:
+				_fail("capture "+id)
+		elif shot.save_png(evidence.path_join(id+".png")) != OK:
+			_fail("capture "+id)
+
+func _wait_scene(path: String) -> bool:
+	for i: int in range(1200):
+		if DisplayServer.get_name() == "headless":
+			OS.delay_msec(3)
+		await get_tree().process_frame
+		var scene := get_tree().current_scene
+		if scene != null and scene.scene_file_path == path and not SceneTransition._busy:
+			if path != TABLE or (table == scene and scene.can_open_table_modal()):
+				return true
+	return false
+
+# A controlled lighting study, independent of the profile. Hide the live HUD
+# and offers so the study cannot represent an invented campaign checkpoint.
+func _study_castle(stage: Node) -> void:
+	var before := RunState.current_offer_ids.duplicate()
+	var count := RunState.cards_resolved
+	var saved_clock: float = stage.clock
+	var saved_night: float = stage.night_clock
+	# Split the two reels between the CI runs. In canvas_items stretch
+	# the logical width is identical at both window sizes.
+	var sample_size := 1 if OS.get_environment("MISDEAL_DEALER_REEL") == "1" else 48
+	var air := stage.hall.get_node_or_null("WindowLight") as MeshInstance3D
+	if air==null or air.mesh==null or air.mesh.get_surface_count()!=1 or not air.is_visible_in_tree():
+		_fail("missing gallery light batch")
+		return
+	var scatter := air.material_override as ShaderMaterial
+	var tiles := stage.hall.material_override as ShaderMaterial
+	if scatter==null or tiles==null:
+		_fail("missing gallery shaders")
+		return
+	var contacts := tiles.get_shader_parameter("contact_atlas") as Texture2D
+	if contacts==null or contacts.get_width()!=2048 or contacts.get_height()!=608:
+		_fail("missing gallery contact bake")
+		return
+	print("LIVE_CONTACT_PASS 2048x608")
+	# Exercise the live spring independently of settled gallery stills.
+	for hz: int in [30,60,120]:
+		var initial: float = stage.hall.banner_pressure(0.0,3,true)
+		var current: float = stage.hall.banner_pressure(0.0,4)
+		if not is_equal_approx(current,initial):
+			_fail("banner snapped at phase change")
+			return
+		for frame_idx: int in range(1,hz+1):
+			var next_load: float = stage.hall.banner_pressure(float(frame_idx)/hz,4)
+			if next_load<current or next_load>1.0:
+				_fail("unstable banner pressure")
+				return
+			current=next_load
+		if absf(current-(1.0-(1.0-initial)*6.0*exp(-5.0)))>0.0001:
+			_fail("banner response depends on frame rate")
+			return
+	print("LIVE_WIND_PASS 30 60 120")
+	var thresholds := [0,0,0,1,1,1,2,2,2,3,3,3,4]
+	for resolved: int in range(13):
+		if STAGE.Vigil.phase_for(resolved,resolved==12) != thresholds[resolved]:
+			_fail("castle thresholds")
+			return
+	for phase: int in range(5):
+		stage.preview_phase = STAGE.Vigil.phase_for(phase*3,phase==4)
+		stage.night_clock = 1.60+phase*2.0
+		for i: int in range(sample_size):
+			stage._process(1.0/24.0)
+			if i==0 or i==sample_size-1:
+				for surface: ShaderMaterial in [scatter,tiles]:
+					if surface.get_shader_parameter("night")!=float(phase) or not is_equal_approx(float(surface.get_shader_parameter("hours")),stage.night_clock):
+						_fail("gallery clock or phase")
+						return
+			await _frame("castle_%d_%02d" % [phase,i])
+	stage.preview_phase = -1
+	stage.night_clock = saved_night
+	stage.hall.banner_pressure(saved_night,STAGE.Vigil.phase_for(count,RunState.is_boss_due()),true)
+	stage.clock = saved_clock
+	stage._process(0.0)
+	if RunState.current_offer_ids!=before or RunState.cards_resolved!=count:
+		_fail("castle study changed the deal")
+		return
+	print("LIVE_WINDOW_LIGHT_PASS one air surface and synchronized flagstones")
+	print("LIVE_CASTLE_PASS 13 positions, 5 phases, ",sample_size," frames per phase")
+
+# Off-axis detail from the seat, preserving the same 216 x 472 design-pixel
+# field of view. Two extra QA angles inspect the trim, wax and shelf supports.
+func _cabinet_detail(cam: Camera3D) -> void:
+	var window := SubViewport.new()
+	window.size = Vector2i(864,1888)
+	window.world_3d = cam.get_world_3d()
+	window.msaa_3d = Viewport.MSAA_4X
+	window.render_target_update_mode = SubViewport.UPDATE_ONCE
+	add_child(window)
+	var lens := Camera3D.new()
+	window.add_child(lens)
+	lens.global_transform = cam.global_transform
+	lens.current = true
+	var pixel := 2.0*cam.near*tan(deg_to_rad(cam.fov*0.5))/720.0
+	lens.set_frustum(472.0*pixel,Vector2(-532,124)*pixel,cam.near,cam.far)
+	await RenderingServer.frame_post_draw
+	var shot := window.get_texture().get_image()
+	if shot == null or shot.get_size() != Vector2i(864,1888) or shot.save_webp(evidence.path_join("cabinet_detail.webp"),false) != OK:
+		window.queue_free()
+		_fail("cabinet detail")
+		return
+	# Keep the game camera, clock, hover state and viewport untouched.
+	var aim := Vector3(-7.407,2.44,-4.23)
+	for index: int in range(2):
+		var angle := 0.975 if index==0 else 0.52
+		var radius := 9.83
+		lens.global_position = aim+Vector3(radius*sin(angle),0.46-0.23*index,radius*cos(angle))
+		lens.look_at(aim)
+		lens.rotate_object_local(Vector3.BACK,-radius*sin(angle)*0.019)
+		lens.set_perspective(rad_to_deg(2.0*atan(768.0/(radius*256.0))),cam.near,cam.far)
+		window.render_target_update_mode = SubViewport.UPDATE_ONCE
+		await RenderingServer.frame_post_draw
+		shot = window.get_texture().get_image()
+		if shot==null or shot.save_webp(evidence.path_join("cabinet_angle_%d.webp"%index),false)!=OK:
+			window.queue_free()
+			_fail("cabinet angle")
+			return
+	# Three close studies of the display bindings, still lit by the room.
+	window.size = Vector2i(1320,1080)
+	var distance := 4.0
+	lens.set_perspective(rad_to_deg(2.0*atan(540.0/(distance*815.0))),cam.near,cam.far)
+	for archive: bool in [false,true]:
+		var y := 1.79 if archive else 2.98
+		var target := Vector3(-7.42,y,-3.545-0.29*y-(0.295 if archive else 0.025))
+		for view: int in range(3):
+			var yaw: float = [1.14,0.78,2.24][view]
+			# The reverse sightline crosses the rear arcade. Clip it before the shelf.
+			lens.near = distance-0.75 if view==2 else cam.near
+			lens.global_position = target+Vector3(distance*sin(yaw),0.1333*distance,distance*cos(yaw))
+			lens.look_at(target)
+			lens.rotate_object_local(Vector3.BACK,-0.208)
+			window.render_target_update_mode = SubViewport.UPDATE_ONCE
+			await RenderingServer.frame_post_draw
+			shot = window.get_texture().get_image()
+			var filename := "folio_archive" if archive else "folio_squad"
+			filename += "_pages.webp" if view==2 else ("_oblique.webp" if view==1 else ".webp")
+			if shot==null or shot.get_size()!=window.size:
+				window.queue_free()
+				_fail(filename)
+				return
+			var path := evidence.path_join(filename)
+			if shot.save_webp(path,false)!=OK:
+				window.queue_free()
+				_fail(filename)
+				return
+	# Off-axis studies of the two aisles. Keep the seat, elapsed time,
+	# projection centre of the game viewport and hit rectangles untouched.
+	window.size = Vector2i(1230,1440)
+	lens.global_transform = cam.global_transform
+	for east: bool in [false,true]:
+		lens.set_frustum(480.0*pixel,Vector2(435 if east else -435,120)*pixel,cam.near,cam.far)
+		window.render_target_update_mode = SubViewport.UPDATE_ONCE
+		await RenderingServer.frame_post_draw
+		shot = window.get_texture().get_image()
+		var file := "gallery_east.webp" if east else "gallery_west.webp"
+		if shot==null or shot.get_size()!=window.size or shot.save_webp(evidence.path_join(file),false)!=OK:
+			window.queue_free()
+			_fail(file)
+			return
+	window.size = Vector2i(896,1344)
+	lens.global_transform = cam.global_transform
+	for east: bool in [false,true]:
+		lens.set_frustum(224.0*pixel,Vector2(261 if east else -261,164)*pixel,cam.near,cam.far)
+		window.render_target_update_mode = SubViewport.UPDATE_ONCE
+		await RenderingServer.frame_post_draw
+		shot = window.get_texture().get_image()
+		var file := "banner_east.webp" if east else "banner_west.webp"
+		if shot==null or shot.get_size()!=window.size or shot.save_webp(evidence.path_join(file),false)!=OK:
+			window.queue_free()
+			_fail(file)
+			return
+	print("LIVE_BANNER_PASS west east 896x1344")
+	# Resolve the upper stitching at eight samples per seat pixel.
+	window.size = Vector2i(1152,896)
+	lens.set_frustum(112.0*pixel,Vector2(-261,213)*pixel,cam.near,cam.far)
+	window.render_target_update_mode = SubViewport.UPDATE_ONCE
+	await RenderingServer.frame_post_draw
+	shot = window.get_texture().get_image()
+	if shot==null or shot.get_size()!=window.size or shot.save_webp(evidence.path_join("banner_stitch.webp"),false)!=OK:
+		window.queue_free()
+		_fail("banner_stitch.webp")
+		return
+	print("LIVE_STITCH_PASS 1152x896")
+	# Capture the paired capitals and their junction with the new wall.
+	window.size = Vector2i(1216,1088)
+	for east: bool in [false,true]:
+		lens.set_frustum(272.0*pixel,Vector2(309 if east else -309,201)*pixel,cam.near,cam.far)
+		window.render_target_update_mode = SubViewport.UPDATE_ONCE
+		await RenderingServer.frame_post_draw
+		shot = window.get_texture().get_image()
+		var file := "masonry_east.webp" if east else "masonry_west.webp"
+		if shot==null or shot.get_size()!=window.size or shot.save_webp(evidence.path_join(file),false)!=OK:
+			window.queue_free()
+			_fail(file)
+			return
+	print("LIVE_MASONRY_PASS west east 1216x1088")
+	# Inspect the live trays and turned edge without moving the player camera.
+	window.size = Vector2i(1280,800)
+	for index: int in range(3):
+		var side := -1.0 if index==0 else 1.0
+		var target := Vector3(side*STAGE.Joinery.PILE_X,1.19,STAGE.Joinery.PILE_Z)
+		var offset := Vector3(side*0.41,1.41,1.94)
+		var file := "tray_draw.webp" if index==0 else "tray_discard.webp"
+		if index==2:
+			file = "turned_rim.webp"
+			target = Vector3(0.72,0.995,4.17)
+			offset = Vector3(-0.68,0.754,1.86)
+		lens.global_position = target+offset
+		lens.look_at(target)
+		lens.set_perspective(24.0 if index!=2 else 29.0,cam.near,cam.far)
+		window.render_target_update_mode = SubViewport.UPDATE_ONCE
+		await RenderingServer.frame_post_draw
+		shot = window.get_texture().get_image()
+		if shot==null or shot.get_size()!=window.size or shot.save_webp(evidence.path_join(file),false)!=OK:
+			window.queue_free()
+			_fail(file)
+			return
+	print("LIVE_JOINERY_PASS 1280x800 draw, discard and rim")
+	print("LIVE_GALLERY_PASS 1230x1440 west and east")
+	print("LIVE_FOLIOS_PASS 1320x1080 Squad and Archive at three angles")
+	window.queue_free()
+	print("LIVE_CABINET_DETAIL_PASS 864x1888 seat and two inspection angles")
+
+# QA-only details. Render the actual skinned model in the existing hall,
+# with the same lights and pose. Do not advance the focus reel or change saves.
+func _details(stage: Node) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var layers: Array[CanvasItem] = []
+	for child in table.get_children():
+		if child is CanvasItem and child.visible:
+			layers.append(child)
+			child.hide()
+	var cam: Camera3D = stage.camera
+	var saved := cam.transform
+	var fov := cam.fov
+	stage.set_process(false)
+	await _study_castle(stage)
+	if OS.get_environment("MISDEAL_DEALER_REEL") == "1":
+		await _cabinet_detail(cam)
+	cam.position = Vector3(-0.66,3.57,2.70)
+	cam.look_at(Vector3(0.0,3.46,-2.19))
+	cam.fov = 32.5
+	await _frame("08_portrait")
+	if OS.get_environment("MISDEAL_DEALER_REEL") == "1":
+		# Inspect pupil, lid corners and strand filtering at the same frozen pose.
+		cam.look_at(Vector3(0.0,3.64,-2.19))
+		cam.fov = 15.5
+		await _frame("dealer_expression")
+	cam.position = Vector3(1.93,3.29,1.31)
+	cam.look_at(Vector3(2.84,1.57,-1.09))
+	cam.fov = 32.5
+	await _frame("09_signet")
+	if OS.get_environment("MISDEAL_DEALER_REEL") == "1":
+		# Two in-engine inspection shots, driven at the same fixed tick
+		# as the table. Do not start a choice or alter any RunState fields.
+		var old_time: float = stage.clock
+		var old_focus: int = stage.inspected
+		stage.clock = 3.10
+		for frame: int in range(96):
+			stage.inspected = 0 if frame < 42 else (1 if frame < 74 else -1)
+			stage._process(1.0/24.0)
+			if frame < 32:
+				var slide := smoothstep(0.0,39.0,float(frame)+4.0)
+				cam.position = Vector3(1.58+0.93*slide,3.32-0.20*slide,1.35)
+				cam.look_at(Vector3(2.84,1.55,-1.09))
+				cam.fov = 33.5
+			else:
+				var arc := smoothstep(-8.0,71.0,float(frame-32))
+				var angle := lerpf(-0.27,0.22,arc)
+				var distance := lerpf(5.41,4.59,arc)
+				cam.position = Vector3(sin(angle)*distance,3.63-0.26*arc,cos(angle)*distance-2.19)
+				cam.look_at(Vector3(0,3.43+0.10*arc,-2.19))
+				cam.fov = 33.0
+			await _frame("study_%03d" % frame)
+		# Drive only the display rig. Both 1.24 s discards are sampled
+		# at a fixed angle so lip and beard motion can be compared.
+		var dealer = stage.body_study
+		var bundles := dealer.rig.get_node_or_null("ChinBundles") as MeshInstance3D
+		var chin_end := 144*20
+		var whisker_end := chin_end+192*30
+		var tip_count := 20*7
+		var vertex_count := whisker_end+369*18+tip_count*12*2
+		var triangle_count := 13872+tip_count*11*2
+		if bundles == null or bundles.mesh.surface_get_array_len(0)!=vertex_count or bundles.mesh.surface_get_array_index_len(0)!=triangle_count*3:
+			_fail("chin geometry")
+			return
+		var groom := bundles.mesh.surface_get_arrays(0)
+		for vertex: int in range(chin_end,vertex_count):
+			var joint: int = dealer.head if vertex<whisker_end else dealer.beard
+			if groom[Mesh.ARRAY_BONES][vertex*4]!=joint or groom[Mesh.ARRAY_WEIGHTS][vertex*4]<0.999:
+				_fail("side lock binding")
+				return
+		cam.position = Vector3(-0.23,3.57,2.70)
+		cam.look_at(Vector3(0.0,3.54,-2.19))
+		cam.fov = 18.0
+		for pick: int in range(2):
+			for sample: int in range(31):
+				var progress := sample/30.0
+				var intensity := sin(PI*progress)
+				var turn := (0.12 if pick==1 else -0.12)*intensity
+				dealer.aim(turn,0.034*intensity)
+				dealer.pose(3.1+1.24*progress,pick,intensity,progress)
+				var pull: Vector3 = dealer.mouth_pose
+				if (sample==5 and pull.z<0.8) or (sample==15 and pull[pick]<=pull[1-pick]) or (sample==30 and pull.length()>0.001):
+					_fail("lip timing")
+					return
+				# Keep the native texels around the mouth. The full head
+				# is already available in dealer_expression and study_*.
+				await RenderingServer.frame_post_draw
+				var face := get_viewport().get_texture().get_image()
+				var roi := Rect2i(392,326,496,272)
+				if face==null or not Rect2i(Vector2i.ZERO,face.get_size()).encloses(roi):
+					_fail("mouth framing")
+					return
+				var path := evidence.path_join("mouth_%02d.webp" % (pick*31+sample))
+				if face.get_region(roi).save_webp(path,false)!=OK:
+					_fail("mouth capture")
+					return
+				# Inspect the lid margins at rest, compression and peak turn.
+				if sample in [0,5,15]:
+					var eye_path := evidence.path_join("eyes_%02d.webp" % (pick*31+sample))
+					if face.get_region(Rect2i(392,206,496,120)).save_webp(eye_path,false)!=OK:
+						_fail("eye capture")
+						return
+				# Optional close-up study. Keep extra image encoding out of
+				# the timed campaign smoke and sample the same rendered pose.
+				if OS.get_environment("MISDEAL_CHEEK_REEL") == "1":
+					var portrait_path := evidence.path_join("cheek_%02d.webp" % (pick*31+sample))
+					if face.get_region(Rect2i(392,106,496,220)).save_webp(portrait_path,true,0.83)!=OK:
+						_fail("cheek capture")
+						return
+		print("LIVE_MOUTH_PASS 62 samples, 144 chin, 192 whiskers, 369 beard roots, paired press and release")
+		stage.inspected = old_focus
+		stage.clock = old_time
+		stage._process(0.0)
+		print("LIVE_DEALER_STUDY_PASS 96")
+	cam.transform = saved
+	cam.fov = fov
+	stage.set_process(true)
+	for layer in layers:
+		layer.show()
+
+func _click(window: Button) -> void:
+	var pt := window.get_global_rect().get_center()
+	for down: bool in [true,false]:
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.position = pt
+		click.global_position = pt
+		click.pressed = down
+		get_viewport().push_input(click,true)
+
+# The smaller automated run records the actual focus change from the
+# seated camera. Keep the additional viewport out of manual sessions.
+func _binding_reel() -> bool:
+	var stage := table.get_node("DealerHall") as STAGE
+	var cam: Camera3D = stage.camera
+	var detail := SubViewport.new()
+	detail.size = Vector2i(504,840)
+	detail.world_3d = cam.get_world_3d()
+	detail.msaa_3d = Viewport.MSAA_2X
+	detail.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(detail)
+	var lens := Camera3D.new()
+	detail.add_child(lens)
+	lens.current = true
+	var pixel := 2.0*cam.near*tan(deg_to_rad(cam.fov*0.5))/720.0
+	lens.set_frustum(240.0*pixel,Vector2(-542,142)*pixel,cam.near,cam.far)
+	var memory := table.get_node("MemoryTable/MemoryWindow") as Button
+	var initial := [table.squad_button.get_rect(),table.archive_button.get_rect()]
+	var ok := true
+	for k: int in range(54):
+		if k==5:
+			table.squad_button.grab_focus()
+		elif k==21:
+			table.archive_button.grab_focus()
+		elif k==39:
+			memory.grab_focus()
+		lens.global_transform = cam.global_transform
+		await RenderingServer.frame_post_draw
+		var state := stage.memory_glass.emphasis
+		if (k==17 and (state.x<0.99 or state.y>0.01)) or (k==35 and (state.x>0.01 or state.y<0.99)) or (k==52 and (state.x>0.01 or state.y>0.01)):
+			ok = false
+			break
+		if table.squad_button.get_rect()!=initial[0] or table.archive_button.get_rect()!=initial[1]:
+			ok = false
+			break
+		var shot := detail.get_texture().get_image()
+		# Keep all 54 native frames lossless without pushing the campaign
+		# evidence ZIP over the download budget.
+		if shot==null or shot.save_webp(evidence.path_join("binding_%02d.webp"%k),false)!=OK:
+			ok = false
+			break
+	detail.queue_free()
+	if ok:
+		print("LIVE_BINDINGS_PASS 54 focus frames, fixed targets and return")
+	return ok
+
+func _check_books() -> bool:
+	var before := RunState.current_offer_ids.duplicate()
+	if DisplayServer.get_name()!="headless" and OS.get_environment("MISDEAL_DEALER_REEL")=="0":
+		if not await _binding_reel():
+			return false
+	if table.squad_button.get_rect().intersects(table.archive_button.get_rect()):
+		return false
+	for i: int in range(2):
+		var item: Button = table.squad_button if i==0 else table.archive_button
+		item.grab_focus()
+		await get_tree().create_timer(0.38).timeout
+		var caption := item.get_node("Caption") as Label
+		if not caption.is_visible_in_tree() or not caption.is_in_group("achievement_notice_blocker"):
+			return false
+		var other: Button = table.archive_button if i==0 else table.squad_button
+		if caption.get_global_rect().intersects(other.get_global_rect()):
+			return false
+		var bounds := caption.get_global_rect()
+		if not Rect2(0,0,1280,720).encloses(bounds):
+			return false
+		if i==0 and bounds.end.y+5.0>item.get_global_rect().position.y:
+			return false
+		if i==1 and bounds.position.y<item.get_global_rect().end.y+5.0:
+			return false
+		await _frame("shelf_"+str(i))
+		_click(item)
+		await get_tree().process_frame
+		if not table.has_table_modal() or not table.close_table_modal():
+			return false
+		for j: int in range(20):
+			await get_tree().process_frame
+			if table.can_open_table_modal() and item.has_focus():
+				break
+		if not table.can_open_table_modal() or not item.has_focus():
+			return false
+	return before==RunState.current_offer_ids
+
+# Exercise the real navigation controller on the restored QA deal.
+func _tap(code: Key) -> void:
+	for down: bool in [true,false]:
+		var key := InputEventKey.new()
+		key.keycode = code
+		key.pressed = down
+		get_viewport().push_input(key,true)
+
+func _check_memory() -> bool:
+	var memory := table.get_node("MemoryTable")
+	var window := memory.get_node("MemoryWindow") as Button
+	var label := window.get_node("Caption") as Label
+	if not table.has_node("DealerHall/MemoryReliquary") or label.text != window.accessibility_name:
+		return false
+	var before := label.text
+	var ids := RunState.current_offer_ids.duplicate()
+	window.grab_focus()
+	await get_tree().create_timer(0.22).timeout
+	await _frame("10_memory_focus")
+	_tap(KEY_M)
+	await get_tree().process_frame
+	if not table.has_table_modal() or not is_instance_valid(memory.viewer):
+		return false
+	# The viewer fades in over 180 ms. Capture a fully readable page.
+	await get_tree().create_timer(0.25).timeout
+	if not is_instance_valid(memory.viewer) or memory.viewer.modulate.a < 0.99:
+		return false
+	await _frame("11_memory_open")
+	_tap(KEY_ESCAPE)
+	for i: int in range(3):
+		await get_tree().process_frame
+	if not table.can_open_table_modal() or not window.has_focus():
+		return false
+	_click(window)
+	if not table.has_table_modal() or not is_instance_valid(memory.viewer):
+		return false
+	_tap(KEY_ESCAPE)
+	for i: int in range(3):
+		await get_tree().process_frame
+	return table.can_open_table_modal() and window.has_focus() and label.text == before and ids == RunState.current_offer_ids
+
+# Compare the rendered paper and cover height to the live labels without
+# touching either the offer or the RNG. Repeat after a real rejection and restore.
+func _check_trays(rejected: int) -> bool:
+	var hall := table.get_node("DealerHall") as STAGE
+	var counts := Vector2i(table.deck_count_label.text.to_int(),table.discard_count_label.text.to_int())
+	if hall._hide_material==null:
+		return false
+	var heights: Vector2 = hall._hide_material.get_shader_parameter("pile_height")
+	if hall.fittings_3d.shown != counts or counts.y != rejected:
+		return false
+	for i: int in range(2):
+		var leaves := hall.get_node("DrawPile/Leaves" if i==0 else "DiscardPile/Leaves") as MeshInstance3D
+		var cover := leaves.get_node("UpperCard") as Node3D
+		if counts[i]==0:
+			if leaves.mesh!=null or cover.is_visible_in_tree():
+				return false
+		elif not cover.is_visible_in_tree() or leaves.mesh==null or absf(leaves.get_aabb().end.y-cover.position.y)>0.003:
+			return false
+		var local_top := STAGE.Joinery.LINING if counts[i]==0 else leaves.get_aabb().end.y
+		if not is_equal_approx(heights[i],local_top*STAGE.Joinery.TRAY_SCALE):
+			return false
+	print("LIVE_TRAY_SHADOW_PASS ",heights)
+	print("LIVE_TRAYS_PASS ",counts)
+	return true
+
+func _check() -> void:
+	if not await _wait_scene(TABLE) or not enabled:
+		_fail("initial deal")
+		return
+	if not table.has_node("DealerHall") or not table.get_node("DealerHall")._check_book_contact():
+		_fail("hand clearance or contact")
+		return
+	await _frame("01_offer")
+	if not _check_trays(0):
+		_fail("pile geometry at 01_offer")
+		return
+	if OS.get_environment("MISDEAL_DEALER_REEL") == "1":
+		# --fixed-fps 24 in CI only. Capture every rendered frame, no interpolation.
+		for frame: int in range(120):
+			if frame == 12:
+				table.offer_buttons[0].grab_focus()
+			if frame == 55:
+				table.offer_buttons[1].grab_focus()
+			if frame == 96:
+				table.offer_buttons[1].release_focus()
+			await _frame("reel_%03d" % frame)
+	var stage := table.get_node("DealerHall")
+	for i: int in [0,1]:
+		var offer := table.offer_buttons[i] as Button
+		offer.focus_entered.emit()
+		await get_tree().create_timer(0.85).timeout
+		if stage.inspected != i or absf(stage.lean) < 0.5:
+			_fail("dealer focus")
+			return
+		await _frame("07_focus_"+str(i))
+		offer.focus_exited.emit()
+	await get_tree().create_timer(0.65).timeout
+	var old_scale: float = stage.previous_scale
+	await _details(stage)
+	var ids := RunState.current_offer_ids.duplicate()
+	var toggle := InputEventKey.new()
+	toggle.keycode = KEY_F4
+	toggle.pressed = true
+	_input(toggle)
+	await get_tree().process_frame
+	if not is_equal_approx(get_viewport().scaling_3d_scale,old_scale):
+		_fail("render scale leaked to 2D")
+		return
+	if enabled or not table.get_node("WizardBackdrop").visible:
+		_fail("fallback")
+		return
+	var window := table.get_node("MemoryTable/MemoryWindow") as Button
+	if window.get_rect() != Rect2(1006,0,253,192) or window.get_child(0).self_modulate.a != 1.0:
+		_fail("memory fallback")
+		return
+	if table.squad_button.get_rect()!=Rect2(66,235,216,132) or table.archive_button.get_rect()!=Rect2(986,234,257,133):
+		_fail("shelf fallback")
+		return
+	for control: Button in [table.squad_button,table.archive_button,window]:
+		if control.get_node("Caption").is_in_group("achievement_notice_blocker"):
+			_fail("3D caption blocks notices in 2D")
+			return
+	await _frame("02_fallback")
+	_input(toggle)
+	if not enabled or RunState.current_offer_ids != ids:
+		_fail("switch changed offer")
+		return
+	var save := SAVE.instance()
+	var button := table.get_node("Cards/BonePatrolCard") as Button
+	button.pressed.emit()
+	if RunState.active_card_id != "lost_purse" or not await _wait_scene("res://scenes/event/act_choice.tscn"):
+		_fail("event entry")
+		return
+	var before: Dictionary = save.read_slot(RunState)
+	if before.is_empty() or before.state.current_offer_ids != ids:
+		_fail("pre-choice checkpoint")
+		return
+	var event := get_tree().current_scene
+	await _frame("03_event")
+	var gold_before := RunState.gold
+	event.choice_a.pressed.emit()
+	if RunState.gold <= gold_before or RunState.cards_resolved != 1:
+		_fail("event resolution")
+		return
+	var after: Dictionary = save.read_slot(RunState)
+	if after.is_empty() or after.state.gold != RunState.gold or after.state.cards_resolved != 1:
+		_fail("post-event checkpoint")
+		return
+	event.continue_button.pressed.emit()
+	if not await _wait_scene(TABLE) or not table.has_node("DealerHall"):
+		_fail("return")
+		return
+	await _frame("04_return")
+	if not _check_trays(1):
+		_fail("pile geometry at 04_return")
+		return
+	print("LIVE_EVENT_PASS gold=",RunState.gold," resolved=",RunState.cards_resolved," offers=",RunState.current_offer_ids)
+	if not save.apply_slot(RunState, before) or RunState.current_offer_ids != ids or RunState.gold != gold_before:
+		_fail("restore")
+		return
+	if get_tree().change_scene_to_file(TABLE) != OK or not await _wait_scene(TABLE):
+		_fail("restored table")
+		return
+	await _frame("05_restored")
+	if not _check_trays(0):
+		_fail("pile geometry at 05_restored")
+		return
+	if not await _check_memory():
+		_fail("memory keys, pointer or focus return")
+		return
+	print("LIVE_MEMORY_PASS M, Escape, pointer, focus, F4")
+	if not await _check_books():
+		_fail("book pointer or focus return")
+		return
+	print("LIVE_SHELF_PASS squad and archive clicks")
+	table.get_node("Cards/GraveyardCard").pressed.emit()
+	if RunState.active_card_id != "bone_patrol" or not await _wait_scene("res://scenes/battle/battle.tscn"):
+		_fail("battle route")
+		return
+	await get_tree().create_timer(0.6).timeout
+	await _frame("06_battle")
+	print("LIVE_TABLE_PASS restore and battle ",RunState.active_card_id)
+	get_tree().current_scene.queue_free()
+	_bindings.clear()
+	# Let pending timers from the battle and table release their references.
+	for i: int in range(48):
+		await get_tree().process_frame
+	get_tree().quit()

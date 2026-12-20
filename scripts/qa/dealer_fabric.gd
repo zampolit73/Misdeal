@@ -1,0 +1,330 @@
+extends RefCounted
+## Shared UV-space nap for the Blender costume. The material follows skin
+## deformation. The key uses its own visual layer so it cannot relight cards.
+const COSTUME_LAYER := 1 << 12
+const TONES := {
+	"Midnight": Color("0f1117"),
+	"Aubergine": Color("191822"),
+	"Oxblood": Color("390810"),
+	"Madder": Color("2d0910"),
+}
+
+static func apply(rig: Skeleton3D, stage: Node3D) -> int:
+	var fabric := Shader.new()
+	fabric.code = """
+shader_type spatial;
+render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
+uniform vec4 dye : source_color;
+uniform vec2 repeat_scale;
+uniform sampler2D damask : source_color, filter_linear_mipmap;
+uniform sampler2D brocade : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float border;
+uniform float sleeve;
+uniform float hood;
+uniform float shoulder;
+uniform float handed;
+uniform vec2 strain;
+varying float pleat_height;
+// The exported strip has 64 stations from shoulder to inner cuff. Mask
+// both sides of each welt before changing its silhouette. UV.y is already
+// flipped by glTF, so use the original row coordinate, not raw UV.y.
+float ridge(float d){
+	float lip=d+1.12;
+	return exp(-d*d)-0.77*exp(-1.62*lip*lip);
+}
+float drape(vec2 uv){
+	float a=uv.x*6.283185;
+	float t=uv.y;
+	float upper=smoothstep(0.014,0.072,t)*(1.0-smoothstep(0.171,0.232,t));
+	float elbow=smoothstep(0.337,0.378,t)*(1.0-smoothstep(0.612,0.675,t));
+	float over=smoothstep(-0.17,0.72,sin(a));
+	float flex=strain.x;
+	float breath=strain.y;
+	float grain=handed*cos(a);
+	float bias=0.012*sin(3.0*a+handed)+0.006*cos(5.0*a-0.23);
+
+	float cap=0.61*ridge((t-0.118-0.066*grain-bias-0.009*breath)/0.027);
+	cap+=0.42*ridge((t-0.180+0.051*grain-0.007*breath)/0.018);
+	// A long diagonal pull ends in a short compression fold inside the arm.
+	float inside=smoothstep(-0.87,0.46,grain);
+	float folds=0.79*ridge((t-0.456+0.112*grain+bias-0.022*flex)/0.054);
+	folds+=0.65*inside*ridge((t-0.567-0.049*grain+0.009*breath)/0.035);
+	return over*(upper*cap*0.60+elbow*folds*(0.91+0.26*flex));
+}
+void vertex(){
+	pleat_height=0.0;
+	if(sleeve>0.5 && border<0.5){
+		vec2 panel=vec2(UV.x,1.0-UV.y)/repeat_scale;
+		pleat_height=drape(panel);
+		VERTEX+=NORMAL*(0.016*pleat_height);
+	}
+}
+float grain(vec2 cell) {
+	vec3 p = fract(cell.xyx * vec3(0.1031,0.1030,0.0973));
+	p += dot(p, p.yzx+33.33);
+	return fract((p.x+p.y)*p.z);
+}
+float field(vec2 p){
+	vec2 q=floor(p);
+	vec2 f=fract(p);
+	f=f*f*(3.0-2.0*f);
+	return mix(mix(grain(q),grain(q+vec2(1,0)),f.x),
+		mix(grain(q+vec2(0,1)),grain(q+vec2(1)),f.x),f.y);
+}
+void fragment(){
+	// Each trim panel occupies its own full-width strip. Body cloth UVs retain
+	// their repeat counts from the GLB. Restore a 0..1 range for sleeve gathers.
+	vec2 p=vec2(UV.x,1.0-UV.y)/repeat_scale;
+	float nap=mix(field(p*vec2(103.0,38.0)),0.5,
+		smoothstep(0.32,1.32,length(fwidth(p)*vec2(103.0,38.0))));
+	float mottling=field(p*vec2(18.0,10.0));
+	float facing=clamp(abs(dot(NORMAL,VIEW)),0.0,1.0);
+	float pile=pow(1.0-facing,2.65);
+	float grain_fade=1.0-smoothstep(0.23,1.0,max(fwidth(p.x),fwidth(p.y))*66.0);
+	float thread=(field(p*vec2(117,73))-0.5)*grain_fade;
+	vec3 weave=texture(brocade,UV,-0.18-0.36*border).rgb;
+	float mantle=(hood+shoulder)*(1.0-border);
+	// The mantle already carries the two curved shoulder panels. Follow
+	// their warp with quiet compression marks instead of regular waves.
+	float crossgrain=UV.y*26.0+1.45*sin(UV.x*2.85+0.72*UV.y);
+	float bias=0.61*sin(crossgrain)+0.39*cos(crossgrain*1.84+0.65*UV.x);
+	float gather=pleat_height+0.12*mantle*bias;
+	float fold_light=clamp(0.97+0.28*gather,0.64,1.26);
+	float shadow=max(0.0,-gather);
+	// Perturb normals in screen space from the projected tension field.
+	// The relief fades at grazing angles where threads cover less than a pixel.
+	float attenuation=1.0-smoothstep(0.016,0.064,length(fwidth(p)));
+	// Emboss the existing woven pattern only on the hood shell.
+	float crown=hood*(1.0-border);
+	float jacquard=OUTPUT_IS_SRGB ? smoothstep(0.039,0.163,weave.g) : smoothstep(0.003,0.023,weave.g);
+	float visible=1.0-smoothstep(0.012,0.048,length(fwidth(UV)));
+	float relief=0.085*crown*visible*jacquard+gather+0.076*thread+0.047*nap;
+	vec2 fall=clamp(vec2(-dFdx(relief),dFdy(relief)),vec2(-0.25),vec2(0.25));
+	NORMAL=normalize(NORMAL+vec3(fall,0.0)*attenuation*(1.0-border)*1.30);
+	float tuft=0.80+(0.56*(nap-0.5)+0.22*thread)*(1.0-0.66*mantle);
+	vec2 fold_uv=vec2(0.5+0.46*cos(6.283185*p.x),0.5+0.48*cos(9.42*p.y));
+	vec3 braid=texture(damask,fold_uv).rgb;
+	vec3 cloth=(dye.rgb*0.76+weave*0.51+braid*0.08*sleeve)*tuft;
+	cloth*=fold_light;
+	cloth*=0.83+0.32*mottling+0.51*pile;
+	vec3 world_n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
+	float wax=pow(max(0.0,dot(world_n,normalize(vec3(-0.89,0.44,-0.11)))),3.0);
+	float moon=pow(max(0.0,dot(world_n,normalize(vec3(0.83,0.54,-0.33)))),3.0);
+	// Separate self-occlusion in the gathers from the moving velvet lobe.
+	float hollow=(0.47+0.53*COLOR.r)*(1.0-0.22*shadow);
+	wax*=0.46+0.54*COLOR.g;
+	moon*=0.44+0.56*COLOR.b;
+	float grazing=pow(1.0-facing,1.55);
+	vec3 velvet=vec3(0.37,0.172,0.088)*wax+vec3(0.215,0.346,0.55)*moon;
+	float crest=max(0.0,gather);
+	float directional=0.55+0.45*abs(dot(world_n,normalize(vec3(0.55,0.81,0.34))));
+	vec3 rim=velvet*tuft*(0.29+0.66*grazing)*(0.94+0.33*crest);
+	rim+=crest*directional*(vec3(0.021,0.018,0.018)+vec3(0.063,0.036,0.018)*wax
+		+vec3(0.030,0.048,0.069)*moon);
+	// In the distance gold stitches share pixels with the red silk ground.
+	// Retain a dark silhouette and reserve highlights for the raised thread.
+	// Negative V in the pattern is the return of the hood. Keep it
+	// a darker, plain wine silk distinct from the embroidered face.
+	float lining=border*hood*step(1.5,UV.y);
+	float band=border-lining;
+	float gilt=smoothstep(0.113,0.32,weave.g)*band;
+	float cord=smoothstep(0.205,0.67,weave.r)*band*(1.0-gilt);
+	// Conserve a narrow thread's coverage as the panel recedes. The gold
+	// rails align with the two edges of the jacquard source repeat.
+	float footprint=clamp(fwidth(UV.y),0.008,0.54);
+	float rail=abs(abs(UV.y-0.5)-0.428);
+	float bound=(1.0-smoothstep(0.012,0.026+footprint*0.62,rail))
+		*min(1.0,0.043/footprint)*band;
+	float gleam=(0.47+0.46*wax+0.22*moon)*(0.83+0.29*nap);
+	float curve=1.0-smoothstep(0.41,0.5,abs(UV.y-0.5));
+	// The facing is a separate strip. Lift the gold relief from the sampled
+	// thread height, attenuating subpixel slopes on the gameplay camera.
+	float height=dot(weave,vec3(0.27,0.63,0.10));
+	float yarn=1.0-smoothstep(0.012,0.085,length(fwidth(UV)));
+	vec2 slope=vec2(dFdx(height),dFdy(height));
+	vec3 raised=normalize(NORMAL+vec3(-slope.x,slope.y,0.0)*2.3*yarn);
+	NORMAL=normalize(mix(NORMAL,raised,border));
+	float lift=clamp(1.0+dot(slope,vec2(-1.6,1.2))*yarn,0.65,1.37);
+	// Fine gold coils are visible only where the projected stitches
+	// are broad enough to carry them. Else use the filtered thread colour.
+	float twist=sin(UV.x*432.0+UV.y*68.0+2.7*sin(37.0*UV.y));
+	float fine=1.0-smoothstep(0.002,0.010,fwidth(UV.x));
+	float braid_light=1.0+0.23*twist*fine*gilt;
+	vec3 satin=weave*vec3(0.48,0.53,0.58)*(0.82+0.18*curve)*lift*braid_light;
+	satin=mix(satin,vec3(0.165,0.027,0.043)*tuft*(0.62+0.48*wax+0.21*moon),lining);
+	vec3 ground=cloth*vec3(0.66,0.79,1.02)*(1.0-0.13*hood);
+	ALBEDO=(mix(ground,satin*vec3(1.06,0.82,0.82),border)+vec3(0.084,0.026,0.020)*bound)*hollow;
+	SPECULAR=0.065+0.065*pile+0.12*gilt;
+	METALLIC=0.15*gilt;
+	ROUGHNESS=0.94-0.13*nap-0.27*gilt;
+	float lamp=max(0.0,dot(world_n,normalize(vec3(-0.76,0.51,0.81))))*COLOR.g;
+	vec3 r=normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL));
+	float gold_flash=pow(max(0.0,dot(r,normalize(vec3(-0.70,0.64,0.29)))),10.0);
+	float silk=(0.54*gilt+0.43*bound)*gleam*(0.55+0.63*lamp+0.24*COLOR.a+0.94*gold_flash);
+	// Two broad sources over the shoulders. Evaluate in world space so
+	// the pool of candlelight stays still as the cloth moves through it.
+	vec3 pos=(INV_VIEW_MATRIX*vec4(VERTEX,1.0)).xyz;
+	vec3 key_delta=vec3(-1.48,3.46,-1.24)-pos;
+	vec3 sky_delta=vec3(1.42,4.08,-3.16)-pos;
+	vec3 key_dir=normalize(key_delta);
+	vec3 sky_dir=normalize(sky_delta);
+	float key_ndl=max(0.0,dot(world_n,key_dir));
+	float sky_ndl=max(0.0,dot(world_n,sky_dir));
+	float amber=(0.18+0.82*key_ndl)*(0.50+0.50*COLOR.g)/(1.0+0.90*dot(key_delta,key_delta));
+	float blue=(0.08+0.92*sky_ndl)*(0.38+0.62*COLOR.b)/(1.0+0.96*dot(sky_delta,sky_delta));
+	float folds=tuft*hollow*(0.83+0.24*crest)*(1.0+0.35*grazing);
+	vec3 velvet_light=amber*vec3(0.42,0.232,0.134)+blue*vec3(0.53,0.86,1.24);
+	// The dark jacquard is woven into the velvet. Follow its existing UVs
+	// and fade the nap to its average where a full repeat shrinks away.
+	float petal=jacquard;
+	float detail=1.0-smoothstep(0.018,0.055,length(fwidth(UV)));
+	float damask_lift=mix(0.45,petal,detail);
+	// Wrap the window around the turned shoulder. Baked visibility keeps
+	// the valleys in shadow and the folded lining stays wine-coloured.
+	float window_wrap=smoothstep(-0.85,0.65,dot(world_n,sky_dir))*(0.48+0.52*COLOR.b);
+	float edge_light=window_wrap*(0.44+0.56*grazing)+0.30*moon;
+	vec3 spill=vec3(0.048,0.068,0.105)*edge_light+vec3(0.085,0.055,0.030)*lamp;
+	velvet_light+=mantle*(spill+vec3(0.040,0.035,0.034))*(0.55+0.80*damask_lift);
+	// Velvet darkens face-on. The brushed pile catches a broad, cool
+	// window reflection and a shorter warm highlight on the opposite fold.
+	float brush_dir=abs(dot(world_n,normalize(vec3(0.32,0.92,-0.22))));
+	float plush=smoothstep(0.10,0.92,1.0-facing)*(0.46+0.54*brush_dir);
+	float hood_yarn=crown*(0.78+0.22*damask_lift);
+	velvet_light*=1.0-crown*(0.24-0.16*damask_lift);
+	velvet_light+=hood_yarn*plush*(vec3(0.29,0.148,0.078)*lamp+vec3(0.104,0.177,0.31)*window_wrap);
+	ROUGHNESS-=crown*(0.09*damask_lift+0.045*plush);
+	// Thread and silk reflect along the rolled edge, with broader
+	// highlights at a distance where several stitches share a pixel.
+	float shine=pow(max(0.0,dot(r,key_dir)),9.0-4.0*footprint);
+	float sky_shine=pow(max(0.0,dot(r,sky_dir)),8.0-3.0*footprint);
+	vec3 embroidery=amber*vec3(0.46,0.17,0.108)*(0.72+1.52*shine)
+		+blue*vec3(0.29,0.22,0.32)*(0.56+1.70*sky_shine);
+	// Pick up the candle only along the outward roll, never on the cuffs.
+	embroidery+=vec3(0.38,0.24,0.135)*(hood+shoulder)*band*lamp
+		*(0.32+0.68*shine)*(0.46+0.54*curve);
+	vec3 lighting=mix(velvet_light*folds,embroidery*(0.53+0.39*gilt)*lift*hollow,border);
+	// Keep the unlit facing dark. Thread catches the candle at an angle.
+	lighting+=vec3(0.176,0.034,0.029)*hollow*(0.19+0.85*lamp+0.66*wax)
+		*(0.48*cord+0.39*bound+0.18*lining+0.086*band);
+	EMISSION=lighting+ALBEDO*(0.085+0.07*border+0.12*COLOR.a)+rim*(1.0-0.52*border)*hollow
+		+silk*vec3(0.39,0.223,0.114)*lift*braid_light+vec3(0.034,0.013,0.010)*lamp*tuft;
+	// A split diamond on the central dart echoes the garnet pins and
+	// D416's red brow embroidery. UV.x is zero on the modelled seam.
+	vec2 crest_uv=vec2(2.72*UV.x,4.5*(UV.y+0.705));
+	float kite=abs(crest_uv.x)+abs(crest_uv.y);
+	float pixel=min(0.54,fwidth(kite));
+	float band_width=0.046+0.52*pixel;
+	float crest_thread=1.0-smoothstep(0.012,band_width,min(abs(kite-1.0),abs(kite-0.67)));
+	crest_thread+=0.66*(1.0-smoothstep(0.045,0.25+pixel,kite));
+	float dart=1.0-smoothstep(0.003,0.013+0.4*pixel,abs(crest_uv.x));
+	dart*=smoothstep(0.91,1.18,abs(crest_uv.y));
+	// Keep the face framing in oxblood. Below it, use midnight velvet
+	// and a restrained antique thread on the existing woven borders.
+	float coat=1.0-hood;
+	vec3 ink=vec3(0.67,0.76,0.87);
+	vec3 cloth_tint=mix(ink,vec3(0.66,0.76,0.86),shoulder);
+	vec3 thread_tint=vec3(0.44,0.75,0.87);
+	vec3 finish=mix(cloth_tint,thread_tint,border);
+	float wire=coat*(0.76*bound+0.54*gilt+0.13*cord);
+	vec3 brass=vec3(0.50,0.265,0.088);
+	ALBEDO=ALBEDO*mix(vec3(1.0),finish,coat)+wire*brass*0.42;
+	EMISSION*=mix(vec3(1.0),finish,coat);
+	EMISSION+=wire*brass*(0.39+0.57*lamp+0.22*moon+0.32*shine)*hollow;
+	EMISSION+=coat*(1.0-border)*plush*hollow*vec3(0.031,0.040,0.054)*(0.53+window_wrap);
+	// Keep the shell and shoulders in the same dye family. Preserve
+	// the oxblood facing and let the nap soften the sleeve silhouette.
+	vec3 wool=mix(vec3(1.0),vec3(0.64,0.83,1.11),crown);
+	wool*=mix(vec3(1.0),vec3(1.0,0.91,0.73),sleeve*(1.0-border));
+	// Keep the facing in the shadow of the extended hood lip.
+	wool*=mix(vec3(1.0),vec3(0.63,0.72,0.85),hood*border);
+	ALBEDO*=wool;
+	EMISSION*=wool;
+	EMISSION+=hood*bound*vec3(0.29,0.146,0.061)*(0.35+lamp+0.28*moon)*hollow;
+	EMISSION+=coat*(1.0-border)*vec3(0.029,0.027,0.032)*hollow*(0.42+0.48*lamp+0.44*window_wrap);
+	EMISSION+=sleeve*(1.0-border)*vec3(0.012,0.011,0.013)*hollow*tuft;
+	// The nap is flattened where the raised yarn catches and rubs.
+	float rubbed=smoothstep(0.23,0.76,mottling+0.18*thread);
+	float high_pile=clamp(0.17+0.62*COLOR.r+0.66*crest-0.53*shadow,0.0,1.0);
+	float faded=rubbed*high_pile*(1.0-border)*hollow;
+	vec3 ash=vec3(0.088,0.071,0.063);
+	ALBEDO+=ash*faded*0.52;
+	EMISSION+=ash*faded*(0.46+0.48*lamp+0.27*window_wrap);
+	ROUGHNESS=clamp(ROUGHNESS-0.13*faded+0.084*gilt*rubbed,0.34,1.0);
+	// Resolve individual stitches near the camera, average their
+	// coverage as the embroidered band recedes to a few pixels.
+	float along=UV.x*14.0+0.17*sin(UV.x*5.7)+UV.y*1.35;
+	float spacing=fwidth(along);
+	float dash=mix(0.47,1.0-smoothstep(0.14,0.33,abs(fract(along)-0.50)),1.0-smoothstep(0.18,0.55,spacing));
+	float seam_dist=abs(abs(UV.y-0.5)-0.35+0.011*sin(9.0*UV.x));
+	float seam_mask=band*(1.0-smoothstep(0.008,0.022+0.56*footprint,seam_dist))*min(1.0,0.035/footprint);
+	EMISSION*=1.0-0.36*rubbed*(gilt+0.38*bound);
+	EMISSION+=seam_mask*dash*vec3(0.52,0.319,0.162)*(0.47+0.68*lamp+0.25*moon)*(0.82+0.23*nap);
+	float sewn=(crest_thread+0.32*dart)*hood*(1.0-border)*min(1.0,0.095/band_width);
+	EMISSION+=sewn*vec3(0.20,0.049,0.035)*(0.26+0.64*lamp+0.33*moon)*tuft*hollow;
+}
+"""
+	var weave := Image.new()
+	if stage.approved_art != null:
+		weave = stage.approved_art.get_region(Rect2i(496,173,57,46))
+	else:
+		weave = Image.create(4,4,false,Image.FORMAT_RGB8)
+		weave.fill(Color("131118"))
+	weave.generate_mipmaps()
+	var cloth_map := ImageTexture.create_from_image(weave)
+	var cache := {}
+	var count := 0
+	for child in rig.get_children():
+		var part := child as MeshInstance3D
+		if part == null:
+			continue
+		for i: int in range(part.mesh.get_surface_count()):
+			var base := part.mesh.surface_get_material(i) as StandardMaterial3D
+			if base == null or not TONES.has(base.resource_name):
+				continue
+			var wide := part.name in [&"Mantle", &"Mantlet"]
+			var arm := String(part.name).begins_with("Sleeve")
+			var key := base.resource_name + String(part.name)
+			if not cache.has(key):
+				var mat := ShaderMaterial.new()
+				mat.shader = fabric
+				mat.set_shader_parameter("damask",cloth_map)
+				mat.set_shader_parameter("brocade",base.albedo_texture if base.albedo_texture != null else cloth_map)
+				var border := base.resource_name in ["Madder", "Oxblood"]
+				mat.set_shader_parameter("border",1.0 if border else 0.0)
+				mat.set_shader_parameter("hood",1.0 if part.name == &"Cowl" else 0.0)
+				mat.set_shader_parameter("sleeve",1.0 if arm else 0.0)
+				mat.set_shader_parameter("shoulder",1.0 if part.name == &"Mantlet" else 0.0)
+				mat.set_shader_parameter("handed",-1.0 if part.name == &"SleeveL" else 1.0)
+				mat.set_shader_parameter("dye", TONES[base.resource_name])
+				var repeats := Vector2(2,2) if arm else Vector2(3,2)
+				if wide:
+					repeats = Vector2(4,1) if part.name == &"Mantlet" else Vector2(4,2)
+				mat.set_shader_parameter("repeat_scale", Vector2.ONE if border else repeats)
+				cache[key] = mat
+			part.set_surface_override_material(i, cache[key])
+			part.layers |= COSTUME_LAYER
+			count += 1
+	var edge := OmniLight3D.new()
+	edge.name = "CostumeEdge"
+	edge.light_cull_mask = COSTUME_LAYER
+	edge.light_color = Color("85b4ed")
+	edge.light_energy = 3.48
+	edge.omni_range = 5.2
+	edge.position = Vector3(2.75, 3.52, -3.32)
+	stage.add_child(edge)
+	return count
+
+# Find the two independent velvet panels once, outside the animation loop.
+static func elbow_panels(rig: Skeleton3D) -> Array[ShaderMaterial]:
+	var result: Array[ShaderMaterial] = []
+	for name: String in ["SleeveL","SleeveR"]:
+		var sleeve := rig.find_child(name,true,false) as MeshInstance3D
+		if sleeve == null:
+			continue
+		for i: int in range(sleeve.mesh.get_surface_count()):
+			if sleeve.mesh.surface_get_material(i).resource_name == "Aubergine":
+				var panel := sleeve.get_surface_override_material(i) as ShaderMaterial
+				if panel != null:
+					result.append(panel)
+				break
+	return result
