@@ -21,6 +21,7 @@ var travel_count := 0
 var selected := []
 var battle_results := []
 var last_deals := 0
+var rematch_scene := -1
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -205,6 +206,11 @@ func _run() -> void:
 				elif s.wave_intermission or not s.combat_started:
 					var driver: Node = s.combat_plan_controller
 					if driver!=null:
+						if last_deals>0 and rematch_scene!=id and not battle_results.is_empty() and not battle_results.back().won and driver.ui.start_button.is_visible_in_tree() and not driver.ui.start_button.disabled:
+							rematch_scene=id
+							var order:=OS.get_environment("RETRY")
+							load("res://scripts/battle/planning/battle_plan_presets.gd").apply(driver.plans,order)
+							_log("retry_change",{"order":order,"state":_snapshot()})
 						if s.encounter.encounter_id == "bone_warden" and last_boss_plan_scene != id and driver.ui.start_button.is_visible_in_tree() and not driver.ui.start_button.disabled:
 							last_boss_plan_scene = id
 							if boss_plan == "staged":

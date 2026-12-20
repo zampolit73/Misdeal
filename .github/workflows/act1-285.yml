@@ -24,20 +24,35 @@ jobs:
           export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-XXXXXX)
           p=$3
           if [ "$p" = risk ]; then p=baseline;export RISK=yes;fi
+          export RETRY=$4
           f=/tmp/out/$1-$2-$3-$4.log
-          timeout 190 "$GODOT" --headless --fixed-fps 60 --script res://scripts/dev/audit285.gd -- "$1" "$2" "$p" "$4" --table-2d > "$f" 2>&1
+          timeout 190 "$GODOT" --headless --fixed-fps 60 --script res://scripts/dev/audit285.gd -- "$1" "$2" "$p" assault --table-2d > "$f" 2>&1
           if ! grep -q '"status":"ended"' "$f";then tail -10 "$f"|cut -c1-170;exit 1;fi
           echo ok $1 $2 $3 $4
           EOF
-          bash /tmp/run.sh knight 29002 baseline assault
-          for n in 29002 29003 29004 29005;do
-            for r in ranger knight mage;do
-              for p in baseline recruit risk;do
-                if [ "$n-$r-$p" != 29002-knight-baseline ];then echo "$r $n $p assault";fi
-              done
-              echo "$r $n recruit staged"
-            done
-          done | xargs -P 4 -n4 bash /tmp/run.sh
+          cat >/tmp/cases <<'EOF'
+          knight 29002 risk
+          knight 29003 recruit
+          knight 29003 risk
+          knight 29004 baseline
+          knight 29004 risk
+          knight 29005 baseline
+          mage 29002 risk
+          mage 29003 baseline
+          mage 29003 recruit
+          mage 29003 risk
+          mage 29004 baseline
+          mage 29004 risk
+          mage 29005 baseline
+          mage 29005 recruit
+          ranger 29003 recruit
+          ranger 29005 baseline
+          ranger 29005 recruit
+          EOF
+          while read r n p;do
+            echo "$r $n $p staged"
+            echo "$r $n $p hunt"
+          done </tmp/cases | xargs -P 4 -n4 bash /tmp/run.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
