@@ -1,0 +1,37 @@
+name: Southern Road 284
+on:
+  push:
+    branches: [qa/road-284]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - run: |
+          mkdir /tmp/out
+          "$GODOT" --headless --editor --import --quit > /tmp/import.log 2>&1 || { tail -50 /tmp/import.log; exit 1; }
+          grep -A2 'SCRIPT ERROR' /tmp/import.log || true
+      - run: |
+          cat >/tmp/run.sh <<'EOF'
+          export CASE="$1" RELICS="$2" SEED="$3" XDG_DATA_HOME=$(mktemp -d)
+          f=/tmp/out/$1-$2-$3.log
+          timeout 240 "$GODOT" --headless --fixed-fps 60 -s res://scripts/dev/road_284.gd > "$f" 2>&1 || { tail -20 "$f";exit 1; }
+          grep 'ROAD outcome' "$f"
+          EOF
+          for c in solo archer wizard duo pair full mage risk;do
+            for r in 0 2 5; do echo "$c $r 713"; done
+            echo "$c 2 759"
+          done | xargs -P 4 -n3 bash /tmp/run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: road-284
+          path: /tmp/out
