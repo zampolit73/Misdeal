@@ -123,3 +123,8 @@ SHA-256 `7741a6288917f8b346c3b3cb3d98fa99b642ecb59bed7754f78190aa07f0a1e9`. Regi
 ## V0.59 · Portrait bindings / 17 December 2026
 
 Supersedes the 0.48 contact field. Original Squad and Archive geometry, no external inputs. Rebuilt twice with Godot 4.8 stable on Linux using `godot --headless --script tools/table_3d/bake_folio_contact.gd`. The two runs produced identical `tools/table_3d/folio_contact.bin` (267271 bytes, SHA-256 `d57b09b20e4aeaac8f6189853feed83b22327987418a56ff48a3e44a9ff7bb7a`).
+
+
+## Stone window contact field · 2026-12-20
+
+Registered as `qa-table-stone-contacts-081`. The 2048 × 608 grayscale map `assets/qa/table_3d/stone_contacts.png` records local occlusion computed from the room mesh in `scripts/qa/table_3d_scriptorium.gd`. The offline generator `tools/qa/bake_table_contacts.gd` projects the static geometry and tests 32 hemisphere directions per hit. No reference images are sampled. SHA-256 `d4f23c82fa2ad348f2416d7d7318e624c3cd13a5b9394415ce75f65dbbe834f3`. Internal QA only.

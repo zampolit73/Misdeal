@@ -3978,6 +3978,22 @@
       "files": {
         "tools/table_3d/folio_contact.bin": "d57b09b20e4aeaac8f6189853feed83b22327987418a56ff48a3e44a9ff7bb7a"
       }
+    },
+    {
+      "id": "qa-table-stone-contacts-081",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / Codex",
+      "revision": "Table 3D 9135e52, stone contact field",
+      "obtained_on": "2026-12-20",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Scalar visibility computed from the original Table 3D room geometry by tools/qa/bake_table_contacts.gd. No external imagery embedded. Internal QA only. Distribution review remains open.",
+      "evidence": "tools/table_3d/PROVENANCE.md",
+      "files": {
+        "assets/qa/table_3d/stone_contacts.png": "d4f23c82fa2ad348f2416d7d7318e624c3cd13a5b9394415ce75f65dbbe834f3"
+      }
     }
   ],
   "release": {
