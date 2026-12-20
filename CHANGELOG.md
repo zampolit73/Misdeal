@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.81 · a8f6da7 (2026-12-20)** Weathered raised velvet, stitched the wrap and facings, and aged the brass settings around the dealer’s garnets.
+
 **Table 3D V0.80 · eabaa25 (2026-12-20)** Projected the dealer hood over the brow and draped an asymmetric jacquard wrap from the shoulders beneath the beard.
 
 **Table 3D V0.79 · 4b21c61 (2026-12-19)** Smoothed the transverse rolls in both sleeves, redirected the elbow folds and softened the lapel turn above the shoulders.

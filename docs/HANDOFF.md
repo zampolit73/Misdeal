@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.81 · a8f6da7 (2026-12-20)** F6 scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Compare 01_offer, 08_portrait and study_008/039/073/091 against V0.80. Check stitch stability during turns and pin readability on hardware.
+
 **Table 3D V0.80 · eabaa25 (2026-12-20)** F6 scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Compare 08_portrait and study_039/073/091 to V0.79. Review the wrap ends and beard clearance during the turn on hardware. The wrap follows chest and side guides without its own collision solve.
 
 **Table 3D V0.79 · 4b21c61 (2026-12-19)** F6 scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Compare study_008, study_024 and 08_portrait with V0.78. Check the remaining fold just above each cuff and dark sleeve readability on hardware.
