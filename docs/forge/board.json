@@ -236,6 +236,34 @@
         }
       },
       "accepted_by": "forge21-ci"
+    },
+    {
+      "id": "FORGE-25",
+      "stream": "forge",
+      "role": "developer",
+      "priority": 1,
+      "status": "in_progress",
+      "owner": "forge25-perf",
+      "source": "docs/forge/README.md",
+      "source_revision": "390749fdd840ddb2e8ce233b173eb3243331e17b",
+      "goal": "Ускорить проверку и автономную разработку без потери покрытия и доказательств.",
+      "next": "Разделить независимые проверки и проверить безопасное восстановление импорта.",
+      "needs": [],
+      "gates": [
+        "regression",
+        "integration"
+      ],
+      "paths": [
+        "tools/dark_forge",
+        "scripts/ci/smart_qa_select.py",
+        "scripts/ci/test_smart_qa_select.py",
+        "scripts/ci/import_cache.py",
+        ".github/actions/forge-import",
+        ".github/workflows/godot-pr-smoke.yml",
+        ".github/workflows/dark-forge.yml",
+        "docs/forge/README.md",
+        "AGENTS.md"
+      ]
     }
   ]
 }
