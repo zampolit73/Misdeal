@@ -83,16 +83,18 @@ func test_gart_enrages_at_half_hp_without_giant_boss_presentation() -> void:
 	assert_not_null(notch)
 	assert_almost_eq(notch.points[0].x, gart.health_bar.size.x * gart.enrage_threshold, 0.001)
 	assert_true(notch.visible)
-	gart.take_damage(169.0)
+	assert_eq(gart.max_hp, 390.0)
+	assert_eq(gart.damage, 24.0)
+	gart.take_damage(gart.max_hp * 0.5 - 1.0)
 	assert_false(gart.enraged)
 	gart.take_damage(1.0)
 	assert_true(gart.enraged)
 	assert_false(notch.visible)
-	assert_almost_eq(gart.damage, 22.0 * 1.25, 0.001)
+	assert_almost_eq(gart.damage, 24.0 * 1.25, 0.001)
 	assert_almost_eq(gart.attack_interval, 0.82, 0.001)
 	assert_almost_eq(gart.move_speed, 78.0 * 1.15, 0.001)
 	gart.take_damage(20.0)
-	assert_almost_eq(gart.damage, 22.0 * 1.25, 0.001)
+	assert_almost_eq(gart.damage, 24.0 * 1.25, 0.001)
 	assert_almost_eq(gart.attack_interval, 0.82, 0.001)
 
 func test_gart_lethal_hit_does_not_start_phase() -> void:
@@ -116,8 +118,8 @@ func test_gart_axe_cleave_only_damages_heroes_near_primary_target() -> void:
 	var ally := _spawn_knight_at(Vector2(410, 330), 1)
 	gart.target = target
 	gart._attack_target()
-	assert_almost_eq(target.hp, target.max_hp - 22.0, 0.001)
-	assert_almost_eq(near.hp, near.max_hp - 22.0 * 0.45, 0.001)
+	assert_almost_eq(target.hp, target.max_hp - 24.0, 0.001)
+	assert_almost_eq(near.hp, near.max_hp - 24.0 * 0.45, 0.001)
 	assert_eq(far.hp, far.max_hp)
 	assert_eq(ally.hp, ally.max_hp)
 
