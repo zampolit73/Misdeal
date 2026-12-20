@@ -277,24 +277,15 @@
       "stream": "forge",
       "role": "developer",
       "priority": 1,
-      "status": "review",
-      "owner": "forge30",
+      "status": "accepted",
       "source": "docs/forge/README.md",
       "source_revision": "ad63384eaa78491a9ec58dd1933e7d933e01ab01",
       "goal": "DARK FORGE 3.0. Ускорить серии правок, подключить художественную память и автоматические проверки без снижения покрытия.",
-      "next": "Подтвердить опубликованный результат FORGE-30 и закрыть резерв.",
+      "next": "Завершено",
       "needs": [],
       "gates": [
         "regression",
         "integration"
-      ],
-      "paths": [
-        "tools/dark_forge",
-        ".github/workflows/godot-pr-smoke.yml",
-        ".github/workflows/dark-forge.yml",
-        "docs/forge/README.md",
-        "docs/forge/memory.json",
-        "AGENTS.md"
       ],
       "stage": "source",
       "revision": "479c4ddeaeeae7ff46cf576292a6e8079e146831",
@@ -313,7 +304,8 @@
           "environment": "Self-check + GitHub Actions Linux Python and Git",
           "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50692634367 57 passed, one Pillow-only test skipped here, all 58 passed locally. Full-repository UI preparation 9.24 to 1.85 ms, same 60 candidate test files. Checked 90 recorded Wager pairs, no new simulation. Local two-item series through pilot, review and acceptance. Focused GUT command covered by mocks, device budgets require measured tracks."
         }
-      }
+      },
+      "accepted_by": "forge30"
     }
   ]
 }
