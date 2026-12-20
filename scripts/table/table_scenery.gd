@@ -1,0 +1,85 @@
+extends Node
+## Shared presentation only. The host owns the deal, input and profile.
+var menu_view := false
+var player_view := false
+var enabled := true
+var base_visibility := {}
+var table: Control
+var original_positions := {}
+var _elapsed := 0.0
+var _bindings: Dictionary = {}
+
+func _exit_tree() -> void:
+	_bindings.clear()
+
+
+func _mount(host: Control) -> void:
+	table = host
+	original_positions.clear()
+	base_visibility.clear()
+	var layers := ["ApprovedSplash"] if menu_view else ["Background", "WizardBackdrop", "TableVisual"]
+	for key in layers:
+		base_visibility[key] = table.get_node(key).visible
+	_apply()
+
+
+func _apply() -> void:
+	var stage := table.get_node_or_null("DealerHall")
+	if enabled and stage == null:
+		var scene_script := load("res://scripts/qa/table_3d_stage.gd") as GDScript
+		if scene_script == null or not scene_script.can_instantiate():
+			enabled = false
+			return
+		stage = scene_script.new()
+		stage.menu_view = menu_view
+		stage.player_view = player_view
+		stage.hall.furniture.folios.cache = _bindings
+		stage.name = "DealerHall"
+		stage.night_clock = _elapsed
+		table.add_child(stage)
+		if stage.body_study == null or stage.costume_surfaces != 10:
+			enabled = false
+	if not enabled and stage != null:
+		table.remove_child(stage)
+		stage.queue_free()
+	if not menu_view:
+		_place_counter("DeckCount", "КОЛОДА", 286)
+		_place_counter("DiscardCount", "СБРОС", 994)
+	for key: String in base_visibility:
+		table.get_node(key).visible = false if enabled else base_visibility[key]
+
+# The original 2D painting carries the captions. Keep the live labels and their pulses.
+func _place_counter(key: String, caption: String, center: float) -> void:
+	var count := table.get_node(key) as Label
+	var mask := table.get_node(key+"Mask") as ColorRect
+	var plate := mask.get_node_or_null("HallCaption") as Label
+	if not enabled:
+		if original_positions.has(key):
+			count.position = original_positions[key]
+			mask.position = original_positions[key+"Mask"]
+		if plate != null:
+			plate.free()
+		return
+	if plate != null:
+		return
+	original_positions[key] = count.position
+	original_positions[key+"Mask"] = mask.position
+	mask.position = Vector2(center - mask.size.x * 0.5, 628)
+	count.position = Vector2(center + 44, 640) - count.size * 0.5
+	plate = Label.new()
+	plate.name = "HallCaption"
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate.text = caption
+	plate.position = Vector2(mask.size.x * 0.5 - 68, -3)
+	plate.size = Vector2(136, 30)
+	plate.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	plate.add_theme_font_override("font", count.get_theme_font("font"))
+	plate.add_theme_font_size_override("font_size", 14)
+	plate.add_theme_color_override("font_color", Color("eac998"))
+	var border := StyleBoxFlat.new()
+	border.bg_color = Color("160e0b")
+	border.border_color = Color("926338")
+	border.set_border_width_all(1)
+	border.content_margin_left = 12
+	plate.add_theme_stylebox_override("normal", border)
+	mask.add_child(plate)

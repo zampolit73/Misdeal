@@ -12,6 +12,11 @@ on:
       - 'scripts/qa/table_3d_hall.gd'
       - 'scenes/qa/table_3d_run.tscn'
       - '.github/workflows/table-3d-live.yml'
+      - 'scripts/table/table_scenery.gd'
+      - 'scripts/table/table_presentation.gd'
+      - 'scripts/qa/table_view_smoke.gd'
+      - 'scripts/ui/main_menu_table.gd'
+      - 'scripts/table/table.gd'
   workflow_dispatch:
 permissions:
   contents: read
@@ -53,4 +58,29 @@ jobs:
         if: always()
         with:
           name: table-3d-live
+          path: evidence/
+
+  player:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Check the project entry point and both table views
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/f5-data"
+          export MISDEAL_F5_EVIDENCE="$PWD/evidence"
+          mkdir -p evidence
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 300s "$godot" --headless --path . --editor --import --quit >evidence/import.log 2>&1
+          sed -i '/^AchievementNotice=/a F5Smoke="*res://scripts/qa/table_view_smoke.gd"' project.godot
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 240s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 1280x720 2>&1 | tee evidence/player.log
+          grep -Fq F5_TABLE_PASS evidence/player.log
+          if grep -Eq '^ERROR:|SCRIPT ERROR|Shader compilation failed' evidence/player.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: table-f5
           path: evidence/

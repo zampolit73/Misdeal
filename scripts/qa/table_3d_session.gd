@@ -1,19 +1,8 @@
-extends Node
+extends "res://scripts/table/table_scenery.gd"
 const STAGE := preload("res://scripts/qa/table_3d_stage.gd")
 const SAVE := preload("res://scripts/core/run_save_service.gd")
 const TABLE := "res://scenes/table/table.tscn"
-var enabled := true
 var evidence := ""
-var base_visibility := {}
-var table: Control
-var original_positions := {}
-var _elapsed := 0.0
-# Keep immutable shelf resources across room changes only for this QA run.
-var _bindings: Dictionary = {}
-
-func _exit_tree() -> void:
-	_bindings.clear()
-
 
 func launch() -> void:
 	var session := get_parent()
@@ -47,66 +36,7 @@ func _enter_scene() -> void:
 		if scene != null and scene.scene_file_path == get_parent().HUB:
 			queue_free()
 		return
-	table = scene as Control
-	original_positions.clear()
-	base_visibility.clear()
-	for key in ["Background","WizardBackdrop","TableVisual"]:
-		base_visibility[key] = table.get_node(key).visible
-	_apply()
-
-func _apply() -> void:
-	var stage := table.get_node_or_null("DealerHall")
-	if enabled and stage == null:
-		stage = STAGE.new()
-		stage.hall.furniture.folios.cache = _bindings
-		stage.name = "DealerHall"
-		stage.night_clock = _elapsed
-		table.add_child(stage)
-		if stage.body_study == null or stage.costume_surfaces != 10:
-			enabled = false
-	if not enabled and stage != null:
-		table.remove_child(stage)
-		stage.queue_free()
-	_place_counter("DeckCount", "КОЛОДА", 286)
-	_place_counter("DiscardCount", "СБРОС", 994)
-	for key: String in base_visibility:
-		table.get_node(key).visible = false if enabled else base_visibility[key]
-
-# The original 2D painting carries the captions. Keep the live labels and their pulses.
-func _place_counter(key: String, caption: String, center: float) -> void:
-	var count := table.get_node(key) as Label
-	var mask := table.get_node(key+"Mask") as ColorRect
-	var plate := mask.get_node_or_null("HallCaption") as Label
-	if not enabled:
-		if original_positions.has(key):
-			count.position = original_positions[key]
-			mask.position = original_positions[key+"Mask"]
-		if plate != null:
-			plate.free()
-		return
-	if plate != null:
-		return
-	original_positions[key] = count.position
-	original_positions[key+"Mask"] = mask.position
-	mask.position = Vector2(center - mask.size.x * 0.5, 628)
-	count.position = Vector2(center + 44, 640) - count.size * 0.5
-	plate = Label.new()
-	plate.name = "HallCaption"
-	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	plate.text = caption
-	plate.position = Vector2(mask.size.x * 0.5 - 68, -3)
-	plate.size = Vector2(136, 30)
-	plate.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	plate.add_theme_font_override("font", count.get_theme_font("font"))
-	plate.add_theme_font_size_override("font_size", 14)
-	plate.add_theme_color_override("font_color", Color("eac998"))
-	var border := StyleBoxFlat.new()
-	border.bg_color = Color("160e0b")
-	border.border_color = Color("926338")
-	border.set_border_width_all(1)
-	border.content_margin_left = 12
-	plate.add_theme_stylebox_override("normal", border)
-	mask.add_child(plate)
+	_mount(scene as Control)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F4 and not event.alt_pressed:

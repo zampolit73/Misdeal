@@ -14,6 +14,8 @@ func _pick_card(_screen: Vector2) -> int:
 	return -1
 
 # Supersample the 3D layer only. UI and card hit targets stay in canvas pixels.
+var menu_view := false
+var player_view := false
 var previous_scale := 1.0
 const MemoryGlass := preload("res://scripts/qa/table_3d_memory.gd")
 var memory_glass: MemoryGlass
@@ -38,7 +40,7 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	previous_scale = get_viewport().scaling_3d_scale
-	if DisplayServer.get_name() != "headless":
+	if not player_view and DisplayServer.get_name() != "headless":
 		get_viewport().scaling_3d_scale = maxf(previous_scale,1.5)
 	preview_art = "both"
 	preview_body = true
@@ -80,6 +82,8 @@ func _ready() -> void:
 	reflection.light_color = Color("ffaf5c")
 	reflection.omni_range = 3.4
 	reflection.light_energy = 0.0
+	if menu_view:
+		return
 	var table := get_parent()
 	var index := 0
 	for button: Button in table.offer_buttons:
@@ -142,7 +146,7 @@ func _build_room() -> void:
 	print("TABLE_3D_HALL_PASS")
 
 func _update_castle() -> void:
-	var phase := Vigil.phase_for(RunState.cards_resolved,RunState.is_boss_due())
+	var phase := 0 if menu_view else Vigil.phase_for(RunState.cards_resolved,RunState.is_boss_due())
 	if preview_phase >= 0:
 		phase = preview_phase
 	var hover := memory_glass.emphasis if memory_glass != null else Vector3.ZERO
@@ -295,11 +299,16 @@ func _build_props() -> void:
 		_book(Vector3(side*2.65,1.09,-1.15),0.0)
 		var back := fittings_3d.pile(self,side)
 		_quad(back,BACK_ART,Vector2(1.03,1.57),Vector3.ZERO)
+	if menu_view:
+		fittings_3d.display(18, 5)
+		return
 	_deck_value = get_parent().get_node("DeckCount") as Label
 	_discard_value = get_parent().get_node("DiscardCount") as Label
 	_sync_counts()
 
 func _sync_counts() -> void:
+	if menu_view:
+		return
 	var previous := fittings_3d.shown
 	fittings_3d.display(_deck_value.text.to_int(),_discard_value.text.to_int())
 	if previous!=fittings_3d.shown and _hide_material!=null:

@@ -39,6 +39,7 @@ func _ready() -> void:
 	$Tagline.add_theme_font_override("font", TYPOGRAPHY.face(false, true))
 	status_label.add_theme_font_override("font", TYPOGRAPHY.face())
 	_style_wizard_greeting()
+	preload("res://scripts/table/table_presentation.gd").new().install(self, true)
 
 func _style_wizard_greeting() -> void:
 	# One legible point size for all four live menu responses and both greetings.
@@ -216,6 +217,9 @@ func _refresh_wizard_line() -> void:
 		$Tagline.text = _wizard_greeting
 		return
 	var index := _wizard_hover_index if _wizard_hover_index >= 0 else _wizard_focus_index
+	var stage := get_node_or_null("DealerHall")
+	if stage != null:
+		stage.inspected = -1 if index < 0 else (0 if index < 2 else 1)
 	if index == 1 and start_button.text == "В QA HUB":
 		$Tagline.text = "«Вернёмся к испытаниям.»"
 	else:

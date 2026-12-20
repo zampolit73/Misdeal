@@ -131,6 +131,7 @@ func _ready() -> void:
 	else:
 		_refresh_table()
 	_show_ledger_relic_mark()
+	preload("res://scripts/table/table_presentation.gd").new().install(self, false)
 
 func _show_ledger_relic_mark() -> void:
 	var root := get_tree().root
