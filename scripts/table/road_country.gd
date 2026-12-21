@@ -146,11 +146,15 @@ void fragment(){
 	vec2 anchor=p;
 	float water=0.0;
 	float glow=0.0;
+	float shade=0.0;
+	float reflection=0.0;
 	if(stop_id==0){
 		float stalks=area(p,vec2(258.0,369.0),vec2(377.0,62.0))
 			+area(p,vec2(1134.0,302.0),vec2(99.0,28.0));
 		p.x+=stalks*(gust*2.6+1.5*sin(0.042*p.x+0.067*p.y+2.41*t));
 		p.y+=0.65*stalks*cos(0.046*p.x+2.3*t);
+		float run=0.026*p.x+0.092*p.y-1.39*t+0.52*gust;
+		shade=stalks*(0.05+0.045*sin(run)+0.021*sin(1.93*run));
 		glow=area(p,vec2(978.0,212.0),vec2(141.0,76.0))*0.17;
 	}else if(stop_id==1){
 		// The foot of the sail stays on deck and the hull stays rigid.
@@ -158,16 +162,27 @@ void fragment(){
 		p.x+=sail*(2.65*gust+sin(0.063*p.y+1.73*t));
 		water=smoothstep(409.0,426.0,p.y)*(1.0-smoothstep(443.0,540.0,p.y))
 			*(1.0-smoothstep(825.0,984.0,p.x));
+		// Windows on the quay reflect in a second stretch of water.
+		float channel=area(p,vec2(1101.0,413.0),vec2(115.0,30.0));
+		float ripple=sin(0.64*p.y+0.055*p.x+2.32*t)+0.7*sin(1.32*p.y-1.7*t);
+		p.x+=channel*ripple*3.1;
+		reflection=channel*smoothstep(0.88,1.61,ripple);
 		p.x+=water*(1.95*sin(0.61*p.y+1.54*t)+1.08*cos(0.3*p.y-1.45*t));
 		p.y+=water*1.32*sin(0.28*p.y+0.07*p.x+1.07*t);
 	}else if(stop_id==2){
 		float canopy=area(p,vec2(236.0,296.0),vec2(190.0,40.0));
 		p.y+=canopy*gust*1.65;
-		glow=(0.11+0.032*sin(4.0*t))*area(p,vec2(1017.0,218.0),vec2(93.0,104.0));
+		float blue=area(p,vec2(1080.0,324.0),vec2(106.0,33.0));
+		p.y+=blue*(1.4*gust+0.82*sin(0.067*p.x-2.6*t));
+		glow+=area(p,vec2(199.0,367.0),vec2(74.0,52.0))*(0.098+0.028*sin(3.3*t));
+		glow+=(0.11+0.032*sin(4.0*t))*area(p,vec2(1017.0,218.0),vec2(93.0,104.0));
 	}else{
 		float fire=area(p,vec2(321.0,333.0),vec2(44.0,40.0));
+		float torch=area(p,vec2(1068.0,348.0),vec2(28.0,38.0));
+		p.y+=torch*2.3*sin(13.9*t+0.23*p.x);
+		glow+=torch*(0.18+0.082*sin(8.7*t)+0.038*sin(13.9*t));
 		p.y+=fire*3.5*sin(11.0*t+0.115*p.x);
-		glow=fire*(0.41+0.18*sin(6.3*t))+0.23*area(p,vec2(980.0,374.0),vec2(55.0,79.0));
+		glow+=fire*(0.41+0.18*sin(6.3*t))+0.23*area(p,vec2(980.0,374.0),vec2(55.0,79.0));
 	}
 	vec3 ink=texture(TEXTURE,clamp(p/vec2(1280.0,720.0),vec2(0.001),vec2(0.999))).rgb;
 	if(stop_id==3){
@@ -183,7 +198,8 @@ void fragment(){
 	float haze=area(anchor,vec2(800.0,242.0),vec2(1000,110));
 	ink=mix(ink,stop_id==3?vec3(0.22,0.26,0.36):vec3(0.81,0.68,0.62),0.105*haze);
 	ink*=mix(0.90,0.63,near_field)*(0.94+0.06*cloud);
-	ink+=vec3(0.99,0.59,0.29)*glow;
+	ink*=1.0-shade;
+	ink+=vec3(0.99,0.59,0.29)*(glow+reflection*grey*0.48);
 	ink+=vec3(0.044,0.079,0.10)*water*grey*sin(p.y*0.71+t*1.85);
 	COLOR=vec4(ink,1.0);
 }
@@ -289,6 +305,7 @@ func advance(delta: float) -> void:
 	hours += delta
 	var breeze := 0.64*sin(hours*1.36)+0.27*sin(hours*2.73)+0.19*cos(hours*0.55)
 	var sunlight := 0.75+0.18*cos(hours*0.37)+0.07*sin(hours*0.93)
+	pavilion.finish.set_shader_parameter("sunlight",sunlight)
 	pavilion.advance(delta,hours,breeze)
 	finish.set_shader_parameter("hours",hours)
 	finish.set_shader_parameter("gust",breeze)

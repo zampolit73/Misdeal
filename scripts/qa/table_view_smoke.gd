@@ -313,7 +313,17 @@ func _road_stops(deck: Control) -> void:
 	assert(world.pavilion._freedom(475.0) > world.pavilion._freedom(568.0))
 	var initial_train: Vector2 = world.pavilion.finish.get_shader_parameter("train")
 	var excursion := 0.0
-	# Keep the passing cart in the harvest study regardless of import or
+	var crowd: Control = world.traffic
+	assert(crowd._cels.size() == 5 and crowd._seller != null)
+	for role in crowd._cels:
+		for state in ["walk","idle"]:
+			var cells: Array = crowd._cels[role][state]
+			assert(cells.size() == (6 if state=="walk" else 4))
+			for cel: Texture2D in cells:
+				var image := cel.get_image()
+				assert(image.get_size() == Vector2i(96,96) and image.get_used_rect().end.y == 93)
+	print("ROAD_CAST_PASS roles=5 cels=50 support=93")
+	# Keep the passing company in the harvest study regardless of import or
 	# menu timing. Restore the live clock before the portrait check.
 	var live_hours: float = world.hours
 	world.hours = 5.0
@@ -327,6 +337,9 @@ func _road_stops(deck: Control) -> void:
 			if frame in [0, 5, 18, 34]:
 				dealer._look(0 if frame == 5 else (1 if frame == 18 else -1))
 			world.advance(1.0/24.0)
+			var sun: float = world.pavilion.finish.get_shader_parameter("sunlight")
+			assert(sun>0.49 and is_equal_approx(sun,world.finish.get_shader_parameter("cloud")))
+			assert(crowd.stop == place)
 			var train: Vector2 = world.pavilion.finish.get_shader_parameter("train")
 			assert(train.is_finite() and train.length() < 2.0)
 			excursion = maxf(excursion,train.distance_to(initial_train))

@@ -37,6 +37,7 @@ uniform vec2 train;
 uniform float hours;
 uniform vec3 weather = vec3(1.0);
 uniform float dusk;
+uniform float sunlight = 1.0;
 varying vec3 local;
 varying float ridge;
 varying float edge_distance;
@@ -118,11 +119,27 @@ void fragment(){
 		c=velvet*(0.70+0.17*sheen+0.12*dust);
 		c+=vec3(0.123,0.068,0.049)*(0.3+0.7*sheen)*pile;
 		c+=vec3(0.17,0.112,0.044)*stitch*(0.29+0.71*sheen);
+		// The low sun reaches the inside through the thin folds. The
+		// embroidered hem, overlapping cloth and the leather tie stay dense.
+		float day=1.0-smoothstep(0.67,1.0,dusk);
+		float direct=sunlight*day*(0.58+0.42*smoothstep(580.0,1080.0,p.x));
+		float thin=(1.0-stitch)*(0.62+0.38*dust)*smoothstep(0.035,0.39,dye.r);
+		vec3 transmitted=mix(vec3(0.39,0.091,0.026),vec3(0.48,0.053,0.013),dusk);
+		float swing=0.026*sway.y+0.008*sin(2.8*hours);
+		vec2 lamp_gap=(p-vec2(141.0+115.0*swing,208.0))/vec2(109.0,132.0);
+		float wick=0.94+0.036*sin(6.8*hours)+0.024*cos(14.7*hours);
+		float bounce=exp(-dot(lamp_gap,lamp_gap))*wick*(0.65+0.6*dusk);
+		c+=vec3(0.19,0.079,0.022)*bounce*(0.23+0.77*sheen);
 		if(k>1.5){
 			float tie_shade=1.0-0.43*exp(-0.0021*(p.y-198.0)*(p.y-198.0));
 			float facing=dot(n,normalize(vec3(p.x<640.0?0.84:-0.84,0.22,0.42)));
 			float rim=pow(max(0.0,facing),3.0);
 			float lap=smoothstep(-0.94,0.56,ridge);
+			float exposed=1.0-smoothstep(4.0,85.0,edge_distance);
+			float roll=0.5+0.5*sin(0.024*p.y-0.009*local.z+1.7*sway.x);
+			float back=exposed*thin*(0.36+0.64*roll)*smoothstep(199.0,247.0,p.y);
+			c+=transmitted*direct*back*(0.56+0.44*rim);
+			c+=vec3(0.035,0.066,0.134)*(1.0-day)*exposed*rim;
 			c*=tie_shade*(0.59+0.49*lap);
 			c+=vec3(0.097,0.029,0.014)*rim*(0.31+0.69*lap);
 			// Worn piping follows the moving selvedge, not the screen.
@@ -131,6 +148,8 @@ void fragment(){
 			c+=trim*vec3(0.38,0.211,0.068)*(0.4+0.6*lap)*(0.69+0.31*dust);
 			c*=1.0-0.23*smoothstep(508.0,569.0,p.y);
 		}else{
+			float scallop=smoothstep(41.0,144.0,p.y);
+			c+=transmitted*direct*thin*scallop*(0.28+0.46*pile);
 			c*=0.86+0.22*sheen;
 			c+=vec3(0.073,0.032,0.009)*stitch*pile;
 		}

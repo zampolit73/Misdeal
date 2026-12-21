@@ -1,11 +1,6 @@
 extends Control
 ## Distant actors are drawn behind the meshes. All trajectories are sampled
 ## from the presentation clock, so re-entering a deal never spawns a queue.
-const INK := Color("402827")
-const OAK := Color("77432a")
-const CLOAK := Color("893729")
-const WHEAT := Color("d29a57")
-const IRON := Color("636171")
 var stop := 0
 var time := 0.0
 var breeze := 0.0
@@ -14,6 +9,46 @@ const CENTER := Vector2(640,360)
 var _view := Transform3D.IDENTITY
 var _frame := -1
 var _lamp := 0.0
+
+
+const Animations := preload("res://scripts/battle/unit_animation_library.gd")
+const MERCHANT := preload("res://assets/pixel/travel/act2_batch4/market/merchant_idle.webp")
+const MEDIC := "road_field_medic"
+const TRAPPER := "road_trapper"
+const STANDARD := "road_banner"
+const GUARD := "royal_deserter_shield"
+const SPEAR := "road_spearman"
+const LIGHT := [Color(1.13,0.99,0.88),Color(0.91,0.94,1.09),Color(1.18,0.91,0.76),Color(0.82,0.83,1.03)]
+var _cels := {}
+var _seller: Texture2D
+
+
+func _ready() -> void:
+	# Keep mip chains local to these small silhouettes. Never filter across
+	# cell boundaries or modify the atlas used by the battle renderer.
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	for role in [MEDIC,TRAPPER,STANDARD,GUARD,SPEAR]:
+		var sheet := Animations.get_frames(role)
+		if sheet == null:
+			continue
+		var atlas := (sheet.get_frame_texture("idle",0) as AtlasTexture).atlas.get_image()
+		_cels[role] = {}
+		for state in ["idle","walk"]:
+			var cells: Array[Texture2D] = []
+			for i in sheet.get_frame_count(state):
+				var tile := sheet.get_frame_texture(state,i) as AtlasTexture
+				var image := atlas.get_region(Rect2i(tile.region))
+				cells.append(_filtered(image))
+			_cels[role][state] = cells
+	_seller = _filtered(MERCHANT.get_image())
+
+
+func _filtered(source: Image) -> Texture2D:
+	if source.is_compressed():
+		source.decompress()
+	source.fix_alpha_edges()
+	source.generate_mipmaps()
+	return ImageTexture.create_from_image(source)
 
 
 func follow(view: Transform3D) -> void:
@@ -43,34 +78,18 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO,0,size/Vector2(1280,720))
 	_atmosphere()
 	_birds()
-	var t := fmod(time,64.0)
 	match stop:
 		0:
 			_smoke(Vector2(241,250),Color(0.91,0.84,0.78,0.13))
-			if t<14.0:
-				_road(t/14.0,0)
-			elif t>23.0 and t<34.0:
-				_road((t-23.0)/11.0,1)
-			elif t>46.0 and t<53.0:
-				_road((t-46.0)/7.0,2)
+			_fields()
 		1:
-			_smoke(Vector2(1130,193),Color(0.83,0.73,0.70,0.14))
-			for i in 2:
-				var u := fmod(time*0.042+0.18+i*0.36,1.0)
-				_pose(Vector2(915+270*u,330+18*u),0.48,1)
-				_walker(time*6+i*2,i==1,CLOAK if i==1 else OAK)
+			_smoke(Vector2(1118,223),Color(0.83,0.73,0.70,0.12))
+			_wharf()
 		2:
-			for i in 6:
-				var u := fmod(time*0.042+0.16*i,1.0)
-				var x := lerpf(102,434,u) if i%2 else lerpf(1161,828,u)
-				_pose(Vector2(x,434-67*u+7*sin(i)),1.03-0.41*u,1 if i%2 else -1)
-				_walker(6.0*time+i,i==3,[OAK,IRON,CLOAK][i%3])
+			_market()
 		3:
-			_smoke(Vector2(321,333),Color(0.41,0.38,0.42,0.22))
-			for i in 4:
-				var patrol := sin(0.56*time+1.54*i)
-				_pose(Vector2(971+31*i+13*patrol,351+10*i+3*sin(i)),0.86+0.098*i,1 if i<2 else -1)
-				_walker(patrol*6,true,Color("4c2720"))
+			_smoke(Vector2(321,334),Color(0.41,0.38,0.42,0.18))
+			_checkpoint()
 	draw_set_transform(Vector2.ZERO)
 
 
@@ -84,129 +103,84 @@ func _ground_point(p: Vector2) -> Vector2:
 	return project_point(p,distance)
 
 
-func _pose(p: Vector2, s: float, facing: int) -> void:
+func _actor(role: String, foot: Vector2, height: float, facing: int, cycle: float,
+		walk: bool, light: Color, rail: float = 0.0) -> void:
+	if not _cels.has(role) or light.a <= 0.001:
+		return
+	var cells: Array[Texture2D] = _cels[role]["walk" if walk else "idle"]
+	var frame := floori(fposmod(cycle,1.0)*cells.size()) % cells.size()
+	# The 96px Act II sheets have the same support line at row 93.
+	var scale_px := height/78.0
 	var unit := size/Vector2(1280,720)
-	draw_set_transform(_ground_point(p)*unit,0,Vector2(s*facing,s)*unit)
-	draw_line(Vector2(-12,0),Vector2(11,1),Color(0.09,0.04,0.08,0.52),3.5,true)
+	var base := _ground_point(foot)
+	if rail<=0.0:
+		draw_set_transform(base*unit,0,Vector2(height*0.34,height*0.064)*unit)
+		draw_circle(Vector2(0.34,0.0),1.26,Color(0.09,0.045,0.07,0.24*light.a))
+		draw_circle(Vector2.ZERO,0.92,Color(0.08,0.035,0.05,0.52*light.a))
+	draw_set_transform(base*unit,0,Vector2(facing,1)*unit*scale_px)
+	var visible_rows := minf(96.0,93.0-rail/scale_px) if rail>0.0 else 96.0
+	draw_texture_rect_region(cells[frame],Rect2(-48,-93,96,visible_rows),
+		Rect2(0,0,96,visible_rows),LIGHT[stop]*light)
 
 
-func _road(u: float, actor: int) -> void:
-	var path := Vector2(962,393).bezier_interpolate(Vector2(1069,357),Vector2(960,339),Vector2(923,330),u)
-	var s := (1.0-smoothstep(0.87,1.0,u))*(0.88-0.57*u)
-	if s<0.05:
-		return
-	for i in 4:
-		var a := float(i)
-		draw_circle(_ground_point(path)-Vector2(13+a*3,5+4*sin(2*time+a)),s*(6+a),Color(0.84,0.63,0.43,0.09))
-	_pose(path,s,-1)
-	if actor==1:
-		_walker(time*7,false,OAK)
-		_pose(path+Vector2(12,-1)*s,s*0.94,-1)
-		_walker(time*7+2,false,CLOAK)
-	else:
-		if actor==0:
-			_wagon()
-		_horse(actor==2)
+func _fields() -> void:
+	# Out of the bend, down the rutted road, then behind the table rim.
+	# The lateral speed grows with apparent height as the company approaches.
+	for i in range(2,-1,-1):
+		var age := fposmod(time-2.35-i*1.38,18.0)
+		if age>8.0:
+			continue
+		var u := age/8.0
+		var foot := Vector2(946,349).bezier_interpolate(Vector2(958,351),
+			Vector2(1013,385),Vector2(1035,430),u)
+		var opacity := smoothstep(0.0,0.14,u)*(1.0-smoothstep(0.84,1.0,u))
+		var sun := 0.91+0.08*sin(0.078*foot.x+time)
+		_actor([MEDIC,STANDARD,TRAPPER][i],foot,24.0+26.0*u,1,
+			age*0.76+0.28*i,true,Color(1.18,sun+0.13,sun,opacity))
 
 
-func _walker(phase: float, guard: bool, coat: Color) -> void:
-	var step := sin(phase)
-	if guard:
-		_sentry(step,cos(phase))
-		return
-	var hip := Vector2(0,-12-absf(step))
-	for side: int in [-1,1]:
-		var ankle := Vector2(side*5*step,-1-maxf(0,side*cos(phase))*3)
-		draw_line(hip,ankle,INK,3,true)
-		draw_line(ankle,ankle+Vector2(2,0),INK,2,true)
-		draw_line(hip+Vector2(0,-9),hip+Vector2(-side*step*5,0),INK,3,true)
-	draw_line(hip+Vector2(0,2),hip+Vector2(0,-11),INK,10,true)
-	draw_line(hip+Vector2(1,1),hip+Vector2(1,-10),coat,7,true)
-	draw_line(hip+Vector2(-4,-3),hip+Vector2(4,-3),INK,2)
-	draw_circle(hip+Vector2(1,-15),4.2,INK)
-	draw_circle(hip+Vector2(2,-15),2.9,Color("c48752"))
-	draw_line(hip+Vector2(-3,-17),hip+Vector2(4,-17),OAK,4,true)
+func _wharf() -> void:
+	# The quay rail crosses in front of the porters' shins.
+	_actor(TRAPPER,Vector2(1128,341),28.0,-1,time*0.59,false,Color(1.17,1.04,0.95),9.0)
+	var age := fposmod(time,22.0)
+	var x := 1244.0-20.5*age
+	var sill := 343.0-0.026*(x-956.0)
+	var window := 0.5+0.5*cos((x-1080.0)*0.126)
+	_actor(MEDIC,Vector2(x,sill),26.0,-1,age*0.86,true,
+		Color(1.01+0.40*window,1.02+0.21*window,1.0),8.0)
 
 
-func _sentry(step: float, stride: float) -> void:
-	# Pikes, kettle hats and a shaded kite shield at a 30 px body height.
-	var y := -13.0-1.4*absf(step)
-	var near := Color("251922")
-	var iron := Color("4f4142")
-	var copper := Color("b37a48")
-	draw_line(Vector2(-11,1),Vector2(10,1),Color(0.12,0.06,0.09,0.39),3,true)
-	for side in [-1,1]:
-		var toe := Vector2(side*(2+step*3.8),-1.0-maxf(0,side*stride)*2.1)
-		var knee := Vector2(1.5+toe.x*0.7,-6.8)
-		draw_line(Vector2(side*2,y),knee,near,4.1,true)
-		draw_line(knee,toe,near,3.2,true)
-		draw_line(toe,toe+Vector2(2,0),near,2.1,true)
-	var tip := Vector2(11.0+1.5*step,y-29)
-	draw_line(Vector2(7,-1),tip,Color("34211a"),1.6,true)
-	draw_colored_polygon(PackedVector2Array([tip+Vector2(-1.6,2),tip+Vector2(0.6,-5),tip+Vector2(1.5,2)]),iron)
-	draw_line(tip+Vector2(0.5,-5),tip+Vector2(1.2,1),copper,0.74,true)
-	draw_colored_polygon(PackedVector2Array([Vector2(-6,y-10),Vector2(-1,y-12),Vector2(6,y-9),
-		Vector2(5,y),Vector2(7,y+5),Vector2(-8+1.5*step,y+5)]),near)
-	draw_line(Vector2(4,y-8),Vector2(8,y-4),iron,4,true)
-	draw_line(Vector2(5,y-7),Vector2(9,y-4),copper,0.8,true)
-	draw_circle(Vector2(0,y-14),3.8,near)
-	draw_line(Vector2(2,y-15),Vector2(2,y-12),Color("926045"),1.9,true)
-	draw_arc(Vector2(0,y-15),3,PI,TAU,6,iron,2.2,true)
-	draw_line(Vector2(-4.7,y-15),Vector2(5,y-15.6),near,1.8,true)
-	draw_line(Vector2(1.0,y-18),Vector2(3.5,y-16),copper,0.88,true)
-	var rim := PackedVector2Array([Vector2(-8,y-7),Vector2(-3,y-10),Vector2(2,y-8),
-		Vector2(1,y+0.5),Vector2(-2,y+4),Vector2(-7,y+0.5),Vector2(-8,y-7)])
-	draw_colored_polygon(rim,Color("452425"))
-	draw_polyline(rim,Color("20161c"),1.4,true)
-	draw_line(rim[1],rim[2],copper,0.8,true)
-	draw_line(rim[2],rim[3],Color("815136"),0.7,true)
-	draw_circle(Vector2(-3,y-4),1.6,near)
-	draw_circle(Vector2(-2.6,y-4.4),0.83,copper)
+func _market() -> void:
+	# The copperware counter hides the lower part of the shopkeeper.
+	var unit := size/Vector2(1280,720)
+	var counter := _ground_point(Vector2(218,437))
+	draw_set_transform(counter*unit,0.009*sin(1.87*time),unit)
+	var height := 67.0+0.65*sin(2.4*time)
+	var width := 109.0*_seller.get_width()/_seller.get_height()
+	draw_texture_rect_region(_seller,Rect2(-width*0.5,-height,width,height),
+		Rect2(0,0,_seller.get_width(),_seller.get_height()*0.61),Color(1.24,0.99,0.80))
+	# People pass in front of the goods, below the pitched awnings.
+	var x := 486.0-34.0*fposmod(time,16.0)
+	_actor(MEDIC,Vector2(x,486),81.0,-1,time*0.67,true,Color(0.98,0.91,0.88))
+	_actor(TRAPPER,Vector2(1122,483),76.0,-1,time*0.64,false,Color(1.13,1.04,0.96))
 
 
-func _horse(rider: bool) -> void:
-	var phase := time*(9.0 if rider else 5.4)
-	var saddle := Vector2(0,-22+1.4*sin(2*phase))
-	for i in 4:
-		var cycle := phase+i*PI+0.64*floorf(i/2.0)
-		var hip := saddle+Vector2(-10 if i<2 else 10,2)
-		var toe := Vector2(hip.x+6*sin(cycle),-1.0-5.0*maxf(0.0,cos(cycle)))
-		var knee := hip.lerp(toe,0.51)+Vector2(-3 if i<2 else 3,-1)
-		draw_line(hip,knee,INK,4,true)
-		draw_line(knee,toe,INK,2.6,true)
-	var poll := saddle+Vector2(16,-13+1.2*cos(phase))
-	draw_line(saddle+Vector2(-14,0),saddle+Vector2(12,0),INK,16,true)
-	draw_line(saddle+Vector2(8,1),poll,INK,10,true)
-	draw_line(poll,poll+Vector2(10,7),INK,7,true)
-	draw_line(poll,poll+Vector2(8,5),OAK,4,true)
-	draw_line(saddle+Vector2(-11,-2),saddle+Vector2(-19,-2),INK,6,true)
-	draw_line(saddle+Vector2(-18,-2),saddle+Vector2(-24+3*sin(phase),13),INK,3.5,true)
-	draw_line(saddle+Vector2(-10,-2),saddle+Vector2(9,-2),OAK,9,true)
-	draw_line(saddle+Vector2(-5,-8),saddle+Vector2(-5,4),WHEAT,2.5,true)
-	if rider:
-		draw_line(saddle+Vector2(-2,-6),saddle+Vector2(2,-21),CLOAK,10,true)
-		draw_circle(saddle+Vector2(2,-25),4.7,INK)
-		draw_line(saddle+Vector2(0,-16),poll+Vector2(-7,4),INK,3.4,true)
-		draw_line(saddle+Vector2(0,-7),saddle+Vector2(6,7),INK,4,true)
-
-
-func _wagon() -> void:
-	var hub := Vector2(-47,-11)
-	draw_line(hub+Vector2(5,-3),Vector2(6,-17),OAK,3.2,true)
-	draw_rect(Rect2(-70,-29,45,17),INK)
-	for i in 4:
-		var p := Vector2(-64+11*i,-31-3*sin(i))
-		draw_circle(p,6.8,OAK)
-		draw_circle(p+Vector2(1,-1),5.6,WHEAT)
-	for i in 3:
-		draw_line(Vector2(-70,-27+5*i),Vector2(-25,-27+5*i),OAK,3)
-	for x in [-66,-30]:
-		draw_line(Vector2(x,-30),Vector2(x,-12),INK,2)
-	for i in 5:
-		var spoke := Vector2.from_angle(time*1.88+PI*i/5.0)*10
-		draw_line(hub-spoke,hub+spoke,INK,1.35,true)
-	draw_arc(hub,10.4,0,TAU,16,INK,3,true)
-	draw_circle(hub,3,WHEAT)
+func _checkpoint() -> void:
+	# One stationary pair faces the road. Relief comes out of the arch
+	# into the brazier's light and passes in front of the right guard.
+	var fire := 0.78+0.14*sin(8.7*time)+0.08*sin(13.9*time)
+	_actor(SPEAR,Vector2(967,397),41.0,1,time*0.61,false,Color(1.32,1.07,0.89))
+	_actor(GUARD,Vector2(1033,404),47.0,-1,time*0.72+0.45,false,
+		Color(1.0+0.86*fire,0.94+0.37*fire,0.89))
+	for i in range(1,-1,-1):
+		var age := fposmod(time-10.24-1.72*i,16.0)
+		if age>8.0:
+			continue
+		var u := age/8.0
+		var foot := Vector2(985+196*u,397+28*u+62*u*u)
+		var torch := fire*(1.0-smoothstep(0.0,67.0,absf(foot.x-1068.0)))
+		_actor(STANDARD if i==0 else SPEAR,foot,35+38*u,1,
+			age*0.82+0.3*i,true,Color(1.29+0.76*torch,1.02+0.34*torch,0.93,smoothstep(0.0,0.08,u)*(1.0-smoothstep(0.90,1.0,u))))
 
 
 func _birds() -> void:
