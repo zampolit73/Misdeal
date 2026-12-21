@@ -526,14 +526,16 @@ void fragment(){
 		if(mat>14.5){
 			// A pointed opening with a narrow centre bar and deep sill.
 			vec2 uv=abs(UV-0.5)*2.0;
-			float span=clamp((1.0-UV.y)*3.57,0.0,1.0);
-			float lit_glass=1.0-smoothstep(0.62,1.03,uv.x+1.0-span);
-			float lead=mix(0.40,1.0,smoothstep(0.02,0.25,uv.x));
+			// Stonework.face maps the peak to v=0 and the sill to v=1.
+			float span=clamp(UV.y*3.47,0.0,1.0);
+			if(uv.x>span+0.08) discard;
+			float lit_glass=1.0-smoothstep(0.67,1.03,uv.x+1.0-span);
+			float lead=mix(0.58,1.0,smoothstep(0.02,0.23,uv.x));
 			lead*=0.52+0.48*smoothstep(0.01,0.079,abs(UV.y-0.59));
-			float hearth=0.83+0.17*sin(p.x*9.83+0.72*t+2.4*fog);
+			float hearth=1.02+0.13*sin(p.x*9.83+0.72*t+2.4*fog);
 			float light=(silent?0.0:1.0)*seed*lead*lit_glass*glow*hearth;
 			col=mix(vec3(0.026,0.036,0.074),haze,0.11+0.29*low);
-			col+=mix(vec3(0.96,0.334,0.067),vec3(1.0,0.713,0.303),UV.y)*light;
+			col+=mix(vec3(1.04,0.408,0.086),vec3(1.24,0.726,0.285),UV.y)*light;
 		}else if(mat>13.5){
 			// Eight amber petals with lead separating the inner ruby glass.
 			// Filter in pane space so spokes merge at the smaller resolution.
@@ -549,8 +551,13 @@ void fragment(){
 			float heart=1.0-smoothstep(0.156,0.245+0.32*pane_width,r);
 			vec3 amber=mix(vec3(0.76,0.214,0.047),vec3(1.0,0.718,0.31),smoothstep(0.33,0.72,r));
 			col=vec3(0.037,0.043,0.076)+0.19*haze;
-			col+=(amber*glass+vec3(0.78,0.402,0.118)*ring+vec3(1.0,0.684,0.29)*heart)
-				*(0.84+0.075*sin(t*2.0)+0.08*mist)*(1.0-0.29*red);
+			// The belfry sits beyond the torch bearer, behind more haze.
+			float uneven=0.85+0.15*cos(3.0*angle+0.78);
+			vec3 ruby=vec3(0.56,0.075,0.034);
+			vec3 panes=mix(ruby,amber,0.63+0.31*cos(4.0*angle))*glass*uneven;
+			panes+=vec3(0.39,0.146,0.037)*ring+vec3(0.92,0.521,0.138)*heart;
+			col+=panes*(0.64+0.027*sin(t*2.0))*(1.0-0.29*red);
+			col=mix(col,haze,0.21+0.25*mist);
 		}else if(mat>12.5){
 			// The small watch flag echoes the two standards inside the hall.
 			float border=smoothstep(0.36,0.489,abs(UV.y-0.5));
