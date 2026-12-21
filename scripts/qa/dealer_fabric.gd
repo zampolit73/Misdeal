@@ -338,7 +338,10 @@ void fragment(){
 	float plain=(1.0-border)*clamp(hood+coat+sleeve,0.0,1.0);
 	float lay=0.5+0.5*sin(18.0*pos.y+3.6*pos.x+1.41*gather+1.9*sin(6.3*pos.x));
 	float loft_band=plain*(0.61+0.39*tuft)*(0.42+0.58*lay);
-	ALBEDO*=1.0-0.13*plain+0.21*loft_band;
+	// Raised wool picks up grazing light while the troughs stay matte.
+	float wool_edge=pow(1.0-clamp(abs(dot(NORMAL,VIEW)),0.0,1.0),2.0)*plain*hollow;
+	EMISSION+=wool_edge*(0.52+0.48*nap)*(vec3(0.081,0.041,0.025)*lamp+vec3(0.037,0.052,0.095)*window_wrap);
+	ALBEDO*=1.0-0.17*plain+0.25*loft_band;
 	EMISSION*=1.0-0.19*plain+0.16*loft_band;
 	EMISSION+=loft_band*hollow*(vec3(0.036,0.019,0.015)*lamp+vec3(0.019,0.032,0.056)*window_wrap);
 	EMISSION+=lining*vec3(0.081,0.017,0.012)*(0.3+0.7*lamp);

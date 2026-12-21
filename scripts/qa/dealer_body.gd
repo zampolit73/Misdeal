@@ -338,6 +338,8 @@ func _carry(time: float, breath: float, selected: int, beat: float) -> void:
 	var dt := time-hood_last
 	var drive := head_follow+0.31*window_glance+0.14*sin(idle_age*0.63)*smoothstep(2.0,4.5,idle_age)
 	var goal := Vector3(0.044*drive,0.013*breath-0.025*beat,0.029*breath+0.056*absf(drive)+0.098*beat)
+	goal.z += (0.042*vigil+0.049*scrutiny-0.026*mood)*(1.0-beat)
+	goal.y -= 0.011*scrutiny
 	var reach := Vector2(beat if selected==1 else 0.0,beat if selected==0 else 0.0)
 	var lift := reach*0.072+Vector2(-1.0,1.0)*drive*0.034+Vector2.ONE*breath*0.020
 	if dt<0.0 or dt>0.25:
@@ -584,7 +586,8 @@ func _settle_hood(time: float) -> void:
 		goal -= Vector2(torso_speed.x,torso_speed.z)*carry*0.31
 		if i>0:
 			goal.y -= shoulder_shift[i-1].y*0.32
-		var freq := 22.0 if i==0 else 13.5+side*0.7
+		# Let the shoulder folds settle a little later than the crown.
+		var freq := 22.0 if i==0 else 12.1+side*0.85
 		var angle: Vector2 = hood_angles[i]
 		var speed: Vector2 = hood_speed[i]
 		if dt<0.0 or dt>0.25:
@@ -725,7 +728,9 @@ void fragment() {
 	float crease_pair=exp(-pow(abs(fold-0.024)/(0.009+aa*0.33),2.0))*digits_mask;
 	base*=vec3(1.0)+tendon_core*vec3(0.14,0.13,0.12)-crease_pair*detail*vec3(0.08,0.13,0.16);
 	base*=mix(vec3(1.0),vec3(1.05,0.88,0.83),0.61*pad+0.52*joint);
-	float relief=0.18*tendon_core-0.075*crease_pair+0.31*vein+0.39*pores-0.26*bend-0.12*worn+0.25*tendon-0.33*thumb_fold-0.14*fine_bend;
+	float joint_rim=digits_mask*exp(-pow(abs(fold-0.068)/(0.028+aa*0.4),2.0));
+	base*=vec3(1.0)+vec3(0.12,0.065,0.041)*joint_rim-vec3(0.07,0.09,0.11)*bend;
+	float relief=0.13*joint_rim+0.23*tendon_core-0.075*crease_pair+0.31*vein+0.39*pores-0.26*bend-0.12*worn+0.25*tendon-0.33*thumb_fold-0.14*fine_bend;
 	NORMAL=normalize(NORMAL+vec3(-dFdx(relief),dFdy(relief),0.0)*detail*0.85);
 	// The inter-finger and ring shadows travel with the hand. Sample
 	// world light with the current skinned normal during a dismissal.
@@ -782,7 +787,8 @@ void fragment(){
 	float nail_edge=bed*(1.0-smoothstep(0.68,0.93,abs(x)));
 	ALBEDO*=vec3(0.84,0.89,0.94)+0.087*nail_edge;
 	ALBEDO+=vec3(0.087,0.063,0.042)*crescent*nail_edge;
-	SPECULAR=0.12+0.17*nail_edge;
+	ALBEDO*=1.0-0.23*(1.0-nail_edge)*(1.0-tip);
+	SPECULAR=0.10+0.23*nail_edge;
 	ROUGHNESS=0.55-0.11*bed+ridge*0.018;
 }
 """
@@ -819,8 +825,10 @@ void fragment(){
 	float rim=pow(max(0.0,dot(r,normalize(vec3(0.87,0.45,0.19)))),20.0);
 	float band=pow(max(0.0,1.0-abs(r.y-0.58)),6.0);
 	ALBEDO=vec3(0.46,0.243,0.086)*(0.58+0.42*COLOR.r);
-	METALLIC=0.66;
-	ROUGHNESS=0.32;
+	float oxide=1.0-smoothstep(0.22,0.90,COLOR.r);
+	ALBEDO=mix(ALBEDO,vec3(0.069,0.065,0.032),oxide*0.73);
+	METALLIC=0.74-0.36*oxide;
+	ROUGHNESS=0.28+0.25*oxide;
 	EMISSION=vec3(0.93,0.69,0.34)*(hit*(0.51+0.49*COLOR.g)+0.33*band*COLOR.a)
 		+vec3(0.56,0.51,0.40)*rim*(0.55+0.45*COLOR.b);
 	EMISSION+=hearth.x*vec3(0.59,0.33,0.09)*hit*hit*COLOR.g;
@@ -1180,6 +1188,8 @@ func _feather_ends(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) -
 				var t := lerpf(root,1.0,f)
 				var curl := 0.023*sin(t*10+u*4)+0.009*sin(14*t+guide*0.67)
 				var x := 0.294*u*(1.0-0.43*pow(t,2.25))+curl*t+0.011*sin(PI*t)*u+0.008*sin(11*t+3*u)
+				# Separate hanging bundles near the tips without moving their roots.
+				x += f*f*(0.013*sin(guide*2.3)+0.006*sin(7.0*f+strand))
 				x += bend*f+spread*(0.5+sin(PI*f))+0.017*u*sin(PI*f)
 				if loose:
 					x += 0.032*sin(PI*f)*signf(u)
@@ -1654,7 +1664,11 @@ void fragment(){
 	float flank=smoothstep(0.07,0.20,ax);
 	float comb=(0.31+0.69*salt)*(0.31+0.69*band)*coarse;
 	glint+=depth*(vec3(0.078,0.082,0.092)+0.22*incoming)*(comb+0.19*flank);
-	glint*=1.0-0.19*lip_shadow;
+	float silver_lock=smoothstep(0.39,0.92,sin(78.0*root+1.1*sin(8.0*y+root*33.0)));
+	float tips=1.0-smoothstep(1.15,1.69,y);
+	glint*=1.0-0.26*lip_shadow;
+	glint+=depth*vec3(0.093,0.096,0.105)*silver_lock*(0.28+tips)*(0.42+0.58*salt);
+	hair*=mix(vec3(0.78,0.76,0.77),vec3(1.18,1.23,1.27),silver_lock);
 	vec3 under=mix(pigment.rgb*veil,mix(diffuse,hair,locks),painted);
 	ALBEDO=mix(under,pigment.rgb*0.71,shine);
 	EMISSION=mix(scatter,glint,locks)*painted+pigment.rgb*shine*(0.30+0.21*shine);
@@ -1668,6 +1682,15 @@ void fragment(){
 	SPECULAR=mix(0.105*veil*ao,0.015,locks)+0.15*shine;
 	ROUGHNESS=0.73+0.25*locks-0.37*shine-0.19*flesh*shine_zone;
 	SPECULAR+=0.106*flesh*shine_zone*veil;
+	// A cheek catches light below the eye bag as the mouth corner rises.
+	float lift_side=mix(mouth.x,mouth.y,step(0.0,x));
+	float lower_bag=y-1.977-1.72*(ax-0.133)*(ax-0.133)-0.009*lift_side;
+	float under_eye=flesh*feature(vec2((ax-0.157)*13.0,lower_bag*19.0));
+	float fine_skin=1.0-smoothstep(0.004,0.014,footprint);
+	float trough=wrinkle(lower_bag,0.006)+0.46*fine_skin*wrinkle(lower_bag+0.015+0.003*sin(57.0*x),0.003);
+	ALBEDO*=vec3(1.0)-under_eye*(vec3(0.08,0.19,0.15)+0.22*trough);
+	EMISSION+=under_eye*veil*vec3(0.057,0.029,0.016)*wrinkle(lower_bag+0.009,0.008);
+	EMISSION*=1.0-0.32*trough*under_eye;
 	// Keep the back of the cheek and mouth seam inside the hood shadow.
 	float corner=smoothstep(0.064,0.097,abs(x))*exp(-pow(abs(y-1.733)*24.0,2.0));
 	// Restrict the deep occlusion to the seam. The adjacent skin
@@ -1688,7 +1711,7 @@ void fragment(){
 		float lower_roll=wrinkle(line+0.014+0.002*cos(68.0*x),0.0065);
 		float grooves=sin(436.0*x+0.46*sin(163.0*x)+line*48.0);
 		grooves*=1.0-smoothstep(0.003,0.009,footprint);
-		float shine_lip=lower_roll*(0.73+0.20*grooves+0.18*mouth.z);
+		float shine_lip=lower_roll*(0.59+0.22*grooves+0.18*mouth.z+0.61*feature(vec2((x+0.024)*27.0,line*24.0)));
 		vec3 stain=vec3(1.10,0.90,0.91)*(1.0+0.048*grooves);
 		ALBEDO*=mix(vec3(1.0),stain,lip_mask);
 		EMISSION+=lip_mask*(vec3(0.022,0.005,0.004)+vec3(0.052,0.030,0.021)*shine_lip);
@@ -1742,7 +1765,9 @@ void fragment(){
 		vec2 lens_uv=vec2((abs(x)-0.135)/0.019,(y-2.043)/0.018);
 		float r=length(lens_uv);
 		float blur=clamp(0.46*fwidth(r),0.045,0.30);
-		float pupil=smoothstep(0.405-blur,0.405+blur,r);
+		// Contract in daylight and in the last firelit deals.
+		float aperture=0.45-0.085*max(step(0.001,sunrise.x),hearth.z);
+		float pupil=smoothstep(aperture-blur,aperture+blur,r);
 		float border=1.0-smoothstep(0.78-blur,0.98+blur,r);
 		float ray=atan(lens_uv.y,lens_uv.x+0.00001);
 		float spokes=sin(21.0*ray+2.7*r+0.47*sin(7.0*ray));
@@ -1760,7 +1785,10 @@ void fragment(){
 		float reflection=feature((lens-vec2(0.36-0.16*gaze_shift,0.24))*vec2(3.5,5.7));
 		vec3 iris_color=vec3(0.019,0.011,0.008)+vec3(0.48,0.216,0.051)*amber;
 		iris_color+=vec3(0.092,0.041,0.008)*collarette*light;
-		iris_color+=vec3(0.037,0.056,0.081)*reflection;
+		iris_color+=vec3(0.060,0.095,0.146)*reflection;
+		// A secondary reflection along the lower corneal arc.
+		float arc=wrinkle(r-0.76,0.074+blur)*smoothstep(0.22,0.7,-lens.y);
+		iris_color+=vec3(0.11,0.079,0.049)*arc*(1.0-1.9*blur);
 		if(sunrise.x>0.0){
 			iris_color+=vec3(0.22,0.165,0.088)*reflection+vec3(0.46,0.49,0.53)*candle;
 		}else{
@@ -1901,6 +1929,10 @@ func say(line: String) -> void:
 			_syllables.append(Vector2(0.21,0.18))
 
 
+var fixation := 0.0
+var vigil := 0.0
+var scrutiny := 0.0
+
 func act(delta: float, occupied: bool, danger: bool) -> void:
 	_line_age += delta
 	_reaction_age += delta
@@ -1917,6 +1949,12 @@ func act(delta: float, occupied: bool, danger: bool) -> void:
 	voice = voice.lerp(shape,1.0-exp(-31.0*delta))
 	idle_age = 0.0 if occupied or i<_syllables.size() else idle_age+delta
 	var pause := fmod(idle_age,26.0)
+	# A short fixation toward the ring, released before the next gesture.
+	var glance_at_ring := smoothstep(9.04,9.16,pause)*(1.0-smoothstep(10.27,10.39,pause))
+	var small_shift := smoothstep(3.05,3.13,pause)*(1.0-smoothstep(3.56,3.67,pause))
+	fixation = lerpf(fixation,0.006*glance_at_ring-0.0028*small_shift,1.0-exp(-28.0*delta))
+	var assess := smoothstep(16.8,17.6,pause)*(1.0-smoothstep(19.2,20.1,pause))
+	scrutiny = lerpf(scrutiny,assess,1.0-exp(-6.0*delta))
 	var turn := smoothstep(13.0,13.53,pause)*(1.0-smoothstep(14.49,15.16,pause))
 	window_glance = lerpf(window_glance,turn,1.0-exp(-11.0*delta))
 
@@ -1974,7 +2012,7 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	var right := response*(0.17+0.74*bias)
 	left += 0.38*maxf(0.0,mood)
 	right += 0.19*maxf(0.0,mood)
-	pressure += 0.44*maxf(0.0,-mood)
+	pressure = minf(1.0,pressure+0.44*maxf(0.0,-mood)+0.25*vigil+0.33*scrutiny)
 	expression = Vector4(left,right,pressure,clampf(0.36*attended+blink+0.35*beat,0.0,1.0))
 	# The eyes lead the skull during a turn. Use the difference as a
 	# bounded lag so deterministic QA and restored poses need no history.
@@ -1996,7 +2034,8 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	var study := smoothstep(0.12,0.39,glance_down)*(1.0-smoothstep(0.43,0.85,glance_down))
 	var cue := Vector2(1.0-skew,skew)
 	var appraisal := (cue*(question+0.36*study)+Vector2(cue.y,cue.x)*0.38*settle)*(1.0-blink)
-	appraisal += cue*suspicion*0.94
+	appraisal += (cue*suspicion*0.94+Vector2(0.74,-0.21)*scrutiny)*(1.0-blink)
+	mouth_pose.y += 0.30*scrutiny*(1.0-voice.x)
 	if signet_light!=null:
 		signet_light.set_shader_parameter("hearth",hearth)
 	for layer in face_layers:
@@ -2020,6 +2059,7 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		rig.set_bone_pose_scale(eyes[i],Vector3(1.0,1.0-0.985*blink,1.0))
 		# Keep the pupil and its two catchlights on the corneal arc.
 		var gaze_x := 0.013*glance*(1.0-0.35*return_gaze)
+		gaze_x += fixation*(1.0-blink)*(1.0-glance_down)
 		var gaze_y := -0.0036*glance_down+0.00065*breath
 		var recession := (gaze_x*gaze_x+gaze_y*gaze_y)/(2.0*0.082)
 		_offset(irises[i],Vector3(gaze_x,gaze_y,0.003-0.0015*side*glance-recession))
