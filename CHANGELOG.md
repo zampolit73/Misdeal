@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Acts I and II · 2026-12-21** [Dealer and hall V1.27](docs/qa/TABLE_3D_PROTOTYPE.md) refines facial light, beard tips, moving wool, fingers, rings and worn table materials. The castle stall has carved side panels. Passing cloud cover affects both the windows and the room. The host follows the books and glass, reacts to revealed outcomes and leans in toward the last deal. Added checks for shared sky light, five poses and interrupted idle gestures. Fixed an intermediate tabletop shader name collision. No new save data or rule changes.
+
 **Act I · 2026-12-21** Firing Square V1 replaces the central target with wet paving in both formations and waves. The wall, moon, heraldry, lighting and archer positions remain unchanged.
 
 **Act I · 2026-12-21** [Dealer and hall V1.06–V1.14](docs/qa/TABLE_3D_PROTOTYPE.md) connects the host’s gaze, mouth and hands to the deal, printed line and waiting time. Memory progression lights the chapel and paving. The living ward, weathered shelves, banners and hearth share the hall clock. Preserved the table geometry, camera and campaign rules.

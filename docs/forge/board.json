@@ -376,11 +376,11 @@
     },
     {
       "id": "HALL-127",
-      "status": "in_progress",
+      "status": "review",
       "stream": "table",
       "role": "technical-artist",
       "goal": "V1.15–19 лицо, борода, ткань, руки и реакции. V1.20–26 стол, трон, камень, книги, свет, погода и фазы. V1.27 оба акта, автономное HTML-сравнение с 0f38bb7.",
-      "next": "Исправленный b6d8bd3b. Проверить Actions 50844212098 и 50844212046. Дальше A/B 1.14 → 1.27 с 50821657403 по docs/qa/TABLE_3D_PROTOTYPE.md, HTML, сводка, CHANGELOG и приёмка.",
+      "next": "Подтвердить технические проверки. Художественная оценка владельца и замер GPU остаются открытыми.",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -406,7 +406,53 @@
         "scripts/qa/table_3d_stonework.gd",
         "scripts/qa/table_3d_cabinet.gd",
         "scripts/qa/dealer_velvet.gdshader"
-      ]
+      ],
+      "revision": "b6d8bd3b6e4304a83826335ab7f9be032f83deef",
+      "stage": "engine_integrated",
+      "checks": {
+        "visual": {
+          "result": "PASS",
+          "revision": "b6d8bd3b6e4304a83826335ab7f9be032f83deef",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "hall127-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50844212098/job/156924041585 Compared offer, portrait, eyes, mouth, signet, stall, rim, cabinet, masonry and banner with V1.14 from 50821657403"
+        },
+        "motion": {
+          "result": "PASS",
+          "revision": "b6d8bd3b6e4304a83826335ab7f9be032f83deef",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "hall127-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50844212098/job/156924041628 144 idle frames, 240 cloud and fire frames, synchronized gallery and pose"
+        },
+        "native": {
+          "result": "PASS",
+          "revision": "b6d8bd3b6e4304a83826335ab7f9be032f83deef",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "hall127-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50844212098/job/156924041077 F5 both views, all road stops, controlled win and resume"
+        },
+        "layout": {
+          "result": "PASS",
+          "revision": "b6d8bd3b6e4304a83826335ab7f9be032f83deef",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "hall127-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50844212098/job/156924041628 F4, 54 focus frames, cards, memory and shelf positions"
+        },
+        "targeted": {
+          "result": "PASS",
+          "revision": "b6d8bd3b6e4304a83826335ab7f9be032f83deef",
+          "environment": "Godot 4.7.2 GUT 9.7.1",
+          "by": "hall127-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50844212046/job/156925027934 614/614 real GUT tests"
+        },
+        "self": {
+          "result": "PASS",
+          "revision": "b6d8bd3b6e4304a83826335ab7f9be032f83deef",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "hall127-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50844212098/job/156924041585 D416, contact, 24/30/60/120 Hz drape and expression release"
+        }
+      }
     }
   ]
 }
