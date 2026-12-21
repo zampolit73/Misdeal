@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.87 · 2026-12-21** [Dealer](docs/qa/TABLE_3D_PROTOTYPE.md) on [80fc4ac](https://github.com/zampolit73/Misdeal/commit/80fc4acd0c2b2f529f7a7b4643ec77bbb15bb0ef). Restored the V0.85 pointed hood, narrow dark binding and higher shoulder wrap. Kept the V0.86 lower braid, carved seat and arched surrounds.
+
 **Table 3D V0.86 · 2026-12-21** [Hood, mantle and hall](docs/qa/TABLE_3D_PROTOTYPE.md) on [dc341bc](https://github.com/zampolit73/Misdeal/commit/dc341bc6db8a0494a1da48cdfd67c5968caedd13). Softened the brow and crown, folded the collar ends back towards the clasps and added woven edging. Carved the chair stiles and framed the two standards with stone arches.
 
 **Table 3D V0.85 · 2026-12-21** [Dealer and hall](docs/qa/TABLE_3D_PROTOTYPE.md) on [444bbf4](https://github.com/zampolit73/Misdeal/commit/444bbf404e463363fd1136acc8302caceb97fce5). Deepened the shoulder wrap and damped the weighted hem after a gesture. Brushed velvet picks up light across the folds. Window and candle spill reveal the cut stone behind the chair.

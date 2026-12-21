@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Table 3D · Dealer silhouette · 2026-12-21** The owner prefers the [V0.85 shape](https://github.com/zampolit73/Misdeal/commit/444bbf404e463363fd1136acc8302caceb97fce5) shown in the deal. Keep the centred crown, pointed brow opening, narrow dark binding and high wrap ends. Preserve this outline in later cloth, lighting and environment passes. [V0.87](qa/TABLE_3D_PROTOTYPE.md) pairs it with the carved seat and arches.
+
 **Table 3D · Layout D · 2026-12-21** Owner selected D with resource mix 3–3–1–4. Keep the crown clear. Put the card index and twelve marks on the left, stacked coins, three companions, book and eye on the right. Keep live conditions and per-resource tooltips. Dialogue sits between the commands and the offers and clears lifted cards. F4 restores the painted HUD to mask its baked lettering. The Table continues to own input, values and progression.
 
 **Table 3D · F5 · 2026-12-20** Owner requested 3D by default with an accessible 2D option. Keep the project entry scene and the live Table as the only owners of menu actions and deal state. Share scenery with the isolated QA bridge. Persist the player preference outside the run save. Keep headless sessions in 2D and avoid forcing QA supersampling on players. Custom SceneTree capture drivers keep the 2D fixture. The F5 test runs as a temporary autoload in a disposable CI checkout.
