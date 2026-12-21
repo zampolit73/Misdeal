@@ -227,7 +227,11 @@ func _screen_wall() -> void:
 				var v := origin+b*inset-b.normalized()*db
 				var l := origin+a-Vector3.BACK*(0.018+da*0.64)
 				var r := origin+b-Vector3.BACK*(0.018+db*0.64)
-				face(origin,u,v,v,DRESSED,weight)
+				# Local face coordinates keep the weathered rim on this block.
+				# The chipped bevel and the recessed joint retain their own normals.
+				var uv_a := Vector2(u.x-origin.x,u.y-origin.y)/half_size
+				var uv_b := Vector2(v.x-origin.x,v.y-origin.y)/half_size
+				face(origin,u,v,v,DRESSED,weight,PackedVector2Array([Vector2.ZERO,uv_a,uv_b,uv_b]))
 				if maxf(da,db)>0.008:
 					var fracture := l.lerp(r,0.57).lerp(u.lerp(v,0.42),0.48)
 					fracture.z-=0.007
@@ -466,13 +470,21 @@ func _pennant(s: float) -> void:
 			rip-=0.217*exp(-pow((u-(0.838 if s>0 else 0.227))*24.0,2.0))
 			rip+=0.062*s*(u-0.5)
 			var fall := 1.974*v+(crest+rip)*pow(v,6.0)
-			var x := (u-0.5)*(0.955+0.043*v)+0.009*sin(u*22.0+v*3.1+s)
+			# Keep the stud spacing at the top. The body opens out just below
+			# the suspension and draws inward again towards the torn tips.
+			var release := smoothstep(0.078,0.42,v)
+			var breadth := 0.955+release*(0.178-0.097*v*v)
+			var x := (u-0.5)*breadth+0.009*sin(u*22.0+v*3.1+s)
+			x+=release*(0.032*sin(5.2*v+s)+0.018*sin(8.3*u-3.6*v+1.4*s))
 			# Tension radiates from the four fixed tabs, relaxing down the panel.
 			var offset := absf(x)-0.193-0.039*v*sin(9.0*u+s)
 			var pinch := minf(absf(offset),absf(offset-0.220))
 			var gather := 0.076*smoothstep(0.002,0.176,pinch)*exp(-6.6*v)
-			var fold := 0.060*cos(26.0*(u-0.5)+0.72*v*s)+0.022*cos(52*u-0.5*v)
-			fold*=0.26+0.74*smoothstep(0.10,0.68,lateral)
+			# Four gathers become three broader flutes below the emblem.
+			var arc := u-0.5+0.043*v*sin(4.6*v+s*1.7+3.4*u)
+			var fold := lerpf(0.060*cos(26.0*arc),0.079*cos(18.4*arc+0.63*s),release)
+			fold+=0.014*cos(45.0*arc-1.9*v+s)
+			fold*=0.23+0.77*smoothstep(0.12,0.69,lateral)
 			var z := 0.016+fold*(0.32+0.68*smoothstep(0.0,0.22,v))+0.064*v*v
 			z+=0.035*sin(9*u+3.1*v+s)*v
 			z+=0.046*sin(35.0*pinch-5.2*v)*exp(-5.1*v)-0.018*exp(-11.0*v)
@@ -713,7 +725,8 @@ void fragment(){
 	vec3 area_axis=cross(dFdx(p),dFdy(p));
 	vec3 cloth_axis=area_axis*inversesqrt(max(1e-20,dot(area_axis,area_axis)));
 	if(cloth_axis.z<0.0) cloth_axis=-cloth_axis;
-	float needle_width=max(fwidth(UV.x),fwidth(UV.y)*2.16)*0.51;
+	vec2 uv_span=fwidth(UV);
+	float needle_width=max(uv_span.x,uv_span.y*2.16)*0.51;
 	// Match tools/qa/bake_table_contacts.gd in the unsheared camera frame.
 	vec2 projected=vec2(0.0,3.99)+(p.xy-vec2(0.0,3.99))*
 		(13.8/max(1.0,7.85-(p.z-0.29*p.y+0.615)));
@@ -788,7 +801,9 @@ void fragment(){
 		// Soft penumbra on the wall, displaced away from the window.
 		if(wall>0.0 && abs(q.x-3.91)<1.03){
 			float dx=cloth_sway(side,3.47-p.y);
-			float outline=1.0-smoothstep(0.418,0.626,abs(q.x-3.913+dx));
+			float release=smoothstep(0.16,0.86,3.71-p.y);
+			float belly=0.068*release;
+			float outline=1.0-smoothstep(0.418+belly,0.626+belly,abs(q.x-3.913+dx));
 			float drop=smoothstep(1.244,1.751,p.y)*(1.0-smoothstep(3.65,3.87,p.y));
 			behind=max(behind*0.75,0.90*wall*outline*drop);
 		}
@@ -979,6 +994,37 @@ void fragment(){
 				float chisel=0.64+0.36*max(0.0,normal.z)+0.43*abs(normal.x);
 				float bed_light=(1.0-0.79*joint-0.12*runoff)*chisel*split;
 				stone_color+=(blue*spill+amber*warm)*bed_light*(1.0-0.74*behind);
+				// A cool rake travels from the west reveal above the chair.
+				// The jamb breaks the light. At the end of the night the same
+				// patch takes its colour from the burning courtyard.
+				float height=p.y+0.25*p.x;
+				float fan=smoothstep(2.81,3.61,height)*(1.0-smoothstep(4.18,4.91,height));
+				float split_ray=1.0-0.61*pool(vec3(0.0,5.15*(height-3.96),0.0));
+				float rake=fan*split_ray*(1.0-smoothstep(-2.85,1.98,p.x));
+				float sky_bounce=0.88+0.12*sin(0.54*t+0.76*p.x+0.41*shale);
+				float north=pool(vec3((p.x-2.68)*0.54,(p.y-4.29)*1.27,0.0));
+				vec3 skylight=blue*sky_bounce*(0.48*rake+0.39*north);
+				vec3 firelight=amber*(0.15+0.23*warm)*flicker*pool(vec3((q.x-3.14)*0.86,(p.y-2.88)*1.51,0.0));
+				vec3 wash_light=(skylight+firelight)*(1.0-0.91*behind);
+				stone_color+=wash_light*bed_light;
+				// Read the real perimeter of each face. Moister beds stay dark
+				// below the lip. Broken upper edges retain a thin chalk deposit.
+				if(normal.z>0.995){
+					vec2 edge_px=(1.0-abs(UV))/max(uv_span,vec2(0.0001));
+					float margin=min(edge_px.x,edge_px.y);
+					float worn_edge=1.0-smoothstep(0.38,2.44,margin+0.86*(chip-0.5));
+					float bed=1.0-smoothstep(0.0,0.29,UV.y+1.0);
+					float chalk=smoothstep(0.38,0.73,0.54*deposit+0.46*chip);
+					float tint=smoothstep(0.86,1.12,value);
+					stone_color*=mix(vec3(0.83,0.91,1.07),vec3(1.10,1.03,0.94),tint);
+					stone_color*=1.0-0.23*bed-0.12*worn_edge+0.12*(bedding-0.5);
+					float catch_light=clamp(0.46+0.42*UV.y+0.28*UV.x*side,0.0,1.0);
+					stone_color+=(vec3(0.075,0.066,0.057)+wash_light)*worn_edge*catch_light*(0.22+0.96*chalk);
+				}else{
+					float cut=max(0.0,normal.y*0.73+side*normal.x*0.51);
+					stone_color*=0.72+0.72*cut;
+					stone_color+=(blue*0.36+wash_light)*cut*(0.52+0.48*chip)*(1.0-joint);
+				}
 				// Analytic contact behind the added relief. Invert the same
 				// quadratic used in _curve at the midline of the stone band.
 				float u_arch=clamp((p.y-3.54)/1.134,0.0,1.0);
@@ -1005,6 +1051,10 @@ void fragment(){
 			if(UV2.x>14.5){
 				visibility=0.60+0.40*smoothstep(-5.88,-5.68,p.z);
 				stone_color+=vec3(0.094,0.049,0.025)*max(0.0,normal.y)*flicker;
+				float high_rib=smoothstep(3.29,4.29,p.y);
+				float window_side=max(0.0,side*normal.x+0.32*normal.y);
+				stone_color+=blue*(0.16+0.61*window_side)*high_rib*feather;
+				stone_color+=amber*flicker*(0.11+0.33*window_side)*(1.0-high_rib)*feather;
 			}
 			float cavity=1.0-visibility;
 			float flank=clamp(dot(rake_slope,vec2(-0.91*sign(bay)*side,0.52)),-0.32,0.32);
@@ -1062,6 +1112,10 @@ void fragment(){
 			col+=vec3(0.214,0.135,0.064)*ridge+blue*0.26;
 		}
 		if(mat>3.5&&mat<4.5&&bay_edge<0.72&&wall>0.5) warmth*=0.52;
+		if(mat>3.5&&mat<4.5&&abs(q.x-4.012)<0.69&&p.y>3.45){
+			// Brass studs on the upper rail share the window's cool edge.
+			col+=blue*(0.16+0.54*max(0.0,normal.x*side))+amber*ridge*0.67;
+		}
 		col=(col*warmth*grit*value*polish+amber*glow*0.19);
 		if(mat>3.5&&mat<4.5){
 			float bronze=pool((q-vec3(5.72,1.47,-5.83))*vec3(3.0,2.91,3.0));
@@ -1104,6 +1158,21 @@ void fragment(){
 			float braid=1.0-smoothstep(0.005,0.008+aa,abs(abs(beam-0.414)+0.075*knot-0.034));
 			float edge=max(border,max(0.57*wire,0.81*braid));
 			gold=max(gold,edge)*(1.0-smoothstep(0.84,0.987,UV.y));
+			// Faded paired leaves follow the existing spear. Keep a quiet
+			// gap below the disk and a broken line above the torn hem.
+			float tier=clamp((k.y-0.355)/0.204,0.0,3.0);
+			float course=floor(tier+0.5);
+			vec2 leaf=vec2(beam-0.155+0.017*course,k.y-0.398-0.204*course);
+			float lengthwise=dot(leaf,vec2(0.84,-0.54));
+			float breadth=dot(leaf,vec2(0.54,0.84))+0.016-1.3*lengthwise*lengthwise;
+			float taper_leaf=0.047*clamp(1.0-abs(lengthwise)/(0.141-0.014*course),0.0,1.0);
+			float sprig=(1.0-smoothstep(taper_leaf,taper_leaf+aa,abs(breadth)))*smoothstep(0.0,0.012,taper_leaf);
+			float vein=1.0-smoothstep(0.001,0.004+aa,abs(breadth));
+			float tail=1.0-smoothstep(0.69,0.89,UV.y);
+			gold=max(gold,sprig*(0.83-0.38*vein)*tail);
+			float hem_line=abs(UV.y-0.881+0.014*cos(18.0*beam));
+			float cord=(1.0-smoothstep(0.004,0.007+0.42*aa,hem_line))*smoothstep(0.135,0.349,beam);
+			gold=max(gold,0.66*cord);
 			float damask=0.5+0.5*cos(26.0*k.x+1.65*cos(16.0*k.y))*cos(16.0*k.y);
 			float fade=smoothstep(0.56,1.0,UV.y);
 			float fleck=grain(UV*vec2(42.0,93.0));
@@ -1112,7 +1181,10 @@ void fragment(){
 			float warp=sin(492.0*UV.x+2.4*sin(14.0*UV.y));
 			float weft=sin(1030.0*UV.y+warp*0.61);
 			float yarn=visible_yarn*(0.068*warp+0.057*weft+0.054*weft*warp);
-			float wear=0.83+0.20*fleck-0.22*fade-0.12*chip;
+			// Track dye loss in the weave, not in world space as it sways.
+			float bleach=smoothstep(0.02,0.47,side*k.x)*smoothstep(0.12,0.88,UV.y+0.27*fleck);
+			float nap=grain(UV*vec2(12.7,5.4)+0.28*damask);
+			float wear=0.88+0.17*fleck-0.15*fade-0.13*nap;
 			float slope=cloth_axis.x*sign(value);
 			// Cool grazing light from above and warm bounce from the
 			// sill separate inward folds from edges lifted by the wind.
@@ -1124,13 +1196,19 @@ void fragment(){
 			float glint=pow(max(0.0,dot(cloth_axis,normalize(vec3(0.46*sign(value),0.19,0.87)))),9.0);
 			float sill=smoothstep(-0.45,0.44,sign(value)*k.x);
 			vec3 sky_edge=mix(vec3(0.121,0.175,0.324),vec3(0.46,0.109,0.024),crisis);
-			vec3 cloth=mix(vec3(0.247,0.014,0.030),vec3(0.43,0.045,0.061),0.42*damask+0.36*mineral+0.22*fleck);
-			cloth*=facet*wear*(1.0+yarn);
+			vec3 cloth=mix(vec3(0.198,0.012,0.038),vec3(0.495,0.038,0.059),0.38*damask+0.42*nap+0.20*fleck);
+			cloth=mix(cloth,vec3(0.401,0.114,0.083),bleach*0.64);
+			float gather=0.55+0.45*smoothstep(-0.037,0.061,p.z+5.525-0.049*UV.y);
+			cloth*=facet*wear*(1.0+yarn)*gather;
 			float anchor_d=min(abs(beam-0.202),abs(beam-0.432));
 			float under_tab=1.0-smoothstep(0.038,0.082,anchor_d);
 			cloth*=1.0-0.58*under_tab*(1.0-smoothstep(0.051,0.084,UV.y));
 			cloth+=vec3(0.128,0.014,0.017)*glint+sky_edge*sill*(0.31*velvet+0.39*glint);
-			cloth+=sky_edge*facing_sky*facing_sky*sill*0.36;
+			cloth+=sky_edge*facing_sky*facing_sky*sill*0.52;
+			float nap_light=pow(max(0.0,1.0-abs(cloth_axis.z)),2.7);
+			cloth+=vec3(0.269,0.051,0.044)*nap_light*(0.24+0.76*facing_lamp);
+			float bracket_shade=1.0-smoothstep(0.03,0.20,UV.y+0.035*damask);
+			cloth*=1.0-0.39*bracket_shade;
 			cloth+=vec3(0.149,0.047,0.013)*flicker*fade*(0.29+facing_lamp*sill);
 			cloth*=0.86+0.14*fold_shade;
 			vec3 bullion=mix(vec3(0.64,0.324,0.086),vec3(1.0,0.735,0.349),glint);
@@ -1141,13 +1219,15 @@ void fragment(){
 			float ridge=mix(beam,abs(radius_mark-0.212),around);
 			float crown=(1.0-smoothstep(0.002,0.014+aa,ridge))*(1.0-smoothstep(0.008,0.021,aa));
 			bullion*=0.92+0.31*crown+0.13*visible_yarn*stitch;
+			bullion*=1.0-0.36*bracket_shade-0.16*bleach;
+			bullion+=vec3(0.27,0.124,0.029)*facing_lamp*flicker*fade;
 			bullion+=vec3(0.12,0.081,0.032)*glint*visible_yarn;
 			float garnet=1.0-smoothstep(0.028,0.036+aa,beam+abs(k.y));
 			col=mix(cloth,bullion,clamp(gold,0.0,1.0));
 			float cut_light=clamp(0.68-9.0*k.y+6.0*k.x,0.19,1.24);
 			col=mix(col,vec3(0.528,0.039,0.026)*cut_light*facet,garnet);
 			col*=0.61+0.39*smoothstep(0.006,0.102,UV.y);
-			col*=1.0-0.39*fade;
+			col*=1.0-0.28*fade;
 			if(abs(value)>2.5) col=mix(cloth,bullion,0.49*(1.0-fade))*0.72;
 			if(abs(value)>3.5) col=cloth*(0.54+0.54*fleck);
 			if(abs(value)>4.5) col=mix(bullion,cloth,0.31+0.60*fade)*(0.79+0.27*slope);
@@ -1312,7 +1392,9 @@ void fragment(){
 			float tail=1.0-smoothstep(2.01,3.85,d);
 			float floor_fade=smoothstep(0.0,0.49,p.y);
 			ALBEDO=tint;
-			ALPHA=0.058*density*tail*floor_fade*(1.0+0.36*mist)*(1.0-0.29*red);
+			float west=1.0-step(0.0,side);
+			float haze=0.061+0.029*west*key;
+			ALPHA=haze*density*tail*floor_fade*(1.0+0.36*mist)*(1.0-0.29*red);
 		}else{
 			vec2 delta=UV*2.0-1.0;
 			float disc=1.0-smoothstep(0.02,0.99,dot(delta,delta));
