@@ -1,7 +1,7 @@
 extends "res://scripts/qa/table_3d_stonework.gd"
 ## The courtyard has its own time, independent of the dealer's gesture clock.
 ## Sky, skyline, viaduct, patrol and particles share one draw surface.
-enum { SKY, WALL, SLATE, PANE, BRIDGE, COAT, STRIDE, TORCH, CROW, BLAZE, ASH, DUST, BEACON, STANDARD }
+enum { SKY, WALL, SLATE, PANE, BRIDGE, COAT, STRIDE, TORCH, CROW, BLAZE, ASH, DUST, BEACON, STANDARD, ROSE, LANCET }
 
 static func phase_for(resolved: int,boss: bool) -> int:
 	return 4 if boss else clampi(floori(resolved/3.0),0,3)
@@ -78,16 +78,17 @@ func _window(p: Vector3,w: float,h: float,intensity := 1.0) -> void:
 	var y := Vector3.UP*h*1.28
 	face(p-x,p+x,p+x+y,p-x+y,PANE,intensity*(0.3+0.7*_seed(roundi(130*p.x+9*p.z+19*p.y))))
 
-func _keep(p: Vector3,r: float,spire: bool) -> void:
+func _keep(p: Vector3,r: float,spire: bool, gallery := false) -> void:
 	shaft(p-Vector3.UP*5.0,r,r,5.01,WALL,1.0,12)
 	shaft(p-Vector3.UP*0.171,r*1.025,r*1.17,0.126,WALL,1.44)
 	shaft(p-Vector3.UP*0.045,r*1.17,r*1.17,0.069,WALL,1.26)
-	for j: int in range(3):
-		var x := (j-1)*r*0.48
-		_window(p+Vector3(x,-0.72,sqrt(r*r-x*x)+0.015),r*0.134,r*0.35)
-		if j!=1: _window(p+Vector3(x,-1.55,r*0.90),r*0.10,r*0.29)
+	if not gallery:
+		for j: int in range(3):
+			var x := (j-1)*r*0.48
+			_window(p+Vector3(x,-0.72,sqrt(r*r-x*x)+0.015),r*0.134,r*0.35)
+			if j!=1: _window(p+Vector3(x,-1.55,r*0.90),r*0.10,r*0.29)
 	# Cornice, corbels and an inset string course below the window line.
-	shaft(p-Vector3.UP*0.902,r*1.04,r*1.026,0.048,WALL,1.6)
+	shaft(p-Vector3.UP*(1.32 if gallery else 0.902),r*1.04,r*1.026,0.048,WALL,1.6)
 	for k: int in range(9):
 		var brace := Vector3.BACK.rotated(Vector3.UP,TAU*k/9)
 		shaft(p+brace*r*1.035-Vector3.UP*0.36,r*0.08,r*0.158,0.24,WALL,1.3,5)
@@ -101,8 +102,56 @@ func _keep(p: Vector3,r: float,spire: bool) -> void:
 			var b := p+Vector3.BACK.rotated(Vector3.UP,TAU*j/11.0)*r
 			block(b+Vector3.UP*r*0.146,Vector3(r*0.345,r*0.31,r*0.32),WALL)
 
+# A projecting sill, narrow jambs and two sloping stones around each
+# west light. Each opening sits tangent to the round wall, below the corbels.
+func _watch_gallery(p: Vector3) -> void:
+	for i: int in range(-2,3):
+		var normal := Vector3.BACK.rotated(Vector3.UP,0.432+i*0.491)
+		var across := Vector3.UP.cross(normal)
+		var base := p+normal*0.685-Vector3.UP*1.193
+		var width := across*0.108
+		var rise := Vector3.UP*0.722
+		face(base-width,base+width,base+width+rise,base-width+rise,LANCET,1.0-0.12*absf(i))
+		var sill := base+normal*0.032
+		rod(sill-across*0.147,sill+across*0.147,0.038,WALL,1.94)
+		for side: float in [-1,1]:
+			var foot := sill+width*side
+			var knot := foot+Vector3.UP*0.514
+			rod(foot,knot,0.024,WALL,1.48)
+			rod(knot,sill+rise,0.030,WALL,1.96)
+			rod(knot-across*0.033,knot+across*0.033,0.026,WALL,1.72)
+		# Keep the lower defensive slit recessed in its darker course.
+		if i%2==0:
+			var slit := base-Vector3.UP*0.84
+			face(slit-width*0.37,slit+width*0.37,slit+width*0.37+rise*0.47,slit-width*0.37+rise*0.47,LANCET,0.47)
+	shaft(p-Vector3.UP*1.432,0.669,0.715,0.119,WALL,1.27)
+
+# A stone rose with a splayed reveal. Face it down the eastern causeway.
+# The coloured panes sit behind the lip and share the tower's camera shear.
+func _rose_window(p: Vector3) -> void:
+	var normal := Vector3(-0.421,0,0.907).normalized()
+	var across := Vector3.UP.cross(normal)
+	var hub := p+normal*0.615-Vector3.UP*0.756
+	var w := across*0.408
+	var h := Vector3.UP*0.408
+	face(hub-w-h,hub+w-h,hub+w+h,hub-w+h,ROSE)
+	for j: int in range(32):
+		var a := j*TAU/32.0
+		var b := (j+1)*TAU/32.0
+		var u := across*cos(a)+Vector3.UP*sin(a)
+		var v := across*cos(b)+Vector3.UP*sin(b)
+		var front := hub+normal*0.078
+		var tone := 1.22+0.45*sin(a+0.28)+0.16*cos(11.0*a)
+		face(hub+u*0.384,hub+v*0.384,front+v*0.419,front+u*0.419,WALL,tone)
+		face(front+u*0.419,front+v*0.419,front+v*0.473,front+u*0.473,WALL,tone*1.44)
+		var bed := hub-normal*0.31
+		face(front+u*0.473,front+v*0.473,bed+v*0.49,bed+u*0.49,WALL,0.67)
+		if j%4==0:
+			rod(front+u*0.395,front+u*0.501,0.029,WALL,2.55)
+
 func _gatehouse(p: Vector3) -> void:
-	_keep(p,0.668,false)
+	_keep(p,0.668,false,true)
+	_watch_gallery(p)
 	for s: float in [-1,1]:
 		var foot := p+Vector3(0.71*s,-0.67+0.16*s,-0.42)
 		_keep(foot,0.243,true)
@@ -132,7 +181,8 @@ func _gatehouse(p: Vector3) -> void:
 func _belfry(p: Vector3) -> void:
 	# A roof lantern and an open tier of paired piers break up the
 	# conical roofs on the distant ridge without moving the bridge.
-	_keep(p,0.584,false)
+	_keep(p,0.584,false,true)
+	_rose_window(p)
 	var floor_at := p+Vector3.UP*0.096
 	shaft(floor_at,0.54,0.452,0.118,WALL,1.44,8)
 	for i: int in range(8):
@@ -305,14 +355,14 @@ void vertex(){
 	}
 	// A small correction for the steep seated camera keeps tall masonry
 	// upright, while the bridge and the patrol stay on the same plane.
-	if(mat>12.5){
+	if(mat>12.5 && mat<13.5){
 		float gust=sin(t*1.77+1.17*night-UV.x*5.1);
 		float flex=UV.x*(0.62+0.25*night);
 		VERTEX.y+=flex*(0.089*gust+0.041*cos(t*4.18-UV.x*8.6));
 		VERTEX.z+=flex*0.21*sin(6.4*UV.x-2.36*t);
 		VERTEX.x+=0.103*VERTEX.y;
 	}
-	if(mat>0.5&&mat<3.5) VERTEX.x-=sign(VERTEX.x)*0.103*VERTEX.y;
+	if((mat>0.5&&mat<3.5)||mat>13.5) VERTEX.x-=sign(VERTEX.x)*0.103*VERTEX.y;
 	p=VERTEX;
 	n=NORMAL;
 }
@@ -366,7 +416,7 @@ void fragment(){
 	}else if(mat<4.5){
 		float light_side=abs(dot(normalize(n),vec3(-0.87,0.13,0.47)));
 		float stone=0.72+0.21*noise_at(p.xy*6.0)+0.14*hash(floor(p.xy*14.0));
-		float rim=pow(1.0-abs(dot(normalize(n),normalize(vec3(0,3.99,7.85)-p))),2.4);
+		float rim=pow(max(0.0,1.0-abs(dot(normalize(n),normalize(vec3(0,3.99,7.85)-p)))),2.4);
 		col=vec3(0.029,0.063,0.111)*(0.48+0.79*light_side)*stone*seed;
 		col+=mix(vec3(0.056,0.093,0.136),vec3(0.24,0.052,0.013),red)*rim*light_side;
 		float lamp=mod(t+3.85,30.0)/14.6;
@@ -394,6 +444,18 @@ void fragment(){
 		float cloud_edge=0.7+0.3*fog;
 		vec3 outline=mix(vec3(0.115,0.19,0.283),vec3(0.41,0.122,0.033),red);
 		col+=outline*(0.32*side_light+0.49*rim)*cloud_edge;
+		// Cold rim on the crenels. Only the two near towers receive
+		// reflected light from the gallery and the east rose.
+		if(mat<1.5){
+			float west=1.0-smoothstep(0.69,0.83,length(p.xz-vec2(-10.93+0.103*p.y,-15.68)));
+			float east=1.0-smoothstep(0.73,0.99,length(p.xz-vec2(13.58-0.103*p.y,-21.41)));
+			float crown=smoothstep(1.17,1.94,p.y);
+			float moonward=clamp(0.23+0.65*abs(n.y)+0.61*max(0.0,n.x),0.0,1.0);
+			col+=outline*moonward*(0.24+0.58*crown)*(west+0.60*east)*cloud_edge;
+			float warm=exp(-5.4*(p.y-0.91)*(p.y-0.91))*west*(silent?0.0:1.0);
+			warm+=east*exp(-4.3*(p.y-0.53)*(p.y-0.53))*0.63;
+			col+=vec3(0.176,0.070,0.015)*warm*(0.43+0.57*light_side)*glow;
+		}
 		float pale=smoothstep(21.8,27.3,-p.z);
 		float ward=1.0-smoothstep(18.9,21.8,-p.z);
 		float breakwater=ward*(1.0-smoothstep(0.0,1.4,p.y));
@@ -461,11 +523,43 @@ void fragment(){
 			col=mix(vec3(0.35,0.23,0.17),vec3(1.0,0.41,0.089),step(0.67,fract(seed*0.86)))*visible_part;
 		}
 	}else{
-		if(mat>12.5){
-			float border=smoothstep(0.32,0.495,abs(UV.y-0.5));
-			col=mix(vec3(0.232,0.036,0.039),vec3(0.594,0.321,0.118),border);
-			col*=0.69+0.20*cos(6.4*UV.x-2.36*t);
-			col=mix(col,haze,0.27+0.26*mist);
+		if(mat>14.5){
+			// A pointed opening with a narrow centre bar and deep sill.
+			vec2 uv=abs(UV-0.5)*2.0;
+			float span=clamp((1.0-UV.y)*3.57,0.0,1.0);
+			float lit_glass=1.0-smoothstep(0.62,1.03,uv.x+1.0-span);
+			float lead=mix(0.40,1.0,smoothstep(0.02,0.25,uv.x));
+			lead*=0.52+0.48*smoothstep(0.01,0.079,abs(UV.y-0.59));
+			float hearth=0.83+0.17*sin(p.x*9.83+0.72*t+2.4*fog);
+			float light=(silent?0.0:1.0)*seed*lead*lit_glass*glow*hearth;
+			col=mix(vec3(0.026,0.036,0.074),haze,0.11+0.29*low);
+			col+=mix(vec3(0.96,0.334,0.067),vec3(1.0,0.713,0.303),UV.y)*light;
+		}else if(mat>13.5){
+			// Eight amber petals with lead separating the inner ruby glass.
+			// Filter in pane space so spokes merge at the smaller resolution.
+			vec2 rose=2.0*UV-1.0;
+			float r=length(rose);
+			float pane_width=clamp(fwidth(r),0.035,0.21);
+			if(r>0.968) discard;
+			float angle=atan(rose.y,rose.x+0.00001);
+			float petals=0.5+0.5*cos(angle*8.0);
+			float lobe=length(vec2((r-0.583)*2.91,sqrt(max(0.0,1.0-petals))*1.19));
+			float glass=1.0-smoothstep(0.78-pane_width,0.92+pane_width,lobe);
+			float ring=1.0-smoothstep(0.038,0.065+0.49*pane_width,abs(r-0.849));
+			float heart=1.0-smoothstep(0.156,0.245+0.32*pane_width,r);
+			vec3 amber=mix(vec3(0.76,0.214,0.047),vec3(1.0,0.718,0.31),smoothstep(0.33,0.72,r));
+			col=vec3(0.037,0.043,0.076)+0.19*haze;
+			col+=(amber*glass+vec3(0.78,0.402,0.118)*ring+vec3(1.0,0.684,0.29)*heart)
+				*(0.84+0.075*sin(t*2.0)+0.08*mist)*(1.0-0.29*red);
+		}else if(mat>12.5){
+			// The small watch flag echoes the two standards inside the hall.
+			float border=smoothstep(0.36,0.489,abs(UV.y-0.5));
+			vec2 emblem=(UV-vec2(0.318,0.50))*vec2(2.02,1.0);
+			float trim=1.0-smoothstep(0.039,0.113,abs(length(emblem)-0.21));
+			trim=max(trim,1.0-smoothstep(0.021,0.080,abs(emblem.x)+abs(emblem.y)));
+			col=mix(vec3(0.37,0.032,0.055),vec3(0.80,0.483,0.167),max(trim,border));
+			col*=0.78+0.22*cos(6.4*UV.x-2.36*t);
+			col=mix(col,haze,0.19+0.17*mist);
 		}else col=vec3(0.93,0.34,0.04)*glow;
 	}
 	ALBEDO=col;

@@ -1015,6 +1015,28 @@ void fragment(){
 			stone_color+=edge_light*(0.043+0.16*sparkle)*smoothstep(-0.11,0.15,flank);
 			stone_color*=1.0-0.86*cavity;
 		}
+		// The pierced parapet has real openings. Follow the same five
+		// centres and four lobes as _bay, leaving the hollow fully open.
+		if(mat>1.5 && !carved && bay_edge<1.463 && p.y<1.206 && p.z< -5.50 && p.z> -6.03){
+			vec2 inset=vec2(mod(bay+0.2925,0.585)-0.2925,p.y-0.71);
+			float a=atan(inset.y,inset.x+0.00001);
+			float lip_dist=length(inset)-0.157-0.045*cos(4.0*a);
+			float roll=1.0-smoothstep(0.008,0.046,abs(lip_dist-0.026));
+			float chase=1.0-smoothstep(0.003,0.021,abs(lip_dist-0.082));
+			float cold_edge=0.61+0.39*max(0.0,cos(a+0.86));
+			float stone_face=smoothstep(-5.764,-5.713,p.z);
+			float screen=smoothstep(0.409,0.453,p.y)*(1.0-smoothstep(0.962,1.006,p.y));
+			float flame=exp(-2.65*(bay+0.46)*(bay+0.46))*flicker;
+			vec3 rake=blue*(0.47+0.49*cold_edge)+vec3(0.258,0.106,0.029)*flame;
+			// Recess the cut behind the shoulder of the moulding. A short
+			// line on the rail picks up the light below each lantern.
+			stone_color*=1.0-screen*(0.40*chase+0.22*(1.0-stone_face));
+			stone_color+=rake*screen*(0.71+0.36*chip+0.21*mineral)*(roll*0.89+0.17*stone_face);
+			float fillet=exp(-76.0*abs(p.y-1.113))+0.72*exp(-79.0*abs(p.y-0.397));
+			stone_color+=rake*fillet*0.92;
+			bevel=1.0;
+			rim=0.0;
+		}
 		col=value*stone_color*age*(0.35+0.65*bevel);
 		col+=vec3(0.066,0.057,0.052)*rim*(0.26+0.56*upper)*age;
 	}else if(mat<7.5){
