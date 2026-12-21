@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II · 2026-12-21** Southern Road V1.05 replaces the line-drawn cart, riders and foot traffic with Act II travellers, a merchant and a patrol. Velvet catches daylight and lantern light. Gusts sweep the wheat and awnings, windows ripple in the water and firelight reaches the guard. Table geometry, camera and campaign logic are unchanged.
+
 **Act I · 2026-12-21** Iron Wall V1 replaces the marked floor with wet stone in both waves and both formations. The original gate, heraldry, forge lighting and combat rules remain unchanged.
 
 **Act II · 2026-12-21** Southern Road V1.04 adds a damped lower curtain response, weighted tassels following the valance, worn piping, garnet clasps and riveted oak braces. Retains the original table, camera, floor and painted scenery.
