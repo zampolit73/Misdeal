@@ -73,14 +73,14 @@ func _wait_scene(path: String) -> bool:
 
 # A controlled lighting study, independent of the profile. Hide the live HUD
 # and offers so the study cannot represent an invented campaign checkpoint.
-func _study_castle(stage: Node) -> void:
+func _study_castle(stage: Node, preview := false) -> void:
 	var before := RunState.current_offer_ids.duplicate()
 	var count := RunState.cards_resolved
 	var saved_clock: float = stage.clock
 	var saved_night: float = stage.night_clock
 	# Split the two reels between the CI runs. In canvas_items stretch
 	# the logical width is identical at both window sizes.
-	var sample_size := 1 if OS.get_environment("MISDEAL_DEALER_REEL") == "1" else 48
+	var sample_size := 1 if preview or OS.get_environment("MISDEAL_DEALER_REEL") == "1" else 48
 	var air := stage.hall.get_node_or_null("WindowLight") as MeshInstance3D
 	if air==null or air.mesh==null or air.mesh.get_surface_count()!=1 or not air.is_visible_in_tree():
 		_fail("missing gallery light batch")
@@ -175,7 +175,7 @@ func _study_castle(stage: Node) -> void:
 						_fail("gallery clock or phase")
 						return
 			await _frame("castle_%d_%02d" % [phase,i])
-	if sample_size==1:
+	if sample_size==1 and OS.get_environment("MISDEAL_DEALER_REEL")=="1":
 		await _watch_details(stage)
 	stage.preview_phase = -1
 	stage.night_clock = saved_night
@@ -386,7 +386,7 @@ func _cabinet_detail(cam: Camera3D) -> void:
 
 # QA-only details. Render the actual skinned model in the existing hall,
 # with the same lights and pose. Do not advance the focus reel or change saves.
-func _details(stage: Node) -> void:
+func _details(stage: Node, scope := "capture") -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	var layers: Array[CanvasItem] = []
@@ -398,9 +398,19 @@ func _details(stage: Node) -> void:
 	var saved := cam.transform
 	var fov := cam.fov
 	stage.set_process(false)
-	await _study_castle(stage)
-	if OS.get_environment("MISDEAL_DEALER_REEL") == "1":
-		await _cabinet_detail(cam)
+	if scope!="dealer":
+		await _study_castle(stage,scope in ["hall","watch"])
+		if scope!="watch" and OS.get_environment("MISDEAL_DEALER_REEL") == "1":
+			await _cabinet_detail(cam)
+	if scope not in ["hall","watch"]:
+		await _dealer_details(stage,cam)
+	cam.transform = saved
+	cam.fov = fov
+	stage.set_process(true)
+	for layer in layers:
+		layer.show()
+
+func _dealer_details(stage: Node,cam: Camera3D) -> void:
 	cam.position = Vector3(-0.66,3.57,2.70)
 	cam.look_at(Vector3(0.0,3.46,-2.19))
 	cam.fov = 32.5
@@ -539,11 +549,6 @@ func _details(stage: Node) -> void:
 		stage.clock = old_time
 		stage._process(0.0)
 		print("LIVE_DEALER_STUDY_PASS 96")
-	cam.transform = saved
-	cam.fov = fov
-	stage.set_process(true)
-	for layer in layers:
-		layer.show()
 
 func _click(window: Button) -> void:
 	var pt := window.get_global_rect().get_center()
@@ -716,10 +721,14 @@ func _check() -> void:
 		_fail("pile geometry at 01_offer")
 		return
 	var suite := OS.get_environment("MISDEAL_TABLE_SUITE")
-	if suite not in ["", "campaign", "capture"]:
+	var preview := suite in ["hall","dealer","watch"]
+	if preview and DisplayServer.get_name()=="headless":
+		_fail("native preview required")
+		return
+	if not preview and suite not in ["", "campaign", "capture"]:
 		_fail("invalid QA suite")
 		return
-	if suite != "campaign" and OS.get_environment("MISDEAL_DEALER_REEL") == "1":
+	if not preview and suite != "campaign" and OS.get_environment("MISDEAL_DEALER_REEL") == "1":
 		# --fixed-fps 24 in CI only. Capture every rendered frame, no interpolation.
 		for frame: int in range(120):
 			if frame == 12:
@@ -743,12 +752,15 @@ func _check() -> void:
 	var old_scale: float = stage.previous_scale
 	if suite != "campaign":
 		var original_deal := RunState.current_offer_ids.duplicate()
-		await _details(stage)
-		if suite == "capture":
+		await _details(stage,suite if preview else "capture")
+		if suite == "capture" or preview:
 			if RunState.current_offer_ids != original_deal or not stage.is_processing():
 				_fail("inspection changed the deal or left the stage paused")
 				return
-			print("LIVE_CAPTURE_PASS")
+			if preview:
+				print("LIVE_PREVIEW_PASS ",suite)
+			else:
+				print("LIVE_CAPTURE_PASS")
 			get_tree().current_scene.queue_free()
 			_bindings.clear()
 			await get_tree().process_frame

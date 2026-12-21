@@ -16,6 +16,20 @@ CRITICAL = {"save", "progression", "rules", "balance", "release", "migration",
 TARGETED = {"motion", "integration", "input", "shader", "physics", "performance", "layout"}
 
 
+# Optional branch previews only. Never substitute these for a final gate.
+PREVIEW = {
+    "watch": {"scripts/qa/table_3d_vigil.gd"},
+    "hall": {"scripts/qa/table_3d_scriptorium.gd", "scripts/qa/table_3d_hall.gd"},
+    "dealer": {"scripts/qa/dealer_body.gd", "scripts/qa/dealer_fabric.gd",
+               "scripts/qa/dealer_drape.gd"},
+}
+
+
+def preview_scope(paths):
+    changed = set(paths) - {"docs/forge/board.json"}
+    return next((name for name, allowed in PREVIEW.items() if changed and changed <= allowed), None)
+
+
 def hud_only(paths):
     def hud(p):
         return p in HUD or (p.startswith("assets/ui/table_hud_d/") and
@@ -61,7 +75,11 @@ def plan(paths, risks=(), gates=()):
         mode = "STANDARD"
         checks.add("targeted")
     checks.add("self")
-    return {"mode": mode, "checks": sorted(checks), "hud_only": hud_only(paths)}
+    result = {"mode": mode, "checks": sorted(checks), "hud_only": hud_only(paths)}
+    scope = preview_scope(paths)
+    if scope and mode != "FULL" and not risks - {"motion", "shader", "layout"}:
+        result["preview"] = scope
+    return result
 
 
 def capture_required():

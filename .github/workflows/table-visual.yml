@@ -1,0 +1,55 @@
+name: Table visual checkpoint
+on:
+  push:
+    branches: ['visual/table/**']
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.pin.outputs.result }}
+    steps:
+      - uses: actions/github-script@v7
+        id: pin
+        with:
+          result-encoding: string
+          script: |
+            const ref = await github.rest.git.getRef({...context.repo, ref: "heads/main"})
+            return ref.data.object.sha
+  compare:
+    needs: baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [1280x720, 960x540]
+    env:
+      MAIN_SHA: ${{ needs.baseline.outputs.sha }}
+      SIZE: ${{ matrix.size }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin main and verify the entire candidate
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin "$MAIN_SHA"
+          python3 tools/dark_forge/preview.py scope "$MAIN_SHA"
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: visual
+          writer: 'false'
+      - name: Run matched native takes and build the offline comparison
+        run: python3 tools/dark_forge/preview.py render
+      - name: Publish paired evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: table-preview-${{ matrix.size }}-${{ github.sha }}
+          path: |
+            preview/compare.html
+            preview/scope.json
+            preview/*/native.log
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 14
