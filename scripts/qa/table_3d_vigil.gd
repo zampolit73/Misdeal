@@ -72,8 +72,6 @@ func build() -> void:
 				p.z+=0.87
 				p.x*=0.90
 			face(p-Vector3.RIGHT*r,p+Vector3.RIGHT*r,p+Vector3.UP*r*2.29,p-Vector3.UP*r*1.53,DUST if i<30 else ASH,float(i))
-	# Adjacent rings share normals and material tags, so reuse their vertices.
-	brush.index()
 	seal(NIGHT_SHADER)
 
 func advance(seconds: float,phase: int,march: bool,silenced: bool) -> void:
@@ -277,117 +275,6 @@ func _viaduct() -> void:
 			shaft(middle,0.049,0.028,0.18,BRIDGE)
 			shaft(middle+Vector3.UP*0.18,0.038,0.018,0.093,BEACON)
 
-# Elliptical cross sections, from bottom to top. Each row is (centre X,
-# height, X radius, Z radius) in thousandths of one model unit. Accumulate
-# normals across the rings, but never across a seam such as a cuff or welt.
-func _profile(origin: Vector3, rows: Array[Vector4], kind: int, part: float, sides := 12, axis := Basis.IDENTITY) -> void:
-	var points := PackedVector3Array()
-	var normals := PackedVector3Array()
-	for j: int in range(rows.size()):
-		var row := rows[j]
-		var delta := rows[mini(j+1,rows.size()-1)]-rows[maxi(0,j-1)]
-		for i: int in range(sides):
-			var a := TAU*i/sides
-			var x := cos(a)
-			var z := sin(a)
-			var pos := Vector3(row.x+row.z*x,row.y,row.w*z)
-			var tangent := Vector3(-row.z*z,0,row.w*x)
-			var lengthwise := Vector3(delta.x+delta.z*x,delta.y,delta.w*z)
-			var normal := lengthwise.cross(tangent).normalized()
-			if row.z==0.0:
-				normal = Vector3.DOWN if j==0 else Vector3.UP
-			points.append(origin+axis*pos*0.001)
-			normals.append(axis*normal)
-	brush.set_uv2(Vector2(kind,part))
-	for j: int in range(rows.size()-1):
-		for i: int in range(sides):
-			var a := j*sides+i
-			var b := j*sides+(i+1)%sides
-			if rows[j].z>0.0:
-				for k: int in [a,a+sides,b]:
-					brush.set_normal(normals[k])
-					point(points[k],Vector2.ZERO)
-			if rows[j+1].z>0.0:
-				for k: int in [b,a+sides,b+sides]:
-					brush.set_normal(normals[k])
-					point(points[k],Vector2.ZERO)
-
-
-func _oval(p: Vector3, radii: Vector3, part: float, sides := 10) -> void:
-	var rows: Array[Vector4] = []
-	for i: int in range(7):
-		var a := PI*i/6.0
-		var r := sin(a) if i>0 and i<6 else 0.0
-		rows.append(Vector4(0,-cos(a)*radii.y,r*radii.x,r*radii.z))
-	_profile(p,rows,COAT,part,sides)
-
-
-func _arm(root: Vector3, joint: Vector3, grip: Vector3, sleeve: float, bracer: float, glove: float) -> void:
-	var upper := joint-root
-	var lower := grip-joint
-	var u := upper.length()*1000.0
-	var v := lower.length()*1000.0
-	_profile(root,[Vector4(0,-24,0,0),Vector4(0,-12,34,37),Vector4(0,8,42,42),
-		Vector4(-3,u*0.48,38,37),Vector4(0,u*0.87,33,34),Vector4(0,u,33,33),
-		Vector4(0,u+19,24,24),Vector4(0,u+29,0,0)],COAT,sleeve,10,Basis(Quaternion(Vector3.UP,upper.normalized())))
-	var axis := Basis(Quaternion(Vector3.UP,lower.normalized()))
-	_profile(joint,[Vector4(0,-18,0,0),Vector4(0,-10,26,26),Vector4(0,7,34,35),
-		Vector4(0,v*0.31,36,35),Vector4(0,v*0.61,29,29),Vector4(0,v-23,22,23),
-		Vector4(0,v-8,21,21)],COAT,bracer,10,axis)
-	_profile(joint,[Vector4(0,v-48,25,25),Vector4(0,v-45,31,31),
-		Vector4(0,v-39,32,32),Vector4(0,v-29,27,28),Vector4(0,v-26,22,22)],COAT,bracer,10,axis)
-	_oval(grip,Vector3(34,32,28),glove)
-	_oval(grip+Vector3(-0.009,0.014,0.019),Vector3(20,14,15),glove,8)
-
-
-func _watch_leg(z: float, part: float) -> void:
-	var hip := Vector3(0,0,z)
-	# Rounded toe box, instep, narrow ankle and the calf below the knee.
-	_profile(hip,[Vector4(19,1,0,0),Vector4(20,1,52,29),Vector4(21,5,58,32),
-		Vector4(21,13,59,32),Vector4(19,22,55,31),Vector4(12,29,44,30),
-		Vector4(4,38,34,29),Vector4(0,52,27,26),Vector4(-2,70,27,25),
-		Vector4(-5,96,34,30),Vector4(-5,114,36,33),Vector4(-2,139,33,31),
-		Vector4(1,154,32,31),Vector4(4,165,36,34),Vector4(4,177,37,35),
-		Vector4(1,191,36,35),Vector4(0,218,42,39),Vector4(0,255,47,42),
-		Vector4(0,285,43,39),Vector4(0,306,0,0)],STRIDE,part)
-	_profile(hip,[Vector4(-4,119,33,32),Vector4(-4,125,39,37),Vector4(-3,136,40,37),
-		Vector4(-2,140,38,36),Vector4(-2,141,31,30)],STRIDE,part)
-
-
-func _watch_head(runner: bool, tag: float) -> void:
-	var iron := tag+2.0
-	var skin := tag+5.0
-	var dark := tag+6.0
-	_oval(Vector3(0.021,0.558,0),Vector3(57,64,52),skin,14)
-	_oval(Vector3(0.068,0.565,0),Vector3(16,10,43),dark)
-	_oval(Vector3(0.076,0.544,0),Vector3(16,17,15),skin)
-	if runner:
-		# A soft cowl with a rolled edge, gathered behind the jaw.
-		_profile(Vector3.ZERO,[Vector4(-16,476,62,62),Vector4(-26,495,79,81),
-			Vector4(-30,512,71,77),Vector4(-24,540,68,73),Vector4(-18,565,78,76),
-			Vector4(-11,583,91,80),Vector4(-9,598,94,78),Vector4(-12,622,84,70),
-			Vector4(-19,642,65,51),Vector4(-28,652,39,31),Vector4(-34,657,0,0)],COAT,tag+1.0,16)
-		_oval(Vector3(-0.087,0.607,0),Vector3(53,28,39),tag+1.0)
-		_oval(Vector3(0.032,0.584,0),Vector3(57,12,67),tag+7.0)
-	else:
-		# The lower rings sweep backwards from the brow into the neck guard.
-		_profile(Vector3.ZERO,[Vector4(-78,535,0,0),Vector4(-69,537,64,44),
-			Vector4(-51,548,80,63),Vector4(-26,564,92,75),Vector4(-8,575,98,81),
-			Vector4(-3,585,97,83),Vector4(-3,601,91,81),Vector4(-4,619,82,76),
-			Vector4(-6,635,68,65),Vector4(-8,648,49,48),Vector4(-10,656,27,28),
-			Vector4(-11,659,0,0)],COAT,iron,20)
-		_oval(Vector3(0.041,0.58,0),Vector3(65,11,79),iron,16)
-		_oval(Vector3(0.002,0.641,0),Vector3(51,22,6),tag+3.0)
-		for s: float in [-1.0,1.0]:
-			_oval(Vector3(-0.004,0.548,s*0.056),Vector3(46,43,18),iron)
-			_oval(Vector3(0.008,0.558,s*0.074),Vector3(9,9,5),tag+3.0,8)
-			var shoulder := Vector3(0,0.427,s*0.092)
-			_profile(shoulder,[Vector4(0,0,66,68),Vector4(0,17,66,68),Vector4(0,39,58,58),
-				Vector4(0,55,40,41),Vector4(0,62,0,0)],COAT,iron)
-			_profile(shoulder,[Vector4(0,-3,60,60),Vector4(0,0,69,70),
-				Vector4(0,10,69,70),Vector4(0,13,64,65)],COAT,tag+3.0)
-
-
 # UV2.y stores a costume piece. The courier occupies the second bank.
 # All parts remain in the existing courtyard surface.
 func _patrol(runner := false) -> void:
@@ -396,27 +283,54 @@ func _patrol(runner := false) -> void:
 	var iron := tag+2.0
 	var brass := tag+3.0
 	var hide := tag+4.0
-	_watch_leg(-0.045,tag+1.0)
-	_watch_leg(0.045,tag+2.0)
+	var skin := tag+5.0
+	# Boots, greaves and knees. Shared joint rows are deformed together.
+	for s: float in [-1.0,1.0]:
+		var leg := tag+(1.0 if s<0 else 2.0)
+		var ankle := Vector3(0,0.047,s*0.045)
+		var knee := Vector3(0,0.166,s*0.045)
+		shaft(knee,0.038,0.051,0.144,STRIDE,leg,7)
+		shaft(ankle,0.026,0.037,0.119,STRIDE,leg,7)
+		shaft(ankle+Vector3.UP*0.077,0.041,0.043,0.023,STRIDE,leg,7)
+		block(ankle+Vector3(0.013,-0.022,0),Vector3(0.091,0.048,0.062),STRIDE,leg)
+		block(ankle+Vector3(0.061,-0.031,0),Vector3(0.041,0.030,0.057),STRIDE,leg)
 	shaft(Vector3(0,0.238,0),0.111,0.072,0.104,COAT,cloth,10)
 	shaft(Vector3(0,0.336,0),0.071,0.098,0.143,COAT,iron if not runner else cloth,10)
 	shaft(Vector3(0,0.335,0),0.082,0.083,0.032,COAT,hide,10)
 	block(Vector3(0.079,0.352,0.023),Vector3(0.016,0.032,0.038),COAT,brass)
 	shaft(Vector3(0,0.465,0),0.117,0.052,0.057,COAT,cloth,10)
-	_watch_head(runner,tag)
+	# Profile with a recessed eye line and a nose clear of the hood or brim.
+	shaft(Vector3(0.015,0.511,0),0.047,0.063,0.101,COAT,skin,8)
+	block(Vector3(0.069,0.565,0),Vector3(0.041,0.022,0.079),COAT,tag+6.0)
+	block(Vector3(0.082,0.545,0),Vector3(0.028,0.027,0.028),COAT,skin)
 	if runner:
+		shaft(Vector3(-0.021,0.503,0),0.091,0.079,0.098,COAT,cloth,9)
+		shaft(Vector3(-0.018,0.601,0),0.090,0.039,0.054,COAT,cloth,9)
+		rod(Vector3(-0.046,0.634,0),Vector3(-0.142,0.586,0),0.029,COAT,cloth)
 		# Cross-body strap, tooled dispatch pouch, flap and clasp.
 		rod(Vector3(0.062,0.482,0.076),Vector3(-0.063,0.317,0.102),0.016,COAT,hide)
 		block(Vector3(-0.069,0.308,0.099),Vector3(0.147,0.118,0.060),COAT,hide)
 		block(Vector3(-0.069,0.334,0.134),Vector3(0.145,0.051,0.014),COAT,tag+7.0)
 		block(Vector3(-0.069,0.308,0.146),Vector3(0.023,0.030,0.011),COAT,brass)
 	else:
+		# Sallet with a swept neck guard, ridge, cheek plates and visor.
+		shaft(Vector3(0,0.574,0),0.113,0.082,0.026,COAT,iron,10)
+		shaft(Vector3(0,0.600,0),0.082,0.057,0.044,COAT,iron,10)
+		shaft(Vector3(0,0.644,0),0.057,0.010,0.019,COAT,iron,10)
+		rod(Vector3(-0.062,0.626,0),Vector3(0.010,0.664,0),0.010,COAT,brass)
+		rod(Vector3(-0.066,0.59,0),Vector3(-0.118,0.539,0),0.025,COAT,iron)
+		for s: float in [-1.0,1.0]:
+			block(Vector3(-0.012,0.548,s*0.054),Vector3(0.074,0.073,0.019),COAT,iron)
+			shaft(Vector3(0.0,0.426,s*0.094),0.068,0.044,0.066,COAT,iron,8)
+			shaft(Vector3(0.0,0.428,s*0.094),0.070,0.069,0.013,COAT,brass,8)
 		rod(Vector3(-0.02,0.337,0.096),Vector3(-0.259,0.128,0.098),0.017,COAT,hide)
 		rod(Vector3(-0.237,0.147,0.098),Vector3(-0.259,0.128,0.098),0.018,COAT,brass)
 	# The back arm holds a light. A rigid wrist transform keeps the grip closed.
 	var hand := Vector3(0.197,0.402 if runner else 0.464,-0.058)
 	var elbow := Vector3(0.044,0.353,-0.091)
-	_arm(Vector3(0,0.459,-0.079),elbow,hand,cloth,tag+8.0,tag+9.0)
+	rod(Vector3(0,0.459,-0.079),elbow,0.040,COAT,cloth)
+	rod(elbow,hand,0.032,COAT,tag+8.0)
+	shaft(hand-Vector3.UP*0.025,0.034,0.031,0.056,COAT,tag+9.0,7)
 	if runner:
 		var lamp := hand-Vector3.UP*0.155
 		rod(hand,lamp,0.009,COAT,tag+9.0)
@@ -433,14 +347,10 @@ func _patrol(runner := false) -> void:
 		shaft(cup+Vector3.UP*0.051,0.032,0.048,0.061,TORCH,1.0,7)
 		shaft(cup+Vector3.UP*0.112,0.048,0.001,0.115,TORCH,2.0,7)
 	# Near arm and convex heater shield.
-	var near_arm := tag+10.0
-	var fist := Vector3(0.087,0.392 if runner else 0.365,0.141)
-	var near_elbow := Vector3(-0.041,0.356,0.138 if runner else 0.125)
-	_arm(Vector3(0,0.445,0.103),near_elbow,fist,near_arm,near_arm,near_arm)
+	rod(Vector3(0,0.445,0.103),Vector3(-0.041,0.356,0.138),0.034,COAT,10.0+tag)
+	rod(Vector3(-0.041,0.356,0.138),Vector3(0.095,0.365,0.141),0.029,COAT,10.0+tag)
 	if not runner:
-		# The shield rim must clear the outermost glove even at full swing.
-		# Z is unchanged by the arm and shield animation.
-		var boss := Vector3(0.049,0.344,0.219)
+		var boss := Vector3(0.049,0.344,0.188)
 		var outline := [Vector2(-0.112,0.094),Vector2(0,0.122),Vector2(0.112,0.094),Vector2(0.092,-0.052),Vector2(0,-0.149),Vector2(-0.092,-0.052)]
 		for i in range(outline.size()):
 			var u: Vector2 = outline[i]
@@ -495,7 +405,6 @@ varying vec3 n;
 varying float visible_part;
 varying vec3 costume;
 varying vec3 carried;
-varying float rest_y;
 float route(float seconds,bool courier){
 	return courier?mod(seconds+6.8,13.0)/7.1:mod(seconds+3.85,30.0)/14.6;
 }
@@ -512,7 +421,7 @@ float body_rise(float cycles,bool courier){
 }
 float lamp_offset(float travel,bool courier){
 	float stride_time=beat_at(travel,courier);
-	float lean=courier?0.03822:0.0;
+	float lean=courier?0.028:0.0;
 	return ((courier?0.197:0.235)+lean+wrist_delta(stride_time,courier).x)*(courier?0.95:1.08);
 }
 float hash(vec2 v){
@@ -531,7 +440,6 @@ void vertex(){
 	float seed=UV2.y;
 	float t=hours;
 	visible_part=1.0;
-	rest_y=VERTEX.y;
 	costume=vec3(0.0);
 	carried=vec3(0.0);
 	if(mat>4.5&&mat<7.5){
@@ -555,22 +463,13 @@ void vertex(){
 			float stride=reach*(0.5*duty-phase+smoothstep(0.0,1.0,swing));
 			float lift=sin(3.14159265*swing);
 			float toe=lift*lift*(runner?0.098:0.063);
-			// A rigid sole follows the incline. Blend the shin into the
-			// thigh about a rounded knee, flexing more as the foot lifts.
-			float ankle_weight=1.0-smoothstep(0.052,0.286,VERTEX.y);
-			float flex=4.0*ankle_weight*(1.0-ankle_weight);
-			float bend=0.014+toe*0.84+0.009*cos(pace*2.0);
-			float roll=-0.29*sin(6.2831853*swing)*lift*lift*(runner?1.0:0.62);
-			float angle=roll*(1.0-smoothstep(0.034,0.088,VERTEX.y));
-			vec2 foot=VERTEX.xy-vec2(0.0,0.042);
-			VERTEX.xy=mat2(vec2(cos(angle),sin(angle)),vec2(-sin(angle),cos(angle)))*foot+vec2(0.0,0.042);
-			VERTEX.x+=stride*ankle_weight+flex*bend;
-			VERTEX.y+=mix(bounce,toe,ankle_weight)+0.16*dir*VERTEX.x*ankle_weight;
+			float low=1.0-smoothstep(0.051,0.29,VERTEX.y);
+			float knee=1.0-abs(2.0*low-1.0);
+			VERTEX.x+=stride*low+knee*(0.018+0.81*toe);
+			VERTEX.y+=mix(bounce,toe,low)+0.16*dir*VERTEX.x*low;
 		}else{
-			// Keep the lantern vertical below the courier's fist.
-			bool held=mat>6.5||abs(piece-9.0)<0.1;
-			if(runner) VERTEX.x+=0.21*max(0.0,(held?0.402:VERTEX.y)-0.22);
-			if(held){
+			if(runner) VERTEX.x+=0.21*max(0.0,VERTEX.y-0.22);
+			if(mat>6.5||abs(piece-9.0)<0.1){
 				VERTEX.xy+=wrist;
 			}else if(abs(piece-8.0)<0.1){
 				VERTEX.xy+=wrist*smoothstep(0.055,0.181,VERTEX.x);
@@ -825,15 +724,10 @@ void fragment(){
 		float steel=0.0;
 		if(mat>5.5){
 			dye=vec3(0.071,0.044,0.046)*mix(0.72,1.64,step(1.5,item));
-			if(rest_y>0.12&&rest_y<0.141) dye=vec3(0.29,0.149,0.063);
-			if(!messenger&&rest_y>0.054&&rest_y<0.119){
-				dye=vec3(0.105,0.155,0.211);
-				steel=0.57;
-			}
-			if(rest_y<0.011) dye*=0.47;
+			if(costume.y>0.14&&costume.y<0.17) dye=vec3(0.25,0.155,0.086);
 		}else if(abs(item-2.0)<0.1||abs(item-8.0)<0.1){
-			dye=messenger?vec3(0.24,0.107,0.048):vec3(0.188,0.265,0.382);
-			steel=messenger?0.0:1.0;
+			dye=vec3(0.254,0.349,0.469);
+			steel=1.0;
 		}else if(abs(item-3.0)<0.1||abs(item-13.0)<0.1){
 			dye=vec3(0.86,0.506,0.135);
 			steel=0.73;
@@ -855,9 +749,6 @@ void fragment(){
 		col=dye*(0.56+0.34*abs(normal.z)+0.25*skyward);
 		col+=mix(vec3(0.083,0.145,0.244),vec3(0.297,0.079,0.023),red)*skyward*(0.45+steel);
 		col+=vec3(0.78,0.351,0.086)*fire*(0.39+0.61*steel);
-		// A narrow moon reflection describes the curvature of the sallet.
-		float sheen=max(0.0,dot(normal,normalize(vec3(-0.42,0.61,0.69))));
-		col+=steel*vec3(0.37,0.48,0.62)*pow(sheen,18.0);
 		col+=vec3(0.041,0.054,0.075)*mist;
 	}else if(mat<7.5){
 		float flame_line=costume.y-carried.y;
