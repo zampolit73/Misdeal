@@ -440,6 +440,30 @@
         }
       },
       "accepted_by": "hall127-67e"
+    },
+    {
+      "id": "WATCH-128",
+      "status": "in_progress",
+      "stream": "table",
+      "role": "technical-artist",
+      "goal": "Акт I. Силуэты и шаг дозорного и гонца, огонь, жители в окнах. Не менять D416, камеру и правила.",
+      "next": "V1.28 караул и город",
+      "priority": 2,
+      "needs": [],
+      "gates": [
+        "visual",
+        "motion",
+        "native",
+        "targeted",
+        "self"
+      ],
+      "source": "docs/qa/TABLE_3D_PROTOTYPE.md",
+      "source_revision": "038b433e1acb20e3e3aa81e272c04730d20ebadd",
+      "owner": "watch128-67e",
+      "paths": [
+        "scripts/qa/table_3d_vigil.gd",
+        "scripts/qa/table_3d_session.gd"
+      ]
     }
   ]
 }
