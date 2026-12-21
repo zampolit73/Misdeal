@@ -7,7 +7,7 @@ const OUTLINE := [Vector2(0,170),Vector2(96,135),Vector2(151,139),Vector2(191,15
 	Vector2(476,140),Vector2(507,140),Vector2(547,115),Vector2(579,126),
 	Vector2(614,116),Vector2(640,103)]
 const SKIRT := [Vector2(-22,233),Vector2(4,221),Vector2(52,181),Vector2(97,130),
-	Vector2(147,89),Vector2(184,77),Vector2(216,77),Vector2(308,87),
+	Vector2(147,85),Vector2(184,77),Vector2(216,73),Vector2(308,87),
 	Vector2(436,102),Vector2(535,118),Vector2(562,78),Vector2(590,34),Vector2(608,0)]
 const ARCH := [145.0,244.0,352.0,435.0,546.0,640.0,739.0,845.0,982.0,1094.0]
 var finish := ShaderMaterial.new()
@@ -66,9 +66,19 @@ void fragment(){
 	vec3 c=COLOR.rgb;
 	float dust=fleck(floor(p*1.2));
 	if(k>0.5 && k<2.5){
-		vec3 dye=texture(silk,UV).rgb;
+		vec2 cloth_uv=UV;
+		if(k>1.5){
+			// Sample just inside the wings. Avoid doubling the painted ties.
+			float side=step(0.5,UV.x);
+			float u=min(UV.x,1.0-UV.x);
+			float return_uv=u*0.98;
+			float bound=smoothstep(135.0,171.0,p.y)*(1.0-smoothstep(217.0,254.0,p.y));
+			cloth_uv.x=mix(return_uv,1.0-return_uv,side);
+			cloth_uv.y+=bound*0.11;
+		}
+		vec3 dye=texture(silk,cloth_uv).rgb;
 		// Clip the last sky pixels at the hand-traced embroidered scallops.
-		if(dye.b>dye.r*0.94 && dye.g>0.18) discard;
+		if(k<1.5 && dye.b>dye.r*0.94 && dye.g>0.18) discard;
 		vec3 n=normalize(cross(dFdx(local),dFdy(local)));
 		n*=sign(n.z);
 		float pile=pow(1.0-clamp(abs(n.z),0.0,1.0),0.82);
@@ -81,7 +91,7 @@ void fragment(){
 	}else if(k<0.5){
 		float knot=sin(0.047*p.y+sin(0.13*p.x)*1.3);
 		float grain=sin(2.6*p.x+1.83*knot+0.037*p.y+0.9*dust);
-		c*=0.86+0.14*grain+0.20*dust;
+		c*=0.84+0.107*grain+0.125*dust;
 		c*=1.0-0.32*smoothstep(0.84,1.0,grain)*smoothstep(0.05,0.65,knot);
 	}else if(k>5.5 && k<6.5){
 		// The flame is recessed between the cage ribs. Cool streaks read as glass.
@@ -93,7 +103,7 @@ void fragment(){
 	}else if(k>7.5 && k<8.5){
 		c*=0.79+0.24*dust+0.085*sin(1.18*p.y);
 	}else{
-		c*=0.88+0.21*dust;
+		c*=0.83+0.14*dust;
 	}
 	float lantern=exp(-0.00036*dot(p-vec2(141.0,208.0),p-vec2(141.0,208.0)));
 	ALBEDO=c*mix(weather,vec3(1.0),lantern)+lantern*vec3(0.128,0.061,0.015)*(0.55+dusk);
@@ -134,7 +144,7 @@ func _drape() -> void:
 			var u := (row+1)/12.0
 			_j.quad(_fold(x,y,t),_fold(x+4,next,t),_fold(x+4,next,u),_fold(x,y,u),
 				Jig.VELVET,Color.WHITE,t*t,t*t,u*u,u*u)
-	_j.finish(self,"ScallopedValance",8.70,finish)
+	_j.finish(self,"ScallopedValance",12.94,finish)
 	_j.begin()
 	for x: float in ARCH:
 		var head := Vector3(x,_hem(x)-6.0,0)
@@ -145,7 +155,7 @@ func _drape() -> void:
 			var tone := Color("b97637") if i%3==1 else Color("70311c")
 			_j.rod(head+Vector3(spread*0.41,14,0),head+Vector3(spread,29+_rng.randf_range(-2,1),0),
 				0.98,0.67,Jig.TASSEL,tone,3,0.45,1.0)
-	_j.finish(self,"WeightedTassels",8.37,finish)
+	_j.finish(self,"WeightedTassels",12.62,finish)
 	_j.begin()
 	for side: int in [0,1]:
 		for row in 106:
@@ -185,10 +195,10 @@ func _frame() -> void:
 			_j.rod(Vector3(x,206,-14),Vector3(x+sign_x*93,89,-14),8.0,10.0,Jig.TIMBER,Color("46271d"))
 		_wrap(Vector3(x,198,3),width*0.62,3,2.8)
 		_j.post(Vector3(x-2,420 if rear else 513,5),width*1.18,27,Color("382320"))
-	_j.finish(self,"BracedOak",10.85,finish)
+	_j.finish(self,"BracedOak",13.76,finish)
 	_j.begin()
 	for x: float in [49.0,1230.0]:
-		_wrap(Vector3(x,183,0),39,4,4.0)
+		_wrap(Vector3(x,183,0),34,4,3.3)
 		var s := 1.0 if x<640 else -1.0
 		for i in 30:
 			var t := i/30.0
@@ -205,10 +215,10 @@ func _wrap(p: Vector3,r: float,count: int,thickness: float) -> void:
 			var last := Vector3.ZERO
 			for j in 45:
 				var t := PI*(j/44.0-0.5)
-				var twist := t*15.0+strand*PI+i
-				var pos := p+Vector3(r*sin(t),i*thickness*2.27+sin(twist)*thickness*0.50+1.2*sin(t),5+cos(twist)*1.7+4*cos(t))
+				var twist := t*9.0+strand*PI+i
+				var pos := p+Vector3(r*sin(t),i*thickness*2.27+sin(twist)*thickness*0.50+1.2*sin(t),5+cos(twist)*0.94+2*cos(t))
 				if j>0:
-					_j.rod(last,pos,thickness*0.76,thickness*0.76,Jig.ROPE,Color("b67c43") if strand else Color("86542d"),4)
+					_j.rod(last,pos,thickness*0.76,thickness*0.76,Jig.ROPE,Color("975b27") if strand else Color("733e20"),4)
 				last = pos
 
 func _lantern() -> void:
@@ -232,7 +242,7 @@ func _lantern() -> void:
 		_j.rod(Vector3(141,y,0),Vector3(141,y+5,0),22,20,Jig.METAL,iron,8)
 		_j.rod(Vector3(141,y+1,0),Vector3(141,y+2.1,0),22.5,22.5,Jig.METAL,edge,8)
 	_j.rod(Vector3(141,228,0),Vector3(141,236,0),20,2,Jig.METAL,iron,8)
-	lamp = _j.finish(self,"HangingLantern",9.32,finish)
+	lamp = _j.finish(self,"HangingLantern",13.32,finish)
 
 
 func _windmill() -> void:
@@ -283,11 +293,11 @@ func _pasture() -> void:
 					_j.rod(p+Vector3(0,h*ratio,0),p+Vector3(0,h*ratio,1),1.42,1.2,Jig.METAL,Color("2d1b17"),4)
 			last_h = h
 			prev = p
-		for i in 420:
+		for i in 296:
 			var x := _rng.randf_range(96,430) if side<0 else _rng.randf_range(1038,1215)
-			var y := _rng.randf_range(348,395) if side<0 else _rng.randf_range(307,350)+0.14*(x-1038)
+			var y := _rng.randf_range(348,395) if side<0 else _rng.randf_range(313,346)+0.14*(x-1038)
 			var base := Vector3(x,y,-12)
-			var tip := base+Vector3(_rng.randf_range(-6,6),-_rng.randf_range(21,48),0)
+			var tip := base+Vector3(_rng.randf_range(-6,6),-_rng.randf_range(16,39),0)
 			var straw := Color("875329").lerp(Color("ffc672"),_rng.randf()*0.88)
 			_j.quad(base,base+Vector3(1.25,0,0),tip+Vector3(0.6,0,0),tip,Jig.REED,straw.darkened(0.24),0,0,1,1)
 			var ear := tip+Vector3(1.9,-4.0,0)

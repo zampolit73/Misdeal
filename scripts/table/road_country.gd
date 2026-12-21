@@ -10,6 +10,7 @@ const CANOPY := [Color("f4e8db"),Color("d3e5f3"),Color("ffd1b2"),Color("afc1ef")
 var pavilion := Pavilion.new()
 var traffic := Traffic.new()
 var finish := ShaderMaterial.new()
+var panel := AtlasTexture.new()
 var chapter := -1
 var hours := 0.0
 var _stage: Node3D
@@ -28,8 +29,9 @@ func install(dealer: Node3D, sky: TextureRect, silk: Texture2D) -> void:
 	pavilion.build(dealer.camera.transform,silk)
 	# A separate canvas behind the 3D silhouettes keeps all scenery out of
 	# the HUD, including when a hand or book crosses a roadside prop.
-	sky.texture = ATLAS
-	sky.material = finish
+	panel.atlas = ATLAS
+	panel.filter_clip = true
+	sky.texture = panel
 	traffic.name = "Travellers"
 	traffic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sky.add_child(traffic)
@@ -44,6 +46,7 @@ func install(dealer: Node3D, sky: TextureRect, silk: Texture2D) -> void:
 	finish.shader.code = """
 shader_type canvas_item;
 render_mode unshaded;
+uniform sampler2D horizon_map : source_color, filter_linear, repeat_disable;
 uniform int stop_id;
 uniform float hours;
 uniform float gust;
@@ -62,7 +65,7 @@ vec3 pennant(vec3 under,vec2 p,vec2 origin,vec2 size){
 	return under;
 }
 void fragment(){
-	vec2 p=UV*vec2(1280.0,720.0);
+	vec2 p=SCREEN_UV*vec2(1280.0,720.0);
 	float t=hours;
 	// Keep distant roofs in the openings below the valance.
 	if(stop_id==2) p.y=(p.y-101.0)/0.88;
@@ -99,7 +102,7 @@ void fragment(){
 	// Inset each quadrant to keep filtering away from neighbouring skies.
 	vec2 base=vec2(float(stop_id%2),float(stop_id/2))*vec2(836.0,470.0);
 	vec2 xy=clamp(p/vec2(1280.0,720.0)*vec2(836.0,470.0),vec2(2.0),vec2(833.0,467.0));
-	vec3 ink=texture(TEXTURE,(base+xy)/vec2(1672.0,941.0)).rgb;
+	vec3 ink=texture(horizon_map,(base+xy)/vec2(1672.0,941.0)).rgb;
 	if(stop_id==3){
 		ink=pennant(ink,p,vec2(822.0,191.0),vec2(27,70));
 		ink=pennant(ink,p,vec2(1082.0,178.0),vec2(27,70));
@@ -119,6 +122,10 @@ void fragment(){
 }
 """
 	finish.set_shader_parameter("standard_map",dealer._standard_texture())
+	finish.set_shader_parameter("horizon_map",ATLAS)
+	# CanvasItem takes the material RID when assigned. Bind only after the
+	# shader exists. Keep the correct subregion even without shader support.
+	sky.material = finish
 
 
 func visit(slot: int) -> void:
@@ -126,6 +133,7 @@ func visit(slot: int) -> void:
 	if next == chapter:
 		return
 	chapter = next
+	panel.region = Rect2(2+836*(chapter%2),2+470*floori(chapter/2.0),832,466)
 	pavilion.harvest.visible = chapter==0
 	pavilion.finish.set_shader_parameter("weather",GRADE[chapter])
 	pavilion.finish.set_shader_parameter("dusk",chapter/3.0)

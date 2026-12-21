@@ -255,43 +255,79 @@ func _road() -> void:
 	print("F5_ROAD_PASS landing, F4, lift, squad, event, controlled win, resume, daylight")
 
 
-# Exercise every visual boundary on the reloaded rig without fabricating
-# campaign choices. The modal-free studies are not a natural playthrough.
+# Supply a disposable real deck to the normal offer screen. Advance history
+# directly after each choice, without battles, rewards or campaign commits.
 func _road_stops(deck: Control) -> void:
 	var view: Node = deck.road_view
 	var world: Node3D = view.country
 	var dealer: Node3D = view.stage
 	var target := OS.get_environment("MISDEAL_F5_EVIDENCE")
 	var original: int = view.slot
+	var live = deck.route
+	var old_speed := Engine.time_scale
+	Engine.time_scale = 3.0
+	var fixture := preload("res://scripts/core/act2_southern_road_run.gd").new()
+	fixture.setup(713)
+	deck.route = fixture
 	for i in range(1,14):
-		world.visit(i)
-		assert(world.chapter == (0 if i<=4 else (1 if i<=8 else (2 if i<=12 else 3))))
-		assert(world.pavilion.harvest.visible == (i<=4))
-		assert(world.finish.get_shader_parameter("stop_id") == world.chapter)
-	view.slot = 13
-	view.toggle()
+		if i in [1,4,5,8,9,12,13]:
+			deck._show_offers()
+			assert(view.stage == dealer and view.slot == i)
+			assert(world.chapter == (0 if i<=4 else (1 if i<=8 else (2 if i<=12 else 3))))
+			assert(world.pavilion.harvest.visible == (i<=4))
+			assert(world.finish.get_shader_parameter("stop_id") == world.chapter)
+			if i in [1,5,9,13]:
+				await get_tree().create_timer(0.85).timeout
+				get_viewport().gui_release_focus()
+				await _shot("Southern_Deal_%02d" % i)
+		else:
+			fixture.deal()
+		if i<13:
+			assert(fixture.choose(fixture.offered[0].id))
+			fixture._complete("Presentation fixture")
+	assert(fixture.offered.size() == 1 and fixture.offered[0].id == fixture.BOSS_ID)
+	Engine.time_scale = old_speed
+	await _key()
 	assert(not dealer.visible and not view._landscape.visible)
-	view.toggle()
+	await _key()
 	assert(dealer.visible and view.country == world and world.chapter == 3)
-	view.slot = original
+	deck.route = live
+	deck._show_offers()
+	await get_tree().create_timer(0.8).timeout
+	assert(view.slot == original and view.country.chapter == 0)
+	get_viewport().gui_release_focus()
 	deck.screen.hide()
 	view.set_process(false)
 	var before: float = world.pavilion.rotor.rotation.z
 	var start: float = world.hours
+	var fields := 0.0
 	for place in 4:
 		world.visit(1+4*place)
-		for frame in 36:
+		for frame in 30:
 			world.advance(1.0/12.0)
 			await RenderingServer.frame_post_draw
 			var shot := get_viewport().get_texture().get_image()
 			if frame == 9:
 				assert(shot.save_png(target.path_join("Southern_%d.png" % place)) == OK)
+				# Probe the rendered scene. Uniform values alone cannot tell
+				# whether the CanvasItem actually bound the material.
+				var patch := shot.get_region(Rect2i(892,179,95,60))
+				patch.resize(1,1,Image.INTERPOLATE_LANCZOS)
+				var luma := patch.get_pixel(0,0).get_luminance()
+				if place == 0:
+					fields = luma
+				if place == 3:
+					assert(fields-luma>0.12)
+				var hood := shot.get_region(Rect2i(611,61,56,29))
+				hood.resize(1,1,Image.INTERPOLATE_LANCZOS)
+				var pile := hood.get_pixel(0,0)
+				assert(pile.b+0.06>pile.r)
 			assert(shot.save_webp(target.path_join("stop_%d_%03d.webp" % [place,frame]),true,0.95) == OK)
-	assert(absf(world.hours-start-12.0)<0.001)
+	assert(absf(world.hours-start-10.0)<0.001)
 	assert(absf(world.pavilion.rotor.rotation.z-before)>0.05)
 	world.visit(original)
 	view.set_process(true)
-	print("ROAD_STOPS_PASS slots=13 presentations=4 frames=144 F4=13")
+	print("ROAD_STOPS_PASS slots=13 presentations=4 frames=120 F4=13")
 
 
 # Last capture before unloading. Reframe the live rig after a real checkpoint
