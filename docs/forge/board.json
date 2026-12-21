@@ -75,12 +75,16 @@
       "goal": "Проверить Стража, отряды с двумя шрамами и смену плана после поражения",
       "next": "Сравнить парные попытки Мага и троек на тех же входах. Отделить смену плана от повторного броска. Не менять общий баланс без данных.",
       "source": "docs/qa/act1_difficulty_285/README.md",
-      "source_revision": "d6b9b9efa7ecdcd90a3d80dda33e8b987b68d04f",
+      "source_revision": "f76b23362cdef0d024bcf9cec054ec063a09fb95",
       "gates": [
         "paired"
       ],
       "needs": [],
-      "status": "todo"
+      "status": "in_progress",
+      "owner": "warden-121",
+      "paths": [
+        "docs/qa/act1_difficulty_285"
+      ]
     },
     {
       "id": "ACT2-MAGE",
