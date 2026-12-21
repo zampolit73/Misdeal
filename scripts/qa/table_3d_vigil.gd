@@ -435,9 +435,12 @@ func _patrol(runner := false) -> void:
 	# Near arm and convex heater shield.
 	var near_arm := tag+10.0
 	var fist := Vector3(0.087,0.392 if runner else 0.365,0.141)
-	_arm(Vector3(0,0.445,0.103),Vector3(-0.041,0.356,0.138),fist,near_arm,near_arm,near_arm)
+	var near_elbow := Vector3(-0.041,0.356,0.138 if runner else 0.125)
+	_arm(Vector3(0,0.445,0.103),near_elbow,fist,near_arm,near_arm,near_arm)
 	if not runner:
-		var boss := Vector3(0.049,0.344,0.188)
+		# The shield rim must clear the outermost glove even at full swing.
+		# Z is unchanged by the arm and shield animation.
+		var boss := Vector3(0.049,0.344,0.219)
 		var outline := [Vector2(-0.112,0.094),Vector2(0,0.122),Vector2(0.112,0.094),Vector2(0.092,-0.052),Vector2(0,-0.149),Vector2(-0.092,-0.052)]
 		for i in range(outline.size()):
 			var u: Vector2 = outline[i]
