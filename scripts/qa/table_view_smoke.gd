@@ -276,6 +276,9 @@ func _road_stops(deck: Control) -> void:
 			assert(world.chapter == (0 if i<=4 else (1 if i<=8 else (2 if i<=12 else 3))))
 			assert(world.pavilion.harvest.visible == (i<=4))
 			assert(world.finish.get_shader_parameter("stop_id") == world.chapter)
+			assert(view._horizon.texture.resource_path == world.HORIZONS[world.chapter])
+			assert(view._horizon.texture.get_width() >= 1600)
+			assert(world.finish.get_shader_parameter("oak") == world.FLOOR)
 			if i in [1,5,9,13]:
 				await get_tree().create_timer(0.85).timeout
 				get_viewport().gui_release_focus()

@@ -3,14 +3,20 @@ extends Node3D
 ## the pending choice during an event. No RunState, save, gameplay RNG or input.
 const Pavilion := preload("res://scripts/table/road_pavilion.gd")
 const Traffic := preload("res://scripts/table/road_traffic.gd")
-const ATLAS_PATH := "res://assets/pixel/table/act2_roadside/southern_horizons.webp"
+const HORIZONS := [
+	"res://assets/pixel/table/act2_roadside/harvest.webp",
+	"res://assets/pixel/table/act2_roadside/ferry.webp",
+	"res://assets/pixel/table/act2_roadside/fair.webp",
+	"res://assets/pixel/table/act2_roadside/gate.webp",
+]
+const FLOOR := preload("res://assets/pixel/table/act2_roadside/oak.webp")
 const GRADE := [Vector3(1,0.94,0.94),Vector3(0.89,0.94,1.05),Vector3(1,0.78,0.69),Vector3(0.58,0.64,0.88)]
 const LOW_SUN := [Color("ffce89"),Color("ffcda6"),Color("ff8745"),Color("96baff")]
 const CANOPY := [Color("f4e8db"),Color("d3e5f3"),Color("ffd1b2"),Color("afc1ef")]
 var pavilion := Pavilion.new()
 var traffic := Traffic.new()
 var finish := ShaderMaterial.new()
-var panel := AtlasTexture.new()
+var _sky: TextureRect
 var chapter := -1
 var hours := 0.0
 var _stage: Node3D
@@ -29,9 +35,7 @@ func install(dealer: Node3D, sky: TextureRect, silk: Texture2D) -> void:
 	pavilion.build(dealer.camera.transform,silk)
 	# A separate canvas behind the 3D silhouettes keeps all scenery out of
 	# the HUD, including when a hand or book crosses a roadside prop.
-	panel.atlas = load(ATLAS_PATH)
-	panel.filter_clip = true
-	sky.texture = panel
+	_sky = sky
 	traffic.name = "Travellers"
 	traffic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sky.add_child(traffic)
@@ -46,7 +50,8 @@ func install(dealer: Node3D, sky: TextureRect, silk: Texture2D) -> void:
 	finish.shader.code = """
 shader_type canvas_item;
 render_mode unshaded;
-uniform sampler2D horizon_map : source_color, filter_linear, repeat_disable;
+uniform sampler2D oak : source_color, filter_linear_mipmap, repeat_enable;
+uniform vec3 floor_light;
 uniform int stop_id;
 uniform float hours;
 uniform float gust;
@@ -70,6 +75,26 @@ vec3 pennant(vec3 under,vec2 p,vec2 origin,vec2 size){
 		return mix(under,reflected,cloth*0.90);
 	}
 	return under;
+}
+// Project the boards separately from the moving landscape. The sill sits
+// behind the side posts but in front of the last market pedestrians.
+vec3 floorboards(vec2 screen){
+	float depth=screen.y-469.0;
+	float perspective=207.0/(207.0+max(depth,0.0));
+	vec2 uv=vec2((screen.x-640.0)/372.0,depth/168.0)*perspective+vec2(0.54,0.07);
+	vec3 wood=texture(oak,uv).rgb;
+	float side=min(screen.x,1280.0-screen.x);
+	float rim=1.0-smoothstep(0.0,2.0,abs(depth-2.0));
+	float joint=1.0-smoothstep(0.0,2.5,abs(depth-13.0));
+	vec3 sill=texture(oak,vec2(depth*0.004+0.14,screen.x/720.0)).rgb;
+	wood=mix(sill,wood,smoothstep(12.0,15.0,depth));
+	wood=wood*(1.0-0.8*joint)+vec3(0.19,0.12,0.055)*rim;
+	float shade=0.42+0.58*smoothstep(0.0,95.0,side);
+	shade*=0.95-0.44*smoothstep(0.0,246.0,depth);
+	float table=length((screen-vec2(640.0,541.0))/vec2(543.0,279.0));
+	shade*=0.36+0.64*smoothstep(0.83,1.10,table);
+	shade*=1.0-0.74*area(vec2(side,screen.y),vec2(73.0,545.0),vec2(68.0,30.0));
+	return wood*floor_light*shade;
 }
 void fragment(){
 	vec2 p=SCREEN_UV*vec2(1280.0,720.0);
@@ -112,13 +137,10 @@ void fragment(){
 		p.y+=fire*3.5*sin(11.0*t+0.115*p.x);
 		glow=fire*(0.41+0.18*sin(6.3*t))+0.23*area(p,vec2(980.0,374.0),vec2(55.0,79.0));
 	}
-	// Inset each quadrant to keep filtering away from neighbouring skies.
-	vec2 base=vec2(float(stop_id%2),float(stop_id/2))*vec2(836.0,470.0);
-	vec2 xy=clamp(p/vec2(1280.0,720.0)*vec2(836.0,470.0),vec2(2.0),vec2(833.0,467.0));
-	vec3 ink=texture(horizon_map,(base+xy)/vec2(1672.0,941.0)).rgb;
+	vec3 ink=texture(TEXTURE,clamp(p/vec2(1280.0,720.0),vec2(0.001),vec2(0.999))).rgb;
 	if(stop_id==3){
-		ink=pennant(ink,p,vec2(827.0,213.0),vec2(23,59));
-		ink=pennant(ink,p,vec2(1088.5,207.0),vec2(21,57));
+		ink=pennant(ink,p,vec2(824.0,211.0),vec2(22,95));
+		ink=pennant(ink,p,vec2(1086.0,197.0),vec2(25,100));
 	}
 	if(stop_id==2){
 		ink=pennant(ink,p,vec2(700.0,266.0),vec2(15,30));
@@ -131,13 +153,17 @@ void fragment(){
 	ink*=mix(0.90,0.63,near_field)*(0.94+0.06*cloud);
 	ink+=vec3(0.99,0.59,0.29)*glow;
 	ink+=vec3(0.044,0.079,0.10)*water*grey*sin(p.y*0.71+t*1.85);
+	vec2 screen=SCREEN_UV*vec2(1280.0,720.0);
+	if(screen.y>468.0){
+		ink=mix(ink,floorboards(screen),smoothstep(468.0,470.0,screen.y));
+	}
 	COLOR=vec4(ink,1.0);
 }
 """
 	finish.set_shader_parameter("standard_map",dealer._standard_texture())
-	finish.set_shader_parameter("horizon_map",panel.atlas)
+	finish.set_shader_parameter("oak",FLOOR)
 	# CanvasItem takes the material RID when assigned. Bind only after the
-	# shader exists. Keep the correct subregion even without shader support.
+	# shader exists. Keep the current landscape even without shader support.
 	sky.material = finish
 
 
@@ -146,7 +172,8 @@ func visit(slot: int) -> void:
 	if next == chapter:
 		return
 	chapter = next
-	panel.region = Rect2(2+836*(chapter%2),2+470*floori(chapter/2.0),832,466)
+	_sky.texture = load(HORIZONS[chapter])
+	finish.set_shader_parameter("floor_light",GRADE[chapter])
 	pavilion.harvest.visible = chapter==0
 	pavilion.finish.set_shader_parameter("weather",GRADE[chapter])
 	pavilion.finish.set_shader_parameter("dusk",chapter/3.0)

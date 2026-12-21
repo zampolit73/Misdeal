@@ -4109,6 +4109,26 @@
       "files": {
         "assets/pixel/table/act2_roadside/southern_horizons.webp": "c00e299ebc4b846fbf498d0248855981229326b78a6d170ed7fb6ba6f8867efb"
       }
+    },
+    {
+      "id": "act2-road-pavilion-hd",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ChatGPT ImageGen",
+      "revision": "2026-12-21 / V1.01 individual horizons and oak, WebP q97",
+      "obtained_on": "2026-12-21",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "OpenAI ChatGPT ImageGen. Four remasters use only the respective quadrants of registered act2-southern-horizons. Oak is original text-to-image. See registry for source hashes. Internal integration only, distribution subject to release review.",
+      "evidence": "docs/VISUAL_ASSET_REGISTRY.md",
+      "files": {
+        "assets/pixel/table/act2_roadside/harvest.webp": "045416a7d8a810fa8f8ea30b84b00aca2db4b632f0e83ad2780157d315972781",
+        "assets/pixel/table/act2_roadside/ferry.webp": "3916e903fb471c0b3395a25a5f652ce6150f0680eac1fa54aec100c89ff8cbb2",
+        "assets/pixel/table/act2_roadside/fair.webp": "89781029bbd3be55b64f9e9a41e8a8ad71e78d0cd1af930b5306a3349af8ed7a",
+        "assets/pixel/table/act2_roadside/gate.webp": "7fc323767391b7afcd7afeeba8652e7061f75740661f344f81e6637755b6d7df",
+        "assets/pixel/table/act2_roadside/oak.webp": "a107fdc6c705b34f982115c32891b2526598a8d413515a22c3672124c884b2de"
+      }
     }
   ],
   "release": {
