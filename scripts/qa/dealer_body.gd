@@ -671,6 +671,24 @@ shader_type spatial;
 render_mode diffuse_burley;
 uniform vec4 complexion : source_color;
 uniform vec3 sunrise;
+// HandRest tracks the fitted palm even while IK pins the wrist.
+// Stay off the nail seats and the three signet bands at t=0.246.
+void vertex(){
+	float step_x=0.091+0.025*clamp((UV.y-0.438)*3.54,0.0,1.0);
+	float shaft=(UV.x-0.394)/step_x;
+	float index_f=clamp(floor(shaft)+2.0,0.0,3.0);
+	float span_f=index_f<0.5 ? 0.419 : (index_f<1.5 ? 0.454 : (index_f<2.5 ? 0.409 : 0.328));
+	float t=(UV.y-0.438)/span_f;
+	float dorsal=smoothstep(0.22,0.84,NORMAL.y)*smoothstep(0.17,0.23,UV.x);
+	float fan_line=pow(max(0.0,sin(3.141593*fract(shaft))),4.0);
+	float extensor=smoothstep(0.12,0.27,UV.y)*(1.0-smoothstep(0.38,0.477,UV.y));
+	float bone=exp(-pow(abs(t-0.028)*11.0,2.0))+0.62*exp(-pow(abs(t-0.458)*17.0,2.0));
+	VERTEX+=NORMAL*dorsal*fan_line*(0.006*extensor+0.007*bone);
+	// Flatten the dependent pad progressively. Only the underside of the
+	// distal segment participates. The table-facing surface can only rise.
+	float contact_pad=(1.0-smoothstep(0.304,0.339,VERTEX.y))*smoothstep(0.69,0.96,t);
+	VERTEX.y+=0.004*contact_pad*(1.0-smoothstep(-0.85,-0.26,NORMAL.y));
+}
 float freckle(vec2 cell) {
 	vec3 p=fract(cell.xyx*vec3(0.1031,0.0934,0.0973));
 	p+=dot(p,p.yzx+33.33);
@@ -757,6 +775,11 @@ void fragment() {
 	float vascular=clamp(0.62*joint+0.51*pad+0.46*crown+0.23*thumb_joint,0.0,1.0);
 	flesh*=vec3(1.0+0.069*vascular,1.0-0.072*vascular,1.0-0.093*vascular);
 	flesh+=joint*vec3(0.043,0.016,0.012);
+	float branching=abs(UV.x-0.375-0.19*(y-0.22)-0.012*sin(y*34.0));
+	float branch=exp(-pow(branching/(0.007+0.46*fwidth(UV.x)),2.0))*fan*detail;
+	flesh*=vec3(1.0)-branch*vec3(0.21,0.029,0.044);
+	flesh+=contact*vec3(0.037,0.022,0.014)*tendon_core*(0.71+0.29*detail);
+	flesh*=1.0-0.1*detail*fine_bend;
 	ALBEDO = flesh*contact*(1.0-0.46*edge);
 	EMISSION = (vec3(0.137,0.075,0.038)*candle*(0.46+edge)
 		+vec3(0.13,0.17,0.24)*window*(0.22+edge)
@@ -802,6 +825,10 @@ void fragment(){
 	ALBEDO*=vec3(0.84,0.89,0.94)+0.087*nail_edge;
 	ALBEDO+=vec3(0.087,0.063,0.042)*crescent*nail_edge;
 	ALBEDO*=1.0-0.23*(1.0-nail_edge)*(1.0-tip);
+	float cuticle=exp(-pow(abs(y+0.16*x*x-0.165)*24.0,2.0))*bed;
+	ALBEDO=mix(ALBEDO,vec3(0.43,0.221,0.155),0.62*cuticle);
+	ALBEDO*=1.0-0.18*tip*(0.56+0.44*sin(x*13.2));
+	NORMAL=normalize(NORMAL+vec3(-0.055*x,0.047*cuticle,0.0));
 	SPECULAR=0.10+0.23*nail_edge;
 	ROUGHNESS=0.55-0.11*bed+ridge*0.018;
 }
@@ -821,6 +848,13 @@ void fragment(){
 	ALBEDO=vec3(0.285,0.016,0.033)*(0.65+0.65*heart);
 	EMISSION=vec3(0.067,0.001,0.008)+vec3(0.40,0.018,0.029)*heart+vec3(0.16,0.018,0.022)*rim
 		+vec3(0.97,0.74,0.49)*fire+vec3(0.28,0.33,0.42)*cold;
+	// Two paths through the dark red stone. Long paths die out first in green.
+	vec3 ray_in=refract(-VIEW,NORMAL,0.563);
+	float path_l=1.0/max(0.24,abs(dot(ray_in,NORMAL)));
+	vec3 transmittance=exp(-vec3(0.81,3.6,3.2)*path_l);
+	float facet=pow(max(0.0,dot(ray_in,normalize(vec3(-0.28,-0.36,-0.8)))),8.0);
+	ALBEDO*=0.51+0.68*facet;
+	EMISSION=EMISSION*(0.68+0.25*rim)+transmittance*facet*(0.68+0.54*fire);
 	SPECULAR=0.31;
 	ROUGHNESS=0.24;
 	METALLIC=0.09;
@@ -843,10 +877,22 @@ void fragment(){
 	ALBEDO=mix(ALBEDO,vec3(0.069,0.065,0.032),oxide*0.73);
 	METALLIC=0.74-0.36*oxide;
 	ROUGHNESS=0.28+0.25*oxide;
+	// Incised lozenges within the central torus. Integrate the fine
+	// scratches when the bevel becomes subpixel in the gameplay view.
+	vec2 gold_uv=UV*vec2(24.0,3.0);
+	float resolve=1.0-smoothstep(0.18,0.68,length(fwidth(gold_uv)));
+	vec2 tile=abs(fract(gold_uv)-0.5);
+	float engraving=(1.0-smoothstep(0.021,0.094,abs(tile.x+tile.y-0.39)))*resolve;
+	float scratch=pow(max(0.0,sin(31.0*gold_uv.x+3.0*sin(gold_uv.y*12.0))),8.0)*resolve;
+	ALBEDO*=1.0-0.62*engraving;
+	ROUGHNESS+=0.18*engraving+0.086*scratch;
+	NORMAL=normalize(NORMAL+vec3(-dFdx(engraving),dFdy(engraving),0.0)*0.13);
 	EMISSION=vec3(0.93,0.69,0.34)*(hit*(0.51+0.49*COLOR.g)+0.33*band*COLOR.a)
 		+vec3(0.56,0.51,0.40)*rim*(0.55+0.45*COLOR.b);
 	EMISSION+=hearth.x*vec3(0.59,0.33,0.09)*hit*hit*COLOR.g;
 	EMISSION+=hearth.y*mix(vec3(0.16,0.22,0.34),vec3(0.50,0.13,0.047),hearth.z)*rim*rim;
+	EMISSION=EMISSION*(1.0-0.61*engraving)+vec3(0.24,0.13,0.041)*scratch*band;
+	EMISSION+=vec3(0.105,0.048,0.012)*(1.0-oxide)*(0.27+0.73*band);
 }
 """
 	# The tiny interlocked links have a broader response than the signets.
@@ -2120,6 +2166,11 @@ func _finger_turn(index: int, beat: float) -> Quaternion:
 	var angle := 0.018*absf(finger-1.0)+0.014*(1.0+sin(1.7*idle_age+index))
 	angle += (0.22*tap+0.11*polish*(1.0 if finger==2 else 0.41))*(1.0-beat)
 	var spread := side*(finger-1.4)*0.021
+	# Unequal release of the fingers as pressure leaves the palm.
+	var release := smoothstep(0.04,0.37,absf(mood))*(1.0-beat)
+	var curl := 0.5+0.5*sin(2.6*_reaction_age+0.74*finger+side)
+	angle += release*curl*(0.014+0.008*finger)
+	spread += side*release*(curl-0.5)*0.024
 	if finger==1 or finger==2:
 		spread += side*(1.0 if finger==1 else -1.0)*0.045*ring
 	return Quaternion(Vector3.UP,spread)*Quaternion(Vector3.RIGHT,-angle)
