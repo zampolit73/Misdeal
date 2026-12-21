@@ -8,6 +8,7 @@
 
 ## Rules, campaign and saves
 
+- **Wizard mini-games (design only):** [catalog](WIZARD_GAMES.md) · [Dead Man’s Dice](DEAD_MANS_DICE.md).
 - **Act I:** [story bible](ACT1_PROMISED_DAWN_STORY_BIBLE.md) · [proposed improvements for all 46 cards and XIII (RU)](ACT1_IMPROVEMENT_PLAN.md) · [stained-glass memory](MEMORY_VIEWER_CHRONICLE.md) · [control run](qa/act1_control_2026_11_29/README.md) · [final five cards](ACT1_FINAL_FIVE_CARDS.md).
 - **Act II:** [Southern Road concept and catalog](ACT2_SOUTHERN_ROAD.md) · [deck and test fixtures](qa/act2_southern_road_deck/README.md) · [24 events / choice art](ACT2_EVENT_CHOICE_CARDS_PROGRESS.md) · [production transition and save v4](qa/act2_gateway_handoff/CAMPAIGN_SAVE_V4.md).
 - **Campaign writing (spoilers):** [Wizard, player and hero](CAMPAIGN_STORY_BIBLE.md) · [Act III — The Great Hunt](ACT3_GREAT_HUNT.md) · [XIII — Forest King](ACT3_FOREST_KING.md) · [earlier alternatives](archive/STORY_ALTERNATIVES_2026_12_22.md).

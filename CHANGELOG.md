@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Геймдизайн · 2026-12-22** Сохранены [девять игр Волшебника и две ранние идеи](docs/WIZARD_GAMES.md). Для [«Костей мертвеца»](docs/DEAD_MANS_DICE.md) описаны постановка, ставки, блеф, примеры расчёта банка и план прототипа. Изменения только в документации.
+
 **Сценарий · 2026-12-22** Сохранены [линия Волшебника](docs/CAMPAIGN_STORY_BIBLE.md), [три главы и 24 замысла карт «Великой охоты»](docs/ACT3_GREAT_HUNT.md), [две фазы XIII](docs/ACT3_FOREST_KING.md) и [архив вариантов](docs/archive/STORY_ALTERNATIVES_2026_12_22.md). Изменения касаются только документации.
 
 **Development · 2026-12-21** [VISUAL-FAST](docs/forge/README.md#table-visual-checkpoints) adds paired Table 3D renders on visual/table/ branches. The selector checks the full tree diff against a pinned main. The two revisions render in parallel and produce independent offline before/after viewers at both sizes. Mixed changes stay on the normal route. Final gameplay, GUT, F5, campaign, detailed capture and release checks are unchanged.
