@@ -637,9 +637,9 @@ void fragment(){
 	// Curved scuffs from pulling a card out of the tray. Keep the
 	// central sigil untouched and filter the cuts over the pixel footprint.
 	vec2 stroke=vec2(abs(p.x)-2.42,p.y+0.34*sign(p.x));
-	float sweep=length(stroke*vec2(0.72,1.0));
+	float scuff_radius=length(stroke*vec2(0.72,1.0));
 	float rub=smoothstep(0.75,1.16,abs(p.x))*(1.0-smoothstep(2.53,3.20,abs(p.x)));
-	float scratch=groove(sweep-1.16,0.012,aa)+0.52*groove(sweep-1.21,0.007,aa);
+	float scratch=groove(scuff_radius-1.16,0.012,aa)+0.52*groove(scuff_radius-1.21,0.007,aa);
 	float rubbed_hide=rub*smoothstep(0.34,0.73,cloud+0.24*pores)*(1.0-seal);
 	hide+=vec3(0.092,0.049,0.024)*rubbed_hide*(scratch+0.31*wear);
 	float pressure=smoothstep(0.48,0.92,wear)*smoothstep(0.31,0.72,stain);
