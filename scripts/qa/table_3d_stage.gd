@@ -221,6 +221,8 @@ func _update_castle() -> void:
 	# key on the eyes, and use the existing lights to avoid extra passes.
 	var heat := smoothstep(1.35,4.0,phase)
 	var pulse := 0.94+0.09*sin(night_clock*4.26)+0.04*cos(night_clock*7.11)
+	if body_study != null:
+		body_study.hearth = Vector3(pulse,1.0-0.17*heat,heat)
 	fittings_3d.light(heat,pulse)
 	_alarm.light_energy = [0.0,0.0,0.37,1.24,2.64][phase]*pulse
 	_window_key.light_color = Color("83b6ff").lerp(Color("ff7035"),heat)
@@ -235,7 +237,38 @@ func _update_castle() -> void:
 var reflection := OmniLight3D.new()
 var lean := 0.0
 
+var _line: Label
+var _danger_index := -2
+var _warning := false
+var _intro := true
+
+
+func _perform(delta: float) -> void:
+	if body_study == null or roadside or menu_view:
+		return
+	var table := get_parent()
+	if _intro:
+		_intro = false
+		_line = table.get_node_or_null("WizardLine") as Label
+		if table.get_meta("dealer_memory","") == "companion_lost":
+			body_study.respond(1.0)
+		elif RunState.last_battle_won and not RunState.resolved_card_ids.is_empty():
+			var previous := RunState.get_card(RunState.resolved_card_ids.back())
+			if previous != null and previous.resolution_type == "combat":
+				body_study.respond(-1.0)
+	if is_instance_valid(_line) and _line.is_visible_in_tree():
+		body_study.say(_line.text)
+	if _danger_index != inspected:
+		_warning = false
+		_danger_index = inspected
+		if inspected>=0 and inspected<RunState.current_offer_ids.size():
+			var offer := RunState.get_card(RunState.current_offer_ids[inspected])
+			_warning = offer != null and offer.resolution_type == "combat"
+	body_study.act(delta,inspected>=0 or selected>=0,_warning and selected<0)
+
+
 func _process(delta: float) -> void:
+	_perform(delta)
 	super._process(delta)
 	night_clock += delta
 	_sync_counts()

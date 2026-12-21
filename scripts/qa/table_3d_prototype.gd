@@ -456,6 +456,11 @@ func _animate_dealer(delta: float) -> void:
 	gesture_age += delta
 	var focus := selected if selected >= 0 else (inspected if inspected >= 0 else hovered)
 	var turn := 0.0 if focus < 0 else (-0.17 if focus == 0 else 0.17)
+	if body_study != null:
+		if focus < 0:
+			turn = -0.21*body_study.window_glance
+		elif selected >= 0:
+			turn *= 1.0-smoothstep(0.66,1.12,gesture_age)
 	var blend := 1.0 - exp(-5.5 * delta)
 	var beat := sin(PI * clampf(gesture_age / 1.24, 0.0, 1.0))
 	gaze_yaw = lerpf(gaze_yaw, turn, blend)

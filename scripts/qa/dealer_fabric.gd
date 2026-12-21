@@ -52,6 +52,8 @@ float drape(vec2 uv){
 	float inside=smoothstep(-0.87,0.46,grain);
 	float folds=0.79*ridge((t-0.456+0.112*grain+bias-0.022*flex)/0.054);
 	folds+=0.65*inside*ridge((t-0.567-0.049*grain+0.009*breath)/0.035);
+	// Compression under the elbow continues into a broader sleeve fold.
+	folds+=0.34*ridge((t-0.518+0.081*grain-0.016*breath+0.025*flex)/0.035);
 	return over*(upper*cap*0.60+elbow*folds*(0.91+0.26*flex));
 }
 void vertex(){
@@ -331,6 +333,17 @@ void fragment(){
 		EMISSION+=vec3(0.068,0.032,0.026)*damask_lift*relief_light*(1.0-ribbon);
 		ROUGHNESS=mix(ROUGHNESS,0.47,metal_yarn);
 	}
+	// Absorb specular light in the wool valleys. The raised metallic
+	// threads and narrow turned silk lining keep their own response.
+	float plain=(1.0-border)*clamp(hood+coat+sleeve,0.0,1.0);
+	float lay=0.5+0.5*sin(18.0*pos.y+3.6*pos.x+1.41*gather+1.9*sin(6.3*pos.x));
+	float loft_band=plain*(0.61+0.39*tuft)*(0.42+0.58*lay);
+	ALBEDO*=1.0-0.13*plain+0.21*loft_band;
+	EMISSION*=1.0-0.19*plain+0.16*loft_band;
+	EMISSION+=loft_band*hollow*(vec3(0.036,0.019,0.015)*lamp+vec3(0.019,0.032,0.056)*window_wrap);
+	EMISSION+=lining*vec3(0.081,0.017,0.012)*(0.3+0.7*lamp);
+	ROUGHNESS=mix(ROUGHNESS,0.91,plain*0.65);
+	SPECULAR*=1.0-0.44*plain;
 	if(canopy_light.a>0.0){
 		float boundary=pos.x+0.32*pos.y+0.14*sin(5.1*pos.z+valance)+0.135*valance;
 		float shade=smoothstep(1.67,2.14,boundary);

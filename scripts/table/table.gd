@@ -434,6 +434,8 @@ func _refresh_table(show_memory: bool = true) -> void:
 	elif show_memory and not RunState.is_boss_due():
 		var memory_event: String = RunState.wizard_memory_pending_event
 		var returned_id := RunState.wizard_memory_pending_detail
+		# Cache only the presentation cue before the table consumes the line.
+		set_meta("dealer_memory",memory_event)
 		var memory_line := RunState.consume_wizard_memory_line()
 		if memory_event == "held_card_return" and not RunState.wizard_mark_card_id.is_empty() \
 				and RunState.current_offer_ids.has(returned_id) and RunState.current_offer_ids.has(RunState.wizard_mark_card_id):

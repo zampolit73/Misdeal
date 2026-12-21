@@ -342,6 +342,31 @@ func _details(stage: Node) -> void:
 		# as the table. Do not start a choice or alter any RunState fields.
 		var old_time: float = stage.clock
 		var old_focus: int = stage.inspected
+		# Replay the printed line in the inspection take without changing the
+		# parent label or consuming memory. Check the long idle separately.
+		var actor = stage.body_study
+		actor.say("")
+		actor.act(0.0,true,false)
+		actor.act(5.78,false,false)
+		var tap: Quaternion = actor._finger_turn(1,0.0)
+		actor.act(7.95,false,false)
+		if actor.window_glance<0.85 or tap.angle_to(actor._finger_turn(1,0.0))<0.1:
+			_fail("missing long idle")
+			return
+		actor.respond(1.0)
+		actor.act(0.4,true,true)
+		if actor.mood<=0.8 or actor.suspicion<=0.8:
+			_fail("reaction envelope")
+			return
+		actor.respond(-1.0)
+		actor.act(0.4,true,false)
+		if actor.mood>=-0.8:
+			_fail("victory response")
+			return
+		actor.respond(0.0)
+		actor.act(0.5,true,false)
+		actor.say(table.wizard_line.text)
+		var articulation := 0.0
 		stage.clock = 3.10
 		for frame: int in range(96):
 			stage.inspected = 0 if frame < 42 else (1 if frame < 74 else -1)
@@ -358,7 +383,14 @@ func _details(stage: Node) -> void:
 				cam.position = Vector3(sin(angle)*distance,3.63-0.26*arc,cos(angle)*distance-2.19)
 				cam.look_at(Vector3(0,3.43+0.10*arc,-2.19))
 				cam.fov = 33.0
+			articulation = maxf(articulation,actor.voice.x)
 			await _frame("study_%03d" % frame)
+		if articulation<0.39:
+			_fail("missing speech")
+			return
+		print("LIVE_ACTING_PASS voice=",articulation)
+		actor.say("")
+		actor.act(0.5,true,false)
 		# Drive only the display rig. Both 1.24 s discards are sampled
 		# at a fixed angle so lip and beard motion can be compared.
 		var dealer = stage.body_study
