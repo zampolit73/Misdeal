@@ -282,6 +282,24 @@ void fragment(){
 	float sewn=(crest_thread+0.32*dart)*hood*(1.0-border)*min(1.0,0.095/band_width);
 	EMISSION+=sewn*vec3(0.20,0.049,0.035)*(0.26+0.64*lamp+0.33*moon)*tuft*hollow;
 
+	// Follow the rolled front edge from the brow to the shoulders. The
+	// cloth UV runs from -1 at the binding to 0 at the top of the head.
+	if(hood>0.5 && border<0.5){
+		float lip_dist=UV.y+1.0;
+		float pixel_v=clamp(fwidth(lip_dist),0.001,0.16);
+		float casing=1.0-smoothstep(0.038,0.052+0.4*pixel_v,abs(lip_dist-0.076));
+		float piping=abs(abs(lip_dist-0.076)-0.030);
+		float gold_cord=(1.0-smoothstep(0.003,0.010+0.55*pixel_v,piping))*min(1.0,0.016/pixel_v);
+		float lock=UV.x*27.0+0.15*sin(24.0*UV.x)+lip_dist*6.0;
+		float coverage=1.0-smoothstep(0.19,0.53,fwidth(lock));
+		float chain=mix(0.44,1.0-smoothstep(0.13,0.37,abs(fract(lock)-0.5)),coverage);
+		float glint=0.35+0.43*lamp+0.19*window_wrap+0.38*shine+0.27*sky_shine;
+		EMISSION*=1.0-0.23*casing;
+		EMISSION+=hollow*vec3(0.133,0.023,0.022)*casing*(0.65+0.34*nap);
+		EMISSION+=vec3(0.51,0.286,0.107)*hollow*glint*(gold_cord*0.79+0.31*casing*chain);
+		ROUGHNESS=mix(ROUGHNESS,0.54,gold_cord);
+	}
+
 	// Both cape leaves have a continuous warp and the same 0..1 weft.
 	// Embroider the last quarter of each leaf above the actual rolled edge.
 	// Resolve the split lozenges where possible, retain the braid at distance.

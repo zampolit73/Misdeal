@@ -156,6 +156,24 @@ func _hood_cut(p: Vector3) -> Vector3:
 	var gather := (0.014*crest-0.012*valley)*smoothstep(0.16,0.40,absf(p.x))
 	gather *= smoothstep(1.88,2.12,p.y)*smoothstep(0.16,0.51,p.z)*(1.0-smoothstep(0.72,0.98,p.z))
 	q += Vector3(signf(p.x),0.36,0.64)*gather
+	# Ease the V over the brow. Raise its flanks while the centre tips
+	# forward. Work on the lining and welt together to keep the turn closed.
+	var brow := smoothstep(2.02,2.24,p.y)*smoothstep(0.57,0.96,p.z)
+	var bridge := exp(-pow(p.x*9.8,2.0))
+	var side_lift := exp(-pow((absf(p.x)-0.137)*7.7,2.0))
+	q.y += brow*(0.038*side_lift-0.022*bridge)
+	q.z += brow*(0.023*bridge+0.010*side_lift)
+	# Ease the excess into a shallow asymmetric roll running to the nape.
+	# Keep the collar contact samples and both eye corners clear.
+	var bias := smoothstep(2.25,2.65,p.y)*(1.0-smoothstep(0.32,0.86,p.z))
+	q.x -= 0.062*bias
+	q.z -= 0.053*bias
+	q.y += bias*(0.032*exp(-pow((p.x-0.163)*6.9,2.0))-0.022*spine)
+	var roll := absf(p.x)+0.25*p.z-0.12*p.y+0.041*p.x
+	var ease := smoothstep(2.01,2.23,p.y)*smoothstep(0.17,0.39,absf(p.x))
+	ease *= smoothstep(0.03,0.41,p.z)*(1.0-smoothstep(0.71,0.94,p.z))
+	var lip := 0.034*exp(-pow((roll-0.322)*12.0,2.0))-0.018*exp(-pow((roll-0.212)*15.0,2.0))
+	q += Vector3(signf(p.x),0.59,0.47)*lip*ease
 	return q
 
 func _collar_cut(p: Vector3) -> Vector3:
@@ -1230,6 +1248,11 @@ func _wrap_point(u: float, v: float) -> Vector3:
 	y -= sling*smoothstep(0.04,0.84,v)*0.112
 	y -= 0.071*exp(-pow((u+0.30)*3.5,2.0))*(1.0-v)
 	var x := u*(0.70+0.13*v)+0.048*(1.0-a*a)*v
+	# Let the high corners turn out and back under the two fastenings.
+	# The long bias fold breaks at the left pin and gathers on the right.
+	var return_fold := smoothstep(0.39,0.78,a)*(1.0-smoothstep(0.0,0.60,v))
+	y -= (0.097+0.035*u)*return_fold
+	x += u*0.053*return_fold
 	var t := v+0.124*sin(4.3*u+1.97*v)*sin(PI*v)
 	var folds := 0.064*exp(-pow((t-0.17)/0.094,2.0))
 	folds += (0.056+0.055*sling)*exp(-pow((t-0.49)/0.122,2.0))
@@ -1242,6 +1265,9 @@ func _wrap_point(u: float, v: float) -> Vector3:
 	z -= 0.238*(1.0-smoothstep(0.06,0.34,a))*(1.0-smoothstep(0.28,0.57,v))
 	z += folds*(0.56+0.44*fall)-0.108*exp(-v*35.0)-0.092*exp((v-1.0)*34.0)
 	z += 0.012*sin(16*u+5*v)*sin(PI*v)+0.008*sin(28*u-9*v)
+	z -= 0.104*return_fold
+	var gather := u+0.69-0.38*v
+	z += (0.046*exp(-pow(gather*10.0,2.0))-0.031*exp(-pow((gather-0.113)*14.0,2.0)))*sin(PI*v)
 	return Vector3(x,y,z)
 
 func _fit_wrap() -> void:
@@ -1326,7 +1352,18 @@ void fragment(){
 	float lip=(1.0-smoothstep(0.003,0.008+footprint,abs(UV.y-0.091)))*min(1.0,0.011/footprint);
 	float worn=1.0-smoothstep(0.019,0.105,min(abs(fold-0.17),abs(fold-0.49)));
 	worn*=shade*(0.6+0.23*sin(UV.x*35.0)+0.17*cos(53.0*UV.x+fold));
+	// A folded wine silk return between two fine, couched cords.
+	// Average the interlaced stitches on the distant player camera.
+	float hem_phase=UV.x*47.0+0.28*sin(UV.x*27.0);
+	float filter_size=fwidth(hem_phase);
+	float wave=sin(6.283185*hem_phase);
+	float strand=abs(hem-0.013*wave);
+	float resolve=1.0-smoothstep(0.21,0.58,filter_size);
+	float braid=mix(0.43*selvage,1.0-smoothstep(0.002,0.008+footprint,strand),resolve);
+	float cord=(1.0-smoothstep(0.002,0.008+footprint,abs(hem-0.031)))*min(1.0,0.012/footprint);
 	EMISSION+=worn*vec3(0.063,0.052,0.049)+lip*stitch*vec3(0.45,0.286,0.134)*shade;
+	EMISSION+=shade*selvage*vec3(0.139,0.020,0.018)*(0.65+0.55*amber);
+	EMISSION+=shade*(cord+0.64*braid)*vec3(0.36,0.185,0.067)*(0.42+0.49*amber+0.32*sky);
 	float grazing=smoothstep(0.014,0.58,velvet);
 	vec3 sheen=vec3(0.14,0.073,0.040)*amber+vec3(0.079,0.133,0.219)*sky;
 	EMISSION+=shade*(1.0-selvage)*sheen*nap*(0.22+0.69*grazing+0.37*worn);

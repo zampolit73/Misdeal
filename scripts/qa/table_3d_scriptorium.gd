@@ -34,6 +34,7 @@ func build() -> void:
 		# The paired ribs meet the main arch at the spring line. Their
 		# return carries the narrower vault over the two side niches.
 		_vault(side)
+		_standard_recess(side)
 		_bay(side)
 		_pennant(side)
 		_return_wall(side)
@@ -140,6 +141,38 @@ func _vault(side: float) -> void:
 	# Stone dado wrapping the gallery behind the torn cloth.
 	for y: float in [0.33,1.11,1.19]:
 		block(Vector3(2.36*side,y,REAR+0.055),Vector3(4.73,0.066,0.16),CUT,0.87)
+
+# Shallow blind arches behind the two standards. Keep the relief behind
+# the cloth and its suspension rail. The outer foot shares the window pier.
+const TRACERY := 15
+func _standard_recess(side: float) -> void:
+	var foot := Vector3(3.183*side,1.19,REAR+0.131)
+	_arch(side*4.012,REAR+0.154,3.54,0.725,0.999,0.208,TRACERY)
+	shaft(foot,0.092,0.083,2.21,TRACERY,0.90,12)
+	for k: int in range(-1,2):
+		var flute := foot+Vector3.BACK.rotated(Vector3.UP,k*0.89)*0.077
+		shaft(flute,0.026,0.026,2.135,TRACERY,1.09,7)
+	for lip: Vector4 in [Vector4(0.0,0.149,0.149,0.066),Vector4(0.066,0.147,0.103,0.089),
+			Vector4(0.155,0.11,0.125,0.027),Vector4(1.03,0.115,0.115,0.036),
+			Vector4(2.102,0.113,0.12,0.034),Vector4(2.136,0.094,0.149,0.143),
+			Vector4(2.279,0.137,0.16,0.041),Vector4(2.320,0.16,0.158,0.037)]:
+		shaft(foot+Vector3.UP*lip.x,lip.y,lip.z,lip.w,TRACERY,1.22,12)
+	for k: int in range(-1,2):
+		var radial := Vector3.BACK.rotated(Vector3.UP,k*0.76)
+		_acanthus(foot+Vector3.UP*2.134+radial*0.102,Vector3.UP*0.143,radial*0.061,0.053,TRACERY,1.08)
+	# Carry the inner vault rib over the arch into the upper courses.
+	var p := Vector3(side*4.11,5.35,REAR+0.47)
+	for i: int in range(1,8):
+		var t := float(i)/7.0
+		var q := Vector3(side*(4.11-1.54*t),5.35+1.88*t-0.72*t*t,REAR+0.47+0.15*t)
+		rod(p,q,0.081 if side>0.0 else 0.105,TRACERY,0.84)
+		rod(p+Vector3.BACK*0.077,q+Vector3.BACK*0.077,0.043,TRACERY,1.21)
+		p=q
+	# Stone cornice covers the high joint visible above the last course
+	# on the tilted portrait camera. Its projecting lip receives the ribs.
+	block(Vector3(side*2.42,6.69,REAR+0.035),Vector3(4.84,1.10,0.34),TRACERY,0.50)
+	block(Vector3(side*2.42,6.20,REAR+0.135),Vector3(4.84,0.073,0.46),TRACERY,0.82)
+	block(Vector3(side*2.57,6.53,REAR+0.357),Vector3(0.45,0.24,0.86),TRACERY,0.76)
 
 # Individual stones over a recessed bed. Keep a continuous backing under
 # the chipped corners, including behind the standard brackets.
@@ -330,6 +363,8 @@ func _arch(x: float,z: float,h: float,w: float,rise: float,r: float,kind: int) -
 				elif t0>u:
 					face(path.call(a,u),path.call(a,t0),path.call(b,t0),path.call(b,u),kind,0.41)
 				face(path.call(a,t0),path.call(a,v),path.call(b,v),path.call(b,t0),kind,tone*b.z)
+			if kind==TRACERY:
+				continue # Retain the real stone courses behind the blind arch.
 			var top_a := _curve(x,h,s*w,rise,u,z-0.22)
 			var top_b := _curve(x,h,s*w,rise,v,z-0.22)
 			face(top_a,top_b,Vector3(top_b.x,6.7,top_b.z),Vector3(top_a.x,6.7,top_a.z),ASHLAR,0.76)
@@ -944,6 +979,13 @@ void fragment(){
 				float chisel=0.64+0.36*max(0.0,normal.z)+0.43*abs(normal.x);
 				float bed_light=(1.0-0.79*joint-0.12*runoff)*chisel*split;
 				stone_color+=(blue*spill+amber*warm)*bed_light*(1.0-0.74*behind);
+				// Analytic contact behind the added relief. Invert the same
+				// quadratic used in _curve at the midline of the stone band.
+				float u_arch=clamp((p.y-3.54)/1.134,0.0,1.0);
+				float arch_t=(1.32-sqrt(1.7424-1.28*u_arch))/0.64;
+				float rib_distance=abs(abs(q.x-4.012)-0.829*(1.0-arch_t*arch_t));
+				float penumbra=1.0-smoothstep(0.055,0.26+0.13*arch_t,rib_distance);
+				stone_color*=1.0-0.63*penumbra*(1.0-smoothstep(4.63,4.86,p.y));
 			}else{
 				float grazed=max(0.0,dot(normal,normalize(vec3(-side*sign(bay),0.32,0.21))));
 				float throat=exp(-15.0*abs(p.y-3.17))+exp(-18.0*abs(p.y-3.59));
@@ -958,6 +1000,12 @@ void fragment(){
 		}
 		if(carved){
 			float visibility=textureGrad(contact_atlas,contact_uv,contact_dx,contact_dy).r;
+			// The fixed contact atlas contains the original window reveals.
+			// Use the new relief's own depth for shading its inset surfaces.
+			if(UV2.x>14.5){
+				visibility=0.60+0.40*smoothstep(-5.88,-5.68,p.z);
+				stone_color+=vec3(0.094,0.049,0.025)*max(0.0,normal.y)*flicker;
+			}
 			float cavity=1.0-visibility;
 			float flank=clamp(dot(rake_slope,vec2(-0.91*sign(bay)*side,0.52)),-0.32,0.32);
 			float rough_patch=smoothstep(0.28,0.77,0.66*mineral+0.34*strata);

@@ -147,6 +147,17 @@ func _seat_wing(seat: SeatMesh, side: float) -> void:
 	for y: float in [3.08,3.14,4.11,4.202,4.305]:
 		var radius := 0.163 if y==4.202 else (0.095 if y>4.25 else 0.128)
 		seat.shaft(post+Vector3.UP*y,radius,radius,0.025,2,0.85)
+	# Canted reeds on the stiles end in hand-cut leaves below the cap.
+	# Their raised midribs are bronze only on the outward-facing tips.
+	for k in range(-2,3):
+		var radial := Vector3.BACK.rotated(Vector3.UP,k*0.61)
+		var toe := post+Vector3.UP*3.15+radial*0.118
+		seat.rod(toe,toe+Vector3.UP*0.77,0.018,0,1.47)
+		seat.rod(toe+radial*0.017,toe+Vector3.UP*0.707+radial*0.017,0.005,2,0.67)
+		_seat_leaf(seat,post+Vector3.UP*3.86,radial,0.25,0.119)
+	for k in range(8):
+		_seat_leaf(seat,post+Vector3.UP*4.307,Vector3.BACK.rotated(Vector3.UP,k*TAU/8.0),0.231,0.086)
+	seat.shaft(post+Vector3.UP*4.531,0.052,0.012,0.058,2,1.09,8)
 	for x: float in [1.023,1.118,1.555]:
 		seat.block(Vector3(side*x,3.20,-3.698),Vector3(0.052,1.26 if x<1.20 else 1.66,0.088),0,1.52)
 	var last := Vector3(side*0.76,3.74,-3.75)
@@ -176,6 +187,21 @@ func _seat_wing(seat: SeatMesh, side: float) -> void:
 	for k in range(9):
 		seat.shaft(Vector3(side*0.963,3.56-k*0.127,-3.621),0.023,0.021,0.035,2,0.66,6)
 
+func _seat_leaf(seat: SeatMesh, at: Vector3, radial: Vector3, height: float, foot: float) -> void:
+	var across := radial.cross(Vector3.UP)
+	for side: float in [-1.0,1.0]:
+		var root := at+radial*foot
+		var outer := root
+		for row: Vector3 in [Vector3(0.27,0.79,0.033),Vector3(0.58,1.0,0.065),
+				Vector3(0.79,0.47,0.070),Vector3(1.0,0.0,0.017)]:
+			var mid := at+Vector3.UP*(height*row.x)+radial*(foot+row.z)
+			var tip := mid+across*(side*0.052*row.y)-radial*0.027*row.y
+			seat.face(root,mid,tip,outer,0,1.26+side*0.26)
+			if side>0.0:
+				seat.rod(root,mid,0.007,2,0.89)
+			root=mid
+			outer=tip
+
 # UV2 selects oak, pressed leather, aged bronze or the blind lancet.
 # Match the warm cabinet and the colder chapel, preserving a dark centre.
 const STALL_FINISH := """
@@ -188,7 +214,10 @@ void fragment(){
 	if(n.z<0.0){n=-n;}
 	float x=abs(oak_p.x);
 	float a=oak_p.x*46.0+3.1*sin(oak_p.y*2.3+oak_p.x*8.0)+24.0*oak_p.z;
-	float timber=0.85+0.10*sin(a)+0.05*cos(2.4*a);
+	// Quarter-sawn oak with shorter pores on the exposed end grain.
+	float bands=a+0.41*sin(4.9*oak_p.y+7.7*x)+0.23*sin(3.7*a);
+	float pore=sin(5.1*bands+sin(oak_p.y*41.0))*(1.0-smoothstep(0.29,0.82,fwidth(bands)));
+	float timber=0.83+0.12*sin(bands)+0.076*cos(2.4*bands)+0.078*pore;
 	vec3 dye=vec3(0.225,0.125,0.082)*timber;
 	if(UV2.x>0.5){dye=vec3(0.221,0.057,0.054)*(0.91+0.09*sin(43.0*oak_p.y));}
 	if(UV2.x>1.5){dye=vec3(0.59,0.375,0.162)*(0.86+0.14*cos(a));}
@@ -197,6 +226,14 @@ void fragment(){
 	float warm=max(0.0,dot(n,normalize(vec3(-0.89,0.36,0.32))));
 	float cool=max(0.0,dot(n,normalize(vec3(0.78,0.54,0.33))));
 	vec3 lit=dye*bevel+vec3(0.205,0.09,0.030)*pow(warm,4.0)+vec3(0.102,0.155,0.235)*pow(cool,4.0);
+	float relief=1.0-smoothstep(0.006,0.043,abs(oak_p.y-4.115));
+	float metal=step(1.5,UV2.x)*(1.0-step(2.5,UV2.x));
+	vec3 view=normalize(mat3(INV_VIEW_MATRIX)*VIEW);
+	vec3 ray=reflect(-view,n);
+	float wax=pow(max(0.0,dot(ray,normalize(vec3(-0.81,0.34,0.62)))),11.0);
+	float sky=pow(max(0.0,dot(ray,normalize(vec3(0.72,0.66,0.37)))),9.0);
+	lit*=1.0-0.38*relief*(1.0-metal);
+	lit+=(vec3(0.41,0.184,0.067)*wax+vec3(0.157,0.23,0.32)*sky)*(0.23+0.74*metal);
 	lit*=UV2.y*(0.44+0.56*smoothstep(0.78,1.68,x))*(0.56+0.44*smoothstep(3.02,4.28,oak_p.y));
 	ALBEDO=OUTPUT_IS_SRGB ? lit : pow(lit,vec3(2.2));
 }
