@@ -175,6 +175,8 @@ func _study_castle(stage: Node) -> void:
 						_fail("gallery clock or phase")
 						return
 			await _frame("castle_%d_%02d" % [phase,i])
+	if sample_size==1:
+		await _watch_details(stage)
 	stage.preview_phase = -1
 	stage.night_clock = saved_night
 	stage.hall.banner_pressure(saved_night,STAGE.Vigil.phase_for(count,RunState.is_boss_due()),true)
@@ -206,6 +208,38 @@ func _study_castle(stage: Node) -> void:
 	print("LIVE_VIGIL_PASS sky, hall, posture at all five phases")
 	print("LIVE_WINDOW_LIGHT_PASS one air surface and synchronized flagstones")
 	print("LIVE_CASTLE_PASS 13 positions, 5 phases, ",sample_size," frames per phase")
+
+# Supersample the two windows from the same seat, without advancing the deal.
+func _watch_details(stage: Node) -> void:
+	var cam: Camera3D = stage.camera
+	var window := SubViewport.new()
+	window.size = Vector2i(768,432)
+	window.world_3d = cam.get_world_3d()
+	window.msaa_3d = Viewport.MSAA_4X
+	window.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child(window)
+	var lens := Camera3D.new()
+	window.add_child(lens)
+	lens.global_transform = cam.global_transform
+	lens.current = true
+	var pixel := 2.0*cam.near*tan(deg_to_rad(cam.fov*0.5))/720.0
+	for take: int in range(3):
+		var offset := Vector2(-400,140) if take==2 else Vector2(390,116)
+		lens.set_frustum(104.0*pixel,offset*pixel,cam.near,cam.far)
+		stage.preview_phase = 4 if take==1 else 0
+		for tick: int in range(24):
+			stage.night_clock = float([2.45,8.78,0.34][take])+tick/12.0
+			stage._update_castle()
+			window.render_target_update_mode = SubViewport.UPDATE_ONCE
+			await RenderingServer.frame_post_draw
+			var shot := window.get_texture().get_image()
+			if shot==null or shot.save_webp(evidence.path_join("watch_%d_%02d.webp"%[take,tick]),false)!=OK:
+				window.queue_free()
+				_fail("watch detail")
+				return
+	window.queue_free()
+	print("LIVE_WATCH_PASS 3 takes x 24 frames")
+
 
 # Off-axis detail from the seat, preserving the same 216 x 472 design-pixel
 # field of view. Two extra QA angles inspect the trim, wax and shelf supports.

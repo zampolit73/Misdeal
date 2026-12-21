@@ -121,7 +121,7 @@ func _watch_gallery(p: Vector3) -> void:
 		var base := p+normal*0.685-Vector3.UP*1.193
 		var width := across*0.108
 		var rise := Vector3.UP*0.722
-		face(base-width,base+width,base+width+rise,base-width+rise,LANCET,1.0-0.12*absf(i))
+		face(base-width,base+width,base+width+rise,base-width+rise,LANCET,4.0+i)
 		var sill := base+normal*0.032
 		rod(sill-across*0.147,sill+across*0.147,0.038,WALL,1.94)
 		for side: float in [-1,1]:
@@ -268,44 +268,103 @@ func _viaduct() -> void:
 			shaft(middle,0.049,0.028,0.18,BRIDGE)
 			shaft(middle+Vector3.UP*0.18,0.038,0.018,0.093,BEACON)
 
+# UV2.y stores a costume piece. The courier occupies the second bank.
+# All parts remain in the existing courtyard surface.
 func _patrol(runner := false) -> void:
-	# The watchman has a kettle hat, gorget, leather belt and a separate
-	# sword scabbard. The shorter courier carries a hooded light at his hip.
-	var tag := 10.0 if runner else 0.0
-	shaft(Vector3(0,0.155,0),0.116,0.072,0.137,COAT,tag+1.0,9)
-	shaft(Vector3(0,0.282,0),0.071,0.097,0.139,COAT,tag+1.0,9)
-	shaft(Vector3(0,0.264,0),0.083,0.084,0.026,COAT,tag+2.0,9)
-	block(Vector3(0.021,0.277,0.087),Vector3(0.034,0.029,0.012),COAT,tag+3.0)
-	shaft(Vector3(0,0.399,0),0.11,0.056,0.054,COAT,tag+2.0,10)
-	shaft(Vector3(0.012,0.431,0),0.053,0.066,0.091,COAT,tag+1.4,9)
+	var tag := 32.0 if runner else 0.0
+	var cloth := tag+1.0
+	var iron := tag+2.0
+	var brass := tag+3.0
+	var hide := tag+4.0
+	var skin := tag+5.0
+	# Boots, greaves and knees. Shared joint rows are deformed together.
+	for s: float in [-1.0,1.0]:
+		var leg := tag+(1.0 if s<0 else 2.0)
+		var ankle := Vector3(0,0.047,s*0.045)
+		var knee := Vector3(0,0.166,s*0.045)
+		shaft(knee,0.038,0.051,0.144,STRIDE,leg,7)
+		shaft(ankle,0.026,0.037,0.119,STRIDE,leg,7)
+		shaft(ankle+Vector3.UP*0.077,0.041,0.043,0.023,STRIDE,leg,7)
+		block(ankle+Vector3(0.013,-0.022,0),Vector3(0.091,0.048,0.062),STRIDE,leg)
+		block(ankle+Vector3(0.061,-0.031,0),Vector3(0.041,0.030,0.057),STRIDE,leg)
+	shaft(Vector3(0,0.238,0),0.111,0.072,0.104,COAT,cloth,10)
+	shaft(Vector3(0,0.336,0),0.071,0.098,0.143,COAT,iron if not runner else cloth,10)
+	shaft(Vector3(0,0.335,0),0.082,0.083,0.032,COAT,hide,10)
+	block(Vector3(0.079,0.352,0.023),Vector3(0.016,0.032,0.038),COAT,brass)
+	shaft(Vector3(0,0.465,0),0.117,0.052,0.057,COAT,cloth,10)
+	# Profile with a recessed eye line and a nose clear of the hood or brim.
+	shaft(Vector3(0.015,0.511,0),0.047,0.063,0.101,COAT,skin,8)
+	block(Vector3(0.069,0.565,0),Vector3(0.041,0.022,0.079),COAT,tag+6.0)
+	block(Vector3(0.082,0.545,0),Vector3(0.028,0.027,0.028),COAT,skin)
 	if runner:
-		shaft(Vector3(0,0.465,0),0.078,0.014,0.097,COAT,tag+1.0)
+		shaft(Vector3(-0.021,0.503,0),0.091,0.079,0.098,COAT,cloth,9)
+		shaft(Vector3(-0.018,0.601,0),0.090,0.039,0.054,COAT,cloth,9)
+		rod(Vector3(-0.046,0.634,0),Vector3(-0.142,0.586,0),0.029,COAT,cloth)
+		# Cross-body strap, tooled dispatch pouch, flap and clasp.
+		rod(Vector3(0.062,0.482,0.076),Vector3(-0.063,0.317,0.102),0.016,COAT,hide)
+		block(Vector3(-0.069,0.308,0.099),Vector3(0.147,0.118,0.060),COAT,hide)
+		block(Vector3(-0.069,0.334,0.134),Vector3(0.145,0.051,0.014),COAT,tag+7.0)
+		block(Vector3(-0.069,0.308,0.146),Vector3(0.023,0.030,0.011),COAT,brass)
 	else:
-		shaft(Vector3(0,0.49,0),0.10,0.068,0.023,COAT,2.0)
-		shaft(Vector3(0,0.51,0),0.067,0.018,0.058,COAT,2.0)
-		rod(Vector3(0.046,0.31,0.111),Vector3(-0.195,0.121,0.10),0.015,COAT,2.0)
-		rod(Vector3(-0.009,0.314,0.108),Vector3(0.041,0.254,0.112),0.009,COAT,3.0)
-	for s: float in [-1,1]:
-		var knee := Vector3(0.016,0.121,s*0.036)
-		var ankle := Vector3(0,0.048,s*0.036)
-		rod(Vector3(0,0.232,s*0.036),knee,0.036,STRIDE,tag+s)
-		rod(knee,ankle,0.027,STRIDE,tag+s)
-		block(ankle+Vector3(0.018,-0.015,0),Vector3(0.096,0.053,0.055),STRIDE,tag+s)
-	var grip := Vector3(0.154,0.29 if runner else 0.366,-0.046)
-	var elbow := Vector3(0.062,0.30,-0.082)
-	rod(Vector3(0,0.39,-0.073),elbow,0.033,COAT,tag+1.0)
-	rod(elbow,grip,0.029,COAT,tag+2.0)
-	rod(Vector3(0,0.40,0.068),Vector3(-0.024,0.32,0.109),0.043,COAT,tag+1.0)
-	rod(Vector3(-0.024,0.32,0.109),Vector3(0.039,0.30,0.111),0.026,COAT,tag+2.0)
-	var cup := grip+Vector3(0.035,0.051 if runner else 0.155,0)
-	rod(grip-(cup-grip)*0.49,cup,0.016,COAT,tag+2.0)
-	shaft(cup,0.031,0.065,0.052,COAT,tag+2.0,7)
-	shaft(cup+Vector3.UP*0.049,0.039,0.057,0.066,TORCH,tag+1.0,6)
-	shaft(cup+Vector3.UP*0.115,0.057,0.001,0.081 if runner else 0.143,TORCH,tag+2.0,6)
-	for k: int in range(6):
-		var a := Vector3(-0.061,0.433,0.026*k-0.074)
-		var b := Vector3(-0.216+0.029*sin(2.7*k),0.104+0.013*k,0.039*k-0.113)
-		face(a,b,b+Vector3(0.158,-0.024,0.007),a+Vector3(0.093,-0.08,0),COAT,tag+0.70+0.05*k)
+		# Sallet with a swept neck guard, ridge, cheek plates and visor.
+		shaft(Vector3(0,0.574,0),0.113,0.082,0.026,COAT,iron,10)
+		shaft(Vector3(0,0.600,0),0.082,0.057,0.044,COAT,iron,10)
+		shaft(Vector3(0,0.644,0),0.057,0.010,0.019,COAT,iron,10)
+		rod(Vector3(-0.062,0.626,0),Vector3(0.010,0.664,0),0.010,COAT,brass)
+		rod(Vector3(-0.066,0.59,0),Vector3(-0.118,0.539,0),0.025,COAT,iron)
+		for s: float in [-1.0,1.0]:
+			block(Vector3(-0.012,0.548,s*0.054),Vector3(0.074,0.073,0.019),COAT,iron)
+			shaft(Vector3(0.0,0.426,s*0.094),0.068,0.044,0.066,COAT,iron,8)
+			shaft(Vector3(0.0,0.428,s*0.094),0.070,0.069,0.013,COAT,brass,8)
+		rod(Vector3(-0.02,0.337,0.096),Vector3(-0.259,0.128,0.098),0.017,COAT,hide)
+		rod(Vector3(-0.237,0.147,0.098),Vector3(-0.259,0.128,0.098),0.018,COAT,brass)
+	# The back arm holds a light. A rigid wrist transform keeps the grip closed.
+	var hand := Vector3(0.197,0.402 if runner else 0.464,-0.058)
+	var elbow := Vector3(0.044,0.353,-0.091)
+	rod(Vector3(0,0.459,-0.079),elbow,0.040,COAT,cloth)
+	rod(elbow,hand,0.032,COAT,tag+8.0)
+	shaft(hand-Vector3.UP*0.025,0.034,0.031,0.056,COAT,tag+9.0,7)
+	if runner:
+		var lamp := hand-Vector3.UP*0.155
+		rod(hand,lamp,0.009,COAT,tag+9.0)
+		shaft(lamp,0.048,0.048,0.086,TORCH,tag+1.0,6)
+		for h: float in [0.0,0.088]:
+			shaft(lamp+Vector3.UP*h,0.061,0.034,0.024,COAT,tag+9.0,6)
+		for s: float in [-1.0,1.0]:
+			var bar := lamp+Vector3(s*0.045,0,0.022)
+			rod(bar,bar+Vector3.UP*0.09,0.007,COAT,tag+9.0)
+	else:
+		var cup := hand+Vector3(0.038,0.167,0)
+		rod(hand-(cup-hand)*0.64,cup,0.014,COAT,9.0)
+		shaft(cup,0.023,0.049,0.054,COAT,9.0,8)
+		shaft(cup+Vector3.UP*0.051,0.032,0.048,0.061,TORCH,1.0,7)
+		shaft(cup+Vector3.UP*0.112,0.048,0.001,0.115,TORCH,2.0,7)
+	# Near arm and convex heater shield.
+	rod(Vector3(0,0.445,0.103),Vector3(-0.041,0.356,0.138),0.034,COAT,10.0+tag)
+	rod(Vector3(-0.041,0.356,0.138),Vector3(0.095,0.365,0.141),0.029,COAT,10.0+tag)
+	if not runner:
+		var boss := Vector3(0.049,0.344,0.188)
+		var outline := [Vector2(-0.112,0.094),Vector2(0,0.122),Vector2(0.112,0.094),Vector2(0.092,-0.052),Vector2(0,-0.149),Vector2(-0.092,-0.052)]
+		for i in range(outline.size()):
+			var u: Vector2 = outline[i]
+			var v: Vector2 = outline[(i+1)%outline.size()]
+			var a := boss+Vector3(u.x,u.y,-0.033)
+			var b := boss+Vector3(v.x,v.y,-0.033)
+			face(a,b,boss,boss,COAT,11.0 if i<3 else 12.0)
+			rod(a,b,0.011,COAT,13.0)
+		rod(boss,boss+Vector3.BACK*0.016,0.031,COAT,13.0)
+	# Joined folds, carried at the neck. The free hem trails the stride.
+	for j: int in range(5):
+		for k: int in range(6):
+			var a := _watch_fold(j,k,runner)
+			var b := _watch_fold(j+1,k,runner)
+			face(a,b,_watch_fold(j+1,k+1,runner),_watch_fold(j,k+1,runner),COAT,tag+14.0+float(k%2))
+
+func _watch_fold(row: int, column: int, runner: bool) -> Vector3:
+	var u := (column-3)/3.0
+	var v := row/5.0
+	var x := -0.037-v*(0.292 if runner else 0.19)+0.072*u*u*v+0.023*cos(column*PI)
+	return Vector3(x,0.492-v*(0.267 if runner else 0.334)+0.021*v*sin(column*2.2),u*(0.072+0.068*v))
 
 
 func _birds() -> void:
@@ -337,6 +396,27 @@ uniform bool silent;
 varying vec3 p;
 varying vec3 n;
 varying float visible_part;
+varying vec3 costume;
+varying vec3 carried;
+float route(float seconds,bool courier){
+	return courier?mod(seconds+6.8,13.0)/7.1:mod(seconds+3.85,30.0)/14.6;
+}
+float beat_at(float travel,bool courier){
+	return travel*(courier?11.0:13.0);
+}
+vec2 wrist_delta(float cycles,bool courier){
+	float a=cycles*6.2831853;
+	return vec2(0.026*cos(a-0.29),0.022*sin(a+0.15))*(courier?1.35:0.86);
+}
+float body_rise(float cycles,bool courier){
+	float step_wave=sin(cycles*6.2831853);
+	return step_wave*step_wave*(courier?0.037:0.021);
+}
+float lamp_offset(float travel,bool courier){
+	float stride_time=beat_at(travel,courier);
+	float lean=courier?0.028:0.0;
+	return ((courier?0.197:0.235)+lean+wrist_delta(stride_time,courier).x)*(courier?0.95:1.08);
+}
 float hash(vec2 v){
 	vec3 q=fract(v.xyx*vec3(0.1031,0.103,0.0973));
 	q+=dot(q,q.yzx+33.33);
@@ -353,45 +433,77 @@ void vertex(){
 	float seed=UV2.y;
 	float t=hours;
 	visible_part=1.0;
+	costume=vec3(0.0);
+	carried=vec3(0.0);
 	if(mat>4.5&&mat<7.5){
-		bool runner=seed>7.0;
-		if(runner) seed-=10.0;
-		float walk=runner?mod(t+6.8,13.0)/7.1:mod(t+3.85,30.0)/14.6;
+		bool runner=seed>24.0;
+		float piece=runner?seed-32.0:seed;
+		float walk=route(t,runner);
 		float dir=runner?-1.0:(south?1.0:-1.0);
 		float x=10.69+dir*(walk-0.50)*5.46;
-		float pace=walk*6.283185*(runner?19.0:25.0);
-		float bounce=0.008*(1.0-cos(2.0*pace));
+		float cycles=beat_at(walk,runner);
+		float pace=cycles*6.2831853;
+		float body_scale=runner?0.95:1.08;
+		float bounce=body_rise(cycles,runner);
+		vec2 wrist=wrist_delta(cycles,runner);
 		if(mat>5.5&&mat<6.5){
-			float step_length=1.0-smoothstep(0.059,0.204,VERTEX.y);
-			float stride=(runner?0.094:0.071)*seed*sin(pace);
-			VERTEX.x+=step_length*stride+0.024*sin(step_length*3.14159);
-			VERTEX.y+=step_length*0.056*max(0.0,seed*cos(pace))+(1.0-step_length)*bounce;
+			// During stance the boot moves backwards by exactly the distance
+			// the actor travels. Both ends of swing match this velocity.
+			float phase=fract(cycles+step(1.5,piece)*0.5);
+			float duty=runner?0.43:0.57;
+			float reach=5.46/((runner?11.0:13.0)*body_scale);
+			float swing=clamp((phase-duty)/(1.0-duty),0.0,1.0);
+			float stride=reach*(0.5*duty-phase+smoothstep(0.0,1.0,swing));
+			float lift=sin(3.14159265*swing);
+			float toe=lift*lift*(runner?0.098:0.063);
+			float low=1.0-smoothstep(0.051,0.29,VERTEX.y);
+			float knee=1.0-abs(2.0*low-1.0);
+			VERTEX.x+=stride*low+knee*(0.018+0.81*toe);
+			VERTEX.y+=mix(bounce,toe,low)+0.16*dir*VERTEX.x*low;
 		}else{
+			if(runner) VERTEX.x+=0.21*max(0.0,VERTEX.y-0.22);
+			if(mat>6.5||abs(piece-9.0)<0.1){
+				VERTEX.xy+=wrist;
+			}else if(abs(piece-8.0)<0.1){
+				VERTEX.xy+=wrist*smoothstep(0.055,0.181,VERTEX.x);
+			}else if(piece>=10.0&&piece<13.5){
+				float follow=piece>10.5?1.0:1.0-smoothstep(0.368,0.456,VERTEX.y);
+				VERTEX.x-=follow*(runner?0.095:0.033)*cos(pace-0.23);
+				VERTEX.y+=follow*0.016*sin(pace-0.45);
+			}else if(piece>=13.5){
+				float free_hem=smoothstep(0.015,0.32,0.492-VERTEX.y);
+				float gust=sin(5.5*t+9.1*VERTEX.y+7.4*VERTEX.z);
+				VERTEX.x+=free_hem*(0.031*gust-0.032*overcast);
+				VERTEX.z+=free_hem*0.034*sin(pace-8.0*VERTEX.y);
+				VERTEX.y+=free_hem*(0.014*gust+0.013*cos(2.0*pace));
+			}
+			if(mat>6.5&&!runner){
+				float height_factor=smoothstep(0.681,0.858,VERTEX.y-wrist.y);
+				VERTEX.x+=height_factor*(0.043*sin(t*11.8)+0.022*sin(t*17.7)-0.056-0.04*overcast);
+				VERTEX.y+=height_factor*0.036*sin(t*8.6);
+			}
 			VERTEX.y+=bounce;
 		}
-		if(mat>6.5){
-			float flame=smoothstep(0.59,0.784,VERTEX.y+(runner?0.18:0.0));
-			VERTEX.x+=flame*(0.037*sin(t*11.8+seed)-0.063);
-			VERTEX.y+=flame*0.033*sin(t*8.6+seed*2.4);
-		}
-		if(mat<5.5&&VERTEX.x< -0.116) VERTEX.x-=0.036*sin(t*4.7+VERTEX.y*7.9);
-		if(runner){
-			VERTEX.x+=0.19*max(VERTEX.y-0.19,0.0);
-			VERTEX*=0.86;
-			VERTEX.z+=0.25;
-		}
+		costume=VERTEX;
+		carried=vec3(lamp_offset(walk,runner)/body_scale,(runner?0.293:0.73)+bounce+wrist.y,-0.058);
+		VERTEX*=body_scale;
 		VERTEX.x=x+dir*VERTEX.x;
-		VERTEX.y+=-0.67+0.16*(VERTEX.x-9.0);
-		VERTEX.z-=16.90;
+		VERTEX.y+=-0.615+0.16*(x-9.0);
+		VERTEX.z-=runner?16.65:16.90;
 		if(walk>1.0||(runner?night<2.5:night>3.5)) visible_part=0.0;
 	}else if(mat>7.5&&mat<8.5){
 		float age=mod(t+0.06,31.0)-seed*0.39;
 		float stroke=age*(10.7+0.64*seed)+seed*1.77;
 		float coast=smoothstep(0.39,0.91,cos(2.9*age+seed));
-		float wing=mix(sin(stroke-2.0*abs(VERTEX.x)),0.27,coast);
+		// The wrist leads the feather tips through the downstroke.
+		float feather=smoothstep(0.13,0.36,abs(VERTEX.x));
+		float flap=stroke-0.94*feather;
+		float wing=mix(sin(flap)+0.16*sin(2.0*flap),0.21,coast);
 		float lift=smoothstep(0.08,0.38,abs(VERTEX.x));
-		VERTEX.y+=lift*(0.229*wing-0.124);
-		VERTEX.x*=1.0-0.27*wing*wing*lift;
+		float bank=sin(2.19*age+seed)*0.34;
+		VERTEX.y+=lift*(0.229*wing-0.105)+bank*VERTEX.x;
+		VERTEX.z+=0.081*feather*(1.0-coast)*cos(flap);
+		VERTEX.x*=1.0-0.23*wing*wing*lift-0.13*feather*(1.0-coast)*max(0.0,cos(flap));
 		VERTEX.z+=0.11*lift*cos(stroke)*(1.0-coast);
 		VERTEX+=vec3(-13.51+age*1.65,3.23-0.23*seed+0.18*sin(age*1.93+seed),-15.40+seed*0.44);
 		if(age<0.0||age>4.5) visible_part=0.0;
@@ -474,12 +586,13 @@ void fragment(){
 		float rim=pow(max(0.0,1.0-abs(dot(normalize(n),normalize(vec3(0,3.99,7.85)-p)))),2.4);
 		col=vec3(0.029,0.063,0.111)*(0.48+0.79*light_side)*stone*seed;
 		col+=mix(vec3(0.056,0.093,0.136),vec3(0.24,0.052,0.013),red)*rim*light_side;
-		float lamp=mod(t+3.85,30.0)/14.6;
+		float lamp=route(t,false);
 		float direction=south?1.0:-1.0;
-		float watch_x=10.69+direction*((lamp-0.50)*5.46+0.158);
+		float watch_x=10.69+direction*((lamp-0.50)*5.46+lamp_offset(lamp,false));
 		if(mat<3.5&&lamp<=1.0&&night<3.5&&p.x>0.0&&p.z< -17.13){
 			float scale_depth=(7.85-p.z)/24.68;
-			float height=-0.67+0.16*(watch_x-9.0)+0.64;
+			float walk_beat=beat_at(lamp,false);
+			float height=-0.615+0.16*(watch_x-9.0)+1.08*(0.73+body_rise(walk_beat,false)+wrist_delta(walk_beat,false).y);
 			vec2 hot=vec2(p.x-watch_x*scale_depth,p.y-(3.99+(height-3.99)*scale_depth));
 			col+=vec3(0.431,0.152,0.015)*glow*exp(-dot(hot,hot)*6.56);
 		}
@@ -487,9 +600,9 @@ void fragment(){
 			vec2 torch_delta=vec2((p.x-watch_x)*2.93,(p.y+0.67-0.16*(p.x-9.0))*4.21);
 			col+=vec3(0.47,0.159,0.019)*glow*exp(-dot(torch_delta,torch_delta));
 		}
-		float flight=mod(t+6.8,13.0)/7.1;
+		float flight=route(t,true);
 		if(night>2.5 && mat>3.5 && flight<1.0){
-			float lane_x=10.69-(flight-0.5)*5.46-0.18;
+			float lane_x=10.69-(flight-0.5)*5.46-lamp_offset(flight,true);
 			vec2 pool_uv=vec2(p.x-lane_x,p.y+0.67-0.16*(p.x-9.0))*vec2(3.7,4.6);
 			col+=vec3(0.69,0.215,0.027)*glow*exp(-dot(pool_uv,pool_uv));
 		}
@@ -529,7 +642,8 @@ void fragment(){
 			col+=vec3(0.017,0.021,0.029)*trim*light_side;
 		}
 		if(mat>2.5&&mat<3.5){
-			float phase=t*(0.073+0.043*seed)+seed*119.4;
+			float phase=t*(0.043+0.024*seed)+seed*119.4;
+			float room_pulse=0.92+0.059*sin(t*(2.7+seed)+seed*83.0)+0.019*sin(9.3*t+seed*11.0);
 			float burn=smoothstep(0.06,0.12,fract(phase))*(1.0-smoothstep(0.68,0.74,fract(phase)));
 			if(seed>0.86) burn=1.0;
 			if(silent && p.x<0.0 && p.z > -16.0) burn=0.0;
@@ -540,12 +654,22 @@ void fragment(){
 			slit*=0.69+0.31*smoothstep(0.03,0.24,abs(UV.y-0.42)*3.0);
 			// One figure passes behind selected shutters. Anchor the body
 			// in window UVs so the silhouette follows the camera parallax.
-			float cross_time=fract(0.079*t+seed*27.11);
-			float offset_x=UV.x-mix(-0.63,1.63,smoothstep(0.34,0.58,cross_time));
-			float skull=length(vec2(offset_x,1.34*(UV.y-0.46)));
-			float figure=max(1.0-smoothstep(0.095,0.18,skull),
-				(1.0-smoothstep(0.13,0.27,abs(offset_x)))*smoothstep(0.51,0.67,UV.y));
-			burn*=1.0-0.84*figure*step(0.46,seed);
+			float crossing=fract((0.052+0.017*seed)*t+seed*27.11);
+			float hand=step(0.5,fract(seed*51.9));
+			float pass=smoothstep(0.18,0.49,crossing);
+			float pause=smoothstep(0.32,0.38,crossing)*(1.0-smoothstep(0.41,0.49,crossing));
+			float traveller=mix(-0.51,1.51,pass);
+			traveller=mix(traveller,0.58,0.51*pause);
+			float offset_x=mix(UV.x,1.0-UV.x,hand)-traveller;
+			float shoulder_y=UV.y+0.031*sin(37.0*traveller);
+			float skull=length(vec2(offset_x-0.033,1.55*(shoulder_y-0.42)));
+			float shoulder=length(vec2(offset_x*0.83,max(0.0,0.71-shoulder_y)));
+			float figure=max(1.0-smoothstep(0.096,0.181,skull),1.0-smoothstep(0.18,0.258,shoulder));
+			// A separate shutter crosses a few of the inhabited rooms.
+			float shutter=fract(t*0.037+seed*12.61);
+			float open_amount=smoothstep(0.21,0.29,shutter)*(1.0-smoothstep(0.49,0.54,shutter));
+			float shade=step(0.77,fract(seed*7.51))*open_amount*smoothstep(0.00,0.19,UV.x-1.0+open_amount*0.87);
+			burn*=room_pulse*(1.0-0.90*figure*step(0.41,seed))*(1.0-0.91*shade);
 			burn*=1.0-0.66*red*(1.0-step(0.79,seed));
 			col+=vec3(1.21,0.558,0.124)*burn*glow*seed*slit;
 			col+=vec3(0.32,0.092,0.014)*burn*glow*exp(-dot(pane,pane)*1.8);
@@ -565,16 +689,48 @@ void fragment(){
 		col=mix(col,haze*1.15,clamp(density,0.0,0.86));
 		col+=vec3(0.21,0.07,0.009)*cinder*ground*mist;
 	}else if(mat<6.5){
-		col=vec3(0.014,0.012,0.021)*(1.0+0.59*abs(n.z))+vec3(0.23,0.068,0.021)*smoothstep(0.16,0.40,p.y-0.16*(p.x-9.0)+0.67)*abs(n.x);
-		float badge=mod(seed,10.0);
-		if(mat<5.5){
-			col+=vec3(0.17,0.029,0.013)*step(7.0,seed);
-			if(badge>1.87) col+=vec3(0.106,0.133,0.183)*(0.29+0.71*max(0.0,n.y));
-			if(badge>2.5) col+=vec3(0.47,0.19,0.038);
+		bool messenger=seed>24.0;
+		float item=messenger?seed-32.0:seed;
+		vec3 normal=normalize(n);
+		// Bronze glints on the fire side and cold top planes describe
+		// the silhouette even when the breastplate is only three pixels.
+		vec3 toward=carried-costume;
+		float fire=glow*max(0.0,dot(normal,normalize(toward)))/(1.0+6.8*dot(toward,toward));
+		float skyward=max(0.0,dot(normal,vec3(-0.47,0.84,0.27)));
+		vec3 dye=messenger?vec3(0.54,0.222,0.042):vec3(0.37,0.037,0.052);
+		float steel=0.0;
+		if(mat>5.5){
+			dye=vec3(0.071,0.044,0.046)*mix(0.72,1.64,step(1.5,item));
+			if(costume.y>0.14&&costume.y<0.17) dye=vec3(0.25,0.155,0.086);
+		}else if(abs(item-2.0)<0.1||abs(item-8.0)<0.1){
+			dye=vec3(0.254,0.349,0.469);
+			steel=1.0;
+		}else if(abs(item-3.0)<0.1||abs(item-13.0)<0.1){
+			dye=vec3(0.86,0.506,0.135);
+			steel=0.73;
+		}else if(abs(item-5.0)<0.1){
+			dye=vec3(0.69,0.325,0.156);
+		}else if(abs(item-6.0)<0.1){
+			dye=vec3(0.016,0.012,0.023);
+		}else if(abs(item-7.0)<0.1){
+			dye=vec3(0.48,0.198,0.069);
+		}else if(abs(item-11.0)<0.1){
+			dye=vec3(0.56,0.061,0.044);
+		}else if(abs(item-12.0)<0.1){
+			dye=vec3(0.21,0.018,0.042);
+		}else if(item>13.5){
+			dye*=mix(0.49,0.97,step(14.5,item));
+		}else if(item>3.5){
+			dye=vec3(0.139,0.068,0.034);
 		}
+		col=dye*(0.56+0.34*abs(normal.z)+0.25*skyward);
+		col+=mix(vec3(0.083,0.145,0.244),vec3(0.297,0.079,0.023),red)*skyward*(0.45+steel);
+		col+=vec3(0.78,0.351,0.086)*fire*(0.39+0.61*steel);
+		col+=vec3(0.041,0.054,0.075)*mist;
 	}else if(mat<7.5){
-		float height=p.y+0.67-0.16*(p.x-9.0);
-		col=mix(vec3(1.0,0.88,0.37),vec3(1.0,0.228,0.024),smoothstep(0.584,0.78,height));
+		float flame_line=costume.y-carried.y;
+		float core=1.0-smoothstep(0.007,0.115,flame_line);
+		col=mix(vec3(1.0,0.207,0.018),vec3(1.0,0.918,0.49),core*glow);
 	}else if(mat<8.5){
 		col=vec3(0.014,0.019,0.032);
 	}else if(mat<9.5){
@@ -609,9 +765,26 @@ void fragment(){
 			float lead=mix(0.58,1.0,smoothstep(0.02,0.23,uv.x));
 			lead*=0.52+0.48*smoothstep(0.01,0.079,abs(UV.y-0.59));
 			float hearth=1.02+0.13*sin(p.x*9.83+0.72*t+2.4*fog);
-			float light=(silent?0.0:1.0)*seed*lead*lit_glass*glow*hearth;
+			// The west gallery is one corridor. A hand lamp precedes its owner
+			// across neighbouring embrasures, including the pause by the middle bay.
+			float bay=seed-4.0;
+			float transit=mod(t+3.8,22.0);
+			float lane=transit-0.83*smoothstep(4.1,5.52,transit);
+			float walker=-3.84+0.91*lane;
+			float gap=bay-walker;
+			float crossing_x=gap*1.53+UV.x-0.5;
+			float head_y=UV.y+0.027*sin(9.41*lane);
+			float hood=1.0-smoothstep(0.206,0.32,length(vec2(crossing_x-0.057,(head_y-0.41)*2.98)));
+			float coat=1.0-smoothstep(0.31,0.51,length(vec2(crossing_x,max(0.0,0.63-head_y)*2.66)));
+			float silhouette=max(coat,hood);
+			float distance_lamp=length(vec2(crossing_x-0.49,(head_y-0.66)*2.56));
+			float light_walk=exp(-2.75*distance_lamp*distance_lamp);
+			float room=seed<1.0?seed:(1.0-0.12*abs(bay))*(0.54+0.46*smoothstep(0.0,1.01,abs(gap)));
+			if(seed>1.0) room=room*(1.0-0.95*silhouette)+1.32*light_walk;
+			float light=(silent?0.0:1.0)*room*lead*lit_glass*glow*hearth;
 			col=mix(vec3(0.026,0.036,0.074),haze,0.11+0.29*low);
 			col+=mix(vec3(1.04,0.408,0.086),vec3(1.24,0.726,0.285),UV.y)*light;
+			if(!silent&&seed>1.0) col+=vec3(0.75,0.52,0.24)*lit_glass*exp(-26.0*distance_lamp*distance_lamp);
 		}else if(mat>13.5){
 			// Eight amber petals with lead separating the inner ruby glass.
 			// Filter in pane space so spokes merge at the smaller resolution.
@@ -632,7 +805,7 @@ void fragment(){
 			vec3 ruby=vec3(0.56,0.075,0.034);
 			vec3 panes=mix(ruby,amber,0.63+0.31*cos(4.0*angle))*glass*uneven;
 			panes+=vec3(0.39,0.146,0.037)*ring+vec3(0.92,0.521,0.138)*heart;
-			col+=panes*(0.64+0.027*sin(t*2.0))*(1.0-0.29*red);
+			col+=panes*(0.66+0.029*sin(t*2.0)-0.17*overcast)*(1.0-0.29*red);
 			col=mix(col,haze,0.21+0.25*mist);
 		}else if(mat>12.5){
 			// Only one D416 mark by the hoist, clear of the two fly tips.
