@@ -1,3 +1,5 @@
+<!-- firing-square-v1: original Misdeal square with generated paving, docs/qa/arena_scale_pass/production.md -->
+
 <!-- last-bell-v1: original Misdeal bell terrace with generated paving, docs/qa/arena_scale_pass/production.md -->
 
 <!-- iron-wall-v1: Misdeal gate yard with generated paving, docs/qa/arena_scale_pass/production.md -->

@@ -3858,6 +3858,22 @@
       }
     },
     {
+      "id": "firing-square-v1",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "exec-286e800a-de73-42d9-8047-6329c3147b83",
+      "obtained_on": "2026-12-21",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Owner selected the project-derived arena for internal game use. Existing release review applies.",
+      "evidence": "docs/qa/arena_scale_pass/production.md",
+      "files": {
+        "assets/pixel/battle/arenas/firing_square_v1.webp": "8c87326bd931429056010c363464904e739c3822f64171957b2c6ebe519ab5a2"
+      }
+    },
+    {
       "id": "last-bell-v1",
       "status": "verified",
       "origin": "generated",

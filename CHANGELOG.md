@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act I · 2026-12-21** Firing Square V1 replaces the central target with wet paving in both formations and waves. The wall, moon, heraldry, lighting and archer positions remain unchanged.
+
 **Act I · 2026-12-21** [Dealer and hall V1.06–V1.14](docs/qa/TABLE_3D_PROTOTYPE.md) connects the host’s gaze, mouth and hands to the deal, printed line and waiting time. Memory progression lights the chapel and paving. The living ward, weathered shelves, banners and hearth share the hall clock. Preserved the table geometry, camera and campaign rules.
 
 **Act I · 2026-12-21** Last Bell V1 replaces the marked terrace with wet stone in both formations. The tower, banners, valley animation, lighting and unit positions are unchanged.

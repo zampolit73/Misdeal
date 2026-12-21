@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Firing Square · 2026-12-21** Owner approved [V1](qa/arena_scale_pass/production.md) with the original moonlit walls above the unmarked paving. Use this texture for both the static backdrop and the animated shader. Keep D283 as the fallback.
+
 **Last Bell · 2026-12-21** Owner approved [V1](qa/arena_scale_pass/production.md) for both formations. Retain the original bell tower and sunset above the new paving. Formation changes are outside this approval.
 
 **Iron Wall · 2026-12-21** Owner approved [V1](qa/arena_scale_pass/production.md) for the Iron Wall encounter. Keep the original heraldry and animated forge. Scope the paving to this encounter because Cursed Armory shares the arena ID.

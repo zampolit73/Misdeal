@@ -54,6 +54,7 @@ const FUNERAL_PROCESSION_ENCOUNTER := "funeral_procession"
 const FUNERAL_PROCESSION_PLATE_PATH := "res://assets/pixel/battle/arenas/qa_art_correction_85/funeral_procession_b.webp"
 const COURT_QA_LEGACY_PATH := "res://assets/pixel/battle/arenas/court_of_the_mute_d265_rich_qa.webp.b64"
 const BACKDROP_SIZE := Vector2i(1280, 720)
+const FIRING_SQUARE_PLATE_PATH := "res://assets/pixel/battle/arenas/firing_square_v1.webp"
 const LAST_BELL_PLATE_PATH := "res://assets/pixel/battle/arenas/last_bell_v1.webp"
 const IRON_WALL_PLATE_PATH := "res://assets/pixel/battle/arenas/iron_wall_v1.webp"
 const GATE_ENCOUNTER := "ossuary_gate"
@@ -132,6 +133,8 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 		encounter_plate_path = GRAVE_BELL_PLATE_PATH
 	elif arena_id == ARENA_GRAVEYARD and encounter_id == FUNERAL_PROCESSION_ENCOUNTER:
 		encounter_plate_path = FUNERAL_PROCESSION_PLATE_PATH
+	elif arena_id == ARENA_FIRING_SQUARE and encounter_id == ARENA_FIRING_SQUARE:
+		encounter_plate_path = FIRING_SQUARE_PLATE_PATH
 	elif arena_id == ARENA_LAST_BELL and encounter_id == ARENA_LAST_BELL:
 		encounter_plate_path = LAST_BELL_PLATE_PATH
 	elif arena_id == ARENA_IRON_WALL and encounter_id == ARENA_IRON_WALL:
@@ -147,7 +150,7 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 	if not has_encounter_plate:
 		texture = _get_runtime_texture(arena_id)
 	# These floor replacements retain the original lighting anchors.
-	var use_original_mask := not has_encounter_plate or encounter_plate_path in [AMBUSH_PLATE_PATH, GATE_PLATE_PATH, IRON_WALL_PLATE_PATH, LAST_BELL_PLATE_PATH]
+	var use_original_mask := not has_encounter_plate or encounter_plate_path in [AMBUSH_PLATE_PATH, GATE_PLATE_PATH, IRON_WALL_PLATE_PATH, LAST_BELL_PLATE_PATH, FIRING_SQUARE_PLATE_PATH]
 	living_profile_id = LIVING_PROFILE.for_encounter(arena_id, encounter_id) if use_original_mask else ""
 	_configure_living_arena()
 	# Gate V2 retains the original foreground silhouette. Wager only needs it on fallback.
