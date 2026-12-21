@@ -558,6 +558,29 @@
         }
       },
       "accepted_by": "east129-67e"
+    },
+    {
+      "id": "WATCH-130",
+      "status": "in_progress",
+      "stream": "table",
+      "role": "technical-artist",
+      "goal": "Акт I. Смягчить формы шлема, рук и ног дозорного и гонца. Сохранить обзор моста, шаг и размер фигур.",
+      "next": "Сравнить шлем и конечности в парных фазах шага с WATCH-129.",
+      "priority": 2,
+      "needs": [],
+      "gates": [
+        "visual",
+        "motion",
+        "native",
+        "targeted",
+        "self"
+      ],
+      "source": "docs/qa/TABLE_3D_PROTOTYPE.md",
+      "source_revision": "ef8abe2cd8507b3d65bd5f5f38992a3357ee6a89",
+      "owner": "watch130-67e",
+      "paths": [
+        "scripts/qa/table_3d_vigil.gd"
+      ]
     }
   ]
 }
