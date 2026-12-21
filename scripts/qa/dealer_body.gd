@@ -12,6 +12,7 @@ var irises: Array[int] = []
 var brows: Array[int] = []
 var glance := 0.0
 var head_follow := 0.0
+var morning_sun := Vector3.ZERO
 var face_layers: Array[ShaderMaterial] = []
 var sleeves: Array[ShaderMaterial] = []
 var mouth_pose := Vector3.ZERO
@@ -652,6 +653,7 @@ func mount() -> bool:
 shader_type spatial;
 render_mode diffuse_burley;
 uniform vec4 complexion : source_color;
+uniform vec3 sunrise;
 float freckle(vec2 cell) {
 	vec3 p=fract(cell.xyx*vec3(0.1031,0.0934,0.0973));
 	p+=dot(p,p.yzx+33.33);
@@ -742,10 +744,17 @@ void fragment() {
 	float thin=smoothstep(0.48,0.84,y)*(1.0-smoothstep(0.89,0.96,y));
 	EMISSION+=contact*occlusion*(vec3(0.085,0.103,0.139)*sheen*(0.25+0.75*COLOR.b)
 		+vec3(0.10,0.038,0.021)*(thin+0.40*joint)*edge*(0.44+0.56*COLOR.a));
+	if(sunrise.x>0.0){
+		float sunward=smoothstep(-0.24,0.79,dot(n,sunrise));
+		EMISSION=contact*(flesh*(0.16+0.14*warm)+occlusion*(
+			vec3(0.057,0.062,0.076)*candle+vec3(0.21,0.131,0.072)*sunward*(0.33+edge)
+			+vec3(0.099,0.083,0.063)*sheen+vec3(0.063,0.028,0.015)*thin*edge));
+	}
 	ROUGHNESS=clamp(0.63-0.12*joint-0.08*crown+0.12*pores+0.08*bend,0.48,0.84);
 	SPECULAR=0.22;
 }
 """
+	skin.set_shader_parameter("sunrise",morning_sun)
 	skin.set_shader_parameter("complexion", Color("78503f"))
 	var nail := ShaderMaterial.new()
 	nail.shader = Shader.new()
@@ -897,6 +906,7 @@ void fragment(){
 # offsets on both layers, including at the join above the lip.
 const FACE_MOTION := """
 uniform vec4 muscle;
+uniform vec3 sunrise;
 uniform vec3 mouth;
 uniform float gaze_shift;
 uniform float head_turn;
@@ -1287,6 +1297,7 @@ func _fit_wrap() -> void:
 shader_type spatial;
 render_mode cull_disabled;
 uniform sampler2D jacquard_map : source_color,hint_default_black,filter_linear_mipmap,repeat_enable;
+uniform vec3 sunrise;
 void fragment(){
 	vec3 n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
 	float amber=max(0.0,dot(n,normalize(vec3(-0.82,0.83,0.45))));
@@ -1303,6 +1314,9 @@ void fragment(){
 	float yarn=sin(920.0*UV.x+5.0*sin(11.0*UV.y))*(1.0-smoothstep(0.001,0.006,fwidth(UV.x)));
 	vec3 dye=mix(vec3(0.062,0.054,0.073),vec3(0.13,0.023,0.022),selvage);
 	vec3 light=vec3(0.16,0.083,0.045)*amber+vec3(0.064,0.087,0.138)*sky;
+	if(sunrise.x>0.0){
+		light=vec3(0.072,0.083,0.109)*amber+vec3(0.19,0.114,0.067)*smoothstep(-0.56,0.65,dot(n,sunrise));
+	}
 	vec2 st=UV*vec2(3.6,1.16);
 	vec3 weave=texture(jacquard_map,st).rgb;
 	// The brushed warp changes direction across the bias. Filter small
@@ -1340,6 +1354,9 @@ void fragment(){
 	EMISSION+=shade*(cord+0.64*braid)*vec3(0.36,0.185,0.067)*(0.42+0.49*amber+0.32*sky);
 	float grazing=smoothstep(0.014,0.58,velvet);
 	vec3 sheen=vec3(0.14,0.073,0.040)*amber+vec3(0.079,0.133,0.219)*sky;
+	if(sunrise.x>0.0){
+		sheen=vec3(0.089,0.11,0.13)*amber+vec3(0.22,0.14,0.078)*sky;
+	}
 	EMISSION+=shade*(1.0-selvage)*sheen*nap*(0.22+0.69*grazing+0.37*worn);
 	ROUGHNESS=0.88-0.14*worn-0.085*fiber;
 	SPECULAR=0.085;
@@ -1351,6 +1368,7 @@ void fragment(){
 		if cloth!=null and cloth.resource_name=="Aubergine" and cloth.albedo_texture!=null:
 			velvet.set_shader_parameter("jacquard_map",cloth.albedo_texture)
 			break
+	velvet.set_shader_parameter("sunrise",morning_sun)
 	wrap.material_override = velvet
 	rig.add_child(wrap)
 
@@ -1534,6 +1552,21 @@ void fragment(){
 	float scatter_wrap=4.0*wrap*(1.0-wrap);
 	scatter+=tissue*veil*scatter_wrap*(skin*vec3(0.21,0.087,0.046)+vec3(0.012,0.004,0.002));
 	diffuse*=1.0-flesh*(0.14*nose+0.064*cheek*warm);
+	// The low sun is behind the dealer. Only broad reflected light
+	// reaches under the brim, strongest on the cheek facing the fields.
+	if(sunrise.x>0.0 && flesh>0.5){
+		vec3 field_dir=normalize(vec3(sunrise.xy,0.64));
+		float field=clamp(0.28+0.72*dot(skin_n,field_dir),0.0,1.0);
+		float skylight=clamp(0.43+0.57*dot(skin_n,incident),0.0,1.0);
+		float cover=veil*ao*(1.0-0.13*brow_band);
+		float highlight=pow(max(0.0,dot(skin_n,normalize(field_dir+view_n))),15.0);
+		vec3 complexion=mix(skin,grey,0.09)*(1.0-0.052*crease);
+		diffuse=complexion*cover*(0.50+0.27*field+0.075*skylight-0.086*nose);
+		scatter=complexion*cover*(vec3(0.236,0.265,0.316)*skylight
+			+vec3(0.42,0.29,0.186)*field+vec3(0.17,0.13,0.103)*bounce+orbital*0.124);
+		scatter+=cover*(vec3(0.078,0.064,0.047)*highlight*(0.24+shine_zone)
+			+vec3(0.064,0.027,0.014)*tissue*(0.43+0.57*field)+vec3(0.057,0.034,0.019)*temple_rim);
+	}
 	vec3 silver=mix(texel,grey,0.83)*vec3(1.02,1.035,1.10);
 	// A few long grizzled streaks follow the direction of growth. Fade
 	// to the mapped colour once the strands become subpixel.
@@ -1558,6 +1591,17 @@ void fragment(){
 	vec3 hair=silver*depth*(0.44+0.37*warm+0.19*bounce);
 	vec3 glint=silver*depth*(vec3(0.35,0.28,0.24)*warm+vec3(0.215,0.212,0.22)
 		+vec3(0.18,0.26,0.39)*cool+vec3(0.10,0.073,0.055)*bounce);
+	if(sunrise.x>0.0 && locks>0.5){
+		// Follow the combed clumps. A broad silver return softens the
+		// individual strip normals without flattening the lip shadow.
+		float rake=smoothstep(-0.20,0.73,dot(n,normalize(vec3(sunrise.xy,0.29))));
+		float glancing=(0.20+0.80*window_side)*rake*(0.56+0.44*COLOR.b);
+		float lock_light=coarse*(1.0-upper)*(0.48+0.30*band+0.22*waves);
+		vec3 ash=silver+vec3(0.034,0.036,0.041)*lock_light;
+		hair=ash*depth*(0.56+0.11*bounce+0.14*rake);
+		glint=depth*(ash*(vec3(0.46,0.465,0.49)+vec3(0.21,0.155,0.098)*rake)
+			+lock_light*(vec3(0.037,0.039,0.044)+vec3(0.149,0.096,0.046)*glancing));
+	}
 	vec3 under=mix(pigment.rgb*veil,mix(diffuse,hair,locks),painted);
 	ALBEDO=mix(under,pigment.rgb*0.71,shine);
 	EMISSION=mix(scatter,glint,locks)*painted+pigment.rgb*shine*(0.30+0.21*shine);
@@ -1660,7 +1704,11 @@ void fragment(){
 		vec3 iris_color=vec3(0.019,0.011,0.008)+vec3(0.39,0.17,0.034)*amber;
 		iris_color+=vec3(0.092,0.041,0.008)*collarette*light;
 		iris_color+=vec3(0.037,0.056,0.081)*reflection;
-		iris_color+=vec3(0.98,0.76,0.49)*candle;
+		if(sunrise.x>0.0){
+			iris_color+=vec3(0.22,0.165,0.088)*reflection+vec3(0.46,0.49,0.53)*candle;
+		}else{
+			iris_color+=vec3(0.98,0.76,0.49)*candle;
+		}
 		ALBEDO=iris_color*0.58;
 		EMISSION=iris_color;
 		SPECULAR=0.10;
@@ -1697,6 +1745,10 @@ void fragment(){
 	strand*=mix(0.70+0.21*sin(3.14159*UV.y),1.0,brow);
 	strand=mix(strand,0.33*(1.0-0.54*brow),0.39*distant);
 	float rim=0.45+0.55*abs(dot(NORMAL,VIEW));
+	if(sunrise.x>0.0){
+		tint=mix(vec3(0.92,0.94,0.99),vec3(1.15,0.96,0.74),edge);
+		strand*=1.0+(0.11+0.26*edge)*root*(1.0-brow);
+	}
 	ALBEDO=tint*strand*(0.39+0.14*rim);
 	EMISSION=tint*strand*(0.44+0.12*side*root+0.09*rim);
 	SPECULAR=0.0;
@@ -1704,6 +1756,7 @@ void fragment(){
 }
 """
 	face_layers.clear()
+	wisps.set_shader_parameter("sunrise",morning_sun)
 	wisps.set_shader_parameter("hair_weight",1.0)
 	face_layers.append(wisps)
 	_fit_chin(wisps)
@@ -1725,6 +1778,7 @@ void fragment(){
 		var mat := ShaderMaterial.new()
 		mat.shader = shader
 		mat.set_shader_parameter("sculpt",source.albedo_texture if source.albedo_texture != null else atlas)
+		mat.set_shader_parameter("sunrise",morning_sun)
 		face_layers.append(mat)
 		mat.set_shader_parameter("eye_shell",1.0 if source.resource_name == "Sclera" else 0.0)
 		mat.set_shader_parameter("vermilion",1.0 if source.resource_name == "Vermilion" else 0.0)

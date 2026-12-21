@@ -38,7 +38,9 @@ var _hide_material: ShaderMaterial
 
 func _init(on_road := false) -> void:
 	roadside = on_road
-	if not roadside:
+	if roadside:
+		morning_sun = Vector3(0.79,0.36,-0.68).normalized()
+	else:
 		hall = Room.new()
 		watch = Vigil.new()
 		_alarm = OmniLight3D.new()
@@ -81,11 +83,19 @@ func _ready() -> void:
 		body_study.rig.force_update_all_bone_transforms()
 		_update_contact()
 		body_study.rig.set_bone_pose_scale(body_study.head, Vector3(0.96,1.035,1.11))
-	_add_bay_light(Vector3(-1.42,3.32,-1.19),Color("ffdbad"),1.00,3.5)
+	if roadside:
+		# Open sky to the left, warm reflection from the wheat on the right.
+		_add_bay_light(Vector3(-1.58,3.88,-1.18),Color("d6e3f6"),0.70,3.5)
+		_add_bay_light(Vector3(1.28,3.25,-1.04),Color("ffdfb6"),1.02,3.3)
+		_window_key.light_color = Color("ffce89")
+		_window_key.light_energy = 2.65
+	else:
+		_add_bay_light(Vector3(-1.42,3.32,-1.19),Color("ffdbad"),1.00,3.5)
 	_window_key.position = Vector3(1.75,3.85,-3.54)
 	_window_key.omni_range = 3.1
 	add_child(_window_key)
-	_add_bay_light(Vector3(0.54,3.93,-1.09),Color("9ac6f4"),0.43,2.60)
+	if not roadside:
+		_add_bay_light(Vector3(0.54,3.93,-1.09),Color("9ac6f4"),0.43,2.60)
 	if body_study != null:
 		_hand_lighting()
 	add_child(reflection)
@@ -119,6 +129,9 @@ func _hand_lighting() -> void:
 		bounce.omni_range = 2.36
 		bounce.light_energy = 1.72
 		add_child(bounce)
+		if roadside:
+			bounce.light_color = Color("e3e6eb") if side < 0.0 else Color("ffe0b4")
+			bounce.light_energy = 1.45
 		dealer_keys.append(bounce)
 		# Soft rim along the sleeve behind each wrist, outside card layers.
 		var graze := OmniLight3D.new()
@@ -126,6 +139,8 @@ func _hand_lighting() -> void:
 		graze.position = Vector3(3.13*side,2.77,-2.14)
 		graze.light_color = Color("ffaf61") if side < 0.0 else Color("94beed")
 		graze.light_energy = 1.18
+		if roadside:
+			graze.light_color = Color("cad8eb") if side < 0.0 else Color("ffce89")
 		graze.omni_range = 2.45
 		add_child(graze)
 		_cuff_rims.append(graze)
@@ -149,7 +164,7 @@ func _build_room() -> void:
 		var env := get_world_3d().environment
 		env.background_mode = Environment.BG_CANVAS
 		env.background_canvas_max_layer = -1
-		env.ambient_light_color = Color("ffe2be")
+		env.ambient_light_color = Color("f4e8db")
 		env.ambient_light_energy = 0.34
 		return
 	hall.build()
@@ -189,8 +204,6 @@ func _build_throne() -> void:
 
 func _update_castle() -> void:
 	if roadside:
-		_window_key.light_color = Color("ffdb9e")
-		_window_key.light_energy = 2.25
 		fittings_3d.light(0.0,1.0)
 		return
 	var phase := 0 if menu_view else Vigil.phase_for(RunState.cards_resolved,RunState.is_boss_due())
@@ -238,6 +251,8 @@ func _process(delta: float) -> void:
 	_update_castle()
 	reflection.position = Vector3(lean*1.57,2.05,0.52)
 	reflection.light_energy = absf(lean)*0.66
+	if roadside:
+		return
 	for i: int in range(dealer_keys.size()):
 		var phase := clock*5.7 + i*2.82
 		dealer_keys[i].light_energy = 1.72+0.105*sin(phase)+0.059*sin(phase*2.43)
@@ -338,7 +353,8 @@ func _update_contact() -> void:
 func _build_props() -> void:
 	# Bounced light from the two flanking lanterns.
 	for side: float in [-1.0,1.0]:
-		_add_bay_light(Vector3(side*2.7,2.9,-2.35),Color("ff9955"),0.54,3.1)
+		if not roadside or side < 0.0:
+			_add_bay_light(Vector3(side*2.7,2.9,-2.35),Color("ff9955"),0.16 if roadside else 0.54,3.1)
 
 	# Keep the two dealer contact materials in wrist order. The live scene
 	# owns its piles directly so no discovery by coordinates is required.

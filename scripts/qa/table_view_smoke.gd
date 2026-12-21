@@ -240,8 +240,34 @@ func _road() -> void:
 	assert(deck.road_view.stage.fittings_3d.shown.y == 2)
 	assert(save.read_slot(RunState) == won)
 	await _shot("Misdeal_Road_Resume")
+	await _road_portrait(deck)
+	assert(save.read_slot(RunState) == won)
 	get_tree().unload_current_scene()
 	for i in 5:
 		await get_tree().process_frame
 	Node.print_orphan_nodes()
-	print("F5_ROAD_PASS landing, F4, lift, squad, event, controlled win, resume")
+	print("F5_ROAD_PASS landing, F4, lift, squad, event, controlled win, resume, daylight")
+
+
+# Last capture before unloading. Reframe the live rig after a real checkpoint
+# reload and exercise both offer targets at a fixed animation step.
+func _road_portrait(deck: Control) -> void:
+	var dealer: Node3D = deck.road_view.stage
+	var cam: Camera3D = dealer.camera
+	var sun: Vector3 = dealer.morning_sun
+	assert(sun.is_normalized() and sun.x > 0 and sun.z < 0)
+	assert(dealer.body_study.face_layers.size() > 1)
+	for layer: ShaderMaterial in dealer.body_study.face_layers:
+		assert(sun.is_equal_approx(layer.get_shader_parameter("sunrise")))
+	deck.screen.hide()
+	dealer.set_process(false)
+	var target := OS.get_environment("MISDEAL_F5_EVIDENCE")
+	for i in 72:
+		dealer._look(-1 if i < 8 or i >= 54 else (0 if i < 31 else 1))
+		dealer._process(1.0/24.0)
+		cam.fov = 17.5
+		cam.rotate_object_local(Vector3.RIGHT,0.239)
+		await RenderingServer.frame_post_draw
+		var img := get_viewport().get_texture().get_image()
+		assert(img.save_webp(target.path_join("road_face_%03d.webp" % i),true,0.96) == OK)
+	print("ROAD_PORTRAIT_PASS frames=72 fps=24")

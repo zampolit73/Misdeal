@@ -46,6 +46,8 @@ var book_surfaces: Array[Array] = []
 var costume_surfaces := 0
 var gaze_yaw := 0.0
 var eye_yaw := 0.0
+# World direction to the low sun. Zero keeps the indoor light rig.
+var morning_sun := Vector3.ZERO
 var body_study: DEALER_BODY
 var head_joint: Node3D
 var arm_joints: Array[Node3D] = []
@@ -110,7 +112,7 @@ func _ready() -> void:
 	_build_props()
 	if preview_fabric and body_study != null:
 		var tailoring := preload("res://scripts/qa/dealer_fabric.gd")
-		costume_surfaces = tailoring.apply(body_study.rig, self)
+		costume_surfaces = tailoring.apply(body_study.rig, self, morning_sun)
 		body_study.sleeves = tailoring.elbow_panels(body_study.rig)
 		_update_contact()
 		if costume_surfaces == 10 and book_surfaces.size() == 2 and (not capture_mode or _check_book_contact()):
@@ -216,7 +218,13 @@ func _build_environment() -> void:
 	rim.light_color = Color("a1b8ff")
 	rim.light_energy = 1.7
 	rim.omni_range = 6.0
-	if atmosphere:
+	if not morning_sun.is_zero_approx():
+		fill.light_color = Color("dae4f2")
+		key.light_color = Color("fff0dc")
+		key.light_energy = 0.92
+		rim.light_color = Color("e3e6eb")
+		rim.light_energy = 0.85
+	elif atmosphere:
 		# Preserve readable cards and use the colder rear bays for depth.
 		env.ambient_light_energy = 0.18
 		key.light_energy = 0.84
@@ -358,6 +366,7 @@ func _build_wizard() -> void:
 		print("TABLE_3D_ART_WIZARD_PASS")
 	if preview_body:
 		body_study = DEALER_BODY.new()
+		body_study.morning_sun = morning_sun
 		wizard.add_child(body_study)
 		if body_study.mount() and body_study.check_motion():
 			print("TABLE_3D_BODY_PASS")

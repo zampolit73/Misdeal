@@ -9,7 +9,7 @@ const TONES := {
 	"Madder": Color("2d0910"),
 }
 
-static func apply(rig: Skeleton3D, stage: Node3D) -> int:
+static func apply(rig: Skeleton3D, stage: Node3D, morning_sun := Vector3.ZERO) -> int:
 	var fabric := Shader.new()
 	fabric.code = """
 shader_type spatial;
@@ -24,6 +24,7 @@ uniform float hood;
 uniform float shoulder;
 uniform float handed;
 uniform vec2 strain;
+uniform vec3 sunrise;
 varying float pleat_height;
 // The exported strip has 64 stations from shoulder to inner cuff. Mask
 // both sides of each welt before changing its silhouette. UV.y is already
@@ -121,6 +122,12 @@ void fragment(){
 	moon*=0.44+0.56*COLOR.b;
 	float grazing=pow(1.0-facing,1.55);
 	vec3 velvet=vec3(0.37,0.172,0.088)*wax+vec3(0.215,0.346,0.55)*moon;
+	// Sun behind the right shoulder. Let pile facing the opening catch
+	// a narrow warm edge, leaving the inner folds in canopy shade.
+	float sun_roll=smoothstep(-0.34,0.70,dot(world_n,sunrise))*(0.36+0.64*COLOR.b);
+	if(sunrise.x>0.0){
+		velvet=vec3(0.17,0.19,0.23)*wax+vec3(0.62,0.395,0.185)*sun_roll;
+	}
 	float crest=max(0.0,gather);
 	float directional=0.55+0.45*abs(dot(world_n,normalize(vec3(0.55,0.81,0.34))));
 	vec3 rim=velvet*tuft*(0.29+0.66*grazing)*(0.94+0.33*crest);
@@ -197,6 +204,11 @@ void fragment(){
 	float hood_yarn=crown*(0.78+0.22*damask_lift);
 	velvet_light*=1.0-crown*(0.24-0.16*damask_lift);
 	velvet_light+=hood_yarn*plush*(vec3(0.29,0.148,0.078)*lamp+vec3(0.104,0.177,0.31)*window_wrap);
+	if(sunrise.x>0.0){
+		vec3 skylight=vec3(0.089,0.105,0.141)*(0.29+0.71*lamp);
+		vec3 wheat=vec3(0.26,0.147,0.076)*(0.29*window_wrap+sun_roll*(0.47+0.83*plush));
+		velvet_light=(skylight+wheat)*(0.66+0.61*damask_lift)*(0.90+0.22*hood_yarn);
+	}
 	ROUGHNESS-=crown*(0.09*damask_lift+0.045*plush);
 	// Thread and silk reflect along the rolled edge, with broader
 	// highlights at a distance where several stitches share a pixel.
@@ -264,6 +276,9 @@ void fragment(){
 		float loft=hollow*(0.45+0.55*high_pile)*(0.95-0.21*hood);
 		vec3 silk_rake=vec3(0.168,0.089,0.061)*(0.64*lamp+0.36*wax)
 			+vec3(0.089,0.143,0.224)*(0.78*window_wrap+0.22*moon);
+		if(sunrise.x>0.0){
+			silk_rake=vec3(0.085,0.103,0.138)*lamp+vec3(0.224,0.152,0.09)*sun_roll;
+		}
 		float return_light=(0.19+0.98*satin_lobe+0.27*plush)*(0.75+0.25*brush_dir);
 		ALBEDO*=vec3(0.91,0.91,1.0)*(0.88+0.18*brush);
 		EMISSION*=0.88+0.16*brush;
@@ -341,6 +356,7 @@ void fragment(){
 			if not cache.has(key):
 				var mat := ShaderMaterial.new()
 				mat.shader = fabric
+				mat.set_shader_parameter("sunrise",morning_sun)
 				mat.set_shader_parameter("damask",cloth_map)
 				mat.set_shader_parameter("brocade",base.albedo_texture if base.albedo_texture != null else cloth_map)
 				var border := base.resource_name in ["Madder", "Oxblood"]
@@ -361,8 +377,8 @@ void fragment(){
 	var edge := OmniLight3D.new()
 	edge.name = "CostumeEdge"
 	edge.light_cull_mask = COSTUME_LAYER
-	edge.light_color = Color("85b4ed")
-	edge.light_energy = 3.48
+	edge.light_color = Color("85b4ed") if morning_sun.is_zero_approx() else Color("ffd297")
+	edge.light_energy = 3.48 if morning_sun.is_zero_approx() else 2.95
 	edge.omni_range = 5.2
 	edge.position = Vector3(2.75, 3.52, -3.32)
 	stage.add_child(edge)
