@@ -20,7 +20,7 @@ Local Linux Godot 4.8 check against 941cc661 game code with this patch. Arena sc
 
 ## Bone Shepherd V1 · 2026-12-21
 
-The owner accepted the in-engine Dead Pasture preview. Use the original approved lossless 1280×720 WebP for bone_shepherd only. No cemetery mask, new VFX, collision changes, sprite edits or balance changes. Graveyard Ambush restores the original painting and shader. The card, Grave Bell and Funeral Procession keep their existing art.
+The owner accepted the in-engine Dead Pasture preview. Use the original approved lossless 1280×720 WebP for bone_shepherd only. No cemetery mask, new VFX, collision changes, sprite edits or balance changes. Graveyard Ambush now uses V2 with the original shader. The card, Grave Bell and Funeral Procession keep their existing art.
 
 OpenAI ImageGen used Misdeal's assets/pixel/battle/arenas/arena_redraw_v2/graveyard.webp and assets/pixel/card_unification_v1/run/bone_shepherd.webp at 21366e6eb03e9af42a56a17e62d10a146fb138c6. Source exec-d36b21eb-6d62-4231-bff8-ff05864a7f9c.png SHA-256 136f79dfa628aaa0e32c3cab76b2a302b64c0d995c0af7af343c28ac7bba1f64. Resized once and encoded losslessly. See THIRD_PARTY_ASSETS.json for the runtime digest. No external artwork added. Release review remains separate.
 
@@ -39,3 +39,9 @@ Check crypt_guard during planning and first contact. The original crypt motion m
 Owner selected the gallery with a wooded ravine and the D416 standard below the dialogue. The project gallery (exec-67022c1f-e20e-451d-b25a-6c44f2ee8081) received the forest opening from exec-9983aca0-2408-4fdc-b952-56d1633cba67. V3 uses the right standard from assets/pixel/table/d416_clean_center/table_clean.webp (1098,64,104,172), scaled to 62×103 with light falloff at the torn hem. No external art inputs.
 
 Campaign bone_patrol retains its data, three skeletons and crypt audio. The old motion mask follows the braziers and cannot be used on the gallery. The living arena QA capture explicitly selects the original crypt for the mask test. Check the patrol separately via arena_scale_pass_smoke.gd. Compare seed 713, Ranger, Knight, Mage and Jack at planning and ticks 96, 142, 175, 202, 240 at 60 Hz, 1280×720. Approved frame 142 SHA256 efd1400a197c26901be315067b2877d16fd2911ac031bb3e8140ea71a1099004.
+
+## Graveyard Ambush V2 · 2026-12-21
+
+The owner chose the original cemetery with the V1 wet floor. Source: arena_redraw_v2/graveyard.webp (SHA256 80ff09210e99fd50698394c8cba33c83ea814bc356008a5f66154ddf01ac9e39). V1 donor exec-5bfaa650-d312-4bcd-a846-feea099a1295 and transition pass exec-b521c630-8dc1-485c-abd7-2cd874462751 used only inside the paved area. The approved Misdeal_Graveyard_V2_Arena.png (SHA256 bc333719696e2a07e4e1d62beec101e38b9246855189a10c96cb3e8bdcee1b4e) was encoded to lossless WebP. All 1280×720 RGB pixels match. Rows 0–314 match the original.
+
+Use graveyard_ambush only. Preserve the graveyard shader, start reaction and FX toggle. In Godot 4.8 isolated backdrop checks, switching to and from Bone Shepherd, Grave Bell and Funeral Procession restored their own static textures and the default graveyard retained its original pixels. No encounter data changes.

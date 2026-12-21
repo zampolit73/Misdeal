@@ -44,6 +44,8 @@ const CRYPT_GUARD_ENCOUNTER := "crypt_guard"
 const CRYPT_GUARD_PLATE_PATH := "res://assets/pixel/battle/arenas/crypt_guard_v4.webp"
 const LABORATORY_ENCOUNTER := "defiled_laboratory"
 const LABORATORY_PLATE_PATH := "res://assets/pixel/battle/arenas/scale_v3/laboratory.webp"
+const AMBUSH_ENCOUNTER := "graveyard_ambush"
+const AMBUSH_PLATE_PATH := "res://assets/pixel/battle/arenas/graveyard_ambush_v2.webp"
 const SHEPHERD_ENCOUNTER := "bone_shepherd"
 const SHEPHERD_PLATE_PATH := "res://assets/pixel/battle/arenas/bone_shepherd_v1.webp"
 const GRAVE_BELL_ENCOUNTER := "grave_bell"
@@ -118,6 +120,8 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 		encounter_plate_path = CRYPT_GUARD_PLATE_PATH
 	elif arena_id == ARENA_CRYPT and encounter_id == PATROL_ENCOUNTER:
 		encounter_plate_path = PATROL_PLATE_PATH
+	elif arena_id == ARENA_GRAVEYARD and encounter_id == AMBUSH_ENCOUNTER:
+		encounter_plate_path = AMBUSH_PLATE_PATH
 	elif arena_id == ARENA_GRAVEYARD and encounter_id == SHEPHERD_ENCOUNTER:
 		encounter_plate_path = SHEPHERD_PLATE_PATH
 	elif arena_id == ARENA_GRAVEYARD and encounter_id == GRAVE_BELL_ENCOUNTER:
@@ -132,9 +136,9 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 		has_encounter_plate = texture != null
 	if not has_encounter_plate:
 		texture = _get_runtime_texture(arena_id)
-	# Selected encounter plates are static: the shared arena masks are traced
-	# for the original paintings and must not distort these compositions.
-	living_profile_id = "" if has_encounter_plate else LIVING_PROFILE.for_encounter(arena_id, encounter_id)
+	# Only Ambush V2 keeps the original composition above the new floor.
+	var use_original_mask := not has_encounter_plate or encounter_plate_path == AMBUSH_PLATE_PATH
+	living_profile_id = LIVING_PROFILE.for_encounter(arena_id, encounter_id) if use_original_mask else ""
 	_configure_living_arena()
 	# Only the original painting has a parapet, including on fallback.
 	_configure_ossuary_parapet("" if has_encounter_plate else encounter_id)

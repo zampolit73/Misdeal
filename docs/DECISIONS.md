@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Graveyard Ambush · 2026-12-21** Owner approved [V2](qa/arena_scale_pass/production.md) with the original cemetery and wet paving. Keep the animated graveyard profile and leave the shared painting intact.
+
 **Table 3D · Southern Road environment · 2026-12-21** The owner requested the four-stop environment plan through XIII. Keep the shared wizard and table inside one travelling pavilion. Follow the existing [Southern Road](ACT2_SOUTHERN_ROAD.md) arc from harvest to crossing, market and Gart. Derive scenery from the current deal, independently of encounter choice and outcome. Keep atmospheric motion cosmetic and preserve the F4 view. [Implementation and evidence](qa/TABLE_3D_PROTOTYPE.md).
 
 **Bone Patrol · 2026-12-21** Owner approved [Gallery V3](qa/arena_scale_pass/production.md) with a forest ravine, no distant architecture and the D416 cloth. Keep the crypt classification and use the static plate for this encounter only.

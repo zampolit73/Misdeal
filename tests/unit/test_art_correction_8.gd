@@ -324,14 +324,19 @@ func test_grave_bell_selected_b_is_encounter_local_and_qa_variants_preserve_comb
 	assert_eq(battle.side_objective_id, objective)
 	assert_eq(save.snapshot(RunState).state, before)
 
-	# Ambush restores the original graveyard after leaving the pasture.
+	# Ambush uses the V2 floor and the original lighting after leaving the pasture.
 	shared.set_arena_id("graveyard", "bone_shepherd")
 	assert_null(shared.material)
 	assert_true(shared.living_profile_id.is_empty())
 	var pasture: Texture2D = shared.texture
 	shared.set_arena_id("graveyard", "graveyard_ambush")
 	assert_ne(shared.texture, pasture)
-	assert_eq(shared.texture.get_image().get_data(), original_a.get_image().get_data())
+	var ambush := Image.new()
+	assert_eq(ambush.load_webp_from_buffer(FileAccess.get_file_as_bytes(shared.AMBUSH_PLATE_PATH)), OK)
+	assert_eq(shared.texture.get_image().get_data(), ambush.get_data())
+	assert_ne(ambush.get_data(), original_a.get_image().get_data())
+	var sky := Rect2i(0, 0, 1280, 315)
+	assert_eq(ambush.get_region(sky).get_data(), original_a.get_image().get_region(sky).get_data())
 	assert_eq(shared.living_profile_id, "graveyard")
 	assert_not_null(shared.material)
 	# The Grave Bell exception is encounter-local; Last Bell remains its own arena.
@@ -437,6 +442,10 @@ func test_funeral_procession_selected_b_is_encounter_local_and_preserves_last_ri
 	var pasture: Texture2D = shared.texture
 	shared.set_arena_id("graveyard", "graveyard_ambush")
 	assert_ne(shared.texture, pasture)
+	assert_ne(shared.texture, shared_a)
+	assert_eq(shared.living_profile_id, "graveyard")
+	assert_not_null(shared.material)
+	shared.set_arena_id("graveyard")
 	assert_eq(shared.texture, shared_a)
 	assert_eq(shared.living_profile_id, "graveyard")
 	assert_not_null(shared.material)

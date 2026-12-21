@@ -3858,6 +3858,22 @@
       }
     },
     {
+      "id": "graveyard-ambush-v2",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "exec-b521c630-8dc1-485c-abd7-2cd874462751",
+      "obtained_on": "2026-12-21",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Owner selected the project-derived arena for internal game use. Existing release review applies.",
+      "evidence": "docs/qa/arena_scale_pass/production.md",
+      "files": {
+        "assets/pixel/battle/arenas/graveyard_ambush_v2.webp": "665eeb941329e08e23528014b510816a1cbbbea9a73c87892899914c7ab18fe7"
+      }
+    },
+    {
       "id": "bone-patrol-gallery-v3",
       "status": "verified",
       "origin": "generated",
