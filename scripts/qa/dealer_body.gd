@@ -157,6 +157,16 @@ func _hood_cut(p: Vector3) -> Vector3:
 	var gather := (0.014*crest-0.012*valley)*smoothstep(0.16,0.40,absf(p.x))
 	gather *= smoothstep(1.88,2.12,p.y)*smoothstep(0.16,0.51,p.z)*(1.0-smoothstep(0.72,0.98,p.z))
 	q += Vector3(signf(p.x),0.36,0.64)*gather
+	# A seam pulls the bias-cut side panel from the temple into the collar.
+	# Work in the same field on facing, binding and shell, away from the lip.
+	var tension := smoothstep(0.17,0.43,absf(p.x))*smoothstep(1.74,1.98,p.y)
+	tension *= (1.0-smoothstep(2.36,2.57,p.y))*smoothstep(0.04,0.27,p.z)*(1.0-binding)
+	var dart := p.y+0.43*p.z+0.085*p.x-2.351
+	var tuck := 0.031*exp(-pow(dart*13.0,2.0))-0.019*exp(-pow((dart-0.102)*18.0,2.0))
+	q += tension*tuck*Vector3(signf(p.x),-0.24,0.51)
+	# Soften the pointed ridgeline without narrowing the face aperture.
+	q.y -= 0.014*spine*crown*exp(-pow(p.x*9.0,2.0))
+	q.z += 0.011*crown*sin(p.x*12.0+2.0*p.z)*spine
 	return q
 
 func _collar_cut(p: Vector3) -> Vector3:
@@ -201,7 +211,11 @@ func _garment_cut(p: Vector3, mantle: bool) -> Vector3:
 	var run := absf(p.x)+0.42*p.y+0.024*signf(p.x)
 	var ridge := 0.058*exp(-pow((run-1.32)*12.0,2.0))-0.029*exp(-pow((run-1.44)*19.0,2.0))
 	pleat += hem*(0.046+ridge)
-	var spread := 0.072*hem-0.046*drop-0.091*fall-0.04*roll
+	# Rake two folds back into the fastening, then let the hanging layer relax.
+	var strain := absf(p.x)+0.26*p.y-1.156+0.041*p.x
+	var slack := exp(-pow((p.y-0.91)*3.7,2.0))
+	pleat += hem*slack*(0.039*exp(-pow(13.0*strain,2.0))-0.026*exp(-pow(19.0*(strain+0.076),2.0)))
+	var spread := 0.043*hem-0.046*drop-0.091*fall-0.04*roll
 	return p+Vector3(signf(p.x)*spread,-0.166*drop-0.174*fall-0.093*roll*bias-0.061*hem,0.034*drop-0.057*fall+pleat)
 
 # A continuous field across seam duplicates keeps the woven cuff attached.
@@ -908,7 +922,9 @@ void vertex(){ rest=VERTEX; }
 void fragment(){
 	float edge=smoothstep(0.36,0.86,rest.z);
 	float grazing=1.0-abs(dot(NORMAL,VIEW));
-	float roll=0.72+0.28*grazing;
+	float bias_weave=sin(123.0*rest.y+41.0*rest.x+2.1*sin(rest.x*13.0));
+	float roll=0.63+0.37*grazing+0.047*bias_weave*(1.0-smoothstep(0.004,0.015,fwidth(rest.y)));
+	ROUGHNESS=0.68-0.15*grazing;
 	vec3 silk=mix(vec3(0.100,0.024,0.019),vec3(0.045,0.019,0.047),smoothstep(-0.3,0.3,rest.x));
 	ALBEDO=vec3(0.003,0.0015,0.003)+silk*edge*roll;
 }
@@ -1320,6 +1336,8 @@ func _wrap_point(u: float, v: float) -> Vector3:
 	# through the middle fold while leaving the lip under the jaw fitted.
 	var sling := exp(-pow((u+0.19-0.17*v)*2.05,2.0))
 	y -= sling*smoothstep(0.04,0.84,v)*0.112
+	y -= 0.042*exp(-pow((u-0.59)*4.9,2.0))*sin(PI*v)
+	y += 0.016*sin(6.0*u-1.3*v)*sin(PI*v)*fall
 	y -= 0.071*exp(-pow((u+0.30)*3.5,2.0))*(1.0-v)
 	var x := u*(0.70+0.13*v)+0.048*(1.0-a*a)*v
 	var t := v+0.124*sin(4.3*u+1.97*v)*sin(PI*v)
