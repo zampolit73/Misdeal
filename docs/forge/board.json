@@ -561,11 +561,11 @@
     },
     {
       "id": "WATCH-130",
-      "status": "in_progress",
+      "status": "review",
       "stream": "table",
       "role": "technical-artist",
       "goal": "Акт I. Смягчить формы шлема, рук и ног дозорного и гонца. Сохранить обзор моста, шаг и размер фигур.",
-      "next": "Пилот f47157ee, 50861846882, watch_0_06 — локоть вышел на щит. Уведены локоть и обод, повторить парную проверку V1.29 и все 24 кадра дозорного.",
+      "next": "Техническая приёмка 1c2b9979. Проверены две фигуры, 24 кадра движения щита и обзор с места игрока. Для художественной оценки сравнить с V1.29 в Misdeal_Watch_130.html.",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -580,7 +580,46 @@
       "owner": "watch130-67e",
       "paths": [
         "scripts/qa/table_3d_vigil.gd"
-      ]
+      ],
+      "revision": "1c2b99795c41506e05306b08389c070417676e23",
+      "stage": "engine_integrated",
+      "checks": {
+        "visual": {
+          "result": "PASS",
+          "revision": "1c2b99795c41506e05306b08389c070417676e23",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "watch130-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50864305439/job/156994120946 Matched helmet, hands, legs and footwear to V1.29 at equal watch timestamps from 50858415066"
+        },
+        "motion": {
+          "result": "PASS",
+          "revision": "1c2b99795c41506e05306b08389c070417676e23",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "watch130-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50864305439/job/156994121106 Compared the walking and running cycles against V1.29 at game speed in castle phases 0, 1 and 4"
+        },
+        "native": {
+          "result": "PASS",
+          "revision": "1c2b99795c41506e05306b08389c070417676e23",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "watch130-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50864305439/job/156994120405 F5 both views and resume"
+        },
+        "targeted": {
+          "result": "PASS",
+          "revision": "1c2b99795c41506e05306b08389c070417676e23",
+          "environment": "Godot 4.7.2 GUT",
+          "by": "watch130-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50864305396/job/156994634258 GUT 614/614"
+        },
+        "self": {
+          "result": "PASS",
+          "revision": "1c2b99795c41506e05306b08389c070417676e23",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "watch130-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50864305439/job/156994120946 Five phases, three detail takes, campaign checks and restoration after inspection"
+        }
+      }
     }
   ]
 }

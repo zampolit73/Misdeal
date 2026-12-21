@@ -2,6 +2,8 @@
 
 **Act I · 2026-12-21** Both Threadbare Theatre formations now use the approved oak stage. The original curtains, candlelight, puppet strings and unit placement are unchanged.
 
+**Act I · 2026-12-21** [Watch figures V1.30 · WATCH-130](docs/qa/TABLE_3D_PROTOTYPE.md) rounds the guard’s sallet and shoulder plates, the courier’s hood and both figures’ limbs. Fitted cuffs meet gloved hands. Continuous leg profiles articulate at the knee and ankle. The shield clears the elbow through the stride. The courier carries the lantern upright. Reused vertices within the existing courtyard surface. The camera, timing, bridge and gameplay are unchanged.
+
 **Act I · 2026-12-21** [East window V1.29 · WATCH-129](docs/qa/TABLE_3D_PROTOTYPE.md) moves a smaller sill lantern toward the pier so the patrol stays visible across the central span. Glass, foot shadow, light spill and haze follow the lamp. Wedge stones outline the arches. Passing figures cast moving contact shadows on the coping.
 
 **Act I · 2026-12-21** [Night watch V1.28 · WATCH-128](docs/qa/TABLE_3D_PROTOTYPE.md) gives the guard a shield, sallet and swinging torch. The courier runs with a satchel and a low lantern. Foot travel follows the incline and distance crossed. A moving lamp and silhouette cross the western gallery. Shutters, room light and raven wing timing vary across the view. Added three inspection shots without moving the play camera.
