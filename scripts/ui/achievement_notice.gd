@@ -60,6 +60,9 @@ func _process(_delta: float) -> void:
 		return
 	var blocked := _presentation_blocked()
 	_timer.paused = blocked
+	# Keep the lower edge above the lifted-card caption on the open road.
+	if not blocked and (not _timer.is_stopped() or not _queue.is_empty()):
+		_panel.position.y = 72 if get_tree().get_first_node_in_group("road_table_hud") != null else 142
 	if blocked:
 		_panel.hide()
 	elif not _timer.is_stopped():

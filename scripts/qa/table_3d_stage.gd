@@ -425,6 +425,10 @@ void fragment(){
 			_box(parent,Vector3(0.009,size.y-2*inset,0.004),Vector3(side*(size.x/2-inset),0,0.004),foil)
 			_box(parent,Vector3(size.x-2*inset,0.009,0.004),Vector3(0,side*(size.y/2-inset),0.004),foil)
 
+func bind_road_contacts(center: Vector2, size_factor: float, angle: float) -> void:
+	if _hide_material != null:
+		_hide_material.set_shader_parameter("books",Vector4(center.x,center.y,size_factor,angle))
+
 func _build_table() -> void:
 	# The live table has its own turned rim. Retain the approved painted disk,
 	# physical contact height and legacy drape silhouette.
@@ -456,6 +460,7 @@ uniform vec4 tray;
 uniform float corner;
 uniform vec2 turn;
 uniform vec2 pile_height;
+uniform vec4 books;
 uniform float red_sky;
 uniform float breath = 1.0;
 varying vec3 position_ws;
@@ -554,6 +559,14 @@ void fragment(){
 	float cast_mask=1.0-smoothstep(-0.044,penumbra,cast_gap);
 	float occlusion=0.32+0.46*smoothstep(-0.014,0.052,seat)+0.22*smoothstep(0.0,0.19,seat);
 	occlusion*=1.0-(0.27+0.16*red_sky)*cast_mask;
+	if(books.z>0.0){
+		vec2 gap=vec2(abs(p.x),p.y)-books.xy;
+		vec2 along=vec2(sin(books.w),cos(books.w));
+		vec2 book=vec2(dot(gap,vec2(along.y,-along.x)),dot(gap,along));
+		vec2 edge=abs(book)-vec2(0.385,0.505)*books.z;
+		float dist=max(edge.x,edge.y);
+		occlusion*=0.24+0.47*smoothstep(-0.025,0.06,dist)+0.29*smoothstep(0.0,0.19,dist);
+	}
 	// Broad pools from the lancets and a narrower broken reflection from
 	// the candles on the return. Only the burnished ridges pick up the sky.
 	vec2 streak=vec2(abs(p.x)-3.36+p.y*0.35,p.y+0.90);

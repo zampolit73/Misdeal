@@ -155,10 +155,28 @@ func _road() -> void:
 	assert(dealer.fittings_3d.shown == Vector2i(deck.route.remaining.size()-2,0))
 	assert(table.get_node("HudPanel/MetricValue0").text == "1/12")
 	_check_counters(table)
+	assert(dealer.has_node("RoadFolios"))
+	var glass := table.get_node("MemoryWindow") as Button
+	assert(glass.get_global_rect().position.y > 95)
+	var toast := get_node("/root/AchievementNotice").find_child("AchievementToast",true,false) as Control
+	if toast != null and toast.is_visible_in_tree():
+		assert(toast.get_global_rect().end.y < table.get_node("WizardLine").position.y)
+		await _shot("Misdeal_Road_Notice")
+	# Let the control profile's queued unlocks finish before capturing the view.
+	var speed := Engine.time_scale
+	Engine.time_scale = 5.0
+	for i in range(100):
+		if toast == null or not toast.is_visible_in_tree():
+			break
+		await get_tree().process_frame
+	Engine.time_scale = speed
+	get_viewport().gui_release_focus()
+	await get_tree().create_timer(0.6).timeout
 	await _shot("Misdeal_Road_3D")
 	await _key()
 	assert(not dealer.visible and table.get_node("Background").visible and deck._offer_paint.visible)
 	assert(not table.has_node("HudPanel/HallDecor"))
+	assert(glass.scale == Vector2.ONE and table.get_node("SquadButton").modulate.a == 1.0)
 	await _shot("Misdeal_Road_2D")
 	await _key()
 	assert(dealer.visible and view.stage == dealer and not deck._offer_paint.visible)
@@ -170,7 +188,21 @@ func _road() -> void:
 	assert(table.get_node("WizardLine").get_rect().end.y < table.get_node("FateSpreadButton").position.y)
 	await _shot("Misdeal_Road_Lift_960")
 	get_window().size = Vector2i(1280,720)
-	deck._show_squad()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	# A real pointer on the projected left binding must open its native action.
+	var squad := table.get_node("SquadButton") as Button
+	var pointer := InputEventMouseMotion.new()
+	pointer.position = squad.get_global_rect().get_center()
+	get_viewport().push_input(pointer, true)
+	await get_tree().process_frame
+	for down in [true,false]:
+		var press := InputEventMouseButton.new()
+		press.position = pointer.position
+		press.button_index = MOUSE_BUTTON_LEFT
+		press.pressed = down
+		get_viewport().push_input(press, true)
+		await get_tree().process_frame
 	await _key()
 	assert(deck.has_table_modal() and dealer.visible and save.read_slot(RunState) == initial)
 	deck.close_table_modal()
@@ -190,6 +222,8 @@ func _road() -> void:
 	assert(deck.phase == "offer" and dealer.visible and deck.route.history.size() == 1)
 	var fights: Array = deck.route.offered.filter(func(c): return c.has("fight"))
 	assert(not fights.is_empty() and deck.choose_card(fights[0].id))
+	await get_tree().create_timer(0.20).timeout
+	await _shot("Misdeal_Road_Fight")
 	deck.start_battle()
 	assert(deck.phase == "battle" and not dealer.visible)
 	deck.battle._finish_battle(true)
@@ -206,4 +240,8 @@ func _road() -> void:
 	assert(deck.road_view.stage.fittings_3d.shown.y == 2)
 	assert(save.read_slot(RunState) == won)
 	await _shot("Misdeal_Road_Resume")
+	get_tree().unload_current_scene()
+	for i in 5:
+		await get_tree().process_frame
+	Node.print_orphan_nodes()
 	print("F5_ROAD_PASS landing, F4, lift, squad, event, controlled win, resume")

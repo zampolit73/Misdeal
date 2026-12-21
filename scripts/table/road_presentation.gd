@@ -2,7 +2,11 @@ extends "res://scripts/table/table_scenery.gd"
 ## Presentation only. The road deck owns offers, input, payments and checkpoints.
 ## Keep the same rig through card reveals. Suspend it during Travel and combat.
 const View := preload("res://scripts/table/table_presentation.gd")
+const Bindings := preload("res://scripts/table/road_folios.gd")
 var stage: Node3D
+var _folios: Bindings
+var _books: Array[Button] = []
+var _nav_rects: Dictionary = {}
 var _paint: Control
 var _landscape: CanvasLayer
 var _horizon: TextureRect
@@ -19,6 +23,8 @@ func leave_screen() -> void:
 	table = null
 	_paint = null
 	_offers.clear()
+	_books.clear()
+	_nav_rects.clear()
 	original_positions.clear()
 	if stage != null:
 		stage.hide()
@@ -35,6 +41,11 @@ func present(paint: Control, remaining: int, rejected: int, chrome: Control = nu
 	_progress = progress
 	_conditions = conditions
 	if table != null:
+		for key in ["SquadButton", "ArchiveGrimoire", "MemoryWindow"]:
+			var nav := table.get_node(key) as Button
+			_nav_rects[key] = nav.get_rect()
+			if key != "MemoryWindow":
+				_books.append(nav)
 		for child in table.get_parent().get_children():
 			if child is Button and child.has_meta("card_id"):
 				_offers.append(child)
@@ -57,6 +68,10 @@ func _create_stage() -> bool:
 		stage.free()
 		stage = null
 		return false
+	_folios = Bindings.new()
+	_folios.build()
+	stage.add_child(_folios)
+	stage.bind_road_contacts(Bindings.CENTER, Bindings.SIZE, Bindings.ANGLE)
 	_landscape = CanvasLayer.new()
 	_landscape.layer = -1
 	add_child(_landscape)
@@ -77,9 +92,12 @@ func _apply_view(remaining: int, rejected: int) -> void:
 		stage.visible = enabled
 		stage.process_mode = Node.PROCESS_MODE_INHERIT if enabled else Node.PROCESS_MODE_DISABLED
 		_landscape.visible = enabled
+		var sky := _paint.get_node("RoadsideBackground") as TextureRect
+		# The original +40 crop relies on the painted bottom corners.
+		# Reveal the whole landscape behind the smaller physical tabletop.
+		sky.material.set_shader_parameter("backdrop_offset_px", 0.0 if enabled else 40.0)
 		if enabled:
 			# Share the animated background material, never the painted foreground.
-			var sky := _paint.get_node("RoadsideBackground") as TextureRect
 			_horizon.texture = sky.texture
 			_horizon.material = sky.material
 			stage.set_piles(remaining, rejected)
@@ -97,6 +115,38 @@ func _apply_view(remaining: int, rejected: int) -> void:
 	TABLE_HUD.set_table_hall(table, enabled, _progress, _conditions, ^"..")
 	_place_counter("DeckCount", "Колода", 286)
 	_place_counter("DiscardCount", "Сброс", 994)
+	_navigation()
+
+
+func _navigation() -> void:
+	var glass := table.get_node("MemoryWindow") as Button
+	if enabled:
+		table.add_to_group("road_table_hud")
+		glass.position = Vector2(1106, 102)
+		glass.scale = Vector2(0.65, 0.65)
+		glass.tooltip_text = glass.accessibility_name
+	else:
+		if table.is_in_group("road_table_hud"):
+			table.remove_from_group("road_table_hud")
+		glass.position = _nav_rects["MemoryWindow"].position
+		glass.scale = Vector2.ONE
+		glass.tooltip_text = ""
+	for button in _books:
+		# Keep the original actions, focus order and keyboard shortcuts.
+		button.modulate.a = 0.0 if enabled else 1.0
+		button.tooltip_text = button.accessibility_name if enabled else ""
+		if not enabled:
+			var rect: Rect2 = _nav_rects[String(button.name)]
+			button.position = rect.position
+			button.size = rect.size
+	if enabled:
+		_folios.follow(stage.camera, _books, 0.0)
+
+
+func _process(delta: float) -> void:
+	if enabled and stage != null and stage.visible:
+		_folios.finish.set_shader_parameter("hours",stage.clock)
+		_folios.follow(stage.camera, _books, delta)
 
 
 func _look(index: int) -> void:
