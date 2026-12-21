@@ -939,6 +939,10 @@ uniform float eye_shell;
 uniform float socket_skin;
 uniform float hair_weight;
 uniform vec2 follow_through;
+uniform float cornea;
+float pad_at(vec2 offset) {
+	return exp(-dot(offset,offset));
+}
 void vertex(){
 	float x=UV2.x-0.5;
 	float y=3.0*(1.0-UV2.y);
@@ -958,6 +962,26 @@ void vertex(){
 	float lower=exp(-pow(abs((ax-0.137)*15.0),2.0)-pow(abs((y-2.011)*56.0),2.0));
 	float jaw=exp(-pow(abs(x*6.1),2.0)-pow(abs((y-1.675)*16.0),2.0));
 	float front=smoothstep(0.42,0.65,VERTEX.z);
+	// Bind-space sculpt. Keep the orbital opening fixed and carry the jaw
+	// into the sideburn roots. Correct the cheek normal with the pad slope.
+	vec2 zygoma=vec2((ax-0.196)*13.0,(y-1.962+0.008*x)*20.0);
+	float malar=pad_at(zygoma);
+	float hollow_plane=pad_at(vec2((ax-0.212)*15.0,(y-1.86+0.039*x)*13.0));
+	float temple_pad=pad_at(vec2((ax-0.257)*22.0,(y-2.101)*12.0));
+	float mandible=pad_at(vec2((ax-0.165)*11.0,(y-1.697)*14.0));
+	float skin_weight=front*socket_skin;
+	float alar=pad_at(vec2((ax-0.061)*43.0,(y-1.879)*45.0));
+	float septum=pad_at(vec2(x*35.0,(y-1.887)*21.0));
+	VERTEX.x+=skin_weight*(0.005*septum+sign(x)*(0.006*alar+0.009*malar-0.005*hollow_plane));
+	VERTEX.y+=skin_weight*(0.016*x*malar-0.006*hollow_plane-0.004*septum);
+	VERTEX.z+=skin_weight*(0.014*malar-0.012*hollow_plane+0.007*alar-0.009*temple_pad);
+	VERTEX.z+=front*(socket_skin+hair_weight)*0.006*mandible;
+	NORMAL=normalize(NORMAL+skin_weight*vec3(sign(x)*zygoma.x,zygoma.y,0.0)*malar*0.28);
+	// Cap the iris with the original lens triangles. The dark pupil shell
+	// shares their optics, otherwise the fixed opaque disk hides dilation.
+	vec2 polar=vec2((ax-0.135)/0.019,(y-2.043)/0.018);
+	VERTEX.z+=0.003*cornea*max(0.0,1.0-dot(polar,polar));
+
 	float crease=exp(-pow(abs(x*14.0),2.0)-pow(abs((y-2.112)*23.0),2.0))*muscle.z;
 	// Lift the paired brow ridges around a recessed nasal root.
 	float bridge=socket_skin*front*exp(-pow(ax*22.0,2.0)-pow(abs(y-2.056)*21.0,2.0));
@@ -965,7 +989,7 @@ void vertex(){
 	VERTEX.z+=ridge_pair*(0.009+0.008*muscle.z)-0.007*bridge;
 	VERTEX.x-=sign(x)*smoothstep(0.0,0.025,ax)*ridge_pair*0.005*muscle.z;
 	// Set the blunt outer cores back behind the tapered filaments.
-	float tail=hair_weight*smoothstep(0.151,0.242,ax)*smoothstep(2.058,2.094,y);
+	float tail=hair_weight*smoothstep(0.116,0.229,ax)*smoothstep(2.058,2.094,y);
 	VERTEX.z-=0.021*tail;
 	VERTEX.y-=0.010*tail;
 	// Inner brow compression and an alar lift on the side of the sneer.
@@ -1221,8 +1245,8 @@ func _brow_fibres() -> ArrayMesh:
 			var turn := smoothstep(0.032,0.11,root)
 			var span := rng.randf_range(0.024,0.057)*(0.63+0.37*turn)
 			var height := rng.randf_range(-0.011,0.014)
-			var bend := rng.randf_range(0.001,0.005)
-			var tone := rng.randf_range(0.05,0.81)
+			var bend := rng.randf_range(-0.003,0.009)
+			var tone := rng.randf_range(0.05,0.81) if strand%9 else 0.98
 			var width := rng.randf_range(0.00049,0.00107)
 			var depth := rng.randf_range(0.003,0.011)
 			for j: int in range(8):
@@ -1567,7 +1591,13 @@ void fragment(){
 	float furrow=y-2.026+0.26*(ax-0.2)+0.002*sin(123.0*ax);
 	float tracks=at_eye*(wrinkle(furrow,0.0026)+0.69*wrinkle(furrow+0.013+0.17*(ax-0.2),0.0021));
 	skin*=vec3(1.0)-vec3(0.19,0.33,0.38)*spots-vec3(0.16,0.22,0.24)*tracks;
-	float relief=grey.r*0.83-0.085*crease-0.067*tracks-0.036*spots;
+	// Grouped pores from the atlas, filtered out at playing distance.
+	float fine=texture(sculpt,mapped,-0.55).g-texture(sculpt,mapped,1.13).g;
+	float pores=clamp(fine*3.6,-0.22,0.22)*plane*grain;
+	float ala=feature(vec2((ax-0.057)*47.0,(y-1.86-0.14*x)*77.0));
+	float socket_tint=orbital*feature(vec2((ax-0.127)*11.0,(y-2.006)*34.0));
+	skin*=vec3(1.0)+pores*0.33-vec3(0.32,0.48,0.52)*ala-vec3(0.11,0.18,0.09)*socket_tint;
+	float relief=pores*0.25+grey.r*0.83-0.085*crease-0.067*tracks-0.036*spots;
 	vec2 delta=vec2(-dFdx(relief),dFdy(relief));
 	vec3 softened=normalize(NORMAL+vec3(clamp(delta,vec2(-0.11),vec2(0.11)),0.0)*grain*0.88);
 	NORMAL=normalize(mix(NORMAL,softened,flesh));
@@ -1680,7 +1710,7 @@ void fragment(){
 	EMISSION=mix(EMISSION,reflected,0.82*flesh*temple);
 	EMISSION+=flesh*lid_skin*ridge_light*vec3(0.016,0.009,0.007);
 	SPECULAR=mix(0.105*veil*ao,0.015,locks)+0.15*shine;
-	ROUGHNESS=0.73+0.25*locks-0.37*shine-0.19*flesh*shine_zone;
+	ROUGHNESS=0.73+0.25*locks-0.37*shine-flesh*(0.19*shine_zone+0.075*nose+0.11*pores-0.055*orbital);
 	SPECULAR+=0.106*flesh*shine_zone*veil;
 	// A cheek catches light below the eye bag as the mouth corner rises.
 	float lift_side=mix(mouth.x,mouth.y,step(0.0,x));
@@ -1748,6 +1778,9 @@ void fragment(){
 		float wet=shade*(1.0-0.69*smoothstep(0.05,1.09,oval));
 		float warmth=1.0-smoothstep(-0.9,0.1,u);
 		vec3 white=mix(vec3(0.28,0.262,0.26),vec3(0.32,0.214,0.168),warmth);
+		float vein=wrinkle(v+0.18+0.11*sin(13.0*u+sign(x))+0.37*u,0.029);
+		white*=vec3(1.0)-vec3(0.05,0.28,0.27)*vein*grain*smoothstep(0.42,0.85,canthus);
+		white+=vec3(0.036,0.046,0.064)*(1.0-warmth);
 		ALBEDO=mix(eyelid,white*wet,opening);
 		EMISSION=mix(eyelid*0.48,white*wet*0.64,opening);
 		// Warm the tear duct and carry a short, filtered reflection
@@ -1755,7 +1788,7 @@ void fragment(){
 		float duct=feature(vec2((u+0.83)*5.5,(v+0.05)*2.8));
 		float meniscus=wrinkle(v+0.76-0.62*u*u,0.092)*opening;
 		ALBEDO=mix(ALBEDO,eyelid*vec3(1.08,0.62,0.58),0.72*duct);
-		EMISSION+=vec3(0.16,0.124,0.108)*meniscus+vec3(0.043,0.012,0.009)*duct;
+		EMISSION+=vec3(0.26,0.211,0.174)*meniscus+vec3(0.043,0.012,0.009)*duct;
 		SPECULAR=0.12;
 		ROUGHNESS=0.42;
 	}
@@ -1763,27 +1796,31 @@ void fragment(){
 		// The iris and catchlight have separate geometry. Use rest-space
 		// radial coordinates so the iris travels with its bone and blink.
 		vec2 lens_uv=vec2((abs(x)-0.135)/0.019,(y-2.043)/0.018);
+		vec2 lens=vec2(lens_uv.x*sign(x),lens_uv.y);
+		// Shallow refractive offset through a curved tear film.
+		vec3 through=refract(-VIEW,normalize(vec3(lens*0.31,1.0)),0.744);
+		lens_uv+=(through.xy+vec2(head_turn*0.11,0.0))*vec2(sign(x),1.0)*0.24;
 		float r=length(lens_uv);
 		float blur=clamp(0.46*fwidth(r),0.045,0.30);
 		// Contract in daylight and in the last firelit deals.
-		float aperture=0.45-0.085*max(step(0.001,sunrise.x),hearth.z);
+		float aperture=0.514-0.119*max(step(0.001,sunrise.x),hearth.z)-0.023*hearth.x;
 		float pupil=smoothstep(aperture-blur,aperture+blur,r);
 		float border=1.0-smoothstep(0.78-blur,0.98+blur,r);
 		float ray=atan(lens_uv.y,lens_uv.x+0.00001);
 		float spokes=sin(21.0*ray+2.7*r+0.47*sin(7.0*ray));
 		spokes*=1.0-smoothstep(0.09,0.35,fwidth(ray));
 		float light=1.0-smoothstep(-0.42,0.81,lens_uv.y);
-		float amber=pupil*border*(0.27+0.73*light)*(1.0+0.18*spokes);
+		float filaments=sin(48.0*ray+1.24*spokes+5.8*r)*(1.0-smoothstep(0.038,0.11,fwidth(ray)));
+		float amber=pupil*border*(0.16+0.75*light)*(1.0+0.27*spokes+0.23*filaments);
 		float collarette=wrinkle(r-0.51,0.078)*pupil;
 		// Evaluate the reflections on all iris surfaces, including the
 		// old glint geometry. Let them shift against the pupil during turns.
-		vec2 lens=vec2(lens_uv.x*sign(x),lens_uv.y);
 		vec2 lamp=lens-vec2(-0.32-0.10*gaze_shift,0.22-0.12*abs(gaze_shift));
 		float radius=max(0.21,0.65*fwidth(lens.x));
 		float glint_energy=0.051/(radius*radius);
 		float candle=feature(lamp/vec2(radius,1.32*radius))*glint_energy;
 		float reflection=feature((lens-vec2(0.36-0.16*gaze_shift,0.24))*vec2(3.5,5.7));
-		vec3 iris_color=vec3(0.019,0.011,0.008)+vec3(0.48,0.216,0.051)*amber;
+		vec3 iris_color=vec3(0.019,0.011,0.008)+vec3(0.288,0.142,0.041)*amber;
 		iris_color+=vec3(0.092,0.041,0.008)*collarette*light;
 		iris_color+=vec3(0.060,0.095,0.146)*reflection;
 		// A secondary reflection along the lower corneal arc.
@@ -1796,8 +1833,9 @@ void fragment(){
 			iris_color+=moonlight*reflection*0.44;
 			iris_color+=vec3(0.081,0.038,0.009)*amber*far_field;
 		}
-		ALBEDO=iris_color*0.58;
-		EMISSION=iris_color;
+		float canopy=1.0-0.54*smoothstep(0.11,0.94,lens.y+0.3*lens.x*lens.x);
+		ALBEDO=iris_color*0.76*canopy;
+		EMISSION=iris_color*(0.45+0.16*far_field)*canopy+vec3(0.34,0.32,0.27)*candle;
 		SPECULAR=0.10;
 		ROUGHNESS=0.38;
 	}
@@ -1879,7 +1917,8 @@ void fragment(){
 		mat.set_shader_parameter("locks",hair_weight)
 		mat.set_shader_parameter("hair_weight",hair_weight)
 		mat.set_shader_parameter("pigment",source.albedo_color)
-		mat.set_shader_parameter("shine",1.0 if source.resource_name in ["Iris","Catchlight"] else (0.37 if source.resource_name == "Sclera" else 0.0))
+		mat.set_shader_parameter("cornea",float(source.resource_name in ["Iris","Catchlight","Pupil"]))
+		mat.set_shader_parameter("shine",1.0 if source.resource_name in ["Iris","Catchlight","Pupil"] else (0.37 if source.resource_name == "Sclera" else 0.0))
 		portrait.set_surface_override_material(index,mat)
 	_fit_wrap()
 	for part: String in ["Visage", "Cowl", "Mantlet"]:
@@ -1997,6 +2036,7 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		if absf(cycle-instant)<absf(phase_eye):
 			phase_eye = cycle-instant
 	var blink := smoothstep(-0.087,-0.014,phase_eye)*(1.0-smoothstep(0.027,0.166,phase_eye))
+	blink *= 1.0-0.37*smoothstep(5.8,5.92,cycle)*(1.0-smoothstep(6.21,6.44,cycle))
 	var breath := 0.62*sin(time*1.52)+0.38*sin(time*1.17+0.82)
 	_carry(time,breath,selected,beat)
 	_settle_hood(time)
@@ -2061,6 +2101,11 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		var gaze_x := 0.013*glance*(1.0-0.35*return_gaze)
 		gaze_x += fixation*(1.0-blink)*(1.0-glance_down)
 		var gaze_y := -0.0036*glance_down+0.00065*breath
+		# Small vergence changes on near targets. Never send the eyes to
+		# opposite cards. Independent drift stays below 4% of iris radius.
+		var near := (1.0-blink)*glance_down
+		gaze_x += -side*0.0015*near+0.00052*sin(time*3.13+side*0.52)
+		gaze_y += 0.00047*cos(time*2.26+side*0.37)
 		var recession := (gaze_x*gaze_x+gaze_y*gaze_y)/(2.0*0.082)
 		_offset(irises[i],Vector3(gaze_x,gaze_y,0.003-0.0015*side*glance-recession))
 		var arch := 0.016*appraisal[i]-0.005*appraisal[1-i]+0.012*gather-0.006*mouth_pose[1-i]+0.040*raised-0.011*attended-0.012*beat+0.005*breath*side-0.004*blink
