@@ -112,5 +112,98 @@ func _check() -> void:
 	assert(ids == RunState.current_offer_ids and table.can_open_table_modal())
 	_check_counters(table)
 	_check_hall(table)
+	await _road()
 	print("F5_TABLE_PASS")
 	get_tree().quit()
+
+
+# The same disposable F5 profile. A controlled victory enters the production
+# gateway. All subsequent choices and reloads use the live campaign slot.
+func _road() -> void:
+	var save = preload("res://scripts/core/run_save_service.gd").instance()
+	RunState.reset_run()
+	assert(RunState.choose_protagonist("ranger"))
+	RunState.recruit_companion("knight", "QA joined")
+	RunState.gold = 88
+	for id in ["whispering_well", "moon_seal", "bone_patrol", "graveyard_ambush", "ash_rest",
+			"rattling_bridge", "lost_purse", "bone_crush", "black_altar", "chained_prisoner",
+			"iron_wall", "last_bell", "bone_warden"]:
+		RunState.active_card_id = id
+		RunState.last_battle_won = true
+		RunState.complete_active_card()
+		RunState.camp_stop.clear()
+	assert(not save.path.is_empty() and save.write_slot(RunState))
+	var source: Dictionary = save.read_slot(RunState)
+	assert(source.finished and save.continue_scene(RunState, source) == save.CAMPAIGN)
+	assert(get_tree().change_scene_to_file(save.CAMPAIGN) == OK)
+	await get_tree().scene_changed
+	var campaign := get_tree().current_scene
+	campaign.route_seed = 713
+	campaign.comic.step(4)
+	await get_tree().process_frame
+	assert(campaign.continue_to_road())
+	var deck: Control = campaign.deck
+	await get_tree().create_timer(0.96).timeout
+	var initial: Dictionary = save.read_slot(RunState)
+	assert(initial.version == 4 and initial.source == source)
+	var view: Node = deck.road_view
+	var dealer: Node3D = view.stage
+	var table: Control = deck.table_view
+	assert(dealer.visible and dealer.body_study != null and dealer.costume_surfaces == 10)
+	assert(dealer.has_node("RoadChair") and dealer.has_node("ApprovedArtTabletop"))
+	assert(not dealer.has_node("Scriptorium") and not dealer.has_node("CastleWatch"))
+	assert(dealer.fittings_3d.shown == Vector2i(deck.route.remaining.size()-2,0))
+	assert(table.get_node("HudPanel/MetricValue0").text == "1/12")
+	_check_counters(table)
+	await _shot("Misdeal_Road_3D")
+	await _key()
+	assert(not dealer.visible and table.get_node("Background").visible and deck._offer_paint.visible)
+	assert(not table.has_node("HudPanel/HallDecor"))
+	await _shot("Misdeal_Road_2D")
+	await _key()
+	assert(dealer.visible and view.stage == dealer and not deck._offer_paint.visible)
+	assert(save.read_slot(RunState) == initial)
+	var first: Button = deck.screen.get_node("Offer_" + deck.route.offered[0].id)
+	get_window().size = Vector2i(960,540)
+	first.get_node("PhysicalCardLift").pose(1,Vector2(-1,-1))
+	await get_tree().create_timer(0.3).timeout
+	assert(table.get_node("WizardLine").get_rect().end.y < table.get_node("FateSpreadButton").position.y)
+	await _shot("Misdeal_Road_Lift_960")
+	get_window().size = Vector2i(1280,720)
+	deck._show_squad()
+	await _key()
+	assert(deck.has_table_modal() and dealer.visible and save.read_slot(RunState) == initial)
+	deck.close_table_modal()
+	await get_tree().create_timer(0.5).timeout
+	first.pressed.emit()
+	await get_tree().create_timer(0.52).timeout
+	assert(deck.phase == "card" and dealer.visible and view.stage == dealer)
+	await _shot("Misdeal_Road_Event")
+	var options: Array = deck.route.options(RunState).filter(func(o): return o.enabled)
+	assert(not options.is_empty() and deck.choose_event(options[0].id))
+	if deck.phase == "travel":
+		assert(not dealer.visible)
+		for film in deck.screen.get_children():
+			if film.has_method("_finish"):
+				film._finish()
+	await get_tree().create_timer(0.9).timeout
+	assert(deck.phase == "offer" and dealer.visible and deck.route.history.size() == 1)
+	var fights: Array = deck.route.offered.filter(func(c): return c.has("fight"))
+	assert(not fights.is_empty() and deck.choose_card(fights[0].id))
+	deck.start_battle()
+	assert(deck.phase == "battle" and not dealer.visible)
+	deck.battle._finish_battle(true)
+	deck.battle.continue_button.pressed.emit()
+	await get_tree().create_timer(1.0).timeout
+	assert(deck.phase == "offer" and dealer.visible and deck.route.history.size() == 2)
+	var won: Dictionary = save.read_slot(RunState)
+	assert(won.source == source and won.phase == "offer")
+	assert(get_tree().change_scene_to_file(save.continue_scene(RunState,won)) == OK)
+	await get_tree().scene_changed
+	await get_tree().create_timer(0.95).timeout
+	deck = get_tree().current_scene.deck
+	assert(deck.road_view.stage.visible and deck.table_view.get_node("HudPanel/MetricValue0").text == "3/12")
+	assert(deck.road_view.stage.fittings_3d.shown.y == 2)
+	assert(save.read_slot(RunState) == won)
+	await _shot("Misdeal_Road_Resume")
+	print("F5_ROAD_PASS landing, F4, lift, squad, event, controlled win, resume")

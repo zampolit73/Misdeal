@@ -21,19 +21,27 @@ const MemoryGlass := preload("res://scripts/qa/table_3d_memory.gd")
 var memory_glass: MemoryGlass
 const Room := preload("res://scripts/qa/table_3d_scriptorium.gd")
 const Vigil := preload("res://scripts/qa/table_3d_vigil.gd")
-var hall := Room.new()
-var watch := Vigil.new()
+var hall: Room
+var watch: Vigil
+var roadside := false
 var night_clock := 0.0
 var preview_phase := -1
 var _window_key := OmniLight3D.new()
 var _cuff_rims: Array[OmniLight3D] = []
-var _alarm := OmniLight3D.new()
+var _alarm: OmniLight3D
 const SEAT := 0.86
 const Joinery := preload("res://scripts/qa/table_3d_joinery.gd")
 var fittings_3d := Joinery.new()
 var _deck_value: Label
 var _discard_value: Label
 var _hide_material: ShaderMaterial
+
+func _init(on_road := false) -> void:
+	roadside = on_road
+	if not roadside:
+		hall = Room.new()
+		watch = Vigil.new()
+		_alarm = OmniLight3D.new()
 
 func _exit_tree() -> void:
 	get_viewport().scaling_3d_scale = previous_scale
@@ -53,9 +61,11 @@ func _ready() -> void:
 	if memory_glass != null:
 		memory_glass.mount(get_parent(),hall.hits)
 		add_child(memory_glass)
+	if memory_glass != null or roadside:
 		# Set the seated eye line before the first input event.
 		camera.position.y -= SEAT
 		camera.look_at(Vector3(0,2.31-SEAT,-0.55))
+	if memory_glass != null:
 		memory_glass.follow(camera,0.0)
 	_update_castle()
 	set_process_unhandled_input(false)
@@ -82,7 +92,7 @@ func _ready() -> void:
 	reflection.light_color = Color("ffaf5c")
 	reflection.omni_range = 3.4
 	reflection.light_energy = 0.0
-	if menu_view:
+	if menu_view or roadside:
 		return
 	var table := get_parent()
 	var index := 0
@@ -134,6 +144,14 @@ func _react(button: Button, index: int) -> void:
 
 func _build_room() -> void:
 	bronze = _surface(Color("8d5634"),0.64,0.49,1)
+	if roadside:
+		# Only the negative canvas layer belongs behind the dealer.
+		var env := get_world_3d().environment
+		env.background_mode = Environment.BG_CANVAS
+		env.background_canvas_max_layer = -1
+		env.ambient_light_color = Color("ffe2be")
+		env.ambient_light_energy = 0.34
+		return
 	hall.build()
 	add_child(hall)
 	watch.build()
@@ -149,7 +167,32 @@ func _build_room() -> void:
 	add_child(_alarm)
 	print("TABLE_3D_HALL_PASS")
 
+func _build_throne() -> void:
+	if not roadside:
+		super._build_throne()
+		return
+	# A low travelling backrest leaves the fields open beside the hood.
+	var seat := SeatMesh.new()
+	seat.name = "RoadChair"
+	seat.begin()
+	seat.block(Vector3(0,2.0,-3.92),Vector3(2.86,2.52,0.20),0)
+	seat.block(Vector3(0,2.15,-3.78),Vector3(2.48,2.06,0.10),1)
+	seat.block(Vector3(0,3.27,-3.89),Vector3(2.96,0.15,0.26),0,1.23)
+	for side: float in [-1.0,1.0]:
+		var post := Vector3(side*1.43,0.05,-3.81)
+		seat.shaft(post,0.11,0.12,3.38,0,1.15,8)
+		for height: float in [3.11,3.36]:
+			seat.shaft(Vector3(post.x,height,post.z),0.124,0.124,0.042,2,0.88,8)
+	seat.brush.index()
+	seat.seal(STALL_FINISH)
+	add_child(seat)
+
 func _update_castle() -> void:
+	if roadside:
+		_window_key.light_color = Color("ffdb9e")
+		_window_key.light_energy = 2.25
+		fittings_3d.light(0.0,1.0)
+		return
 	var phase := 0 if menu_view else Vigil.phase_for(RunState.cards_resolved,RunState.is_boss_due())
 	if preview_phase >= 0:
 		phase = preview_phase
@@ -303,6 +346,8 @@ func _build_props() -> void:
 		_book(Vector3(side*2.65,1.09,-1.15),0.0)
 		var back := fittings_3d.pile(self,side)
 		_quad(back,BACK_ART,Vector2(1.03,1.57),Vector3.ZERO)
+	if roadside:
+		return
 	if menu_view:
 		fittings_3d.display(18, 5)
 		return
@@ -311,10 +356,13 @@ func _build_props() -> void:
 	_sync_counts()
 
 func _sync_counts() -> void:
-	if menu_view:
+	if menu_view or roadside:
 		return
+	set_piles(_deck_value.text.to_int(),_discard_value.text.to_int())
+
+func set_piles(remaining: int, rejected: int) -> void:
 	var previous := fittings_3d.shown
-	fittings_3d.display(_deck_value.text.to_int(),_discard_value.text.to_int())
+	fittings_3d.display(remaining,rejected)
 	if previous!=fittings_3d.shown and _hide_material!=null:
 		_hide_material.set_shader_parameter("pile_height",fittings_3d.heights)
 

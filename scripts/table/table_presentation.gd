@@ -22,17 +22,10 @@ func _start() -> void:
 	if get_tree().get_script() != null:
 		queue_free()
 		return
-	if DisplayServer.get_name() == "headless" or OS.get_cmdline_user_args().has("--table-2d"):
+	if not available():
 		queue_free()
 		return
-	for asset in ["body.glb", "folio_contact.bin"]:
-		if not FileAccess.file_exists("res://tools/table_3d/" + asset):
-			push_warning("Using 2D table, missing " + asset)
-			queue_free()
-			return
-	var config := ConfigFile.new()
-	if FileAccess.file_exists(PREFS) and config.load(PREFS) == OK:
-		enabled = config.get_value("table", "use_3d", true) != false
+	enabled = preferred()
 	_mount(host)
 	if menu_view:
 		_switch = Button.new()
@@ -77,7 +70,28 @@ func _toggle() -> void:
 	enabled = not enabled
 	_apply()
 	_caption()
+	remember(enabled)
+
+
+static func available() -> bool:
+	if DisplayServer.get_name() == "headless" or OS.get_cmdline_user_args().has("--table-2d"):
+		return false
+	for asset in ["body.glb", "folio_contact.bin"]:
+		if not FileAccess.file_exists("res://tools/table_3d/" + asset):
+			push_warning("Using 2D table, missing " + asset)
+			return false
+	return true
+
+
+static func preferred() -> bool:
 	var config := ConfigFile.new()
-	config.set_value("table", "use_3d", enabled)
+	if FileAccess.file_exists(PREFS) and config.load(PREFS) == OK:
+		return config.get_value("table", "use_3d", true) != false
+	return true
+
+
+static func remember(use_3d: bool) -> void:
+	var config := ConfigFile.new()
+	config.set_value("table", "use_3d", use_3d)
 	if config.save(PREFS) != OK:
 		push_warning("Could not save table view preference")

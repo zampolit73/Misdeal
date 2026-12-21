@@ -42,7 +42,7 @@ const FIRST_HINT := "Выбери одну карту — другую сбро�
 const FIRST_QUOTE := "«Выбери одну карту — другую сброшу»."
 
 
-static func set_table_hall(scene: Control, enabled: bool) -> void:
+static func set_table_hall(scene: Control, enabled: bool, progress := "", conditions := "", offers := ^"Cards") -> void:
 	var panel := scene.get_node("HudPanel") as Panel
 	var wizard := scene.get_node("WizardLinePanel") as Panel
 	var label := scene.get_node("WizardLine") as Label
@@ -80,11 +80,11 @@ static func set_table_hall(scene: Control, enabled: bool) -> void:
 		shade.draw.connect(_draw_voice.bind(shade, label))
 		# A projected card rises into the resting caption. Keep the words
 		# above the controls until the last lifted card actually settles.
-		for shadow in scene.get_node("Cards").get_children():
-			if String(shadow.name).ends_with("CastShadow"):
-				var update := _place_voice.bind(label)
-				if not shadow.visibility_changed.is_connected(update):
-					shadow.visibility_changed.connect(update)
+		shade.set_meta("offers", offers)
+		for shadow in _offer_shadows(scene.get_node(offers)):
+			var update := _place_voice.bind(label)
+			if not shadow.visibility_changed.is_connected(update):
+				shadow.visibility_changed.connect(update)
 	else:
 		panel.get_node("HallDecor").free()
 		wizard.get_node("HallVoice").free()
@@ -111,7 +111,7 @@ static func set_table_hall(scene: Control, enabled: bool) -> void:
 		label.remove_theme_color_override("font_outline_color")
 		if label.text == FIRST_QUOTE:
 			label.text = FIRST_HINT
-	refresh_table_stats(scene)
+	refresh_table_stats(scene, progress, conditions)
 	var tip := label.tooltip_text
 	fit_wizard_line(label)
 	if not tip.is_empty():
@@ -202,14 +202,26 @@ static func _draw_voice(item: Control, label: Label) -> void:
 		_diamond(item, center + Vector2(side * gap, 0), 3.5, true)
 
 
+static func _offer_shadows(layer: Node) -> Array[Control]:
+	# The castle lifts shadows beside each card. Road cards carry their own.
+	var shadows: Array[Control] = []
+	for child in layer.get_children():
+		if child is Control and String(child.name).ends_with("CastShadow"):
+			shadows.append(child)
+		elif child is Button and child.has_node("CardCastShadow"):
+			shadows.append(child.get_node("CardCastShadow"))
+	return shadows
+
+
 static func _place_voice(label: Label) -> void:
 	var scene := label.get_parent()
 	var wizard := scene.get_node_or_null("WizardLinePanel") as Panel
 	if wizard == null or not wizard.has_node("HallVoice"):
 		return
 	var raised := false
-	for shadow in scene.get_node("Cards").get_children():
-		if String(shadow.name).ends_with("CastShadow") and shadow.visible:
+	var offers: NodePath = wizard.get_node("HallVoice").get_meta("offers")
+	for shadow in _offer_shadows(scene.get_node(offers)):
+		if shadow.visible:
 			raised = true
 			break
 	wizard.position.y = 202 if raised else 286

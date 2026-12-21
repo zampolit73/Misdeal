@@ -97,11 +97,20 @@ var table_view: Control
 var _table_modal: Control
 var _return_focus: Control
 var table_audio: Node
+const ROAD_VIEW := preload("res://scripts/table/road_presentation.gd")
+var road_view: ROAD_VIEW
+var _offer_paint: Control
+var _offer_conditions := ""
 
 func _ready() -> void:
 	state = get_node_or_null("/root/RunState")
 	table_audio = preload("res://scripts/table/table_audio.gd").new()
 	add_child(table_audio)
+	if campaign_live and get_parent().scene_file_path == SAVE.CAMPAIGN and get_tree().get_script() == null \
+			and not get_tree().root.has_node("QAHubSession") and ROAD_VIEW.View.available():
+		road_view = ROAD_VIEW.new()
+		road_view.name = "RoadPresentation"
+		add_child(road_view)
 	_show_start()
 
 func _safe() -> bool:
@@ -110,6 +119,9 @@ func _safe() -> bool:
 	return SAVE.instance().path.is_empty() and MEMORY.instance().path.is_empty() and ARCHIVE.instance().path.is_empty()
 
 func _new_screen(next: String) -> void:
+	if road_view != null:
+		road_view.leave_screen()
+	_offer_paint = null
 	_table_modal = null
 	table_view = null
 	if is_instance_valid(screen):
@@ -331,6 +343,8 @@ func _mount_table() -> void:
 	table.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	table.get_node("ReviewLegend").hide()
 	table.set_process_unhandled_key_input(false)
+	if road_view != null and phase != "setup":
+		road_view.present(table, route.remaining.size(), _rejected_count())
 
 func _mount_offer_table(slot: int, excerpt: String, chapter_line: bool) -> void:
 	# The packed Act I Table is the shared visual template. Its root controller
@@ -357,6 +371,8 @@ func _mount_offer_table(slot: int, excerpt: String, chapter_line: bool) -> void:
 	var conditions: String = state.get_run_condition_text()
 	if route.debt > 0:
 		conditions += (" • " if not conditions.is_empty() else "") + "ДОЛГ ДОРОГИ: %d" % route.debt
+	_offer_paint = roadside
+	_offer_conditions = conditions
 	TABLE_CHROME.apply(table_view, "БОСС" if slot == 13 else "КАРТА %d/12" % slot, conditions)
 	CARD_SKIN.apply_table_backs(table_view)
 	var wizard := table_view.get_node("WizardLine") as Label
@@ -428,6 +444,9 @@ func _show_offers() -> void:
 			card.create_tween().tween_method(step, 0.0, 1.0, 0.43).set_delay(index * 0.13)
 		if index == 0:
 			first = card
+	if road_view != null:
+		road_view.present(_offer_paint, table_view.get_node("DeckCount").text.to_int(), _rejected_count(),
+			table_view, "БОСС" if slot == 13 else "КАРТА %d/12" % slot, _offer_conditions)
 	if is_instance_valid(first):
 		table_audio.play_event("deal")
 		if moving.is_empty():
@@ -582,6 +601,10 @@ func _input(event: InputEvent) -> void:
 	if phase != "offer" or _offer_modal_open() or get_tree().paused or not event is InputEventKey or not event.pressed or event.echo:
 		return
 	match event.keycode:
+		KEY_F4:
+			if road_view == null or event.get_modifiers_mask() != 0:
+				return
+			road_view.toggle()
 		KEY_TAB: _show_squad()
 		KEY_A: _show_archive()
 		KEY_M: _show_memory()
@@ -611,6 +634,8 @@ func _commit_offer(id: String, animate: bool) -> bool:
 	table_audio.play_event("select")
 	if animate:
 		phase = "choosing"
+		if road_view != null:
+			road_view.accepted(id)
 		for child in screen.get_children():
 			if child is Button and child.has_node("PrintedOfferRule"):
 				CARD_SKIN.UNIFIED.reset_card_lift(child)
