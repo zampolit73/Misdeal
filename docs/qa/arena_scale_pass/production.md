@@ -17,3 +17,13 @@ OpenAI ImageGen used the project's arena_redraw_v2/ossuary.webp at c7a98a7982a29
 Verify in F6 by switching from Ossuary Gate to Death Wager and back. In F5 check the field, opening orders and melee contact. The old mask and foreground belong only to the original plate, including its fallback path.
 
 Local Linux Godot 4.8 check against 941cc661 game code with this patch. Arena scale 76/76 and campaign planning 22 encounters plus wave handoff passed. Native 1280×720 frames 60, 120 and 160 at fixed 60 Hz, seed 713, match the approved local prototype byte for byte. Living arena tests 8/9 including Gate → Wager → Gate and combat parity. The same eleven V3 mask regeneration comparisons also fail in the unmodified mask test on 4.8. Recheck on project 4.7.x before changing any masks.
+
+## Bone Shepherd V1 · 2026-12-21
+
+The owner accepted the in-engine Dead Pasture preview. Use the original approved lossless 1280×720 WebP for bone_shepherd only. No cemetery mask, new VFX, collision changes, sprite edits or balance changes. Graveyard Ambush restores the original painting and shader. The card, Grave Bell and Funeral Procession keep their existing art.
+
+OpenAI ImageGen used Misdeal's assets/pixel/battle/arenas/arena_redraw_v2/graveyard.webp and assets/pixel/card_unification_v1/run/bone_shepherd.webp at 21366e6eb03e9af42a56a17e62d10a146fb138c6. Source exec-d36b21eb-6d62-4231-bff8-ff05864a7f9c.png SHA-256 136f79dfa628aaa0e32c3cab76b2a302b64c0d995c0af7af343c28ac7bba1f64. Resized once and encoded losslessly. See THIRD_PARTY_ASSETS.json for the runtime digest. No external artwork added. Release review remains separate.
+
+Local Linux Godot 4.8 on the 45dc2981 game code with this change. Arena check 84/84 including approved pixels in both formations. Original Shepherd smoke scene completed all 54 combinations with 13 whistles. Verified warning, rush, expiry and cancellation on leader death. The legacy idle animation fallback still substitutes the preceding pose for transparent frame 3 in the smoke test. Watch for crowding at melee contact in the full party with Jack. No changes to combat staging in this pass.
+
+Native comparison against the approved prototype matched all 13 PNGs byte for byte at 1280×720, fixed 60 Hz, seed 713, Ranger, Knight, Mage and Jack. Captures include the field and twelve battle frames from tick 36 through 260.

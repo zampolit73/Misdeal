@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act I · 2026-12-21** Bone Shepherd now uses the moonlit pasture in both formations. Graveyard Ambush keeps the original cemetery and its lighting.
+
 **Table 3D V0.88 · 2026-12-21** [Castle windows](docs/qa/TABLE_3D_PROTOTYPE.md) on [78c0524](https://github.com/zampolit73/Misdeal/commit/78c0524fe84a8b01b499829ad2fe4f47cf569400). The west gatehouse now has a lantern gallery and a watch pennant. An amber and ruby rose overlooks the east bridge. Moonlight and lanterns pick out the carved stone below both windows. The dealer retains the V0.87 silhouette.
 
 **Act I · 2026-12-21** Death Wager now takes place in its own betting hall. The open steps replace the foreground railing in this encounter. Ossuary Gate keeps its original art and effects.

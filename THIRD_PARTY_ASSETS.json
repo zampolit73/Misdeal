@@ -3858,6 +3858,22 @@
       }
     },
     {
+      "id": "bone-shepherd-pasture-v1",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "exec-d36b21eb-6d62-4231-bff8-ff05864a7f9c",
+      "obtained_on": "2026-12-21",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Owner selected the project-derived arena for internal game use. Existing release review applies.",
+      "evidence": "docs/qa/arena_scale_pass/production.md",
+      "files": {
+        "assets/pixel/battle/arenas/bone_shepherd_v1.webp": "1efe40fb9b4a790395b06803319c17cd4e2530a64cc4778a3ec601ff3bbd92d9"
+      }
+    },
+    {
       "id": "death-wager-hall-v1",
       "status": "verified",
       "origin": "generated",

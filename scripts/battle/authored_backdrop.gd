@@ -40,6 +40,8 @@ const ARENA_COURT_OF_THE_MUTE := "court_of_the_mute"
 # mechanics, stage and audio; these are encounter-local static paintings.
 const LABORATORY_ENCOUNTER := "defiled_laboratory"
 const LABORATORY_PLATE_PATH := "res://assets/pixel/battle/arenas/scale_v3/laboratory.webp"
+const SHEPHERD_ENCOUNTER := "bone_shepherd"
+const SHEPHERD_PLATE_PATH := "res://assets/pixel/battle/arenas/bone_shepherd_v1.webp"
 const GRAVE_BELL_ENCOUNTER := "grave_bell"
 const GRAVE_BELL_PLATE_PATH := "res://assets/pixel/battle/arenas/qa_art_correction_84/grave_bell_b.webp"
 const FUNERAL_PROCESSION_ENCOUNTER := "funeral_procession"
@@ -108,6 +110,8 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 	var encounter_plate_path := ""
 	if arena_id == ARENA_CRYPT and encounter_id == LABORATORY_ENCOUNTER:
 		encounter_plate_path = LABORATORY_PLATE_PATH
+	elif arena_id == ARENA_GRAVEYARD and encounter_id == SHEPHERD_ENCOUNTER:
+		encounter_plate_path = SHEPHERD_PLATE_PATH
 	elif arena_id == ARENA_GRAVEYARD and encounter_id == GRAVE_BELL_ENCOUNTER:
 		encounter_plate_path = GRAVE_BELL_PLATE_PATH
 	elif arena_id == ARENA_GRAVEYARD and encounter_id == FUNERAL_PROCESSION_ENCOUNTER:

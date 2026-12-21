@@ -316,12 +316,16 @@ func test_grave_bell_selected_b_is_encounter_local_and_qa_variants_preserve_comb
 	assert_eq(battle.side_objective_id, objective)
 	assert_eq(save.snapshot(RunState).state, before)
 
-	# Remaining shared graveyard encounters still use A and its original mask.
-	for encounter_id in ["graveyard_ambush", "bone_shepherd"]:
-		shared.set_arena_id("graveyard", encounter_id)
-		assert_eq(shared.texture.get_image().get_data(), original_a.get_image().get_data())
-		assert_eq(shared.living_profile_id, "graveyard")
-		assert_not_null(shared.material)
+	# Ambush restores the original graveyard after leaving the pasture.
+	shared.set_arena_id("graveyard", "bone_shepherd")
+	assert_null(shared.material)
+	assert_true(shared.living_profile_id.is_empty())
+	var pasture: Texture2D = shared.texture
+	shared.set_arena_id("graveyard", "graveyard_ambush")
+	assert_ne(shared.texture, pasture)
+	assert_eq(shared.texture.get_image().get_data(), original_a.get_image().get_data())
+	assert_eq(shared.living_profile_id, "graveyard")
+	assert_not_null(shared.material)
 	# The Grave Bell exception is encounter-local; Last Bell remains its own arena.
 	shared.set_arena_id("graveyard", "grave_bell")
 	assert_eq(shared.texture.get_image().get_data(), approved_b.get_data())
@@ -419,11 +423,15 @@ func test_funeral_procession_selected_b_is_encounter_local_and_preserves_last_ri
 	add_child_autofree(shared)
 	shared.set_arena_id("graveyard")
 	var shared_a: Texture2D = shared.texture
-	for encounter_id in ["graveyard_ambush", "bone_shepherd"]:
-		shared.set_arena_id("graveyard", encounter_id)
-		assert_eq(shared.texture, shared_a)
-		assert_eq(shared.living_profile_id, "graveyard")
-		assert_not_null(shared.material)
+	shared.set_arena_id("graveyard", "bone_shepherd")
+	assert_null(shared.material)
+	assert_true(shared.living_profile_id.is_empty())
+	var pasture: Texture2D = shared.texture
+	shared.set_arena_id("graveyard", "graveyard_ambush")
+	assert_ne(shared.texture, pasture)
+	assert_eq(shared.texture, shared_a)
+	assert_eq(shared.living_profile_id, "graveyard")
+	assert_not_null(shared.material)
 	shared.set_arena_id("graveyard", "grave_bell")
 	var grave_bell_b: Texture2D = shared.texture
 	shared.set_arena_id("graveyard", "funeral_procession")

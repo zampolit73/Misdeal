@@ -226,10 +226,10 @@ func test_identical_real_battle_results_with_fx_on_and_off() -> void:
 			act2_unprofiled.append(encounter.encounter_id)
 		else:
 			assert_false(profile_id.is_empty(), encounter.encounter_id)
-		# Lab, Grave Bell, Funeral Procession and Death Wager are static encounter-local
+		# These encounters use static encounter-local
 		# art overrides. Keep their legacy arena classification for routing,
 		# but do not require the original painting's mismatched motion mask.
-		if encounter.encounter_id in [BACKDROP.LABORATORY_ENCOUNTER, BACKDROP.GRAVE_BELL_ENCOUNTER, BACKDROP.FUNERAL_PROCESSION_ENCOUNTER, BACKDROP.WAGER_ENCOUNTER]:
+		if encounter.encounter_id in [BACKDROP.LABORATORY_ENCOUNTER, BACKDROP.GRAVE_BELL_ENCOUNTER, BACKDROP.FUNERAL_PROCESSION_ENCOUNTER, BACKDROP.WAGER_ENCOUNTER, BACKDROP.SHEPHERD_ENCOUNTER]:
 			profile_id = ""
 		var baseline: Array = await _battle_result(encounter, profile_id, false)
 		var animated: Array = await _battle_result(encounter, profile_id, true)

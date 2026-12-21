@@ -1,3 +1,5 @@
+<!-- bone-shepherd-pasture-v1: generated from Misdeal references, docs/qa/arena_scale_pass/production.md -->
+
 <!-- death-wager-hall-v1: generated from Misdeal references, docs/qa/arena_scale_pass/production.md -->
 
 <!-- act2-convoy-road-scale-v2: original Misdeal plate with localized generated road edit; docs/qa/arena_scale_pass/README.md -->

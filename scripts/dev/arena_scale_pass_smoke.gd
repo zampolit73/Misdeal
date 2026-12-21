@@ -69,6 +69,18 @@ func _run() -> void:
 	_check(actual.get_size() == Vector2i(1280, 720) and actual.get_data() == expected.get_data(), "Campaign selects Laboratory V2 pixels")
 	await _release(laboratory)
 
+	var pasture := Image.new()
+	_check(pasture.load_webp_from_buffer(FileAccess.get_file_as_bytes("res://assets/pixel/battle/arenas/bone_shepherd_v1.webp")) == OK, "Pasture V1 decodes")
+	_check(pasture.get_size() == Vector2i(1280, 720), "Pasture V1 native dimensions")
+	for formation in [0, 1]:
+		var shepherd := _battle("bone_shepherd", formation)
+		await process_frame
+		var field: TextureRect = shepherd.battle_backdrop
+		_check(field.texture.get_image().get_data() == pasture.get_data(), "Pasture V1 campaign pixels %d" % formation)
+		_check(field.material == null, "No graveyard light mask on the pasture")
+		_check(shepherd.shepherd_whistle_controller != null, "Whistle still bound")
+		await _release(shepherd)
+
 	for id in ["threadbare_theatre", "firing_square", "court_of_the_mute"]:
 		for formation in [0, 1]:
 			var battle := _battle(id, formation)
