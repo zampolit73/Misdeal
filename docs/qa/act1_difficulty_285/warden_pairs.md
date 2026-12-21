@@ -69,3 +69,17 @@ runs=index([r for r in rows('runs') if r['plan']=='assault'])
 assert len({runs[k]['cards'] for k in s})==len(s)==8
 assert (len(boss),len(retry),len(h),sum(h.values()),sum(s.values()))==(31,12,9,0,3)
 ```
+
+### Проверка исключений
+
+Из 12 исходных повторов исключены Маг 29004 baseline и risk, Маг 29005 baseline и Следопыт 29005 baseline. У последнего подтверждена только «Охота на поддержку». На всех 12 исходных повторах «Общий натиск» дал 0 побед. Отдельный запрос SQLite по журналу боёв и обеим альтернативам вернул те же восемь строк.
+
+```sql
+SELECT a.role, a.seed, a.route, boss.scars, battles.jack, a.alternative_retry_win
+FROM rematches a JOIN rematches b USING(role,seed,route,encounter)
+JOIN battles USING(role,seed,route,encounter) JOIN boss USING(role,seed,route)
+WHERE a.matched=b.matched AND a.matched='1'
+  AND a.alternative='staged' AND b.alternative='hunt'
+  AND a.encounter='bone_warden' AND battles.plan='assault' AND battles.retry='1'
+  AND battles.won=b.alternative_retry_win AND battles.won='0';
+```
