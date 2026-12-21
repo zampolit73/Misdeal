@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.85 · 2026-12-21** [Dealer and hall](docs/qa/TABLE_3D_PROTOTYPE.md) on [444bbf4](https://github.com/zampolit73/Misdeal/commit/444bbf404e463363fd1136acc8302caceb97fce5). Deepened the shoulder wrap and damped the weighted hem after a gesture. Brushed velvet picks up light across the folds. Window and candle spill reveal the cut stone behind the chair.
+
 **Table 3D V0.84 · 2026-12-21** [Mantle and hall](docs/qa/TABLE_3D_PROTOTYPE.md) on [0ab3c77](https://github.com/zampolit73/Misdeal/commit/0ab3c77421e55bf405b4f13c3e6af13443906b57). Spread the mantle folds over the sleeves and let the collar ends follow the cloth. Added a woven red and brass border and a carved high seat behind the dealer. Preserved the hood silhouette, camera and 2D presentation.
 
 **DARK FORGE 3.0 · 2026-12-21** Валерий Руссков. [Misdeal production guide](docs/forge/README.md). Plan related changes together with a single index and scoped checks. Require a pilot and item-level evidence for declared series. Recall art decisions and preserve failed reviews. Compare rendered scene metrics and D417 motion against a revision-specific technical reference. Add optional actor track budgets and paired Death Wager report checks. No changes to playable content or release authorization.
