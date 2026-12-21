@@ -373,6 +373,40 @@
         }
       },
       "accepted_by": "hall-114-67e447"
+    },
+    {
+      "id": "HALL-127",
+      "status": "in_progress",
+      "stream": "table",
+      "role": "technical-artist",
+      "goal": "V1.15–19 лицо, борода, ткань, руки и реакции. V1.20–26 стол, трон, камень, книги, свет, погода и фазы. V1.27 оба акта, автономное HTML-сравнение с 0f38bb7.",
+      "next": "V1.15 лицо",
+      "priority": 2,
+      "needs": [],
+      "gates": [
+        "visual",
+        "motion",
+        "native",
+        "layout",
+        "targeted",
+        "self"
+      ],
+      "source": "docs/qa/TABLE_3D_PROTOTYPE.md",
+      "source_revision": "0f38bb7e9575e5ae0557bbdfd12d918042a39373",
+      "owner": "hall127-67e",
+      "paths": [
+        "scripts/qa/dealer_body.gd",
+        "scripts/qa/dealer_fabric.gd",
+        "scripts/qa/table_3d_stage.gd",
+        "scripts/qa/table_3d_hall.gd",
+        "scripts/qa/table_3d_masonry.gd",
+        "scripts/qa/table_3d_vigil.gd",
+        "scripts/qa/table_3d_scriptorium.gd",
+        "scripts/qa/table_3d_joinery.gd",
+        "scripts/qa/table_3d_stonework.gd",
+        "scripts/qa/table_3d_rooftops.gd",
+        "scripts/qa/dealer_velvet.gdshader"
+      ]
     }
   ]
 }
