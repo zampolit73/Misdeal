@@ -308,6 +308,11 @@ func _road_stops(deck: Control) -> void:
 	var before: float = world.pavilion.rotor.rotation.z
 	assert(world.pavilion.lamp.has_node("SeededGlass"))
 	assert(world.pavilion.get_node("ScallopedValance").position.z < -12.0)
+	assert(world.pavilion.has_node("TieClasps"))
+	assert(is_zero_approx(world.pavilion._freedom(194.0)))
+	assert(world.pavilion._freedom(475.0) > world.pavilion._freedom(568.0))
+	var initial_train: Vector2 = world.pavilion.finish.get_shader_parameter("train")
+	var excursion := 0.0
 	# Keep the passing cart in the harvest study regardless of import or
 	# menu timing. Restore the live clock before the portrait check.
 	var live_hours: float = world.hours
@@ -322,6 +327,9 @@ func _road_stops(deck: Control) -> void:
 			if frame in [0, 5, 18, 34]:
 				dealer._look(0 if frame == 5 else (1 if frame == 18 else -1))
 			world.advance(1.0/24.0)
+			var train: Vector2 = world.pavilion.finish.get_shader_parameter("train")
+			assert(train.is_finite() and train.length() < 2.0)
+			excursion = maxf(excursion,train.distance_to(initial_train))
 			await RenderingServer.frame_post_draw
 			var shot := get_viewport().get_texture().get_image()
 			if frame in [17, 33]:
@@ -357,6 +365,8 @@ func _road_stops(deck: Control) -> void:
 					print("ROAD_FOOT_VARIATION ",ground_change)
 					assert(ground_change>0.04)
 			assert(shot.save_webp(target.path_join("stop_%d_%03d.webp" % [place,frame]),true,0.95) == OK)
+	assert(excursion > 0.15)
+	print("PAVILION_TRAIN_PASS excursion=",excursion)
 	assert(absf(world.hours-start-8.0)<0.001)
 	assert(absf(world.pavilion.rotor.rotation.z-before)>0.05)
 	world.hours = live_hours

@@ -17,6 +17,8 @@ var harvest: Node3D
 var _j := Jig.new()
 var _motion := Vector4.ZERO
 var _speed := Vector4.ZERO
+var _train := Vector2.ZERO
+var _train_speed := Vector2.ZERO
 var _debt := 0.0
 var _rng := RandomNumberGenerator.new()
 
@@ -29,27 +31,49 @@ func build(pose: Transform3D, silk: Texture2D) -> void:
 shader_type spatial;
 render_mode cull_disabled, unshaded;
 uniform sampler2D silk : source_color, filter_linear, repeat_disable;
+uniform sampler2D boards : source_color, filter_linear_mipmap, repeat_enable;
 uniform vec4 sway;
+uniform vec2 train;
 uniform float hours;
 uniform vec3 weather = vec3(1.0);
 uniform float dusk;
 varying vec3 local;
+varying float ridge;
+varying float edge_distance;
 void vertex(){
 	float kind=UV2.x;
 	float flex=UV2.y;
 	float x=UV.x*1280.0;
 	float wave=sin(x*0.021+hours*1.86);
-	if(kind==1.0){
-		VERTEX.y+=flex*(1.8*wave+1.15*sway.x);
-		VERTEX.x+=flex*1.6*sway.x;
-		VERTEX.z+=flex*(3.0*wave+3.4*sway.x);
+	ridge=0.0;
+	edge_distance=0.0;
+	if(kind==1.0 || kind==7.0){
+		// Use the same travelling wave at the valance and at the tassel roots.
+		float pin=kind==1.0?flex:1.0;
+		float breath=sin(0.009*x-hours*1.37);
+		VERTEX.y+=pin*(2.0*wave+1.35*sway.x+0.7*breath);
+		VERTEX.x+=pin*(2.1*sway.x+0.6*breath);
+		VERTEX.z+=pin*(3.6*wave+4.5*sway.x);
+		if(kind==7.0){
+			float swing=5.4*sway.w+1.7*sin(0.14*x+hours*2.7);
+			VERTEX.x+=flex*swing;
+			VERTEX.y+=flex*swing*swing/58.0;
+		}
 	}else if(kind==2.0){
-		float wind=mix(sway.y,sway.z,step(0.5,UV.x));
-		VERTEX.x+=flex*(7.0*wind+1.6*sin(16.0*UV.y-hours*1.9));
-		VERTEX.z+=flex*(6.0*wind+4.0*wave);
-	}else if(kind==7.0){
-		VERTEX.x+=flex*(4.5*sway.w+1.4*sin(0.6*x+hours*2.7))+1.6*sway.x;
-		VERTEX.y+=1.8*wave+1.15*sway.x+0.9*flex*sway.w*sway.w;
+		float right=step(0.5,UV.x);
+		float drop=smoothstep(204.0,550.0,UV.y*720.0);
+		float shoulder=mix(sway.y,sway.z,right);
+		float hem=mix(train.x,train.y,right);
+		float wind=mix(shoulder,hem,drop);
+		float phase=COLOR.r*19.1+right*0.64+0.92*drop;
+		float curl=sin(phase+0.47*wind+0.25*sin(phase*0.53+hours*1.6));
+		float billow=sin(8.0*drop-2.15*hours+right*1.6);
+		float lift=flex*(10.4*wind+2.6*billow);
+		VERTEX.x+=lift+flex*1.8*curl;
+		VERTEX.y+=flex*(0.021*lift*lift+1.5*billow);
+		VERTEX.z+=flex*(6.5*wind+4.1*billow+2.8*curl);
+		ridge=sin(phase)+0.17*flex*curl;
+		edge_distance=(1.0-COLOR.r)*(97.0+39.0*drop);
 	}else if(kind==4.0){
 		VERTEX.x+=flex*(sway.x*4.2+2.7*sin(x*0.036+hours*2.5+0.03*VERTEX.z));
 	}
@@ -74,10 +98,14 @@ void fragment(){
 			float x=min(p.x,1280.0-p.x);
 			float spread=smoothstep(190.0,513.0,p.y);
 			float s=clamp((x+22.0)/(97.0+38.0*spread),0.0,1.0);
-			float sy=clamp(226.0+0.77*(p.y-132.0),224.0,521.0);
-			float sx=mix(26.0*(1.0-spread)+2.0,74.0+34.0*spread,s);
+			float sy=clamp(220.0+0.856*(p.y-202.0),222.0,539.0);
+			float sx=mix(23.0*(1.0-smoothstep(226.0,357.0,sy))+1.5,
+				76.0+0.133*(sy-222.0),s);
 			vec3 pleat=texture(silk,vec2(sx,sy)/vec2(1280.0,720.0)).rgb;
-			dye=mix(dye,pleat,smoothstep(92.0,124.0,p.y));
+			// The cords cover the transition into the gathered strip.
+			vec3 shoulder=texture(silk,vec2(9.0+46.0*s,65.0+0.43*p.y)/vec2(1280.0,720.0)).rgb;
+			dye=mix(dye,shoulder,smoothstep(79.0,111.0,p.y));
+			dye=mix(dye,pleat,smoothstep(162.0,182.0,p.y));
 		}
 		// Clip the last sky pixels at the hand-traced embroidered scallops.
 		if(k<1.5 && dye.b>dye.r*0.94 && dye.g>0.18) discard;
@@ -90,15 +118,33 @@ void fragment(){
 		c=velvet*(0.70+0.17*sheen+0.12*dust);
 		c+=vec3(0.123,0.068,0.049)*(0.3+0.7*sheen)*pile;
 		c+=vec3(0.17,0.112,0.044)*stitch*(0.29+0.71*sheen);
+		if(k>1.5){
+			float tie_shade=1.0-0.43*exp(-0.0021*(p.y-198.0)*(p.y-198.0));
+			float facing=dot(n,normalize(vec3(p.x<640.0?0.84:-0.84,0.22,0.42)));
+			float rim=pow(max(0.0,facing),3.0);
+			float lap=smoothstep(-0.94,0.56,ridge);
+			c*=tie_shade*(0.59+0.49*lap);
+			c+=vec3(0.097,0.029,0.014)*rim*(0.31+0.69*lap);
+			// Worn piping follows the moving selvedge, not the screen.
+			float trim=1.0-smoothstep(0.32,1.17,abs(edge_distance-2.6));
+			trim+=0.47*(1.0-smoothstep(0.15,0.94,abs(edge_distance-5.7)));
+			c+=trim*vec3(0.38,0.211,0.068)*(0.4+0.6*lap)*(0.69+0.31*dust);
+			c*=1.0-0.23*smoothstep(508.0,569.0,p.y);
+		}else{
+			c*=0.86+0.22*sheen;
+			c+=vec3(0.073,0.032,0.009)*stitch*pile;
+		}
 	}else if(k<0.5){
 		float knot=sin(0.047*p.y+sin(0.13*p.x)*1.3);
 		float grain=sin(2.6*p.x+1.83*knot+0.037*p.y+0.9*dust);
-		vec2 wood_uv=vec2(270.0+mod(p.x+3.0*knot,28.0),219.0+mod(p.y,182.0));
-		vec3 oak=texture(silk,wood_uv/vec2(1280.0,720.0)).rgb;
-		c*=0.78+0.105*grain+0.13*dust;
-		c*=vec3(0.60)+1.49*oak;
+		vec2 wood_uv=vec2((p.x+0.9*knot)/218.0,p.y/520.0);
+		vec3 oak=texture(boards,wood_uv).rgb;
+		c*=0.89+0.082*grain+0.10*dust;
+		c*=vec3(0.47,0.44,0.46)+vec3(1.38,2.12,2.38)*oak;
 		c*=1.0-0.44*exp(-0.008*(p.y-207.0)*(p.y-207.0));
 		c*=1.0-0.32*smoothstep(0.84,1.0,grain)*smoothstep(0.05,0.65,knot);
+	}else if(k>8.5 && k<9.5){
+		c*=0.76+0.18*dust+0.08*sin(p.y*2.53+p.x*0.7);
 	}else if(k>5.5 && k<6.5){
 		// The flame is recessed between the cage ribs. Cool streaks read as glass.
 		vec2 q=(p-vec2(141.0,208.0))/vec2(13.5,18.0);
@@ -125,6 +171,7 @@ void fragment(){
 }
 """
 	finish.set_shader_parameter("silk",silk)
+	finish.set_shader_parameter("boards",preload("res://assets/pixel/table/act2_roadside/oak.webp"))
 	_frame()
 	_drape()
 	_lantern()
@@ -177,26 +224,38 @@ func _drape() -> void:
 			var y := -20.0+row*5.9
 			var a := _freedom(y)
 			var b := _freedom(y+5.9)
-			for col in 24:
-				var t := col/24.0
-				var u := (col+1)/24.0
-				_j.quad(_wing(y,t,side),_wing(y,u,side),_wing(y+5.9,u,side),_wing(y+5.9,t,side),
-					Jig.WING,Color.WHITE,a,a,b,b)
+			for col in 48:
+				var t := col/48.0
+				var u := (col+1)/48.0
+				# Store the cross-fold coordinate in vertex red for the selvedge.
+				var left := _wing(y,t,side)
+				var right := _wing(y,u,side)
+				var lower := _wing(y+5.9,u,side)
+				var corner := _wing(y+5.9,t,side)
+				_j.vertex(left,Jig.WING,Color(t,0,0),a)
+				_j.vertex(right,Jig.WING,Color(u,0,0),a)
+				_j.vertex(lower,Jig.WING,Color(u,0,0),b)
+				_j.vertex(left,Jig.WING,Color(t,0,0),a)
+				_j.vertex(lower,Jig.WING,Color(u,0,0),b)
+				_j.vertex(corner,Jig.WING,Color(t,0,0),b)
 	_j.finish(self,"GatheredCurtains",7.74,finish)
 
 
 func _fold(x: float,y: float,t: float) -> Vector3:
-	var z := 7.6*sin(0.071*x+2.8*t)+3.1*sin(x*0.124-3*t)
-	return Vector3(x,lerpf(-5.0,y,t),z+9.0*sin(PI*t))
+	var z := 10.2*sin(0.071*x+2.8*t)+4.4*sin(x*0.124-3*t)
+	return Vector3(x,lerpf(-5.0,y,t),z+13.5*sin(PI*t))
 
 
 func _freedom(y: float) -> float:
-	return smoothstep(203,559,y)+0.26*sin(PI*clampf(y/194.0,0,1))
+	# Clamp at the tie and let the floor take some of the train's weight.
+	return smoothstep(210,478,y)*(1.0-0.38*smoothstep(500,568,y))+0.21*sin(PI*clampf(y/171.0,0,1))
 
 
 func _wing(y: float,t: float,side: int) -> Vector3:
 	var x := lerpf(-22.0,_sample(SKIRT,y),t)
-	var z := 11.0*sin(19.2*t+y*0.005)+4.1*cos(39.2*t)+4.5*sin(y*0.021)
+	var drop := smoothstep(204,550,y)
+	var phase := 19.1*t+0.64*side+0.92*drop
+	var z := (4.2+10.7*drop)*sin(phase)+3.2*cos(phase*2.0+0.61)+2.6*sin(y*0.021)
 	return Vector3(x if side==0 else 1280.0-x,y,z)
 
 
@@ -208,6 +267,8 @@ func _frame() -> void:
 		_j.post(Vector3(x,36,0),width,407 if rear else 514,Color("513024"),-2.2)
 		for sign_x: float in [-1.0,1.0]:
 			_j.rod(Vector3(x,206,-14),Vector3(x+sign_x*93,89,-14),8.0,10.0,Jig.TIMBER,Color("46271d"))
+		_strap(x-0.8,178.0,width)
+		_strap(x-1.1,219.0,width)
 		_wrap(Vector3(x,198,3),width*0.62,3,2.8)
 		_j.post(Vector3(x-2,420 if rear else 513,5),width*1.18,27,Color("382320"))
 	_j.finish(self,"BracedOak",13.76,finish)
@@ -222,6 +283,50 @@ func _frame() -> void:
 			var b := Vector3(x+s*18.0*u,183-204*u,0)
 			_j.rod(a,b,3.2,3.2,Jig.ROPE,Color("bc7837") if i%2 else Color("805029"))
 	_j.finish(self,"BraidedTies",7.36,finish)
+	_j.begin()
+	for x: float in [49.0,1230.0]:
+		_clasp(Vector2(x,194.0))
+	_j.finish(self,"TieClasps",7.36,finish)
+
+
+func _clasp(center: Vector2) -> void:
+	# Four bevels around a garnet inset on the existing braided belt.
+	var contour := [Vector2.UP,Vector2.RIGHT,Vector2.DOWN,Vector2.LEFT]
+	var patina := [Color("b5884b"),Color("734122"),Color("5a321d"),Color("e2b375")]
+	var cut := [Color("ae3924"),Color("65161a"),Color("360f15"),Color("8a1d18")]
+	var radii := [Vector2(14,19),Vector2(11,16),Vector2(8,12),Vector2(6,9)]
+	for i in 4:
+		var a: Vector2 = contour[i]
+		var b: Vector2 = contour[(i+1)%4]
+		for band in 3:
+			var z := 13.0+float(band)
+			var color: Color = Color("291417") if band==0 else patina[i]
+			if band==2:
+				color = patina[(i+2)%4].darkened(0.24)
+			_j.quad(_mounted(center+a*radii[band],z),_mounted(center+b*radii[band],z),
+				_mounted(center+b*radii[band+1],z+1),_mounted(center+a*radii[band+1],z+1),Jig.METAL,color)
+		_j.vertex(_mounted(center+a*radii[3],16),Jig.METAL,cut[i])
+		_j.vertex(_mounted(center+b*radii[3],16),Jig.METAL,cut[i])
+		_j.vertex(_mounted(center,19),Jig.METAL,cut[i])
+
+
+func _mounted(pixel: Vector2, depth: float) -> Vector3:
+	var p := pixel.lerp(Jig.CENTER,depth/Jig.FOCAL)
+	return Vector3(p.x,p.y,depth)
+
+
+func _strap(x: float, y: float, width: float) -> void:
+	var left := x-0.54*width
+	var right := x+0.39*width
+	var a := Vector3(left,y,1.2)
+	var b := Vector3(right,y-0.9,1.2)
+	var rise := Vector3(0,10,0)
+	_j.quad(a,b,b+rise,a+rise,Jig.METAL,Color("302328"))
+	_j.rod(a,b,0.85,0.78,Jig.METAL,Color("ab8059"),5)
+	_j.rod(a+rise,b+rise,1.2,1.2,Jig.METAL,Color("20141a"),5)
+	for offset: float in [0.21,0.79]:
+		var seat := a.lerp(b,offset)+rise*0.49
+		_j.rod(seat,seat+Vector3.BACK*2.4,2.45,0.32,Jig.METAL,Color("b58651"),7)
 
 
 func _wrap(p: Vector3,r: float,count: int,thickness: float) -> void:
@@ -363,7 +468,12 @@ func advance(delta: float, hours: float, gust: float) -> void:
 		var spring := (force-_motion)*Vector4(31,16,13,49)
 		_speed += (spring-_speed*Vector4(6,4,3.8,3.7))/90.0
 		_motion += _speed/90.0
+		# The train follows the upper fabric through a second damped joint.
+		var pull := Vector2(_motion.y,_motion.z)
+		_train_speed += ((pull-_train)*Vector2(17.0,14.0)-_train_speed*5.4)/90.0
+		_train += _train_speed/90.0
 		_debt -= 1.0/90.0
+	finish.set_shader_parameter("train",_train)
 	finish.set_shader_parameter("sway",_motion)
 	finish.set_shader_parameter("hours",hours)
 	lamp.rotation.z = 0.026*_motion.y+0.008*sin(2.8*hours)
