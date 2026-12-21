@@ -1,5 +1,13 @@
 # Table 3D — playable QA run and hall study
 
+## Act I V1.29 · WATCH-129 · 2026-12-21
+
+Resume from [fc9a879d](https://github.com/zampolit73/Misdeal/commit/fc9a879d65bf850429046ddf06a49a6ad70647e5) on main or a descendant. Compare the same frames in [V1.28](https://github.com/zampolit73/Misdeal/actions/runs/50853640260) and [V1.29](https://github.com/zampolit73/Misdeal/actions/runs/50858415066). The east lantern moves from x 5.72 to 5.32 and scales around its foot by 0.69. The inverse transform keeps the brass, glass and stone lighting aligned. The west light stays at x −5.72. The bridge adds 84 wedge stones in the existing surface and shades the top course beneath each actor. No camera, actor timing, input or progression changes.
+
+- [Seat details](https://github.com/zampolit73/Misdeal/actions/runs/50858415066/job/156973480273) compare watch_0_22 and watch_1_17 during the former overlap. Inspect the foot of the lamp and side of the pillar at watch_1_00. [Gameplay size](https://github.com/zampolit73/Misdeal/actions/runs/50858415066/job/156973480347) compare castle_0 and castle_1 for the guard and castle_4 for the courier, 48 frames each. The pier still masks the end of the crossing.
+- [F5](https://github.com/zampolit73/Misdeal/actions/runs/50858415066/job/156973480037) checks the player entry and resume. [GUT](https://github.com/zampolit73/Misdeal/actions/runs/50858414761/job/156974049310) passed 614/614. Review Misdeal_Watch_129.html or Misdeal_Watch_129.mp4. Paired detail takes play at half speed and the paired 960 crops at normal speed. Target GPU timing and final owner review remain open.
+- For a scoped revert restore only the three GDScript changes in fc9a879d together, preserving subsequent queue history.
+
 ## Act I V1.28 · WATCH-128 · 2026-12-21
 
 Resume on main at [d4e776a5](https://github.com/zampolit73/Misdeal/commit/d4e776a58d608fcdd2bb69d7411857b85b6f654e) or later. The [V1.27 baseline](https://github.com/zampolit73/Misdeal/actions/runs/50844212098) is unchanged through 038b433e. For a scoped rollback revert the vigil and session hunks from d4e776a5 together. Keep subsequent board history.

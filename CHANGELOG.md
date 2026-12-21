@@ -2,6 +2,8 @@
 
 **Act I · 2026-12-21** Both Threadbare Theatre formations now use the approved oak stage. The original curtains, candlelight, puppet strings and unit placement are unchanged.
 
+**Act I · 2026-12-21** [East window V1.29 · WATCH-129](docs/qa/TABLE_3D_PROTOTYPE.md) moves a smaller sill lantern toward the pier so the patrol stays visible across the central span. Glass, foot shadow, light spill and haze follow the lamp. Wedge stones outline the arches. Passing figures cast moving contact shadows on the coping.
+
 **Act I · 2026-12-21** [Night watch V1.28 · WATCH-128](docs/qa/TABLE_3D_PROTOTYPE.md) gives the guard a shield, sallet and swinging torch. The courier runs with a satchel and a low lantern. Foot travel follows the incline and distance crossed. A moving lamp and silhouette cross the western gallery. Shutters, room light and raven wing timing vary across the view. Added three inspection shots without moving the play camera.
 
 **Acts I and II · 2026-12-21** [Dealer and hall V1.27](docs/qa/TABLE_3D_PROTOTYPE.md) refines facial light, beard tips, moving wool, fingers, rings and worn table materials. The castle stall has carved side panels. Passing cloud cover affects both the windows and the room. The host follows the books and glass, reacts to revealed outcomes and leans in toward the last deal. Added checks for shared sky light, five poses and interrupted idle gestures. Fixed an intermediate tabletop shader name collision. No new save data or rule changes.

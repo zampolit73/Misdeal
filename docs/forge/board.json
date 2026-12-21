@@ -502,11 +502,11 @@
     },
     {
       "id": "WATCH-129",
-      "status": "in_progress",
+      "status": "review",
       "stream": "table",
       "role": "technical-artist",
       "goal": "Акт I. Развести восточный фонарь и караул, связать свет и шаг с кладкой моста.",
-      "next": "Сверить watch_0 и watch_1 с V1.28, проверить контакт, тень и свет фонаря. База Actions 50853640260.",
+      "next": "Техническая приёмка fc9a879d. Сопоставлены игровые проходы и детали с V1.28. Художественная оценка по Misdeal_Watch_129.html.",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -523,7 +523,46 @@
         "scripts/qa/table_3d_vigil.gd",
         "scripts/qa/table_3d_stage.gd",
         "scripts/qa/table_3d_scriptorium.gd"
-      ]
+      ],
+      "revision": "fc9a879d65bf850429046ddf06a49a6ad70647e5",
+      "stage": "engine_integrated",
+      "checks": {
+        "visual": {
+          "result": "PASS",
+          "revision": "fc9a879d65bf850429046ddf06a49a6ad70647e5",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "east129-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50858415066/job/156973480273 Matched bridge, lamp and moving actors with the V1.28 watch detail takes in 50853640260"
+        },
+        "motion": {
+          "result": "PASS",
+          "revision": "fc9a879d65bf850429046ddf06a49a6ad70647e5",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "east129-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50858415066/job/156973480347 Compared both passes at gameplay speed to V1.28 in castle phases 0, 1 and 4"
+        },
+        "native": {
+          "result": "PASS",
+          "revision": "fc9a879d65bf850429046ddf06a49a6ad70647e5",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "east129-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50858415066/job/156973480037 F5 table and road with resume"
+        },
+        "targeted": {
+          "result": "PASS",
+          "revision": "fc9a879d65bf850429046ddf06a49a6ad70647e5",
+          "environment": "Godot 4.7.2 GUT",
+          "by": "east129-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50858414761/job/156974049310 GUT 614/614"
+        },
+        "self": {
+          "result": "PASS",
+          "revision": "fc9a879d65bf850429046ddf06a49a6ad70647e5",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "east129-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50858415066/job/156973480273 Seat camera unchanged, three shot sequences and five phases, matching campaign return checks"
+        }
+      }
     }
   ]
 }
