@@ -85,6 +85,14 @@ func _study_castle(stage: Node) -> void:
 	if air==null or air.mesh==null or air.mesh.get_surface_count()!=1 or not air.is_visible_in_tree():
 		_fail("missing gallery light batch")
 		return
+	var courtyard := stage.get_node_or_null("CastleWatch") as MeshInstance3D
+	if courtyard==null or courtyard.mesh==null or courtyard.mesh.get_surface_count()!=1 or not courtyard.is_visible_in_tree():
+		_fail("missing courtyard or split draw surface")
+		return
+	var exterior := courtyard.material_override as ShaderMaterial
+	if exterior==null:
+		_fail("missing courtyard shader")
+		return
 	var scatter := air.material_override as ShaderMaterial
 	var tiles := stage.hall.material_override as ShaderMaterial
 	if scatter==null or tiles==null:
@@ -123,7 +131,7 @@ func _study_castle(stage: Node) -> void:
 		for i: int in range(sample_size):
 			stage._process(1.0/24.0)
 			if i==0 or i==sample_size-1:
-				for surface: ShaderMaterial in [scatter,tiles]:
+				for surface: ShaderMaterial in [scatter,tiles,exterior]:
 					if surface.get_shader_parameter("night")!=float(phase) or not is_equal_approx(float(surface.get_shader_parameter("hours")),stage.night_clock):
 						_fail("gallery clock or phase")
 						return
