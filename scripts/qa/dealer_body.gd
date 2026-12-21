@@ -1224,12 +1224,20 @@ func _wrap_point(u: float, v: float) -> Vector3:
 	# The near fold slumps under the beard. The other end pulls up towards
 	# the right clasp. Preserve the rolled edge on the same continuous mesh.
 	var y := 1.105+0.73*arc+bias-v*(0.49+0.18*fall+0.07*u)
+	# The cloth hangs lower away from both pins. Carry the diagonal
+	# through the middle fold while leaving the lip under the jaw fitted.
+	var sling := exp(-pow((u+0.19-0.17*v)*2.05,2.0))
+	y -= sling*smoothstep(0.04,0.84,v)*0.112
 	y -= 0.071*exp(-pow((u+0.30)*3.5,2.0))*(1.0-v)
 	var x := u*(0.70+0.13*v)+0.048*(1.0-a*a)*v
 	var t := v+0.124*sin(4.3*u+1.97*v)*sin(PI*v)
 	var folds := 0.064*exp(-pow((t-0.17)/0.094,2.0))
-	folds += 0.091*exp(-pow((t-0.49)/0.113,2.0))
-	folds += 0.040*exp(-pow((t-0.84)/0.121,2.0))
+	folds += (0.056+0.055*sling)*exp(-pow((t-0.49)/0.122,2.0))
+	# One side of the lower fold tucks into the clasp. The valley
+	# narrows gently towards the far shoulder instead of repeating a roll.
+	var pinch := 0.66+0.098*u
+	folds -= 0.044*exp(-pow((t-pinch)/0.072,2.0))*fall
+	folds += 0.053*exp(-pow((t-0.82-0.07*u)/0.118,2.0))
 	var z := 0.933-0.040*v-0.68*smoothstep(0.64,0.98,a)
 	z -= 0.238*(1.0-smoothstep(0.06,0.34,a))*(1.0-smoothstep(0.28,0.57,v))
 	z += folds*(0.56+0.44*fall)-0.108*exp(-v*35.0)-0.092*exp((v-1.0)*34.0)
@@ -1252,7 +1260,10 @@ func _fit_wrap() -> void:
 			# Transfer the tucked ends to the adjacent mantle panel. The
 			# central throat stays pinned even when the two hems reverse.
 			var panel := 0 if u<0 else drape.PANEL
-			var follow := 0.58*smoothstep(0.36,0.90,absf(u))
+			var follow := 0.64*smoothstep(0.32,0.90,absf(u))
+			# Pass only the low fold to the hanging guides. Fade before
+			# the centre seam so the left and right weights meet at zero.
+			follow += 0.36*smoothstep(0.20,0.96,v)*smoothstep(0.0,0.27,absf(u))*(1.0-follow)
 			var upper := panel+2*drape.WIDTH+1
 			brush.set_bones(PackedInt32Array([chest,hood_guides[1 if u<0 else 2],drape.joints[upper],drape.joints[upper+drape.WIDTH]]))
 			brush.set_weights(PackedFloat32Array([1.0-pull-follow,pull,follow*(1.0-v),follow*v]))
@@ -1287,14 +1298,23 @@ void fragment(){
 	float selvage=1.0-smoothstep(0.028,0.041+footprint,hem);
 	float shade=0.48+0.52*smoothstep(0.0,0.24,abs(UV.x-0.5)+0.21*UV.y);
 	float fold=UV.y+0.124*sin(4.3*(UV.x*2.0-1.0)+1.97*UV.y)*sin(3.141593*UV.y);
-	shade*=0.59+0.41*smoothstep(0.0,0.21,min(abs(fold-0.30),abs(fold-0.68)));
+	float valley=0.66+0.098*(2.0*UV.x-1.0);
+	shade*=0.48+0.52*smoothstep(0.0,0.20,min(abs(fold-0.30),abs(fold-valley)));
 	float yarn=sin(920.0*UV.x+5.0*sin(11.0*UV.y))*(1.0-smoothstep(0.001,0.006,fwidth(UV.x)));
 	vec3 dye=mix(vec3(0.062,0.054,0.073),vec3(0.13,0.023,0.022),selvage);
 	vec3 light=vec3(0.16,0.083,0.045)*amber+vec3(0.064,0.087,0.138)*sky;
 	vec2 st=UV*vec2(3.6,1.16);
 	vec3 weave=texture(jacquard_map,st).rgb;
-	float fiber=fract(52.982*fract(dot(floor(st*420.0),vec2(0.06711,0.00584))))-0.5;
-	float nap=0.78+0.28*fiber*(1.0-smoothstep(0.002,0.008,length(fwidth(st))))+0.23*smoothstep(0.025,0.22,weave.r);
+	// The brushed warp changes direction across the bias. Filter small
+	// tufts against their projected footprint before they become noise.
+	vec2 warp=vec2(st.x*48.0+fold*6.8,st.y*24.0+sin(st.x*4.0));
+	vec2 cell=floor(warp);
+	vec2 f=smoothstep(vec2(0.0),vec2(1.0),fract(warp));
+	vec4 seeds=dot(cell,vec2(0.06711,0.00584))+vec4(0.0,0.06711,0.00584,0.07295);
+	vec4 tuft=fract(52.982*fract(seeds));
+	float fiber=mix(mix(tuft.x,tuft.y,f.x),mix(tuft.z,tuft.w,f.x),f.y)-0.5;
+	fiber*=1.0-smoothstep(0.37,1.18,length(fwidth(warp)));
+	float nap=0.76+0.49*fiber+0.29*smoothstep(0.025,0.18,weave.r);
 	float edge=1.0-smoothstep(0.002,0.012+footprint,abs(UV.y-0.073));
 	ALBEDO=(dye+weave*0.11)*shade*(0.85+0.06*yarn)*nap;
 	EMISSION=shade*(dye*0.41+light*(0.81+0.45*velvet)+thread*vec3(0.34,0.18,0.075)*(0.42+amber));
@@ -1307,7 +1327,10 @@ void fragment(){
 	float worn=1.0-smoothstep(0.019,0.105,min(abs(fold-0.17),abs(fold-0.49)));
 	worn*=shade*(0.6+0.23*sin(UV.x*35.0)+0.17*cos(53.0*UV.x+fold));
 	EMISSION+=worn*vec3(0.063,0.052,0.049)+lip*stitch*vec3(0.45,0.286,0.134)*shade;
-	ROUGHNESS=0.89-0.14*worn;
+	float grazing=smoothstep(0.014,0.58,velvet);
+	vec3 sheen=vec3(0.14,0.073,0.040)*amber+vec3(0.079,0.133,0.219)*sky;
+	EMISSION+=shade*(1.0-selvage)*sheen*nap*(0.22+0.69*grazing+0.37*worn);
+	ROUGHNESS=0.88-0.14*worn-0.085*fiber;
 	SPECULAR=0.085;
 }
 """

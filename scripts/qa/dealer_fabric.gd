@@ -78,6 +78,11 @@ void fragment(){
 	float nap=mix(field(p*vec2(103.0,38.0)),0.5,
 		smoothstep(0.32,1.32,length(fwidth(p)*vec2(103.0,38.0))));
 	float mottling=field(p*vec2(18.0,10.0));
+	// Comb the pile along each pattern piece. Filter the long clumps
+	// separately from the short fibres to retain a soft directional finish.
+	vec2 comb=UV*vec2(32.0,10.0)+vec2(1.64*mottling+1.7*UV.y,0.54*nap);
+	float resolved_nap=1.0-smoothstep(0.31,1.05,length(fwidth(comb)));
+	float brushed=(field(comb)-0.5)*resolved_nap;
 	float facing=clamp(abs(dot(NORMAL,VIEW)),0.0,1.0);
 	float pile=pow(1.0-facing,2.65);
 	float grain_fade=1.0-smoothstep(0.23,1.0,max(fwidth(p.x),fwidth(p.y))*66.0);
@@ -98,7 +103,7 @@ void fragment(){
 	float crown=hood*(1.0-border);
 	float jacquard=OUTPUT_IS_SRGB ? smoothstep(0.039,0.163,weave.g) : smoothstep(0.003,0.023,weave.g);
 	float visible=1.0-smoothstep(0.012,0.048,length(fwidth(UV)));
-	float relief=0.085*crown*visible*jacquard+gather+0.076*thread+0.047*nap;
+	float relief=0.085*crown*visible*jacquard+gather+0.076*thread+0.047*nap+0.12*brushed;
 	vec2 fall=clamp(vec2(-dFdx(relief),dFdy(relief)),vec2(-0.25),vec2(0.25));
 	NORMAL=normalize(NORMAL+vec3(fall,0.0)*attenuation*(1.0-border)*1.30);
 	float tuft=0.80+(0.56*(nap-0.5)+0.22*thread)*(1.0-0.66*mantle);
@@ -246,10 +251,25 @@ void fragment(){
 	float rubbed=smoothstep(0.23,0.76,mottling+0.18*thread);
 	float high_pile=clamp(0.17+0.62*COLOR.r+0.66*crest-0.53*shadow,0.0,1.0);
 	float faded=rubbed*high_pile*(1.0-border)*hollow;
+	// Lower the old chalky patches on the arms. Velvet returns a broad
+	// highlight at grazing angles and goes dark in the fold valleys.
+	faded*=1.0-0.51*sleeve-0.34*shoulder;
 	vec3 ash=vec3(0.088,0.071,0.063);
 	ALBEDO+=ash*faded*0.52;
 	EMISSION+=ash*faded*(0.46+0.48*lamp+0.27*window_wrap);
 	ROUGHNESS=clamp(ROUGHNESS-0.13*faded+0.084*gilt*rubbed,0.34,1.0);
+	if(border<0.5){
+		float brush=clamp(0.76+0.69*brushed+0.22*(nap-0.5)+0.29*(damask_lift-0.5),0.29,1.29);
+		float satin_lobe=smoothstep(0.055,0.79,1.0-facing+0.19*brushed);
+		float loft=hollow*(0.45+0.55*high_pile)*(0.95-0.21*hood);
+		vec3 silk_rake=vec3(0.168,0.089,0.061)*(0.64*lamp+0.36*wax)
+			+vec3(0.089,0.143,0.224)*(0.78*window_wrap+0.22*moon);
+		float return_light=(0.19+0.98*satin_lobe+0.27*plush)*(0.75+0.25*brush_dir);
+		ALBEDO*=vec3(0.91,0.91,1.0)*(0.88+0.18*brush);
+		EMISSION*=0.88+0.16*brush;
+		EMISSION+=silk_rake*loft*brush*return_light;
+		ROUGHNESS=clamp(ROUGHNESS+0.048-0.11*brushed-0.067*satin_lobe,0.48,1.0);
+	}
 	// Resolve individual stitches near the camera, average their
 	// coverage as the embroidered band recedes to a few pixels.
 	float along=UV.x*14.0+0.17*sin(UV.x*5.7)+UV.y*1.35;
@@ -283,14 +303,14 @@ void fragment(){
 		float resolved=1.0-smoothstep(0.12,0.43,step_width+fy*1.32);
 		float knot=mix(0.135,0.77*line+0.32*barbs+0.92*eye,resolved);
 		float metal_yarn=clamp(fillet+0.80*knot*ribbon,0.0,1.0);
-		float bounce=(0.36+0.48*lamp+0.34*window_wrap+0.24*shine+0.18*sky_shine);
+		float bounce=(0.20+0.44*lamp+0.21*window_wrap+0.41*shine+0.34*sky_shine);
 		float relief_light=clamp(hollow*(0.60+0.51*tuft)*(0.75+0.37*damask_lift),0.24,1.1);
 		vec3 madder=vec3(0.255,0.038,0.048)*(0.58+0.60*damask_lift);
-		vec3 bullion=vec3(0.71,0.426,0.183)*(0.85+0.29*nap-0.22*rubbed);
+		vec3 bullion=vec3(0.68,0.456,0.218)*(0.85+0.29*nap-0.22*rubbed);
 		ALBEDO=mix(ALBEDO*vec3(0.88,0.83,0.95),madder*0.46,0.78*ribbon);
 		ALBEDO+=0.29*bullion*metal_yarn;
 		EMISSION*=vec3(0.84,0.77,0.91)*(1.0-0.57*ribbon);
-		EMISSION+=(madder*ribbon+bullion*metal_yarn)*bounce*relief_light;
+		EMISSION+=(0.83*madder*ribbon+bullion*metal_yarn)*bounce*relief_light;
 		EMISSION+=vec3(0.068,0.032,0.026)*damask_lift*relief_light*(1.0-ribbon);
 		ROUGHNESS=mix(ROUGHNESS,0.47,metal_yarn);
 	}

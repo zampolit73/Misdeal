@@ -130,7 +130,10 @@ func advance(rig: Skeleton3D, frame: Transform3D, shoulders: Array[Vector3], dt:
 	if not reset and dt>0.0:
 		var steps := maxi(1,ceili(dt/STEP-0.00001))
 		var h := dt/steps
-		var damping := exp(-6.3*h)
+		# The embroidered edge resists abrupt changes more than the yoke.
+		# Integrate drag in seconds, including split steps on slow frames.
+		var yoke_drag := exp(-7.6*h)
+		var hem_drag := exp(-10.8*h)
 		var start := PackedVector3Array()
 		start.resize(COUNT)
 		var goal := PackedVector3Array()
@@ -143,9 +146,11 @@ func advance(rig: Skeleton3D, frame: Transform3D, shoulders: Array[Vector3], dt:
 				if mobility[i]==0.0:
 					pos[i] = goal[i]
 				else:
-					var stiffness := lerpf(295.0,82.0,mobility[i])
-					var force := (goal[i]-pos[i])*stiffness+Vector3.DOWN*3.8
-					pos[i] += velocity[i]*h*damping+force*h*h
+					var free := mobility[i]
+					var stiffness := lerpf(295.0,68.0,free)
+					var force := (goal[i]-pos[i])*stiffness+Vector3.DOWN*lerpf(3.8,5.2,free)
+					var drag := lerpf(yoke_drag,hem_drag,free)
+					pos[i] += velocity[i]*h*drag+force*h*h
 			# Unilateral stretch constraints allow the warp to buckle.
 			for iteration in range(2):
 				for edge in links:

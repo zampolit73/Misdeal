@@ -925,6 +925,25 @@ void fragment(){
 				stone_color+=blue*(0.035+0.17*lateral)*mix(0.34,1.0,feather);
 				stone_color*=0.63+0.24*lateral;
 				stone_color*=1.0-0.44*exp(-8.1*abs(q.x-4.57));
+
+				// Raking courtyard light across the dressed back wall only.
+				// Project the sill and window bars along a sloping shaft in
+				// room space. Let the same night transition tint the spill.
+				float reach=p.y-0.29*p.x;
+				float opening=smoothstep(2.86,4.38,reach)*(1.0-smoothstep(5.19,6.34,reach));
+				float mullion=1.0-0.58*exp(-pow(abs(reach-4.91)*4.3,2.0));
+				float shaft=opening*mullion*smoothstep(-3.87,2.04,p.x);
+				float west=pool(vec3((p.x+3.61)*0.49,(p.y-4.06)*0.95,0.0));
+				float spill=(0.56*shaft+0.24*west)*(1.0-smoothstep(4.08,4.77,q.x));
+				// Candle bounce is confined to the exposed sides of the
+				// seat. No point lights or changes to the dealer layer.
+				float hearth_side=pool(vec3((p.x+2.64)*0.77,(p.y-3.39)*1.11,0.0));
+				float return_side=pool(vec3((p.x-2.91)*0.95,(p.y-3.04)*1.13,0.0));
+				float warm=(0.46*hearth_side+0.19*return_side)*(0.68+0.32*flicker);
+				float split=clamp(0.87-0.56*rake_slope.x+0.22*wash,0.53,1.44);
+				float chisel=0.64+0.36*max(0.0,normal.z)+0.43*abs(normal.x);
+				float bed_light=(1.0-0.79*joint-0.12*runoff)*chisel*split;
+				stone_color+=(blue*spill+amber*warm)*bed_light*(1.0-0.74*behind);
 			}else{
 				float grazed=max(0.0,dot(normal,normalize(vec3(-side*sign(bay),0.32,0.21))));
 				float throat=exp(-15.0*abs(p.y-3.17))+exp(-18.0*abs(p.y-3.59));
