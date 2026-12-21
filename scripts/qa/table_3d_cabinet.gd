@@ -1,7 +1,7 @@
 extends "res://scripts/qa/table_3d_stonework.gd"
 ## The west aumbry and the two display bindings share coordinates on the
 ## stone return. The parent supplies the existing Table button projections.
-enum { BOARD, POST, BINDING, LEAVES, LIP, GOLD, GILT, WAX, FIRE, SHADOW }
+enum { BOARD, POST, BINDING, LEAVES, LIP, GOLD, GILT, WAX, FIRE, SHADOW, INK, SEAL, WEB, VELLUM }
 const Folios := preload("res://scripts/qa/table_3d_folios.gd")
 var folios := Folios.new()
 const STRIP_ORDER := [0,1,3,0,3,2]
@@ -40,6 +40,7 @@ func build(mount: Transform3D) -> void:
 	_carcass()
 	_tracery()
 	_library()
+	_implements()
 	folios.name = "Folios"
 	add_child(folios)
 	folios.begin()
@@ -211,10 +212,10 @@ func _tracery() -> void:
 
 # Curved spine with raised cords. The stock behind the spine catches the
 # candle at a much lower value than the gilt bindings on the two usable books.
-func _volume(x: float,y: float,z: float,w: float,h: float,tone: float,laid := false) -> void:
+func _volume(x: float,y: float,z: float,w: float,h: float,tone: float,laid := false,lean := 0.0) -> void:
 	var saved := frame
 	var variation := sin(18.27*x+11.65*y+4.08*tone)
-	var twist := -PI*0.5 if laid else variation*minf(0.018,0.009/h)
+	var twist := -PI*0.5 if laid else lean+variation*minf(0.018,0.009/h)
 	frame *= Transform3D(Basis(Vector3.BACK,twist),Vector3(x,y,z))
 	block(Vector3(0,h*0.5,-0.143),Vector3(w*0.94,h*0.958,0.214),LEAVES,0.72)
 	for s: float in [-1,1]:
@@ -246,7 +247,8 @@ func _volume(x: float,y: float,z: float,w: float,h: float,tone: float,laid := fa
 func _row(x: float,y: float,widths: Array,heights: Array,z: float) -> void:
 	for i: int in range(widths.size()):
 		var width: float = widths[i]
-		_volume(x+width*0.5,y+0.049,z+0.044*cos(7.91*i)-0.013*i,width,heights[i],1.0+0.42*sin(i*8.86+2.4*y))
+		_volume(x+width*0.5,y+0.049,z+0.044*cos(7.91*i)-0.013*i,width,heights[i],1.0+0.42*sin(i*8.86+2.4*y),false,
+			0.115 if y==ARCHIVE and x>0.7 and i==0 else (-0.085 if y==SQUAD and i==4 else 0.0))
 		x += width+0.007
 
 func _library() -> void:
@@ -269,7 +271,61 @@ func _library() -> void:
 		_volume(-0.581+i*0.029,stack+thickness*0.5,[0.186,0.138,0.216][i],
 			thickness,0.943-0.039*i,[1.23,0.76,1.32][i],true)
 		stack += thickness
-		_volume(0.462-0.032*i,0.736+0.144*i,0.105+0.021*i,0.142,0.536,0.68+0.18*i,true)
+		if i<2:
+			_volume(0.462-0.032*i,0.736+0.144*i,0.105+0.021*i,0.142,0.536,0.68+0.18*i,true)
+
+# A seal and a tether close each deed. Build the pale end grain as
+# nested discs in the rolled plane rather than open-ended tubes.
+func _deed(origin: Vector3,length: float) -> void:
+	var end := origin+Vector3.RIGHT*length
+	rod(origin,end,0.049,VELLUM)
+	for sign_x: float in [-1.0,1.0]:
+		var tip := origin if sign_x<0 else end
+		for i: int in range(3):
+			var axis := Vector3.RIGHT*0.001*sign_x
+			rod(tip+axis*i,tip+axis*(i+1),0.049-0.013*i,VELLUM,0.52 if i==1 else 1.0)
+			for j: int in range(10):
+				var a := Vector3.UP.rotated(Vector3.RIGHT,TAU*j/10.0)
+				var b := a.rotated(Vector3.RIGHT,TAU/10.0)
+				var mid := tip+axis*(i+1)
+				face(mid+a*(0.049-0.013*i),mid+b*(0.049-0.013*i),mid,mid,VELLUM,0.52 if i==1 else 1.0)
+	var knot := origin.lerp(end,0.47)
+	rod(knot-Vector3.RIGHT*0.021,knot+Vector3.RIGHT*0.021,0.055,BINDING,0.86)
+	rod(knot+Vector3.BACK*0.047,knot+Vector3(0,-0.082,0.068),0.012,SEAL)
+	rod(knot+Vector3(0,-0.042,0.052),knot+Vector3(0,-0.042,0.078),0.036,SEAL)
+	hoop(knot+Vector3(0,-0.042,0.078),0.024,0.005,SEAL,1.62)
+
+func _implements() -> void:
+	# Place the ink and keys outside the arc of the moving display boards.
+	var pot := Vector3(0.876,ARCHIVE+0.049,0.192)
+	shaft(pot,0.104,0.102,0.108,INK)
+	shaft(pot+Vector3.UP*0.108,0.102,0.047,0.054,INK)
+	shaft(pot+Vector3.UP*0.162,0.052,0.053,0.052,GILT)
+	shaft(pot+Vector3.UP*0.214,0.039,0.043,0.045,POST,1.6)
+	shaft(Vector3(0.723,ARCHIVE+0.05,0.227),0.061,0.056,0.066,SEAL)
+	var peg := Vector3(1.117,2.268,0.396)
+	rod(peg-Vector3.BACK*0.119,peg+Vector3.BACK*0.023,0.024,POST,1.55)
+	hoop(peg-Vector3.UP*0.069,0.08,0.011,GOLD)
+	for side: float in [-1,1]:
+		var eye := peg+Vector3(side*0.039,-0.169,0.012*side)
+		hoop(eye,0.043,0.011,GILT)
+		var tip := eye+Vector3(side*0.046,-0.26+0.06*side,0)
+		rod(eye.lerp(tip,0.17),tip,0.014,GOLD)
+		for notch: float in [0.0,0.04]:
+			block(tip+Vector3(side*0.03,notch,0),Vector3(0.078,0.024,0.023),GILT)
+	_deed(Vector3(0.444,1.001,0.088),0.522)
+	_deed(Vector3(0.412,1.001,0.205),0.484)
+	# Sparse sagging strands between the outer rail and the upper shelf.
+	var corner := Vector3(-1.151,CROWN-0.055,0.282)
+	for reach: float in [0.19,0.35]:
+		var last := corner-Vector3.UP*reach
+		for j: int in range(1,7):
+			var t := j/6.0
+			var next := corner+Vector3(t, t-1.0-0.21*sin(t*PI),-0.09*t)*reach
+			rod(last,next,0.0024,WEB)
+			if j in [2,4] and reach>0.2:
+				rod(corner,next,0.0022,WEB)
+			last=next
 
 # A shallow cradle runs from the heel to a raised, pinned lip. Its rake
 # stays below the lower board even at the end of the focus transition.
@@ -429,7 +485,7 @@ void fragment(){
 		// the raised cords first. Each book carries its own leather grain.
 		float dye=fract(13.7*tone);
 		vec3 tannin=mix(vec3(0.136,0.100,0.079),vec3(0.312,0.108,0.042),dye);
-		if(dye<0.23) tannin=vec3(0.115,0.091,0.074);
+		if(dye<0.23) tannin=vec3(0.079,0.132,0.124);
 		if(dye>0.87) tannin=vec3(0.236,0.055,0.027);
 		float crest=pow(max(n.z,0.0),4.0);
 		base=tannin*(0.47+0.34*facing+0.38*cloud+0.26*hide+0.35*crest);
@@ -441,6 +497,8 @@ void fragment(){
 			float lozenge=impression(abs(UV.x-0.5)*0.27+abs(UV.y-0.39)-0.068,0.008,pixel);
 			float emboss=collar+0.60*rule+lozenge*step(0.64,dye)+0.47*impression(abs(UV.y-0.61)-0.072,0.009,pixel);
 			float wear=crest*(0.13+0.87*smoothstep(0.24,0.72,hide));
+			float cracked=(1.0-smoothstep(0.01,0.12,min(UV.y,1.0-UV.y)))*smoothstep(0.31,0.69,hide);
+			base=mix(base,vec3(0.47,0.267,0.139),cracked*0.79);
 			base*=1.0-0.59*label*step(0.29,dye);
 			base+=vec3(0.26,0.141,0.058)*emboss*wear;
 			base+=vec3(0.136,0.074,0.033)*pow(cloud,3.0)*crest;
@@ -487,6 +545,10 @@ void fragment(){
 		color=mix(color,vec3(0.46,0.192,0.127),foot);
 	}
 	if(mat>8.5) color=vec3(0.028,0.011,0.006);
+	if(mat>9.5) color=vec3(0.017,0.042,0.057)*illumination+vec3(0.47,0.49,0.48)*pow(glint,3.0);
+	if(mat>10.5) color=vec3(0.42,0.043,0.021)*tone*(illumination+0.28*glint);
+	if(mat>11.5) color=vec3(0.21,0.178,0.139)*(0.76+0.51*cloud);
+	if(mat>12.5) color=vec3(0.74,0.55,0.33)*tone*illumination*(0.63+0.29*hide);
 	// Contact at the raised fittings, spine, shelf lips and carved oak.
 	float under_rail=roll(max(recess-0.036,0.0),52.0);
 	float shadow=1.0-under_rail*(0.62-0.38*smoothstep(0.071,0.256,p.z));

@@ -6,6 +6,8 @@ enum { SKY, WALL, SLATE, PANE, BRIDGE, COAT, STRIDE, TORCH, CROW, BLAZE, ASH, DU
 static func phase_for(resolved: int,boss: bool) -> int:
 	return 4 if boss else clampi(floori(resolved/3.0),0,3)
 
+var chimneys := PackedVector3Array()
+
 func build() -> void:
 	name = "CastleWatch"
 	extra_cull_margin = 8.0
@@ -45,6 +47,7 @@ func build() -> void:
 			_tenement(Vector3(side*x,eave,depth),0.36+0.038*sin(j*3.61),j+(11 if side>0 else 0))
 	_viaduct()
 	_patrol()
+	_patrol(true)
 	_birds()
 	# Plumes sit at separate depths behind the gate and the bridge.
 	for side: float in [-1,1]:
@@ -233,6 +236,7 @@ func _tenement(p: Vector3,r: float,k: int) -> void:
 	if k%3!=1:
 		var flue := p+Vector3(0.51*r,rise+0.16,-0.11)
 		block(flue-Vector3.UP*0.34,Vector3(0.136,0.68,0.136),WALL,1.16)
+		chimneys.append(flue+Vector3(-signf(flue.x)*0.103*flue.y,0.032,0))
 		block(flue,Vector3(0.175,0.073,0.175),WALL,1.74)
 
 func _viaduct() -> void:
@@ -257,37 +261,62 @@ func _viaduct() -> void:
 			shaft(middle,0.049,0.028,0.18,BRIDGE)
 			shaft(middle+Vector3.UP*0.18,0.038,0.018,0.093,BEACON)
 
-func _patrol() -> void:
-	# Root motion in the vertex shader keeps feet on the inclined parapet.
-	shaft(Vector3(0,0.17,0),0.103,0.071,0.276,COAT,1.0,8)
-	shaft(Vector3(0,0.432,0),0.066,0.051,0.11,COAT,1.2,8)
-	shaft(Vector3(0,0.53,0),0.053,0.0,0.035,COAT)
+func _patrol(runner := false) -> void:
+	# The watchman has a kettle hat, gorget, leather belt and a separate
+	# sword scabbard. The shorter courier carries a hooded light at his hip.
+	var tag := 10.0 if runner else 0.0
+	shaft(Vector3(0,0.155,0),0.116,0.072,0.137,COAT,tag+1.0,9)
+	shaft(Vector3(0,0.282,0),0.071,0.097,0.139,COAT,tag+1.0,9)
+	shaft(Vector3(0,0.264,0),0.083,0.084,0.026,COAT,tag+2.0,9)
+	block(Vector3(0.021,0.277,0.087),Vector3(0.034,0.029,0.012),COAT,tag+3.0)
+	shaft(Vector3(0,0.399,0),0.11,0.056,0.054,COAT,tag+2.0,10)
+	shaft(Vector3(0.012,0.431,0),0.053,0.066,0.091,COAT,tag+1.4,9)
+	if runner:
+		shaft(Vector3(0,0.465,0),0.078,0.014,0.097,COAT,tag+1.0)
+	else:
+		shaft(Vector3(0,0.49,0),0.10,0.068,0.023,COAT,2.0)
+		shaft(Vector3(0,0.51,0),0.067,0.018,0.058,COAT,2.0)
+		rod(Vector3(0.046,0.31,0.111),Vector3(-0.195,0.121,0.10),0.015,COAT,2.0)
+		rod(Vector3(-0.009,0.314,0.108),Vector3(0.041,0.254,0.112),0.009,COAT,3.0)
 	for s: float in [-1,1]:
-		rod(Vector3(s*0.032,0.207,0),Vector3(s*0.037,0.036,0),0.029,STRIDE,s)
-	rod(Vector3(0,0.388,0.044),Vector3(0.141,0.336,0.071),0.036,COAT)
-	rod(Vector3(0.12,0.26,0.07),Vector3(0.189,0.586,0.07),0.022,COAT)
-	# A brazier cup, two tongues of fire and a hood with a trailing cloak.
-	shaft(Vector3(0.187,0.519,0.071),0.031,0.077,0.058,COAT,1.19,7)
-	shaft(Vector3(0.19,0.569,0.069),0.043,0.069,0.061,TORCH,1.0,6)
-	shaft(Vector3(0.19,0.627,0.07),0.069,0.001,0.158,TORCH,2.0,6)
-	shaft(Vector3(0.145,0.602,0.059),0.032,0.001,0.106,TORCH,3.0,5)
-	shaft(Vector3(-0.022,0.43,0.01),0.09,0.068,0.095,COAT,1.13,8)
-	shaft(Vector3(-0.038,0.52,0.01),0.065,0.001,0.063,COAT,1.04,8)
-	for k: int in range(5):
-		var a := Vector3(-0.061,0.433,0.016*k-0.032)
-		var b := Vector3(-0.224+0.027*sin(2.7*k),0.103+0.012*k,0.038*k-0.091)
-		face(a,b,b+Vector3(0.158,-0.024,0.007),a+Vector3(0.093,-0.08,0),COAT,0.81+0.07*k)
+		var knee := Vector3(0.016,0.121,s*0.036)
+		var ankle := Vector3(0,0.048,s*0.036)
+		rod(Vector3(0,0.232,s*0.036),knee,0.036,STRIDE,tag+s)
+		rod(knee,ankle,0.027,STRIDE,tag+s)
+		block(ankle+Vector3(0.018,-0.015,0),Vector3(0.096,0.053,0.055),STRIDE,tag+s)
+	var grip := Vector3(0.154,0.29 if runner else 0.366,-0.046)
+	var elbow := Vector3(0.062,0.30,-0.082)
+	rod(Vector3(0,0.39,-0.073),elbow,0.033,COAT,tag+1.0)
+	rod(elbow,grip,0.029,COAT,tag+2.0)
+	rod(Vector3(0,0.40,0.068),Vector3(-0.024,0.32,0.109),0.043,COAT,tag+1.0)
+	rod(Vector3(-0.024,0.32,0.109),Vector3(0.039,0.30,0.111),0.026,COAT,tag+2.0)
+	var cup := grip+Vector3(0.035,0.051 if runner else 0.155,0)
+	rod(grip-(cup-grip)*0.49,cup,0.016,COAT,tag+2.0)
+	shaft(cup,0.031,0.065,0.052,COAT,tag+2.0,7)
+	shaft(cup+Vector3.UP*0.049,0.039,0.057,0.066,TORCH,tag+1.0,6)
+	shaft(cup+Vector3.UP*0.115,0.057,0.001,0.081 if runner else 0.143,TORCH,tag+2.0,6)
+	for k: int in range(6):
+		var a := Vector3(-0.061,0.433,0.026*k-0.074)
+		var b := Vector3(-0.216+0.029*sin(2.7*k),0.104+0.013*k,0.039*k-0.113)
+		face(a,b,b+Vector3(0.158,-0.024,0.007),a+Vector3(0.093,-0.08,0),COAT,tag+0.70+0.05*k)
+
 
 func _birds() -> void:
 	for i: int in range(3):
-		var a := Vector3(-0.167,0,0)
-		var b := Vector3(0.156,0.05,0)
-		face(a,b,Vector3(0,-0.058,0),a,CROW,float(i))
+		var id := float(i)
+		shaft(Vector3(0.0,-0.037,0),0.051,0.04,0.081,CROW,id,6)
+		rod(Vector3(-0.058,0.002,0),Vector3(0.08,0.016,0),0.037,CROW,id)
+		face(Vector3(-0.201,0.029,0),Vector3(-0.016,0.026,0),Vector3(-0.018,-0.026,0),Vector3(-0.177,-0.044,0),CROW,id)
+		face(Vector3(0.057,0.05,0),Vector3(0.151,0.015,0),Vector3(0.071,-0.004,0),Vector3(0.057,0.05,0),CROW,id)
 		for s: float in [-1,1]:
-			var wrist := Vector3(s*0.176,0.143,0.01)
-			var tip := Vector3(s*0.379,0.19,0.015)
-			face(Vector3(-0.069,0,0),wrist,tip,Vector3(0.067,0.004,0),CROW,float(i))
-			face(wrist,tip,tip+Vector3(0.084*s,-0.053,0),wrist,CROW,float(i))
+			var wrist := Vector3(s*0.168,0.142,0.016)
+			var heel := Vector3(s*0.16,0.022,0.016)
+			face(Vector3(-0.065,0.018,0),wrist,heel,Vector3(0.061,-0.025,0),CROW,id)
+			for j in 5:
+				var tip := Vector3(s*(0.365+0.036*sin(0.89*j)),0.152-0.034*j,0.01)
+				face(heel.lerp(wrist,1.0-0.2*j),tip,tip-Vector3(s*0.026,0.019,0),
+					heel.lerp(wrist,0.8-0.2*j),CROW,id)
+
 
 const NIGHT_SHADER := """
 shader_type spatial;
@@ -317,32 +346,45 @@ void vertex(){
 	float t=hours;
 	visible_part=1.0;
 	if(mat>4.5&&mat<7.5){
-		float walk=mod(t+3.85,30.0)/14.6;
-		float dir=south?1.0:-1.0;
+		bool runner=seed>7.0;
+		if(runner) seed-=10.0;
+		float walk=runner?mod(t+6.8,13.0)/7.1:mod(t+3.85,30.0)/14.6;
+		float dir=runner?-1.0:(south?1.0:-1.0);
 		float x=10.69+dir*(walk-0.50)*5.46;
-		float pace=t*8.11;
+		float pace=walk*6.283185*(runner?19.0:25.0);
+		float bounce=0.008*(1.0-cos(2.0*pace));
 		if(mat>5.5&&mat<6.5){
-			float step_length=1.0-smoothstep(0.034,0.204,VERTEX.y);
-			VERTEX.x+=step_length*0.072*seed*sin(pace);
-			VERTEX.y+=step_length*0.044*max(0.0,seed*cos(pace));
+			float step_length=1.0-smoothstep(0.059,0.204,VERTEX.y);
+			float stride=(runner?0.094:0.071)*seed*sin(pace);
+			VERTEX.x+=step_length*stride+0.024*sin(step_length*3.14159);
+			VERTEX.y+=step_length*0.056*max(0.0,seed*cos(pace))+(1.0-step_length)*bounce;
 		}else{
-			VERTEX.y+=0.014*sin(2.0*pace);
+			VERTEX.y+=bounce;
 		}
 		if(mat>6.5){
-			float flame=smoothstep(0.59,0.784,VERTEX.y);
+			float flame=smoothstep(0.59,0.784,VERTEX.y+(runner?0.18:0.0));
 			VERTEX.x+=flame*(0.037*sin(t*11.8+seed)-0.063);
 			VERTEX.y+=flame*0.033*sin(t*8.6+seed*2.4);
 		}
 		if(mat<5.5&&VERTEX.x< -0.116) VERTEX.x-=0.036*sin(t*4.7+VERTEX.y*7.9);
+		if(runner){
+			VERTEX.x+=0.19*max(VERTEX.y-0.19,0.0);
+			VERTEX*=0.86;
+			VERTEX.z+=0.25;
+		}
 		VERTEX.x=x+dir*VERTEX.x;
 		VERTEX.y+=-0.67+0.16*(VERTEX.x-9.0);
 		VERTEX.z-=16.90;
-		if(walk>1.0||night>3.5) visible_part=0.0;
+		if(walk>1.0||(runner?night<2.5:night>3.5)) visible_part=0.0;
 	}else if(mat>7.5&&mat<8.5){
 		float age=mod(t+0.06,31.0)-seed*0.39;
-		float wing=sin(age*11.8+seed*0.85);
+		float stroke=age*(10.7+0.64*seed)+seed*1.77;
+		float coast=smoothstep(0.39,0.91,cos(2.9*age+seed));
+		float wing=mix(sin(stroke-2.0*abs(VERTEX.x)),0.27,coast);
 		float lift=smoothstep(0.08,0.38,abs(VERTEX.x));
-		VERTEX.y+=lift*(0.23*wing-0.129);
+		VERTEX.y+=lift*(0.229*wing-0.124);
+		VERTEX.x*=1.0-0.27*wing*wing*lift;
+		VERTEX.z+=0.11*lift*cos(stroke)*(1.0-coast);
 		VERTEX+=vec3(-13.51+age*1.65,3.23-0.23*seed+0.18*sin(age*1.93+seed),-15.40+seed*0.44);
 		if(age<0.0||age>4.5) visible_part=0.0;
 	}else if(mat>9.5&&mat<11.5){
@@ -433,6 +475,12 @@ void fragment(){
 			vec2 torch_delta=vec2((p.x-watch_x)*2.93,(p.y+0.67-0.16*(p.x-9.0))*4.21);
 			col+=vec3(0.47,0.159,0.019)*glow*exp(-dot(torch_delta,torch_delta));
 		}
+		float flight=mod(t+6.8,13.0)/7.1;
+		if(night>2.5 && mat>3.5 && flight<1.0){
+			float lane_x=10.69-(flight-0.5)*5.46-0.18;
+			vec2 pool_uv=vec2(p.x-lane_x,p.y+0.67-0.16*(p.x-9.0))*vec2(3.7,4.6);
+			col+=vec3(0.69,0.215,0.027)*glow*exp(-dot(pool_uv,pool_uv));
+		}
 		if(mat>1.5&&mat<2.5) {
 			float seam=smoothstep(0.83,0.97,fract(p.y*6.17));
 			float tile=fract(p.x*9.31+0.5*mod(floor(p.y*6.17),2.0));
@@ -478,6 +526,15 @@ void fragment(){
 			float slit=(1.0-smoothstep(0.63,1.0,pane.y))*arch;
 			slit*=0.72+0.28*smoothstep(0.04,0.19,pane.x);
 			slit*=0.69+0.31*smoothstep(0.03,0.24,abs(UV.y-0.42)*3.0);
+			// One figure passes behind selected shutters. Anchor the body
+			// in window UVs so the silhouette follows the camera parallax.
+			float cross_time=fract(0.079*t+seed*27.11);
+			float offset_x=UV.x-mix(-0.63,1.63,smoothstep(0.34,0.58,cross_time));
+			float skull=length(vec2(offset_x,1.34*(UV.y-0.46)));
+			float figure=max(1.0-smoothstep(0.095,0.18,skull),
+				(1.0-smoothstep(0.13,0.27,abs(offset_x)))*smoothstep(0.51,0.67,UV.y));
+			burn*=1.0-0.84*figure*step(0.46,seed);
+			burn*=1.0-0.66*red*(1.0-step(0.79,seed));
 			col+=vec3(1.21,0.558,0.124)*burn*glow*seed*slit;
 			col+=vec3(0.32,0.092,0.014)*burn*glow*exp(-dot(pane,pane)*1.8);
 			col+=vec3(0.086,0.034,0.005)*burn*exp(-dot(pane,pane));
@@ -497,6 +554,12 @@ void fragment(){
 		col+=vec3(0.21,0.07,0.009)*cinder*ground*mist;
 	}else if(mat<6.5){
 		col=vec3(0.014,0.012,0.021)*(1.0+0.59*abs(n.z))+vec3(0.23,0.068,0.021)*smoothstep(0.16,0.40,p.y-0.16*(p.x-9.0)+0.67)*abs(n.x);
+		float badge=mod(seed,10.0);
+		if(mat<5.5){
+			col+=vec3(0.17,0.029,0.013)*step(7.0,seed);
+			if(badge>1.87) col+=vec3(0.106,0.133,0.183)*(0.29+0.71*max(0.0,n.y));
+			if(badge>2.5) col+=vec3(0.47,0.19,0.038);
+		}
 	}else if(mat<7.5){
 		float height=p.y+0.67-0.16*(p.x-9.0);
 		col=mix(vec3(1.0,0.88,0.37),vec3(1.0,0.228,0.024),smoothstep(0.584,0.78,height));

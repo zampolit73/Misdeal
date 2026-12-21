@@ -137,6 +137,20 @@ func _study_castle(stage: Node) -> void:
 			_fail("banner response depends on frame rate")
 			return
 	print("LIVE_WIND_PASS 30 60 120")
+	if stage.watch.chimneys.size()!=12:
+		_fail("missing flues")
+		return
+	# Exercise the three lighting states at an identical time and camera.
+	# Do not unlock memories in the player's profile.
+	for memories: int in [0,12,24]:
+		var restored := memories/24.0
+		stage.hall.light(saved_night,0,Vector3.ZERO,Color(1,1,1,restored),true)
+		if not is_equal_approx(float(tiles.get_shader_parameter("restored")),restored):
+			_fail("missing chapel light")
+			return
+		await _frame("chapel_%02d" % memories)
+	stage._update_castle()
+	print("LIVE_GLASS_PASS 0 12 24, flues=12")
 	var thresholds := [0,0,0,1,1,1,2,2,2,3,3,3,4]
 	for resolved: int in range(13):
 		if STAGE.Vigil.phase_for(resolved,resolved==12) != thresholds[resolved]:
@@ -158,6 +172,26 @@ func _study_castle(stage: Node) -> void:
 	stage.hall.banner_pressure(saved_night,STAGE.Vigil.phase_for(count,RunState.is_boss_due()),true)
 	stage.clock = saved_clock
 	stage._process(0.0)
+	if sample_size==48:
+		# Sample long waits at their native speed. Only skip the dead time
+		# between gestures. No input events or gameplay timers are driven.
+		var old_focus: int = stage.inspected
+		stage.inspected = -1
+		var actor = stage.body_study
+		actor.say("")
+		for take: int in range(3):
+			var start: float = [5.19,8.93,12.71][take]
+			actor.act(0.0,true,false)
+			actor.act(start,false,false)
+			for tick: int in range(64 if take==2 else 40):
+				stage._process(1.0/24.0)
+				await _frame("idle_%d_%02d" % [take,tick])
+		stage.inspected = old_focus
+		actor.act(0.5,true,false)
+		stage.night_clock = saved_night
+		stage.clock = saved_clock
+		stage._process(0.0)
+		print("LIVE_IDLE_PASS 144 frames")
 	if RunState.current_offer_ids!=before or RunState.cards_resolved!=count:
 		_fail("castle study changed the deal")
 		return

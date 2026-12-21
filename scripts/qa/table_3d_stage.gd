@@ -167,9 +167,9 @@ func _build_room() -> void:
 		env.ambient_light_color = Color("f4e8db")
 		env.ambient_light_energy = 0.34
 		return
-	hall.build()
-	add_child(hall)
 	watch.build()
+	hall.build(watch.chimneys)
+	add_child(hall)
 	add_child(watch)
 	var banner := _standard_texture()
 	if banner != null:
@@ -304,6 +304,7 @@ uniform vec3 tip0;
 uniform vec3 tip1;
 uniform vec3 tip2;
 uniform vec3 tip3;
+uniform float flame = 1.0;
 uniform vec4 roots01;
 uniform vec4 roots23;
 varying vec3 world;
@@ -318,7 +319,7 @@ float cast_digit(vec2 base,vec3 tip){
 	float lift=cast_offset.z;
 	vec2 rel=world.xz-base-cast_offset.xy*(0.46+lift*0.38);
 	float u=clamp(dot(rel,axis)/max(dot(axis,axis),0.00001),0.0,1.0);
-	float width=mix(0.119,0.069,u)+0.15*lift;
+	float width=mix(0.119,0.069,u)+0.15*lift+0.042*(1.0-tip.z);
 	float gap=length(rel-u*axis);
 	return (1.0-smoothstep(width*0.27,width*1.48,gap))*mix(0.52,0.13,lift/0.61)*(0.64+0.36*tip.z);
 }
@@ -335,7 +336,7 @@ void fragment(){
 		max(cast_digit(roots23.xy,tip2),cast_digit(roots23.zw,tip3)));
 	penumbra=max(penumbra,digit_shade);
 	float density=shadow+(1.0-shadow)*fingers*0.91;
-	ALPHA=density+(1.0-density)*penumbra;
+	ALPHA=density+(1.0-density)*penumbra*flame;
 }
 """
 	var shadow := ShaderMaterial.new()
@@ -358,6 +359,7 @@ func _update_contact() -> void:
 		var palm_x := center.x + (-0.102 if i == 0 else 0.102)
 		var amount := 1.0-smoothstep(1.17,1.39,center.y)
 		for material: ShaderMaterial in book_surfaces[i]:
+			material.set_shader_parameter("flame",1.0 if roadside else 0.76+0.24*body_study.hearth.x)
 			material.set_shader_parameter("palm",Vector3(palm_x,center.z,amount))
 			var lift := clampf(center.y-1.10,0.0,0.61)
 			var lantern := Vector2(signf(center.x)*5.72,-5.82)

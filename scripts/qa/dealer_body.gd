@@ -807,9 +807,11 @@ void fragment(){
 }
 """
 	var metal := ShaderMaterial.new()
+	signet_light = metal
 	metal.shader = Shader.new()
 	metal.shader.code = """
 shader_type spatial;
+uniform vec3 hearth;
 void fragment(){
 	// Narrow highlights from the candle banks separated by dark tarnish.
 	vec3 r=normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL));
@@ -821,6 +823,8 @@ void fragment(){
 	ROUGHNESS=0.32;
 	EMISSION=vec3(0.93,0.69,0.34)*(hit*(0.51+0.49*COLOR.g)+0.33*band*COLOR.a)
 		+vec3(0.56,0.51,0.40)*rim*(0.55+0.45*COLOR.b);
+	EMISSION+=hearth.x*vec3(0.59,0.33,0.09)*hit*hit*COLOR.g;
+	EMISSION+=hearth.y*mix(vec3(0.16,0.22,0.34),vec3(0.50,0.13,0.047),hearth.z)*rim*rim;
 }
 """
 	# The tiny interlocked links have a broader response than the signets.
@@ -1855,6 +1859,7 @@ void fragment(){
 
 # Transient acting controls. All times follow the live table's unpaused clock.
 var voice := Vector2.ZERO
+var signet_light: ShaderMaterial
 var hearth := Vector3.ZERO
 var mood := 0.0
 var suspicion := 0.0
@@ -1992,6 +1997,8 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	var cue := Vector2(1.0-skew,skew)
 	var appraisal := (cue*(question+0.36*study)+Vector2(cue.y,cue.x)*0.38*settle)*(1.0-blink)
 	appraisal += cue*suspicion*0.94
+	if signet_light!=null:
+		signet_light.set_shader_parameter("hearth",hearth)
 	for layer in face_layers:
 		layer.set_shader_parameter("hearth",hearth)
 		layer.set_shader_parameter("phoneme",voice)

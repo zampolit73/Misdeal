@@ -21,7 +21,7 @@ var _wind_clock := -1.0
 var _wind_force := 0.23
 var _wind_rate := 0.0
 
-func build() -> void:
+func build(chimneys := PackedVector3Array()) -> void:
 	name = "Scriptorium"
 	begin()
 	frame = ROOM
@@ -45,7 +45,7 @@ func build() -> void:
 	# The west side uses mirrored X in the room shader.
 	var wick := furniture.wick_position()
 	finish.set_shader_parameter("west_wick",Vector3(-wick.x,wick.y,wick.z))
-	_air_light()
+	_air_light(chimneys)
 	# Linear visibility, baked from the static geometry at the player seat.
 	var contacts := "res://assets/qa/table_3d/stone_contacts.png"
 	if ResourceLoader.exists(contacts):
@@ -957,7 +957,9 @@ void fragment(){
 			float pool_glass=pool(vec3(2.03*pane.x,1.73*(pane.y-0.42),0.0));
 			vec3 prism=pow(max(glass,vec3(0.0)),vec3(1.53))*vec3(1.48,0.79,1.04);
 			float lattice=0.45+0.55*smoothstep(0.01,0.19,abs(sin(9.0*pane.x+vein*0.3)));
-			stone_color+=prism*pool_glass*(0.81+restored*0.32+hovered.z*0.40)*scuff*lattice;
+			float splits=0.5+0.5*sin(19.0*pane.x+7.0*pane.y+chip);
+			vec3 caustic=mix(vec3(0.022,0.073,0.16),vec3(0.24,0.047,0.014),splits);
+			stone_color+=(prism+caustic*0.24)*pool_glass*(0.94+restored*0.59+hovered.z*0.40)*scuff*lattice;
 			// A worn brass fillet set into the stone follows the table.
 			float radial=radius-6.11;
 			float cycle=atan(p.z,q.x+0.001)*42.0;
@@ -1132,6 +1134,27 @@ void fragment(){
 			bevel=1.0;
 			rim=0.0;
 		}
+		// Water collects in beds and under the gallery return. Keep the
+		// paving and the existing baked contact map independent.
+		if(mat<0.5 || mat>1.5){
+			float pit=smoothstep(0.61,0.83,chip+0.14*mineral);
+			float spall=(0.38+0.62*rim)*pit;
+			float damp=(1.0-smoothstep(0.18,1.31,p.y+0.32*chip))*mineral;
+			float soot=pool((source-vec3(0.0,0.63,-0.33))*vec3(5.1,1.21,3.1));
+			float ledge=clamp(0.48+0.52*normal.y,0.0,1.0);
+			stone_color*=vec3(1.0)-vec3(0.35,0.24,0.18)*damp;
+			stone_color*=1.0-0.41*soot-0.26*spall-0.18*(1.0-clamp(bevel,0.0,1.0));
+			stone_color+=vec3(0.046,0.042,0.036)*ledge*spall*(0.28+0.72*upper);
+			// The hanging wool casts a broad, moving shadow behind its hem.
+			float curtain_x=abs(q.x-4.012+0.038*wind_force+0.012*sin(t*2.4+p.y*6.0));
+			float lower_hem=1.84+0.42*curtain_x+0.057*wind_force;
+			float shadow_band=(1.0-smoothstep(0.39,0.68,curtain_x))*smoothstep(lower_hem-0.16,lower_hem+0.11,p.y);
+			stone_color*=1.0-0.48*wall*shadow_band*(1.0-smoothstep(3.62,3.87,p.y));
+			if(p.x>6.0){
+				float spill=pool(vec3((abs(along)-1.17)*3.6,(p.y-2.58)*0.91,depth_in*1.7));
+				stone_color+=mix(vec3(0.028,0.061,0.109),vec3(0.161,0.034,0.012),mineral)*spill*(0.51+restored);
+			}
+		}
 		col=value*stone_color*age*(0.35+0.65*bevel);
 		col+=vec3(0.066,0.057,0.052)*rim*(0.26+0.56*upper)*age;
 	}else if(mat<7.5){
@@ -1219,6 +1242,9 @@ void fragment(){
 			float bracket_shade=1.0-smoothstep(0.03,0.20,UV.y+0.035*nap);
 			cloth*=1.0-0.39*bracket_shade;
 			cloth+=vec3(0.149,0.047,0.013)*flicker*fade*(0.29+facing_lamp*sill);
+			float thin=(0.38+0.62*bleach)*(0.26+0.74*fleck)*(1.0-panel_mask);
+			cloth=mix(cloth,vec3(0.128,0.059,0.047),thin*0.24);
+			cloth+=vec3(0.18,0.024,0.008)*thin*fade*facing_sky*fold_shade;
 			cloth*=0.86+0.14*fold_shade;
 			col=cloth*(0.61+0.39*smoothstep(0.006,0.102,UV.y))*(1.0-0.28*fade);
 			if(abs(value)>2.5) col*=0.72;
@@ -1267,16 +1293,43 @@ void fragment(){
 		}
 		if(abs(value-2.0)<0.25) col*=0.57+0.43*smoothstep(0.0,0.04,min(UV.x,1.0-UV.x));
 	}else if(mat<11.5){
-		float u=UV.x-0.5;
+		// Lead cames follow the two figures and the castle on the original
+		// memory pane. Cast a narrow lip across both sides of the joint.
 		vec2 uv=UV;
-		col=texture(history,uv).rgb;
-		float edge=1.0-smoothstep(0.374,0.5,abs(u));
-		float seam=1.0-smoothstep(0.003,0.006,abs(fract(uv.y*3.25+0.14)-0.5));
-		col=col*vec3(1.062,0.966,0.995)*(0.79+0.26*restored+0.29*hovered.z);
-		col*=0.65+0.35*edge;
-		col*=1.0-0.29*seam;
-		col+=vec3(0.13,0.051,0.009)*smoothstep(0.47,0.86,col.r);
-		col+=amber*taper*0.22*flicker;
+		vec2 tile=uv*vec2(7.0,9.0);
+		float piece=hash(floor(tile+0.15*sin(tile.yx)));
+		vec2 bubble=vec2(grain(tile*1.7),grain(2.3*tile+3.7))-0.5;
+		vec2 bend=(bubble*0.0039+vec2(piece-0.5,0.0)*0.0026);
+		float px=clamp(max(fwidth(uv.x),fwidth(uv.y)),0.001,0.023);
+		vec3 pigment=texture(history,uv+bend,-0.52).rgb;
+		vec3 near_mix=texture(history,uv+bend,1.07).rgb;
+		pigment=max(vec3(0.0),pigment+0.67*(pigment-near_mix));
+		float u=uv.x-0.50;
+		float castle=abs(length(vec2(u,(uv.y-0.20)*1.21))-0.208);
+		float crest=abs(uv.y-(0.623+0.97*abs(u)-0.61*u*u));
+		float arch_left=abs(length((uv-vec2(0.095,0.531))*vec2(1.0,1.16))-0.264);
+		float arch_right=abs(length((uv-vec2(0.903,0.524))*vec2(1.0,1.15))-0.268);
+		float joint=min(min(arch_left,arch_right),min(castle,crest));
+		float edge=abs(abs(u)-0.463);
+		float saddle=abs(abs(uv.y-0.52)-0.222);
+		float metal=min(joint,min(edge,saddle*0.74));
+		float came=1.0-smoothstep(0.002,0.005+0.42*px,metal);
+		float bead=1.0-smoothstep(0.001,0.002+0.38*px,abs(metal-0.006));
+		float weakness=abs(uv.x-0.784-0.31*(uv.y-0.27)-0.006*sin(173.0*uv.y)-0.012*sin(63.0*uv.y));
+		float crack=(1.0-smoothstep(0.0006,0.0016+px*0.32,weakness))*(1.0-smoothstep(0.018,0.14,abs(uv.y-0.31)));
+		// The 24 existing memories progressively backlight separate pieces.
+		float awake=smoothstep(0.68*piece+0.12*uv.y,0.20+0.68*piece+0.12*uv.y,restored);
+		float lit=0.60+0.66*awake+0.21*hovered.z;
+		float luma=dot(pigment,vec3(0.26,0.63,0.11));
+		vec3 transmitted=max(vec3(0.0),mix(vec3(luma),pigment,1.34));
+		vec3 reflected=mix(vec3(0.029,0.058,0.112),vec3(0.157,0.030,0.009),crisis);
+		float pane_light=pool(vec3(5.8*u,4.45*(uv.y-0.173),0.0));
+		col=transmitted*lit*(0.79+0.43*piece)+reflected*(0.24+0.45*piece);
+		col+=vec3(0.24,0.076,0.018)*pane_light*(0.64+0.36*flicker);
+		col*=1.0-0.26*crack;
+		col=mix(col,vec3(0.018,0.012,0.019),0.92*came);
+		col+=vec3(0.132,0.087,0.051)*bead*(0.23+0.68*piece)*flicker;
+		col+=amber*taper*0.15*flicker;
 	}else{
 		col=vec3(0.04,0.021,0.012);
 	}
@@ -1312,13 +1365,22 @@ void fragment(){
 
 # One depth-tested layer for light scattered in the dust. Anchor each pool
 # to its actual wick so the near column can occlude it as the camera moves.
-func _air_light() -> void:
+func _air_light(chimneys: PackedVector3Array) -> void:
 	_air.name = "WindowLight"
 	_air.begin()
+	for flue in chimneys:
+		var width := Vector3.RIGHT*0.49
+		var drift := Vector3(0.48,1.55,0)
+		_air.face(flue-width,flue+width,flue+width+drift,flue-width+drift,4,flue.x)
 	for origin: Vector3 in wicks+lamps:
 		var lantern := origin in lamps
 		var toward := (Vector3(0,3.99,7.85)-origin).normalized()
 		var at := origin+toward*0.057
+		if not lantern:
+			var root := at+Vector3.UP*0.105
+			var ribbon := Vector3.RIGHT*0.137
+			var rise := Vector3.UP*0.78
+			_air.face(root-ribbon,root+ribbon,root+ribbon+rise,root-ribbon+rise,3,origin.x)
 		var spread := 0.614 if lantern else (0.482 if origin.x<0.0 else 0.646)
 		var span := Vector3.UP.cross(toward).normalized()*spread
 		var height := toward.cross(span)*1.19
@@ -1354,7 +1416,10 @@ uniform float hours;
 uniform float night;
 varying vec3 p;
 void vertex(){
-	if(UV2.x>1.5){
+	if(UV2.x>2.5){
+		float rise=1.0-UV.y;
+		VERTEX.x+=rise*0.079*sin(hours*1.44+UV2.y);
+	}else if(UV2.x>1.5){
 		float seed=UV2.y;
 		float t=hours*(0.32+0.11*night)+seed;
 		VERTEX.x+=0.121*sin(t)+0.061*cos(1.83*t+seed);
@@ -1366,7 +1431,18 @@ void vertex(){
 void fragment(){
 	float side=sign(p.x);
 	float flicker=0.95+0.091*sin(hours*5.83+side)+0.067*cos(hours*9.37+side*2.63)+0.042*sin(hours*14.2);
-	if(UV2.x<0.5){
+	if(UV2.x>2.5){
+		float h=1.0-UV.y;
+		float wave=hours*1.37-8.2*h+UV2.y*3.2;
+		float curl=0.07*sin(wave)+h*0.14*cos(1.84*wave-0.6*hours);
+		float strand=(UV.x-0.5-curl)/(0.041+0.23*h);
+		float whorl=exp(-strand*strand)*(0.61+0.39*sin(wave+3.0*h));
+		ALBEDO=vec3(0.52,0.39,0.32);
+		if(UV2.x>3.5){
+			ALBEDO=mix(vec3(0.16,0.22,0.33),vec3(0.52,0.15,0.071),smoothstep(1.5,4.0,night));
+		}
+		ALPHA=(UV2.x>3.5?0.43:0.18)*whorl*smoothstep(0.0,0.17,h)*(1.0-smoothstep(0.21,0.98,h));
+	}else if(UV2.x<0.5){
 		bool west_flame=side<0.0&&UV2.y>1.2;
 		vec2 d=2.0*(UV-0.5);
 		d.x+=0.018*sin(hours*6.5+p.x*5.91);
@@ -1408,14 +1484,14 @@ void fragment(){
 			float floor_fade=smoothstep(0.0,0.49,p.y);
 			ALBEDO=tint;
 			float west=1.0-step(0.0,side);
-			float haze=0.061+0.029*west*key;
+			float haze=0.068+0.032*west*key;
 			ALPHA=haze*density*tail*floor_fade*(1.0+0.36*mist)*(1.0-0.29*red);
 		}else{
 			vec2 delta=UV*2.0-1.0;
 			float disc=1.0-smoothstep(0.02,0.99,dot(delta,delta));
 			float pulse=0.48+0.45*sin(UV2.y*2.7+wind*1.71);
 			ALBEDO=mix(tint,vec3(1.0,0.86,0.63),0.56);
-			ALPHA=min(0.56,0.87*density*disc*pulse)*smoothstep(0.02,0.44,p.y);
+			ALPHA=min(0.63,1.18*density*disc*pulse)*smoothstep(0.02,0.44,p.y);
 		}
 	}
 }
