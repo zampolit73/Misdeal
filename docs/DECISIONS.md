@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Table 3D · Act II · 2026-12-21** The owner requested a shared 3D wizard and table for Southern Road. Keep one dealer rig, costume and table across acts, with location-specific scenery and light. Each act retains its own controller and rules. Display preference stays outside checkpoints. The first pass keeps the animated roadside painting behind the 3D foreground. [Implementation and evidence](qa/TABLE_3D_PROTOTYPE.md).
+
 **Crypt Guard · 2026-12-21** Owner selected [V4](qa/arena_scale_pass/production.md) without the sarcophagus. Keep the D416 standard and use a static painting only for crypt_guard.
 
 **Table 3D · Standards · 2026-12-21** The owner requires the same design as the main game. Both hall standards and the watch flag use the original crimson emblem from the [D416 table master](../assets/pixel/table/d416_clean_center/table_clean.webp). Preserve the symbol through changes to the cloth, wear or lighting. Do not redraw it or introduce extra motifs. [Source and checks](qa/TABLE_3D_PROTOTYPE.md).
