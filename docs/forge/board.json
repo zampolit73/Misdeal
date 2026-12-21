@@ -502,11 +502,11 @@
     },
     {
       "id": "WATCH-129",
-      "status": "review",
+      "status": "accepted",
       "stream": "table",
       "role": "technical-artist",
       "goal": "Акт I. Развести восточный фонарь и караул, связать свет и шаг с кладкой моста.",
-      "next": "Техническая приёмка fc9a879d. Сопоставлены игровые проходы и детали с V1.28. Художественная оценка по Misdeal_Watch_129.html.",
+      "next": "Завершено",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -518,12 +518,6 @@
       ],
       "source": "docs/qa/TABLE_3D_PROTOTYPE.md",
       "source_revision": "59252dfec3e3dbb936fe9b9197d68ddc53b170c8",
-      "owner": "east129-67e",
-      "paths": [
-        "scripts/qa/table_3d_vigil.gd",
-        "scripts/qa/table_3d_stage.gd",
-        "scripts/qa/table_3d_scriptorium.gd"
-      ],
       "revision": "fc9a879d65bf850429046ddf06a49a6ad70647e5",
       "stage": "engine_integrated",
       "checks": {
@@ -562,7 +556,8 @@
           "by": "east129-67e",
           "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50858415066/job/156973480273 Seat camera unchanged, three shot sequences and five phases, matching campaign return checks"
         }
-      }
+      },
+      "accepted_by": "east129-67e"
     }
   ]
 }
