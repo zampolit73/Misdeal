@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.88 · 2026-12-21** [Castle windows](docs/qa/TABLE_3D_PROTOTYPE.md) on [78c0524](https://github.com/zampolit73/Misdeal/commit/78c0524fe84a8b01b499829ad2fe4f47cf569400). The west gatehouse now has a lantern gallery and a watch pennant. An amber and ruby rose overlooks the east bridge. Moonlight and lanterns pick out the carved stone below both windows. The dealer retains the V0.87 silhouette.
+
 **Act I · 2026-12-21** Death Wager now takes place in its own betting hall. The open steps replace the foreground railing in this encounter. Ossuary Gate keeps its original art and effects.
 
 **Table 3D V0.87 · 2026-12-21** [Dealer](docs/qa/TABLE_3D_PROTOTYPE.md) on [80fc4ac](https://github.com/zampolit73/Misdeal/commit/80fc4acd0c2b2f529f7a7b4643ec77bbb15bb0ef). Restored the V0.85 pointed hood, narrow dark binding and higher shoulder wrap. Kept the V0.86 lower braid, carved seat and arched surrounds.
