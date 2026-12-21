@@ -34,6 +34,11 @@ func test_all_arena_profiles_and_original_pixels_survive_toggle() -> void:
 	assert_eq(node.living_profile_id, "ossuary_gate")
 	assert_not_null(node.material)
 	var ossuary: Texture2D = node.texture
+	var gate_v2 := Image.new()
+	assert_eq(gate_v2.load_webp_from_buffer(FileAccess.get_file_as_bytes(BACKDROP.GATE_PLATE_PATH)), OK)
+	assert_eq(gate_v2.get_size(), Vector2i(1280, 720))
+	assert_eq(ossuary.get_image().get_data(), gate_v2.get_data())
+	assert_same(node.get_node("OssuaryForegroundParapet").texture, ossuary)
 	var gate_mask := PROFILE.mask_for("ossuary_gate")
 	node.set_arena_id("ossuary", "death_wager")
 	assert_eq(node.living_profile_id, "")

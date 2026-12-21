@@ -54,9 +54,11 @@ const FUNERAL_PROCESSION_ENCOUNTER := "funeral_procession"
 const FUNERAL_PROCESSION_PLATE_PATH := "res://assets/pixel/battle/arenas/qa_art_correction_85/funeral_procession_b.webp"
 const COURT_QA_LEGACY_PATH := "res://assets/pixel/battle/arenas/court_of_the_mute_d265_rich_qa.webp.b64"
 const BACKDROP_SIZE := Vector2i(1280, 720)
+const GATE_ENCOUNTER := "ossuary_gate"
+const GATE_PLATE_PATH := "res://assets/pixel/battle/arenas/ossuary_gate_v2.webp"
 const WAGER_ENCOUNTER := "death_wager"
 const WAGER_PLATE_PATH := "res://assets/pixel/battle/arenas/death_wager_v1.webp"
-const OSSUARY_PARAPET_ENCOUNTERS := ["ossuary_gate", WAGER_ENCOUNTER]
+const OSSUARY_PARAPET_ENCOUNTERS := [GATE_ENCOUNTER, WAGER_ENCOUNTER]
 # Exact pixel-space upper silhouette of the near parapet in the shared painting.
 const OSSUARY_PARAPET := [
 	Vector2(0, 462), Vector2(21, 455), Vector2(21, 444), Vector2(34, 430), Vector2(51, 446), Vector2(56, 466), Vector2(73, 477), Vector2(121, 487),
@@ -128,6 +130,8 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 		encounter_plate_path = GRAVE_BELL_PLATE_PATH
 	elif arena_id == ARENA_GRAVEYARD and encounter_id == FUNERAL_PROCESSION_ENCOUNTER:
 		encounter_plate_path = FUNERAL_PROCESSION_PLATE_PATH
+	elif arena_id == ARENA_OSSUARY and encounter_id == GATE_ENCOUNTER:
+		encounter_plate_path = GATE_PLATE_PATH
 	elif arena_id == ARENA_OSSUARY and encounter_id == WAGER_ENCOUNTER:
 		encounter_plate_path = WAGER_PLATE_PATH
 	var has_encounter_plate := false
@@ -136,12 +140,12 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 		has_encounter_plate = texture != null
 	if not has_encounter_plate:
 		texture = _get_runtime_texture(arena_id)
-	# Only Ambush V2 keeps the original composition above the new floor.
-	var use_original_mask := not has_encounter_plate or encounter_plate_path == AMBUSH_PLATE_PATH
+	# Both V2 floors retain the original lighting anchors.
+	var use_original_mask := not has_encounter_plate or encounter_plate_path in [AMBUSH_PLATE_PATH, GATE_PLATE_PATH]
 	living_profile_id = LIVING_PROFILE.for_encounter(arena_id, encounter_id) if use_original_mask else ""
 	_configure_living_arena()
-	# Only the original painting has a parapet, including on fallback.
-	_configure_ossuary_parapet("" if has_encounter_plate else encounter_id)
+	# Gate V2 retains the original foreground silhouette. Wager only needs it on fallback.
+	_configure_ossuary_parapet(encounter_id if use_original_mask else "")
 
 
 func _configure_ossuary_parapet(encounter_id: String) -> void:

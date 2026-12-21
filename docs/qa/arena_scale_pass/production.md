@@ -45,3 +45,9 @@ Campaign bone_patrol retains its data, three skeletons and crypt audio. The old 
 The owner chose the original cemetery with the V1 wet floor. Source: arena_redraw_v2/graveyard.webp (SHA256 80ff09210e99fd50698394c8cba33c83ea814bc356008a5f66154ddf01ac9e39). V1 donor exec-5bfaa650-d312-4bcd-a846-feea099a1295 and transition pass exec-b521c630-8dc1-485c-abd7-2cd874462751 used only inside the paved area. The approved Misdeal_Graveyard_V2_Arena.png (SHA256 bc333719696e2a07e4e1d62beec101e38b9246855189a10c96cb3e8bdcee1b4e) was encoded to lossless WebP. All 1280×720 RGB pixels match. Rows 0–314 match the original.
 
 Use graveyard_ambush only. Preserve the graveyard shader, start reaction and FX toggle. In Godot 4.8 isolated backdrop checks, switching to and from Bone Shepherd, Grave Bell and Funeral Procession restored their own static textures and the default graveyard retained its original pixels. No encounter data changes.
+
+## Ossuary Gate V2 · 2026-12-21
+
+The owner chose a light remaster of the original arena_redraw_v2/ossuary.webp composition (exec-a1cfe382-d74f-4a74-84d9-dc836adbc608) using wet paving from the V1 project candidate (exec-402d5931-6228-4bb3-8b1c-15c25232462b) and the original near parapet. Approved Misdeal_Ossuary_V2_Arena.png SHA256 b8b69894f3a03b99fc16e90947c1e7746ea54556c8896b3a1a02d87c91d3d5d1. Lossless WebP registered in THIRD_PARTY_ASSETS.json.
+
+Check both ossuary_gate formations with Ranger, Knight, Mage and Jack. Seed 713, 1280×720 at 60 Hz, planning and ticks 96, 142, 175, 202, 240. The gate profile animates the plate and foreground together. Switch to death_wager and back to verify that its static hall hides the parapet and V2 restores it. The default ossuary stays available for legacy QA.

@@ -1,3 +1,5 @@
+<!-- ossuary-gate-v2: Misdeal remaster with wet paving and original parapet, docs/qa/arena_scale_pass/production.md -->
+
 <!-- graveyard-ambush-v2: original Misdeal cemetery with generated paving, docs/qa/arena_scale_pass/production.md -->
 
 <!-- bone-patrol-gallery-v3: generated Misdeal gallery, woodland ravine and D416 cloth, docs/qa/arena_scale_pass/production.md -->

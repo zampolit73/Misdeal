@@ -3858,6 +3858,22 @@
       }
     },
     {
+      "id": "ossuary-gate-v2",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "exec-a1cfe382-d74f-4a74-84d9-dc836adbc608",
+      "obtained_on": "2026-12-21",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Owner selected the project-derived arena for internal game use. Existing release review applies.",
+      "evidence": "docs/qa/arena_scale_pass/production.md",
+      "files": {
+        "assets/pixel/battle/arenas/ossuary_gate_v2.webp": "c372cc9f2ae3b11b07e214428174b2ba6246ad75fd38ca4d220c414b9c1b35aa"
+      }
+    },
+    {
       "id": "graveyard-ambush-v2",
       "status": "verified",
       "origin": "generated",
