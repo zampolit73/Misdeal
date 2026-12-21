@@ -306,6 +306,40 @@
         }
       },
       "accepted_by": "forge30"
+    },
+    {
+      "id": "HALL-114",
+      "status": "in_progress",
+      "stream": "table",
+      "role": "technical-artist",
+      "goal": "Первый акт, волшебник и зал V1.06–1.14. Сохранить стол, камеру, силуэт V0.85, D416, интерфейс D и логику игры.",
+      "next": "V1.06–1.10 лицо, волосы, кисти, реакции и ткань. Затем V1.11–1.14 витраж, кладка, город, шкаф и свет. Сверить с 7bb01b76.",
+      "priority": 2,
+      "needs": [],
+      "gates": [
+        "visual",
+        "motion",
+        "native",
+        "layout",
+        "targeted",
+        "self"
+      ],
+      "source": "docs/qa/TABLE_3D_PROTOTYPE.md",
+      "source_revision": "7bb01b764890326903530ac537ad08aa5484fe34",
+      "owner": "hall-114-67e447",
+      "paths": [
+        "scripts/qa/dealer_body.gd",
+        "scripts/qa/dealer_fabric.gd",
+        "scripts/qa/table_3d_stage.gd",
+        "scripts/qa/table_3d_hall.gd",
+        "scripts/qa/table_3d_vigil.gd",
+        "scripts/qa/table_3d_session.gd",
+        "scripts/qa/table_3d_cabinet.gd",
+        "scripts/qa/table_3d_scriptorium.gd",
+        "scripts/qa/table_3d_prototype.gd",
+        "scripts/qa/table_3d_masonry.gd",
+        "scripts/qa/table_3d_rooftops.gd"
+      ]
     }
   ]
 }
