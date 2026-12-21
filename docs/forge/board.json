@@ -695,7 +695,7 @@
       "stream": "table",
       "role": "character",
       "goal": "Волшебник W01–W15. Геометрия, взгляд, речь, одежда, руки, свет и реакции за столом обоих актов без изменения правил.",
-      "next": "visual/table/wizard-w15-a764 · W10–11 · 4.8 parse clean. Compare hand, nail rims, metal and hand contact at both scales. Next W12–14.",
+      "next": "visual/table/wizard-w15-a764 · Rework of 203af0c68. Excess chin geometry removed, 18642 vertices / 16952 faces, weights, 13 cues and speech pass Godot 4.8. Next paired 4.7.2 and W08.",
       "priority": 2,
       "needs": [],
       "gates": [

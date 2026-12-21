@@ -157,16 +157,6 @@ func _hood_cut(p: Vector3) -> Vector3:
 	var gather := (0.014*crest-0.012*valley)*smoothstep(0.16,0.40,absf(p.x))
 	gather *= smoothstep(1.88,2.12,p.y)*smoothstep(0.16,0.51,p.z)*(1.0-smoothstep(0.72,0.98,p.z))
 	q += Vector3(signf(p.x),0.36,0.64)*gather
-	# A seam pulls the bias-cut side panel from the temple into the collar.
-	# Work in the same field on facing, binding and shell, away from the lip.
-	var tension := smoothstep(0.17,0.43,absf(p.x))*smoothstep(1.74,1.98,p.y)
-	tension *= (1.0-smoothstep(2.36,2.57,p.y))*smoothstep(0.04,0.27,p.z)*(1.0-binding)
-	var dart := p.y+0.43*p.z+0.085*p.x-2.351
-	var tuck := 0.031*exp(-pow(dart*13.0,2.0))-0.019*exp(-pow((dart-0.102)*18.0,2.0))
-	q += tension*tuck*Vector3(signf(p.x),-0.24,0.51)
-	# Soften the pointed ridgeline without narrowing the face aperture.
-	q.y -= 0.014*spine*crown*exp(-pow(p.x*9.0,2.0))
-	q.z += 0.011*crown*sin(p.x*12.0+2.0*p.z)*spine
 	return q
 
 func _collar_cut(p: Vector3) -> Vector3:
@@ -211,11 +201,7 @@ func _garment_cut(p: Vector3, mantle: bool) -> Vector3:
 	var run := absf(p.x)+0.42*p.y+0.024*signf(p.x)
 	var ridge := 0.058*exp(-pow((run-1.32)*12.0,2.0))-0.029*exp(-pow((run-1.44)*19.0,2.0))
 	pleat += hem*(0.046+ridge)
-	# Rake two folds back into the fastening, then let the hanging layer relax.
-	var strain := absf(p.x)+0.26*p.y-1.156+0.041*p.x
-	var slack := exp(-pow((p.y-0.91)*3.7,2.0))
-	pleat += hem*slack*(0.039*exp(-pow(13.0*strain,2.0))-0.026*exp(-pow(19.0*(strain+0.076),2.0)))
-	var spread := 0.043*hem-0.046*drop-0.091*fall-0.04*roll
+	var spread := 0.072*hem-0.046*drop-0.091*fall-0.04*roll
 	return p+Vector3(signf(p.x)*spread,-0.166*drop-0.174*fall-0.093*roll*bias-0.061*hem,0.034*drop-0.057*fall+pleat)
 
 # A continuous field across seam duplicates keeps the woven cuff attached.
@@ -671,24 +657,6 @@ shader_type spatial;
 render_mode diffuse_burley;
 uniform vec4 complexion : source_color;
 uniform vec3 sunrise;
-// HandRest tracks the fitted palm even while IK pins the wrist.
-// Stay off the nail seats and the three signet bands at t=0.246.
-void vertex(){
-	float step_x=0.091+0.025*clamp((UV.y-0.438)*3.54,0.0,1.0);
-	float shaft=(UV.x-0.394)/step_x;
-	float index_f=clamp(floor(shaft)+2.0,0.0,3.0);
-	float span_f=index_f<0.5 ? 0.419 : (index_f<1.5 ? 0.454 : (index_f<2.5 ? 0.409 : 0.328));
-	float t=(UV.y-0.438)/span_f;
-	float dorsal=smoothstep(0.22,0.84,NORMAL.y)*smoothstep(0.17,0.23,UV.x);
-	float fan_line=pow(max(0.0,sin(3.141593*fract(shaft))),4.0);
-	float extensor=smoothstep(0.12,0.27,UV.y)*(1.0-smoothstep(0.38,0.477,UV.y));
-	float bone=exp(-pow(abs(t-0.028)*11.0,2.0))+0.62*exp(-pow(abs(t-0.458)*17.0,2.0));
-	VERTEX+=NORMAL*dorsal*fan_line*(0.006*extensor+0.007*bone);
-	// Flatten the dependent pad progressively. Only the underside of the
-	// distal segment participates. The table-facing surface can only rise.
-	float contact_pad=(1.0-smoothstep(0.304,0.339,VERTEX.y))*smoothstep(0.69,0.96,t);
-	VERTEX.y+=0.004*contact_pad*(1.0-smoothstep(-0.85,-0.26,NORMAL.y));
-}
 float freckle(vec2 cell) {
 	vec3 p=fract(cell.xyx*vec3(0.1031,0.0934,0.0973));
 	p+=dot(p,p.yzx+33.33);
@@ -775,11 +743,6 @@ void fragment() {
 	float vascular=clamp(0.62*joint+0.51*pad+0.46*crown+0.23*thumb_joint,0.0,1.0);
 	flesh*=vec3(1.0+0.069*vascular,1.0-0.072*vascular,1.0-0.093*vascular);
 	flesh+=joint*vec3(0.043,0.016,0.012);
-	float branching=abs(UV.x-0.375-0.19*(y-0.22)-0.012*sin(y*34.0));
-	float branch=exp(-pow(branching/(0.007+0.46*fwidth(UV.x)),2.0))*fan*detail;
-	flesh*=vec3(1.0)-branch*vec3(0.21,0.029,0.044);
-	flesh+=contact*vec3(0.037,0.022,0.014)*tendon_core*(0.71+0.29*detail);
-	flesh*=1.0-0.1*detail*fine_bend;
 	ALBEDO = flesh*contact*(1.0-0.46*edge);
 	EMISSION = (vec3(0.137,0.075,0.038)*candle*(0.46+edge)
 		+vec3(0.13,0.17,0.24)*window*(0.22+edge)
@@ -825,10 +788,6 @@ void fragment(){
 	ALBEDO*=vec3(0.84,0.89,0.94)+0.087*nail_edge;
 	ALBEDO+=vec3(0.087,0.063,0.042)*crescent*nail_edge;
 	ALBEDO*=1.0-0.23*(1.0-nail_edge)*(1.0-tip);
-	float cuticle=exp(-pow(abs(y+0.16*x*x-0.165)*24.0,2.0))*bed;
-	ALBEDO=mix(ALBEDO,vec3(0.43,0.221,0.155),0.62*cuticle);
-	ALBEDO*=1.0-0.18*tip*(0.56+0.44*sin(x*13.2));
-	NORMAL=normalize(NORMAL+vec3(-0.055*x,0.047*cuticle,0.0));
 	SPECULAR=0.10+0.23*nail_edge;
 	ROUGHNESS=0.55-0.11*bed+ridge*0.018;
 }
@@ -848,13 +807,6 @@ void fragment(){
 	ALBEDO=vec3(0.285,0.016,0.033)*(0.65+0.65*heart);
 	EMISSION=vec3(0.067,0.001,0.008)+vec3(0.40,0.018,0.029)*heart+vec3(0.16,0.018,0.022)*rim
 		+vec3(0.97,0.74,0.49)*fire+vec3(0.28,0.33,0.42)*cold;
-	// Two paths through the dark red stone. Long paths die out first in green.
-	vec3 ray_in=refract(-VIEW,NORMAL,0.563);
-	float path_l=1.0/max(0.24,abs(dot(ray_in,NORMAL)));
-	vec3 transmittance=exp(-vec3(0.81,3.6,3.2)*path_l);
-	float facet=pow(max(0.0,dot(ray_in,normalize(vec3(-0.28,-0.36,-0.8)))),8.0);
-	ALBEDO*=0.51+0.68*facet;
-	EMISSION=EMISSION*(0.68+0.25*rim)+transmittance*facet*(0.68+0.54*fire);
 	SPECULAR=0.31;
 	ROUGHNESS=0.24;
 	METALLIC=0.09;
@@ -877,22 +829,10 @@ void fragment(){
 	ALBEDO=mix(ALBEDO,vec3(0.069,0.065,0.032),oxide*0.73);
 	METALLIC=0.74-0.36*oxide;
 	ROUGHNESS=0.28+0.25*oxide;
-	// Incised lozenges within the central torus. Integrate the fine
-	// scratches when the bevel becomes subpixel in the gameplay view.
-	vec2 gold_uv=UV*vec2(24.0,3.0);
-	float resolve=1.0-smoothstep(0.18,0.68,length(fwidth(gold_uv)));
-	vec2 tile=abs(fract(gold_uv)-0.5);
-	float engraving=(1.0-smoothstep(0.021,0.094,abs(tile.x+tile.y-0.39)))*resolve;
-	float scratch=pow(max(0.0,sin(31.0*gold_uv.x+3.0*sin(gold_uv.y*12.0))),8.0)*resolve;
-	ALBEDO*=1.0-0.62*engraving;
-	ROUGHNESS+=0.18*engraving+0.086*scratch;
-	NORMAL=normalize(NORMAL+vec3(-dFdx(engraving),dFdy(engraving),0.0)*0.13);
 	EMISSION=vec3(0.93,0.69,0.34)*(hit*(0.51+0.49*COLOR.g)+0.33*band*COLOR.a)
 		+vec3(0.56,0.51,0.40)*rim*(0.55+0.45*COLOR.b);
 	EMISSION+=hearth.x*vec3(0.59,0.33,0.09)*hit*hit*COLOR.g;
 	EMISSION+=hearth.y*mix(vec3(0.16,0.22,0.34),vec3(0.50,0.13,0.047),hearth.z)*rim*rim;
-	EMISSION=EMISSION*(1.0-0.61*engraving)+vec3(0.24,0.13,0.041)*scratch*band;
-	EMISSION+=vec3(0.105,0.048,0.012)*(1.0-oxide)*(0.27+0.73*band);
 }
 """
 	# The tiny interlocked links have a broader response than the signets.
@@ -968,9 +908,7 @@ void vertex(){ rest=VERTEX; }
 void fragment(){
 	float edge=smoothstep(0.36,0.86,rest.z);
 	float grazing=1.0-abs(dot(NORMAL,VIEW));
-	float bias_weave=sin(123.0*rest.y+41.0*rest.x+2.1*sin(rest.x*13.0));
-	float roll=0.63+0.37*grazing+0.047*bias_weave*(1.0-smoothstep(0.004,0.015,fwidth(rest.y)));
-	ROUGHNESS=0.68-0.15*grazing;
+	float roll=0.72+0.28*grazing;
 	vec3 silk=mix(vec3(0.100,0.024,0.019),vec3(0.045,0.019,0.047),smoothstep(-0.3,0.3,rest.x));
 	ALBEDO=vec3(0.003,0.0015,0.003)+silk*edge*roll;
 }
@@ -1236,6 +1174,12 @@ func _feather_roots(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) 
 			var offset := rng.randf_range(-0.014,0.014)
 			var root := rng.randf_range(-0.038,0.003)
 			var length := rng.randf_range(0.14,0.31)
+			# Keep the authored 9 x 9 root strips per guide. Let three
+			# cross the next lock at mid-length without new vertices.
+			var flowing := strand%3==1
+			if flowing:
+				length = 0.57+0.18*cos(guide*3.7+strand)
+				root = 0.025+0.021*sin(guide*2.6+strand)
 			var tone := rng.randf_range(0.02,0.75)
 			var width := rng.randf_range(0.0007,0.0018)
 			var depth := rng.randf_range(0.008,0.025)
@@ -1248,6 +1192,9 @@ func _feather_roots(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) 
 				var y := lerpf(start,end,t)
 				var z := 0.849-0.167*u*u+0.057*t+0.018*cos(7*t+guide)+0.020*sin(PI*t*1.3+u*5)
 				z += depth-0.048*pow(maxf(0,1-t*7),2)
+				if flowing:
+					x += 0.031*sin(guide*2.1)*sin(PI*f)+0.006*sin(8.0*f+strand)
+					z += 0.014*sin(PI*f)
 				var radius := width*(0.12+0.88*smoothstep(0,0.31,f))*(1.0-0.97*f*f)
 				for edge: int in [-1,1]:
 					var point := Vector3(x+edge*radius,y,z)
@@ -1257,31 +1204,6 @@ func _feather_roots(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) 
 						brush.add_index(first-2+index)
 				first += 2
 
-	# Keep families of thinner, crossing hairs on the actual guide curves.
-	# Reuse the transparent surface and beard bone instead of a draw per lock.
-	var curl_rng := RandomNumberGenerator.new()
-	curl_rng.seed = 580328
-	for guide: int in range(-21,22):
-		var twist := curl_rng.randf_range(-0.036,0.036)
-		var start_t := curl_rng.randf_range(0.04,0.25)
-		for strand: int in range(6):
-			var spread := curl_rng.randf_range(-0.014,0.014)
-			var reach := curl_rng.randf_range(0.53,0.93)
-			var tone := curl_rng.randf_range(0.09,0.89)
-			var width := curl_rng.randf_range(0.00065,0.00158)
-			for k: int in range(13):
-				var f := k/12.0
-				var t := lerpf(start_t,reach,f)*15.0
-				var p := _lock_station(guide,floori(t)).lerp(_lock_station(guide,ceili(t)),fmod(t,1.0))
-				p.x += spread+twist*sin(PI*f)+0.005*sin(9.0*f+guide+spread*60.0)
-				p.z += (0.009+0.019*sin(PI*f))*(1.0-0.36*f)+0.003*cos(guide+strand)
-				var half_width := width*(1.0-0.96*f*f)
-				for edge: int in [-1,1]:
-					_add_hair_vertex(brush,p+Vector3.RIGHT*half_width*edge,Vector3(guide/45.0,-0.19,1.0),beard,tone,f)
-				if k>0:
-					for index: int in [0,2,1,1,2,3]:
-						brush.add_index(first-2+index)
-				first += 2
 	_feather_ends(brush,rng,first)
 
 # Start inside the lower guide rings. Each tuft shares a bend, with one
@@ -1398,8 +1320,6 @@ func _wrap_point(u: float, v: float) -> Vector3:
 	# through the middle fold while leaving the lip under the jaw fitted.
 	var sling := exp(-pow((u+0.19-0.17*v)*2.05,2.0))
 	y -= sling*smoothstep(0.04,0.84,v)*0.112
-	y -= 0.042*exp(-pow((u-0.59)*4.9,2.0))*sin(PI*v)
-	y += 0.016*sin(6.0*u-1.3*v)*sin(PI*v)*fall
 	y -= 0.071*exp(-pow((u+0.30)*3.5,2.0))*(1.0-v)
 	var x := u*(0.70+0.13*v)+0.048*(1.0-a*a)*v
 	var t := v+0.124*sin(4.3*u+1.97*v)*sin(PI*v)
@@ -2182,11 +2102,6 @@ func _finger_turn(index: int, beat: float) -> Quaternion:
 	var angle := 0.018*absf(finger-1.0)+0.014*(1.0+sin(1.7*idle_age+index))
 	angle += (0.22*tap+0.11*polish*(1.0 if finger==2 else 0.41))*(1.0-beat)
 	var spread := side*(finger-1.4)*0.021
-	# Unequal release of the fingers as pressure leaves the palm.
-	var release := smoothstep(0.04,0.37,absf(mood))*(1.0-beat)
-	var curl := 0.5+0.5*sin(2.6*_reaction_age+0.74*finger+side)
-	angle += release*curl*(0.014+0.008*finger)
-	spread += side*release*(curl-0.5)*0.024
 	if finger==1 or finger==2:
 		spread += side*(1.0 if finger==1 else -1.0)*0.045*ring
 	return Quaternion(Vector3.UP,spread)*Quaternion(Vector3.RIGHT,-angle)
@@ -2249,8 +2164,8 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	mouth_pose.y += 0.30*scrutiny*(1.0-voice.x)
 	appraisal += Vector2(_residue.x,_residue.y)*(1.0-blink)
 	expression.z = clampf(expression.z+_residue.z,0.0,1.0)
-	mouth_pose.y += maxf(0.0,_residue.w)*(1.0-voice.x)
-	mouth_pose.z = clampf(mouth_pose.z+maxf(0.0,-_residue.w)*(1.0-voice.x),0.0,1.0)
+	mouth_pose.y += maxf(0.0,_residue.w-0.002)*(1.0-voice.x)
+	mouth_pose.z = clampf(mouth_pose.z+maxf(0.0,-_residue.w-0.002)*(1.0-voice.x),0.0,1.0)
 	if signet_light!=null:
 		signet_light.set_shader_parameter("hearth",hearth)
 	for layer in face_layers:
