@@ -309,11 +309,11 @@
     },
     {
       "id": "HALL-114",
-      "status": "review",
+      "status": "accepted",
       "stream": "table",
       "role": "technical-artist",
       "goal": "Первый акт, волшебник и зал V1.06–1.14. Сохранить стол, камеру, силуэт V0.85, D416, интерфейс D и логику игры.",
-      "next": "Проверки V1.14 завершены. Закрыть техническую карточку. Оценка владельца отдельно. Следующий игровой сценарий — возврат к столу после награды за бой первого акта.",
+      "next": "Завершено",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -326,20 +326,6 @@
       ],
       "source": "docs/qa/TABLE_3D_PROTOTYPE.md",
       "source_revision": "7bb01b764890326903530ac537ad08aa5484fe34",
-      "owner": "hall-114-67e447",
-      "paths": [
-        "scripts/qa/dealer_body.gd",
-        "scripts/qa/dealer_fabric.gd",
-        "scripts/qa/table_3d_stage.gd",
-        "scripts/qa/table_3d_hall.gd",
-        "scripts/qa/table_3d_vigil.gd",
-        "scripts/qa/table_3d_session.gd",
-        "scripts/qa/table_3d_cabinet.gd",
-        "scripts/qa/table_3d_scriptorium.gd",
-        "scripts/qa/table_3d_prototype.gd",
-        "scripts/qa/table_3d_masonry.gd",
-        "scripts/qa/table_3d_rooftops.gd"
-      ],
       "revision": "5b5d597499e2379e29eff4d21415fac317d2b73a",
       "stage": "engine_integrated",
       "checks": {
@@ -385,7 +371,8 @@
           "by": "hall-114-67e447",
           "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50821657403/job/156845496182 Drape 24/30/60/120, contact, portrait and glass review"
         }
-      }
+      },
+      "accepted_by": "hall-114-67e447"
     }
   ]
 }
