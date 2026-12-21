@@ -261,6 +261,40 @@ void fragment(){
 	EMISSION+=seam_mask*dash*vec3(0.52,0.319,0.162)*(0.47+0.68*lamp+0.25*moon)*(0.82+0.23*nap);
 	float sewn=(crest_thread+0.32*dart)*hood*(1.0-border)*min(1.0,0.095/band_width);
 	EMISSION+=sewn*vec3(0.20,0.049,0.035)*(0.26+0.64*lamp+0.33*moon)*tuft*hollow;
+
+	// Both cape leaves have a continuous warp and the same 0..1 weft.
+	// Embroider the last quarter of each leaf above the actual rolled edge.
+	// Resolve the split lozenges where possible, retain the braid at distance.
+	if(shoulder>0.5 && border<0.5){
+		float crosswise=UV.y;
+		float fy=clamp(fwidth(crosswise),0.002,0.24);
+		float ribbon=1.0-smoothstep(0.107,0.121+0.42*fy,abs(crosswise-0.161));
+		float along_warp=UV.x*1.82;
+		float across=(crosswise-0.161)/0.102;
+		float step_width=max(0.01,fwidth(along_warp));
+		float diamonds=abs(fract(along_warp)-0.5)*2.0;
+		float motif=diamonds+0.81*abs(across);
+		float aa=clamp(step_width+fy*3.4,0.05,0.46);
+		float line=1.0-smoothstep(0.042,0.074+aa,abs(motif-0.73));
+		float eye=1.0-smoothstep(0.12,0.19+aa*0.5,motif);
+		float barbs=1.0-smoothstep(0.05,0.088+aa,abs(motif-1.26));
+		float fillet=1.0-smoothstep(0.007,0.015+0.54*fy,abs(abs(crosswise-0.161)-0.103));
+		fillet*=min(1.0,0.026/fy);
+		float resolved=1.0-smoothstep(0.12,0.43,step_width+fy*1.32);
+		float knot=mix(0.135,0.77*line+0.32*barbs+0.92*eye,resolved);
+		float metal_yarn=clamp(fillet+0.80*knot*ribbon,0.0,1.0);
+		float bounce=(0.36+0.48*lamp+0.34*window_wrap+0.24*shine+0.18*sky_shine);
+		float relief_light=clamp(hollow*(0.60+0.51*tuft)*(0.75+0.37*damask_lift),0.24,1.1);
+		vec3 madder=vec3(0.255,0.038,0.048)*(0.58+0.60*damask_lift);
+		vec3 bullion=vec3(0.71,0.426,0.183)*(0.85+0.29*nap-0.22*rubbed);
+		ALBEDO=mix(ALBEDO*vec3(0.88,0.83,0.95),madder*0.46,0.78*ribbon);
+		ALBEDO+=0.29*bullion*metal_yarn;
+		EMISSION*=vec3(0.84,0.77,0.91)*(1.0-0.57*ribbon);
+		EMISSION+=(madder*ribbon+bullion*metal_yarn)*bounce*relief_light;
+		EMISSION+=vec3(0.068,0.032,0.026)*damask_lift*relief_light*(1.0-ribbon);
+		ROUGHNESS=mix(ROUGHNESS,0.47,metal_yarn);
+	}
+
 }
 """
 	var weave := Image.new()

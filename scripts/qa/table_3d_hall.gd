@@ -119,13 +119,88 @@ void fragment(){
 	_mesh(self,st.commit(),Vector3.ZERO,weave)
 	_beam(self,Vector3(side*4.21,5.25,-3.45),Vector3(side*6.05,5.25,-3.45),0.09,bronze)
 
+const SeatMesh := preload("res://scripts/qa/table_3d_stonework.gd")
+
+# The centre rail dips behind the neck. The pair of carved wings frame
+# the moving hood without changing camera limits or adding a light.
 func _build_throne() -> void:
-	# Dark oak high back. Keep the silhouette free of bright finials.
-	_box(self,Vector3(2.60,3.5,0.35),Vector3(0,2.35,-3.87),wood)
-	_sphere(self,Vector3(0,3.18,-3.63),Vector3(2.13,2.1,0.30),leather)
+	var seat := SeatMesh.new()
+	seat.name = "DealersStall"
+	seat.begin()
+	seat.block(Vector3(0,2.15,-3.91),Vector3(3.42,3.12,0.32),0)
+	seat.block(Vector3(0,2.49,-3.70),Vector3(2.02,2.38,0.15),1)
 	for side: float in [-1.0,1.0]:
-		_cylinder(self,0.105,0.15,3.49,Vector3(side*1.27,2.33,-3.73),wood,12)
-		_cylinder(self,0.148,0.15,0.054,Vector3(side*1.27,4.04,-3.73),bronze,12)
+		_seat_wing(seat,side)
+	seat.brush.index()
+	seat.seal(STALL_FINISH)
+	add_child(seat)
+
+func _seat_wing(seat: SeatMesh, side: float) -> void:
+	# Raised tracery, recessed panel and ogee crest. Use real profile
+	# depth so the inset remains legible from either inspection angle.
+	var post := Vector3(side*1.70,0,-3.78)
+	seat.shaft(post+Vector3.UP*0.60,0.126,0.115,3.57,0,0.93,10)
+	for row: Vector4 in [Vector4(4.12,0.12,0.16,0.055),Vector4(4.175,0.16,0.16,0.046),
+			Vector4(4.221,0.155,0.079,0.09),Vector4(4.311,0.079,0.128,0.11),
+			Vector4(4.421,0.128,0.045,0.106),Vector4(4.527,0.045,0.006,0.049)]:
+		seat.shaft(post+Vector3.UP*row.x,row.y,row.z,row.w,0,1.14,8)
+	for y: float in [3.08,3.14,4.11,4.202,4.305]:
+		var radius := 0.163 if y==4.202 else (0.095 if y>4.25 else 0.128)
+		seat.shaft(post+Vector3.UP*y,radius,radius,0.025,2,0.85)
+	for x: float in [1.023,1.118,1.555]:
+		seat.block(Vector3(side*x,3.20,-3.698),Vector3(0.052,1.26 if x<1.20 else 1.66,0.088),0,1.52)
+	var last := Vector3(side*0.76,3.74,-3.75)
+	for k in range(1,21):
+		var t := float(k)/20.0
+		var end := Vector3(side*(0.76+0.94*t),3.74+0.39*t*t*(3.0-2.0*t)+0.044*sin(TAU*t),-3.75)
+		seat.face(Vector3(last.x,3.71,last.z),Vector3(end.x,3.71,end.z),end,last,0)
+		seat.rod(last,end,0.068,0,1.42)
+		var lip := Vector3(0,-0.026,0.064)
+		seat.rod(last+lip,end+lip,0.012,2,0.89)
+		last = end
+	var base := Vector3(side*1.335,3.60,-3.728)
+	seat.block(base-Vector3.UP*0.23,Vector3(0.408,0.83,0.048),3)
+	for s: float in [-1.0,1.0]:
+		var a := base+Vector3(s*0.186,-0.65,0.044)
+		for k in range(13):
+			var t := k/12.0
+			var b := base+Vector3(s*0.186*(1.0-t*t),0.316*t,0.044)
+			seat.rod(a,b,0.029,0,1.64)
+			seat.rod(a+Vector3.BACK*0.029,b+Vector3.BACK*0.029,0.008,2,0.78)
+			a = b
+		var tip := base+Vector3(0,0.209,0.043)
+		var flank := base+Vector3(s*0.112,-0.016,0.043)
+		seat.rod(tip,flank,0.016,2,0.83)
+		seat.rod(flank,base+Vector3(0,-0.274,0.043),0.016,2,0.80)
+	seat.hoop(base+Vector3(0,-0.016,0.044),0.068,0.013,2,1.05)
+	for k in range(9):
+		seat.shaft(Vector3(side*0.963,3.56-k*0.127,-3.621),0.023,0.021,0.035,2,0.66,6)
+
+# UV2 selects oak, pressed leather, aged bronze or the blind lancet.
+# Match the warm cabinet and the colder chapel, preserving a dark centre.
+const STALL_FINISH := """
+shader_type spatial;
+render_mode cull_disabled, unshaded;
+varying vec3 oak_p;
+void vertex(){oak_p=VERTEX;}
+void fragment(){
+	vec3 n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
+	if(n.z<0.0){n=-n;}
+	float x=abs(oak_p.x);
+	float a=oak_p.x*46.0+3.1*sin(oak_p.y*2.3+oak_p.x*8.0)+24.0*oak_p.z;
+	float timber=0.85+0.10*sin(a)+0.05*cos(2.4*a);
+	vec3 dye=vec3(0.225,0.125,0.082)*timber;
+	if(UV2.x>0.5){dye=vec3(0.221,0.057,0.054)*(0.91+0.09*sin(43.0*oak_p.y));}
+	if(UV2.x>1.5){dye=vec3(0.59,0.375,0.162)*(0.86+0.14*cos(a));}
+	if(UV2.x>2.5){dye=vec3(0.104,0.055,0.049);}
+	float bevel=0.42+0.40*max(0.0,n.y)+0.32*n.z;
+	float warm=max(0.0,dot(n,normalize(vec3(-0.89,0.36,0.32))));
+	float cool=max(0.0,dot(n,normalize(vec3(0.78,0.54,0.33))));
+	vec3 lit=dye*bevel+vec3(0.205,0.09,0.030)*pow(warm,4.0)+vec3(0.102,0.155,0.235)*pow(cool,4.0);
+	lit*=UV2.y*(0.44+0.56*smoothstep(0.78,1.68,x))*(0.56+0.44*smoothstep(3.02,4.28,oak_p.y));
+	ALBEDO=OUTPUT_IS_SRGB ? lit : pow(lit,vec3(2.2));
+}
+"""
 
 func _candle(pos: Vector3, height: float, with_light: bool) -> void:
 	super._candle(pos,height,with_light)

@@ -193,7 +193,15 @@ func _garment_cut(p: Vector3, mantle: bool) -> Vector3:
 	roll *= smoothstep(0.14,0.66,p.z)
 	var bias := 0.80+0.20*signf(p.x)
 	pleat += roll*(0.035-0.066*smoothstep(0.62,0.95,absf(p.x)))
-	return p+Vector3(-signf(p.x)*(0.046*drop+0.091*fall+0.04*roll),-0.166*drop-0.174*fall-0.093*roll*bias,0.034*drop-0.057*fall+pleat)
+	# Draw the two layers into the pin and fan them over the sleeve.
+	# Work below the collar samples so the shoulder contact stays intact.
+	var hem := smoothstep(0.61,1.08,absf(p.x))*(1.0-smoothstep(1.31,1.57,p.y))
+	hem *= smoothstep(0.17,0.57,p.z)*smoothstep(0.30,0.96,p.y)
+	var run := absf(p.x)+0.42*p.y+0.024*signf(p.x)
+	var ridge := 0.058*exp(-pow((run-1.32)*12.0,2.0))-0.029*exp(-pow((run-1.44)*19.0,2.0))
+	pleat += hem*(0.046+ridge)
+	var spread := 0.072*hem-0.046*drop-0.091*fall-0.04*roll
+	return p+Vector3(signf(p.x)*spread,-0.166*drop-0.174*fall-0.093*roll*bias-0.061*hem,0.034*drop-0.057*fall+pleat)
 
 # A continuous field across seam duplicates keeps the woven cuff attached.
 func _sleeve_cut(p: Vector3) -> Vector3:
@@ -1213,11 +1221,14 @@ func _wrap_point(u: float, v: float) -> Vector3:
 	var arc := sqrt(u*u+0.065)-0.255
 	var fall := 1.0-smoothstep(0.49,1.0,a)
 	var bias := 0.139*u+0.036*sin(5.2*u+0.41)
-	var y := 1.125+0.70*arc+bias-v*(0.49+0.18*fall+0.07*u)
+	# The near fold slumps under the beard. The other end pulls up towards
+	# the right clasp. Preserve the rolled edge on the same continuous mesh.
+	var y := 1.105+0.73*arc+bias-v*(0.49+0.18*fall+0.07*u)
+	y -= 0.071*exp(-pow((u+0.30)*3.5,2.0))*(1.0-v)
 	var x := u*(0.70+0.13*v)+0.048*(1.0-a*a)*v
 	var t := v+0.124*sin(4.3*u+1.97*v)*sin(PI*v)
-	var folds := 0.048*exp(-pow((t-0.17)/0.094,2.0))
-	folds += 0.077*exp(-pow((t-0.49)/0.113,2.0))
+	var folds := 0.064*exp(-pow((t-0.17)/0.094,2.0))
+	folds += 0.091*exp(-pow((t-0.49)/0.113,2.0))
 	folds += 0.040*exp(-pow((t-0.84)/0.121,2.0))
 	var z := 0.933-0.040*v-0.68*smoothstep(0.64,0.98,a)
 	z -= 0.238*(1.0-smoothstep(0.06,0.34,a))*(1.0-smoothstep(0.28,0.57,v))
@@ -1238,8 +1249,13 @@ func _fit_wrap() -> void:
 			var du := _wrap_point(u+0.001,v)-_wrap_point(u-0.001,v)
 			var dv := _wrap_point(u,v+0.001)-_wrap_point(u,v-0.001)
 			var pull := 0.15*smoothstep(0.08,0.43,absf(u))*(1.0-v)
-			brush.set_bones(PackedInt32Array([chest,hood_guides[1 if u<0 else 2],0,0]))
-			brush.set_weights(PackedFloat32Array([1.0-pull,pull,0,0]))
+			# Transfer the tucked ends to the adjacent mantle panel. The
+			# central throat stays pinned even when the two hems reverse.
+			var panel := 0 if u<0 else drape.PANEL
+			var follow := 0.58*smoothstep(0.36,0.90,absf(u))
+			var upper := panel+2*drape.WIDTH+1
+			brush.set_bones(PackedInt32Array([chest,hood_guides[1 if u<0 else 2],drape.joints[upper],drape.joints[upper+drape.WIDTH]]))
+			brush.set_weights(PackedFloat32Array([1.0-pull-follow,pull,follow*(1.0-v),follow*v]))
 			brush.set_uv(Vector2(0.5+0.5*u,v))
 			brush.set_normal(dv.cross(du).normalized())
 			brush.add_vertex(p)
