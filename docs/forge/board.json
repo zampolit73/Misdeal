@@ -443,11 +443,11 @@
     },
     {
       "id": "WATCH-128",
-      "status": "in_progress",
+      "status": "review",
       "stream": "table",
       "role": "technical-artist",
       "goal": "Акт I. Силуэты и шаг дозорного и гонца, огонь, жители в окнах. Не менять D416, камеру и правила.",
-      "next": "V1.28. Сверить проход дозорного, гонца и западный фонарь с V1.27 Actions 50844212098. Проверить три серии watch и пять фаз castle.",
+      "next": "Техническая приёмка d4e776a5. Обе камеры, F5, три прохода и 614/614 прошли. Для художественной оценки открыть Misdeal_Watch_128.html.",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -463,7 +463,46 @@
       "paths": [
         "scripts/qa/table_3d_vigil.gd",
         "scripts/qa/table_3d_session.gd"
-      ]
+      ],
+      "revision": "d4e776a58d608fcdd2bb69d7411857b85b6f654e",
+      "stage": "engine_integrated",
+      "checks": {
+        "visual": {
+          "result": "PASS",
+          "revision": "d4e776a58d608fcdd2bb69d7411857b85b6f654e",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "watch128-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50853640260/job/156956849387 Matched east bridge, lancets and moon with 50844212098, inspected all three watch shots"
+        },
+        "motion": {
+          "result": "PASS",
+          "revision": "d4e776a58d608fcdd2bb69d7411857b85b6f654e",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "watch128-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50853640260/job/156956849351 Five phases at 24 Hz, paired bridge and window captures against V1.27"
+        },
+        "native": {
+          "result": "PASS",
+          "revision": "d4e776a58d608fcdd2bb69d7411857b85b6f654e",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "watch128-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50853640260/job/156956848801 F5 table and road views with resume"
+        },
+        "targeted": {
+          "result": "PASS",
+          "revision": "d4e776a58d608fcdd2bb69d7411857b85b6f654e",
+          "environment": "Godot 4.7.2 GUT",
+          "by": "watch128-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50853640195/job/156957393586 GUT 614/614"
+        },
+        "self": {
+          "result": "PASS",
+          "revision": "d4e776a58d608fcdd2bb69d7411857b85b6f654e",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "watch128-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50853640260/job/156956849387 Restored preview phase and game clock after 72 detail samples, unchanged campaign and capture checks"
+        }
+      }
     }
   ]
 }

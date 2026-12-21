@@ -1,5 +1,14 @@
 # Table 3D — playable QA run and hall study
 
+## Act I V1.28 · WATCH-128 · 2026-12-21
+
+Resume on main at [d4e776a5](https://github.com/zampolit73/Misdeal/commit/d4e776a58d608fcdd2bb69d7411857b85b6f654e) or later. The [V1.27 baseline](https://github.com/zampolit73/Misdeal/actions/runs/50844212098) is unchanged through 038b433e. For a scoped rollback revert the vigil and session hunks from d4e776a5 together. Keep subsequent board history.
+
+- On the east bridge compare the blue opening and red boss phases. A sallet, shield and free cloak distinguish the torch guard from the hooded courier. The 5.46-unit crossing takes 14.6 s or 7.1 s. Respectively 13 and 11 full strides use stance fractions 0.57 and 0.43. The support foot cancels horizontal travel on the incline. A numerical check of the ideal stance equation at 24/30/60/120 Hz found less than 2e-15 scene units of horizontal change per supported sample. This is a formula check only.
+- The western lamp crosses the lancets on a 22 s cycle. Distant shutters and room silhouettes have separate offsets. Look for wingtip lag and banking by the moon. All changes stay in the existing courtyard surface. The detail viewport runs only during the 1280 inspection.
+- [1280×720](https://github.com/zampolit73/Misdeal/actions/runs/50853640260/job/156956849387) includes watch_0, watch_1 and watch_2 in inspection, each 24 WebP frames sampled at 12 Hz. Start at 2.45 s (guard), 8.78 s (courier), 0.34 s (west), phases 0, 4, 0. [960×540](https://github.com/zampolit73/Misdeal/actions/runs/50853640260/job/156956849351) contains 5 × 48 castle frames at 24 Hz. For paired comparisons match equal phase and frame numbers across both runs. The detail shots only exist in V1.28.
+- [F5](https://github.com/zampolit73/Misdeal/actions/runs/50853640260/job/156956848801) covers both table views and resume. [GUT](https://github.com/zampolit73/Misdeal/actions/runs/50853640195/job/156957393586) passed 614/614. Review Misdeal_Watch_128.html and Misdeal_Watch_128.mp4 at half speed. Check legibility at the normal seat before increasing scale. Target GPU frame time and owner art approval remain open.
+
 ## Act I V1.15–1.27 · HALL-127 · 2026-12-21
 
 Resume from [b6d8bd3b](https://github.com/zampolit73/Misdeal/commit/b6d8bd3b6e4304a83826335ab7f9be032f83deef) or a descendant. Compare against [V1.14 renders](https://github.com/zampolit73/Misdeal/actions/runs/50821657403) from 5b5d5974. The V1.14 handoff at 0f38bb7e has the same dealer and hall. Retain the independent Firing Square change at e8566f76. The fixed branch is main. The old qa/table-3d-prototype branch is historical.
