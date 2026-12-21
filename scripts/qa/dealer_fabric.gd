@@ -61,7 +61,7 @@ void vertex(){
 	if(sleeve>0.5 && border<0.5){
 		vec2 panel=vec2(UV.x,1.0-UV.y)/repeat_scale;
 		pleat_height=drape(panel);
-		VERTEX+=NORMAL*(0.016*pleat_height);
+		VERTEX+=NORMAL*(0.022*pleat_height);
 	}
 }
 float grain(vec2 cell) {
@@ -347,6 +347,27 @@ void fragment(){
 	EMISSION+=lining*vec3(0.081,0.017,0.012)*(0.3+0.7*lamp);
 	ROUGHNESS=mix(ROUGHNESS,0.91,plain*0.65);
 	SPECULAR*=1.0-0.44*plain;
+	// Worn bullion stands proud on the bias binding. Use the same seam
+	// for relief, occlusion and abrasion and filter stitches independently.
+	float piping=abs(abs(UV.y-0.5)-0.393);
+	float thread_width=max(0.001,fwidth(UV.y));
+	float piping_mask=border*(1.0-smoothstep(0.004,0.014+thread_width,piping))*min(1.0,0.017/thread_width);
+	float trough_mask=border*(1.0-smoothstep(0.012,0.037+thread_width,piping))*min(1.0,0.036/thread_width);
+	float rubbed_edge=piping_mask*(0.46+0.39*nap+0.15*rubbed);
+	float seam_height=piping_mask-0.41*trough_mask;
+	vec2 trim_slope=clamp(vec2(-dFdx(seam_height),dFdy(seam_height)),vec2(-0.24),vec2(0.24));
+	NORMAL=normalize(NORMAL+vec3(trim_slope*0.76,0.0));
+	ALBEDO*=1.0-0.35*trough_mask;
+	EMISSION*=1.0-0.29*trough_mask;
+	vec3 worn_gold=vec3(0.39,0.187,0.071);
+	ALBEDO+=worn_gold*rubbed_edge;
+	EMISSION+=worn_gold*rubbed_edge*(0.41+0.65*lamp+0.52*window_wrap)*hollow;
+	ROUGHNESS=mix(ROUGHNESS,0.49,rubbed_edge);
+	float soft_rake=pow(max(0.0,1.0-facing),2.0)*high_pile;
+	vec3 edge_dye=mix(vec3(0.116,0.067,0.045),vec3(0.064,0.087,0.16),window_wrap);
+	EMISSION+=edge_dye*plain*soft_rake*(0.56+0.44*nap)*hollow;
+	EMISSION*=1.0-0.16*plain*shadow;
+	ALBEDO*=1.0+plain*(0.16*(mottling-0.5)+0.07*(nap-0.5));
 	if(canopy_light.a>0.0){
 		float boundary=pos.x+0.32*pos.y+0.14*sin(5.1*pos.z+valance)+0.135*valance;
 		float shade=smoothstep(1.67,2.14,boundary);
