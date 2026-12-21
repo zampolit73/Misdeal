@@ -344,7 +344,7 @@ func _mount_table() -> void:
 	table.get_node("ReviewLegend").hide()
 	table.set_process_unhandled_key_input(false)
 	if road_view != null and phase != "setup":
-		road_view.present(table, route.remaining.size(), _rejected_count())
+		road_view.present(table, route.remaining.size(), _rejected_count(), null, "", "", route.history.size()+1)
 
 func _mount_offer_table(slot: int, excerpt: String, chapter_line: bool) -> void:
 	# The packed Act I Table is the shared visual template. Its root controller
@@ -446,7 +446,7 @@ func _show_offers() -> void:
 			first = card
 	if road_view != null:
 		road_view.present(_offer_paint, table_view.get_node("DeckCount").text.to_int(), _rejected_count(),
-			table_view, "БОСС" if slot == 13 else "КАРТА %d/12" % slot, _offer_conditions)
+			table_view, "БОСС" if slot == 13 else "КАРТА %d/12" % slot, _offer_conditions, slot)
 	if is_instance_valid(first):
 		table_audio.play_event("deal")
 		if moving.is_empty():

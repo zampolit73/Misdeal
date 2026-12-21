@@ -3,6 +3,9 @@ extends "res://scripts/table/table_scenery.gd"
 ## Keep the same rig through card reveals. Suspend it during Travel and combat.
 const View := preload("res://scripts/table/table_presentation.gd")
 const Bindings := preload("res://scripts/table/road_folios.gd")
+const Country := preload("res://scripts/table/road_country.gd")
+var country: Country
+var slot := 1
 var stage: Node3D
 var _folios: Bindings
 var _books: Array[Button] = []
@@ -31,11 +34,11 @@ func leave_screen() -> void:
 		stage.process_mode = Node.PROCESS_MODE_DISABLED
 		stage.inspected = -1
 		_landscape.hide()
-		_horizon.material = null
 
 
 func present(paint: Control, remaining: int, rejected: int, chrome: Control = null,
-		progress := "", conditions := "") -> void:
+		progress := "", conditions := "", stop_slot := 1) -> void:
+	slot = stop_slot
 	table = chrome
 	_paint = paint
 	_progress = progress
@@ -81,6 +84,9 @@ func _create_stage() -> bool:
 	_horizon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_landscape.add_child(_horizon)
 	_horizon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	country = Country.new()
+	stage.add_child(country)
+	country.install(stage,_horizon,_paint.get_node("RoadsideBackground").texture)
 	return true
 
 
@@ -92,14 +98,8 @@ func _apply_view(remaining: int, rejected: int) -> void:
 		stage.visible = enabled
 		stage.process_mode = Node.PROCESS_MODE_INHERIT if enabled else Node.PROCESS_MODE_DISABLED
 		_landscape.visible = enabled
-		var sky := _paint.get_node("RoadsideBackground") as TextureRect
-		# The original +40 crop relies on the painted bottom corners.
-		# Reveal the whole landscape behind the smaller physical tabletop.
-		sky.material.set_shader_parameter("backdrop_offset_px", 0.0 if enabled else 40.0)
 		if enabled:
-			# Share the animated background material, never the painted foreground.
-			_horizon.texture = sky.texture
-			_horizon.material = sky.material
+			country.visit(slot)
 			stage.set_piles(remaining, rejected)
 			if table != null:
 				stage.selected = -1
@@ -145,6 +145,7 @@ func _navigation() -> void:
 
 func _process(delta: float) -> void:
 	if enabled and stage != null and stage.visible:
+		country.advance(delta)
 		_folios.finish.set_shader_parameter("hours",stage.clock)
 		_folios.follow(stage.camera, _books, delta)
 

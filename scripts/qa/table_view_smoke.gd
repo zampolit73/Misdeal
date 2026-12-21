@@ -172,12 +172,16 @@ func _road() -> void:
 	Engine.time_scale = speed
 	get_viewport().gui_release_focus()
 	await get_tree().create_timer(0.6).timeout
+	assert(view.slot == 1 and view.country.chapter == 0)
+	assert(view.country.pavilion.rotor.visible and view.country._curtain.size() >= 4)
 	await _shot("Misdeal_Road_3D")
 	await _key()
 	assert(not dealer.visible and table.get_node("Background").visible and deck._offer_paint.visible)
 	assert(not table.has_node("HudPanel/HallDecor"))
 	assert(glass.scale == Vector2.ONE and table.get_node("SquadButton").modulate.a == 1.0)
+	var frozen: float = view.country.hours
 	await _shot("Misdeal_Road_2D")
+	assert(frozen == view.country.hours and not view._landscape.visible)
 	await _key()
 	assert(dealer.visible and view.stage == dealer and not deck._offer_paint.visible)
 	assert(save.read_slot(RunState) == initial)
@@ -240,6 +244,8 @@ func _road() -> void:
 	assert(deck.road_view.stage.fittings_3d.shown.y == 2)
 	assert(save.read_slot(RunState) == won)
 	await _shot("Misdeal_Road_Resume")
+	assert(deck.road_view.slot == 3 and deck.road_view.country.chapter == 0)
+	await _road_stops(deck)
 	await _road_portrait(deck)
 	assert(save.read_slot(RunState) == won)
 	get_tree().unload_current_scene()
@@ -247,6 +253,45 @@ func _road() -> void:
 		await get_tree().process_frame
 	Node.print_orphan_nodes()
 	print("F5_ROAD_PASS landing, F4, lift, squad, event, controlled win, resume, daylight")
+
+
+# Exercise every visual boundary on the reloaded rig without fabricating
+# campaign choices. The modal-free studies are not a natural playthrough.
+func _road_stops(deck: Control) -> void:
+	var view: Node = deck.road_view
+	var world: Node3D = view.country
+	var dealer: Node3D = view.stage
+	var target := OS.get_environment("MISDEAL_F5_EVIDENCE")
+	var original: int = view.slot
+	for i in range(1,14):
+		world.visit(i)
+		assert(world.chapter == (0 if i<=4 else (1 if i<=8 else (2 if i<=12 else 3))))
+		assert(world.pavilion.harvest.visible == (i<=4))
+		assert(world.finish.get_shader_parameter("stop_id") == world.chapter)
+	view.slot = 13
+	view.toggle()
+	assert(not dealer.visible and not view._landscape.visible)
+	view.toggle()
+	assert(dealer.visible and view.country == world and world.chapter == 3)
+	view.slot = original
+	deck.screen.hide()
+	view.set_process(false)
+	var before: float = world.pavilion.rotor.rotation.z
+	var start: float = world.hours
+	for place in 4:
+		world.visit(1+4*place)
+		for frame in 36:
+			world.advance(1.0/12.0)
+			await RenderingServer.frame_post_draw
+			var shot := get_viewport().get_texture().get_image()
+			if frame == 9:
+				assert(shot.save_png(target.path_join("Southern_%d.png" % place)) == OK)
+			assert(shot.save_webp(target.path_join("stop_%d_%03d.webp" % [place,frame]),true,0.95) == OK)
+	assert(absf(world.hours-start-12.0)<0.001)
+	assert(absf(world.pavilion.rotor.rotation.z-before)>0.05)
+	world.visit(original)
+	view.set_process(true)
+	print("ROAD_STOPS_PASS slots=13 presentations=4 frames=144 F4=13")
 
 
 # Last capture before unloading. Reframe the live rig after a real checkpoint

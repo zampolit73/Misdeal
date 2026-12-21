@@ -441,6 +441,12 @@ void fragment(){
 			_box(parent,Vector3(0.009,size.y-2*inset,0.004),Vector3(side*(size.x/2-inset),0,0.004),foil)
 			_box(parent,Vector3(size.x-2*inset,0.009,0.004),Vector3(0,side*(size.y/2-inset),0.004),foil)
 
+func set_road_light(tint: Vector4, breeze: float) -> void:
+	if _hide_material != null:
+		_hide_material.set_shader_parameter("canopy_light",tint)
+		_hide_material.set_shader_parameter("valance",breeze)
+
+
 func bind_road_contacts(center: Vector2, size_factor: float, angle: float) -> void:
 	if _hide_material != null:
 		_hide_material.set_shader_parameter("books",Vector4(center.x,center.y,size_factor,angle))
@@ -478,6 +484,8 @@ uniform vec2 turn;
 uniform vec2 pile_height;
 uniform vec4 books;
 uniform float red_sky;
+uniform vec4 canopy_light;
+uniform float valance;
 uniform float breath = 1.0;
 varying vec3 position_ws;
 void vertex(){position_ws=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;}
@@ -609,6 +617,15 @@ void fragment(){
 	NORMAL=normalize(NORMAL+vec3(-dFdx(height),dFdy(height),0.0)*0.49);
 	ALBEDO=mix(hide*0.58,inlay*0.61,foil)*occlusion;
 	EMISSION=(mix(hide*0.78,inlay*0.73,foil)+vec3(1.0,0.55,0.23)*shine*breath+reflected)*occlusion;
+	if(canopy_light.a>0.0){
+		// Project scallops across the leather in world space so camera
+		// lean cannot drag the penumbra along with the eye.
+		float edge=p.x-0.52*p.y+0.136*sin(5.1*p.y+valance)+0.135*valance;
+		float shade=smoothstep(1.72,2.19,edge);
+		vec3 canopy=mix(vec3(0.88),vec3(1.075,1.028,0.956),shade)*canopy_light.rgb*canopy_light.a;
+		ALBEDO*=canopy;
+		EMISSION*=canopy;
+	}
 	ROUGHNESS=mix(0.83-0.13*wear-0.08*cloud-0.12*pressure-0.16*press,0.42,foil);
 	METALLIC=foil*0.40;
 	SPECULAR=0.039+0.035*wear;

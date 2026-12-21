@@ -25,6 +25,8 @@ uniform float shoulder;
 uniform float handed;
 uniform vec2 strain;
 uniform vec3 sunrise;
+uniform vec4 canopy_light;
+uniform float valance;
 varying float pleat_height;
 // The exported strip has 64 stations from shoulder to inner cuff. Mask
 // both sides of each welt before changing its silhouette. UV.y is already
@@ -328,6 +330,13 @@ void fragment(){
 		EMISSION+=(0.83*madder*ribbon+bullion*metal_yarn)*bounce*relief_light;
 		EMISSION+=vec3(0.068,0.032,0.026)*damask_lift*relief_light*(1.0-ribbon);
 		ROUGHNESS=mix(ROUGHNESS,0.47,metal_yarn);
+	}
+	if(canopy_light.a>0.0){
+		float boundary=pos.x+0.32*pos.y+0.14*sin(5.1*pos.z+valance)+0.135*valance;
+		float shade=smoothstep(1.67,2.14,boundary);
+		vec3 tone=mix(vec3(0.943),vec3(1.07,1.033,0.98),shade)*canopy_light.rgb*canopy_light.a;
+		EMISSION*=tone;
+		ALBEDO*=tone;
 	}
 
 }

@@ -4077,6 +4077,22 @@
         "assets/ui/table_hud_d/relics.png": "05399127ab00fe289a771101949a4f92160e4b98cbc2013f0af3a96ba80fa7cc",
         "assets/ui/table_hud_d/upgrades.png": "e0de773ac51dc27bea0e259b6dbd7188a2a61a6ccabbad7eb411f90f8210a78e"
       }
+    },
+    {
+      "id": "act2-southern-horizons",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ChatGPT ImageGen",
+      "revision": "2026-12-21 / 1672x941 Southern Road atlas f46c87ae, WebP q96",
+      "obtained_on": "2026-12-21",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "New internal game scenery generated for the requested four stops. Sole image reference is the registered project backdrop act2-gateway-roadside-preview. Source digest and creative brief recorded in the registry. No external stock, game art, logos or fonts. Integration provenance only. Generated output terms, prior references and distribution rights remain subject to release audit.",
+      "evidence": "docs/VISUAL_ASSET_REGISTRY.md",
+      "files": {
+        "assets/pixel/table/act2_roadside/southern_horizons.webp": "c00e299ebc4b846fbf498d0248855981229326b78a6d170ed7fb6ba6f8867efb"
+      }
     }
   ],
   "release": {

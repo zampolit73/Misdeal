@@ -1,0 +1,191 @@
+extends Control
+## Distant actors are drawn behind the meshes. All trajectories are sampled
+## from the presentation clock, so re-entering a deal never spawns a queue.
+const INK := Color("402827")
+const OAK := Color("77432a")
+const CLOAK := Color("893729")
+const WHEAT := Color("d29a57")
+const IRON := Color("636171")
+var stop := 0
+var time := 0.0
+var breeze := 0.0
+var lean := 0.0
+var _frame := -1
+
+
+func sample(place: int, hours: float, wind: float, yaw: float) -> void:
+	var frame := floori(24.0*hours)
+	if frame==_frame and place==stop:
+		return
+	_frame = frame
+	time = hours
+	stop = place
+	breeze = wind
+	lean = yaw
+	queue_redraw()
+
+
+func _draw() -> void:
+	draw_set_transform(Vector2.ZERO,0,size/Vector2(1280,720))
+	_atmosphere()
+	_birds()
+	var t := fmod(time,64.0)
+	match stop:
+		0:
+			_smoke(Vector2(228,236),Color(0.91,0.84,0.78,0.13))
+			if t<14.0:
+				_road(t/14.0,0)
+			elif t>23.0 and t<34.0:
+				_road((t-23.0)/11.0,1)
+			elif t>46.0 and t<53.0:
+				_road((t-46.0)/7.0,2)
+		1:
+			_smoke(Vector2(1130,193),Color(0.83,0.73,0.70,0.14))
+			for i in 2:
+				var u := fmod(time*0.022+0.18+i*0.36,1.0)
+				_pose(Vector2(880+305*u,361+20*u),0.32,1)
+				_walker(time*6+i*2,i==1,CLOAK if i==1 else OAK)
+		2:
+			for i in 6:
+				var u := fmod(time*0.042+0.16*i,1.0)
+				var x := lerpf(102,434,u) if i%2 else lerpf(1161,828,u)
+				_pose(Vector2(x,422-45*u+7*sin(i)),0.92-0.41*u,1 if i%2 else -1)
+				_walker(6.0*time+i,i==3,[OAK,IRON,CLOAK][i%3])
+		3:
+			_smoke(Vector2(315,357),Color(0.41,0.38,0.42,0.22))
+			for i in 4:
+				var patrol := sin(0.38*time+1.54*i)
+				_pose(Vector2(923+51*i+9*patrol,428+6*sin(i)),0.68,1 if i<2 else -1)
+				_walker(patrol*6,true,Color("48252a"))
+	draw_set_transform(Vector2.ZERO)
+
+
+func _pose(p: Vector2, s: float, facing: int) -> void:
+	var unit := size/Vector2(1280,720)
+	draw_set_transform((p-Vector2(lean*2,0))*unit,0,Vector2(s*facing,s)*unit)
+	draw_line(Vector2(-12,0),Vector2(11,1),Color(0.09,0.04,0.08,0.52),3.5,true)
+
+
+func _road(u: float, actor: int) -> void:
+	var path := Vector2(1066,422).bezier_interpolate(Vector2(1052,376),Vector2(1017,350),Vector2(928,338),u)
+	var s := (1.0-smoothstep(0.87,1.0,u))*(0.95-0.63*u)
+	if s<0.05:
+		return
+	for i in 4:
+		var a := float(i)
+		draw_circle(path-Vector2(13+a*3,5+4*sin(2*time+a)),s*(6+a),Color(0.84,0.63,0.43,0.09))
+	_pose(path,s,-1)
+	if actor==1:
+		_walker(time*7,false,OAK)
+		_pose(path+Vector2(12,-1)*s,s*0.94,-1)
+		_walker(time*7+2,false,CLOAK)
+	else:
+		if actor==0:
+			_wagon()
+		_horse(actor==2)
+
+
+func _walker(phase: float, guard: bool, coat: Color) -> void:
+	var step := sin(phase)
+	var hip := Vector2(0,-12-absf(step))
+	for side: int in [-1,1]:
+		var ankle := Vector2(side*5*step,-1-maxf(0,side*cos(phase))*3)
+		draw_line(hip,ankle,INK,3,true)
+		draw_line(ankle,ankle+Vector2(2,0),INK,2,true)
+		draw_line(hip+Vector2(0,-9),hip+Vector2(-side*step*5,0),INK,3,true)
+	draw_line(hip+Vector2(0,2),hip+Vector2(0,-11),INK,10,true)
+	draw_line(hip+Vector2(1,1),hip+Vector2(1,-10),coat,7,true)
+	draw_line(hip+Vector2(-4,-3),hip+Vector2(4,-3),INK,2)
+	draw_circle(hip+Vector2(1,-15),4.2,INK)
+	draw_circle(hip+Vector2(2,-15),2.9,Color("c48752"))
+	draw_line(hip+Vector2(-3,-17),hip+Vector2(4,-17),IRON if guard else OAK,4,true)
+	if guard:
+		draw_line(Vector2(8,0),hip+Vector2(10,-28),INK,1.7,true)
+		draw_line(hip+Vector2(10,-28),hip+Vector2(10,-32),Color("e3bc80"),2,true)
+		draw_circle(hip+Vector2(4,-5),6.6,INK)
+		draw_circle(hip+Vector2(4,-5),5.1,CLOAK)
+		draw_circle(hip+Vector2(4,-5),2,WHEAT)
+
+
+func _horse(rider: bool) -> void:
+	var phase := time*(9.0 if rider else 5.4)
+	var saddle := Vector2(0,-22+1.4*sin(2*phase))
+	for i in 4:
+		var cycle := phase+i*PI+0.64*floorf(i/2.0)
+		var hip := saddle+Vector2(-10 if i<2 else 10,2)
+		var toe := Vector2(hip.x+6*sin(cycle),-1.0-5.0*maxf(0.0,cos(cycle)))
+		var knee := hip.lerp(toe,0.51)+Vector2(-3 if i<2 else 3,-1)
+		draw_line(hip,knee,INK,4,true)
+		draw_line(knee,toe,INK,2.6,true)
+	var poll := saddle+Vector2(16,-13+1.2*cos(phase))
+	draw_line(saddle+Vector2(-14,0),saddle+Vector2(12,0),INK,16,true)
+	draw_line(saddle+Vector2(8,1),poll,INK,10,true)
+	draw_line(poll,poll+Vector2(10,7),INK,7,true)
+	draw_line(poll,poll+Vector2(8,5),OAK,4,true)
+	draw_line(saddle+Vector2(-11,-2),saddle+Vector2(-19,-2),INK,6,true)
+	draw_line(saddle+Vector2(-18,-2),saddle+Vector2(-24+3*sin(phase),13),INK,3.5,true)
+	draw_line(saddle+Vector2(-10,-2),saddle+Vector2(9,-2),OAK,9,true)
+	draw_line(saddle+Vector2(-5,-8),saddle+Vector2(-5,4),WHEAT,2.5,true)
+	if rider:
+		draw_line(saddle+Vector2(-2,-6),saddle+Vector2(2,-21),CLOAK,10,true)
+		draw_circle(saddle+Vector2(2,-25),4.7,INK)
+		draw_line(saddle+Vector2(0,-16),poll+Vector2(-7,4),INK,3.4,true)
+		draw_line(saddle+Vector2(0,-7),saddle+Vector2(6,7),INK,4,true)
+
+
+func _wagon() -> void:
+	var hub := Vector2(-47,-11)
+	draw_line(hub+Vector2(5,-3),Vector2(6,-17),OAK,3.2,true)
+	draw_rect(Rect2(-70,-29,45,17),INK)
+	for i in 4:
+		var p := Vector2(-64+11*i,-31-3*sin(i))
+		draw_circle(p,6.8,OAK)
+		draw_circle(p+Vector2(1,-1),5.6,WHEAT)
+	for i in 3:
+		draw_line(Vector2(-70,-27+5*i),Vector2(-25,-27+5*i),OAK,3)
+	for x in [-66,-30]:
+		draw_line(Vector2(x,-30),Vector2(x,-12),INK,2)
+	for i in 5:
+		var spoke := Vector2.from_angle(time*1.88+PI*i/5.0)*10
+		draw_line(hub-spoke,hub+spoke,INK,1.35,true)
+	draw_arc(hub,10.4,0,TAU,16,INK,3,true)
+	draw_circle(hub,3,WHEAT)
+
+
+func _birds() -> void:
+	var flight := fmod(time+4,31.0)
+	if flight>16 or stop==3:
+		return
+	for i in 6:
+		var x := flight*86.0-23*i
+		var y := 199+21*cos(i*3.6)+9*sin(i*4+time*1.4)
+		var tip := 3.7*sin(time*8+i*4.1)
+		var center := Vector2(x,y)
+		for s in [-1,1]:
+			var wrist := center+Vector2(s*2,-1.5)
+			draw_line(center,wrist,Color("51373a"),1.27,true)
+			draw_line(wrist,center+Vector2(s*4.7,tip),Color("51373a"),1.08,true)
+
+
+func _smoke(origin: Vector2, tone: Color) -> void:
+	for i in 23:
+		var u := fmod(time*0.10+i/23.0,1.0)
+		var p := origin+Vector2(u*(43+11*breeze+9*sin(15*u+time)), -u*96)
+		draw_circle(p,2.2+13*u,Color(tone,tone.a*(1-u)),true,-1,true)
+
+
+func _atmosphere() -> void:
+	var power := 0.84+0.16*sin(time*0.64)
+	if stop<3:
+		for i in 3:
+			var top := Vector2(950+36*i+7*breeze,157)
+			var end := top+Vector2(-172+14*i,294)
+			var beam := Color(1,0.84,0.55,0.046*power)
+			draw_polygon(PackedVector2Array([top,top+Vector2(12,0),end+Vector2(44,0),end]),
+				PackedColorArray([beam,beam,Color(beam,0),Color(beam,0)]))
+	for i in 67:
+		var a := float(i)
+		var x := fposmod(a*117.2+time*7.3+7*breeze+9*sin(time+a),1280)
+		var y := 172+fposmod(a*47.2-time*3.8+11*sin(1.34*time+a),329)
+		var glow := (0.24+0.17*sin(a+time*1.31))*power
+		draw_circle(Vector2(x,y),0.46+0.48*absf(sin(a*3.41)),Color(1,0.82,0.53,glow),true,-1,true)
