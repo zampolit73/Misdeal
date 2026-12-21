@@ -419,6 +419,23 @@ func _lantern(p: Vector3) -> void:
 
 # The sun cross sits on a broad central panel. Most of the gathered
 # cloth lies under the four tabs. Both hems use the same UV wind field.
+# Remaining warp below the D416 mark, in centimetres. The two profiles
+# follow the short outside tatters and longer split centre of the 2D cloth.
+# One sample per pair of columns, interleaved with broken individual ends.
+const WEST_HEM := [
+	22,36,14,32,17,10,29,36,19,43,50,27,57,60,39,68,77,
+	61,24,49,52,17,40,47,35,12,27,21,9,25,37,15,11]
+const EAST_HEM := [
+	15,28,9,39,15,24,10,31,37,16,44,52,23,56,65,35,64,
+	75,66,36,49,25,40,47,13,22,33,17,29,48,36,12,24]
+
+func _warp_drop(i: int,s: float) -> float:
+	var hem := WEST_HEM if s<0 else EAST_HEM
+	var index := i>>1
+	if i%2==0:
+		return 0.01*hem[index]
+	return 0.005*(hem[index]+hem[index+1])+0.044*sin(4.3*i+2.7*s)
+
 func _pennant(s: float) -> void:
 	var center := Vector3(4.012*s,3.775,REAR+0.446)
 	rod(center-Vector3.RIGHT*0.562,center+Vector3.RIGHT*0.562,0.033,BRASS,0.89)
@@ -459,7 +476,8 @@ func _pennant(s: float) -> void:
 	for j: int in range(ROWS+1):
 		var row := PackedVector3Array()
 		var uv := PackedVector2Array()
-		var v := j/float(ROWS)
+		var row_v := j/float(ROWS)
+		var v := minf(row_v,0.75)
 		for i: int in range(COLS+1):
 			var u := i/float(COLS)
 			var lateral := absf(u-0.5)*2.0
@@ -469,7 +487,10 @@ func _pennant(s: float) -> void:
 				rip-=0.068+0.043*sin(i*2.3)
 			rip-=0.217*exp(-pow((u-(0.838 if s>0 else 0.227))*24.0,2.0))
 			rip+=0.062*s*(u-0.5)
+			# Keep all vertices through row 21 unchanged. The patch ends at
+			# v=0.747. Only the seven rows below it taper into torn strips.
 			var fall := 1.974*v+(crest+rip)*pow(v,6.0)
+			var drop := _warp_drop(i,s)*(row_v-v)*4.0 if row_v>v else 0.0
 			# Keep the stud spacing at the top. The body opens out just below
 			# the suspension and draws inward again towards the torn tips.
 			var release := smoothstep(0.078,0.42,v)
@@ -489,13 +510,19 @@ func _pennant(s: float) -> void:
 			z+=0.035*sin(9*u+3.1*v+s)*v
 			z+=0.046*sin(35.0*pinch-5.2*v)*exp(-5.1*v)-0.018*exp(-11.0*v)
 			z+=0.062*sin(10.0*u+4.5*v+1.3*s)*v*v
+			# Ease the outer threads inward where the selvedge has worn away.
+			if i==0 or i==COLS:
+				x-=signf(x)*smoothstep(0.24,0.81,v)*(0.007+0.006*sin(mini(j,21)*5.37+x*11.0+s))
+			# Extend each bundle along gravity from its last intact weave.
+			# Adjacent strips of different lengths must not cross in the rest pose.
 			var p := center+Vector3(x,-0.061-fall-gather,z)
+			p+=Vector3(0.025*s,-1.0,0.087+0.053*sin(17.0*u+s))*drop
 			row.append(p)
-			uv.append(Vector2(u,v))
+			uv.append(Vector2(u,row_v))
 			if i>0 and j>0:
 				face(prev[i-1],row[i-1],p,prev[i],SILK,s,
 					PackedVector2Array([last_uv[i-1],uv[i-1],uv[i],last_uv[i]]))
-			if j>0 and (i==5 or i==59):
+			if j>0 and j<=21 and (i==5 or i==59):
 				# Raised piping. Same UV for all three vertices of a section
 				# so the wind cannot separate the seam from the cloth.
 				var lip := Vector3(0,0,0.017)
@@ -504,18 +531,26 @@ func _pennant(s: float) -> void:
 				for flank: float in [-1,1]:
 					face(prev[i]+welt*flank,p+welt*flank,p+lip,prev[i]+lip,SILK,5*s,seam)
 			if j>0 and (i==0 or i==COLS):
-				var roll := Vector3(0.016*signf(x),0,0.018)
-				var back := Vector3(0.012*signf(x),0,-0.018)
+				# A split edge hangs from the side instead of a continuous rolled hem.
+				var outwards := signf(x)
+				var roll := Vector3(0.016*outwards,0,0.018)
+				var back := Vector3(0.012*outwards,0,-0.018)
 				var edge_uv := PackedVector2Array([last_uv[i],uv[i],uv[i],last_uv[i]])
-				face(prev[i],p,p+roll,prev[i]+roll,SILK,3*s,edge_uv)
-				face(prev[i]+roll,p+roll,p+back,prev[i]+back,SILK,3*s,edge_uv)
+				if j<=8:
+					face(prev[i],p,p+roll,prev[i]+roll,SILK,3*s,edge_uv)
+					face(prev[i]+roll,p+roll,p+back,prev[i]+back,SILK,3*s,edge_uv)
+				else:
+					var snag := 0.5+0.5*sin(2.61*j+s+outwards*1.93)
+					var end := p+Vector3(outwards*(0.011+0.031*snag),-0.084*snag,0.006)
+					face(prev[i],p,end,end,SILK,4*s,edge_uv)
 			if i>0 and j==ROWS:
 				var end_uv := PackedVector2Array([uv[i-1],uv[i],uv[i],uv[i-1]])
 				var a := row[i-1]
 				var hem := Vector3(0,-0.009,0.007)
 				face(a,p,p+hem,a+hem,SILK,3*s,end_uv)
-				var length := 0.023+0.032*absf(sin(i*2.31+s))+0.039*pow(absf(cos(i*1.57+s)),7)
-				var tip := a.lerp(p,0.61)+Vector3(0.008*sin(i),-length,0.012)
+				# Uneven bundles of fibre taper from two points on the cut.
+				var length := 0.024+0.048*absf(sin(i*2.31+s))+0.113*pow(absf(cos(i*1.81+s)),9)
+				var tip := a.lerp(p,0.61)+Vector3(0.012*sin(i),-length,0.012)
 				var root := uv[i-1]
 				var thread_uv := PackedVector2Array([root.lerp(uv[i],0.16),root.lerp(uv[i],0.85),
 					root.lerp(uv[i],0.61),root.lerp(uv[i],0.61)])
@@ -1183,6 +1218,28 @@ void fragment(){
 			if(abs(value)>2.5) col*=0.72;
 			if(abs(value)>3.5) col=cloth*(0.54+0.54*fleck);
 			if(abs(value)>4.5) col=cloth*(0.79+0.27*slope);
+
+			// The original print stays intact. Only bare cloth has abraded
+			// fibres. Use the weave coordinates so wear travels with the hem.
+			float bare=1.0-panel_mask;
+			if(bare>0.0){
+				float bundle=grain(UV*vec2(25.0,7.0)+0.21*nap+side);
+				float cross_thread=grain(UV*vec2(9.0,57.0)+0.18*bundle);
+				float slub=mix(0.5,fleck,1.0-smoothstep(0.009,0.019,aa));
+				float fray=smoothstep(0.62,0.98,UV.y+0.15*(bundle-0.5));
+				float loose=smoothstep(0.37,0.50,beam+0.052*(cross_thread-0.5));
+				float rubbed=max(fray,loose*smoothstep(0.16,0.62,UV.y));
+				float fuzz=clamp(0.31*bundle+0.25*cross_thread+0.44*slub,0.0,1.0);
+				vec3 wool=col*(0.57+0.53*bundle+0.52*slub);
+				// Little tufts of exposed warp pick up the sill light. Leave
+				// the valleys dark instead of a bright line along the edge.
+				float tuft=smoothstep(0.19,0.83,fuzz);
+				float grazing=0.55+0.26*facing_lamp+0.22*fold_shade;
+				vec3 fibre=vec3(0.39,0.048,0.025)*(0.78+0.22*flicker);
+				wool+=fibre*tuft*rubbed*grazing;
+				wool+=sky_edge*velvet*(0.04+0.08*loose)*tuft;
+				col=mix(col,wool,bare);
+			}
 		}else{
 			float worn=0.68+0.32*chip+0.12*fine;
 			// A faded six-pointed ornament woven into the near curtain.
