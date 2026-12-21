@@ -309,11 +309,11 @@
     },
     {
       "id": "HALL-114",
-      "status": "in_progress",
+      "status": "review",
       "stream": "table",
       "role": "technical-artist",
       "goal": "Первый акт, волшебник и зал V1.06–1.14. Сохранить стол, камеру, силуэт V0.85, D416, интерфейс D и логику игры.",
-      "next": "V1.06–1.10 в 8e02ed65. V1.11–1.14 в этом коммите. Проверить Actions Table 3D isolated, сравнить reel, study, castle с 50806805330, проверить idle и chapel, записать проверку в PROJECT_STATE, TABLE_3D_PROTOTYPE, CHANGELOG и закрыть карточку.",
+      "next": "Проверки V1.14 завершены. Закрыть техническую карточку. Оценка владельца отдельно. Следующий игровой сценарий — возврат к столу после награды за бой первого акта.",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -339,7 +339,53 @@
         "scripts/qa/table_3d_prototype.gd",
         "scripts/qa/table_3d_masonry.gd",
         "scripts/qa/table_3d_rooftops.gd"
-      ]
+      ],
+      "revision": "5b5d597499e2379e29eff4d21415fac317d2b73a",
+      "stage": "engine_integrated",
+      "checks": {
+        "visual": {
+          "result": "PASS",
+          "revision": "5b5d597499e2379e29eff4d21415fac317d2b73a",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "hall-114-67e447",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50821657403/job/156845496182 1280x720 dealer, cabinet, restored glass and heraldry compared against run 50806805330"
+        },
+        "motion": {
+          "result": "PASS",
+          "revision": "5b5d597499e2379e29eff4d21415fac317d2b73a",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "hall-114-67e447",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50821657403/job/156845496300 240 castle frames and 144 idle frames at 24 Hz"
+        },
+        "native": {
+          "result": "PASS",
+          "revision": "5b5d597499e2379e29eff4d21415fac317d2b73a",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "hall-114-67e447",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50821657403/job/156845496182 Event, restore, battle, mouth and gaze"
+        },
+        "layout": {
+          "result": "PASS",
+          "revision": "5b5d597499e2379e29eff4d21415fac317d2b73a",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "hall-114-67e447",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50821657403/job/156845495852 F5 HUD D and four road locations"
+        },
+        "targeted": {
+          "result": "PASS",
+          "revision": "5b5d597499e2379e29eff4d21415fac317d2b73a",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "hall-114-67e447",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50821657403/job/156845496300 960x540 shelf, memory, F4 and 54 focus frames"
+        },
+        "self": {
+          "result": "PASS",
+          "revision": "5b5d597499e2379e29eff4d21415fac317d2b73a",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "hall-114-67e447",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50821657403/job/156845496182 Drape 24/30/60/120, contact, portrait and glass review"
+        }
+      }
     }
   ]
 }
