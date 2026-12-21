@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.91 · 2026-12-21** [Both hall standards](docs/qa/TABLE_3D_PROTOTYPE.md) now have worn seams, exposed threads and distinct torn hems that move with the existing wind. [The final pass](https://github.com/zampolit73/Misdeal/commit/2ac75b7022aabac47cad98b509aead90feaa8ee2) keeps the weave level across the tears and preserves the original D416 emblem.
+
 **Act I · 2026-12-21** Crypt Guard uses the approved V4 crypt with the D416 crimson standard and an open nave.
 
 **Table 3D V0.90 · 2026-12-21** [Hall standards and watch flag](docs/qa/TABLE_3D_PROTOTYPE.md) on [af682f9](https://github.com/zampolit73/Misdeal/commit/af682f9171f41812780e1ca1194b49fc4684bcca) now carry the original red emblem from the 2D table. Removed the replacement gold motifs. Kept the wider folds and hall lighting.
