@@ -1,5 +1,9 @@
 # Table 3D — playable QA run and hall study
 
+**V1.01 · Southern Road · 2026-12-21** [dfabfc11](https://github.com/zampolit73/Misdeal/commit/dfabfc11bfff21b58ca2ec46430f16e8257ee01e) replaces the four 836×470 regions with individual 1674×940 paintings (gate 1672×941). RoadCountry binds the active texture to the full-screen TextureRect. The canvas shader projects oak boards below y=469 at 720p with weather tint and fixed contact shading. This is a seated-camera effect, not collision geometry. No changes to the 2D painting, rules or saves.
+
+[Godot 4.7.2 F5 player](https://github.com/zampolit73/Misdeal/actions/runs/50790020121/job/156737610382) passed landing, F4, lift, squad, event, controlled win and reload. The route fixture advanced through 13 slots, checked the loaded texture and floor at boundaries, captured 120 frames and toggled F4 at XIII. Reviewed table-f5/Southern_0.png through Southern_3.png at 1280×720. Boards visible at both corners across all stops, no exterior terrain leaking below curtains. Compare Southern_Deal_01/05/09/13 with V1.00 before owner acceptance. Target hardware timing and unassisted campaign still open.
+
 **Table 3D V1.00 · 2026-12-21** [Southern Road pavilion](https://github.com/zampolit73/Misdeal/commit/e7847517517d3b4af66bd661ebf8e54f04f5ceef) implements the V0.94–1.00 plan in one reusable stage. The deck supplies the next one-based slot to both controls and card modals. The stage chooses the chapter from the slot, including after reload. No new save fields, deck RNG draws or combat effects. F4 keeps the original 2D composite. Travel and combat suspend the 3D view.
 
 - I–IV · Harvest. Four lattice sails rotate about a separate hub. Split rails, animated ears of wheat and distant cart, walkers, rider and birds share the landscape.

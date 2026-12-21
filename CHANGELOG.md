@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II · 2026-12-21** Southern Road V1.01 adds a shadowed oak pavilion floor. Four individual landscapes replace the 836×470 atlas regions in the 3D view. Original F4 painting retained.
+
 **Act I · 2026-12-21** Graveyard Ambush keeps the chapel, gate and moving lights with the approved V2 wet stone floor.
 
 **Table 3D V1.00 · 2026-12-21** [Southern Road](docs/qa/TABLE_3D_PROTOTYPE.md) now moves from the wheat fields to the ferry, fair and Gart’s gate at deals V, IX and XIII. Wind moves the embroidered canopy, mill sails, grain and tassels. Lighting and passing travellers change with the road. F4 still restores the original painted view.
