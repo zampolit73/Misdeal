@@ -380,7 +380,7 @@
       "stream": "table",
       "role": "technical-artist",
       "goal": "V1.15–19 лицо, борода, ткань, руки и реакции. V1.20–26 стол, трон, камень, книги, свет, погода и фазы. V1.27 оба акта, автономное HTML-сравнение с 0f38bb7.",
-      "next": "V1.15–19 11c8d03a, V1.20–26 реализованы. V1.27 проверить Table 3D live, player, GUT, обе камеры и движение. HTML A/B с run 50821657403.",
+      "next": "V1.20–26 5335b006. V1.27 закрепить проверки жестов и фаз, сверить оба акта с 50821657403, выдать HTML. Не менять игровой процесс.",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -399,7 +399,7 @@
         "scripts/qa/dealer_fabric.gd",
         "scripts/qa/table_3d_stage.gd",
         "scripts/qa/table_3d_hall.gd",
-        "scripts/qa/table_3d_masonry.gd",
+        "scripts/qa/table_3d_session.gd",
         "scripts/qa/table_3d_vigil.gd",
         "scripts/qa/table_3d_scriptorium.gd",
         "scripts/qa/table_3d_joinery.gd",
