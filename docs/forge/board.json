@@ -620,11 +620,11 @@
     },
     {
       "id": "VISUAL-FAST",
-      "status": "in_progress",
+      "status": "review",
       "stream": "tools",
       "role": "developer",
       "goal": "Быстрые визуальные итерации до одного полного прогона main. Чекпоинты, A/B и все финальные проверки обязательны.",
-      "next": "Первый пилот 054b9c50 сохранял два ракурса, но снимал версии последовательно. Проверить параллельный A/B, контроль SHA, все main-прогоны и повторный замер.",
+      "next": "Проверки main и веток watch, hall и dealer прошли на 7674b8ca. Перед приёмкой сверить SHA и артефакты. Первый запуск watch задержался на отправке файлов, повторный 50872177757 прошёл за 5:18.",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -645,7 +645,46 @@
         "tools/dark_forge/performance.py",
         "docs/forge/README.md",
         "AGENTS.md"
-      ]
+      ],
+      "revision": "7674b8ca4eb2bcc482273f49e17e2e2705142cad",
+      "stage": "engine_integrated",
+      "checks": {
+        "targeted": {
+          "result": "PASS",
+          "revision": "7674b8ca4eb2bcc482273f49e17e2e2705142cad",
+          "environment": "GitHub Actions ubuntu-latest",
+          "by": "preview-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50870968169 64 dispatcher and preview tests including rejection of mixed changes and wrong SHA"
+        },
+        "native": {
+          "result": "PASS",
+          "revision": "7674b8ca4eb2bcc482273f49e17e2e2705142cad",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "preview-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50870968049/job/157017382224 F5 entry, both table views and resume"
+        },
+        "regression": {
+          "result": "PASS",
+          "revision": "7674b8ca4eb2bcc482273f49e17e2e2705142cad",
+          "environment": "GitHub Actions ubuntu-latest",
+          "by": "preview-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50870967911/job/157017886276 GUT 614/614 and travel, full Smart QA passed"
+        },
+        "visual": {
+          "result": "PASS",
+          "revision": "7674b8ca4eb2bcc482273f49e17e2e2705142cad",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "preview-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50870968049/job/157017382281 72 watch captures byte-identical to 50864305439. Full dealer and hall retained. Paired previews checked separately on isolated candidate revisions."
+        },
+        "self": {
+          "result": "PASS",
+          "revision": "7674b8ca4eb2bcc482273f49e17e2e2705142cad",
+          "environment": "Godot 4.7.2 Linux Mesa llvmpipe",
+          "by": "preview-67e",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50870968049/job/157017381831 960 native campaign, 240 castle frames and inspection. Branch reports checked for pairing and completeness."
+        }
+      }
     }
   ]
 }

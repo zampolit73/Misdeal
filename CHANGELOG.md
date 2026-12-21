@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Development · 2026-12-21** [VISUAL-FAST](docs/forge/README.md#table-visual-checkpoints) adds paired Table 3D renders on visual/table/ branches. The selector checks the full tree diff against a pinned main. The two revisions render in parallel and produce independent offline before/after viewers at both sizes. Mixed changes stay on the normal route. Final gameplay, GUT, F5, campaign, detailed capture and release checks are unchanged.
+
 **Act I · 2026-12-21** Both Threadbare Theatre formations now use the approved oak stage. The original curtains, candlelight, puppet strings and unit placement are unchanged.
 
 **Act I · 2026-12-21** [Watch figures V1.30 · WATCH-130](docs/qa/TABLE_3D_PROTOTYPE.md) rounds the guard’s sallet and shoulder plates, the courier’s hood and both figures’ limbs. Fitted cuffs meet gloved hands. Continuous leg profiles articulate at the knee and ankle. The shield clears the elbow through the stride. The courier carries the lantern upright. Reused vertices within the existing courtyard surface. The camera, timing, bridge and gameplay are unchanged.
