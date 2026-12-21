@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Bone Patrol · 2026-12-21** Owner approved [Gallery V3](qa/arena_scale_pass/production.md) with a forest ravine, no distant architecture and the D416 cloth. Keep the crypt classification and use the static plate for this encounter only.
+
 **Table 3D · Act II · 2026-12-21** The owner requested a shared 3D wizard and table for Southern Road. Keep one dealer rig, costume and table across acts, with location-specific scenery and light. Each act retains its own controller and rules. Display preference stays outside checkpoints. The first pass keeps the animated roadside painting behind the 3D foreground. [Implementation and evidence](qa/TABLE_3D_PROTOTYPE.md).
 
 **Crypt Guard · 2026-12-21** Owner selected [V4](qa/arena_scale_pass/production.md) without the sarcophagus. Keep the D416 standard and use a static painting only for crypt_guard.

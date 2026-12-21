@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act I · 2026-12-21** Bone Patrol now guards a gallery overlooking a forest ravine. The D416 standard sits below the dealer dialogue.
+
 **Table 3D V0.92 · 2026-12-21** [Southern Road](docs/qa/TABLE_3D_PROTOTYPE.md) now shares the 3D wizard, table, piles and interactive bindings with Act I. The road retains its own animated background, offers and save path. Press F4 during the deal to switch back to the painted table.
 
 **Table 3D V0.91 · 2026-12-21** [Both hall standards](docs/qa/TABLE_3D_PROTOTYPE.md) now have worn seams, exposed threads and distinct torn hems that move with the existing wind. [The final pass](https://github.com/zampolit73/Misdeal/commit/2ac75b7022aabac47cad98b509aead90feaa8ee2) keeps the weave level across the tears and preserves the original D416 emblem.

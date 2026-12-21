@@ -22,6 +22,9 @@ func fixture(id: String, party_size: int = 3, crowd: bool = false) -> Control:
 	seed(283)
 	var battle := load("res://scenes/battle/battle.tscn").instantiate() as Control
 	root.add_child(battle)
+	if id == "crypt":
+		# The patrol now has its own static background. Exercise the original mask here.
+		battle.battle_backdrop.set_arena_id("crypt")
 	if battle.warden_intro != null:
 		battle.warden_intro.skip()
 	if crowd:
@@ -96,7 +99,7 @@ func run() -> void:
 		bare.size=Vector2(1280,720)
 		bare.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 		root.add_child(bare)
-		bare.set_arena_id(PROFILE.arena_for(id), PROFILE.encounter_for(id))
+		bare.set_arena_id(PROFILE.arena_for(id), "" if id == "crypt" else PROFILE.encounter_for(id))
 		bare.set_living_enabled(false)
 		if not visual_only: await measure(id,"empty",bare,false)
 		await save_frame(id+"_before")

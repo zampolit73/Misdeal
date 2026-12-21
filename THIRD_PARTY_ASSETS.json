@@ -3858,6 +3858,22 @@
       }
     },
     {
+      "id": "bone-patrol-gallery-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "exec-9983aca0-2408-4fdc-b952-56d1633cba67",
+      "obtained_on": "2026-12-21",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Owner selected the project-derived arena for internal game use. Existing release review applies.",
+      "evidence": "docs/qa/arena_scale_pass/production.md",
+      "files": {
+        "assets/pixel/battle/arenas/bone_patrol_v3.webp": "c4d205255abdbeff4d47a5cfc22e5f6accd2e09f9826cb382dd57ce89cdb649a"
+      }
+    },
+    {
       "id": "crypt-guard-v4",
       "status": "verified",
       "origin": "generated",

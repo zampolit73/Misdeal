@@ -1,3 +1,5 @@
+<!-- bone-patrol-gallery-v3: generated Misdeal gallery, woodland ravine and D416 cloth, docs/qa/arena_scale_pass/production.md -->
+
 <!-- crypt-guard-v4: generated Misdeal crypt with original D416 cloth, docs/qa/arena_scale_pass/production.md -->
 
 <!-- bone-shepherd-pasture-v1: generated from Misdeal references, docs/qa/arena_scale_pass/production.md -->

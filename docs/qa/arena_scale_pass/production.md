@@ -32,4 +32,10 @@ Native comparison against the approved prototype matched all 13 PNGs byte for by
 
 Owner selected the in-engine V4 formation with Ranger, Knight, Mage and Jack facing the guard and two bone thralls. The generated project crypt (exec-7a1a72b1-3ff6-421d-8cc8-d41a0f66febe) retains the chained gate and open nave. The sarcophagus was removed. The red mark uses the right standard from assets/pixel/table/d416_clean_center/table_clean.webp with extra fabric around the D416 crop (1106,62,88,138), scaled to 58×91 and lit for the combat overlay. Approved 1280×720 PNG SHA256 ecc1c5548ea62cb721a473894d298a5ab4051e75cf939434939665631fbe8125. Runtime lossless WebP pinned in THIRD_PARTY_ASSETS.json.
 
-Check crypt_guard during planning and first contact. The original crypt motion mask must stay off this static painting. Switch back to bone_patrol to verify the original art and lighting. No encounter data changes.
+Check crypt_guard during planning and first contact. The original crypt motion mask must stay off this static painting. Select the default crypt without an encounter ID to verify the original art and lighting. No encounter data changes.
+
+## Bone Patrol V3 · 2026-12-21
+
+Owner selected the gallery with a wooded ravine and the D416 standard below the dialogue. The project gallery (exec-67022c1f-e20e-451d-b25a-6c44f2ee8081) received the forest opening from exec-9983aca0-2408-4fdc-b952-56d1633cba67. V3 uses the right standard from assets/pixel/table/d416_clean_center/table_clean.webp (1098,64,104,172), scaled to 62×103 with light falloff at the torn hem. No external art inputs.
+
+Campaign bone_patrol retains its data, three skeletons and crypt audio. The old motion mask follows the braziers and cannot be used on the gallery. The living arena QA capture explicitly selects the original crypt for the mask test. Check the patrol separately via arena_scale_pass_smoke.gd. Compare seed 713, Ranger, Knight, Mage and Jack at planning and ticks 96, 142, 175, 202, 240 at 60 Hz, 1280×720. Approved frame 142 SHA256 efd1400a197c26901be315067b2877d16fd2911ac031bb3e8140ea71a1099004.

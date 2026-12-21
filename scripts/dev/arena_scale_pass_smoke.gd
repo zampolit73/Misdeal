@@ -117,6 +117,10 @@ func _run() -> void:
 			_check(wager.get_size() == Vector2i(1280, 720), "Wager V1 native dimensions")
 			_check(plate.texture.get_image().get_data() == wager.get_data(), "Wager V1 exact campaign pixels")
 		elif id == "bone_patrol":
+			var patrol := Image.new()
+			_check(patrol.load_webp_from_buffer(FileAccess.get_file_as_bytes("res://assets/pixel/battle/arenas/bone_patrol_v3.webp")) == OK, "Patrol V3 decodes")
+			_check(plate.material == null and patrol.get_size() == Vector2i(1280, 720), "Patrol uses the static native gallery")
+			_check(plate.texture.get_image().get_data() == patrol.get_data(), "Patrol V3 exact campaign pixels")
 			_check(parapet == null, "unrelated arena has no foreground pass")
 		else:
 			_check(parapet != null and parapet.visible, "%s foreground present" % id)
