@@ -617,6 +617,35 @@
         }
       },
       "accepted_by": "watch130-67e"
+    },
+    {
+      "id": "VISUAL-FAST",
+      "status": "in_progress",
+      "stream": "tools",
+      "role": "developer",
+      "goal": "Быстрые визуальные итерации до одного полного прогона main. Чекпоинты, A/B и все финальные проверки обязательны.",
+      "next": "Собрать раннее сравнение до интеграции и сверить с полными кадрами WATCH-130.",
+      "priority": 2,
+      "needs": [],
+      "gates": [
+        "targeted",
+        "native",
+        "regression",
+        "visual",
+        "self"
+      ],
+      "source": "docs/forge/README.md",
+      "source_revision": "73f6c1958f90d8d9eb60d426da276bb69e9e368b",
+      "owner": "preview-67e",
+      "paths": [
+        ".github/workflows/table-visual.yml",
+        "scripts/qa/table_3d_session.gd",
+        "tools/dark_forge/preview.py",
+        "tools/dark_forge/test_preview.py",
+        "tools/dark_forge/performance.py",
+        "docs/forge/README.md",
+        "AGENTS.md"
+      ]
     }
   ]
 }
