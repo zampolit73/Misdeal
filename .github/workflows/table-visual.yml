@@ -5,51 +5,76 @@ on:
 permissions:
   contents: read
 jobs:
-  baseline:
+  scope:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     outputs:
-      sha: ${{ steps.pin.outputs.result }}
+      pair: ${{ steps.scope.outputs.pair }}
     steps:
-      - uses: actions/github-script@v7
-        id: pin
+      - uses: actions/checkout@v4
         with:
-          result-encoding: string
-          script: |
-            const ref = await github.rest.git.getRef({...context.repo, ref: "heads/main"})
-            return ref.data.object.sha
-  compare:
-    needs: baseline
+          sparse-checkout: tools/dark_forge
+      - name: Pin main and verify the entire candidate
+        id: scope
+        run: |
+          set -euo pipefail
+          git fetch --filter=blob:none --no-tags --depth=1 origin refs/heads/main
+          python3 tools/dark_forge/preview.py scope "$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: scope
     runs-on: ubuntu-latest
-    timeout-minutes: 22
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        size: [1280x720, 960x540]
+        side: [before, after]
     env:
-      MAIN_SHA: ${{ needs.baseline.outputs.sha }}
-      SIZE: ${{ matrix.size }}
+      PAIR: ${{ needs.scope.outputs.pair }}
     steps:
       - uses: actions/checkout@v4
-      - name: Pin main and verify the entire candidate
-        run: |
-          set -euo pipefail
-          git fetch --no-tags --depth=1 origin "$MAIN_SHA"
-          python3 tools/dark_forge/preview.py scope "$MAIN_SHA"
+        with:
+          ref: ${{ matrix.side == 'before' && fromJSON(needs.scope.outputs.pair).base || github.sha }}
+          persist-credentials: false
       - uses: ./.github/actions/forge-import
         with:
           mode: visual
           writer: 'false'
-      - name: Run matched native takes and build the offline comparison
-        run: python3 tools/dark_forge/preview.py render
-      - name: Publish paired evidence
+      - name: Run both native sizes on this revision
+        run: python3 tools/dark_forge/preview.py render ${{ matrix.side }}
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
-          name: table-preview-${{ matrix.size }}-${{ github.sha }}
+          name: takes-${{ matrix.side }}
+          path: bundle/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
+  compare:
+    needs: [scope, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      PAIR: ${{ needs.scope.outputs.pair }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/dark_forge
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: takes-*
+          path: preview
+          merge-multiple: true
+      - run: python3 tools/dark_forge/preview.py compare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: table-preview-${{ github.sha }}
           path: |
-            preview/compare.html
-            preview/scope.json
-            preview/*/native.log
+            preview/*/compare.html
+            preview/*/scope.json
+            preview/*/*/native.log
           if-no-files-found: error
           compression-level: 1
           retention-days: 14

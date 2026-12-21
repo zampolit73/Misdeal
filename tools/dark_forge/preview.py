@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-import time
+import shutil
 
 from performance import preview_scope
 
@@ -75,13 +75,14 @@ def check(log, suite, wide):
         raise ValueError("invalid native preview, see native.log")
 
 
-def report(meta, wide):
+def report(meta, wide, directory=None):
+    directory = directory or ROOT
     data = {}
     changed = 0
     for label, (fps, names) in takes(meta["suite"], wide).items():
         frames = []
         for name in names:
-            images = [(ROOT / side / name).read_bytes() for side in ("before", "after")]
+            images = [(directory / side / name).read_bytes() for side in ("before", "after")]
             if not all(images):
                 raise ValueError("empty capture "+name)
             changed += images[0] != images[1]
@@ -91,46 +92,54 @@ def report(meta, wide):
     title = f"{meta['suite']} · {meta['base'][:9]} → {meta['candidate'][:9]}"
     count = sum(len(frames) for _, frames in data.values())
     note = f"{title} · {count} пар · различаются по файлу {changed}"
-    (ROOT/"compare.html").write_text(HTML.replace("@NOTE@", note).replace("@DATA@", json.dumps(data)))
+    (directory/"compare.html").write_text(HTML.replace("@NOTE@", note).replace("@DATA@", json.dumps(data)))
     print(note)
     return note
 
 
-def capture(side, suite, wide):
-    folder = (ROOT/side).resolve()
-    folder.mkdir()
-    env = dict(os.environ, MISDEAL_LIVE_TABLE_QA=str(folder), MISDEAL_TABLE_SUITE=suite,
-               MISDEAL_DEALER_REEL=str(int(wide)), LIBGL_ALWAYS_SOFTWARE="1",
-               XDG_DATA_HOME=os.path.join(os.environ["RUNNER_TEMP"], side))
-    with (folder/"native.log").open("wb") as log:
-        subprocess.run(["timeout", "420s", "xvfb-run", "-a", ENGINE, "--path", ".",
-                        "--fixed-fps", "24", "--audio-driver", "Dummy", "--resolution",
-                        env["SIZE"], "res://scenes/qa/table_3d_run.tscn"],
-                       env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
-    check((folder/"native.log").read_text(errors="replace"), suite, wide)
+SIZES = ("960x540", "1280x720")
 
 
-def render():
-    if os.environ.get("GITHUB_ACTIONS") != "true" or not os.environ["GITHUB_REF"].startswith("refs/heads/visual/table/"):
-        raise ValueError("render only in the disposable preview checkout")
-    meta = json.loads((ROOT/"scope.json").read_text())
-    if meta != scope(meta["base"]) or meta["candidate"] != os.environ["GITHUB_SHA"]:
-        raise ValueError("checkout changed")
-    wide = os.environ["SIZE"] == "1280x720"
-    files = meta["sources"]
-    # Imported assets are identical by construction. Only swap allowlisted
-    # GDScript sources, with separate game processes and separate saves.
-    subprocess.run(["git", "diff", "--exit-code", "HEAD", "--", *files], check=True)
-    started = time.monotonic()
-    try:
-        subprocess.run(["git", "restore", "--source", meta["base"], "--", *files], check=True)
-        capture("before", meta["suite"], wide)
-    finally:
-        subprocess.run(["git", "restore", "--source", "HEAD", "--", *files], check=True)
-    capture("after", meta["suite"], wide)
-    note = report(meta, wide)
-    with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
-        print(note, f"· {time.monotonic()-started:.1f}s · preview only", file=summary)
+def render(meta, side):
+    expected = meta["base" if side == "before" else "candidate"]
+    if git("rev-parse", "HEAD").decode().strip() != expected:
+        raise ValueError("wrong render revision")
+    for size in SIZES:
+        wide = size == "1280x720"
+        folder = Path(os.environ["RUNNER_TEMP"], "frames", size)
+        folder.mkdir(parents=True)
+        target = Path("bundle", size, side)
+        target.mkdir(parents=True)
+        suite = meta["suite"]
+        env = dict(os.environ, MISDEAL_LIVE_TABLE_QA=str(folder), MISDEAL_TABLE_SUITE=suite,
+                   MISDEAL_DEALER_REEL=str(int(wide)), LIBGL_ALWAYS_SOFTWARE="1",
+                   XDG_DATA_HOME=os.path.join(os.environ["RUNNER_TEMP"], "profile-"+size))
+        log = target/"native.log"
+        with log.open("wb") as out:
+            subprocess.run(["timeout", "420s", "xvfb-run", "-a", ENGINE, "--path", ".",
+                            "--fixed-fps", "24", "--audio-driver", "Dummy", "--resolution",
+                            size, "res://scenes/qa/table_3d_run.tscn"],
+                           env=env, stdout=out, stderr=subprocess.STDOUT, check=True)
+        check(log.read_text(errors="replace"), suite, wide)
+        for _, names in takes(suite, wide).values():
+            for name in names:
+                shutil.copyfile(folder/name, target/name)
+        (target/"revision").write_text(expected)
+        print("PREVIEW_TAKE_PASS", expected, size, flush=True)
+
+
+def compare(meta):
+    for size in SIZES:
+        directory = ROOT/size
+        wide = size == "1280x720"
+        for side, revision in (("before", meta["base"]), ("after", meta["candidate"])):
+            if (directory/side/"revision").read_text() != revision:
+                raise ValueError("mismatched preview revision")
+            check((directory/side/"native.log").read_text(errors="replace"), meta["suite"], wide)
+        (directory/"scope.json").write_text(json.dumps(dict(meta, size=size), indent=2))
+        note = report(meta, wide, directory)
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+            print(size, note, "· preview only", file=summary)
 
 
 HTML = """<!doctype html><html lang="ru"><meta charset="utf-8">
@@ -164,12 +173,10 @@ bar.oninput=()=>{stop();draw()};select.value=Object.keys(data)[2];select.onchang
 
 if __name__ == "__main__":
     if sys.argv[1] == "scope":
-        meta = scope(sys.argv[2])
-        ROOT.mkdir()
-        (ROOT/".gdignore").touch()
-        (ROOT/"scope.json").write_text(json.dumps(meta, indent=2))
-        print(meta)
-    elif sys.argv[1:] == ["render"]:
-        render()
+        print("pair="+json.dumps(scope(sys.argv[2])))
+    elif sys.argv[1:] in (["render", "before"], ["render", "after"]):
+        render(json.loads(os.environ["PAIR"]), sys.argv[2])
+    elif sys.argv[1:] == ["compare"]:
+        compare(json.loads(os.environ["PAIR"]))
     else:
-        raise SystemExit("use scope SHA or render")
+        raise SystemExit("use scope SHA, render before/after or compare")

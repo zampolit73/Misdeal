@@ -16,6 +16,12 @@ For unfamiliar code use `python3 tools/dark_forge/forge.py context --paths PATH`
 
 For related tasks use one `python3 tools/dark_forge/forge.py batch --paths FILE1 FILE2` or read [memory](tools/dark_forge/memory.json) and affected tasks online. Check approved references, earlier failures, dependencies and active reservations. One lead per batch. Verify a pilot before extending it, then each item and the complete change. Use --items for multi-session series following the [guide](docs/forge/README.md). Prepare only independent inputs while checks run. Resolve forge-visual.json warnings by inspecting actual frames before claiming visual acceptance. Preserve failed checks on rework and add only confirmed lessons. Never silently promote a technical baseline to an art decision.
 
+## Local visual iterations
+
+For a series of isolated table art edits, run `python3 tools/dark_forge/forge.py plan --paths ...` with the actual files and risks. When the plan includes `preview`, use [paired Table checkpoints](docs/forge/README.md#table-visual-checkpoints) on `visual/table/<task>-<session>` before integrating the series. Keep the reservation and a pointer to the branch on main. Each preview push is a recoverable checkpoint with paired before/after renders. Inspect both sizes and motion. Fix the candidate there. If ineligible, mixed, stale or unavailable, use the existing full path. A single final edit may go straight to full validation.
+
+Integrate the finished visual diff and current board checkpoint together in one fresh main commit. Never use a preview as acceptance, skip CI on runtime changes, or replace final evidence with an earlier SHA. Follow all final main runs including campaign, F5 and GUT through completion. Preserve comparisons and publish review and acceptance separately.
+
 ## Work on Misdeal
 
 - Godot 4.7.x, typed GDScript, small data-driven changes using scenes and Resources. Prioritize the playable vertical slice. Fundamental design, C#/.NET, frameworks and new dependencies require user approval.

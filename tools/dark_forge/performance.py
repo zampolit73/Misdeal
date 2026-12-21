@@ -77,7 +77,8 @@ def plan(paths, risks=(), gates=()):
     checks.add("self")
     result = {"mode": mode, "checks": sorted(checks), "hud_only": hud_only(paths)}
     scope = preview_scope(paths)
-    if scope and mode != "FULL" and not risks - {"motion", "shader", "layout"}:
+    if (scope and mode != "FULL" and "hardware" not in checks and
+            not risks - {"motion", "shader", "layout"}):
         result["preview"] = scope
     return result
 

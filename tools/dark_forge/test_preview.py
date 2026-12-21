@@ -19,6 +19,7 @@ class PreviewTests(unittest.TestCase):
             result = plan([path, BOARD], ["motion"], ["manual"])
             self.assertEqual(result["preview"], name)
             self.assertTrue({"native", "visual", "motion", "targeted", "self", "manual"} <= set(result["checks"]))
+        self.assertNotIn("preview", plan([WATCH], gates=["hardware"]))
         for risk in ("rules", "balance", "release", "input", "performance"):
             self.assertNotIn("preview", plan([WATCH], [risk]))
 
@@ -86,3 +87,16 @@ class PreviewTests(unittest.TestCase):
             (root/"watch_0_23.webp").unlink()
             with self.assertRaises(FileNotFoundError):
                 preview.report(meta, True)
+
+    def test_wrong_revision_is_never_published(self):
+        meta = dict(base="a"*40, candidate="b"*40, suite="watch")
+        with patch.object(preview, "git", return_value=b"b"*40):
+            with self.assertRaisesRegex(ValueError, "wrong render revision"):
+                preview.render(meta, "before")
+        with tempfile.TemporaryDirectory() as d, patch.object(preview, "ROOT", Path(d)):
+            path = Path(d, "960x540", "before")
+            path.mkdir(parents=True)
+            (path/"revision").write_text(meta["candidate"])
+            with self.assertRaisesRegex(ValueError, "mismatched preview revision"):
+                preview.compare(meta)
+            self.assertFalse((path.parent/"compare.html").exists())
