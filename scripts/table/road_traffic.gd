@@ -12,7 +12,7 @@ var _lamp := 0.0
 
 
 const Animations := preload("res://scripts/battle/unit_animation_library.gd")
-const MERCHANT := preload("res://assets/pixel/travel/act2_batch4/market/merchant_idle.webp")
+const MERCHANT := "res://assets/pixel/travel/act2_batch4/market/merchant_idle.webp"
 const MEDIC := "road_field_medic"
 const TRAPPER := "road_trapper"
 const STANDARD := "road_banner"
@@ -40,7 +40,10 @@ func _ready() -> void:
 				var image := atlas.get_region(Rect2i(tile.region))
 				cells.append(_filtered(image))
 			_cels[role][state] = cells
-	_seller = _filtered(MERCHANT.get_image())
+	# Travel Batch 4 stores its WebPs as raw files under .gdignore.
+	var portrait := Image.new()
+	if FileAccess.file_exists(MERCHANT) and portrait.load_webp_from_buffer(FileAccess.get_file_as_bytes(MERCHANT)) == OK:
+		_seller = _filtered(portrait)
 
 
 func _filtered(source: Image) -> Texture2D:
@@ -156,9 +159,12 @@ func _market() -> void:
 	var counter := _ground_point(Vector2(218,437))
 	draw_set_transform(counter*unit,0.009*sin(1.87*time),unit)
 	var height := 67.0+0.65*sin(2.4*time)
-	var width := 109.0*_seller.get_width()/_seller.get_height()
-	draw_texture_rect_region(_seller,Rect2(-width*0.5,-height,width,height),
-		Rect2(0,0,_seller.get_width(),_seller.get_height()*0.61),Color(1.24,0.99,0.80))
+	if _seller != null:
+		var width := 109.0*_seller.get_width()/_seller.get_height()
+		draw_texture_rect_region(_seller,Rect2(-width*0.5,-height,width,height),
+			Rect2(0,0,_seller.get_width(),_seller.get_height()*0.61),Color(1.24,0.99,0.80))
+	else:
+		_actor(TRAPPER,Vector2(218,476),104.0,1,time*0.69,false,Color.WHITE,39.0)
 	# People pass in front of the goods, below the pitched awnings.
 	var x := 486.0-34.0*fposmod(time,16.0)
 	_actor(MEDIC,Vector2(x,486),81.0,-1,time*0.67,true,Color(0.98,0.91,0.88))

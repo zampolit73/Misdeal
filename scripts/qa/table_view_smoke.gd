@@ -315,6 +315,7 @@ func _road_stops(deck: Control) -> void:
 	var excursion := 0.0
 	var crowd: Control = world.traffic
 	assert(crowd._cels.size() == 5 and crowd._seller != null)
+	assert(crowd._seller.get_size() == Vector2(333,557))
 	for role in crowd._cels:
 		for state in ["walk","idle"]:
 			var cells: Array = crowd._cels[role][state]
