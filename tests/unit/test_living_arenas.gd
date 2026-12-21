@@ -36,10 +36,21 @@ func test_all_arena_profiles_and_original_pixels_survive_toggle() -> void:
 	var ossuary: Texture2D = node.texture
 	var gate_mask := PROFILE.mask_for("ossuary_gate")
 	node.set_arena_id("ossuary", "death_wager")
-	assert_eq(node.living_profile_id, "ossuary")
-	assert_not_null(node.material)
+	assert_eq(node.living_profile_id, "")
+	assert_null(node.material)
 	assert_ne(PROFILE.mask_for("ossuary"), gate_mask)
-	assert_same(node.texture, ossuary, "Death Wager and Gate retain the same painting")
+	assert_ne(node.texture, ossuary)
+	assert_false(node.get_node("OssuaryForegroundParapet").visible)
+	var wager := node.texture
+	node.set_living_enabled(false)
+	node.set_living_enabled(true)
+	assert_null(node.material)
+	assert_same(node.texture, wager)
+	node.set_arena_id("ossuary", "ossuary_gate")
+	assert_same(node.texture, ossuary)
+	assert_true(node.get_node("OssuaryForegroundParapet").visible)
+	assert_eq(node.living_profile_id, "ossuary_gate")
+	assert_not_null(node.material)
 	assert_eq(PROFILE.masks.size(), PROFILE.ALL_PROFILES.size())
 
 func test_released_court_plate_and_legacy_comparison_remain_distinct() -> void:
@@ -215,10 +226,10 @@ func test_identical_real_battle_results_with_fx_on_and_off() -> void:
 			act2_unprofiled.append(encounter.encounter_id)
 		else:
 			assert_false(profile_id.is_empty(), encounter.encounter_id)
-		# Lab B, Grave Bell B and Funeral Procession B are static encounter-local
+		# Lab, Grave Bell, Funeral Procession and Death Wager are static encounter-local
 		# art overrides. Keep their legacy arena classification for routing,
 		# but do not require the original painting's mismatched motion mask.
-		if encounter.encounter_id in [BACKDROP.LABORATORY_ENCOUNTER, BACKDROP.GRAVE_BELL_ENCOUNTER, BACKDROP.FUNERAL_PROCESSION_ENCOUNTER]:
+		if encounter.encounter_id in [BACKDROP.LABORATORY_ENCOUNTER, BACKDROP.GRAVE_BELL_ENCOUNTER, BACKDROP.FUNERAL_PROCESSION_ENCOUNTER, BACKDROP.WAGER_ENCOUNTER]:
 			profile_id = ""
 		var baseline: Array = await _battle_result(encounter, profile_id, false)
 		var animated: Array = await _battle_result(encounter, profile_id, true)

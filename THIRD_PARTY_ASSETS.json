@@ -3344,15 +3344,15 @@
       "status": "verified",
       "origin": "original",
       "author": "DARK FORGE / Misdeal project; repository author zampolit73",
-      "revision": "QC-17 live shaders at d97fe70d8d7a007271c06f86805c7c28a355f35f; individual commit history in evidence",
+      "revision": "QC-17 live shaders at d97fe70d8d7a007271c06f86805c7c28a355f35f; Burning Hay updated by 9ce6a603922b5126f82d2f91232be1e9a6f8a27a, see evidence",
       "obtained_on": "2026-12-10",
       "licenses": [
         "PROJECT-ORIGIN"
       ],
-      "rights_review": "Reviewed each exact source and project implementation history. All six current main SHA-256 independently computed and match the failed import runner inventory. Project-specific analytic masks and standard shader math sampling existing approved plates; no third-party shader library, imported code, new media or dependency identified in reviewed history. Existing plate and reference rights remain subject to prior review; no legacy or commercial clearance. PROJECT-ORIGIN is a provenance marker, not a legal license.",
+      "rights_review": "Reviewed each exact source and project implementation history. Original six hashes matched the import inventory. Re-reviewed the Burning Hay sampler refactor on 2026-12-21. Project-specific analytic masks and standard shader math sampling existing approved plates; no third-party shader library, imported code, new media or dependency identified in reviewed history. Existing plate and reference rights remain subject to prior review; no legacy or commercial clearance. PROJECT-ORIGIN is a provenance marker, not a legal license.",
       "evidence": "docs/provenance/qc17-live-arena-shaders.md",
       "files": {
-        "shaders/burning_hay_living.gdshader": "e79b6235a1f749618e7054ca6edcc8fc6e191e7c5838db4e74a55e8a968cfc93",
+        "shaders/burning_hay_living.gdshader": "f9fa455b397fe90f00381c72a4f10d27dcbd1f004ea4cb941b0436a2f79a027b",
         "shaders/captains_yard_living.gdshader": "c5cd48e9c372c7f0835c804145c6512d33e2e9d36e4de16203f0616f49a3faa1",
         "shaders/mill_water_living.gdshader": "d7347864c513d881a6d6077a60a81f0d3aaff6b400666f98f584500929608fbf",
         "shaders/night_collectors_living.gdshader": "d2e9a8d45eedfc0c6815e26f3fe8b91737dc53eff1933ef3789d650284040365",
@@ -3855,6 +3855,22 @@
       "evidence": "docs/qa/WARDEN_D420_30_REVIEW.md",
       "files": {
         "assets/pixel/units/enemy_visual_polish/bone_warden.webp.b64": "ee969fc7714d8bf55c245ff462766f5f3ce1e896db0063113332e05c497364b1"
+      }
+    },
+    {
+      "id": "death-wager-hall-v1",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "exec-43ee25dc-50d0-4dfd-a0f3-f99b4f56bc00",
+      "obtained_on": "2026-12-21",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Owner selected project-derived art for the game. Existing release review applies.",
+      "evidence": "docs/qa/arena_scale_pass/production.md",
+      "files": {
+        "assets/pixel/battle/arenas/death_wager_v1.webp": "e66e16f15a58f46ec39c4735104d733f1f874d51476736d632e6f5f63fad4ff9"
       }
     },
     {

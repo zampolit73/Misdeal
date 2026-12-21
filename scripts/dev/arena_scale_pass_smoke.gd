@@ -97,7 +97,14 @@ func _run() -> void:
 		await process_frame
 		var plate: TextureRect = battle.battle_backdrop
 		var parapet := plate.get_node_or_null("OssuaryForegroundParapet") as Polygon2D
-		if id == "bone_patrol":
+		if id == "death_wager":
+			_check(parapet == null, "Wager keeps the front steps clear")
+			_check(plate.material == null, "No ossuary shader on Wager")
+			var wager := Image.new()
+			_check(wager.load_webp_from_buffer(FileAccess.get_file_as_bytes("res://assets/pixel/battle/arenas/death_wager_v1.webp")) == OK, "Wager V1 decodes")
+			_check(wager.get_size() == Vector2i(1280, 720), "Wager V1 native dimensions")
+			_check(plate.texture.get_image().get_data() == wager.get_data(), "Wager V1 exact campaign pixels")
+		elif id == "bone_patrol":
 			_check(parapet == null, "unrelated arena has no foreground pass")
 		else:
 			_check(parapet != null and parapet.visible, "%s foreground present" % id)

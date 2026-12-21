@@ -46,7 +46,9 @@ const FUNERAL_PROCESSION_ENCOUNTER := "funeral_procession"
 const FUNERAL_PROCESSION_PLATE_PATH := "res://assets/pixel/battle/arenas/qa_art_correction_85/funeral_procession_b.webp"
 const COURT_QA_LEGACY_PATH := "res://assets/pixel/battle/arenas/court_of_the_mute_d265_rich_qa.webp.b64"
 const BACKDROP_SIZE := Vector2i(1280, 720)
-const OSSUARY_PARAPET_ENCOUNTERS := ["ossuary_gate", "death_wager"]
+const WAGER_ENCOUNTER := "death_wager"
+const WAGER_PLATE_PATH := "res://assets/pixel/battle/arenas/death_wager_v1.webp"
+const OSSUARY_PARAPET_ENCOUNTERS := ["ossuary_gate", WAGER_ENCOUNTER]
 # Exact pixel-space upper silhouette of the near parapet in the shared painting.
 const OSSUARY_PARAPET := [
 	Vector2(0, 462), Vector2(21, 455), Vector2(21, 444), Vector2(34, 430), Vector2(51, 446), Vector2(56, 466), Vector2(73, 477), Vector2(121, 487),
@@ -110,6 +112,8 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 		encounter_plate_path = GRAVE_BELL_PLATE_PATH
 	elif arena_id == ARENA_GRAVEYARD and encounter_id == FUNERAL_PROCESSION_ENCOUNTER:
 		encounter_plate_path = FUNERAL_PROCESSION_PLATE_PATH
+	elif arena_id == ARENA_OSSUARY and encounter_id == WAGER_ENCOUNTER:
+		encounter_plate_path = WAGER_PLATE_PATH
 	var has_encounter_plate := false
 	if not encounter_plate_path.is_empty():
 		texture = _get_runtime_texture(arena_id, encounter_plate_path)
@@ -120,7 +124,8 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 	# for the original paintings and must not distort these compositions.
 	living_profile_id = "" if has_encounter_plate else LIVING_PROFILE.for_encounter(arena_id, encounter_id)
 	_configure_living_arena()
-	_configure_ossuary_parapet(encounter_id)
+	# Only the original painting has a parapet, including on fallback.
+	_configure_ossuary_parapet("" if has_encounter_plate else encounter_id)
 
 
 func _configure_ossuary_parapet(encounter_id: String) -> void:

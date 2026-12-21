@@ -12,3 +12,7 @@
 | shaders/water_gate_living.gdshader | [79e1c4b](https://github.com/zampolit73/Misdeal/commit/79e1c4b) | [9a52aaa](https://github.com/zampolit73/Misdeal/commit/9a52aaa1de3ab04364aae89307233361d1471c60) | 9147024a83a10a6e9b55f6f2220028e08b60ee1f | d612c6529e08b01657a6094507dd279e630e8e32d69d779bd4bef552eaa4d334 | Masked local water crests |
 
 Correct Watchtower filename is watchtower_rain_living.gdshader. Prior candidate/native evidence: [QC-17 handoff](../qa/REFERENCE_GAP_CLOSURE_HANDOFF.md). No shader/art edits. Actual DEV inventory must pass on checkout before asset import. No new runtime test or release clearance claimed.
+
+## 2026-12-21 · Burning Hay
+
+The table above records the original review. The parent of [9ce6a603](https://github.com/zampolit73/Misdeal/commit/9ce6a603922b5126f82d2f91232be1e9a6f8a27a) matches the original Burning Hay digest. Reviewed the full shader diff. It moves the two flame texture samples into fragment(), retaining the project anchors and flame masks. No new external inputs or dependencies. The shader at 941cc661 is identical to that commit with SHA-256 f9fa455b397fe90f00381c72a4f10d27dcbd1f004ea4cb941b0436a2f79a027b. Updated registry only. Release review remains separate.

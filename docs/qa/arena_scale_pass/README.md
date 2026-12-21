@@ -1,5 +1,7 @@
 # Arena scale pass · Act I + Southern Road
 
+21 December update. [Death Wager V1](production.md) has its own open steps. The shared parapet checks below now apply only to the original ossuary painting.
+
 The preceding audit compared the first real placement of 44 encounters over
 38 backgrounds at 1280×720. This pass changes only the flagged cases:
 
@@ -7,7 +9,7 @@ The preceding audit compared the first real placement of 44 encounters over
   enemy slots at stage right stay clear of the mechanism, in both formations.
 - **Firing Square:** archer positions move into the clear area in each
   formation and the right reserve retains its wide flank in wave II.
-- **Ossuary Gate / Death Wager:** the shared low parapet uses an exact UV-mapped
+- **Ossuary Gate:** the low parapet uses an exact UV-mapped
   contour of already painted pixels, above unit feet and below labels and HUD.
   Triangulated with no added art and samples the same texture and material.
   Formation/bounds remain unchanged.
