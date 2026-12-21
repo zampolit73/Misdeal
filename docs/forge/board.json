@@ -695,7 +695,7 @@
       "stream": "table",
       "role": "character",
       "goal": "Волшебник W01–W15. Геометрия, взгляд, речь, одежда, руки, свет и реакции за столом обоих актов без изменения правил.",
-      "next": "visual/table/wizard-w15-a764 · W08–09 · 4.8 parse clean. Inspect raised piping, crown and shoulders in motion. Next W10–11.",
+      "next": "visual/table/wizard-w15-a764 · W10–11 · 4.8 parse clean. Compare hand, nail rims, metal and hand contact at both scales. Next W12–14.",
       "priority": 2,
       "needs": [],
       "gates": [
