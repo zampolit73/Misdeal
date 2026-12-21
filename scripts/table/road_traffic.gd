@@ -9,12 +9,25 @@ const IRON := Color("636171")
 var stop := 0
 var time := 0.0
 var breeze := 0.0
-var lean := 0.0
+const FOCAL := 360.0 / tan(PI / 8.0)
+const CENTER := Vector2(640,360)
+var _view := Transform3D.IDENTITY
 var _frame := -1
 var _lamp := 0.0
 
 
-func sample(place: int, hours: float, wind: float, yaw: float, hang: float) -> void:
+func follow(view: Transform3D) -> void:
+	_view = view
+	queue_redraw()
+
+
+func project_point(pixel: Vector2, distance: float) -> Vector2:
+	var plane := (pixel-CENTER)*distance/FOCAL
+	var point := _view * Vector3(plane.x,-plane.y,-distance)
+	return CENTER + Vector2(point.x,-point.y)*FOCAL/(-point.z)
+
+
+func sample(place: int, hours: float, wind: float, hang: float) -> void:
 	var frame := floori(24.0*hours)
 	if frame==_frame and place==stop:
 		return
@@ -22,7 +35,6 @@ func sample(place: int, hours: float, wind: float, yaw: float, hang: float) -> v
 	time = hours
 	stop = place
 	breeze = wind
-	lean = yaw
 	_lamp = hang
 	queue_redraw()
 
@@ -62,9 +74,19 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO)
 
 
+func _ground_point(p: Vector2) -> Vector2:
+	var distance := 36.0
+	if stop==0:
+		distance = 36.0/(1.0+smoothstep(300.0,392.0,p.y))
+	elif stop==2:
+		var awning := maxf(1.0-smoothstep(398.0,610.0,p.x),smoothstep(1000.0,1133.0,p.x))
+		distance = 36.0/(1.0+maxf(awning,smoothstep(407.0,490.0,p.y)))
+	return project_point(p,distance)
+
+
 func _pose(p: Vector2, s: float, facing: int) -> void:
 	var unit := size/Vector2(1280,720)
-	draw_set_transform((p-Vector2(lean*2,0))*unit,0,Vector2(s*facing,s)*unit)
+	draw_set_transform(_ground_point(p)*unit,0,Vector2(s*facing,s)*unit)
 	draw_line(Vector2(-12,0),Vector2(11,1),Color(0.09,0.04,0.08,0.52),3.5,true)
 
 
@@ -75,7 +97,7 @@ func _road(u: float, actor: int) -> void:
 		return
 	for i in 4:
 		var a := float(i)
-		draw_circle(path-Vector2(13+a*3,5+4*sin(2*time+a)),s*(6+a),Color(0.84,0.63,0.43,0.09))
+		draw_circle(_ground_point(path)-Vector2(13+a*3,5+4*sin(2*time+a)),s*(6+a),Color(0.84,0.63,0.43,0.09))
 	_pose(path,s,-1)
 	if actor==1:
 		_walker(time*7,false,OAK)
@@ -195,7 +217,7 @@ func _birds() -> void:
 		var x := flight*86.0-23*i
 		var y := 199+21*cos(i*3.6)+9*sin(i*4+time*1.4)
 		var tip := 3.7*sin(time*8+i*4.1)
-		var center := Vector2(x,y)
+		var center := project_point(Vector2(x,y),70.0)
 		for s in [-1,1]:
 			var wrist := center+Vector2(s*2,-1.5)
 			draw_line(center,wrist,Color("51373a"),1.27,true)
@@ -203,6 +225,7 @@ func _birds() -> void:
 
 
 func _smoke(origin: Vector2, tone: Color) -> void:
+	origin = project_point(origin,18.0 if stop==3 else 36.0)
 	for i in 23:
 		var u := fmod(time*0.10+i/23.0,1.0)
 		var p := origin+Vector2(u*(43+11*breeze+9*sin(15*u+time)), -u*96)
@@ -211,12 +234,12 @@ func _smoke(origin: Vector2, tone: Color) -> void:
 
 func _atmosphere() -> void:
 	var power := 0.84+0.16*sin(time*0.64)
-	var halo := Vector2(141+_lamp*115-9*lean,207)
+	var halo := project_point(Vector2(141+_lamp*115,207),13.32)
 	for i in 12:
 		draw_circle(halo,52-i*3.1,Color(1,0.56,0.15,(0.013+0.004*stop)*power))
 	if stop<3:
 		for i in 3:
-			var top := Vector2(950+36*i+7*breeze,157)
+			var top := project_point(Vector2(950+36*i+7*breeze,157),105.0)
 			var end := top+Vector2(-172+14*i,294)
 			var beam := Color(1,0.84,0.55,0.069*power)
 			draw_polygon(PackedVector2Array([top,top+Vector2(12,0),end+Vector2(44,0),end]),
@@ -226,4 +249,4 @@ func _atmosphere() -> void:
 		var x := fposmod(a*117.2+time*7.3+7*breeze+9*sin(time+a),1280)
 		var y := 172+fposmod(a*47.2-time*3.8+11*sin(1.34*time+a),329)
 		var glow := (0.24+0.17*sin(a+time*1.31))*power
-		draw_circle(Vector2(x,y),0.46+0.48*absf(sin(a*3.41)),Color(1,0.82,0.53,glow),true,-1,true)
+		draw_circle(project_point(Vector2(x,y),14.0),0.46+0.48*absf(sin(a*3.41)),Color(1,0.82,0.53,glow),true,-1,true)

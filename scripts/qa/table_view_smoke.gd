@@ -316,11 +316,24 @@ func _road_stops(deck: Control) -> void:
 	var fields := 0.0
 	for place in 4:
 		world.visit(1+4*place)
-		for frame in 30:
-			world.advance(1.0/12.0)
+		# Use the existing offer focus while the HUD is hidden. Sample both
+		# directions, then release the camera before the next location.
+		for frame in 48:
+			if frame in [0, 5, 18, 34]:
+				dealer._look(0 if frame == 5 else (1 if frame == 18 else -1))
+			world.advance(1.0/24.0)
 			await RenderingServer.frame_post_draw
 			var shot := get_viewport().get_texture().get_image()
-			if frame == 9:
+			if frame in [17, 33]:
+				var sign_x := -1.0 if frame == 17 else 1.0
+				var eye: Vector3 = world.finish.get_shader_parameter("eye")
+				assert(eye.x*sign_x > 0.17)
+				var point := Vector2(640,360)
+				var far_x: float = world.traffic.project_point(point,105.0).x
+				var near_x: float = world.traffic.project_point(point,18.0).x
+				assert((far_x-near_x)*sign_x > 7.0)
+				print("ROAD_PARALLAX ",place," frame=",frame," far-near=",far_x-near_x)
+			if frame == 3:
 				assert(shot.save_png(target.path_join("Southern_%d.png" % place)) == OK)
 				# Probe the rendered scene. Uniform values alone cannot tell
 				# whether the CanvasItem actually bound the material.
@@ -344,12 +357,12 @@ func _road_stops(deck: Control) -> void:
 					print("ROAD_FOOT_VARIATION ",ground_change)
 					assert(ground_change>0.04)
 			assert(shot.save_webp(target.path_join("stop_%d_%03d.webp" % [place,frame]),true,0.95) == OK)
-	assert(absf(world.hours-start-10.0)<0.001)
+	assert(absf(world.hours-start-8.0)<0.001)
 	assert(absf(world.pavilion.rotor.rotation.z-before)>0.05)
 	world.hours = live_hours
 	world.visit(original)
 	view.set_process(true)
-	print("ROAD_STOPS_PASS slots=13 presentations=4 frames=120 F4=13")
+	print("ROAD_STOPS_PASS slots=13 presentations=4 frames=192 fps=24 F4=13")
 
 
 # Last capture before unloading. Reframe the live rig after a real checkpoint

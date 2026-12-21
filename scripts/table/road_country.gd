@@ -21,6 +21,8 @@ var _sky: TextureRect
 var chapter := -1
 var hours := 0.0
 var _stage: Node3D
+var _rest_view: Transform3D
+var _last_view := Transform3D.IDENTITY
 var _curtain: Array[ShaderMaterial] = []
 
 
@@ -33,7 +35,8 @@ func install(dealer: Node3D, sky: TextureRect, silk: Texture2D) -> void:
 	name = "SouthernRoad"
 	pavilion.name = "Pavilion"
 	add_child(pavilion)
-	pavilion.build(dealer.camera.transform,silk)
+	_rest_view = dealer.camera.transform
+	pavilion.build(_rest_view,silk)
 	_build_platform()
 	# A separate canvas behind the 3D silhouettes keeps all scenery out of
 	# the HUD, including when a hand or book crosses a roadside prop.
@@ -55,7 +58,56 @@ render_mode unshaded;
 uniform int stop_id;
 uniform float hours;
 uniform float gust;
-uniform float yaw;
+uniform mat3 view_axes;
+uniform vec3 eye;
+uniform float focal;
+// Camera-space distances in the original seated view. The existing rails
+// and mill are at 15.2 and 21. Map the field, boat and stalls behind them.
+float inverse_depth(vec2 p){
+	float far_plane=1.0/105.0;
+	float middle=1.0/36.0;
+	float front=1.0/18.0;
+	if(stop_id==0){
+		// The farm remains rigid. The falling road joins the close wheat.
+		float fields=smoothstep(300.0,392.0,p.y);
+		float hill=mix(far_plane,middle,smoothstep(198.0,254.0,p.y));
+		return mix(hill,front,fields);
+	}
+	if(stop_id==1){
+		// Keep rigging, vessel and its reflection on a single plane.
+		// Transition across open water, never across the mast or the houses.
+		float boat=1.0-smoothstep(405.0,675.0,p.x);
+		float wharf=smoothstep(710.0,878.0,p.x)*smoothstep(132.0,211.0,p.y);
+		float water=smoothstep(376.0,484.0,p.y);
+		float bank=mix(far_plane,middle,wharf);
+		return mix(bank,front,max(boat,water));
+	}
+	if(stop_id==2){
+		// World coordinates here precede the vertical fair/gate art fit.
+		float left_stalls=1.0-smoothstep(398.0,610.0,p.x);
+		float right_stalls=smoothstep(1000.0,1133.0,p.x);
+		float awning=max(left_stalls,right_stalls)*smoothstep(135.0,196.0,p.y);
+		float fort=mix(far_plane,middle,smoothstep(254.0,321.0,p.y));
+		return mix(fort,front,max(awning,smoothstep(407.0,490.0,p.y)));
+	}
+	// The brazier and wagon stand in front of the wall. Keep both towers,
+	// pennants, torches and the patrol at the same distance.
+	float gate=smoothstep(620.0,771.0,p.x);
+	float wagon=(1.0-smoothstep(392.0,599.0,p.x))*smoothstep(157.0,280.0,p.y);
+	return mix(mix(far_plane,middle,gate),front,wagon);
+}
+vec2 project_road(vec2 pixel){
+	// Reproject the actual camera ray onto planes parallel to the rest
+	// image. Interpolate inverse distance in open areas to avoid cut seams.
+	vec2 center=vec2(640.0,360.0);
+	vec2 scale=vec2(focal,-focal);
+	vec3 ray=view_axes*vec3((pixel-center)/scale,-1.0);
+	vec2 slope=ray.xy/(-ray.z);
+	vec2 sky=center+scale*slope;
+	vec2 baseline=scale*(eye.xy+eye.z*slope);
+	vec2 estimate=sky+baseline*inverse_depth(sky);
+	return sky+baseline*inverse_depth(estimate);
+}
 uniform float cloud;
 uniform sampler2D standard_map : source_color, filter_linear_mipmap;
 float area(vec2 p,vec2 center,vec2 extent){
@@ -77,7 +129,7 @@ vec3 pennant(vec3 under,vec2 p,vec2 origin,vec2 size){
 	return under;
 }
 void fragment(){
-	vec2 p=SCREEN_UV*vec2(1280.0,720.0);
+	vec2 p=project_road(SCREEN_UV*vec2(1280.0,720.0));
 	float t=hours;
 	// Keep distant roofs in the openings below the valance.
 	// Leave the skyline at its authored height and gradually compress
@@ -90,7 +142,7 @@ void fragment(){
 	}
 	float near_field=smoothstep(281.0,641.0,p.y);
 	float air=1.0-smoothstep(119.0,206.0,p.y);
-	p.x+=yaw*(1.6+6.5*near_field)+air*5.3*sin(0.093*t);
+	p.x+=air*5.3*sin(0.093*t);
 	vec2 anchor=p;
 	float water=0.0;
 	float glow=0.0;
@@ -104,7 +156,7 @@ void fragment(){
 		// The foot of the sail stays on deck and the hull stays rigid.
 		float sail=area(p,vec2(248.0,246.0),vec2(86.0,112.0));
 		p.x+=sail*(2.65*gust+sin(0.063*p.y+1.73*t));
-		water=smoothstep(385.0,426.0,p.y)*(1.0-smoothstep(443.0,540.0,p.y))
+		water=smoothstep(409.0,426.0,p.y)*(1.0-smoothstep(443.0,540.0,p.y))
 			*(1.0-smoothstep(825.0,984.0,p.x));
 		p.x+=water*(1.95*sin(0.61*p.y+1.54*t)+1.08*cos(0.3*p.y-1.45*t));
 		p.y+=water*1.32*sin(0.28*p.y+0.07*p.x+1.07*t);
@@ -139,7 +191,24 @@ void fragment(){
 	finish.set_shader_parameter("standard_map",dealer._standard_texture())
 	# CanvasItem takes the material RID when assigned. Bind only after the
 	# shader exists. Keep the current landscape even without shader support.
+	finish.set_shader_parameter("focal",Traffic.FOCAL)
+	_follow_camera(Transform3D.IDENTITY)
 	sky.material = finish
+
+
+func _process(_delta: float) -> void:
+	# As a child we run after the dealer has applied the current card focus.
+	# Leave the animation clock with RoadPresentation, including the F4 pause.
+	var pose: Transform3D = _rest_view.affine_inverse() * _stage.camera.transform
+	if not pose.is_equal_approx(_last_view):
+		_follow_camera(pose)
+
+
+func _follow_camera(pose: Transform3D) -> void:
+	_last_view = pose
+	finish.set_shader_parameter("view_axes",pose.basis)
+	finish.set_shader_parameter("eye",pose.origin)
+	traffic.follow(pose.affine_inverse())
 
 
 # All dimensions are in the dealer's world space. The floor under the feet
@@ -220,13 +289,11 @@ func advance(delta: float) -> void:
 	hours += delta
 	var breeze := 0.64*sin(hours*1.36)+0.27*sin(hours*2.73)+0.19*cos(hours*0.55)
 	var sunlight := 0.75+0.18*cos(hours*0.37)+0.07*sin(hours*0.93)
-	var yaw: float = _stage.lean
 	pavilion.advance(delta,hours,breeze)
 	finish.set_shader_parameter("hours",hours)
 	finish.set_shader_parameter("gust",breeze)
 	finish.set_shader_parameter("cloud",sunlight)
-	finish.set_shader_parameter("yaw",yaw)
-	traffic.sample(chapter,hours,breeze,yaw,pavilion.lamp.rotation.z)
+	traffic.sample(chapter,hours,breeze,pavilion.lamp.rotation.z)
 	_stage._window_key.light_energy = (2.12+0.66*sunlight)*(0.71 if chapter==3 else 1.0)
 	var light: Vector3 = GRADE[chapter]
 	var incident := Vector4(light.x,light.y,light.z,0.85+sunlight*0.15)
