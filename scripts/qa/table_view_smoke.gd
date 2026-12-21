@@ -328,6 +328,14 @@ func _road_stops(deck: Control) -> void:
 				hood.resize(1,1,Image.INTERPOLATE_LANCZOS)
 				var pile := hood.get_pixel(0,0)
 				assert(pile.b+0.06>pile.r)
+				# A clamped last texel used to stretch the gate foreground
+				# into vertical stripes below the last strip of road.
+				if place==3:
+					var ground_change := 0.0
+					for x in range(9,132,3):
+						ground_change += absf(shot.get_pixel(x,683).get_luminance()-shot.get_pixel(x,704).get_luminance())
+					print("ROAD_FOOT_VARIATION ",ground_change)
+					assert(ground_change>0.04)
 			assert(shot.save_webp(target.path_join("stop_%d_%03d.webp" % [place,frame]),true,0.95) == OK)
 	assert(absf(world.hours-start-10.0)<0.001)
 	assert(absf(world.pavilion.rotor.rotation.z-before)>0.05)

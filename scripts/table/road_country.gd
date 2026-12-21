@@ -75,8 +75,14 @@ void fragment(){
 	vec2 p=SCREEN_UV*vec2(1280.0,720.0);
 	float t=hours;
 	// Keep distant roofs in the openings below the valance.
-	if(stop_id==2) p.y=(p.y-101.0)/0.88;
-	if(stop_id==3) p.y=(p.y-46.0)/0.865;
+	// Leave the skyline at its authored height and gradually compress
+	// the near ground instead of clamping a strip at the foot of the frame.
+	if(stop_id>=2){
+		float top=stop_id==2?101.0:46.0;
+		float scale_y=stop_id==2?0.88:0.865;
+		float perspective=smoothstep(395.0,720.0,p.y);
+		p.y=(p.y-top-(720.0-top-720.0*scale_y)*perspective)/scale_y;
+	}
 	float near_field=smoothstep(281.0,641.0,p.y);
 	float air=1.0-smoothstep(119.0,206.0,p.y);
 	p.x+=yaw*(1.6+6.5*near_field)+air*5.3*sin(0.093*t);

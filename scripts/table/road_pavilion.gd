@@ -66,20 +66,19 @@ void fragment(){
 	vec3 c=COLOR.rgb;
 	float dust=fleck(floor(p*1.2));
 	if(k>0.5 && k<2.5){
-		vec2 cloth_uv=UV;
+		vec3 dye=texture(silk,UV).rgb;
 		if(k>1.5){
-			// Sample just inside the wings. Avoid doubling the painted ties.
-			float side=step(0.5,UV.x);
-			float u=min(UV.x,1.0-UV.x);
-			float bound=smoothstep(116.0,147.0,p.y)*(1.0-smoothstep(224.0,288.0,p.y));
-			float return_uv=clamp(u*0.982,0.004,0.25);
-			return_uv=mix(return_uv,clamp(return_uv,0.008,0.054),bound);
-			// Fold the return behind the tie. Keep the sampled strip fully
-			// inside the damask, even at maximum lean or when the hem lifts.
-			cloth_uv.x=mix(return_uv,1.0-return_uv,side);
-			cloth_uv.y=mix(UV.y,(259.0+0.64*(p.y-166.0))/720.0,bound);
+			// The source narrows to just 52 cloth pixels under the tie.
+			// Remap the full return to a continuous strip inside the left
+			// wing. Blend colours above it, never UVs across the painted sky.
+			float x=min(p.x,1280.0-p.x);
+			float spread=smoothstep(190.0,513.0,p.y);
+			float s=clamp((x+22.0)/(97.0+38.0*spread),0.0,1.0);
+			float sy=clamp(226.0+0.77*(p.y-132.0),224.0,521.0);
+			float sx=mix(26.0*(1.0-spread)+2.0,74.0+34.0*spread,s);
+			vec3 pleat=texture(silk,vec2(sx,sy)/vec2(1280.0,720.0)).rgb;
+			dye=mix(dye,pleat,smoothstep(92.0,124.0,p.y));
 		}
-		vec3 dye=texture(silk,cloth_uv).rgb;
 		// Clip the last sky pixels at the hand-traced embroidered scallops.
 		if(k<1.5 && dye.b>dye.r*0.94 && dye.g>0.18) discard;
 		vec3 n=normalize(cross(dFdx(local),dFdy(local)));

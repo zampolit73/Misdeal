@@ -57,8 +57,8 @@ func _draw() -> void:
 			_smoke(Vector2(321,333),Color(0.41,0.38,0.42,0.22))
 			for i in 4:
 				var patrol := sin(0.56*time+1.54*i)
-				_pose(Vector2(971+31*i+13*patrol,339+11*i+3*sin(i)),0.82+0.096*i,1 if i<2 else -1)
-				_walker(patrol*6,true,Color("733227"))
+				_pose(Vector2(971+31*i+13*patrol,351+10*i+3*sin(i)),0.86+0.098*i,1 if i<2 else -1)
+				_walker(patrol*6,true,Color("4c2720"))
 	draw_set_transform(Vector2.ZERO)
 
 
@@ -89,6 +89,9 @@ func _road(u: float, actor: int) -> void:
 
 func _walker(phase: float, guard: bool, coat: Color) -> void:
 	var step := sin(phase)
+	if guard:
+		_sentry(step,cos(phase))
+		return
 	var hip := Vector2(0,-12-absf(step))
 	for side: int in [-1,1]:
 		var ankle := Vector2(side*5*step,-1-maxf(0,side*cos(phase))*3)
@@ -100,13 +103,43 @@ func _walker(phase: float, guard: bool, coat: Color) -> void:
 	draw_line(hip+Vector2(-4,-3),hip+Vector2(4,-3),INK,2)
 	draw_circle(hip+Vector2(1,-15),4.2,INK)
 	draw_circle(hip+Vector2(2,-15),2.9,Color("c48752"))
-	draw_line(hip+Vector2(-3,-17),hip+Vector2(4,-17),IRON if guard else OAK,4,true)
-	if guard:
-		draw_line(Vector2(8,0),hip+Vector2(10,-28),INK,1.7,true)
-		draw_line(hip+Vector2(10,-28),hip+Vector2(10,-32),Color("e3bc80"),2,true)
-		draw_circle(hip+Vector2(4,-5),6.6,INK)
-		draw_circle(hip+Vector2(4,-5),5.1,CLOAK)
-		draw_circle(hip+Vector2(4,-5),2,WHEAT)
+	draw_line(hip+Vector2(-3,-17),hip+Vector2(4,-17),OAK,4,true)
+
+
+func _sentry(step: float, stride: float) -> void:
+	# Pikes, kettle hats and a shaded kite shield at a 30 px body height.
+	var y := -13.0-1.4*absf(step)
+	var near := Color("251922")
+	var iron := Color("4f4142")
+	var copper := Color("b37a48")
+	draw_line(Vector2(-11,1),Vector2(10,1),Color(0.12,0.06,0.09,0.39),3,true)
+	for side in [-1,1]:
+		var toe := Vector2(side*(2+step*3.8),-1.0-maxf(0,side*stride)*2.1)
+		var knee := Vector2(1.5+toe.x*0.7,-6.8)
+		draw_line(Vector2(side*2,y),knee,near,4.1,true)
+		draw_line(knee,toe,near,3.2,true)
+		draw_line(toe,toe+Vector2(2,0),near,2.1,true)
+	var tip := Vector2(11.0+1.5*step,y-29)
+	draw_line(Vector2(7,-1),tip,Color("34211a"),1.6,true)
+	draw_colored_polygon(PackedVector2Array([tip+Vector2(-1.6,2),tip+Vector2(0.6,-5),tip+Vector2(1.5,2)]),iron)
+	draw_line(tip+Vector2(0.5,-5),tip+Vector2(1.2,1),copper,0.74,true)
+	draw_colored_polygon(PackedVector2Array([Vector2(-6,y-10),Vector2(-1,y-12),Vector2(6,y-9),
+		Vector2(5,y),Vector2(7,y+5),Vector2(-8+1.5*step,y+5)]),near)
+	draw_line(Vector2(4,y-8),Vector2(8,y-4),iron,4,true)
+	draw_line(Vector2(5,y-7),Vector2(9,y-4),copper,0.8,true)
+	draw_circle(Vector2(0,y-14),3.8,near)
+	draw_line(Vector2(2,y-15),Vector2(2,y-12),Color("926045"),1.9,true)
+	draw_arc(Vector2(0,y-15),3,PI,TAU,6,iron,2.2,true)
+	draw_line(Vector2(-4.7,y-15),Vector2(5,y-15.6),near,1.8,true)
+	draw_line(Vector2(1.0,y-18),Vector2(3.5,y-16),copper,0.88,true)
+	var rim := PackedVector2Array([Vector2(-8,y-7),Vector2(-3,y-10),Vector2(2,y-8),
+		Vector2(1,y+0.5),Vector2(-2,y+4),Vector2(-7,y+0.5),Vector2(-8,y-7)])
+	draw_colored_polygon(rim,Color("452425"))
+	draw_polyline(rim,Color("20161c"),1.4,true)
+	draw_line(rim[1],rim[2],copper,0.8,true)
+	draw_line(rim[2],rim[3],Color("815136"),0.7,true)
+	draw_circle(Vector2(-3,y-4),1.6,near)
+	draw_circle(Vector2(-2.6,y-4.4),0.83,copper)
 
 
 func _horse(rider: bool) -> void:
