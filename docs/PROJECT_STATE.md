@@ -2,6 +2,8 @@
 
 Обновлено 21 декабря 2026 года. Здесь хранится проверенное состояние игры. [Следующие действия](forge/board.json) и [правила продолжения](HANDOFF.md) ведутся отдельно. При расхождении проверьте изменения main после указанной ревизии.
 
+**Акт I · 21 декабря 2026** Для «Стража склепа» подключён [фон V4](qa/arena_scale_pass/production.md) со знаменем D416. Остальные встречи склепа сохраняют свои фоны.
+
 ## Campaign and persistence
 
 - **Act I:** 45 ordinary registered cards plus Bone Warden XIII. The run resolves 12 cards before XIII. The ordinary pool has context gates, including Ranger for Jack. Cinematic Travel V5 covers 24 Act I event locations with approved sources and configured fallback.

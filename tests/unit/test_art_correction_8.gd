@@ -103,8 +103,16 @@ func test_approved_lab_is_encounter_local_and_qa_rollback_keeps_real_battle_stat
 	# Other encounters sharing the crypt must retain their original plate and mask.
 	var shared := load("res://scripts/battle/authored_backdrop.gd").new() as TextureRect
 	add_child_autofree(shared)
-	for encounter_id in ["bone_patrol", "crypt_guard"]:
+	shared.set_arena_id("crypt", "crypt_guard")
+	assert_eq(shared.living_profile_id, "")
+	assert_null(shared.material)
+	var guard_image := Image.new()
+	assert_eq(guard_image.load_webp_from_buffer(FileAccess.get_file_as_bytes(shared.CRYPT_GUARD_PLATE_PATH)), OK)
+	assert_eq(guard_image.get_size(), Vector2i(1280, 720))
+	assert_eq(shared.texture.get_image().get_data(), guard_image.get_data())
+	for encounter_id in ["bone_patrol", "cursed_kennels"]:
 		shared.set_arena_id("crypt", encounter_id)
+		assert_ne(shared.texture.get_image().get_data(), guard_image.get_data())
 		assert_eq(shared.living_profile_id, "crypt")
 		assert_ne(shared.texture.get_image().get_data(), approved.get_image().get_data())
 	var positions: Array = battle.units.map(func(unit): return unit.global_position)

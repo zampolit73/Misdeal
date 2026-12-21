@@ -3858,6 +3858,22 @@
       }
     },
     {
+      "id": "crypt-guard-v4",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "exec-7a1a72b1-3ff6-421d-8cc8-d41a0f66febe",
+      "obtained_on": "2026-12-21",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Owner selected the project-derived arena for internal game use. Existing release review applies.",
+      "evidence": "docs/qa/arena_scale_pass/production.md",
+      "files": {
+        "assets/pixel/battle/arenas/crypt_guard_v4.webp": "e5d92ff4d3ce2f6aff43c97ea3ea23d2846a34544f9041214887c952ddbb94e2"
+      }
+    },
+    {
       "id": "bone-shepherd-pasture-v1",
       "status": "verified",
       "origin": "generated",

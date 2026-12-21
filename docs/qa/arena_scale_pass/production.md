@@ -27,3 +27,9 @@ OpenAI ImageGen used Misdeal's assets/pixel/battle/arenas/arena_redraw_v2/gravey
 Local Linux Godot 4.8 on the 45dc2981 game code with this change. Arena check 84/84 including approved pixels in both formations. Original Shepherd smoke scene completed all 54 combinations with 13 whistles. Verified warning, rush, expiry and cancellation on leader death. The legacy idle animation fallback still substitutes the preceding pose for transparent frame 3 in the smoke test. Watch for crowding at melee contact in the full party with Jack. No changes to combat staging in this pass.
 
 Native comparison against the approved prototype matched all 13 PNGs byte for byte at 1280×720, fixed 60 Hz, seed 713, Ranger, Knight, Mage and Jack. Captures include the field and twelve battle frames from tick 36 through 260.
+
+## Crypt Guard V4 · 2026-12-21
+
+Owner selected the in-engine V4 formation with Ranger, Knight, Mage and Jack facing the guard and two bone thralls. The generated project crypt (exec-7a1a72b1-3ff6-421d-8cc8-d41a0f66febe) retains the chained gate and open nave. The sarcophagus was removed. The red mark uses the right standard from assets/pixel/table/d416_clean_center/table_clean.webp with extra fabric around the D416 crop (1106,62,88,138), scaled to 58×91 and lit for the combat overlay. Approved 1280×720 PNG SHA256 ecc1c5548ea62cb721a473894d298a5ab4051e75cf939434939665631fbe8125. Runtime lossless WebP pinned in THIRD_PARTY_ASSETS.json.
+
+Check crypt_guard during planning and first contact. The original crypt motion mask must stay off this static painting. Switch back to bone_patrol to verify the original art and lighting. No encounter data changes.

@@ -1,3 +1,5 @@
+<!-- crypt-guard-v4: generated Misdeal crypt with original D416 cloth, docs/qa/arena_scale_pass/production.md -->
+
 <!-- bone-shepherd-pasture-v1: generated from Misdeal references, docs/qa/arena_scale_pass/production.md -->
 
 <!-- death-wager-hall-v1: generated from Misdeal references, docs/qa/arena_scale_pass/production.md -->

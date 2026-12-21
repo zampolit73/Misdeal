@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act I · 2026-12-21** Crypt Guard uses the approved V4 crypt with the D416 crimson standard and an open nave.
+
 **Table 3D V0.90 · 2026-12-21** [Hall standards and watch flag](docs/qa/TABLE_3D_PROTOTYPE.md) on [af682f9](https://github.com/zampolit73/Misdeal/commit/af682f9171f41812780e1ca1194b49fc4684bcca) now carry the original red emblem from the 2D table. Removed the replacement gold motifs. Kept the wider folds and hall lighting.
 
 **Table 3D V0.89 · 2026-12-21** [Wizard's hall](docs/qa/TABLE_3D_PROTOTYPE.md) on [4d1efbc](https://github.com/zampolit73/Misdeal/commit/4d1efbc2639a2fc916164b0b4c9960cc7c7099d5). Moonlight picks out worn stone edges above the chair. Both standards hang in broader folds with gold leaves below the original emblem. The cloth fades towards the windows and casts a wider shadow.

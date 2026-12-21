@@ -38,6 +38,8 @@ const ARENA_COURT_OF_THE_MUTE := "court_of_the_mute"
 
 # Approved Art Correction 8.0/8.4/8.5 plates. Keep the original arena IDs for
 # mechanics, stage and audio; these are encounter-local static paintings.
+const CRYPT_GUARD_ENCOUNTER := "crypt_guard"
+const CRYPT_GUARD_PLATE_PATH := "res://assets/pixel/battle/arenas/crypt_guard_v4.webp"
 const LABORATORY_ENCOUNTER := "defiled_laboratory"
 const LABORATORY_PLATE_PATH := "res://assets/pixel/battle/arenas/scale_v3/laboratory.webp"
 const SHEPHERD_ENCOUNTER := "bone_shepherd"
@@ -110,6 +112,8 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 	var encounter_plate_path := ""
 	if arena_id == ARENA_CRYPT and encounter_id == LABORATORY_ENCOUNTER:
 		encounter_plate_path = LABORATORY_PLATE_PATH
+	elif arena_id == ARENA_CRYPT and encounter_id == CRYPT_GUARD_ENCOUNTER:
+		encounter_plate_path = CRYPT_GUARD_PLATE_PATH
 	elif arena_id == ARENA_GRAVEYARD and encounter_id == SHEPHERD_ENCOUNTER:
 		encounter_plate_path = SHEPHERD_PLATE_PATH
 	elif arena_id == ARENA_GRAVEYARD and encounter_id == GRAVE_BELL_ENCOUNTER:

@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Crypt Guard · 2026-12-21** Owner selected [V4](qa/arena_scale_pass/production.md) without the sarcophagus. Keep the D416 standard and use a static painting only for crypt_guard.
+
 **Table 3D · Standards · 2026-12-21** The owner requires the same design as the main game. Both hall standards and the watch flag use the original crimson emblem from the [D416 table master](../assets/pixel/table/d416_clean_center/table_clean.webp). Preserve the symbol through changes to the cloth, wear or lighting. Do not redraw it or introduce extra motifs. [Source and checks](qa/TABLE_3D_PROTOTYPE.md).
 
 **Bone Shepherd · 2026-12-21** Owner accepted [Dead Pasture V1](qa/arena_scale_pass/production.md) after the in-engine preview with the three heroes, Jack and both lambs. Keep the existing graveyard routing and the static artwork. The cemetery motion mask is specific to its original painting.
