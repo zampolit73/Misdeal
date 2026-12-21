@@ -3858,6 +3858,22 @@
       }
     },
     {
+      "id": "iron-wall-v1",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "exec-f8605db6-106d-45eb-bd0f-7ea0aa00e12b",
+      "obtained_on": "2026-12-21",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Owner selected the project-derived arena for internal game use. Existing release review applies.",
+      "evidence": "docs/qa/arena_scale_pass/production.md",
+      "files": {
+        "assets/pixel/battle/arenas/iron_wall_v1.webp": "5d9da6086ec8d5d64ec829979e422d12281be22f644b8185ec37129079763191"
+      }
+    },
+    {
       "id": "ossuary-gate-v2",
       "status": "verified",
       "origin": "generated",

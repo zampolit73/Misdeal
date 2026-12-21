@@ -1,3 +1,5 @@
+<!-- iron-wall-v1: Misdeal gate yard with generated paving, docs/qa/arena_scale_pass/production.md -->
+
 <!-- ossuary-gate-v2: Misdeal remaster with wet paving and original parapet, docs/qa/arena_scale_pass/production.md -->
 
 <!-- graveyard-ambush-v2: original Misdeal cemetery with generated paving, docs/qa/arena_scale_pass/production.md -->

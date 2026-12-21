@@ -51,3 +51,9 @@ Use graveyard_ambush only. Preserve the graveyard shader, start reaction and FX 
 The owner chose a light remaster of the original arena_redraw_v2/ossuary.webp composition (exec-a1cfe382-d74f-4a74-84d9-dc836adbc608) using wet paving from the V1 project candidate (exec-402d5931-6228-4bb3-8b1c-15c25232462b) and the original near parapet. Approved Misdeal_Ossuary_V2_Arena.png SHA256 b8b69894f3a03b99fc16e90947c1e7746ea54556c8896b3a1a02d87c91d3d5d1. Lossless WebP registered in THIRD_PARTY_ASSETS.json.
 
 Check both ossuary_gate formations with Ranger, Knight, Mage and Jack. Seed 713, 1280×720 at 60 Hz, planning and ticks 96, 142, 175, 202, 240. The gate profile animates the plate and foreground together. Switch to death_wager and back to verify that its static hall hides the parapet and V2 restores it. The default ossuary stays available for legacy QA.
+
+## Iron Wall V1 · 2026-12-21
+
+Owner approved the gameplay comparison for both formations. Project source `arena_redraw_v2/iron_wall.webp` (SHA-256 b1ce3b2f46641f06172b84e979d5c2ec7c0bf53da98bbc24c132b670b62a7a88) supplied the gate, forge, heraldry and parapet. OpenAI ImageGen edit `exec-f8605db6-106d-45eb-bd0f-7ea0aa00e12b` supplied only the unmarked paving. The integrated 1280×720 lossless WebP decodes to the same pixels as the approved composite PNG (SHA-256 87a984e6b4ce19940dbefac9937edc66d89557ec20b7241277bf18459c25bc0e). Existing internal-use rights review applies.
+
+Godot 4.8 local Battle capture at 60 Hz, seed 713, Ranger with Knight, Mage and Jack. For both formations compare setup, wave I frames 96 and 175 and wave II frames 75, 110 and 150. All 12 pairs matched outside the animated forge flame (x 94–151, y 263–307). The first capture stopped mid-fight and reported retained resources on exit. Repeating with 120 cleanup frames after freeing each battle finished cleanly. Focused arena profile test passed 110 assertions. Cursed Armory keeps its separate artwork.

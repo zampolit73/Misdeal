@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act I · 2026-12-21** Iron Wall V1 replaces the marked floor with wet stone in both waves and both formations. The original gate, heraldry, forge lighting and combat rules remain unchanged.
+
 **Act II · 2026-12-21** Southern Road V1.04 adds a damped lower curtain response, weighted tassels following the valance, worn piping, garnet clasps and riveted oak braces. Retains the original table, camera, floor and painted scenery.
 
 **Act II · 2026-12-21** Southern Road V1.03 follows card focus with depth parallax across four paintings. Road traffic, smoke and lantern light follow the corresponding camera planes. Table, camera, oak platform, cards and rules unchanged.
