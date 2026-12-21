@@ -3,8 +3,8 @@ extends RefCounted
 ## deformation. The key uses its own visual layer so it cannot relight cards.
 const COSTUME_LAYER := 1 << 12
 const TONES := {
-	"Midnight": Color("0f1117"),
-	"Aubergine": Color("191822"),
+	"Midnight": Color("151926"),
+	"Aubergine": Color("251c29"),
 	"Oxblood": Color("390810"),
 	"Madder": Color("2d0910"),
 }
