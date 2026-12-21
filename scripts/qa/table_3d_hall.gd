@@ -140,9 +140,32 @@ func _build_throne() -> void:
 	seat.block(Vector3(0,2.49,-3.70),Vector3(2.02,2.38,0.15),1)
 	for side: float in [-1.0,1.0]:
 		_seat_wing(seat,side)
+		_seat_return(seat,side)
 	seat.brush.index()
 	seat.seal(STALL_FINISH)
 	add_child(seat)
+
+# Outboard lancets sit below the old finials and leave the hood clear.
+# Batch with the original stall so the extra carving costs no draw call.
+func _seat_return(seat: SeatMesh, side: float) -> void:
+	var foot := Vector3(side*1.974,3.035,-3.842)
+	seat.block(foot,Vector3(0.386,1.34,0.153),0,1.1)
+	seat.block(foot+Vector3.BACK*0.086,Vector3(0.309,1.27,0.034),1,1.38)
+	seat.shaft(foot+Vector3(0.173*side,-0.68,0.062),0.056,0.039,1.38,0,1.42,8)
+	var crest := foot+Vector3(-0.091*side,0.991,0.104)
+	for edge: float in [-1.0,1.0]:
+		var last := foot+Vector3(edge*0.154,-0.46,0.124)
+		for step_index: int in range(9):
+			var t := step_index/8.0
+			var tip := foot+Vector3(edge*0.154*(1.0-t*t)-0.091*side*t*t,0.48+0.511*t,0.124)
+			seat.rod(last,tip,0.036,0,1.52)
+			seat.rod(last+Vector3.BACK*0.035,tip+Vector3.BACK*0.035,0.011,2,1.22)
+			last=tip
+	seat.rod(crest,Vector3(side*1.72,4.16,-3.76),0.052,0,1.32)
+	seat.hoop(foot+Vector3(0,0.469,0.131),0.097,0.016,2,1.26)
+	for i: int in range(4):
+		var pin := foot+Vector3(0,0.253-i*0.159,0.129)
+		seat.rod(pin,pin+Vector3.BACK*0.023,0.024,2,1.14)
 
 func _seat_wing(seat: SeatMesh, side: float) -> void:
 	# Raised tracery, recessed panel and ogee crest. Use real profile
@@ -231,6 +254,11 @@ void fragment(){
 	if(UV2.x>0.5){dye=vec3(0.221,0.057,0.054)*(0.91+0.09*sin(43.0*oak_p.y));}
 	if(UV2.x>1.5){dye=vec3(0.59,0.375,0.162)*(0.86+0.14*cos(a));}
 	if(UV2.x>2.5){dye=vec3(0.104,0.055,0.049);}
+	if(UV2.x>0.5 && UV2.x<1.5 && x>1.79){
+		vec2 quilt=fract(vec2(oak_p.y+oak_p.x,oak_p.y-oak_p.x)*3.13);
+		float welt=min(min(quilt.x,quilt.y),min(1.0-quilt.x,1.0-quilt.y));
+		dye*=0.63+0.68*smoothstep(0.01,0.21,welt);
+	}
 	float bevel=0.42+0.40*max(0.0,n.y)+0.32*n.z;
 	float warm=max(0.0,dot(n,normalize(vec3(-0.89,0.36,0.32))));
 	float cool=max(0.0,dot(n,normalize(vec3(0.78,0.54,0.33))));

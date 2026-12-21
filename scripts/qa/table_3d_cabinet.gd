@@ -500,7 +500,11 @@ void fragment(){
 			float cracked=(1.0-smoothstep(0.01,0.12,min(UV.y,1.0-UV.y)))*smoothstep(0.31,0.69,hide);
 			base=mix(base,vec3(0.47,0.267,0.139),cracked*0.79);
 			base*=1.0-0.59*label*step(0.29,dye);
-			base+=vec3(0.26,0.141,0.058)*emboss*wear;
+			// Worn double fillets stop short of a cracked hinge.
+			float hinge=impression(press.x-0.39,0.017,pixel);
+			float blind=impression(press.x-0.33,0.009,pixel)*step(0.42,dye);
+			base*=1.0-0.42*hinge;
+			base+=vec3(0.35,0.188,0.079)*(emboss+blind*0.64)*wear*(1.0-cracked);
 			base+=vec3(0.136,0.074,0.033)*pow(cloud,3.0)*crest;
 		}
 		if(mat>2.5&&mat<3.5) base=vec3(0.44,0.286,0.152)*(0.73+0.27*grain(st*vec2(11.0,163.0)));
@@ -597,6 +601,8 @@ void fragment(){
 		float age=0.4+0.6*cloud;
 		color+=vec3(0.19,0.112,0.041)*age*lip*shiny*(0.35+0.82*abs(n.y));
 		color*=1.0-0.35*roll(height-0.121,60.0);
+		float dusting=smoothstep(0.43,0.88,n.y)*(1.0-lip)*(0.33+0.67*cloud);
+		color=mix(color,vec3(0.243,0.176,0.139),0.28*dusting);
 	}
 	if(mat>1.5&&mat<4.5){
 		float lower=1.0-smoothstep(1.06,1.20,height);
@@ -605,6 +611,8 @@ void fragment(){
 		color*=1.0-lower*(0.18+0.32*band)*(1.0-0.44*recess_wear);
 		color*=1.0-0.53*roll(p.x-0.154,4.6)*roll(height-1.937,2.2);
 		color*=1.0-0.22*roll(height-3.6,15.0);
+		float edge_light=pow(max(0.0,n.z),5.0)*smoothstep(0.23,0.39,p.z);
+		color+=vec3(0.078,0.041,0.016)*edge_light*hide*pulse;
 	}
 	// Broken pools on the rounded spines and oblique shelf edge.
 	float wick_line=roll(p.x-candle.x,12.0);

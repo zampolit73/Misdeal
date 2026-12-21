@@ -6,6 +6,11 @@ enum { SKY, WALL, SLATE, PANE, BRIDGE, COAT, STRIDE, TORCH, CROW, BLAZE, ASH, DU
 static func phase_for(resolved: int,boss: bool) -> int:
 	return 4 if boss else clampi(floori(resolved/3.0),0,3)
 
+# Smooth, deterministic banks. No lightning flashes beside the cards.
+static func cloud_transit(seconds: float, phase: int) -> float:
+	var bank := 0.55*sin(seconds*0.51-1.22)+0.31*sin(seconds*0.83)+0.14*cos(seconds*0.27)
+	return smoothstep(-0.14,0.82,bank)*float([0.54,0.88,1.0,0.64,0.17][clampi(phase,0,4)])
+
 var chimneys := PackedVector3Array()
 
 func build() -> void:
@@ -323,6 +328,7 @@ shader_type spatial;
 render_mode unshaded,cull_disabled;
 uniform sampler2D standard_map : source_color, hint_default_black, filter_linear_mipmap, repeat_disable;
 uniform float hours;
+uniform float overcast;
 uniform float night;
 uniform bool south;
 uniform bool silent;
@@ -400,7 +406,7 @@ void vertex(){
 	// upright, while the bridge and the patrol stay on the same plane.
 	if(mat>12.5 && mat<13.5){
 		float gust=sin(t*1.77+1.17*night-UV.x*5.1);
-		float flex=UV.x*(0.62+0.25*night);
+		float flex=UV.x*(0.62+0.25*night+0.21*overcast);
 		VERTEX.y+=flex*(0.089*gust+0.041*cos(t*4.18-UV.x*8.6));
 		VERTEX.z+=flex*0.21*sin(6.4*UV.x-2.36*t);
 		VERTEX.x+=0.103*VERTEX.y;
@@ -439,7 +445,10 @@ void fragment(){
 		float disk=1.0-smoothstep(0.478,0.529,d);
 		float umbra=smoothstep(0.46,0.523,length(lunar-vec2(0.211,0.148)));
 		float cover=cloud(p.xy*vec2(0.94,2.67)-vec2(0.132*t,0.007*t));
-		float veil=1.0-smoothstep(0.37,0.75,cover)*0.88;
+		float bank_edge=smoothstep(-1.28,0.84,lunar.x-0.46*lunar.y+3.6*overcast-1.31+0.65*vapor);
+		float shadow_bank=bank_edge*overcast;
+		float veil=(1.0-smoothstep(0.37,0.75,cover)*0.88)*(1.0-0.87*shadow_bank);
+		col*=1.0-0.37*shadow_bank;
 		col+=vec3(0.249,0.361,0.471)*corona*(0.31+0.35*vapor+0.12*veil);
 		col+=vec3(0.59,0.618,0.651)*disk*(0.06+0.85*umbra)*veil;
 		col+=vec3(0.031,0.055,0.085)*smoothstep(0.34,0.73,cover)*corona;
@@ -454,6 +463,7 @@ void fragment(){
 		col+=vec3(0.068,0.107,0.154)*underlight*(0.24+0.55*vault);
 		col+=vec3(0.078,0.119,0.179)*vault*(0.44+vapor);
 		col+=vec3(0.15,0.195,0.23)*corona*underlight;
+		col*=1.0-0.31*shadow_bank*corona;
 		inferno+=vec3(0.22,0.061,0.008)*underlight*vault;
 		col=mix(col,inferno,red);
 	}else if(mat<4.5){

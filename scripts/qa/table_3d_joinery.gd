@@ -426,14 +426,16 @@ void fragment(){
 		float age=smoothstep(0.47,0.81,stain+0.27*chips);
 		vec3 amber=mix(vec3(0.46,0.185,0.064),vec3(0.90,0.562,0.246),age)*polish;
 		float tarnish=0.74+0.22*age+0.062*chips;
-		amber*=weight*tarnish;
+		// Recesses keep green oxide while the lip is polished by hands.
+		float oxide=(1.0-polish)*smoothstep(0.35,0.79,stain+chips*0.17);
+		amber=mix(amber,vec3(0.062,0.099,0.073),0.69*oxide)*weight*tarnish;
 		bright=bright/(1.0+0.46*bright);
 		ALBEDO=amber*0.63;
 		EMISSION=amber*bright*pool+vec3(0.25,0.135,0.073)*rim*chips+vec3(0.19,0.17,0.19)*ridge*polish*high;
 		EMISSION+=vec3(0.37,0.214,0.091)*sparkle*polish*weight+tint*bay*polish;
-		EMISSION*=0.87+0.061*lanterns.y;
+		EMISSION*=0.74+0.081*lanterns.y-0.24*oxide;
 		METALLIC=0.71;
-		ROUGHNESS=0.31+0.27*(1.0-polish);
+		ROUGHNESS=0.38+0.26*(1.0-polish)+0.11*oxide;
 	}else{
 		// Quarter-sawn segments, with figure curving around small knots.
 		float arc=a*5.09295818;
@@ -452,6 +454,11 @@ void fragment(){
 		vec3 walnut=mix(vec3(0.139,0.043,0.025),vec3(0.46,0.208,0.09),
 			0.29*stain+0.46*veins+0.16*ray+0.09*seed);
 		walnut*=weight*(0.53+0.47*joint)*(1.0-0.26*pore)*(0.84+0.23*chips);
+		float split_line=abs(w-0.974+0.038*seed+0.016*curl+0.004*veins);
+		float check_width=max(0.003,fwidth(w));
+		float split_wood=(1.0-smoothstep(0.0,0.004+check_width,split_line))*min(1.0,0.008/check_width);
+		walnut*=1.0-0.66*split_wood*smoothstep(0.28,0.83,seed)*smoothstep(0.09,0.37,abs(run));
+		walnut*=1.0-0.33*curl*curl;
 		ALBEDO=walnut*0.72;
 		EMISSION=walnut*(0.41+0.33*pool+0.35*high+0.26*band);
 		EMISSION+=tint*bay*(0.29+0.19*veins);

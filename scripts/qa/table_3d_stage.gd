@@ -210,8 +210,13 @@ func _update_castle() -> void:
 	if preview_phase >= 0:
 		phase = preview_phase
 	var hover := memory_glass.emphasis if memory_glass != null else Vector3.ZERO
+	# One cloud transit drives sky, metal and the cold key. The late
+	# fire keeps its own pulse. No additional lights or shadow maps.
+	var transit := Vigil.cloud_transit(night_clock,phase)
 	var found := memory_glass.glass_color() if memory_glass != null else Color.TRANSPARENT
 	hall.light(night_clock,phase,hover,found,preview_phase>=0)
+	hall.finish.set_shader_parameter("overcast",transit)
+	watch.finish.set_shader_parameter("overcast",transit)
 	watch.advance(night_clock,phase,RunState.has_castle_fact(RunState.CASTLE_FACT_MARCH),
 		RunState.has_castle_fact(RunState.CASTLE_FACT_SILENCED))
 	if _hide_material != null:
@@ -222,16 +227,17 @@ func _update_castle() -> void:
 	var heat := smoothstep(1.35,4.0,phase)
 	var pulse := 0.94+0.09*sin(night_clock*4.26)+0.04*cos(night_clock*7.11)
 	if body_study != null:
-		body_study.hearth = Vector3(pulse,1.0-0.17*heat,heat)
+		body_study.hearth = Vector3(pulse,1.0-0.17*heat-0.32*transit,heat)
+		body_study.vigil = smoothstep(0.0,4.0,phase) if not menu_view else 0.0
 	fittings_3d.light(heat,pulse)
 	_alarm.light_energy = [0.0,0.0,0.37,1.24,2.64][phase]*pulse
 	_window_key.light_color = Color("83b6ff").lerp(Color("ff7035"),heat)
-	_window_key.light_energy = lerpf(2.82,3.68*pulse,heat)
+	_window_key.light_energy = lerpf(2.82,3.68*pulse,heat)*(1.0-0.38*transit)
 	for i: int in range(_cuff_rims.size()):
 		var west := i == 0
 		var cold := Color("ffb774") if west else Color("8ec3ff")
 		_cuff_rims[i].light_color = cold.lerp(Color("ff6830"),heat)
-		_cuff_rims[i].light_energy = lerpf(1.4,2.48*pulse,heat)
+		_cuff_rims[i].light_energy = lerpf(1.4,2.48*pulse,heat)*(1.0 if west else 1.0-0.32*transit)
 		dealer_keys[i].light_color = (Color("ffd5a7") if west else Color("bddbff")).lerp(Color("ff9861"),heat*0.83)
 
 var reflection := OmniLight3D.new()
@@ -264,7 +270,15 @@ func _perform(delta: float) -> void:
 		if inspected>=0 and inspected<RunState.current_offer_ids.size():
 			var offer := RunState.get_card(RunState.current_offer_ids[inspected])
 			_warning = offer != null and offer.resolution_type == "combat"
-	body_study.act(delta,inspected>=0 or selected>=0,_warning and selected<0)
+	var reading := memory_glass.emphasis if memory_glass != null else Vector3.ZERO
+	var busy := inspected>=0 or selected>=0 or hovered>=0
+	body_study.act(delta,busy or reading.length_squared()>0.01,_warning and selected<0)
+	if not busy:
+		# Books lie to the left and the glass to the right. Follow visible
+		# controls only, yielding to the normal pick gesture immediately.
+		var shelf := maxf(reading.x,reading.y)
+		var look := reading.z-shelf
+		body_study.window_glance = lerpf(body_study.window_glance,signf(look)*0.91,absf(look))
 
 
 func _process(delta: float) -> void:
@@ -575,7 +589,15 @@ void fragment(){
 	vec3 leather=mix(vec3(0.096,0.032,0.024),vec3(0.199,0.078,0.043),0.61*cloud+0.39*stain);
 	vec3 hide=mix(mix(leather,print_color*vec3(0.99,0.96,0.98),0.24+0.76*seal),vec3(0.147,0.055,0.030),lip);
 	float cut=groove(radius-3.89,0.021,aa)+groove(radius-4.14,0.019,aa);
-	hide*=1.0-0.58*cut;
+	hide*=1.0-0.68*cut;
+	// Curved scuffs from pulling a card out of the tray. Keep the
+	// central sigil untouched and filter the cuts over the pixel footprint.
+	vec2 stroke=vec2(abs(p.x)-2.42,p.y+0.34*sign(p.x));
+	float sweep=length(stroke*vec2(0.72,1.0));
+	float rub=smoothstep(0.75,1.16,abs(p.x))*(1.0-smoothstep(2.53,3.20,abs(p.x)));
+	float scratch=groove(sweep-1.16,0.012,aa)+0.52*groove(sweep-1.21,0.007,aa);
+	float rubbed_hide=rub*smoothstep(0.34,0.73,cloud+0.24*pores)*(1.0-seal);
+	hide+=vec3(0.092,0.049,0.024)*rubbed_hide*(scratch+0.31*wear);
 	float pressure=smoothstep(0.48,0.92,wear)*smoothstep(0.31,0.72,stain);
 	hide=hide*patina+vec3(0.029,0.017,0.016)+vec3(0.088,0.056,0.033)*pressure;
 	// A saddle stitch between two narrow foil rules. Fade under the
@@ -614,10 +636,10 @@ void fragment(){
 	float lift=p.x<0.0?pile_height.x:pile_height.y;
 	vec2 direction=vec2(-sign(p.x)*0.44,1.0);
 	float cast_gap=tray_distance(p-direction*lift*0.84);
-	float penumbra=0.017+0.55*lift;
+	float penumbra=0.022+0.63*lift;
 	float cast_mask=1.0-smoothstep(-0.044,penumbra,cast_gap);
 	float occlusion=0.32+0.46*smoothstep(-0.014,0.052,seat)+0.22*smoothstep(0.0,0.19,seat);
-	occlusion*=1.0-(0.27+0.16*red_sky)*cast_mask;
+	occlusion*=1.0-(0.34+0.13*red_sky)*cast_mask;
 	if(books.z>0.0){
 		vec2 gap=vec2(abs(p.x),p.y)-books.xy;
 		vec2 along=vec2(sin(books.w),cos(books.w));
@@ -637,6 +659,7 @@ void fragment(){
 	vec3 reflected=(sky*(1.34*rake+sky_glint)+vec3(0.155,0.067,0.023)*wax*breath)*(0.28+0.44*pores+0.41*wear+0.39*foil);
 	float height=0.16*wear+0.063*pores+0.12*stain-0.08*line-0.057*seal;
 	height+=0.112*(pebble-split)*tooth-0.078*scale-0.057*wheel;
+	height-=0.13*scratch*rubbed_hide;
 	height+=0.082*fold-0.103*stitch-0.071*puncture*stitch-0.085*cut;
 	float nap=clamp((dFdx(height)*sign(p.x)-dFdy(height))*1.33,-0.16,0.19);
 	hide*=1.0+nap+0.058*pores_edge;
@@ -646,7 +669,8 @@ void fragment(){
 	float grazing=clamp(0.63+0.32*cloud+0.18*stain,0.0,1.0);
 	hide*=vec3(1.04,0.949,0.923)*grazing;
 	hide+=vec3(0.092,0.039,0.013)*seal*patina;
-	reflected*=0.76+0.28*pebble+0.21*pores_edge;
+	reflected*=0.64+0.27*pebble+0.22*pores_edge+0.27*rubbed_hide;
+	reflected+=vec3(0.048,0.004,0.002)*seal*breath*(0.44+red_sky);
 	float fresnel=pow(1.0-clamp(eye.y,0.0,1.0),2.0);
 	reflected+=sky*fresnel*(0.07+0.22*pressure+0.24*pores_edge);
 	NORMAL=normalize(NORMAL+vec3(-dFdx(height),dFdy(height),0.0)*0.49);

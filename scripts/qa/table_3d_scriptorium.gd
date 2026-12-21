@@ -669,6 +669,7 @@ uniform vec3 west_wick;
 uniform float hours;
 uniform float night;
 uniform float wind_force;
+uniform float overcast;
 uniform vec3 hovered;
 uniform float restored;
 varying vec3 p;
@@ -687,7 +688,7 @@ float grain(vec2 s){
 float pool(vec3 d){return exp(-dot(d,d));}
 float line(float x,float w){return 1.0-smoothstep(w,w+0.011,abs(x));}
 float cloth_pressure(float side){
-	return wind_force*(0.68+0.32*sin(hours*1.29+side*0.77));
+	return wind_force*(1.0+0.21*overcast)*(0.68+0.32*sin(hours*1.29+side*0.77));
 }
 float cloth_sway(float side,float fall){
 	float h=clamp(fall/1.98,0.0,1.0);
@@ -761,6 +762,7 @@ void fragment(){
 	float crisis=smoothstep(1.4,4.2,night);
 	vec3 amber=vec3(0.34,0.145,0.034);
 	vec3 blue=mix(vec3(0.089,0.173,0.288),vec3(0.254,0.059,0.032),crisis);
+	blue*=1.0-0.42*overcast;
 	vec3 normal=normalize(n);
 	vec2 st=abs(n.x)>0.70?p.zy:p.xy;
 	if(abs(n.y)>0.85||abs(mat-1.0)<0.25) st=p.xz;
@@ -1142,7 +1144,16 @@ void fragment(){
 			float damp=(1.0-smoothstep(0.18,1.31,p.y+0.32*chip))*mineral;
 			float soot=pool((source-vec3(0.0,0.63,-0.33))*vec3(5.1,1.21,3.1));
 			float ledge=clamp(0.48+0.52*normal.y,0.0,1.0);
-			stone_color*=vec3(1.0)-vec3(0.35,0.24,0.18)*damp;
+			// Mineral streaks below the rear lancets, broken where a projecting
+			// block sheds water. Use the existing stone samples.
+			float seep=pool(vec3((q.x-4.78+0.06*chip)*4.8,(p.y-2.7)*0.47,(p.z+5.68)*3.6));
+			float streaked=seep*smoothstep(0.18,0.82,mineral+0.34*chip);
+			stone_color*=vec3(1.0)-vec3(0.35,0.24,0.18)*damp-vec3(0.21,0.12,0.08)*streaked;
+			stone_color+=vec3(0.043,0.043,0.035)*streaked*ledge*rim;
+			// Old masonry above the chair stays darker at the springing.
+			float recess_wall=pool(vec3(q.x*0.35,(p.y-4.1)*0.72,(p.z+5.7)*3.7));
+			stone_color*=1.0-recess_wall*(0.14+0.27*rim+0.14*chip);
+			stone_color+=blue*recess_wall*ledge*mineral*0.13;
 			stone_color*=1.0-0.41*soot-0.26*spall-0.18*(1.0-clamp(bevel,0.0,1.0));
 			stone_color+=vec3(0.046,0.042,0.036)*ledge*spall*(0.28+0.72*upper);
 			// The hanging wool casts a broad, moving shadow behind its hem.
@@ -1229,7 +1240,11 @@ void fragment(){
 			vec3 sky_edge=mix(vec3(0.121,0.175,0.324),vec3(0.46,0.109,0.024),crisis);
 			vec3 cloth=mix(vec3(0.13,0.006,0.019),vec3(0.32,0.021,0.036),0.75*nap+0.25*fleck);
 			cloth=mix(cloth,ink*1.52,panel_mask);
-			cloth=mix(cloth,vec3(0.33,0.056,0.058),bleach*0.34);
+			// The eastern hanging faces the chapel. Preserve the heraldry.
+			float exposed_edge=smoothstep(0.28,0.49,beam)*(1.0-panel_mask);
+			float worn_wool=exposed_edge*(0.36+0.28*side+0.36*fleck)*smoothstep(0.22,0.82,UV.y);
+			cloth=mix(cloth,vec3(0.33,0.084,0.058),bleach*0.34+worn_wool*0.47);
+			cloth*=1.0-0.18*exposed_edge*(1.0-fleck);
 			float gather=0.55+0.45*smoothstep(-0.037,0.061,p.z+5.525-0.049*UV.y);
 			cloth*=facet*wear*(1.0+yarn)*gather;
 			float anchor_d=min(abs(beam-0.202),abs(beam-0.432));
