@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.93 · 2026-12-21** [Southern Road daylight](docs/qa/TABLE_3D_PROTOTYPE.md) now picks out the wizard’s hood and shoulder from the direction of the sun. Softer reflected light shapes the skin and silver beard under the canopy. The night hall and the F4 painted view keep their previous lighting.
+
 **Act I · 2026-12-21** Bone Patrol now guards a gallery overlooking a forest ravine. The D416 standard sits below the dealer dialogue.
 
 **Table 3D V0.92 · 2026-12-21** [Southern Road](docs/qa/TABLE_3D_PROTOTYPE.md) now shares the 3D wizard, table, piles and interactive bindings with Act I. The road retains its own animated background, offers and save path. Press F4 during the deal to switch back to the painted table.
