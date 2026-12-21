@@ -434,7 +434,8 @@ func _warp_drop(i: int,s: float) -> float:
 	var index := i>>1
 	if i%2==0:
 		return 0.01*hem[index]
-	return 0.005*(hem[index]+hem[index+1])+0.044*sin(4.3*i+2.7*s)
+	var bias := 0.5+0.38*sin(2.31*i+s)
+	return 0.01*lerpf(hem[index],hem[index+1],bias)+0.047*sin(4.3*i+2.7*s)
 
 func _pennant(s: float) -> void:
 	var center := Vector3(4.012*s,3.775,REAR+0.446)
@@ -518,7 +519,9 @@ func _pennant(s: float) -> void:
 			var p := center+Vector3(x,-0.061-fall-gather,z)
 			p+=Vector3(0.025*s,-1.0,0.087+0.053*sin(17.0*u+s))*drop
 			row.append(p)
-			uv.append(Vector2(u,row_v))
+			# Keep the weft level across cuts. Spreading a whole UV interval
+			# over each strip would pull horizontal fibres into chevrons.
+			uv.append(Vector2(u,v+drop*0.46))
 			if i>0 and j>0:
 				face(prev[i-1],row[i-1],p,prev[i],SILK,s,
 					PackedVector2Array([last_uv[i-1],uv[i-1],uv[i],last_uv[i]]))
@@ -540,9 +543,12 @@ func _pennant(s: float) -> void:
 					face(prev[i],p,p+roll,prev[i]+roll,SILK,3*s,edge_uv)
 					face(prev[i]+roll,p+roll,p+back,prev[i]+back,SILK,3*s,edge_uv)
 				else:
-					var snag := 0.5+0.5*sin(2.61*j+s+outwards*1.93)
-					var end := p+Vector3(outwards*(0.011+0.031*snag),-0.084*snag,0.006)
-					face(prev[i],p,end,end,SILK,4*s,edge_uv)
+					var snag := 0.5+0.5*sin(2.61*j+s+outwards*1.93+1.42*cos(j*3.79+s))
+					var loose := Vector3(outwards*(0.003+0.015*snag),0,0.004)
+					face(prev[i],p,p+loose,prev[i]+loose*0.36,SILK,3*s,edge_uv)
+					if snag>0.44:
+						var tip := p+loose+Vector3(0.006*outwards,-0.13*snag*snag,0.005)
+						face(p,p+loose,tip,tip,SILK,4*s,PackedVector2Array([uv[i],uv[i],uv[i],uv[i]]))
 			if i>0 and j==ROWS:
 				var end_uv := PackedVector2Array([uv[i-1],uv[i],uv[i],uv[i-1]])
 				var a := row[i-1]
@@ -1226,16 +1232,16 @@ void fragment(){
 				float bundle=grain(UV*vec2(25.0,7.0)+0.21*nap+side);
 				float cross_thread=grain(UV*vec2(9.0,57.0)+0.18*bundle);
 				float slub=mix(0.5,fleck,1.0-smoothstep(0.009,0.019,aa));
-				float fray=smoothstep(0.62,0.98,UV.y+0.15*(bundle-0.5));
+				float fray=smoothstep(0.61,0.91,UV.y+0.19*(bundle-0.5));
 				float loose=smoothstep(0.37,0.50,beam+0.052*(cross_thread-0.5));
 				float rubbed=max(fray,loose*smoothstep(0.16,0.62,UV.y));
 				float fuzz=clamp(0.31*bundle+0.25*cross_thread+0.44*slub,0.0,1.0);
 				vec3 wool=col*(0.57+0.53*bundle+0.52*slub);
 				// Little tufts of exposed warp pick up the sill light. Leave
 				// the valleys dark instead of a bright line along the edge.
-				float tuft=smoothstep(0.19,0.83,fuzz);
+				float tuft=smoothstep(0.21,0.82,fuzz);
 				float grazing=0.55+0.26*facing_lamp+0.22*fold_shade;
-				vec3 fibre=vec3(0.39,0.048,0.025)*(0.78+0.22*flicker);
+				vec3 fibre=vec3(0.33,0.044,0.023)*(0.78+0.22*flicker);
 				wool+=fibre*tuft*rubbed*grazing;
 				wool+=sky_edge*velvet*(0.04+0.08*loose)*tuft;
 				col=mix(col,wool,bare);
