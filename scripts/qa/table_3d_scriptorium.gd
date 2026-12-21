@@ -620,6 +620,7 @@ func _cabinet() -> void:
 const ROOM_SHADER := """
 shader_type spatial;
 render_mode unshaded,cull_disabled;
+uniform sampler2D standard_map : source_color, hint_default_black, filter_linear_mipmap, repeat_disable;
 uniform sampler2D contact_atlas : hint_default_white, filter_linear_mipmap, repeat_disable;
 uniform sampler2D history : source_color,filter_linear_mipmap,repeat_disable;
 uniform vec4 wall_plane;
@@ -725,6 +726,9 @@ void fragment(){
 	vec3 area_axis=cross(dFdx(p),dFdy(p));
 	vec3 cloth_axis=area_axis*inversesqrt(max(1e-20,dot(area_axis,area_axis)));
 	if(cloth_axis.z<0.0) cloth_axis=-cloth_axis;
+	vec2 stamp=(UV-vec2(0.5,0.446))/vec2(0.94,0.602)+0.5;
+	vec2 cloth_dx=dFdx(stamp);
+	vec2 cloth_dy=dFdy(stamp);
 	vec2 uv_span=fwidth(UV);
 	float needle_width=max(uv_span.x,uv_span.y*2.16)*0.51;
 	// Match tools/qa/bake_table_contacts.gd in the unsheared camera frame.
@@ -1130,50 +1134,13 @@ void fragment(){
 		}
 	}else if(mat<10.5){
 		if(abs(value-2.0)>0.25){
-			// Evaluate the normal after deformation so the silk and raised
-			// gold respond to the same moving folds, including at the hem.
-			vec2 k=vec2(UV.x-0.5,(UV.y-0.326)*2.16);
-			vec2 roundel=k*vec2(1.0,0.897);
-			float radius_mark=length(roundel);
-			float az=atan(roundel.y,roundel.x+0.000001);
+			// Use the actual D416 fabric. A single upright copy is fixed to
+			// the weave on both sides. Blend only the perimeter into the silk.
+			vec2 margin=min(stamp,1.0-stamp);
+			float panel_mask=smoothstep(0.0,0.075,min(margin.x,margin.y));
+			vec3 ink=textureGrad(standard_map,stamp,cloth_dx,cloth_dy).rgb;
+			float beam=abs(UV.x-0.5);
 			float aa=clamp(needle_width,0.0012,0.018);
-			float beam=abs(k.x);
-			float stem=1.0-smoothstep(0.010,0.014+aa,beam);
-			float bar=(1.0-smoothstep(0.012,0.019+aa,abs(k.y)))*(1.0-smoothstep(0.288,0.333,beam));
-			float coin=1.0-smoothstep(0.011,0.016+aa,abs(radius_mark-0.212));
-			float halo=1.0-smoothstep(0.002,0.008+aa,abs(radius_mark-0.247));
-			float thorn=abs(sin(az*12.0));
-			float points=1.0-smoothstep(0.008,0.014+aa,abs(radius_mark-0.266)+0.046*thorn);
-			float head=abs(beam)+abs(k.y+0.391)*0.40;
-			float spear=1.0-smoothstep(0.041,0.045+aa,head);
-			float badge=1.0-smoothstep(0.065,0.073+aa,beam+abs(k.y));
-			float spine=stem*smoothstep(-0.47,-0.418,k.y)*(1.0-smoothstep(1.19,1.26,k.y));
-			float rune=abs(fract((k.y-0.31)*6.0)-0.5)*0.144;
-			float teeth=(1.0-smoothstep(0.011,0.016+aa,abs(beam+rune-0.068)))*step(0.318,k.y)*step(k.y,1.17);
-			float gold=max(max(max(spine,bar),spear),max(badge,coin));
-			gold=max(gold,max(0.52*halo,max(0.72*points,0.84*teeth)));
-			float border=1.0-smoothstep(0.009,0.013+aa,abs(beam-0.461));
-			float wire=1.0-smoothstep(0.003,0.005+aa,abs(beam-0.371));
-			float knot=abs(fract(UV.y*13.0)-0.5);
-			float braid=1.0-smoothstep(0.005,0.008+aa,abs(abs(beam-0.414)+0.075*knot-0.034));
-			float edge=max(border,max(0.57*wire,0.81*braid));
-			gold=max(gold,edge)*(1.0-smoothstep(0.84,0.987,UV.y));
-			// Faded paired leaves follow the existing spear. Keep a quiet
-			// gap below the disk and a broken line above the torn hem.
-			float tier=clamp((k.y-0.355)/0.204,0.0,3.0);
-			float course=floor(tier+0.5);
-			vec2 leaf=vec2(beam-0.155+0.017*course,k.y-0.398-0.204*course);
-			float lengthwise=dot(leaf,vec2(0.84,-0.54));
-			float breadth=dot(leaf,vec2(0.54,0.84))+0.016-1.3*lengthwise*lengthwise;
-			float taper_leaf=0.047*clamp(1.0-abs(lengthwise)/(0.141-0.014*course),0.0,1.0);
-			float sprig=(1.0-smoothstep(taper_leaf,taper_leaf+aa,abs(breadth)))*smoothstep(0.0,0.012,taper_leaf);
-			float vein=1.0-smoothstep(0.001,0.004+aa,abs(breadth));
-			float tail=1.0-smoothstep(0.69,0.89,UV.y);
-			gold=max(gold,sprig*(0.83-0.38*vein)*tail);
-			float hem_line=abs(UV.y-0.881+0.014*cos(18.0*beam));
-			float cord=(1.0-smoothstep(0.004,0.007+0.42*aa,hem_line))*smoothstep(0.135,0.349,beam);
-			gold=max(gold,0.66*cord);
-			float damask=0.5+0.5*cos(26.0*k.x+1.65*cos(16.0*k.y))*cos(16.0*k.y);
 			float fade=smoothstep(0.56,1.0,UV.y);
 			float fleck=grain(UV*vec2(42.0,93.0));
 			// Brocade resolves into a quiet average once threads shrink below a pixel.
@@ -1182,8 +1149,8 @@ void fragment(){
 			float weft=sin(1030.0*UV.y+warp*0.61);
 			float yarn=visible_yarn*(0.068*warp+0.057*weft+0.054*weft*warp);
 			// Track dye loss in the weave, not in world space as it sways.
-			float bleach=smoothstep(0.02,0.47,side*k.x)*smoothstep(0.12,0.88,UV.y+0.27*fleck);
-			float nap=grain(UV*vec2(12.7,5.4)+0.28*damask);
+			float bleach=smoothstep(0.02,0.47,side*(UV.x-0.5))*smoothstep(0.12,0.88,UV.y+0.27*fleck);
+			float nap=grain(UV*vec2(12.7,5.4));
 			float wear=0.88+0.17*fleck-0.15*fade-0.13*nap;
 			float slope=cloth_axis.x*sign(value);
 			// Cool grazing light from above and warm bounce from the
@@ -1194,10 +1161,11 @@ void fragment(){
 			float facet=clamp(0.50+0.37*cloth_axis.z+0.46*slope+0.14*fold_shade,0.24,1.32);
 			float velvet=pow(1.0-abs(cloth_axis.z),1.7);
 			float glint=pow(max(0.0,dot(cloth_axis,normalize(vec3(0.46*sign(value),0.19,0.87)))),9.0);
-			float sill=smoothstep(-0.45,0.44,sign(value)*k.x);
+			float sill=smoothstep(-0.45,0.44,sign(value)*(UV.x-0.5));
 			vec3 sky_edge=mix(vec3(0.121,0.175,0.324),vec3(0.46,0.109,0.024),crisis);
-			vec3 cloth=mix(vec3(0.198,0.012,0.038),vec3(0.495,0.038,0.059),0.38*damask+0.42*nap+0.20*fleck);
-			cloth=mix(cloth,vec3(0.401,0.114,0.083),bleach*0.64);
+			vec3 cloth=mix(vec3(0.13,0.006,0.019),vec3(0.32,0.021,0.036),0.75*nap+0.25*fleck);
+			cloth=mix(cloth,ink*1.52,panel_mask);
+			cloth=mix(cloth,vec3(0.33,0.056,0.058),bleach*0.34);
 			float gather=0.55+0.45*smoothstep(-0.037,0.061,p.z+5.525-0.049*UV.y);
 			cloth*=facet*wear*(1.0+yarn)*gather;
 			float anchor_d=min(abs(beam-0.202),abs(beam-0.432));
@@ -1207,30 +1175,14 @@ void fragment(){
 			cloth+=sky_edge*facing_sky*facing_sky*sill*0.52;
 			float nap_light=pow(max(0.0,1.0-abs(cloth_axis.z)),2.7);
 			cloth+=vec3(0.269,0.051,0.044)*nap_light*(0.24+0.76*facing_lamp);
-			float bracket_shade=1.0-smoothstep(0.03,0.20,UV.y+0.035*damask);
+			float bracket_shade=1.0-smoothstep(0.03,0.20,UV.y+0.035*nap);
 			cloth*=1.0-0.39*bracket_shade;
 			cloth+=vec3(0.149,0.047,0.013)*flicker*fade*(0.29+facing_lamp*sill);
 			cloth*=0.86+0.14*fold_shade;
-			vec3 bullion=mix(vec3(0.64,0.324,0.086),vec3(1.0,0.735,0.349),glint);
-			bullion*=wear*(0.36+0.59*facet+0.15*facing_sky+0.16*facing_lamp*fade*flicker);
-			// Couching stitches run around the disk, across the upright and along the selvedge.
-			float around=1.0-smoothstep(0.026,0.055,abs(radius_mark-0.216));
-			float stitch=mix(sin(745.0*UV.y+15.0*UV.x),cos(79.0*az),around);
-			float ridge=mix(beam,abs(radius_mark-0.212),around);
-			float crown=(1.0-smoothstep(0.002,0.014+aa,ridge))*(1.0-smoothstep(0.008,0.021,aa));
-			bullion*=0.92+0.31*crown+0.13*visible_yarn*stitch;
-			bullion*=1.0-0.36*bracket_shade-0.16*bleach;
-			bullion+=vec3(0.27,0.124,0.029)*facing_lamp*flicker*fade;
-			bullion+=vec3(0.12,0.081,0.032)*glint*visible_yarn;
-			float garnet=1.0-smoothstep(0.028,0.036+aa,beam+abs(k.y));
-			col=mix(cloth,bullion,clamp(gold,0.0,1.0));
-			float cut_light=clamp(0.68-9.0*k.y+6.0*k.x,0.19,1.24);
-			col=mix(col,vec3(0.528,0.039,0.026)*cut_light*facet,garnet);
-			col*=0.61+0.39*smoothstep(0.006,0.102,UV.y);
-			col*=1.0-0.28*fade;
-			if(abs(value)>2.5) col=mix(cloth,bullion,0.49*(1.0-fade))*0.72;
+			col=cloth*(0.61+0.39*smoothstep(0.006,0.102,UV.y))*(1.0-0.28*fade);
+			if(abs(value)>2.5) col*=0.72;
 			if(abs(value)>3.5) col=cloth*(0.54+0.54*fleck);
-			if(abs(value)>4.5) col=mix(bullion,cloth,0.31+0.60*fade)*(0.79+0.27*slope);
+			if(abs(value)>4.5) col=cloth*(0.79+0.27*slope);
 		}else{
 			float worn=0.68+0.32*chip+0.12*fine;
 			// A faded six-pointed ornament woven into the near curtain.

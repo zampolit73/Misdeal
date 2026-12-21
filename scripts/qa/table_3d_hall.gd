@@ -83,10 +83,19 @@ func _bay(side: float) -> void:
 				last = pt
 	_balustrade(x)
 
+# The right standard in D416 has no logo over its upper point. The crop
+# starts below the Squad button and includes the full lower point.
+const STANDARD_RECT := Rect2i(1106,65,88,108)
+var _standard_map: ImageTexture
+
+func _standard_texture() -> ImageTexture:
+	if _standard_map == null and approved_art != null:
+		var cloth_map := approved_art.get_region(STANDARD_RECT)
+		cloth_map.generate_mipmaps()
+		_standard_map = ImageTexture.create_from_image(cloth_map)
+	return _standard_map
+
 func _standard(side: float) -> void:
-	# Folded cloth, with the emblem above a cut hem. No HUD inside this crop.
-	var cloth_map := approved_art.get_region(Rect2i(1109,66,85,94))
-	cloth_map.generate_mipmaps()
 	var shader := Shader.new()
 	shader.code = """
 shader_type spatial;
@@ -100,7 +109,7 @@ void fragment(){
 """
 	var weave := ShaderMaterial.new()
 	weave.shader = shader
-	weave.set_shader_parameter("standard_map",ImageTexture.create_from_image(cloth_map))
+	weave.set_shader_parameter("standard_map",_standard_texture())
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i: int in range(33):

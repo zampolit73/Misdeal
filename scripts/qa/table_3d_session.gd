@@ -98,6 +98,23 @@ func _study_castle(stage: Node) -> void:
 	if scatter==null or tiles==null:
 		_fail("missing gallery shaders")
 		return
+	# Guard the source of the heraldry independently of the cloth pose.
+	var banner := tiles.get_shader_parameter("standard_map") as Texture2D
+	if banner == null or banner != exterior.get_shader_parameter("standard_map") or stage.approved_art == null:
+		_fail("missing shared D416 standard")
+		return
+	var reference: Image = stage.approved_art.get_region(Rect2i(1106,65,88,108))
+	var sample := banner.get_image()
+	if sample == null or sample.get_size() != reference.get_size():
+		_fail("wrong D416 standard dimensions")
+		return
+	sample.clear_mipmaps()
+	sample.convert(Image.FORMAT_RGBA8)
+	reference.convert(Image.FORMAT_RGBA8)
+	if sample.get_data() != reference.get_data():
+		_fail("standard differs from D416")
+		return
+	print("LIVE_STANDARD_PASS D416 88x108")
 	var contacts := tiles.get_shader_parameter("contact_atlas") as Texture2D
 	if contacts==null or contacts.get_width()!=2048 or contacts.get_height()!=608:
 		_fail("missing gallery contact bake")

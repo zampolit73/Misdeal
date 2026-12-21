@@ -292,6 +292,7 @@ func _birds() -> void:
 const NIGHT_SHADER := """
 shader_type spatial;
 render_mode unshaded,cull_disabled;
+uniform sampler2D standard_map : source_color, hint_default_black, filter_linear_mipmap, repeat_disable;
 uniform float hours;
 uniform float night;
 uniform bool south;
@@ -559,12 +560,12 @@ void fragment(){
 			col+=panes*(0.64+0.027*sin(t*2.0))*(1.0-0.29*red);
 			col=mix(col,haze,0.21+0.25*mist);
 		}else if(mat>12.5){
-			// The small watch flag echoes the two standards inside the hall.
-			float border=smoothstep(0.36,0.489,abs(UV.y-0.5));
-			vec2 emblem=(UV-vec2(0.318,0.50))*vec2(2.02,1.0);
-			float trim=1.0-smoothstep(0.039,0.113,abs(length(emblem)-0.21));
-			trim=max(trim,1.0-smoothstep(0.021,0.080,abs(emblem.x)+abs(emblem.y)));
-			col=mix(vec3(0.37,0.032,0.055),vec3(0.80,0.483,0.167),max(trim,border));
+			// Only one D416 mark by the hoist, clear of the two fly tips.
+			vec2 stamp=(UV-vec2(0.32,0.50))/vec2(0.34,0.97)+0.5;
+			vec2 margin=min(stamp,1.0-stamp);
+			float panel_mask=smoothstep(0.0,0.10,min(margin.x,margin.y));
+			vec3 ink=texture(standard_map,stamp).rgb;
+			col=mix(vec3(0.29,0.018,0.036),ink*1.52,panel_mask);
 			col*=0.78+0.22*cos(6.4*UV.x-2.36*t);
 			col=mix(col,haze,0.19+0.17*mist);
 		}else col=vec3(0.93,0.34,0.04)*glow;

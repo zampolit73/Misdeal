@@ -138,6 +138,10 @@ func _build_room() -> void:
 	add_child(hall)
 	watch.build()
 	add_child(watch)
+	var banner := _standard_texture()
+	if banner != null:
+		hall.finish.set_shader_parameter("standard_map",banner)
+		watch.finish.set_shader_parameter("standard_map",banner)
 	_alarm.position = Vector3(0,3.56,-3.72)
 	_alarm.light_color = Color("ff5423")
 	_alarm.omni_range = 6.2
