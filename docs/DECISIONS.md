@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Сюжет кампании · 2026-12-22 · направление для сценария.** [Волшебник, игрок и герой](CAMPAIGN_STORY_BIBLE.md) сохраняет связку «живое воплощение внутри карты» и «игрок распоряжается волей Волшебника». Вопрос о подаренных годах вновь открыт. В [акте III](ACT3_GREAT_HUNT.md) преследуют героя, погоня уходит в проклятый лес. [Одна XIII](ACT3_FOREST_KING.md) объединяет Хозяина леса (первая фаза) и Лесного короля (вторая). Реплики, способности, численные параметры и поздние развязки остаются черновиками. [Ранние версии](archive/STORY_ALTERNATIVES_2026_12_22.md) сохранены отдельно.
+
 **Threadbare Theatre · 2026-12-21** Owner approved [oak stage V1](qa/arena_scale_pass/production.md) for both formations. Use the same artwork for the static backdrop and animated curtains. Retain the original painting for fallback.
 
 **Firing Square · 2026-12-21** Owner approved [V1](qa/arena_scale_pass/production.md) with the original moonlit walls above the unmarked paving. Use this texture for both the static backdrop and the animated shader. Keep D283 as the fallback.
