@@ -691,11 +691,11 @@
     },
     {
       "id": "WIZARD-W15",
-      "status": "review",
+      "status": "accepted",
       "stream": "table",
       "role": "character",
       "goal": "Волшебник W01–W15. Геометрия, взгляд, речь, одежда, руки, свет и реакции за столом обоих актов без изменения правил.",
-      "next": "Проверить публикацию результатов на cbd7cba2. Художественная оценка и целевая GPU остаются отдельными.",
+      "next": "Завершено",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -707,11 +707,6 @@
       ],
       "source": "docs/qa/TABLE_3D_PROTOTYPE.md",
       "source_revision": "bcca0b48e68cc1540a6ab5d5452d0417abf4c46c",
-      "owner": "wizard-a764",
-      "paths": [
-        "scripts/qa/dealer_body.gd",
-        "scripts/qa/dealer_fabric.gd"
-      ],
       "checks": {
         "visual": {
           "result": "PASS",
@@ -750,15 +745,16 @@
         }
       },
       "revision": "cbd7cba293dd0b475949c371bf501138d3cb5c55",
-      "stage": "engine_integrated"
+      "stage": "engine_integrated",
+      "accepted_by": "wizard-a764"
     },
     {
       "id": "WIZARD-CUES",
-      "status": "review",
+      "status": "accepted",
       "stream": "table",
       "role": "technical-artist",
       "goal": "W14–15. Связать исходы с мимикой и измерить стоимость кадра на сцене проверки. Только раскрытые результаты.",
-      "next": "Проверить публикацию результатов на cbd7cba2. Художественная оценка и целевая GPU остаются отдельными.",
+      "next": "Завершено",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -770,11 +766,6 @@
       ],
       "source": "docs/qa/TABLE_3D_PROTOTYPE.md",
       "source_revision": "0754afa8bd4e382333abec408ea395dabc2a7ed8",
-      "owner": "wizard-a764-live",
-      "paths": [
-        "scripts/qa/table_3d_stage.gd",
-        "scripts/qa/table_3d_session.gd"
-      ],
       "checks": {
         "visual": {
           "result": "PASS",
@@ -813,7 +804,8 @@
         }
       },
       "revision": "cbd7cba293dd0b475949c371bf501138d3cb5c55",
-      "stage": "engine_integrated"
+      "stage": "engine_integrated",
+      "accepted_by": "wizard-a764-live"
     }
   ]
 }
