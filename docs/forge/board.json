@@ -499,6 +499,31 @@
         }
       },
       "accepted_by": "watch128-67e"
+    },
+    {
+      "id": "WATCH-129",
+      "status": "in_progress",
+      "stream": "table",
+      "role": "technical-artist",
+      "goal": "Акт I. Развести восточный фонарь и караул, связать свет и шаг с кладкой моста.",
+      "next": "Освободить обзор моста и проверить проход крупно и с места игрока.",
+      "priority": 2,
+      "needs": [],
+      "gates": [
+        "visual",
+        "motion",
+        "native",
+        "targeted",
+        "self"
+      ],
+      "source": "docs/qa/TABLE_3D_PROTOTYPE.md",
+      "source_revision": "59252dfec3e3dbb936fe9b9197d68ddc53b170c8",
+      "owner": "east129-67e",
+      "paths": [
+        "scripts/qa/table_3d_vigil.gd",
+        "scripts/qa/table_3d_stage.gd",
+        "scripts/qa/table_3d_scriptorium.gd"
+      ]
     }
   ]
 }
