@@ -3858,6 +3858,22 @@
       }
     },
     {
+      "id": "threadbare-theatre-stage-v1",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "exec-3339584e-9aa9-4403-8877-e7256a36fa28",
+      "obtained_on": "2026-12-21",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Owner selected the project-derived arena for internal game use. Existing release review applies.",
+      "evidence": "docs/qa/arena_scale_pass/production.md",
+      "files": {
+        "assets/pixel/battle/arenas/threadbare_theatre_stage_v1.webp": "110ae83c91f82e3bd0b7821c48fcfe37d0beb42217ad5d4f55b0d8b166912825"
+      }
+    },
+    {
       "id": "firing-square-v1",
       "status": "verified",
       "origin": "generated",

@@ -1,3 +1,5 @@
+<!-- threadbare-theatre-stage-v1: original Misdeal theatre with generated oak boards, docs/qa/arena_scale_pass/production.md -->
+
 <!-- firing-square-v1: original Misdeal square with generated paving, docs/qa/arena_scale_pass/production.md -->
 
 <!-- last-bell-v1: original Misdeal bell terrace with generated paving, docs/qa/arena_scale_pass/production.md -->
