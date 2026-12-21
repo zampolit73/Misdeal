@@ -443,11 +443,11 @@
     },
     {
       "id": "WATCH-128",
-      "status": "review",
+      "status": "accepted",
       "stream": "table",
       "role": "technical-artist",
       "goal": "Акт I. Силуэты и шаг дозорного и гонца, огонь, жители в окнах. Не менять D416, камеру и правила.",
-      "next": "Техническая приёмка d4e776a5. Обе камеры, F5, три прохода и 614/614 прошли. Для художественной оценки открыть Misdeal_Watch_128.html.",
+      "next": "Завершено",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -459,11 +459,6 @@
       ],
       "source": "docs/qa/TABLE_3D_PROTOTYPE.md",
       "source_revision": "038b433e1acb20e3e3aa81e272c04730d20ebadd",
-      "owner": "watch128-67e",
-      "paths": [
-        "scripts/qa/table_3d_vigil.gd",
-        "scripts/qa/table_3d_session.gd"
-      ],
       "revision": "d4e776a58d608fcdd2bb69d7411857b85b6f654e",
       "stage": "engine_integrated",
       "checks": {
@@ -502,7 +497,8 @@
           "by": "watch128-67e",
           "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50853640260/job/156956849387 Restored preview phase and game clock after 72 detail samples, unchanged campaign and capture checks"
         }
-      }
+      },
+      "accepted_by": "watch128-67e"
     }
   ]
 }
