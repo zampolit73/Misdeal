@@ -3858,6 +3858,22 @@
       }
     },
     {
+      "id": "last-bell-v1",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "exec-095f792b-0c8f-46d9-b790-6ce83f78f49c",
+      "obtained_on": "2026-12-21",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Owner selected the project-derived arena for internal game use. Existing release review applies.",
+      "evidence": "docs/qa/arena_scale_pass/production.md",
+      "files": {
+        "assets/pixel/battle/arenas/last_bell_v1.webp": "26d64eccccc59072bfba38f42a41afd2097f388124f2f44ae2898b66df2a4f2b"
+      }
+    },
+    {
       "id": "iron-wall-v1",
       "status": "verified",
       "origin": "generated",

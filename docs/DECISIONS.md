@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Last Bell · 2026-12-21** Owner approved [V1](qa/arena_scale_pass/production.md) for both formations. Retain the original bell tower and sunset above the new paving. Formation changes are outside this approval.
+
 **Iron Wall · 2026-12-21** Owner approved [V1](qa/arena_scale_pass/production.md) for the Iron Wall encounter. Keep the original heraldry and animated forge. Scope the paving to this encounter because Cursed Armory shares the arena ID.
 
 **Ossuary Gate · 2026-12-21** Owner selected [V2](qa/arena_scale_pass/production.md) with the original closed gate composition, wet paving, lighting and foreground occlusion. Death Wager retains its independent hall.
