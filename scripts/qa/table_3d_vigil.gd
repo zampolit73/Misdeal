@@ -7,9 +7,11 @@ static func phase_for(resolved: int,boss: bool) -> int:
 	return 4 if boss else clampi(floori(resolved/3.0),0,3)
 
 # Smooth, deterministic banks. No lightning flashes beside the cards.
+const CLOUD_WEIGHT := [0.54,0.88,1.0,0.64,0.17]
+
 static func cloud_transit(seconds: float, phase: int) -> float:
 	var bank := 0.55*sin(seconds*0.51-1.22)+0.31*sin(seconds*0.83)+0.14*cos(seconds*0.27)
-	return smoothstep(-0.14,0.82,bank)*float([0.54,0.88,1.0,0.64,0.17][clampi(phase,0,4)])
+	return smoothstep(-0.14,0.82,bank)*float(CLOUD_WEIGHT[clampi(phase,0,4)])
 
 var chimneys := PackedVector3Array()
 

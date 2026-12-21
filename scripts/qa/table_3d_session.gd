@@ -162,6 +162,14 @@ func _study_castle(stage: Node) -> void:
 		for i: int in range(sample_size):
 			stage._process(1.0/24.0)
 			if i==0 or i==sample_size-1:
+				var transit := STAGE.Vigil.cloud_transit(stage.night_clock,phase)
+				for surface: ShaderMaterial in [tiles,exterior]:
+					if not is_equal_approx(float(surface.get_shader_parameter("overcast")),transit):
+						_fail("cloud light detached from sky")
+						return
+				if not is_equal_approx(stage.body_study.vigil,smoothstep(0.0,4.0,phase)):
+					_fail("vigil pose out of phase")
+					return
 				for surface: ShaderMaterial in [scatter,tiles,exterior]:
 					if surface.get_shader_parameter("night")!=float(phase) or not is_equal_approx(float(surface.get_shader_parameter("hours")),stage.night_clock):
 						_fail("gallery clock or phase")
@@ -195,6 +203,7 @@ func _study_castle(stage: Node) -> void:
 	if RunState.current_offer_ids!=before or RunState.cards_resolved!=count:
 		_fail("castle study changed the deal")
 		return
+	print("LIVE_VIGIL_PASS sky, hall, posture at all five phases")
 	print("LIVE_WINDOW_LIGHT_PASS one air surface and synchronized flagstones")
 	print("LIVE_CASTLE_PASS 13 positions, 5 phases, ",sample_size," frames per phase")
 
@@ -387,6 +396,15 @@ func _details(stage: Node) -> void:
 		if actor.window_glance<0.85 or tap.angle_to(actor._finger_turn(1,0.0))<0.1:
 			_fail("missing long idle")
 			return
+		actor.act(4.35,false,false)
+		if actor.scrutiny<0.95:
+			_fail("missing appraisal during long pause")
+			return
+		actor.act(1.0,true,false)
+		if actor.scrutiny>0.01 or absf(actor.fixation)>0.0001:
+			_fail("idle appraisal held during input")
+			return
+		print("LIVE_APPRAISAL_PASS")
 		actor.respond(1.0)
 		actor.act(0.4,true,true)
 		if actor.mood<=0.8 or actor.suspicion<=0.8:

@@ -28,6 +28,7 @@ var night_clock := 0.0
 var preview_phase := -1
 var _window_key := OmniLight3D.new()
 var _cuff_rims: Array[OmniLight3D] = []
+const ALARM_ENERGY := [0.0,0.0,0.37,1.24,2.64]
 var _alarm: OmniLight3D
 const SEAT := 0.86
 const Joinery := preload("res://scripts/qa/table_3d_joinery.gd")
@@ -230,7 +231,7 @@ func _update_castle() -> void:
 		body_study.hearth = Vector3(pulse,1.0-0.17*heat-0.32*transit,heat)
 		body_study.vigil = smoothstep(0.0,4.0,phase) if not menu_view else 0.0
 	fittings_3d.light(heat,pulse)
-	_alarm.light_energy = [0.0,0.0,0.37,1.24,2.64][phase]*pulse
+	_alarm.light_energy = ALARM_ENERGY[phase]*pulse
 	_window_key.light_color = Color("83b6ff").lerp(Color("ff7035"),heat)
 	_window_key.light_energy = lerpf(2.82,3.68*pulse,heat)*(1.0-0.38*transit)
 	for i: int in range(_cuff_rims.size()):
@@ -247,6 +248,50 @@ var _line: Label
 var _danger_index := -2
 var _warning := false
 var _intro := true
+var _refusals := 0
+const DealerArchive := preload("res://scripts/core/wizard_archive.gd")
+const DealerProfile := preload("res://scripts/memory/memory_profile.gd")
+# Presentation only. An interrupted game does not replay a trophy gesture.
+static var _seen_run := ""
+static var _seen_position := -1
+static var _seen_relics: Array[String] = []
+
+func _greeting(table: Node) -> float:
+	var uid: String = DealerProfile.instance().run_uid
+	var same_run := not uid.is_empty() and uid == _seen_run
+	var gained := false
+	if same_run and RunState.cards_resolved==_seen_position+1:
+		for relic: String in RunState.artifact_ids:
+			if not _seen_relics.has(relic):
+				gained = true
+				break
+	_seen_relics.assign(RunState.artifact_ids)
+	_seen_position = RunState.cards_resolved
+	_seen_run = uid
+	# Only react to outcomes already revealed to the player.
+	var cue := str(table.get_meta("dealer_memory",""))
+	if cue=="companion_lost":
+		return 1.0
+	if gained:
+		return -0.94
+	if cue in ["wizard_mark_decline","wager_decline"]:
+		return -0.58
+	if not same_run and RunState.cards_resolved==0:
+		var history: Dictionary = DealerArchive.instance().history
+		# Saved dictionaries can be sorted by run ID. Compare ISO dates.
+		var last_date := ""
+		var defeated := false
+		for entry: Dictionary in history.values():
+			if str(entry.date)>last_date:
+				last_date = str(entry.date)
+				defeated = not bool(entry.won)
+		if defeated:
+			return 0.68
+	if RunState.last_battle_won and not RunState.resolved_card_ids.is_empty():
+		var previous := RunState.get_card(RunState.resolved_card_ids.back())
+		if previous != null and previous.resolution_type == "combat":
+			return -1.0
+	return 0.0
 
 
 func _perform(delta: float) -> void:
@@ -256,12 +301,11 @@ func _perform(delta: float) -> void:
 	if _intro:
 		_intro = false
 		_line = table.get_node_or_null("WizardLine") as Label
-		if table.get_meta("dealer_memory","") == "companion_lost":
-			body_study.respond(1.0)
-		elif RunState.last_battle_won and not RunState.resolved_card_ids.is_empty():
-			var previous := RunState.get_card(RunState.resolved_card_ids.back())
-			if previous != null and previous.resolution_type == "combat":
-				body_study.respond(-1.0)
+		_refusals = RunState.wizard_wagers_declined
+		body_study.respond(_greeting(table))
+	if RunState.wizard_wagers_declined>_refusals:
+		_refusals = RunState.wizard_wagers_declined
+		body_study.respond(-0.58)
 	if is_instance_valid(_line) and _line.is_visible_in_tree():
 		body_study.say(_line.text)
 	if _danger_index != inspected:
@@ -273,7 +317,7 @@ func _perform(delta: float) -> void:
 	var reading := memory_glass.emphasis if memory_glass != null else Vector3.ZERO
 	var busy := inspected>=0 or selected>=0 or hovered>=0
 	body_study.act(delta,busy or reading.length_squared()>0.01,_warning and selected<0)
-	if not busy:
+	if not busy and reading.length_squared()>0.0001:
 		# Books lie to the left and the glass to the right. Follow visible
 		# controls only, yielding to the normal pick gesture immediately.
 		var shelf := maxf(reading.x,reading.y)
