@@ -257,6 +257,13 @@ func _viaduct() -> void:
 			var left := Vector3(x-0.58*cos(a),y-0.943+0.75*sin(a),-17.16)
 			var right := Vector3(x-0.58*cos(b),y-0.943+0.75*sin(b),-17.16)
 			face(left,right,Vector3(right.x,y-0.16*0.58*cos(b),right.z),Vector3(left.x,y-0.16*0.58*cos(a),left.z),BRIDGE)
+		# Taper each voussoir into the curve. Leave mortar between blocks.
+			var outer := 0.114 if j in [6,7] else 0.077
+			var ring := PackedVector3Array()
+			for angle: float in [a+0.009,b-0.009]:
+				for depth: float in [0.0,outer]:
+					ring.append(Vector3(x-(0.58+depth)*cos(angle),y-0.943+(0.75+depth)*sin(angle),-17.137))
+			face(ring[0],ring[2],ring[3],ring[1],BRIDGE,1.52+0.34*_seed(14*i+j))
 		block(Vector3(x-0.58,y-2.02,-17.22),Vector3(0.19,2.63,0.35),BRIDGE)
 		var middle := Vector3(x,y,-17.11)
 		var half_span := Vector3(0.581,0.093,0)
@@ -605,6 +612,22 @@ void fragment(){
 			float lane_x=10.69-(flight-0.5)*5.46-lamp_offset(flight,true);
 			vec2 pool_uv=vec2(p.x-lane_x,p.y+0.67-0.16*(p.x-9.0))*vec2(3.7,4.6);
 			col+=vec3(0.69,0.215,0.027)*glow*exp(-dot(pool_uv,pool_uv));
+		}
+		if(mat>3.5){
+			float deck=p.y+0.67-0.16*(p.x-9.0);
+			float u=fract(3.44*p.x+0.5*floor(deck*6.2));
+			float joint=1.0-smoothstep(0.008,0.064,min(u,1.0-u));
+			col*=1.0-0.34*joint;
+			float lip=1.0-smoothstep(0.009,0.037,abs(deck-0.023));
+			col+=mix(vec3(0.095,0.162,0.221),vec3(0.32,0.096,0.035),red)*lip*(1.0-0.68*joint);
+			// Project the passing weight onto the sloped coping, independently
+			// of the pool cast further ahead by each moving light.
+			float guard_gap=p.x-(10.69+direction*(lamp-0.5)*5.46);
+			float runner_gap=p.x-(10.69-(flight-0.5)*5.46);
+			float shade=0.0;
+			if(lamp<=1.0&&night<3.5) shade=exp(-28.0*guard_gap*guard_gap);
+			if(flight<=1.0&&night>2.5) shade=max(shade,exp(-38.0*runner_gap*runner_gap));
+			col*=1.0-0.82*shade*exp(-95.0*deck*deck);
 		}
 		if(mat>1.5&&mat<2.5) {
 			float seam=smoothstep(0.83,0.97,fract(p.y*6.17));

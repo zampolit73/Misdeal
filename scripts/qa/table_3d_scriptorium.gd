@@ -2,6 +2,10 @@ extends "res://scripts/qa/table_3d_masonry.gd"
 ## Act I. The west aumbry and the east chapel flank two open lancets.
 ## World-space lighting and draughts share the exterior's clock.
 const BAY := 6.18
+# Keep the east handle below the bridge traffic and just inside the reveal.
+const EAST_LAMP_X := 5.32
+const EAST_SCALE := 0.69
+const WEST_LAMP_X := 5.72
 const REAR := -5.96
 const Cabinet := preload("res://scripts/qa/table_3d_cabinet.gd")
 var furniture := Cabinet.new()
@@ -41,6 +45,7 @@ func build(chimneys := PackedVector3Array()) -> void:
 		_corner_pier(side)
 	brush.index()
 	seal(ROOM_SHADER)
+	finish.set_shader_parameter("east_lamp",Vector2(EAST_LAMP_X,EAST_SCALE))
 	finish.set_shader_parameter("wall_plane",Vector4(RETURN_X,RETURN_Z,-sin(RETURN_ANGLE),cos(RETURN_ANGLE)))
 	# The west side uses mirrored X in the room shader.
 	var wick := furniture.wick_position()
@@ -411,7 +416,12 @@ func _bay(s: float) -> void:
 				face(edges[k],edges[k+1],edges[k+5],edges[k+4],CUT,[0.93,1.23,0.31][k])
 	for section: Vector3 in [Vector3(0.197,0.45,0.41),Vector3(0.371,0.09,0.55),Vector3(1.062,0.135,0.62),Vector3(1.167,0.081,0.71)]:
 		block(Vector3(x,section.x,REAR+0.07),Vector3(3.12,section.y,section.z),CUT,1.12)
-	_lantern(Vector3(x-s*0.46,1.211,REAR+0.13))
+	var base := Vector3(EAST_LAMP_X if s>0 else -WEST_LAMP_X,1.211,REAR+0.13)
+	var saved := frame
+	var size := EAST_SCALE if s>0 else 1.0
+	frame = frame*Transform3D(Basis.IDENTITY.scaled(Vector3.ONE*size),base)
+	_lantern(Vector3.ZERO)
+	frame = saved
 
 func _lantern(p: Vector3) -> void:
 	lamps.append(frame*(p+Vector3(0,0.235,0.178)))
@@ -665,6 +675,7 @@ uniform sampler2D standard_map : source_color, hint_default_black, filter_linear
 uniform sampler2D contact_atlas : hint_default_white, filter_linear_mipmap, repeat_disable;
 uniform sampler2D history : source_color,filter_linear_mipmap,repeat_disable;
 uniform vec4 wall_plane;
+uniform vec2 east_lamp;
 uniform vec3 west_wick;
 uniform float hours;
 uniform float night;
@@ -748,7 +759,12 @@ void fragment(){
 	float bay_edge=abs(bay);
 	float side=sign(p.x);
 	float flicker=0.95+0.091*sin(t*5.83+sign(p.x))+0.067*cos(t*9.37+sign(p.x)*2.63)+0.042*sin(t*14.2);
-	float lamp=pool((q-vec3(5.72,1.43,-5.80))*vec3(1.88,2.21,1.73));
+	// Evaluate brass, glass and the contact shadow in the same local frame.
+	vec3 lamp_q=q;
+	if(p.x>0.0){
+		lamp_q=(q-vec3(east_lamp.x,1.211,-5.83))/east_lamp.y+vec3(5.72,1.211,-5.83);
+	}
+	float lamp=pool((lamp_q-vec3(5.72,1.43,-5.80))*vec3(1.88,2.21,1.73));
 	// Side-wall coordinates shared by the lamp pools, shelves and floor.
 	vec2 offset=q.xz-wall_plane.xy;
 	float depth_in=dot(offset,wall_plane.zw);
@@ -876,9 +892,9 @@ void fragment(){
 			float mould=exp(-24.0*abs(p.y-0.408))+exp(-37.0*abs(p.y-1.118));
 			stone_color*=1.0-0.43*mould;
 			vec3 hearth=vec3(0.34,0.142,0.033)*flicker;
-			float pool_lamp=pool((q-vec3(5.72,1.36,-5.73))*vec3(1.02,2.45,1.82));
+			float pool_lamp=pool((lamp_q-vec3(5.72,1.36,-5.73))*vec3(1.02,2.45,1.82));
 			stone_color+=hearth*pool_lamp*(0.45+0.68*bounce);
-			float foot_lamp=pool((q-vec3(5.72,1.21,-5.83))*vec3(5.7,14.0,5.7));
+			float foot_lamp=pool((lamp_q-vec3(5.72,1.21,-5.83))*vec3(5.7,14.0,5.7));
 			stone_color*=1.0-0.79*foot_lamp;
 			float side_bay=pool((local-vec3(0.0,2.57,0.13))*vec3(0.61,0.57,1.63));
 			float trace=exp(-6.3*abs(abs(along)-1.12));
@@ -1197,14 +1213,14 @@ void fragment(){
 		}
 		col=(col*warmth*grit*value*polish+amber*glow*0.19);
 		if(mat>3.5&&mat<4.5){
-			float bronze=pool((q-vec3(5.72,1.47,-5.83))*vec3(3.0,2.91,3.0));
+			float bronze=pool((lamp_q-vec3(5.72,1.47,-5.83))*vec3(3.0,2.91,3.0));
 			col+=vec3(0.418,0.19,0.035)*(ridge+0.23*chip)*flicker*bronze;
 			col+=blue*0.59*bronze*pow(abs(normal.x),4.0);
 		}
 	}else if(mat<9.5){
 		col=vec3(1.42,0.71,0.135)*value*1.18*flicker;
 		if(mat>8.5){
-			float core=pool((q-vec3(5.72,1.437,-5.67))*vec3(11.6,7.9,3.78));
+			float core=pool((lamp_q-vec3(5.72,1.437,-5.67))*vec3(11.6,7.9,3.78));
 			col=vec3(0.29,0.103,0.029)+vec3(2.46,1.52,0.54)*core*flicker;
 		}
 	}else if(mat<10.5){
@@ -1396,7 +1412,7 @@ func _air_light(chimneys: PackedVector3Array) -> void:
 			var ribbon := Vector3.RIGHT*0.137
 			var rise := Vector3.UP*0.78
 			_air.face(root-ribbon,root+ribbon,root+ribbon+rise,root-ribbon+rise,3,origin.x)
-		var spread := 0.614 if lantern else (0.482 if origin.x<0.0 else 0.646)
+		var spread := (0.614*EAST_SCALE if origin.x>0 else 0.614) if lantern else (0.482 if origin.x<0.0 else 0.646)
 		var span := Vector3.UP.cross(toward).normalized()*spread
 		var height := toward.cross(span)*1.19
 		_air.face(at-span-height,at+span-height,at+span+height,at-span+height,0,1.13 if lantern else (1.31 if origin.x<0.0 else 0.88))

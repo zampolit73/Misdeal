@@ -420,7 +420,8 @@ func _update_contact() -> void:
 			material.set_shader_parameter("flame",1.0 if roadside else 0.76+0.24*body_study.hearth.x)
 			material.set_shader_parameter("palm",Vector3(palm_x,center.z,amount))
 			var lift := clampf(center.y-1.10,0.0,0.61)
-			var lantern := Vector2(signf(center.x)*5.72,-5.82)
+			var lamp_x := Room.EAST_LAMP_X if center.x>0.0 and not roadside else Room.WEST_LAMP_X
+			var lantern := Vector2(signf(center.x)*lamp_x,-5.82)
 			var offset := (Vector2(center.x,center.z)-lantern).normalized()*(0.094+0.61*lift)
 			material.set_shader_parameter("cast_offset",Vector3(offset.x,offset.y,lift))
 			var thumb := rig.to_global(wrist*Vector3(-0.29 if i == 1 else 0.29,-0.137,0.454))
