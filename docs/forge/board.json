@@ -688,6 +688,30 @@
         }
       },
       "accepted_by": "preview-67e"
+    },
+    {
+      "id": "WIZARD-W15",
+      "status": "in_progress",
+      "stream": "table",
+      "role": "character",
+      "goal": "Волшебник W01–W15. Геометрия, взгляд, речь, одежда, руки, свет и реакции за столом обоих актов без изменения правил.",
+      "next": "visual/table/wizard-w15-a764 · W01–04. Получить пары портрета и глаз, проверить мимику. До интеграции сверить оба акта.",
+      "priority": 2,
+      "needs": [],
+      "gates": [
+        "visual",
+        "motion",
+        "native",
+        "targeted",
+        "self"
+      ],
+      "source": "docs/qa/TABLE_3D_PROTOTYPE.md",
+      "source_revision": "bcca0b48e68cc1540a6ab5d5452d0417abf4c46c",
+      "owner": "wizard-a764",
+      "paths": [
+        "scripts/qa/dealer_body.gd",
+        "scripts/qa/dealer_fabric.gd"
+      ]
     }
   ]
 }
