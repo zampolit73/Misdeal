@@ -561,11 +561,11 @@
     },
     {
       "id": "WATCH-130",
-      "status": "review",
+      "status": "accepted",
       "stream": "table",
       "role": "technical-artist",
       "goal": "Акт I. Смягчить формы шлема, рук и ног дозорного и гонца. Сохранить обзор моста, шаг и размер фигур.",
-      "next": "Техническая приёмка 1c2b9979. Проверены две фигуры, 24 кадра движения щита и обзор с места игрока. Для художественной оценки сравнить с V1.29 в Misdeal_Watch_130.html.",
+      "next": "Завершено",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -577,10 +577,6 @@
       ],
       "source": "docs/qa/TABLE_3D_PROTOTYPE.md",
       "source_revision": "ef8abe2cd8507b3d65bd5f5f38992a3357ee6a89",
-      "owner": "watch130-67e",
-      "paths": [
-        "scripts/qa/table_3d_vigil.gd"
-      ],
       "revision": "1c2b99795c41506e05306b08389c070417676e23",
       "stage": "engine_integrated",
       "checks": {
@@ -619,7 +615,8 @@
           "by": "watch130-67e",
           "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50864305439/job/156994120946 Five phases, three detail takes, campaign checks and restoration after inspection"
         }
-      }
+      },
+      "accepted_by": "watch130-67e"
     }
   ]
 }
