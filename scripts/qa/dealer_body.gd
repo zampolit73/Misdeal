@@ -1060,6 +1060,15 @@ void vertex(){
 	VERTEX.x+=fringe*(0.012*sin(17.0*y+26.0*x)+0.048*x);
 	VERTEX.x+=free_end*(follow_through.x*(0.86+0.14*group)+0.009*group+0.005*sin(13.0*y-19.0*x));
 	VERTEX.z+=free_end*(follow_through.y+0.008*group);
+	// Soft wrap proxy derived from the raised diagonal edge of _wrap_point.
+	// Project only trailing tips near the clavicle. Keep the roots anchored.
+	float clearance=0.722+0.171*smoothstep(0.021,0.226,abs(VERTEX.x));
+	float edge_y=1.082+0.139*VERTEX.x+0.74*abs(VERTEX.x);
+	float touch=free_end*(1.0-smoothstep(edge_y-0.042,edge_y+0.078,VERTEX.y));
+	VERTEX.z+=touch*clamp(clearance-VERTEX.z,0.0,0.046);
+	VERTEX.x+=free_end*(0.012*group*phoneme.x+0.005*sin(y*29.0+x*11.0));
+	VERTEX.z+=hair_weight*upper_roll*lip*0.006*phoneme.y;
+
 	VERTEX.y+=front*(lift+squeeze-0.008*crease-0.009*jaw*muscle.z);
 	VERTEX.x+=front*smoothstep(0.0,0.036,ax)*sign(x)*(side*(0.010*corner+0.006*nose)-0.005*crease);
 	VERTEX.z+=front*(side*(0.013*cheek+0.004*nose)+0.005*crease+0.52*squeeze);
@@ -1186,6 +1195,31 @@ func _feather_roots(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) 
 						brush.add_index(first-2+index)
 				first += 2
 
+	# Keep families of thinner, crossing hairs on the actual guide curves.
+	# Reuse the transparent surface and beard bone instead of a draw per lock.
+	var curl_rng := RandomNumberGenerator.new()
+	curl_rng.seed = 580328
+	for guide: int in range(-21,22):
+		var twist := curl_rng.randf_range(-0.036,0.036)
+		var start_t := curl_rng.randf_range(0.04,0.25)
+		for strand: int in range(6):
+			var spread := curl_rng.randf_range(-0.014,0.014)
+			var reach := curl_rng.randf_range(0.53,0.93)
+			var tone := curl_rng.randf_range(0.09,0.89)
+			var width := curl_rng.randf_range(0.00065,0.00158)
+			for k: int in range(13):
+				var f := k/12.0
+				var t := lerpf(start_t,reach,f)*15.0
+				var p := _lock_station(guide,floori(t)).lerp(_lock_station(guide,ceili(t)),fmod(t,1.0))
+				p.x += spread+twist*sin(PI*f)+0.005*sin(9.0*f+guide+spread*60.0)
+				p.z += (0.009+0.019*sin(PI*f))*(1.0-0.36*f)+0.003*cos(guide+strand)
+				var half_width := width*(1.0-0.96*f*f)
+				for edge: int in [-1,1]:
+					_add_hair_vertex(brush,p+Vector3.RIGHT*half_width*edge,Vector3(guide/45.0,-0.19,1.0),beard,tone,f)
+				if k>0:
+					for index: int in [0,2,1,1,2,3]:
+						brush.add_index(first-2+index)
+				first += 2
 	_feather_ends(brush,rng,first)
 
 # Start inside the lower guide rings. Each tuft shares a bend, with one
@@ -1694,11 +1728,19 @@ void fragment(){
 	float flank=smoothstep(0.07,0.20,ax);
 	float comb=(0.31+0.69*salt)*(0.31+0.69*band)*coarse;
 	glint+=depth*(vec3(0.078,0.082,0.092)+0.22*incoming)*(comb+0.19*flank);
-	float silver_lock=smoothstep(0.39,0.92,sin(78.0*root+1.1*sin(8.0*y+root*33.0)));
+	float silver_lock=0.5+0.24*sin(51.0*root+1.1*sin(8.0*y+root*33.0))+0.21*sin(124.0*root+2.2*waves);
+	// Longitudinal lobe follows the lateral sweep above the lip.
+	vec3 growth_axis=normalize(mix(vec3(0.24*waves-0.55*x,-1.0,0.14),vec3(sign(x),-0.44,0.2),upper));
+	float tangent_dot=dot(growth_axis,normalize(incident+view_n));
+	float silk_lobe=pow(max(0.0,1.0-tangent_dot*tangent_dot),12.0);
+	glint+=coarse*depth*silk_lobe*vec3(0.054,0.053,0.055)*(0.52+0.48*salt);
 	float tips=1.0-smoothstep(1.15,1.69,y);
 	glint*=1.0-0.26*lip_shadow;
 	glint+=depth*vec3(0.093,0.096,0.105)*silver_lock*(0.28+tips)*(0.42+0.58*salt);
-	hair*=mix(vec3(0.78,0.76,0.77),vec3(1.18,1.23,1.27),silver_lock);
+	hair*=mix(vec3(0.87,0.82,0.76),vec3(1.13,1.19,1.28),silver_lock);
+	float root_shadow=coarse*(1.0-upper)*smoothstep(1.36,1.72,y);
+	hair*=1.0-0.25*root_shadow;
+	glint*=1.0-0.34*root_shadow;
 	vec3 under=mix(pigment.rgb*veil,mix(diffuse,hair,locks),painted);
 	ALBEDO=mix(under,pigment.rgb*0.71,shine);
 	EMISSION=mix(scatter,glint,locks)*painted+pigment.rgb*shine*(0.30+0.21*shine);
@@ -1745,12 +1787,22 @@ void fragment(){
 		vec3 stain=vec3(1.10,0.90,0.91)*(1.0+0.048*grooves);
 		ALBEDO*=mix(vec3(1.0),stain,lip_mask);
 		EMISSION+=lip_mask*(vec3(0.022,0.005,0.004)+vec3(0.052,0.030,0.021)*shine_lip);
-		float gap=span*wrinkle(line+0.002,0.0028+0.004*phoneme.x);
+		float gap=span*wrinkle(line+0.002,0.0028+0.006*phoneme.x);
 		ALBEDO*=1.0-0.85*gap;
 		EMISSION*=1.0-0.83*gap;
 		EMISSION+=vec3(0.054,0.026,0.021)*shine_lip*lip_mask;
 		ROUGHNESS=mix(ROUGHNESS,0.49,lip_mask*shine_lip);
 	}
+	// Recessed oral surface. Fade the tooth edges into their sockets on
+	// closure and at the corners. Existing split stays in charge of opening.
+	float dental_line=y-1.735+0.013*pow(ax/0.119,2.0);
+	float opening_mask=(1.0-smoothstep(0.044,0.091,ax))*smoothstep(0.23,0.83,phoneme.x);
+	float oral=opening_mask*(1.0-smoothstep(0.003,0.009,abs(dental_line+0.002)))*(1.0-locks);
+	float incisor=fract((x+0.001)*35.0+0.12*sin(44.0*x));
+	float enamel=smoothstep(0.0,0.14,incisor)*(1.0-smoothstep(0.86,1.0,incisor));
+	enamel*=wrinkle(dental_line-0.0015+0.0009*sin(124.0*x),0.0027)*grain;
+	ALBEDO=mix(ALBEDO,vec3(0.031,0.007,0.008)+enamel*vec3(0.19,0.14,0.096),oral);
+	EMISSION=mix(EMISSION,vec3(0.008,0.001,0.002)+enamel*vec3(0.049,0.031,0.023),oral);
 	if(shine>0.1 && shine<0.6){
 		// Limit the sclera to the opening between the two modeled lids.
 		// UV2 belongs to the eye itself so this aperture closes on a blink.
@@ -1940,15 +1992,57 @@ var _reaction_age := 0.0
 var _danger_age := 0.0
 
 
+# Asymmetric AU1/2, AU4 and AU12. Positive corner pull recruits the
+# cheek. Compression opposes it. Values add to the existing card acting.
+const EXPRESSION_KEYS := {
+	"calm": Vector4.ZERO,
+	"smirk": Vector4(0.02,0.14,0.07,0.44),
+	"condescension": Vector4(0.38,-0.14,0.12,0.28),
+	"curiosity": Vector4(0.31,0.16,-0.11,0.06),
+	"suspicion": Vector4(-0.16,0.24,0.33,-0.08),
+	"irritation": Vector4(-0.21,0.02,0.38,-0.27),
+	"disappointment": Vector4(0.05,0.06,0.09,-0.35),
+	"contempt": Vector4(-0.05,0.26,0.29,0.36),
+	"satisfaction": Vector4(0.12,0.06,-0.09,0.32),
+	"anxiety": Vector4(0.26,0.19,0.21,-0.19),
+	"fury": Vector4(-0.35,-0.27,0.58,-0.53),
+	"respect": Vector4(0.28,0.32,-0.23,0.10),
+	"shock": Vector4(0.49,0.41,-0.21,-0.13),
+}
+var _intent := Vector4.ZERO
+var _residue := Vector4.ZERO
+var _viseme := Vector2.ZERO
+var _recorded := false
+
+# Optional normalized audio envelopes. A new printed line or negative
+# opening returns control to the text driver, without changing game timing.
+func set_viseme(opening: float, rounding: float) -> void:
+	_recorded = opening >= 0.0
+	_viseme = Vector2(clampf(opening,0.0,1.0),clampf(rounding,0.0,1.0))
+
+func react_to(cue: String) -> void:
+	_intent = EXPRESSION_KEYS.get(cue,Vector4.ZERO)
+	_reaction_age = 0.0
+
 func respond(value: float) -> void:
 	_accent = value
-	_reaction_age = 0.0
+	if value > 0.9:
+		react_to("contempt")
+	elif value > 0.0:
+		react_to("condescension")
+	elif value <= -0.98:
+		react_to("fury")
+	elif value < -0.8:
+		react_to("anxiety")
+	else:
+		react_to("irritation" if value < 0.0 else "calm")
 
 
 func say(line: String) -> void:
 	if line == _spoken:
 		return
 	_spoken = line
+	_recorded = false
 	_line_age = 0.0
 	_syllables.clear()
 	# Rhythmic articulation of printed Russian, with rounded vowels and
@@ -1985,6 +2079,14 @@ func act(delta: float, occupied: bool, danger: bool) -> void:
 	if i<_syllables.size():
 		var following := _syllables[i+1] if i+1<_syllables.size() else Vector2.ZERO
 		shape = _syllables[i].lerp(following,smoothstep(0.0,1.0,pos-i))
+	if _recorded:
+		shape = _viseme
+	var envelope := smoothstep(0.045,0.24,_reaction_age)*(1.0-smoothstep(0.76,1.66,_reaction_age))
+	var target_face := _intent*envelope
+	target_face += EXPRESSION_KEYS.suspicion*suspicion*(1.0-envelope)
+	target_face += EXPRESSION_KEYS.curiosity*scrutiny*(1.0-envelope)
+	var speed := 9.5 if target_face.length_squared()>_residue.length_squared() else 3.4
+	_residue = _residue.lerp(target_face,1.0-exp(-speed*delta))
 	voice = voice.lerp(shape,1.0-exp(-31.0*delta))
 	idle_age = 0.0 if occupied or i<_syllables.size() else idle_age+delta
 	var pause := fmod(idle_age,26.0)
@@ -2076,6 +2178,10 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	var appraisal := (cue*(question+0.36*study)+Vector2(cue.y,cue.x)*0.38*settle)*(1.0-blink)
 	appraisal += (cue*suspicion*0.94+Vector2(0.74,-0.21)*scrutiny)*(1.0-blink)
 	mouth_pose.y += 0.30*scrutiny*(1.0-voice.x)
+	appraisal += Vector2(_residue.x,_residue.y)*(1.0-blink)
+	expression.z = clampf(expression.z+_residue.z,0.0,1.0)
+	mouth_pose.y += maxf(0.0,_residue.w)*(1.0-voice.x)
+	mouth_pose.z = clampf(mouth_pose.z+maxf(0.0,-_residue.w)*(1.0-voice.x),0.0,1.0)
 	if signet_light!=null:
 		signet_light.set_shader_parameter("hearth",hearth)
 	for layer in face_layers:

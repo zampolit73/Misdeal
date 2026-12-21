@@ -695,7 +695,7 @@
       "stream": "table",
       "role": "character",
       "goal": "Волшебник W01–W15. Геометрия, взгляд, речь, одежда, руки, свет и реакции за столом обоих актов без изменения правил.",
-      "next": "visual/table/wizard-w15-a764 · W01–04 · Godot 4.8 parse clean. Inspect pupils through blinks in 4.7.2 paired renders. Next W05–07.",
+      "next": "visual/table/wizard-w15-a764 · W05–07 · 4.8 parse clean. Check mouth and collar through speech against W01–04 run 50909588522. Next W08–09.",
       "priority": 2,
       "needs": [],
       "gates": [
