@@ -73,18 +73,29 @@
       "role": "balance",
       "priority": 1,
       "goal": "Проверить Стража, отряды с двумя шрамами и смену плана после поражения",
-      "next": "Сравнить парные попытки Мага и троек на тех же входах. Отделить смену плана от повторного броска. Не менять общий баланс без данных.",
+      "next": "Сверить восемь общих маршрутов с журналом боя и исключениями.",
       "source": "docs/qa/act1_difficulty_285/README.md",
       "source_revision": "f76b23362cdef0d024bcf9cec054ec063a09fb95",
       "gates": [
         "paired"
       ],
       "needs": [],
-      "status": "in_progress",
+      "status": "review",
       "owner": "warden-121",
       "paths": [
         "docs/qa/act1_difficulty_285"
-      ]
+      ],
+      "revision": "eeb413fab52240ba4eb01bf0bb7e7a8ebfae9796",
+      "stage": "report",
+      "checks": {
+        "paired": {
+          "result": "PASS",
+          "revision": "eeb413fab52240ba4eb01bf0bb7e7a8ebfae9796",
+          "environment": "Python 3, archived 438bf44 battle records, self-check",
+          "by": "warden-121",
+          "evidence": "docs/qa/act1_difficulty_285/warden_pairs.md Eight distinct matched routes, Mage 2/3, two scars 1/4, unchanged 0/8."
+        }
+      }
     },
     {
       "id": "ACT2-MAGE",
