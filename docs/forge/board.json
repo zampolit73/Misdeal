@@ -691,11 +691,11 @@
     },
     {
       "id": "WIZARD-W15",
-      "status": "in_progress",
+      "status": "review",
       "stream": "table",
       "role": "character",
       "goal": "Волшебник W01–W15. Геометрия, взгляд, речь, одежда, руки, свет и реакции за столом обоих актов без изменения правил.",
-      "next": "visual/table/wizard-w15-a764 @ 2e65329c3d65e533b5a0b47c3080a0681e71f479 · https://github.com/zampolit73/Misdeal/actions/runs/50911535390 · W15. Verify final F5, F6, GUT and motion on integration SHA.",
+      "next": "Проверить публикацию результатов на cbd7cba2. Художественная оценка и целевая GPU остаются отдельными.",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -711,15 +711,54 @@
       "paths": [
         "scripts/qa/dealer_body.gd",
         "scripts/qa/dealer_fabric.gd"
-      ]
+      ],
+      "checks": {
+        "visual": {
+          "result": "PASS",
+          "revision": "cbd7cba293dd0b475949c371bf501138d3cb5c55",
+          "environment": "Godot 4.7.2 Linux Compatibility Mesa llvmpipe",
+          "by": "wizard-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50912752825/job/157161362489 Camera, skin, lashes, hair, costume and signets compared to 1c2b9979. No art approval implied."
+        },
+        "native": {
+          "result": "PASS",
+          "revision": "cbd7cba293dd0b475949c371bf501138d3cb5c55",
+          "environment": "Godot 4.7.2 Linux Compatibility Mesa llvmpipe",
+          "by": "wizard-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50912752825/job/157161362057 F5 both acts, return, F4 and 13 stops including save and resume"
+        },
+        "targeted": {
+          "result": "PASS",
+          "revision": "cbd7cba293dd0b475949c371bf501138d3cb5c55",
+          "environment": "Godot 4.7.2 GUT",
+          "by": "wizard-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50912752816/job/157161867188 614/614 GUT and Travel Batch 03"
+        },
+        "motion": {
+          "result": "PASS",
+          "revision": "cbd7cba293dd0b475949c371bf501138d3cb5c55",
+          "environment": "Godot 4.7.2 Linux Compatibility Mesa llvmpipe",
+          "by": "wizard-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50912752825/job/157161362489 24, 30, 60, 120 Hz contact and drape. Wrist deviation below 0.000001. Both directions of gesture."
+        },
+        "self": {
+          "result": "PASS",
+          "revision": "cbd7cba293dd0b475949c371bf501138d3cb5c55",
+          "environment": "Godot 4.7.2 Linux Compatibility Mesa llvmpipe",
+          "by": "wizard-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50912752825/job/157161362511 960px contact, F4, UI, event, restore and battle. Technical review only, target GPU pending."
+        }
+      },
+      "revision": "cbd7cba293dd0b475949c371bf501138d3cb5c55",
+      "stage": "engine_integrated"
     },
     {
       "id": "WIZARD-CUES",
-      "status": "in_progress",
+      "status": "review",
       "stream": "table",
       "role": "technical-artist",
       "goal": "W14–15. Связать исходы с мимикой и измерить стоимость кадра на сцене проверки. Только раскрытые результаты.",
-      "next": "Check F5 road and return, capture cue sheet, read LIVE_TABLE_COST, confirm speech release and compare both sizes.",
+      "next": "Проверить публикацию результатов на cbd7cba2. Художественная оценка и целевая GPU остаются отдельными.",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -735,7 +774,46 @@
       "paths": [
         "scripts/qa/table_3d_stage.gd",
         "scripts/qa/table_3d_session.gd"
-      ]
+      ],
+      "checks": {
+        "visual": {
+          "result": "PASS",
+          "revision": "cbd7cba293dd0b475949c371bf501138d3cb5c55",
+          "environment": "Godot 4.7.2 Linux Compatibility Mesa llvmpipe",
+          "by": "wizard-a764-live",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50912752825/job/157161362489 13 poses, expression strip and live close-ups"
+        },
+        "native": {
+          "result": "PASS",
+          "revision": "cbd7cba293dd0b475949c371bf501138d3cb5c55",
+          "environment": "Godot 4.7.2 Linux Compatibility Mesa llvmpipe",
+          "by": "wizard-a764-live",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50912752825/job/157161362057 F5 both acts, return, F4 and 13 stops including save and resume"
+        },
+        "targeted": {
+          "result": "PASS",
+          "revision": "cbd7cba293dd0b475949c371bf501138d3cb5c55",
+          "environment": "Godot 4.7.2 GUT",
+          "by": "wizard-a764-live",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50912752816/job/157161867188 614/614 GUT and Travel Batch 03"
+        },
+        "motion": {
+          "result": "PASS",
+          "revision": "cbd7cba293dd0b475949c371bf501138d3cb5c55",
+          "environment": "Godot 4.7.2 Linux Compatibility Mesa llvmpipe",
+          "by": "wizard-a764-live",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50912752825/job/157161362489 62 lip samples, 96 study frames and speech release"
+        },
+        "self": {
+          "result": "PASS",
+          "revision": "cbd7cba293dd0b475949c371bf501138d3cb5c55",
+          "environment": "Godot 4.7.2 Linux Compatibility Mesa llvmpipe",
+          "by": "wizard-a764-live",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50912752825/job/157161362511 960px contact, F4, UI, event, restore and battle. Technical review only, target GPU pending."
+        }
+      },
+      "revision": "cbd7cba293dd0b475949c371bf501138d3cb5c55",
+      "stage": "engine_integrated"
     }
   ]
 }
