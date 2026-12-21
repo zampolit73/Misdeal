@@ -278,7 +278,11 @@ func _road_stops(deck: Control) -> void:
 			assert(world.finish.get_shader_parameter("stop_id") == world.chapter)
 			assert(view._horizon.texture.resource_path == world.HORIZONS[world.chapter])
 			assert(view._horizon.texture.get_width() >= 1600)
-			assert(world.finish.get_shader_parameter("oak") == world.FLOOR)
+			assert(world.platform.get_shader_parameter("oak") == world.FLOOR)
+			var boards := world.get_node("OakFloor") as MeshInstance3D
+			assert(boards.is_visible_in_tree() and boards.material_override == world.platform)
+			assert(is_zero_approx(boards.position.y + boards.get_aabb().end.y))
+			assert(boards.global_transform.basis.is_equal_approx(Basis.IDENTITY))
 			if i in [1,5,9,13]:
 				await get_tree().create_timer(0.85).timeout
 				get_viewport().gui_release_focus()

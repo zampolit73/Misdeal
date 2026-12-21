@@ -15,6 +15,7 @@ const LOW_SUN := [Color("ffce89"),Color("ffcda6"),Color("ff8745"),Color("96baff"
 const CANOPY := [Color("f4e8db"),Color("d3e5f3"),Color("ffd1b2"),Color("afc1ef")]
 var pavilion := Pavilion.new()
 var traffic := Traffic.new()
+var platform := ShaderMaterial.new()
 var finish := ShaderMaterial.new()
 var _sky: TextureRect
 var chapter := -1
@@ -33,6 +34,7 @@ func install(dealer: Node3D, sky: TextureRect, silk: Texture2D) -> void:
 	pavilion.name = "Pavilion"
 	add_child(pavilion)
 	pavilion.build(dealer.camera.transform,silk)
+	_build_platform()
 	# A separate canvas behind the 3D silhouettes keeps all scenery out of
 	# the HUD, including when a hand or book crosses a roadside prop.
 	_sky = sky
@@ -50,8 +52,6 @@ func install(dealer: Node3D, sky: TextureRect, silk: Texture2D) -> void:
 	finish.shader.code = """
 shader_type canvas_item;
 render_mode unshaded;
-uniform sampler2D oak : source_color, filter_linear_mipmap, repeat_enable;
-uniform vec3 floor_light;
 uniform int stop_id;
 uniform float hours;
 uniform float gust;
@@ -75,26 +75,6 @@ vec3 pennant(vec3 under,vec2 p,vec2 origin,vec2 size){
 		return mix(under,reflected,cloth*0.90);
 	}
 	return under;
-}
-// Project the boards separately from the moving landscape. The sill sits
-// behind the side posts but in front of the last market pedestrians.
-vec3 floorboards(vec2 screen){
-	float depth=screen.y-469.0;
-	float perspective=207.0/(207.0+max(depth,0.0));
-	vec2 uv=vec2((screen.x-640.0)/372.0,depth/168.0)*perspective+vec2(0.54,0.07);
-	vec3 wood=texture(oak,uv).rgb;
-	float side=min(screen.x,1280.0-screen.x);
-	float rim=1.0-smoothstep(0.0,2.0,abs(depth-2.0));
-	float joint=1.0-smoothstep(0.0,2.5,abs(depth-13.0));
-	vec3 sill=texture(oak,vec2(depth*0.004+0.14,screen.x/720.0)).rgb;
-	wood=mix(sill,wood,smoothstep(12.0,15.0,depth));
-	wood=wood*(1.0-0.8*joint)+vec3(0.19,0.12,0.055)*rim;
-	float shade=0.42+0.58*smoothstep(0.0,95.0,side);
-	shade*=0.95-0.44*smoothstep(0.0,246.0,depth);
-	float table=length((screen-vec2(640.0,541.0))/vec2(543.0,279.0));
-	shade*=0.36+0.64*smoothstep(0.83,1.10,table);
-	shade*=1.0-0.74*area(vec2(side,screen.y),vec2(73.0,545.0),vec2(68.0,30.0));
-	return wood*floor_light*shade;
 }
 void fragment(){
 	vec2 p=SCREEN_UV*vec2(1280.0,720.0);
@@ -153,18 +133,70 @@ void fragment(){
 	ink*=mix(0.90,0.63,near_field)*(0.94+0.06*cloud);
 	ink+=vec3(0.99,0.59,0.29)*glow;
 	ink+=vec3(0.044,0.079,0.10)*water*grey*sin(p.y*0.71+t*1.85);
-	vec2 screen=SCREEN_UV*vec2(1280.0,720.0);
-	if(screen.y>468.0){
-		ink=mix(ink,floorboards(screen),smoothstep(468.0,470.0,screen.y));
-	}
 	COLOR=vec4(ink,1.0);
 }
 """
 	finish.set_shader_parameter("standard_map",dealer._standard_texture())
-	finish.set_shader_parameter("oak",FLOOR)
 	# CanvasItem takes the material RID when assigned. Bind only after the
 	# shader exists. Keep the current landscape even without shader support.
 	sky.material = finish
+
+
+# All dimensions are in the dealer's world space. The floor under the feet
+# continues behind the table. The two exposed wings end at a raised sill.
+func _build_platform() -> void:
+	platform.shader = Shader.new()
+	platform.shader.code = """
+shader_type spatial;
+render_mode unshaded;
+uniform sampler2D oak : source_color, filter_linear_mipmap, repeat_enable;
+uniform vec3 floor_light = vec3(1.0);
+varying vec3 point;
+void vertex(){
+	point=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
+}
+void fragment(){
+	vec2 p=point.xz;
+	float x=abs(p.x);
+	vec3 timber=texture(oak,p/vec2(4.64,6.8)+vec2(0.53,0.32)).rgb;
+	// The turned rim is 4.082 units from the centre. Anchor the penumbra
+	// and the four foot contacts to the furniture, independent of camera lean.
+	float rim=length(p);
+	float illumination=0.24+0.76*smoothstep(3.96,4.83,rim);
+	float foot=length(abs(p)-vec2(2.725,1.744));
+	illumination*=0.22+0.78*smoothstep(0.30,0.59,foot);
+	// Soft falloff under the gathered velvet and the lip of the sill.
+	float hem=x-0.29*p.y;
+	illumination*=1.0-0.78*smoothstep(4.10,4.84,hem);
+	illumination*=0.74+0.26*smoothstep(0.70,2.8,p.y);
+	illumination*=0.44+0.56*smoothstep(-1.28,-0.98,p.y);
+	if(point.y>0.001){
+		timber=texture(oak,vec2(0.27+(point.y+p.y)*0.36,p.x/5.1)).rgb;
+		float cap=smoothstep(0.125,0.132,point.y);
+		float bevel=1.0-smoothstep(0.0,0.018,abs(point.y-0.113));
+		timber+=vec3(0.15,0.082,0.035)*bevel;
+		illumination=(0.51+0.64*cap)*(1.0-0.46*smoothstep(5.7,6.5,x));
+	}
+	ALBEDO=timber*floor_light*illumination;
+}
+"""
+	platform.set_shader_parameter("oak",FLOOR)
+	_timber("OakFloor",Vector3(0,-0.09,1.05),Vector3(16,0.18,5.2))
+	_timber("RearFloor",Vector3(0,-0.09,-3.075),Vector3(8.4,0.18,3.05))
+	_timber("LeftSill",Vector3(-6.1,0.067,-1.41),Vector3(3.8,0.134,0.28))
+	_timber("RightSill",Vector3(6.1,0.067,-1.41),Vector3(3.8,0.134,0.28))
+
+
+func _timber(label: String, center: Vector3, dimensions: Vector3) -> void:
+	var board := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = dimensions
+	board.name = label
+	board.mesh = box
+	board.material_override = platform
+	board.position = center
+	board.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(board)
 
 
 func visit(slot: int) -> void:
@@ -173,7 +205,7 @@ func visit(slot: int) -> void:
 		return
 	chapter = next
 	_sky.texture = load(HORIZONS[chapter])
-	finish.set_shader_parameter("floor_light",GRADE[chapter])
+	platform.set_shader_parameter("floor_light",GRADE[chapter])
 	pavilion.harvest.visible = chapter==0
 	pavilion.finish.set_shader_parameter("weather",GRADE[chapter])
 	pavilion.finish.set_shader_parameter("dusk",chapter/3.0)
