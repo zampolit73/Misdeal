@@ -354,8 +354,12 @@ func _carry(time: float, breath: float, selected: int, beat: float) -> void:
 	var goal := Vector3(0.044*drive,0.013*breath-0.025*beat,0.029*breath+0.056*absf(drive)+0.098*beat)
 	goal.z += (0.042*vigil+0.049*scrutiny-0.026*mood)*(1.0-beat)
 	goal.y -= 0.011*scrutiny
+	var rest_weight := smoothstep(1.7,4.9,idle_age)*(1.0-beat)
+	goal.x += rest_weight*(0.016*sin(time*0.423)+0.009*sin(time*0.217+0.64))
+	goal.z += 0.012*_residue.z-0.009*_residue.w+rest_weight*0.009*cos(time*0.311)
 	var reach := Vector2(beat if selected==1 else 0.0,beat if selected==0 else 0.0)
 	var lift := reach*0.072+Vector2(-1.0,1.0)*drive*0.034+Vector2.ONE*breath*0.020
+	lift += Vector2(-1.0,1.0)*rest_weight*0.008*sin(0.49*time+0.51)
 	if dt<0.0 or dt>0.25:
 		torso = goal
 		torso_speed = Vector3.ZERO
@@ -1789,6 +1793,17 @@ void fragment(){
 	float root_shadow=coarse*(1.0-upper)*smoothstep(1.36,1.72,y);
 	hair*=1.0-0.25*root_shadow;
 	glint*=1.0-0.34*root_shadow;
+	// Separate soft key and cool return inside the cowl. Keep the ambient
+	// occlusion in the orbit and under the moustache. No new scene light.
+	float visor=veil*ao*(1.0-0.45*socket);
+	float cut=feature(vec2((ax-0.186)*10.0,(y-1.943)*16.0));
+	float bounce_mask=feature(vec2(x*6.7,(y-1.819)*13.0));
+	vec3 kick=sunrise.x>0.0 ? vec3(0.27,0.159,0.083) : vec3(0.064,0.162,0.31);
+	vec3 low_key=sunrise.x>0.0 ? vec3(0.119,0.128,0.149) : vec3(0.146,0.083,0.051);
+	float roll_light=clamp(0.19+dot(skin_n,normalize(vec3(0.79,0.48,0.06))),0.0,1.0);
+	scatter+=visor*skin*(kick*window_side*(0.36+cut)*roll_light+low_key*(0.54+0.46*bounce_mask)*table);
+	scatter*=1.0-0.14*cut*(1.0-roll_light)*window_side;
+	glint+=coarse*depth*kick*0.26*window_side*edge_light;
 	vec3 under=mix(pigment.rgb*veil,mix(diffuse,hair,locks),painted);
 	ALBEDO=mix(under,pigment.rgb*0.71,shine);
 	EMISSION=mix(scatter,glint,locks)*painted+pigment.rgb*shine*(0.30+0.21*shine);
@@ -1903,7 +1918,7 @@ void fragment(){
 		float r=length(lens_uv);
 		float blur=clamp(0.46*fwidth(r),0.045,0.30);
 		// Contract in daylight and in the last firelit deals.
-		float aperture=0.514-0.119*max(step(0.001,sunrise.x),hearth.z)-0.023*hearth.x;
+		float aperture=0.461-0.106*max(step(0.001,sunrise.x),hearth.z)-0.023*hearth.x;
 		float pupil=smoothstep(aperture-blur,aperture+blur,r);
 		float border=1.0-smoothstep(0.78-blur,0.98+blur,r);
 		float ray=atan(lens_uv.y,lens_uv.x+0.00001);
@@ -1911,16 +1926,16 @@ void fragment(){
 		spokes*=1.0-smoothstep(0.09,0.35,fwidth(ray));
 		float light=1.0-smoothstep(-0.42,0.81,lens_uv.y);
 		float filaments=sin(48.0*ray+1.24*spokes+5.8*r)*(1.0-smoothstep(0.038,0.11,fwidth(ray)));
-		float amber=pupil*border*(0.16+0.75*light)*(1.0+0.27*spokes+0.23*filaments);
+		float amber=pupil*border*(0.21+0.79*light)*(1.0+0.27*spokes+0.23*filaments);
 		float collarette=wrinkle(r-0.51,0.078)*pupil;
 		// Evaluate the reflections on all iris surfaces, including the
 		// old glint geometry. Let them shift against the pupil during turns.
-		vec2 lamp=lens-vec2(-0.32-0.10*gaze_shift,0.22-0.12*abs(gaze_shift));
-		float radius=max(0.21,0.65*fwidth(lens.x));
-		float glint_energy=0.051/(radius*radius);
+		vec2 lamp=lens-vec2(-0.395-0.10*gaze_shift,0.265-0.12*abs(gaze_shift));
+		float radius=max(0.154,0.62*fwidth(lens.x));
+		float glint_energy=min(1.27,0.038/(radius*radius));
 		float candle=feature(lamp/vec2(radius,1.32*radius))*glint_energy;
 		float reflection=feature((lens-vec2(0.36-0.16*gaze_shift,0.24))*vec2(3.5,5.7));
-		vec3 iris_color=vec3(0.019,0.011,0.008)+vec3(0.288,0.142,0.041)*amber;
+		vec3 iris_color=vec3(0.019,0.011,0.008)+vec3(0.396,0.196,0.054)*amber;
 		iris_color+=vec3(0.092,0.041,0.008)*collarette*light;
 		iris_color+=vec3(0.060,0.095,0.146)*reflection;
 		// A secondary reflection along the lower corneal arc.
@@ -1935,7 +1950,7 @@ void fragment(){
 		}
 		float canopy=1.0-0.54*smoothstep(0.11,0.94,lens.y+0.3*lens.x*lens.x);
 		ALBEDO=iris_color*0.76*canopy;
-		EMISSION=iris_color*(0.45+0.16*far_field)*canopy+vec3(0.34,0.32,0.27)*candle;
+		EMISSION=iris_color*(0.62+0.15*far_field)*canopy+vec3(0.23,0.24,0.22)*candle;
 		SPECULAR=0.10;
 		ROUGHNESS=0.38;
 	}
@@ -2114,6 +2129,13 @@ var fixation := 0.0
 var vigil := 0.0
 var scrutiny := 0.0
 
+func _gesture_clock() -> float:
+	# Preserve the first sequence. Subsequent pauses drift relative to
+	# breathing and blinks. Both hands and the gaze use this same clock.
+	var after_first := maxf(0.0,idle_age-26.0)
+	return fmod(idle_age+1.62*sin(0.226*after_first)-0.79*sin(0.417*after_first),26.0)
+
+
 func act(delta: float, occupied: bool, danger: bool) -> void:
 	_line_age += delta
 	_reaction_age += delta
@@ -2133,11 +2155,18 @@ func act(delta: float, occupied: bool, danger: bool) -> void:
 	var target_face := _intent*envelope
 	target_face += EXPRESSION_KEYS.suspicion*suspicion*(1.0-envelope)
 	target_face += EXPRESSION_KEYS.curiosity*scrutiny*(1.0-envelope)
+	# The turn of the act is visible to the player. Anticipation fades
+	# during an explicit outcome or a dangerous offer.
+	var still := (1.0-envelope)*(1.0-suspicion)*(1.0-scrutiny)
+	target_face += EXPRESSION_KEYS.anxiety*0.54*vigil*still*smoothstep(1.2,3.7,idle_age)
+	target_face += EXPRESSION_KEYS.smirk*0.74*still*maxf(0.0,mood)
+	if _accent < -0.98:
+		target_face += EXPRESSION_KEYS.respect*0.81*smoothstep(1.14,1.65,_reaction_age)*(1.0-smoothstep(1.71,2.35,_reaction_age))
 	var speed := 9.5 if target_face.length_squared()>_residue.length_squared() else 3.4
 	_residue = _residue.lerp(target_face,1.0-exp(-speed*delta))
 	voice = voice.lerp(shape,1.0-exp(-31.0*delta))
 	idle_age = 0.0 if occupied or i<_syllables.size() else idle_age+delta
-	var pause := fmod(idle_age,26.0)
+	var pause := _gesture_clock()
 	# A short fixation toward the ring, released before the next gesture.
 	var glance_at_ring := smoothstep(9.04,9.16,pause)*(1.0-smoothstep(10.27,10.39,pause))
 	var small_shift := smoothstep(3.05,3.13,pause)*(1.0-smoothstep(3.56,3.67,pause))
@@ -2151,7 +2180,7 @@ func act(delta: float, occupied: bool, danger: bool) -> void:
 func _finger_turn(index: int, beat: float) -> Quaternion:
 	var finger := index%4
 	var side := -1.0 if index<4 else 1.0
-	var pause := fmod(idle_age,26.0)
+	var pause := _gesture_clock()
 	var tap := 0.0
 	var polish := 0.0
 	if index<3:
@@ -2185,14 +2214,17 @@ func aim(yaw: float, pitch: float, focus_yaw: float = INF) -> void:
 func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> void:
 	# Close sharply, hold, then open more slowly. Eye glints disappear
 	# with the iris instead of crossing the lash on a downward glance.
-	var cycle := fposmod(time,22.6)
+	# Vary the interval after the opening blink. Monotone clock avoids
+	# repeated closure on a low frame rate or a replayed instant.
+	var cycle := fposmod(time+smoothstep(2.4,6.4,time)*(0.51*sin(0.246*time)+0.36*sin(0.371*time)),22.6)
 	var phase_eye := cycle-2.0
 	for instant: float in [5.68,6.01,11.56,17.83,20.31]:
 		if absf(cycle-instant)<absf(phase_eye):
 			phase_eye = cycle-instant
 	var blink := smoothstep(-0.087,-0.014,phase_eye)*(1.0-smoothstep(0.027,0.166,phase_eye))
 	blink *= 1.0-0.37*smoothstep(5.8,5.92,cycle)*(1.0-smoothstep(6.21,6.44,cycle))
-	var breath := 0.62*sin(time*1.52)+0.38*sin(time*1.17+0.82)
+	var air := time*1.412+0.34*sin(time*0.319)+0.17*sin(time*0.127)
+	var breath := (0.71*sin(air)+0.21*sin(air*0.797+0.82)-0.08*sin(air*2.0))*(1.0-0.24*voice.x)
 	_carry(time,breath,selected,beat)
 	_settle_hood(time)
 	var return_gaze := smoothstep(0.30,0.39,fposmod(time,4.8))*(1.0-smoothstep(0.53,0.62,fposmod(time,4.8)))
@@ -2212,10 +2244,14 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	# The eyes lead the skull during a turn. Use the difference as a
 	# bounded lag so deterministic QA and restored poses need no history.
 	var lag := clampf(glance-head_follow,-0.65,0.65)
-	var drift := Vector2(-0.036*lag+0.005*sin(1.52*time-0.84),0.009*sin(1.52*time-0.73)+0.013*beat)
+	var drift := Vector2(-0.036*lag+0.006*sin(air-0.84),0.011*sin(air-0.73)+0.013*beat)
+	drift += Vector2(-0.011*torso_speed.x,0.006*voice.x+0.005*torso_speed.z).limit_length(0.011)
 	# A tight lip precedes the peak of the discard. Release it while
 	# the near corner rises. Both controls decay with the existing beat.
 	var pull := smoothstep(0.17,0.98,beat)*smoothstep(0.12,0.43,progress)
+	if selected>=0:
+		var decision: Vector4 = EXPRESSION_KEYS.satisfaction
+		expression.z = clampf(expression.z+decision.z*pull,0.0,1.0)
 	var press := 0.84*smoothstep(0.0,0.17,progress)*(1.0-smoothstep(0.17,0.44,progress))
 	var skew := bias if selected<0 else lerpf(bias,float(selected),pull)
 	var tension := 0.52*attended+0.48*pull

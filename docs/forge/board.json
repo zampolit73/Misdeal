@@ -695,7 +695,7 @@
       "stream": "table",
       "role": "character",
       "goal": "Волшебник W01–W15. Геометрия, взгляд, речь, одежда, руки, свет и реакции за столом обоих актов без изменения правил.",
-      "next": "visual/table/wizard-w15-a764 · Rework of 69cc320b6. Excess chin geometry removed, 18642 vertices / 16952 faces, weights, 13 cues and speech pass Godot 4.8. Next paired 4.7.2 and W12.",
+      "next": "visual/table/wizard-w15-a764 · W12–14 · W01 iris highlights dominated amber on 50909588522. Restore amber, reduce lamp, integrate trim. 13 cues pass 4.8. Next W15, acting bridge and final review.",
       "priority": 2,
       "needs": [],
       "gates": [
