@@ -404,11 +404,65 @@ func _details(stage: Node, scope := "capture") -> void:
 			await _cabinet_detail(cam)
 	if scope not in ["hall","watch"]:
 		await _dealer_details(stage,cam)
+		if scope=="capture" and OS.get_environment("MISDEAL_DEALER_REEL")=="1":
+			await _acting_sheet(stage,cam)
 	cam.transform = saved
 	cam.fov = fov
 	stage.set_process(true)
 	for layer in layers:
 		layer.show()
+
+# Diagnostic only. Use a fixed pose and the real actor after all paired
+# shots. Never trigger a game event or mutate the campaign to get a cue.
+func _acting_sheet(stage: Node,cam: Camera3D) -> void:
+	var actor = stage.body_study
+	cam.position = Vector3(-0.23,3.57,2.70)
+	cam.look_at(Vector3(0.0,3.56,-2.19))
+	cam.fov = 19.5
+	actor.say("")
+	for cue: String in actor.EXPRESSION_KEYS:
+		actor.respond(0.0)
+		actor.act(4.0,true,false)
+		actor.react_to(cue)
+		for tick in range(12):
+			actor.act(1.0/24.0,true,false)
+		actor.aim(0.0,0.0)
+		actor.pose(3.10,-1,0.0)
+		if not actor.expression.is_finite() or not actor.mouth_pose.is_finite():
+			_fail("invalid facial pose "+cue)
+			return
+		await _frame("cue_"+cue)
+	actor.set_viseme(0.75,1.0)
+	actor.act(0.5,true,false)
+	if actor.voice.distance_to(Vector2(0.75,1.0))>0.01:
+		_fail("recorded viseme input")
+		return
+	actor.set_viseme(-1.0,0.0)
+	actor.act(0.5,true,false)
+	if actor.voice.length()>0.01:
+		_fail("release to text")
+		return
+	print("LIVE_EXPRESSIONS_PASS count=",actor.EXPRESSION_KEYS.size())
+
+
+func _measure_table() -> void:
+	# A rendered, unpaused table with UI. Do not charge file encoding
+	# to the frame interval. These counters include the room and cards.
+	await RenderingServer.frame_post_draw
+	var timings: Array[float] = []
+	var last := Time.get_ticks_usec()
+	for frame in range(16):
+		await RenderingServer.frame_post_draw
+		var now := Time.get_ticks_usec()
+		timings.append((now-last)/1000.0)
+		last = now
+	timings.sort()
+	print("LIVE_TABLE_COST n=16 median_ms=",(timings[7]+timings[8])*0.5,
+		" max_ms=",timings[15]," draws=",Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+		" primitives=",Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),
+		" video_bytes=",Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),
+		" texture_bytes=",Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED))
+
 
 func _dealer_details(stage: Node,cam: Camera3D) -> void:
 	cam.position = Vector3(-0.66,3.57,2.70)
@@ -760,6 +814,7 @@ func _check() -> void:
 			if preview:
 				print("LIVE_PREVIEW_PASS ",suite)
 			else:
+				await _measure_table()
 				print("LIVE_CAPTURE_PASS")
 			get_tree().current_scene.queue_free()
 			_bindings.clear()

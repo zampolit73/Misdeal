@@ -695,7 +695,7 @@
       "stream": "table",
       "role": "character",
       "goal": "Волшебник W01–W15. Геометрия, взгляд, речь, одежда, руки, свет и реакции за столом обоих актов без изменения правил.",
-      "next": "visual/table/wizard-w15-a764 · W01–04. Получить пары портрета и глаз, проверить мимику. До интеграции сверить оба акта.",
+      "next": "visual/table/wizard-w15-a764 @ 2e65329c3d65e533b5a0b47c3080a0681e71f479 · https://github.com/zampolit73/Misdeal/actions/runs/50911535390 · W15. Verify final F5, F6, GUT and motion on integration SHA.",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -719,7 +719,7 @@
       "stream": "table",
       "role": "technical-artist",
       "goal": "W14–15. Связать исходы с мимикой и измерить стоимость кадра на сцене проверки. Только раскрытые результаты.",
-      "next": "Интегрировать с WIZARD-W15 после сравнений. Измерить рендер и проверить память без записи в профиль.",
+      "next": "Check F5 road and return, capture cue sheet, read LIVE_TABLE_COST, confirm speech release and compare both sizes.",
       "priority": 2,
       "needs": [],
       "gates": [

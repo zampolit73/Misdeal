@@ -254,17 +254,25 @@ const DealerProfile := preload("res://scripts/memory/memory_profile.gd")
 # Presentation only. An interrupted game does not replay a trophy gesture.
 static var _seen_run := ""
 static var _seen_position := -1
+static var _acknowledged_road := ""
+var _outcome := ""
 static var _seen_relics: Array[String] = []
 
 func _greeting(table: Node) -> float:
+	_outcome = ""
 	var uid: String = DealerProfile.instance().run_uid
 	var same_run := not uid.is_empty() and uid == _seen_run
 	var gained := false
+	var exceptional := false
 	if same_run and RunState.cards_resolved==_seen_position+1:
 		for relic: String in RunState.artifact_ids:
 			if not _seen_relics.has(relic):
 				gained = true
-				break
+				# There is no rarity enum in ArtifactData. Special rewards
+				# outside the common pool get the stronger reaction.
+				var item := RunState.get_artifact(relic)
+				if item != null and not item.general_pool:
+					exceptional = true
 	_seen_relics.assign(RunState.artifact_ids)
 	_seen_position = RunState.cards_resolved
 	_seen_run = uid
@@ -273,9 +281,23 @@ func _greeting(table: Node) -> float:
 	if cue=="companion_lost":
 		return 1.0
 	if gained:
+		_outcome = "shock" if exceptional else "anxiety"
 		return -0.94
 	if cue in ["wizard_mark_decline","wager_decline"]:
 		return -0.58
+	# These events are from the line already displayed on returning to
+	# the table. Do not inspect either prospective card's outcome.
+	match cue:
+		"companion_recruited", "debt_cleared", "solo_endurance":
+			_outcome = "respect"
+		"defiance_ready", "rescue_scar":
+			_outcome = "disappointment"
+		"wizard_mark_accept", "wager_accept", "last_deal_accept":
+			_outcome = "satisfaction"
+		"run_defeat", "last_deal_refuse":
+			_outcome = "smirk"
+	if not _outcome.is_empty():
+		return 0.0
 	if not same_run and RunState.cards_resolved==0:
 		var history: Dictionary = DealerArchive.instance().history
 		# Saved dictionaries can be sorted by run ID. Compare ISO dates.
@@ -295,14 +317,30 @@ func _greeting(table: Node) -> float:
 
 
 func _perform(delta: float) -> void:
-	if body_study == null or roadside or menu_view:
+	if body_study == null or menu_view:
+		return
+	if roadside:
+		# The first table after the warden is the earliest opportunity to
+		# acknowledge a revealed victory. Never inspect upcoming road events.
+		if _intro:
+			_intro = false
+			var uid: String = DealerProfile.instance().run_uid
+			if RunState.boss_defeated and not uid.is_empty() and uid != _acknowledged_road:
+				_acknowledged_road = uid
+				body_study.react_to("respect")
+		body_study.act(delta,inspected>=0 or selected>=0 or hovered>=0,false)
 		return
 	var table := get_parent()
 	if _intro:
 		_intro = false
 		_line = table.get_node_or_null("WizardLine") as Label
 		_refusals = RunState.wizard_wagers_declined
-		body_study.respond(_greeting(table))
+		var greeting := _greeting(table)
+		body_study.respond(greeting)
+		if not _outcome.is_empty():
+			# Preserve the signed narrative response and its priority.
+			body_study.react_to(_outcome)
+			body_study._accent = greeting
 	if RunState.wizard_wagers_declined>_refusals:
 		_refusals = RunState.wizard_wagers_declined
 		body_study.respond(-0.58)
@@ -368,8 +406,11 @@ uniform vec4 roots23;
 varying vec3 world;
 void vertex(){world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;}
 float contact(vec3 tip){
-	vec2 p=(world.xz-tip.xy)/vec2(0.125,0.197);
-	return (1.0-smoothstep(0.06,1.0,dot(p,p)))*tip.z;
+	vec2 p=(world.xz-tip.xy)/vec2(0.122,0.187);
+	float d=dot(p,p);
+	float core=(1.0-smoothstep(0.018,0.38,d))*tip.z;
+	float outer=(1.0-smoothstep(0.04,1.38,d))*tip.z;
+	return 0.36*core+0.53*outer;
 }
 // Tapered penumbra between each animated knuckle and its pad.
 float cast_digit(vec2 base,vec3 tip){
@@ -383,7 +424,7 @@ float cast_digit(vec2 base,vec3 tip){
 }
 void fragment(){
 	vec2 v=(world.xz-palm.xy)/vec2(0.56,0.61);
-	ALBEDO=vec3(0.004,0.001,0.002);
+	ALBEDO=vec3(0.009,0.004,0.004);
 	float fingers=max(contact(thumb),max(max(contact(tip0),contact(tip1)),max(contact(tip2),contact(tip3))));
 	float shadow=(1.0-smoothstep(0.04,1.0,dot(v,v)))*0.71*palm.z;
 	// The elevated hand loses its contact shadow but still blocks
