@@ -620,11 +620,11 @@
     },
     {
       "id": "VISUAL-FAST",
-      "status": "review",
+      "status": "accepted",
       "stream": "tools",
       "role": "developer",
       "goal": "Быстрые визуальные итерации до одного полного прогона main. Чекпоинты, A/B и все финальные проверки обязательны.",
-      "next": "Проверки main и веток watch, hall и dealer прошли на 7674b8ca. Перед приёмкой сверить SHA и артефакты. Первый запуск watch задержался на отправке файлов, повторный 50872177757 прошёл за 5:18.",
+      "next": "Завершено",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -636,16 +636,6 @@
       ],
       "source": "docs/forge/README.md",
       "source_revision": "73f6c1958f90d8d9eb60d426da276bb69e9e368b",
-      "owner": "preview-67e",
-      "paths": [
-        ".github/workflows/table-visual.yml",
-        "scripts/qa/table_3d_session.gd",
-        "tools/dark_forge/preview.py",
-        "tools/dark_forge/test_preview.py",
-        "tools/dark_forge/performance.py",
-        "docs/forge/README.md",
-        "AGENTS.md"
-      ],
       "revision": "7674b8ca4eb2bcc482273f49e17e2e2705142cad",
       "stage": "engine_integrated",
       "checks": {
@@ -684,7 +674,8 @@
           "by": "preview-67e",
           "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50870968049/job/157017381831 960 native campaign, 240 castle frames and inspection. Branch reports checked for pairing and completeness."
         }
-      }
+      },
+      "accepted_by": "preview-67e"
     }
   ]
 }
