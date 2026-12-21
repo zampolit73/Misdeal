@@ -4,7 +4,7 @@ extends "res://scripts/qa/table_3d_masonry.gd"
 const BAY := 6.18
 # Keep the east handle below the bridge traffic and just inside the reveal.
 const EAST_LAMP_X := 5.32
-const EAST_SCALE := 0.69
+const EAST_SCALE := 0.77
 const WEST_LAMP_X := 5.72
 const REAR := -5.96
 const Cabinet := preload("res://scripts/qa/table_3d_cabinet.gd")
