@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II · 2026-12-21** Southern Road V1.03 follows card focus with depth parallax across four paintings. Road traffic, smoke and lantern light follow the corresponding camera planes. Table, camera, oak platform, cards and rules unchanged.
+
 **Act I · 2026-12-21** Ossuary Gate now uses the approved V2 wet stone floor and refined gate in both formations, retaining the animated light and foreground parapet.
 
 **Act II · 2026-12-21** Southern Road V1.02 projects the oak platform through the dealer camera. Raised side sills and world-space shading replace the canvas floor. No changes to the table, camera, HUD or card layout.
