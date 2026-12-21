@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V1.00 · 2026-12-21** [Southern Road](docs/qa/TABLE_3D_PROTOTYPE.md) now moves from the wheat fields to the ferry, fair and Gart’s gate at deals V, IX and XIII. Wind moves the embroidered canopy, mill sails, grain and tassels. Lighting and passing travellers change with the road. F4 still restores the original painted view.
+
 **Table 3D V0.93 · 2026-12-21** [Southern Road daylight](docs/qa/TABLE_3D_PROTOTYPE.md) now picks out the wizard’s hood and shoulder from the direction of the sun. Softer reflected light shapes the skin and silver beard under the canopy. The night hall and the F4 painted view keep their previous lighting.
 
 **Act I · 2026-12-21** Bone Patrol now guards a gallery overlooking a forest ravine. The D416 standard sits below the dealer dialogue.
