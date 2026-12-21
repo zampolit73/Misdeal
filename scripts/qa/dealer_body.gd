@@ -1348,6 +1348,29 @@ func _brow_fibres() -> ArrayMesh:
 					for index: int in [0,2,1,1,2,3]:
 						brush.add_index(first-2+index)
 				first += 2
+		# Short upper lashes share the lid arc and its weighted attachment.
+		# Co-locate the root with the glTF sweep, not the moving iris.
+		for strand: int in range(31):
+			var t := 0.075+0.86*(strand+rng.randf())/31.0
+			var arc := sin(PI*t)
+			var length := rng.randf_range(0.005,0.011)*arc
+			var base := Vector3(side*(0.075+t*0.126),2.041+0.004*t+0.017*arc+0.002*side,0.695+0.021*arc+0.010*(0.50-t))
+			var weight := sin(PI*clampf((absf(base.x)-0.071)/0.142,0.0,1.0))
+			for station: int in range(4):
+				var f := station/3.0
+				var center := base+length*Vector3(side*f*(0.89*t-0.14),f*(0.64*f-0.35),1.05*f)
+				for edge: int in [-1,1]:
+					var point := center+Vector3.RIGHT*edge*0.00077*(1.0-0.91*f)
+					brush.set_bones(PackedInt32Array([lids[i],head,0,0]))
+					brush.set_weights(PackedFloat32Array([weight,1.0-weight,0.0,0.0]))
+					brush.set_normal(Vector3.BACK)
+					brush.set_uv(Vector2(0.015,f))
+					brush.set_uv2(Vector2(0.5+point.x,1.0-point.y/3.0))
+					brush.add_vertex(point)
+				if station>0:
+					for index: int in [0,2,1,1,2,3]:
+						brush.add_index(first-2+index)
+				first += 2
 	return brush.commit()
 
 func _fit_chin(wisps: ShaderMaterial) -> void:
@@ -1793,6 +1816,21 @@ void fragment(){
 	float root_shadow=coarse*(1.0-upper)*smoothstep(1.36,1.72,y);
 	hair*=1.0-0.25*root_shadow;
 	glint*=1.0-0.34*root_shadow;
+	// Flatten large painted white wedges underneath the fine geometry.
+	// Combine two non-harmonic combs only where they resolve on screen.
+	float comb_coord=flow_x+0.004*sin(117.0*flow_x+6.0*y);
+	float variation=sin(497.0*comb_coord)+0.57*sin(863.0*comb_coord+1.17*sin(43.0*y));
+	float filtered=1.0-smoothstep(0.0019,0.0065,fwidth(comb_coord));
+	float dense=coarse*(1.0-upper);
+	float tips_mask=1.0-smoothstep(1.37,1.69,y);
+	float streak=dense*(0.105*variation*filtered+0.064*waves);
+	hair*=1.0+streak;
+	glint*=1.0+streak;
+	vec3 return_grey=vec3(0.087,0.086,0.089)*(0.81+0.19*waves);
+	hair=mix(hair,return_grey*depth,dense*(0.19+0.17*root_shadow));
+	glint=mix(glint,return_grey*depth*0.81,dense*0.24);
+	glint+=dense*tips_mask*vec3(0.009,0.013,0.023)*band;
+
 	// Separate soft key and cool return inside the cowl. Keep the ambient
 	// occlusion in the orbit and under the moustache. No new scene light.
 	float visor=veil*ao*(1.0-0.45*socket);
@@ -1901,9 +1939,10 @@ void fragment(){
 		// Warm the tear duct and carry a short, filtered reflection
 		// along the lower eyelid without drawing a line over the iris.
 		float duct=feature(vec2((u+0.83)*5.5,(v+0.05)*2.8));
+		float light_gate=0.5+0.5*cos(3.6*u+gaze_shift);
 		float meniscus=wrinkle(v+0.76-0.62*u*u,0.092)*opening;
 		ALBEDO=mix(ALBEDO,eyelid*vec3(1.08,0.62,0.58),0.72*duct);
-		EMISSION+=vec3(0.26,0.211,0.174)*meniscus+vec3(0.043,0.012,0.009)*duct;
+		EMISSION+=vec3(0.32,0.267,0.217)*meniscus*(0.78+0.22*light_gate)+vec3(0.043,0.012,0.009)*duct;
 		SPECULAR=0.12;
 		ROUGHNESS=0.42;
 	}
@@ -1950,7 +1989,7 @@ void fragment(){
 		}
 		float canopy=1.0-0.54*smoothstep(0.11,0.94,lens.y+0.3*lens.x*lens.x);
 		ALBEDO=iris_color*0.76*canopy;
-		EMISSION=iris_color*(0.62+0.15*far_field)*canopy+vec3(0.23,0.24,0.22)*candle;
+		EMISSION=iris_color*(0.62+0.15*far_field)*canopy+vec3(0.19,0.195,0.17)*candle;
 		SPECULAR=0.10;
 		ROUGHNESS=0.38;
 	}
@@ -2084,11 +2123,11 @@ func set_viseme(opening: float, rounding: float) -> void:
 	_viseme = Vector2(clampf(opening,0.0,1.0),clampf(rounding,0.0,1.0))
 
 func react_to(cue: String) -> void:
+	_accent = 0.0
 	_intent = EXPRESSION_KEYS.get(cue,Vector4.ZERO)
 	_reaction_age = 0.0
 
 func respond(value: float) -> void:
-	_accent = value
 	if value > 0.9:
 		react_to("contempt")
 	elif value > 0.0:
@@ -2099,6 +2138,7 @@ func respond(value: float) -> void:
 		react_to("anxiety")
 	else:
 		react_to("irritation" if value < 0.0 else "calm")
+	_accent = value
 
 
 func say(line: String) -> void:
@@ -2165,7 +2205,7 @@ func act(delta: float, occupied: bool, danger: bool) -> void:
 	var speed := 9.5 if target_face.length_squared()>_residue.length_squared() else 3.4
 	_residue = _residue.lerp(target_face,1.0-exp(-speed*delta))
 	voice = voice.lerp(shape,1.0-exp(-31.0*delta))
-	idle_age = 0.0 if occupied or i<_syllables.size() else idle_age+delta
+	idle_age = 0.0 if occupied or _recorded or i<_syllables.size() else idle_age+delta
 	var pause := _gesture_clock()
 	# A short fixation toward the ring, released before the next gesture.
 	var glance_at_ring := smoothstep(9.04,9.16,pause)*(1.0-smoothstep(10.27,10.39,pause))
