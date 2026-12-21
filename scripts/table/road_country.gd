@@ -3,7 +3,7 @@ extends Node3D
 ## the pending choice during an event. No RunState, save, gameplay RNG or input.
 const Pavilion := preload("res://scripts/table/road_pavilion.gd")
 const Traffic := preload("res://scripts/table/road_traffic.gd")
-const ATLAS := preload("res://assets/pixel/table/act2_roadside/southern_horizons.webp")
+const ATLAS_PATH := "res://assets/pixel/table/act2_roadside/southern_horizons.webp"
 const GRADE := [Vector3(1,0.94,0.94),Vector3(0.89,0.94,1.05),Vector3(1,0.78,0.69),Vector3(0.58,0.64,0.88)]
 const LOW_SUN := [Color("ffce89"),Color("ffcda6"),Color("ff8745"),Color("96baff")]
 const CANOPY := [Color("f4e8db"),Color("d3e5f3"),Color("ffd1b2"),Color("afc1ef")]
@@ -29,7 +29,7 @@ func install(dealer: Node3D, sky: TextureRect, silk: Texture2D) -> void:
 	pavilion.build(dealer.camera.transform,silk)
 	# A separate canvas behind the 3D silhouettes keeps all scenery out of
 	# the HUD, including when a hand or book crosses a roadside prop.
-	panel.atlas = ATLAS
+	panel.atlas = load(ATLAS_PATH)
 	panel.filter_clip = true
 	sky.texture = panel
 	traffic.name = "Travellers"
@@ -60,7 +60,14 @@ float area(vec2 p,vec2 center,vec2 extent){
 vec3 pennant(vec3 under,vec2 p,vec2 origin,vec2 size){
 	vec2 t=(p-origin)/size;
 	if(t.x>0.0 && t.x<1.0 && t.y>0.0 && t.y<1.0){
-		return texture(standard_map,t).rgb*vec3(0.59,0.47,0.42);
+		// Lay the original D416 design into the existing fabric, retaining
+		// the painted hem, seams and the light from the gate.
+		vec2 span=1.0-abs(2.0*t-1.0);
+		float cloth=smoothstep(0.0,0.25,min(span.x,span.y));
+		vec2 emblem=vec2(t.x,clamp((t.y-0.47)*size.y/size.x*0.80+0.5,0.02,0.98));
+		vec3 thread=textureLod(standard_map,emblem,1.0).rgb;
+		vec3 reflected=vec3(0.17,0.060,0.054)+thread*vec3(0.98,1.56,1.62);
+		return mix(under,reflected,cloth*0.90);
 	}
 	return under;
 }
@@ -69,7 +76,7 @@ void fragment(){
 	float t=hours;
 	// Keep distant roofs in the openings below the valance.
 	if(stop_id==2) p.y=(p.y-101.0)/0.88;
-	if(stop_id==3) p.y=(p.y-52.0)/0.94;
+	if(stop_id==3) p.y=(p.y-46.0)/0.865;
 	float near_field=smoothstep(281.0,641.0,p.y);
 	float air=1.0-smoothstep(119.0,206.0,p.y);
 	p.x+=yaw*(1.6+6.5*near_field)+air*5.3*sin(0.093*t);
@@ -104,12 +111,12 @@ void fragment(){
 	vec2 xy=clamp(p/vec2(1280.0,720.0)*vec2(836.0,470.0),vec2(2.0),vec2(833.0,467.0));
 	vec3 ink=texture(horizon_map,(base+xy)/vec2(1672.0,941.0)).rgb;
 	if(stop_id==3){
-		ink=pennant(ink,p,vec2(822.0,191.0),vec2(27,70));
-		ink=pennant(ink,p,vec2(1082.0,178.0),vec2(27,70));
+		ink=pennant(ink,p,vec2(827.0,213.0),vec2(23,59));
+		ink=pennant(ink,p,vec2(1088.5,207.0),vec2(21,57));
 	}
 	if(stop_id==2){
-		ink=pennant(ink,p,vec2(700.0,258.0),vec2(16,58));
-		ink=pennant(ink,p,vec2(798.0,255.0),vec2(19,54));
+		ink=pennant(ink,p,vec2(700.0,266.0),vec2(15,30));
+		ink=pennant(ink,p,vec2(799.0,272.0),vec2(16,31));
 	}
 	float grey=dot(ink,vec3(0.23,0.64,0.13));
 	ink=mix(ink,vec3(grey),0.22);
@@ -122,7 +129,7 @@ void fragment(){
 }
 """
 	finish.set_shader_parameter("standard_map",dealer._standard_texture())
-	finish.set_shader_parameter("horizon_map",ATLAS)
+	finish.set_shader_parameter("horizon_map",panel.atlas)
 	# CanvasItem takes the material RID when assigned. Bind only after the
 	# shader exists. Keep the correct subregion even without shader support.
 	sky.material = finish
@@ -154,7 +161,7 @@ func advance(delta: float) -> void:
 	finish.set_shader_parameter("gust",breeze)
 	finish.set_shader_parameter("cloud",sunlight)
 	finish.set_shader_parameter("yaw",yaw)
-	traffic.sample(chapter,hours,breeze,yaw)
+	traffic.sample(chapter,hours,breeze,yaw,pavilion.lamp.rotation.z)
 	_stage._window_key.light_energy = (2.12+0.66*sunlight)*(0.71 if chapter==3 else 1.0)
 	var light: Vector3 = GRADE[chapter]
 	var incident := Vector4(light.x,light.y,light.z,0.85+sunlight*0.15)

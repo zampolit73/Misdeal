@@ -299,6 +299,12 @@ func _road_stops(deck: Control) -> void:
 	deck.screen.hide()
 	view.set_process(false)
 	var before: float = world.pavilion.rotor.rotation.z
+	assert(world.pavilion.lamp.has_node("SeededGlass"))
+	assert(world.pavilion.get_node("ScallopedValance").position.z < -12.0)
+	# Keep the passing cart in the harvest study regardless of import or
+	# menu timing. Restore the live clock before the portrait check.
+	var live_hours: float = world.hours
+	world.hours = 5.0
 	var start: float = world.hours
 	var fields := 0.0
 	for place in 4:
@@ -325,6 +331,7 @@ func _road_stops(deck: Control) -> void:
 			assert(shot.save_webp(target.path_join("stop_%d_%03d.webp" % [place,frame]),true,0.95) == OK)
 	assert(absf(world.hours-start-10.0)<0.001)
 	assert(absf(world.pavilion.rotor.rotation.z-before)>0.05)
+	world.hours = live_hours
 	world.visit(original)
 	view.set_process(true)
 	print("ROAD_STOPS_PASS slots=13 presentations=4 frames=120 F4=13")

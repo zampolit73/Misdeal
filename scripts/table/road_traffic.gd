@@ -11,9 +11,10 @@ var time := 0.0
 var breeze := 0.0
 var lean := 0.0
 var _frame := -1
+var _lamp := 0.0
 
 
-func sample(place: int, hours: float, wind: float, yaw: float) -> void:
+func sample(place: int, hours: float, wind: float, yaw: float, hang: float) -> void:
 	var frame := floori(24.0*hours)
 	if frame==_frame and place==stop:
 		return
@@ -22,6 +23,7 @@ func sample(place: int, hours: float, wind: float, yaw: float) -> void:
 	stop = place
 	breeze = wind
 	lean = yaw
+	_lamp = hang
 	queue_redraw()
 
 
@@ -32,7 +34,7 @@ func _draw() -> void:
 	var t := fmod(time,64.0)
 	match stop:
 		0:
-			_smoke(Vector2(228,236),Color(0.91,0.84,0.78,0.13))
+			_smoke(Vector2(241,250),Color(0.91,0.84,0.78,0.13))
 			if t<14.0:
 				_road(t/14.0,0)
 			elif t>23.0 and t<34.0:
@@ -42,21 +44,21 @@ func _draw() -> void:
 		1:
 			_smoke(Vector2(1130,193),Color(0.83,0.73,0.70,0.14))
 			for i in 2:
-				var u := fmod(time*0.022+0.18+i*0.36,1.0)
-				_pose(Vector2(880+305*u,361+20*u),0.32,1)
+				var u := fmod(time*0.042+0.18+i*0.36,1.0)
+				_pose(Vector2(915+270*u,330+18*u),0.48,1)
 				_walker(time*6+i*2,i==1,CLOAK if i==1 else OAK)
 		2:
 			for i in 6:
 				var u := fmod(time*0.042+0.16*i,1.0)
 				var x := lerpf(102,434,u) if i%2 else lerpf(1161,828,u)
-				_pose(Vector2(x,422-45*u+7*sin(i)),0.92-0.41*u,1 if i%2 else -1)
+				_pose(Vector2(x,434-67*u+7*sin(i)),1.03-0.41*u,1 if i%2 else -1)
 				_walker(6.0*time+i,i==3,[OAK,IRON,CLOAK][i%3])
 		3:
-			_smoke(Vector2(315,357),Color(0.41,0.38,0.42,0.22))
+			_smoke(Vector2(321,333),Color(0.41,0.38,0.42,0.22))
 			for i in 4:
-				var patrol := sin(0.38*time+1.54*i)
-				_pose(Vector2(923+51*i+9*patrol,428+6*sin(i)),0.68,1 if i<2 else -1)
-				_walker(patrol*6,true,Color("48252a"))
+				var patrol := sin(0.56*time+1.54*i)
+				_pose(Vector2(971+31*i+13*patrol,339+11*i+3*sin(i)),0.82+0.096*i,1 if i<2 else -1)
+				_walker(patrol*6,true,Color("733227"))
 	draw_set_transform(Vector2.ZERO)
 
 
@@ -67,8 +69,8 @@ func _pose(p: Vector2, s: float, facing: int) -> void:
 
 
 func _road(u: float, actor: int) -> void:
-	var path := Vector2(1066,422).bezier_interpolate(Vector2(1052,376),Vector2(1017,350),Vector2(928,338),u)
-	var s := (1.0-smoothstep(0.87,1.0,u))*(0.95-0.63*u)
+	var path := Vector2(962,393).bezier_interpolate(Vector2(1069,357),Vector2(960,339),Vector2(923,330),u)
+	var s := (1.0-smoothstep(0.87,1.0,u))*(0.88-0.57*u)
 	if s<0.05:
 		return
 	for i in 4:
@@ -176,11 +178,14 @@ func _smoke(origin: Vector2, tone: Color) -> void:
 
 func _atmosphere() -> void:
 	var power := 0.84+0.16*sin(time*0.64)
+	var halo := Vector2(141+_lamp*115-9*lean,207)
+	for i in 12:
+		draw_circle(halo,52-i*3.1,Color(1,0.56,0.15,(0.013+0.004*stop)*power))
 	if stop<3:
 		for i in 3:
 			var top := Vector2(950+36*i+7*breeze,157)
 			var end := top+Vector2(-172+14*i,294)
-			var beam := Color(1,0.84,0.55,0.046*power)
+			var beam := Color(1,0.84,0.55,0.069*power)
 			draw_polygon(PackedVector2Array([top,top+Vector2(12,0),end+Vector2(44,0),end]),
 				PackedColorArray([beam,beam,Color(beam,0),Color(beam,0)]))
 	for i in 67:

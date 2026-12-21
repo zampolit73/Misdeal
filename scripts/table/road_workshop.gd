@@ -44,7 +44,7 @@ func vertex(p: Vector3, kind: int, tint: Color, weight := 0.0) -> void:
 	_st.set_uv2(Vector2(kind,weight))
 	var uv := Vector2(p.x,p.y)-_origin
 	# Project embroidered panels onto their pleats only once, at rest.
-	if kind == VELVET or kind == WING:
+	if kind == VELVET or kind == WING or kind == ROPE:
 		uv *= 1.0-p.z/FOCAL
 	_st.add_vertex(Vector3(uv.x,-uv.y,p.z))
 

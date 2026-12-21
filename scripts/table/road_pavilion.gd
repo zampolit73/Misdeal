@@ -71,10 +71,13 @@ void fragment(){
 			// Sample just inside the wings. Avoid doubling the painted ties.
 			float side=step(0.5,UV.x);
 			float u=min(UV.x,1.0-UV.x);
-			float return_uv=u*0.98;
-			float bound=smoothstep(135.0,171.0,p.y)*(1.0-smoothstep(217.0,254.0,p.y));
+			float bound=smoothstep(116.0,147.0,p.y)*(1.0-smoothstep(224.0,288.0,p.y));
+			float return_uv=clamp(u*0.982,0.004,0.25);
+			return_uv=mix(return_uv,clamp(return_uv,0.008,0.054),bound);
+			// Fold the return behind the tie. Keep the sampled strip fully
+			// inside the damask, even at maximum lean or when the hem lifts.
 			cloth_uv.x=mix(return_uv,1.0-return_uv,side);
-			cloth_uv.y+=bound*0.11;
+			cloth_uv.y=mix(UV.y,(259.0+0.64*(p.y-166.0))/720.0,bound);
 		}
 		vec3 dye=texture(silk,cloth_uv).rgb;
 		// Clip the last sky pixels at the hand-traced embroidered scallops.
@@ -91,7 +94,11 @@ void fragment(){
 	}else if(k<0.5){
 		float knot=sin(0.047*p.y+sin(0.13*p.x)*1.3);
 		float grain=sin(2.6*p.x+1.83*knot+0.037*p.y+0.9*dust);
-		c*=0.84+0.107*grain+0.125*dust;
+		vec2 wood_uv=vec2(270.0+mod(p.x+3.0*knot,28.0),219.0+mod(p.y,182.0));
+		vec3 oak=texture(silk,wood_uv/vec2(1280.0,720.0)).rgb;
+		c*=0.78+0.105*grain+0.13*dust;
+		c*=vec3(0.60)+1.49*oak;
+		c*=1.0-0.44*exp(-0.008*(p.y-207.0)*(p.y-207.0));
 		c*=1.0-0.32*smoothstep(0.84,1.0,grain)*smoothstep(0.05,0.65,knot);
 	}else if(k>5.5 && k<6.5){
 		// The flame is recessed between the cage ribs. Cool streaks read as glass.
@@ -104,6 +111,15 @@ void fragment(){
 		c*=0.79+0.24*dust+0.085*sin(1.18*p.y);
 	}else{
 		c*=0.83+0.14*dust;
+	}
+	// Bring distant sails and split rails into the atmospheric perspective
+	// of the landscape instead of drawing a dark outline across the sky.
+	if(k<0.5 || k>7.5 || (k>3.5 && k<5.5)){
+		float mist=smoothstep(14.2,20.0,-VERTEX.z);
+		c=mix(c,vec3(0.56,0.40,0.33),mist*0.43);
+		if(k<4.5 && k>3.5 && p.y>250.0){
+			c*=0.95-0.16*smoothstep(285.0,322.0,p.y);
+		}
 	}
 	float lantern=exp(-0.00036*dot(p-vec2(141.0,208.0),p-vec2(141.0,208.0)));
 	ALBEDO=c*mix(weather,vec3(1.0),lantern)+lantern*vec3(0.128,0.061,0.015)*(0.55+dusk);
@@ -180,7 +196,7 @@ func _freedom(y: float) -> float:
 
 
 func _wing(y: float,t: float,side: int) -> Vector3:
-	var x := _sample(SKIRT,y)*t
+	var x := lerpf(-22.0,_sample(SKIRT,y),t)
 	var z := 11.0*sin(19.2*t+y*0.005)+4.1*cos(39.2*t)+4.5*sin(y*0.021)
 	return Vector3(x if side==0 else 1280.0-x,y,z)
 
@@ -233,7 +249,7 @@ func _lantern() -> void:
 			_j.rod(Vector3(141+side*span,y+3,0),Vector3(141,y+6,0),0.92,0.92,Jig.METAL,edge,4)
 	_j.rod(Vector3(141,165,0),Vector3(141,172,0),3,5,Jig.METAL,edge)
 	_j.rod(Vector3(141,171,0),Vector3(141,186,0),5,24,Jig.METAL,iron,8)
-	_j.rod(Vector3(141,189,0),Vector3(141,227,0),17,15,Jig.LENS,Color.WHITE,6)
+	_j.rod(Vector3(141,194,0),Vector3(141,224,0),3.6,9,Jig.LENS,Color.WHITE,8)
 	for i in 6:
 		var a := Vector3(cos(TAU*i/6.0),0,sin(TAU*i/6.0))
 		_j.rod(Vector3(141,171,0)+a*5,Vector3(141,186,0)+a*24,0.84,1.0,Jig.METAL,edge,4)
@@ -243,13 +259,47 @@ func _lantern() -> void:
 		_j.rod(Vector3(141,y+1,0),Vector3(141,y+2.1,0),22.5,22.5,Jig.METAL,edge,8)
 	_j.rod(Vector3(141,228,0),Vector3(141,236,0),20,2,Jig.METAL,iron,8)
 	lamp = _j.finish(self,"HangingLantern",13.32,finish)
+	# A separate, closed glass shell with a flame behind it. The six faces
+	# share the cage transform, including its pivot at the chain.
+	var pane := MeshInstance3D.new()
+	var glass := CylinderMesh.new()
+	glass.radial_segments = 6
+	glass.rings = 0
+	glass.top_radius = 16.9
+	glass.bottom_radius = 14.9
+	glass.height = 35
+	pane.name = "SeededGlass"
+	pane.mesh = glass
+	pane.position.y = -115
+	pane.rotation.y = PI/6
+	pane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var amber := ShaderMaterial.new()
+	amber.shader = Shader.new()
+	amber.shader.code = """
+shader_type spatial;
+render_mode cull_back, unshaded, blend_mix;
+void fragment(){
+	float edge=pow(1.0-abs(dot(NORMAL,VIEW)),2.0);
+	float catchlight=pow(abs(sin(51.0*UV.x+0.17*UV.y)),31.0);
+	ALBEDO=vec3(0.90,0.39,0.085)+catchlight*vec3(0.12,0.39,0.38);
+	ALPHA=0.29+edge*0.51+0.21*catchlight;
+}
+"""
+	pane.material_override = amber
+	lamp.add_child(pane)
 
 
 func _windmill() -> void:
 	var hub := Vector3(1045,209,0)
 	var beam := Color("51312a")
 	_j.begin(Vector2(hub.x,hub.y))
-	_j.rod(hub,hub+Vector3(0,53,0),13,21,Jig.WALL,Color("c29779"),9)
+	_j.rod(hub,hub+Vector3(0,58,0),13,21,Jig.WALL,Color("c29779"),9)
+	_j.rod(hub+Vector3(0,47,0),hub+Vector3(0,58,0),20,22,Jig.WALL,Color("725146"),9)
+	for i in 54:
+		var a := _rng.randf_range(-30,30)
+		var base := hub+Vector3(a,58.2-0.078*a,24)
+		_j.rod(base,base+Vector3(1,-_rng.randf_range(2,9),0),4,1.5,
+			Jig.WALL,Color("533e2e").lerp(Color("957738"),_rng.randf()),5)
 	_j.rod(hub-Vector3(0,20,0),hub,1.3,20,Jig.WALL,Color("654138"),9)
 	for i in 3:
 		var y := 220+i*15
@@ -263,11 +313,11 @@ func _windmill() -> void:
 	for i in 4:
 		var axis := Vector3(cos(i*PI*0.5),sin(i*PI*0.5),0)
 		var cross := Vector3(-axis.y,axis.x,0)
-		_j.rod(hub,hub+axis*49,1.65,1.04,Jig.TIMBER,beam,5)
+		_j.rod(hub,hub+axis*46,1.65,1.04,Jig.TIMBER,beam,5)
 		for s: float in [4.5,9.0]:
-			_j.rod(hub+axis*16+cross*s,hub+axis*49+cross*s,0.57,0.72,Jig.TIMBER,beam,4)
+			_j.rod(hub+axis*16+cross*s,hub+axis*46+cross*s,0.57,0.72,Jig.TIMBER,beam,4)
 		for j in 9:
-			var start := hub+axis*(16+4*j)
+			var start := hub+axis*(16+3.75*j)
 			_j.rod(start,start+cross*9.5,0.61,0.61,Jig.TIMBER,beam,4)
 	_j.rod(hub,hub+Vector3(0,0,3),3.4,3.0,Jig.METAL,Color("37202a"))
 	rotor = _j.finish(harvest,"Sails",19.85,finish)
@@ -297,7 +347,7 @@ func _pasture() -> void:
 			var x := _rng.randf_range(96,430) if side<0 else _rng.randf_range(1038,1215)
 			var y := _rng.randf_range(348,395) if side<0 else _rng.randf_range(313,346)+0.14*(x-1038)
 			var base := Vector3(x,y,-12)
-			var tip := base+Vector3(_rng.randf_range(-6,6),-_rng.randf_range(16,39),0)
+			var tip := base+Vector3(_rng.randf_range(-6,6),-_rng.randf_range(11,31),0)
 			var straw := Color("875329").lerp(Color("ffc672"),_rng.randf()*0.88)
 			_j.quad(base,base+Vector3(1.25,0,0),tip+Vector3(0.6,0,0),tip,Jig.REED,straw.darkened(0.24),0,0,1,1)
 			var ear := tip+Vector3(1.9,-4.0,0)
