@@ -712,6 +712,30 @@
         "scripts/qa/dealer_body.gd",
         "scripts/qa/dealer_fabric.gd"
       ]
+    },
+    {
+      "id": "WIZARD-CUES",
+      "status": "in_progress",
+      "stream": "table",
+      "role": "technical-artist",
+      "goal": "W14–15. Связать исходы с мимикой и измерить стоимость кадра на сцене проверки. Только раскрытые результаты.",
+      "next": "Интегрировать с WIZARD-W15 после сравнений. Измерить рендер и проверить память без записи в профиль.",
+      "priority": 2,
+      "needs": [],
+      "gates": [
+        "visual",
+        "motion",
+        "native",
+        "targeted",
+        "self"
+      ],
+      "source": "docs/qa/TABLE_3D_PROTOTYPE.md",
+      "source_revision": "0754afa8bd4e382333abec408ea395dabc2a7ed8",
+      "owner": "wizard-a764-live",
+      "paths": [
+        "scripts/qa/table_3d_stage.gd",
+        "scripts/qa/table_3d_session.gd"
+      ]
     }
   ]
 }
