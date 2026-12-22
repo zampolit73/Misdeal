@@ -75,10 +75,14 @@ func run() -> void:
 			await process_frame
 			assert(current_scene.scene_file_path==entry.scene)
 			if id=="card:candle_seller":
+				# This probe exercises leaving the full shop film with F10.
+				# Only this QA process opts in, without writing journey.cfg.
+				preload("res://scripts/travel/travel_chrome.gd").full_capture = true
 				current_scene.choice_a.pressed.emit()
 				current_scene.continue_button.pressed.emit()
 				await process_frame
 				assert(root.has_node("TravelTransition"))
+				preload("res://scripts/travel/travel_chrome.gd").full_capture = false
 			else:
 				root.get_node("RunMenu").open_menu()
 				assert(paused)

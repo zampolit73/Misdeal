@@ -111,16 +111,22 @@ func _run() -> void:
 	await _frames(40)
 	await _shot("08_card")
 	var switch: Button = film.composition.get_node("JourneyPace")
-	switch.button_pressed = true
+	if not verify(not chrome.should_show("candle_seller", "buy"), "ordinary purchase omitted by default"): return
+	if not await _point(switch): return
 	if not verify(chrome.should_show("ash_rest", "mage"), "all scenes saved"): return
-	switch.button_pressed = false
+	if not verify(chrome.should_show("candle_seller", "buy"), "all scenes includes the candle seller"): return
+	if not await _point(switch): return
 	if not verify(not chrome.should_show("borrowed_boots", "repair"), "condensed setting saved"): return
 	film.finish()
 	film.queue_free()
-	for player in current_scene.find_children("*", "AudioStreamPlayer", true, false):
+	for player in root.find_children("*", "AudioStreamPlayer", true, false):
 		player.stop()
 		player.stream = null
 	current_scene.queue_free()
-	await _frames(4)
+	# The dummy mixer runs in wall time, even at unlimited headless speed.
+	# Drain the final table deal and walking cues before closing the fixture.
+	for n in 6:
+		OS.delay_msec(50)
+		await _frames(2)
 	print("UX_JOURNEY_PASS")
 	quit(0)
