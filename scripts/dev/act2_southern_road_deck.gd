@@ -1269,6 +1269,13 @@ func _show_journal() -> void:
 	if phase not in ["offer", "done"] or _offer_modal_open():
 		return
 	var previous := get_viewport().gui_get_focus_owner()
+	if phase == "offer" and road_view != null and road_view.enabled and road_view.stage != null:
+		var circle := road_view.stage.get_node_or_null("FateCircle")
+		if circle != null:
+			var journal: Control = circle.reader()
+			journal.name = "JourneyJournal"
+			_mount_modal(journal, previous)
+			return
 	var textures := {}
 	for record in route.history:
 		for data in RUN.CATALOG.data:

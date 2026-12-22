@@ -46,11 +46,20 @@ func _apply() -> void:
 		table.remove_child(stage)
 		stage.queue_free()
 	if not menu_view:
+		if enabled and DisplayServer.get_name() != "headless" and not stage.has_node("FateCircle"):
+			_install_fate(stage,null,table.offer_buttons)
 		TABLE_HUD.set_table_hall(table, enabled)
 		_place_counter("DeckCount", "Колода", 286)
 		_place_counter("DiscardCount", "Сброс", 994)
 	for key: String in base_visibility:
 		table.get_node(key).visible = false if enabled else base_visibility[key]
+
+func _install_fate(stage: Node, deck: Node, offers: Array[Button]) -> void:
+	var script := load("res://scripts/table/fate_table_3d.gd") as GDScript
+	if script != null and script.can_instantiate():
+		var circle: Node3D = script.new()
+		stage.add_child(circle)
+		circle.install(table,deck,offers)
 
 # The original 2D painting carries the captions. Keep the live labels and their pulses.
 func _place_counter(key: String, caption: String, center: float) -> void:

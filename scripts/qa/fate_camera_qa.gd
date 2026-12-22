@@ -1,0 +1,192 @@
+extends Node
+## CI-only autoload. Each take starts in an isolated, disposable profile.
+const THREAD := preload("res://scripts/table/journey_thread.gd")
+const IDS := ["whispering_well", "moon_seal", "bone_patrol", "ash_rest",
+	"rattling_bridge", "bone_crush", "black_altar", "chained_prisoner",
+	"iron_wall", "last_bell", "bone_tax", "echo_crypt"]
+const REJECTED := ["false_weights", "grave_bell", "jack", "debtor_bones", "candle_seller",
+	"bone_shepherd", "bone_swarm", "gallows_volley", "last_camp", "wizard_tithe", "faceless_card", "curse_forge"]
+var out := OS.get_environment("MISDEAL_FATE_TEST")
+
+func _ready() -> void:
+	if not out.is_empty() and OS.get_user_data_dir().begins_with("/tmp/misdeal-fate-"):
+		_test.call_deferred()
+		get_tree().create_timer(42.0).timeout.connect(func(): get_tree().quit(2))
+
+func _frames(n: int, movie := "") -> void:
+	for i in n:
+		await RenderingServer.frame_post_draw
+		if not movie.is_empty():
+			var image := get_viewport().get_texture().get_image()
+			assert(image.save_jpg(out.path_join("%s_%03d.jpg" % [movie, i]), 0.95) == OK)
+
+func _snap(label: String) -> void:
+	await RenderingServer.frame_post_draw
+	assert(get_viewport().get_texture().get_image().save_png(out.path_join(label+".png")) == OK)
+	print("CAPTURE ", label)
+
+func _key(key: Key) -> void:
+	for pressed in [true, false]:
+		var e := InputEventKey.new()
+		e.keycode = key
+		e.physical_keycode = key
+		e.pressed = pressed
+		Input.parse_input_event(e)
+		await get_tree().process_frame
+
+func _take(n: int, automatic: bool) -> void:
+	RunState.reset_run()
+	assert(RunState.choose_protagonist("knight"))
+	RunState.gold = 37
+	RunState.wizard_wager_slots.clear()
+	RunState.wizard_meddling_slots.clear()
+	for i in n:
+		RunState.active_card_id = IDS[i]
+		RunState.active_rejected_card_id = REJECTED[i]
+		RunState.last_battle_won = true
+		RunState.complete_active_card()
+		RunState.camp_stop.clear()
+	RunState.fate_spread_last_milestone_shown = n - 4 if automatic else n
+	RunState.current_offer_ids.assign(["lost_purse", "graveyard_ambush"] if n < 12 else ["bone_warden"])
+	if automatic:
+		var prior := THREAD.snapshot(RunState, 1, n, IDS[n-1])
+		prior.art = null
+		prior.session = RunState.get_meta("battle_plan_drafts", {})
+		RunState.set_meta(THREAD.KEY, prior)
+	var offers := RunState.current_offer_ids.duplicate()
+	var history := RunState.fate_choice_history.duplicate(true)
+	assert(get_tree().change_scene_to_file("res://scenes/table/table.tscn") == OK)
+	await get_tree().scene_changed
+	var table := get_tree().current_scene
+	var tag := str(n)
+	if not table.has_node("DealerHall/FateCircle"):
+		await get_tree().process_frame
+	assert(table.has_node("DealerHall/FateCircle"))
+	var ring := table.get_node("DealerHall/FateCircle")
+	var camera: Camera3D = ring.camera
+	var owner: Control
+	if not automatic:
+		await _frames(48)
+		assert(table.can_open_table_modal())
+		owner = table.offer_buttons[0]
+		owner.grab_focus()
+		await _snap("table"+tag)
+		await _key(KEY_R)
+	await _frames(96 if automatic else 54, "zoom"+tag)
+	assert(is_instance_valid(table.fate_spread_overlay))
+	assert(ring.camera == camera and ring.zoom == 1.0 and ring.cards.size() == 13)
+	assert(ring.count == n and ring.age > 1.5)
+	for i in 3:
+		assert(ring.chains.strands[i].visible == (i >= floori(n/4.0)))
+	for card in ring.cards:
+		assert(card.visible and get_viewport().get_visible_rect().has_point(camera.unproject_position(card.position)))
+	await _snap("open"+tag)
+	if not automatic:
+		await _key(KEY_LEFT)
+		assert(ring.selected == n-2)
+		await _key(KEY_RIGHT)
+		assert(ring.selected == n-1)
+	else:
+		assert(table.get_node("FateSpreadButton/JourneyThread").has_meta("dealt"))
+	await _key(KEY_ESCAPE)
+	await _frames(23, "back"+tag)
+	assert(table.can_open_table_modal() and offers == RunState.current_offer_ids)
+	assert(history == RunState.fate_choice_history)
+	await _snap("return"+tag)
+	assert(ring.zoom == 0.0 and ring.camera == camera)
+	if not automatic:
+		assert(owner.has_focus())
+		await _repeat(table, owner)
+
+
+func _repeat(table: Node, owner: Control) -> void:
+	var start := owner.get_global_rect()
+	var window := get_window()
+	window.size = Vector2i(960,540)
+	await _frames(3)
+	for down in [true,false]:
+		var press := InputEventMouseButton.new()
+		press.position = table.get_node("ReadFate").get_global_rect().get_center()
+		press.button_index = MOUSE_BUTTON_LEFT
+		press.pressed = down
+		get_viewport().push_input(press,true)
+		await get_tree().process_frame
+	await _frames(27)
+	assert(table.has_table_modal())
+	await _snap("open960")
+	await _key(KEY_R)
+	await _frames(19)
+	assert(table.can_open_table_modal())
+	await _key(KEY_F4)
+	await _frames(3)
+	assert(not table.has_node("DealerHall") and owner.scale.is_equal_approx(Vector2.ONE))
+	await _key(KEY_R)
+	await _frames(15)
+	assert(table.fate_spread_overlay.has_node("Frame"))
+	await _key(KEY_ESCAPE)
+	await _frames(10)
+	await _key(KEY_F4)
+	await _frames(4)
+	assert(table.has_node("DealerHall/FateCircle") and owner.get_global_rect().is_equal_approx(start))
+	await _key(KEY_R)
+	await _frames(4)
+	await _key(KEY_ESCAPE)
+	await _frames(14)
+	assert(table.can_open_table_modal() and owner.has_focus())
+	window.size = Vector2i(1280,720)
+	await _frames(2)
+	print("FATE_REPEAT_PASS")
+
+func _road() -> void:
+	var save = preload("res://scripts/core/run_save_service.gd").instance()
+	RunState.reset_run()
+	assert(RunState.choose_protagonist("ranger"))
+	RunState.recruit_companion("knight","QA joined")
+	for id in ["whispering_well", "moon_seal", "bone_patrol", "graveyard_ambush", "ash_rest",
+			"rattling_bridge", "lost_purse", "bone_crush", "black_altar", "chained_prisoner",
+			"iron_wall", "last_bell", "bone_warden"]:
+		RunState.active_card_id = id
+		RunState.last_battle_won = true
+		RunState.complete_active_card()
+		RunState.camp_stop.clear()
+	assert(save.write_slot(RunState))
+	assert(get_tree().change_scene_to_file(save.CAMPAIGN) == OK)
+	await get_tree().scene_changed
+	var campaign := get_tree().current_scene
+	campaign.route_seed = 713
+	campaign.comic.step(4)
+	await get_tree().process_frame
+	assert(campaign.continue_to_road())
+	var deck: Control = campaign.deck
+	await _frames(34,"deal")
+	var stage: Node = deck.road_view.stage
+	var slot: Dictionary = save.read_slot(RunState)
+	var route := preload("res://scripts/core/act2_southern_road_run.gd").new()
+	route.setup(713)
+	for i in 12:
+		route.deal()
+		assert(route.choose(route.offered[0].id))
+		route._complete("Путь пройден")
+	deck.route = route
+	deck._show_offers()
+	await _frames(25)
+	await _key(KEY_R)
+	await _frames(25)
+	var ring := stage.get_node("FateCircle")
+	assert(ring.count == 12 and ring.zoom == 1.0 and deck.has_table_modal())
+	assert(ring.captions[12] == "Гарт")
+	await _snap("gart")
+	await _key(KEY_R)
+	await _frames(20)
+	assert(not deck.has_table_modal() and stage == deck.road_view.stage)
+	assert(route.history.size() == 12 and save.read_slot(RunState) == slot)
+	print("FATE_ROAD_PASS")
+
+func _test() -> void:
+	await _frames(24)
+	await _take(4, false)
+	await _take(8, true)
+	await _take(12, true)
+	await _road()
+	print("FATE_CAMERA_PASS")
+	get_tree().quit()

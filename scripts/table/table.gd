@@ -306,7 +306,8 @@ func _toggle_fate_spread() -> void:
 	if not can_open_table_modal():
 		return
 
-	fate_spread_overlay = FATE_SPREAD_SCENE.instantiate() as Control
+	var circle := get_node_or_null("DealerHall/FateCircle")
+	fate_spread_overlay = circle.reader() if circle != null else FATE_SPREAD_SCENE.instantiate() as Control
 	if fate_spread_overlay == null:
 		return
 
@@ -314,17 +315,19 @@ func _toggle_fate_spread() -> void:
 	var return_to := get_viewport().gui_get_focus_owner()
 	if return_to == null:
 		return_to = fate_spread_button
-	# The inspection view owns the whole screen. Hide the live deal instead of
-	# letting offer cards/hold controls compete with the historical spread.
-	cards_root.visible = false
-	fate_spread_button.visible = false
-	spread_progress_label.visible = false
+	# The physical reader fades the live controls with the camera.
+	if circle == null:
+		cards_root.visible = false
+		fate_spread_button.visible = false
+		spread_progress_label.visible = false
 
 	fate_spread_overlay.z_index = 4095
 	fate_spread_overlay.tree_exited.connect(_on_fate_spread_closed)
 	mount_table_modal(fate_spread_overlay, return_to)
 
-	if pending_fate_milestone > 0 and fate_spread_overlay.has_method("play_milestone"):
+	if circle != null:
+		pending_fate_milestone = 0
+	elif pending_fate_milestone > 0 and fate_spread_overlay.has_method("play_milestone"):
 		var milestone := pending_fate_milestone
 		pending_fate_milestone = 0
 		fate_spread_overlay.call_deferred("play_milestone", milestone)
@@ -674,9 +677,13 @@ func _animate_card_return_from_hold(card_button: Button) -> void:
 	var tween := card_button.create_tween()
 	card_motion_tweens[card_button.name] = tween
 	tween.set_parallel(true)
+	var size_factor := 1.0
+	if card_button.has_meta("fate_seated"):
+		rest_position += TABLE_OFFER_SKIN.HALL_SHIFT
+		size_factor = TABLE_OFFER_SKIN.HALL_SCALE
 	tween.tween_property(card_button, "position", rest_position, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(card_button, "rotation", rest_rotation, 0.18)
-	tween.tween_property(card_button, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(card_button, "scale", Vector2.ONE*size_factor, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(card_button, "modulate", Color.WHITE, 0.16)
 	await tween.finished
 
@@ -767,6 +774,7 @@ func _layout_offer_cards(offer_count: int) -> void:
 			button.position = rest_position
 			button.rotation = rest_rotation
 			button.scale = Vector2.ONE
+			TABLE_OFFER_SKIN.seat(button)
 			button.modulate = Color.WHITE
 			button.z_index = 2
 
@@ -963,6 +971,7 @@ func _restore_card_pose_immediate(button: Button) -> void:
 		button.position = card_rest_positions[button.name]
 		button.rotation = float(card_rest_rotations.get(button.name, 0.0))
 	button.scale = Vector2.ONE
+	TABLE_OFFER_SKIN.seat(button)
 	button.modulate = Color.WHITE
 	button.z_index = 2
 
@@ -1225,21 +1234,22 @@ func _play_pending_wizard_meddling() -> void:
 	_restore_card_pose_immediate(button)
 	button.pivot_offset = button.size * 0.5
 
-	var rest_position: Vector2 = card_rest_positions.get(button.name, button.position)
+	var rest_position := button.position
+	var rest_scale := button.scale
 	var rest_rotation := float(card_rest_rotations.get(button.name, button.rotation))
 	var tell_rotation := rest_rotation + (-0.035 if offer_index == 0 else 0.035)
 	var tell_tween := button.create_tween()
 	tell_tween.set_parallel(true)
 	tell_tween.tween_property(button, "position", rest_position + Vector2(0.0, -5.0), 0.10).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tell_tween.tween_property(button, "rotation", tell_rotation, 0.10)
-	tell_tween.tween_property(button, "scale", Vector2(1.015, 1.015), 0.10)
+	tell_tween.tween_property(button, "scale", rest_scale*1.015, 0.10)
 	await tell_tween.finished
 
 	var settle_tween := button.create_tween()
 	settle_tween.set_parallel(true)
 	settle_tween.tween_property(button, "position", rest_position, 0.10)
 	settle_tween.tween_property(button, "rotation", rest_rotation, 0.10)
-	settle_tween.tween_property(button, "scale", Vector2.ONE, 0.10)
+	settle_tween.tween_property(button, "scale", rest_scale, 0.10)
 	await settle_tween.finished
 	await get_tree().create_timer(0.08).timeout
 
@@ -1249,13 +1259,13 @@ func _play_pending_wizard_meddling() -> void:
 
 	var close_tween := button.create_tween()
 	close_tween.set_parallel(true)
-	close_tween.tween_property(button, "scale", Vector2(0.06, 1.0), 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	close_tween.tween_property(button, "scale", rest_scale*Vector2(0.06, 1.0), 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	close_tween.tween_property(button, "modulate", Color(0.52, 0.16, 0.14, 1.0), 0.16)
 	await close_tween.finished
 
 	var result := RunState.apply_pending_wizard_meddling()
 	if result.is_empty():
-		button.scale = Vector2.ONE
+		button.scale = rest_scale
 		button.modulate = Color.WHITE
 		selection_locked = false
 		_enable_offer_buttons()
@@ -1265,7 +1275,7 @@ func _play_pending_wizard_meddling() -> void:
 	var old_card := RunState.get_card(String(result.get("old_card_id", "")))
 	var new_card := RunState.get_card(String(result.get("new_card_id", "")))
 	if new_card == null:
-		button.scale = Vector2.ONE
+		button.scale = rest_scale
 		button.modulate = Color.WHITE
 		selection_locked = false
 		_enable_offer_buttons()
@@ -1277,11 +1287,11 @@ func _play_pending_wizard_meddling() -> void:
 	hint_label.text = "ПОДМЕНЕНО"
 	CARD_DS3_SKIN.update_printed_footer(button)
 
-	button.scale = Vector2(0.06, 1.0)
+	button.scale = rest_scale*Vector2(0.06, 1.0)
 	button.modulate = Color(1.0, 0.50, 0.34, 1.0)
 	var open_tween := button.create_tween()
 	open_tween.set_parallel(true)
-	open_tween.tween_property(button, "scale", Vector2.ONE, 0.20).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	open_tween.tween_property(button, "scale", rest_scale, 0.20).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	open_tween.tween_property(button, "modulate", Color.WHITE, 0.20)
 	await open_tween.finished
 
