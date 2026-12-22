@@ -809,11 +809,11 @@
     },
     {
       "id": "WIZARD-W16",
-      "status": "review",
+      "status": "accepted",
       "stream": "table",
       "role": "character",
       "goal": "Волшебник. Посадка рукавов, манжеты и отделка костюма двух актов.",
-      "next": "Проверить публикацию результатов W16 на e3446aa1 и освободить файлы костюма.",
+      "next": "Завершено",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -825,11 +825,6 @@
       ],
       "source": "docs/qa/WIZARD_W15.md",
       "source_revision": "28553ae64dc1add380907cd7f989d344c461ffaa",
-      "owner": "sleeve-a764",
-      "paths": [
-        "scripts/qa/dealer_body.gd",
-        "scripts/qa/dealer_fabric.gd"
-      ],
       "checks": {
         "visual": {
           "result": "PASS",
@@ -868,7 +863,8 @@
         }
       },
       "revision": "e3446aa1bcb6848e5a4a89e300546763bbd0b715",
-      "stage": "engine_integrated"
+      "stage": "engine_integrated",
+      "accepted_by": "sleeve-a764"
     }
   ]
 }
