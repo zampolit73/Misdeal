@@ -1015,11 +1015,11 @@
     },
     {
       "id": "WIZARD-W19",
-      "status": "review",
+      "status": "accepted",
       "stream": "table",
       "role": "character",
       "goal": "Перекроить силуэт рукавов и мантии, связать складки с опорами и светом, убрать жёсткость отделки.",
-      "next": "Проверить публикацию W19 на 329f78fb и освободить файлы костюма.",
+      "next": "Завершено",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -1031,11 +1031,6 @@
       ],
       "source": "docs/qa/WIZARD_W15.md",
       "source_revision": "2731c1b09f1fcda630f24ad2291f069eab3a5144",
-      "owner": "drape-a764",
-      "paths": [
-        "scripts/qa/dealer_body.gd",
-        "scripts/qa/dealer_fabric.gd"
-      ],
       "checks": {
         "visual": {
           "result": "PASS",
@@ -1074,7 +1069,8 @@
         }
       },
       "revision": "329f78fb83c4e5ed78a5b7739c9019a7c411f795",
-      "stage": "engine_integrated"
+      "stage": "engine_integrated",
+      "accepted_by": "drape-a764"
     }
   ]
 }
