@@ -24,6 +24,7 @@ func _run() -> void:
 	var battle := spawn_battle("bone_patrol", ["knight","ranger","mage"])
 	current_scene = battle
 	state.active_card_id = "bone_patrol"
+	state.claimed_upgrade_tiers.append(0) # A repeat fight in tier I, no pending level-up.
 	state.remaining_card_ids.erase("bone_patrol")
 	await _frames(28)
 	var ui: Node = battle.combat_plan_controller.ui
