@@ -956,11 +956,11 @@
     },
     {
       "id": "WIZARD-W18",
-      "status": "in_progress",
+      "status": "review",
       "stream": "table",
       "role": "character",
       "goal": "Убрать резкие заломы на локтях и сформировать мягкий шёлковый подгиб у запястий. Сохранить инерцию W17.",
-      "next": "Сверить новые сгибы и подкладку с d56175b1 на 46 парах velvet_1, проверить положение манжеты, оба акта и возврат.",
+      "next": "Проверить публикацию результатов W18 на a51404e0 и освободить файл костюма.",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -975,7 +975,46 @@
       "owner": "lining-a764",
       "paths": [
         "scripts/qa/dealer_fabric.gd"
-      ]
+      ],
+      "checks": {
+        "visual": {
+          "result": "PASS",
+          "revision": "a51404e0fdffcfc2bb30748def89929e14fe2325",
+          "environment": "Godot 4.7.2 Compatibility Linux llvmpipe",
+          "by": "lining-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50975126126/job/157369675752 W17 d56175b1 and W18 on matching cameras. Review the elbow crest and the satin return at 09_signet and velvet_1_15, including contact shade."
+        },
+        "motion": {
+          "result": "PASS",
+          "revision": "a51404e0fdffcfc2bb30748def89929e14fe2325",
+          "environment": "Godot 4.7.2 Compatibility Linux llvmpipe",
+          "by": "lining-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50975126126/job/157369675752 46 fixed camera poses per revision, using velvet_1 for each. Checked settling, support and sleeve fit. The fold displacement vanishes at the shared cuff row."
+        },
+        "native": {
+          "result": "PASS",
+          "revision": "a51404e0fdffcfc2bb30748def89929e14fe2325",
+          "environment": "Godot 4.7.2 Compatibility Linux llvmpipe",
+          "by": "lining-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50975126126/job/157369676137 Both acts, F4, events and resume."
+        },
+        "targeted": {
+          "result": "PASS",
+          "revision": "a51404e0fdffcfc2bb30748def89929e14fe2325",
+          "environment": "Godot 4.7.2 GUT",
+          "by": "lining-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50975126159/job/157370742801 614/614 GUT and Travel Batch 03"
+        },
+        "self": {
+          "result": "PASS",
+          "revision": "a51404e0fdffcfc2bb30748def89929e14fe2325",
+          "environment": "Godot 4.7.2 Compatibility Linux llvmpipe",
+          "by": "lining-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50975126126/job/157369676096 960x540 native contact, both cuffs, focus, return and combat. Local supplemental checks on W17 and W18 roll fields at 338 inputs, including the seam and the pinned edges. No target GPU result."
+        }
+      },
+      "revision": "a51404e0fdffcfc2bb30748def89929e14fe2325",
+      "stage": "engine_integrated"
     }
   ]
 }
