@@ -34,6 +34,11 @@ jobs:
           export MISDEAL_UX_CAPTURE="$RUNNER_TEMP/ux"
           mkdir -p "$MISDEAL_UX_CAPTURE"
           "$g" --headless --editor --import --quit > /tmp/import.log 2>&1
+          timeout 180 "$g" --headless --path . -s res://addons/gut/gut_cmdln.gd -gtest=res://tests/unit/test_run_save.gd,res://tests/unit/test_wizard_archive.gd,res://tests/unit/test_ux21_journey.gd -gconfig= -gexit -glog=1 2>&1 | tee "$MISDEAL_UX_CAPTURE/gut.log"
+          grep 'All tests passed!' "$MISDEAL_UX_CAPTURE/gut.log"
+          timeout 360 xvfb-run -a "$g" --resolution "$SIZE" --audio-driver Dummy --fixed-fps 30 --script res://scripts/dev/ux21_journey.gd -- --ux22-observe 2>&1 | tee "$MISDEAL_UX_CAPTURE/play.log"
+          grep -q 'UX22_EVENT .*preset' "$MISDEAL_UX_CAPTURE/play.log"
+          grep -q UX_JOURNEY_PASS "$MISDEAL_UX_CAPTURE/play.log"
           if [ "$SIZE" = 960x540 ]; then
             XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-pair-XXXXXX) timeout 510 "$g" --headless --verbose --fixed-fps 60 --script res://scripts/dev/echo_pair_probe.gd > "$MISDEAL_UX_CAPTURE/pairs.log" 2>&1
             grep -E '^ECHO_PAIR|^ERROR:|^WARNING:|Leaked instance|Resource still in use|SCRIPT ERROR' "$MISDEAL_UX_CAPTURE/pairs.log" | head -300

@@ -42,6 +42,8 @@ func _run() -> void:
 	load("res://scripts/core/run_save_service.gd").instance().path = "user://current_run.json"
 	var state: Node = root.get_node("RunState")
 	state.reset_run()
+	var observing := OS.is_debug_build() and "--ux22-observe" in OS.get_cmdline_user_args()
+	if not verify(state.has_meta(&"ux22_observe") == observing, "opt-in observer is process-local"): return
 	var archive: Variant = load("res://scripts/core/wizard_archive.gd").instance()
 	archive.open_profile("user://ux22_archive.json")
 	if not verify(state.remembered_opening().is_empty(), "fresh profile"): return

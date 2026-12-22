@@ -1334,6 +1334,10 @@ func _button(parent: Control, copy: String, bounds: Rect2, action: Callable, pri
 
 func _gart_warning() -> String:
 	if state.party_roles == ["mage"]:
-		var escort := "Сначала выберите стрелка целью." if not route.facts.has("deserters_left") else "Во второй волне Гарт один."
-		return "Магу нужен запас дистанции. " + escort + " При 50% здоровья Гарт впадает в ярость."
+		var hint := "Оставьте Магу дистанцию до Гарта и следите за стрелком."
+		if route.facts.has("deserters_left"):
+			hint = "Беглецы увели стрелка. Во второй волне Гарт один."
+		elif state.has_hero_upgrade("mage_overload"):
+			hint = "У Гарта есть стрелок. Попробуйте «Натиск» с «Перегрузкой»."
+		return hint + " При 50% здоровья Гарт впадает в ярость."
 	return "Широкий удар топора задевает бойцов рядом с целью. При 50% здоровья Гарт впадает в ярость."
