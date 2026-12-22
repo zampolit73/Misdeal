@@ -1122,6 +1122,49 @@
         }
       },
       "accepted_by": "ux20-9add"
+    },
+    {
+      "id": "UX21",
+      "status": "in_progress",
+      "stream": "ux",
+      "role": "ui",
+      "goal": "Показать замысел отряда до боя, связать карту, дорогу и возвращение за стол, сделать последствия и прогресс читаемыми.",
+      "next": "Проверить подсказки приказов в бою, затем замкнуть путь карты и сверить контрольные кадры.",
+      "priority": 2,
+      "needs": [
+        "UX20"
+      ],
+      "gates": [
+        "visual",
+        "native",
+        "targeted",
+        "self"
+      ],
+      "source": "docs/CONCEPT.md",
+      "source_revision": "fbcef8b90c0c98b79e60e97367bca4f6e47ebd9e",
+      "owner": "ux21-9add",
+      "paths": [
+        "scripts/battle/planning/battle_plan_ui.gd",
+        "scripts/battle/planning/battle_plan_campaign.gd",
+        "scripts/battle/planning/battle_plan_executor.gd",
+        "scripts/battle/planning/tactical_intent.gd",
+        "scripts/battle/planning/tactical_intent.gd.uid",
+        "scripts/battle/victory_journey.gd",
+        "scripts/battle/battle.gd",
+        "scripts/core/scene_router.gd",
+        "scripts/core/scene_transition.gd",
+        "scripts/travel/travel_chrome.gd",
+        "scripts/travel/travel_transition.gd",
+        "scripts/table/table.gd",
+        "scripts/table/journey_thread.gd",
+        "scripts/table/journey_thread.gd.uid",
+        "scripts/dev/ux21_journey.gd",
+        "scripts/dev/ux21_journey.gd.uid",
+        "scripts/dev/act2_southern_road_deck.gd",
+        "scripts/event/event.gd",
+        "scripts/reward/reward.gd",
+        "docs/qa/UX21.md"
+      ]
     }
   ]
 }
