@@ -221,8 +221,15 @@ func _garment_cut(p: Vector3, mantle: bool) -> Vector3:
 	var strain := absf(p.x)+0.26*p.y-1.156+0.041*p.x
 	var slack := exp(-pow((p.y-0.91)*3.7,2.0))
 	pleat += hem*slack*(0.039*exp(-pow(13.0*strain,2.0))-0.026*exp(-pow(19.0*(strain+0.076),2.0)))
-	var spread := 0.043*hem-0.046*drop-0.091*fall-0.04*roll
-	return p+Vector3(signf(p.x)*spread,-0.166*drop-0.174*fall-0.093*roll*bias-0.061*hem,0.034*drop-0.057*fall+pleat)
+	# Both cape leaves, settings and bindings roll together over the deltoid.
+	# Draw the front down from the brooch, with the rear yoke still seated.
+	var apron := smoothstep(0.55,1.05,absf(p.x))*smoothstep(-0.12,0.54,p.z)
+	apron *= smoothstep(0.48,1.07,p.y)*(1.0-smoothstep(1.51,1.76,p.y))
+	var welt := absf(p.x)+0.56*p.y-1.68+0.045*p.x
+	var sweep := exp(-pow(welt*9.4,2.0))-0.52*exp(-pow((welt-0.12)*12.0,2.0))
+	pleat += apron*(0.082+0.067*sweep)
+	var spread := 0.043*hem-0.046*drop-0.091*fall-0.04*roll+0.082*apron
+	return p+Vector3(signf(p.x)*spread,-0.166*drop-0.174*fall-0.093*roll*bias-0.061*hem-apron*(0.119+0.026*p.x),0.034*drop-0.057*fall+pleat)
 
 # A continuous field across seam duplicates keeps the woven cuff attached.
 func _sleeve_cut(p: Vector3) -> Vector3:
@@ -260,6 +267,109 @@ func _sleeve_cut(p: Vector3) -> Vector3:
 
 func _cut_piece(p: Vector3, mantle: bool, sleeve: bool) -> Vector3:
 	return _sleeve_cut(p) if sleeve else _garment_cut(p,mantle)
+
+# The GLB has 64 yarns and one duplicate at the UV cut. Fit a soft
+# section to each ring, conserving its mean radius. Keep one displacement
+# per bind position so the separate gold piping never opens a crack.
+func _tailor_rings(source: ArrayMesh) -> Dictionary:
+	if source.get_surface_count()!=3:
+		return {}
+	var moved := {}
+	var anchors := PackedVector3Array()
+	for surface: int in range(2):
+		var data := source.surface_get_arrays(surface)
+		var uv: PackedVector2Array = data[Mesh.ARRAY_TEX_UV]
+		var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+		# The cuff's V is arc length measured per yarn. Match by rank
+		# down each warp, not by V across the non-planar binding.
+		var columns := {}
+		for i: int in range(uv.size()):
+			var u := uv[i].x
+			if not columns.has(u):
+				columns[u] = {}
+			columns[u][uv[i].y] = i
+		var warp := columns.keys()
+		warp.sort()
+		if warp.size()!=65:
+			return {}
+		var stations := 52 if surface==0 else 12
+		var rows: Array[PackedInt32Array] = []
+		for j in range(stations):
+			rows.append(PackedInt32Array())
+		for u: float in warp:
+			var order: Array = columns[u].keys()
+			if order.size()!=stations:
+				return {}
+			order.sort()
+			for j in range(stations):
+				rows[j].append(columns[u][order[j]])
+		for station in range(stations):
+			var row := rows[station]
+			if surface==1 and (station==0 or station==stations-1):
+				for j in range(64):
+					anchors.append(points[row[j]])
+			var centre := Vector3.ZERO
+			for j in range(64):
+				centre += points[row[j]]/64.0
+			var ease := smoothstep(0.41,0.91,absf(centre.x))
+			# Firm interlining in the turned cuff. The hanging sleeve
+			# retains more of the asymmetric settled section.
+			var cuff := smoothstep(0.92,1.20,centre.z)
+			var mix_weight := ease*(0.68+0.21*cuff)
+			for j in range(64):
+				var p := points[row[j]]
+				var avg := p*7.0
+				for k in range(1,7):
+					var l: int = row[(j+64-k)%64]
+					var r: int = row[(j+k)%64]
+					avg += (points[l]+points[r])*(7-k)
+				# Compensate for the kernel's attenuation of the fundamental.
+				var q := centre+(avg/49.0-centre)*1.03947
+				var fit := p.lerp(q,mix_weight)
+				moved[p] = fit
+				if j==0:
+					moved[points[row[64]]] = fit
+	# The six-sided cords have no usable UVs. Their two centrelines
+	# are exactly the edge yarns of the jacquard (radii .007 and .008).
+	var gold: PackedVector3Array = source.surface_get_arrays(2)[Mesh.ARRAY_VERTEX]
+	for p in gold:
+		if moved.has(p):
+			continue
+		var best := 0.009*0.009
+		var delta := Vector3.ZERO
+		for anchor in anchors:
+			var distance := anchor.distance_squared_to(p)
+			if distance<best:
+				best = distance
+				delta = moved[anchor]-anchor
+		moved[p] = p+delta
+	return moved
+
+# Rebuild the fit normals from area-weighted faces across UV cuts and
+# material splits. Retain the source orientation even on folded returns.
+func _sleeve_normals(pieces: Array[Array]) -> void:
+	var totals := {}
+	for data: Array in pieces:
+		var v: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+		var idx: PackedInt32Array = data[Mesh.ARRAY_INDEX]
+		for j in range(0,idx.size(),3):
+			var a := v[idx[j]]
+			var b := v[idx[j+1]]
+			var c := v[idx[j+2]]
+			var n := (b-a).cross(c-a)
+			totals[a] = totals.get(a,Vector3.ZERO)+n
+			totals[b] = totals.get(b,Vector3.ZERO)+n
+			totals[c] = totals.get(c,Vector3.ZERO)+n
+	for data: Array in pieces:
+		var v: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+		var normals: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
+		for j in range(v.size()):
+			var n: Vector3 = totals.get(v[j],Vector3.ZERO)
+			if n.length_squared()>1.0e-14:
+				if n.dot(normals[j])<0.0:
+					n = -n
+				normals[j] = n.normalized()
+		data[Mesh.ARRAY_NORMAL] = normals
 
 # The first 44 warp stations end at the brass cuff seam. Filter along
 # each yarn, keeping the radial shape, UV seam and cuff endpoints intact.
@@ -312,10 +422,17 @@ func _fit_garment(part: MeshInstance3D, mantle: bool, sleeve: bool = false) -> v
 	if source==null or source.get_blend_shape_count()>0:
 		return
 	var shaped := ArrayMesh.new()
+	var rings := _tailor_rings(source) if sleeve else {}
+	var pieces: Array[Array] = []
 	for surface: int in range(source.get_surface_count()):
 		var data := source.surface_get_arrays(surface)
-		if sleeve and surface==0:
-			_ease_sleeve(data)
+		if sleeve:
+			var raw: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+			for i in range(raw.size()):
+				raw[i] = rings.get(raw[i],raw[i])
+			data[Mesh.ARRAY_VERTEX] = raw
+			if surface==0:
+				_ease_sleeve(data)
 		var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
 		var normals: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
 		for i: int in range(points.size()):
@@ -333,7 +450,12 @@ func _fit_garment(part: MeshInstance3D, mantle: bool, sleeve: bool = false) -> v
 			points[i] = q
 		data[Mesh.ARRAY_VERTEX] = points
 		data[Mesh.ARRAY_NORMAL] = normals
-		shaped.add_surface_from_arrays(source.surface_get_primitive_type(surface),data)
+		pieces.append(data)
+	if sleeve:
+		_sleeve_normals(pieces)
+		print("DEALER_TAILOR ",part.name," ",rings.size())
+	for surface: int in range(pieces.size()):
+		shaped.add_surface_from_arrays(source.surface_get_primitive_type(surface),pieces[surface])
 		shaped.surface_set_material(surface,source.surface_get_material(surface))
 		shaped.surface_set_name(surface,source.surface_get_name(surface))
 	part.mesh = shaped
@@ -1455,14 +1577,18 @@ func _wrap_point(u: float, v: float) -> Vector3:
 	# The cloth hangs lower away from both pins. Carry the diagonal
 	# through the middle fold while leaving the lip under the jaw fitted.
 	var sling := exp(-pow((u+0.19-0.17*v)*2.05,2.0))
-	y -= sling*smoothstep(0.04,0.84,v)*0.112
+	y -= sling*smoothstep(0.04,0.84,v)*0.149
+	# Bias cut. Carry the left return across the chest before letting
+	# it roll under the higher, weight-bearing fold on the right.
+	y += (0.044-0.127*v)*sin(3.6*u+0.84)*fall
+	y -= 0.072*exp(-pow((u-0.48)*3.7,2.0))*(1.0-v)
 	y -= 0.042*exp(-pow((u-0.59)*4.9,2.0))*sin(PI*v)
 	y += 0.016*sin(6.0*u-1.3*v)*sin(PI*v)*fall
 	y -= 0.071*exp(-pow((u+0.30)*3.5,2.0))*(1.0-v)
 	var x := u*(0.70+0.13*v)+0.048*(1.0-a*a)*v
-	var t := v+0.124*sin(4.3*u+1.97*v)*sin(PI*v)
-	var folds := 0.064*exp(-pow((t-0.17)/0.094,2.0))
-	folds += (0.056+0.055*sling)*exp(-pow((t-0.49)/0.122,2.0))
+	var t := v+0.101*sin(4.3*u+1.97*v)*sin(PI*v)+0.052*u*sin(PI*v)
+	var folds := 0.087*exp(-pow((t-0.18-0.06*u)/0.113,2.0))
+	folds += (0.038+0.081*sling)*exp(-pow((t-0.49)/0.122,2.0))
 	# One side of the lower fold tucks into the clasp. The valley
 	# narrows gently towards the far shoulder instead of repeating a roll.
 	var pinch := 0.66+0.098*u
@@ -1528,7 +1654,7 @@ void fragment(){
 	float thread=(1.0-smoothstep(0.002,0.008+footprint,hem))*min(1.0,0.012/footprint);
 	float selvage=1.0-smoothstep(0.028,0.041+footprint,hem);
 	float shade=0.48+0.52*smoothstep(0.0,0.24,abs(UV.x-0.5)+0.21*UV.y);
-	float fold=UV.y+0.124*sin(4.3*(UV.x*2.0-1.0)+1.97*UV.y)*sin(3.141593*UV.y);
+	float fold=UV.y+(0.101*sin(4.3*(UV.x*2.0-1.0)+1.97*UV.y)+0.052*(UV.x*2.0-1.0))*sin(3.141593*UV.y);
 	float valley=0.66+0.098*(2.0*UV.x-1.0);
 	shade*=0.48+0.52*smoothstep(0.0,0.20,min(abs(fold-0.30),abs(fold-valley)));
 	float yarn=sin(920.0*UV.x+5.0*sin(11.0*UV.y))*(1.0-smoothstep(0.001,0.006,fwidth(UV.x)));
@@ -1548,7 +1674,7 @@ void fragment(){
 	vec4 tuft=fract(52.982*fract(seeds));
 	float fiber=mix(mix(tuft.x,tuft.y,f.x),mix(tuft.z,tuft.w,f.x),f.y)-0.5;
 	fiber*=1.0-smoothstep(0.37,1.18,length(fwidth(warp)));
-	float nap=0.76+0.49*fiber+0.29*smoothstep(0.025,0.18,weave.r);
+	float nap=0.76+0.26*fiber+0.29*smoothstep(0.025,0.18,weave.r);
 	float edge=1.0-smoothstep(0.002,0.012+footprint,abs(UV.y-0.073));
 	ALBEDO=(dye+weave*0.11)*shade*(0.85+0.06*yarn)*nap;
 	EMISSION=shade*(dye*0.41+light*(0.81+0.45*velvet)+thread*vec3(0.34,0.18,0.075)*(0.42+amber));
@@ -1569,7 +1695,7 @@ void fragment(){
 	float resolve=1.0-smoothstep(0.21,0.58,filter_size);
 	float braid=mix(0.43*selvage,1.0-smoothstep(0.002,0.008+footprint,strand),resolve);
 	float cord=(1.0-smoothstep(0.002,0.008+footprint,abs(hem-0.031)))*min(1.0,0.012/footprint);
-	EMISSION+=worn*vec3(0.063,0.052,0.049)+lip*stitch*vec3(0.45,0.286,0.134)*shade;
+	EMISSION+=worn*vec3(0.063,0.052,0.049)+lip*stitch*vec3(0.235,0.131,0.078)*shade;
 	EMISSION+=shade*selvage*vec3(0.139,0.020,0.018)*(0.65+0.55*amber);
 	EMISSION+=shade*(cord+0.64*braid)*vec3(0.36,0.185,0.067)*(0.42+0.49*amber+0.32*sky);
 	float grazing=smoothstep(0.014,0.58,velvet);
@@ -1578,6 +1704,12 @@ void fragment(){
 		sheen=vec3(0.089,0.11,0.13)*amber+vec3(0.22,0.14,0.078)*sky;
 	}
 	EMISSION+=shade*(1.0-selvage)*sheen*nap*(0.22+0.69*grazing+0.37*worn);
+	float crown=exp(-pow(abs(fold-0.18-0.06*(2.0*UV.x-1.0))/0.107,2.0));
+	float satin_rim=1.0-smoothstep(0.003,0.012+footprint,abs(UV.y-0.049));
+	float facing=1.0-smoothstep(0.036,0.071+footprint,UV.y);
+	vec3 wine=vec3(0.156,0.031,0.039)*(0.64+0.41*amber+0.32*sky);
+	EMISSION=mix(EMISSION*vec3(0.86,0.97,1.08),wine*nap*shade,facing);
+	EMISSION+=shade*(0.38*crown*sheen+vec3(0.29,0.156,0.077)*satin_rim*(0.29+0.54*amber+0.33*sky));
 	ROUGHNESS=0.88-0.14*worn-0.085*fiber;
 	SPECULAR=0.085;
 }

@@ -28,6 +28,7 @@ uniform vec2 strain;
 // layer, so a QA camera can compare the same frozen pose without it.
 uniform vec3 velvet_motion = vec3(0.0,0.0,1.0);
 varying float roll_light;
+varying float gathering;
 uniform vec3 sunrise;
 uniform vec4 canopy_light;
 uniform float valance;
@@ -42,39 +43,49 @@ float ridge(float d){
 float drape(vec2 uv){
 	float a=uv.x*6.283185;
 	float t=uv.y;
-	float upper=smoothstep(0.014,0.072,t)*(1.0-smoothstep(0.171,0.232,t));
-	float elbow=smoothstep(0.337,0.378,t)*(1.0-smoothstep(0.612,0.675,t));
-	float over=smoothstep(-0.17,0.72,sin(a));
+	float top=sin(a);
+	float side=handed*cos(a);
 	float flex=strain.x;
-	float breath=strain.y;
-	float grain=handed*cos(a);
-	float bias=0.012*sin(3.0*a+handed)+0.006*cos(5.0*a-0.23);
-
-	float cap=0.61*ridge((t-0.118-0.066*grain-bias-0.009*breath)/0.027);
-	cap+=0.42*ridge((t-0.180+0.051*grain-0.007*breath)/0.018);
-	// A long diagonal pull ends in a short compression fold inside the arm.
-	float inside=smoothstep(-0.87,0.46,grain);
-	float folds=0.79*ridge((t-0.456+0.112*grain+bias-0.022*flex)/0.054);
-	folds+=0.65*inside*ridge((t-0.567-0.049*grain+0.009*breath)/0.035);
-	// Compression under the elbow continues into a broader sleeve fold.
-	folds+=0.34*ridge((t-0.518+0.081*grain-0.016*breath+0.025*flex)/0.035);
-	// Two tapered gathers leave the top seam taut. Their ends tuck under
-	// the raised facing. No displacement on the shared row at 43/63.
-	float fan=smoothstep(0.37,0.50,t)*(1.0-smoothstep(0.633,0.678,t));
-	float pinch=grain*(1.0+1.7*(t-0.66))+0.10*sin(8.0*t+handed)-0.075*flex;
-	// Round the dart junction and distribute the wrist gather across
-	// more than two stations, without moving the seam at row 43.
-	float darts=ridge((sqrt(pinch*pinch+0.011)-0.41)/0.158)+0.43*ridge((pinch+0.78)/0.15);
-	float turn=ridge((t-0.616+0.031*grain-0.010*flex)/0.036);
-	return over*(upper*cap*0.58+elbow*folds*(0.78+0.20*flex)+fan*(0.61*darts+0.64*turn));
+	float shoulder_pull=smoothstep(0.055,0.17,t)*(1.0-smoothstep(0.29,0.47,t));
+	float arm=smoothstep(0.18,0.36,t)*(1.0-smoothstep(0.596,0.679,t));
+	float facing=smoothstep(-0.69,0.51,top);
+	float bias=0.023*handed-0.019*flex+0.013*sin(3.0*a+t*4.1);
+	float run=t+0.112*side+bias;
+	float crown=ridge((run-0.276-0.014*strain.y)/0.070);
+	float crook=ridge((run-0.477+0.041*top)/0.047);
+	// A second, shorter fold turns underneath the first, away from
+	// the outer seam. The two valleys narrow as the wrist flexes.
+	float inner=ridge((t-0.564-0.067*side+0.022*top+0.013*flex)/0.034);
+	float fork=side*(0.51+1.25*t)+0.17*sin(7.0*t+handed)-0.058*flex;
+	float dart=ridge((fork-0.53)/0.165)+0.73*ridge((-fork-0.69)/0.149);
+	float fan=smoothstep(0.41,0.57,t)*(1.0-smoothstep(0.628,0.679,t));
+	float shape=0.86*shoulder_pull*crown+arm*(crook+0.78*inner)+fan*dart;
+	return facing*shape*inversesqrt(1.0+0.32*shape*shape);
+}
+// Cloth is taken up at three uneven points along the inside of the cuff.
+// Parameterize across the sleeve with the vertical component of the
+// ring. This stays continuous across both left and right UV seams.
+float fan_folds(float t,float side,float top){
+	float spread=max(0.0,0.68-t);
+	float arch=spread*(0.86+1.9*spread);
+	float slope=top+0.12*handed*spread-0.73*velvet_motion.y*velvet_motion.z;
+	float anchor=smoothstep(0.30,0.48,t)*(1.0-smoothstep(0.603,0.681,t));
+	float width=0.117+0.19*spread;
+	float leading=ridge((slope-0.32+0.57*arch)/width);
+	float middle=ridge((slope+0.06+1.18*arch+0.035*strain.x)/(1.12*width));
+	float underside=ridge((slope+0.46+0.87*arch)/(1.25*width));
+	float pull=smoothstep(-0.1,0.80,-side)*(leading+0.83*middle+0.51*underside);
+	float outside=ridge((slope-0.22-0.63*arch+0.04*handed)/0.176);
+	return anchor*(pull+0.73*smoothstep(0.06,0.83,side)*outside);
 }
 void vertex(){
+	gathering=0.0;
 	pleat_height=0.0;
 	roll_light=0.0;
 	if(sleeve>0.5 && border<0.5){
 		vec2 panel=vec2(UV.x,1.0-UV.y)/repeat_scale;
 		pleat_height=drape(panel);
-		VERTEX+=NORMAL*(0.022*pleat_height);
+		VERTEX+=NORMAL*(0.039*pleat_height);
 		// The underside spans the elbow, with zero freedom at both the
 		// armhole and the cord (row 43). The top ribbon holds its length.
 		float t=panel.y;
@@ -96,8 +107,9 @@ void vertex(){
 		float fullness=diagonal+0.60*tuck;
 		float roll=loose*(1.0-0.76*smoothstep(0.72,1.0,top))
 			*fullness*inversesqrt(1.0+0.69*fullness*fullness);
-		vec3 shift=NORMAL*(0.026*roll);
-		shift.xy+=free_edge*(velvet_motion.xy*1.14+vec2(-0.016*handed,-0.090+0.019*strain.x));
+		gathering=fan_folds(t,side,top);
+		vec3 shift=NORMAL*(0.029*roll+0.032*gathering);
+		shift.xy+=free_edge*(velvet_motion.xy*1.14+vec2(-0.016*handed,-0.117+0.021*strain.x));
 		// Use the actual transformed height, including skinning and the
 		// seat scale. Leave existing low vertices alone near the leather.
 		vec3 up=vec3(MODEL_MATRIX[0].y,MODEL_MATRIX[1].y,MODEL_MATRIX[2].y);
@@ -106,7 +118,7 @@ void vertex(){
 		shift+=up*(down*down/(max(0.0001,down+gap)*max(0.01,dot(up,up))));
 		VERTEX+=shift;
 		roll_light=roll*0.67;
-		pleat_height+=roll*0.44;
+		pleat_height+=roll*0.44+0.64*gathering;
 		// Rows 56..63 are the original cuff return. Turn the outer
 		// half over a small cord, leaving the skin edge and welt fixed.
 		float facing_roll=smoothstep(56.0,58.0,t*63.0)*(1.0-smoothstep(58.0,61.0,t*63.0));
@@ -148,6 +160,20 @@ void fragment(){
 	float crossgrain=UV.y*26.0+1.45*sin(UV.x*2.85+0.72*UV.y);
 	float bias=0.61*sin(crossgrain)+0.39*cos(crossgrain*1.84+0.65*UV.x);
 	float gather=pleat_height+0.12*mantle*bias;
+	// A filtered tangent-space fibre field, anchored to the cloth rather
+	// than world space. The high-frequency yarn dissolves at game scale.
+	vec2 loom=UV*vec2(146.0,93.0);
+	float coverage=1.0-smoothstep(0.35,1.12,length(fwidth(loom)));
+	float yarn_tip=(field(loom+vec2(0.0,0.42*sin(3.141593*loom.x)))-0.5)*coverage;
+	float nap_gain=1.0+0.44*yarn_tip+0.20*brushed;
+	float tailoring=clamp(shoulder+sleeve,0.0,1.0);
+	// Turn the interpolated rest normal towards the actual displaced
+	// surface. Clip the correction on nearly edge-on triangles.
+	vec3 face_n=cross(dFdx(VERTEX),dFdy(VERTEX));
+	face_n*=inversesqrt(max(1.0e-22,dot(face_n,face_n)));
+	face_n*=sign(dot(face_n,NORMAL));
+	float follow=smoothstep(0.32,0.82,dot(face_n,NORMAL));
+	NORMAL=normalize(mix(NORMAL,face_n,0.24*follow*sleeve*(1.0-border)));
 	float fold_light=clamp(0.97+0.28*gather,0.64,1.26);
 	float shadow=max(0.0,-gather);
 	// Perturb normals in screen space from the projected tension field.
@@ -157,10 +183,10 @@ void fragment(){
 	float crown=hood*(1.0-border);
 	float jacquard=OUTPUT_IS_SRGB ? smoothstep(0.039,0.163,weave.g) : smoothstep(0.003,0.023,weave.g);
 	float visible=1.0-smoothstep(0.012,0.048,length(fwidth(UV)));
-	float relief=0.085*crown*visible*jacquard+gather+0.076*thread+0.047*nap+0.12*brushed;
+	float relief=(0.085*crown+0.12*tailoring)*visible*jacquard+gather+0.11*yarn_tip*tailoring+0.076*thread+0.047*nap+0.12*brushed;
 	vec2 fall=clamp(vec2(-dFdx(relief),dFdy(relief)),vec2(-0.25),vec2(0.25));
 	NORMAL=normalize(NORMAL+vec3(fall,0.0)*attenuation*(1.0-border)*1.30);
-	float tuft=0.80+(0.56*(nap-0.5)+0.22*thread)*(1.0-0.66*mantle);
+	float tuft=0.80+(0.56*(nap-0.5)+0.22*thread)*(1.0-0.66*mantle-0.46*sleeve);
 	vec2 fold_uv=vec2(0.5+0.46*cos(6.283185*p.x),0.5+0.48*cos(9.42*p.y));
 	vec3 braid=texture(damask,fold_uv).rgb;
 	vec3 cloth=(dye.rgb*0.76+weave*0.51+braid*0.08*sleeve)*tuft;
@@ -356,25 +382,25 @@ void fragment(){
 	if(shoulder>0.5 && border<0.5){
 		float crosswise=UV.y;
 		float fy=clamp(fwidth(crosswise),0.002,0.24);
-		float ribbon=1.0-smoothstep(0.107,0.121+0.42*fy,abs(crosswise-0.161));
-		float along_warp=UV.x*1.82;
-		float across=(crosswise-0.161)/0.102;
+		float ribbon=1.0-smoothstep(0.074,0.089+0.42*fy,abs(crosswise-0.161));
+		float along_warp=UV.x*2.46;
+		float across=(crosswise-0.161)/0.079;
 		float step_width=max(0.01,fwidth(along_warp));
 		float diamonds=abs(fract(along_warp)-0.5)*2.0;
-		float motif=diamonds+0.81*abs(across);
+		float motif=diamonds+0.84*abs(across)+0.16*sin(6.283185*diamonds)*abs(across);
 		float aa=clamp(step_width+fy*3.4,0.05,0.46);
 		float line=1.0-smoothstep(0.042,0.074+aa,abs(motif-0.73));
 		float eye=1.0-smoothstep(0.12,0.19+aa*0.5,motif);
 		float barbs=1.0-smoothstep(0.05,0.088+aa,abs(motif-1.26));
-		float fillet=1.0-smoothstep(0.007,0.015+0.54*fy,abs(abs(crosswise-0.161)-0.103));
+		float fillet=1.0-smoothstep(0.007,0.015+0.54*fy,abs(abs(crosswise-0.161)-0.080));
 		fillet*=min(1.0,0.026/fy);
 		float resolved=1.0-smoothstep(0.12,0.43,step_width+fy*1.32);
-		float knot=mix(0.135,0.77*line+0.32*barbs+0.92*eye,resolved);
+		float knot=mix(0.135,0.69*line+0.23*barbs+0.72*eye,resolved);
 		float metal_yarn=clamp(fillet+0.80*knot*ribbon,0.0,1.0);
 		float bounce=(0.20+0.44*lamp+0.21*window_wrap+0.41*shine+0.34*sky_shine);
 		float relief_light=clamp(hollow*(0.60+0.51*tuft)*(0.75+0.37*damask_lift),0.24,1.1);
 		vec3 madder=vec3(0.255,0.038,0.048)*(0.58+0.60*damask_lift);
-		vec3 bullion=vec3(0.68,0.456,0.218)*(0.85+0.29*nap-0.22*rubbed);
+		vec3 bullion=vec3(0.77,0.512,0.241)*(0.85+0.29*nap-0.22*rubbed);
 		ALBEDO=mix(ALBEDO*vec3(0.88,0.83,0.95),madder*0.46,0.78*ribbon);
 		ALBEDO+=0.29*bullion*metal_yarn;
 		EMISSION*=vec3(0.84,0.77,0.91)*(1.0-0.57*ribbon);
@@ -427,12 +453,12 @@ void fragment(){
 			float t=p.y;
 			float seam=p.x-0.25+handed*(0.033+0.022*sin(6.1*t))+0.009*sin(12.0*t+handed);
 			float across=abs(seam);
-			float width=0.050+0.025*smoothstep(0.10,0.41,t)-0.017*smoothstep(0.49,0.68,t);
+			float width=0.034+0.017*smoothstep(0.10,0.41,t)-0.012*smoothstep(0.49,0.68,t);
 			float fw=clamp(fwidth(seam),0.0003,0.08);
 			float run=smoothstep(0.038,0.09,t)*(1.0-smoothstep(0.67,0.683,t));
 			float inset=run*(1.0-smoothstep(width-fw,width+fw,across));
 			float edge=abs(across-width);
-			float corded=run*(1.0-smoothstep(0.002,0.004+0.55*fw,edge))*min(1.0,0.009/fw);
+			float corded=run*(1.0-smoothstep(0.001,0.003+0.55*fw,edge))*min(1.0,0.009/fw);
 			float valley=run*(1.0-smoothstep(0.004,0.014+fw,edge))*min(1.0,0.024/fw);
 			// Keep the weave attached to the cut as the wrist twists.
 			float figured=t*7.0+0.1;
@@ -440,7 +466,7 @@ void fragment(){
 			float bloom=smoothstep(0.027,0.155,woven.g);
 			float silk_nap=(0.48+0.52*tuft)*(0.66+0.34*high_pile);
 			float shade=clamp(0.81+0.24*gather-0.47*shadow,0.29,1.07)*hollow;
-			float roll=0.95+0.28*brushed+0.26*thread;
+			float roll=0.96+0.14*brushed+0.16*thread;
 			float join=1.0-smoothstep(0.0,0.028,abs(t-0.685));
 			float stitch=abs(fract(figured*13.0)-0.5);
 			float beads=mix(0.65,1.0-smoothstep(0.21,0.37,stitch),1.0-smoothstep(0.18,0.45,fwidth(t)*91.0));
@@ -449,7 +475,7 @@ void fragment(){
 			float leaf=1.0-smoothstep(0.023,0.072+aa,abs(petal_dist-0.56));
 			float bud=1.0-smoothstep(0.07,0.146+aa,petal_dist);
 			float sprig=mix(0.10,leaf*0.63+bud,1.0-smoothstep(0.18,0.50,aa))*inset;
-			float bullion=corded*(0.58+0.42*beads)+0.47*sprig;
+			float bullion=corded*(0.39+0.49*beads)+0.47*sprig;
 			vec3 claret=vec3(0.202,0.041,0.054)*(0.48+0.52*damask_lift);
 			vec3 warp=vec3(0.049,0.042,0.062)*bloom*(0.42+0.58*detail);
 			float depth=shade*roll*(1.0-0.37*join);
@@ -466,6 +492,21 @@ void fragment(){
 			}
 			EMISSION+=nap_key*max(0.0,roll_light)*rake*silk_nap*(1.0-0.71*inset);
 			ROUGHNESS-=0.075*max(0.0,roll_light);
+			// Raking light follows the long fold instead of lighting
+			// all of the brocade with the same flat emission.
+			float tension=smoothstep(-0.57,0.77,gather);
+			float hollowing=(0.68+0.36*tension)*(1.0+0.24*gathering);
+			EMISSION*=mix(vec3(1.0),vec3(0.83,0.93,1.02)*hollowing*nap_gain,run);
+			vec3 nap_sky=mix(vec3(0.136,0.087,0.058),vec3(0.076,0.124,0.201),window_wrap);
+			if(sunrise.x>0.0){nap_sky=mix(vec3(0.078,0.092,0.124),vec3(0.175,0.120,0.072),sun_roll);}
+			float glow=(0.25+0.75*tension)*(0.22+0.53*plush+0.35*damask_lift+0.28*crest);
+			EMISSION+=nap_sky*glow*nap_gain*run*(1.0-0.75*inset)*hollow;
+			// The inner turn absorbs the sky. Only the upper lip
+			// facing the key returns a soft highlight.
+			float ridge_lit=max(0.0,gathering);
+			vec3 pile_light=mix(vec3(0.142,0.096,0.062),nap_sky,0.65*window_wrap);
+			EMISSION+=ridge_lit*pile_light*(0.50+0.36*lamp+0.28*plush)*nap_gain*hollow;
+			EMISSION*=1.0-0.29*max(0.0,-gathering);
 			ALBEDO+=antique*bullion*0.31;
 			float height_bias=corded-0.54*valley+0.30*sprig+0.19*bloom;
 			vec2 ridge_slope=vec2(-dFdx(height_bias),dFdy(height_bias));
@@ -489,10 +530,10 @@ void fragment(){
 			float dash_coverage=mix(0.54,1.0-smoothstep(0.18,0.35,abs(fract(stitch_phase)-0.5)),resolve);
 			float needle=abs(row-1.10-0.035*sin(p.x*75.39822));
 			float seam_yarn=(1.0-smoothstep(0.035,0.105+0.50*pixel_row,needle))*min(1.0,0.22/pixel_row);
-			vec3 wine_silk=vec3(0.222,0.041,0.049)*(0.87+0.21*tuft+0.09*brushed);
-			vec3 fold_glint=mix(vec3(0.139,0.059,0.028),vec3(0.081,0.057,0.086),window_wrap);
+			vec3 wine_silk=vec3(0.139,0.038,0.046)*(0.87+0.21*tuft+0.09*brushed);
+			vec3 fold_glint=mix(vec3(0.104,0.055,0.037),vec3(0.081,0.057,0.086),window_wrap);
 			vec3 facing_color=wine_silk+round_lip*fold_glint*(0.50+0.60*plush+0.28*brush_dir);
-			facing_color+=vec3(0.34,0.18,0.065)*seam_yarn*dash_coverage;
+			facing_color+=vec3(0.23,0.135,0.069)*seam_yarn*dash_coverage;
 			ALBEDO=mix(ALBEDO,0.71*facing_color*inner_shade*shade_welt,facing_mask);
 			EMISSION=mix(EMISSION,facing_color*satin_light,facing_mask);
 			ROUGHNESS=mix(ROUGHNESS,0.74-0.17*round_lip,facing_mask);
@@ -508,17 +549,30 @@ void fragment(){
 			EMISSION*=aged;
 			EMISSION+=hollow*(satin_base*0.59*rake+antique*gold_mask*(0.31*rake+0.52*polish)*lift);
 			ROUGHNESS=mix(0.78,0.43,gold_mask);
+			// Couched bullion on a garnet ground. Soften the black gaps
+			// between old stitches, leaving worn crests to catch the key.
+			float fibre_light=nap_gain*(0.69+0.22*tuft+0.19*twist*fine);
+			float wire_light=(0.11+0.30*rake+0.66*polish)*fibre_light;
+			vec3 thread_color=vec3(0.72,0.502,0.263)*gold_mask;
+			vec3 pad=vec3(0.090,0.024,0.036)*curve*(0.69+0.52*damask_lift);
+			EMISSION=EMISSION*vec3(0.65,0.76,0.84)+(thread_color*wire_light+pad)*hollow;
+			ALBEDO=ALBEDO*vec3(0.65,0.74,0.82)+thread_color*0.27;
 			METALLIC=0.36*gold_mask;
 		}
 	}
 	if(shoulder>0.5 && border<0.5){
 		// Match the collar silk to the new inset and catch light along
 		// the old joint between the embroidery and the outer wool.
-		float cut=abs(UV.y-0.299);
+		float cut=abs(UV.y-0.27);
 		float fw=clamp(fwidth(UV.y),0.002,0.25);
 		float reed=(1.0-smoothstep(0.003,0.009+fw*0.5,cut))*min(1.0,0.015/fw);
 		EMISSION+=vec3(0.48,0.256,0.119)*reed*(0.36+0.59*lamp+0.29*window_wrap)*tuft;
-		ALBEDO*=vec3(0.91,0.83,0.98);
+		ALBEDO*=vec3(0.82,0.87,1.03);
+		float cap_light=0.44+0.49*plush+0.32*damask_lift;
+		vec3 nap_tone=mix(vec3(0.126,0.069,0.046),vec3(0.069,0.112,0.186),window_wrap);
+		if(sunrise.x>0.0){nap_tone=mix(vec3(0.075,0.099,0.137),vec3(0.182,0.111,0.051),sun_roll);}
+		EMISSION*=vec3(0.74,0.85,1.03)*nap_gain;
+		EMISSION+=nap_tone*hollow*cap_light*smoothstep(0.20,0.36,UV.y)*nap_gain;
 	}
 	if(canopy_light.a>0.0){
 		float boundary=pos.x+0.32*pos.y+0.14*sin(5.1*pos.z+valance)+0.135*valance;
