@@ -25,6 +25,8 @@ var selected := -1
 var age := 5.0
 var waiting := false
 var _thread: Node
+var _touch: Button
+var _first_deal := false
 var _last_pose := Vector3(-1,-1,-1)
 var _deal: Array[Button] = []
 
@@ -42,6 +44,24 @@ func install(host: Control, deck: Node, offers: Array[Button]) -> void:
 		OFFER.set_seated(button,true)
 	var history: Array = deck.route.history if road else RunState.resolved_card_ids
 	count = mini(history.size(),12)
+	_first_deal = count == 0 and not host.has_meta("circle_seen")
+	host.set_meta("circle_seen",true)
+	if _first_deal:
+		age = 0.0
+	# The real button owns all gating, navigation and keyboard bindings.
+	var action := host.get_node("FateSpreadButton") as Button
+	_touch = Button.new()
+	_touch.name = "ReadFate"
+	_touch.position = Vector2(451,346)
+	_touch.size = Vector2(378,80)
+	_touch.self_modulate.a = 0
+	_touch.focus_mode = Control.FOCUS_NONE
+	_touch.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_touch.tooltip_text = "Приблизить расклад   ·   R"
+	_touch.pressed.connect(func():
+		if action.is_visible_in_tree() and not action.disabled:
+			action.pressed.emit())
+	host.add_child(_touch)
 	var art := []
 	for i in 12:
 		var face: Texture2D
@@ -100,6 +120,9 @@ func _watch_return() -> void:
 		waiting = not road and RunState.get_fate_milestone_due() == count
 
 func _exit_tree() -> void:
+	if is_instance_valid(_touch):
+		_touch.hide()
+		_touch.queue_free()
 	for button in _deal:
 		if is_instance_valid(button):
 			OFFER.set_seated(button,false)
@@ -115,6 +138,7 @@ func reader() -> Control:
 func _process(delta: float) -> void:
 	if not is_instance_valid(table):
 		return
+	_touch.visible = table.get_node("FateSpreadButton").is_visible_in_tree() and not reading
 	if not is_instance_valid(_thread):
 		_watch_return()
 	zoom = move_toward(zoom,1.0 if reading else 0.0,delta/(0.84 if reading else 0.60))
@@ -143,7 +167,7 @@ func _pose(t: float) -> void:
 	var elapsed := age-FLIGHT
 	var snap := count > 0 and count%4 == 0 and elapsed < 0.70
 	var sealed := count < 12 or elapsed < 0.19
-	var pulse := 1.0-smoothstep(0.0,0.56,absf(elapsed))
+	var pulse := 1.0-smoothstep(0.0,0.56,absf(elapsed)) if snap else 0.0
 	for i in 13:
 		var a := TAU*i/12.0
 		var side := (0.25 if i in [3,9] else 0.0)*t
@@ -155,7 +179,13 @@ func _pose(t: float) -> void:
 		var roll := -sin(a*2)*0.10
 		var p := target
 		var flip := 0.0
-		if i == count-1 and age < FLIGHT:
+		if _first_deal and i < 12 and age < 1.2:
+			var u := clampf((age-i*0.052)/0.52,0.0,1.0)
+			p = Vector3(-2.415,1.58,2.28).lerp(target,smoothstep(0.0,1.0,u))
+			p.y += 0.22*sin(PI*u)
+			roll -= (1.0-u)*0.62
+			piece.visible = u > 0
+		elif i == count-1 and age < FLIGHT:
 			var u := clampf(age/FLIGHT,0.0,1.0)
 			p = (center+Vector3(-0.55,0.20,1.19)).lerp(target,smoothstep(0.0,1.0,u))
 			p.y += 0.64*sin(PI*u) - 0.20*u

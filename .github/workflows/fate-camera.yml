@@ -28,7 +28,7 @@ jobs:
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
           timeout 360 "$godot" --headless --path . --editor --import --quit >"$out/import.log" 2>&1
           sed -i '/^AchievementNotice=/a FateCameraQA="*res://scripts/qa/fate_camera_qa.gd"' project.godot
-          timeout 600 xvfb-run -a "$godot" --path . --quit-after 805 --fixed-fps 24 --resolution 1280x720 --audio-driver Dummy 2>&1 | tee "$out/play.log"
+          timeout 600 xvfb-run -a "$godot" --path . --quit-after 1050 --fixed-fps 24 --resolution 1280x720 --audio-driver Dummy 2>&1 | tee "$out/play.log"
           grep -q FATE_CAMERA_PASS "$out/play.log"
           if grep -Eq '^ERROR:|SCRIPT ERROR|Shader compilation failed' "$out/play.log"; then exit 1; fi
       - uses: actions/upload-artifact@v4

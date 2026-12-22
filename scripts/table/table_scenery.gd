@@ -46,7 +46,7 @@ func _apply() -> void:
 		table.remove_child(stage)
 		stage.queue_free()
 	if not menu_view:
-		if enabled and player_view and not stage.has_node("FateCircle"):
+		if enabled and DisplayServer.get_name() != "headless" and not stage.has_node("FateCircle"):
 			_install_fate(stage,null,table.offer_buttons)
 		TABLE_HUD.set_table_hall(table, enabled)
 		_place_counter("DeckCount", "Колода", 286)

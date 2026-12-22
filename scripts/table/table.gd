@@ -1234,21 +1234,22 @@ func _play_pending_wizard_meddling() -> void:
 	_restore_card_pose_immediate(button)
 	button.pivot_offset = button.size * 0.5
 
-	var rest_position: Vector2 = card_rest_positions.get(button.name, button.position)
+	var rest_position := button.position
+	var rest_scale := button.scale
 	var rest_rotation := float(card_rest_rotations.get(button.name, button.rotation))
 	var tell_rotation := rest_rotation + (-0.035 if offer_index == 0 else 0.035)
 	var tell_tween := button.create_tween()
 	tell_tween.set_parallel(true)
 	tell_tween.tween_property(button, "position", rest_position + Vector2(0.0, -5.0), 0.10).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tell_tween.tween_property(button, "rotation", tell_rotation, 0.10)
-	tell_tween.tween_property(button, "scale", Vector2(1.015, 1.015), 0.10)
+	tell_tween.tween_property(button, "scale", rest_scale*1.015, 0.10)
 	await tell_tween.finished
 
 	var settle_tween := button.create_tween()
 	settle_tween.set_parallel(true)
 	settle_tween.tween_property(button, "position", rest_position, 0.10)
 	settle_tween.tween_property(button, "rotation", rest_rotation, 0.10)
-	settle_tween.tween_property(button, "scale", Vector2.ONE, 0.10)
+	settle_tween.tween_property(button, "scale", rest_scale, 0.10)
 	await settle_tween.finished
 	await get_tree().create_timer(0.08).timeout
 
@@ -1258,13 +1259,13 @@ func _play_pending_wizard_meddling() -> void:
 
 	var close_tween := button.create_tween()
 	close_tween.set_parallel(true)
-	close_tween.tween_property(button, "scale", Vector2(0.06, 1.0), 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	close_tween.tween_property(button, "scale", rest_scale*Vector2(0.06, 1.0), 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	close_tween.tween_property(button, "modulate", Color(0.52, 0.16, 0.14, 1.0), 0.16)
 	await close_tween.finished
 
 	var result := RunState.apply_pending_wizard_meddling()
 	if result.is_empty():
-		button.scale = Vector2.ONE
+		button.scale = rest_scale
 		button.modulate = Color.WHITE
 		selection_locked = false
 		_enable_offer_buttons()
@@ -1274,7 +1275,7 @@ func _play_pending_wizard_meddling() -> void:
 	var old_card := RunState.get_card(String(result.get("old_card_id", "")))
 	var new_card := RunState.get_card(String(result.get("new_card_id", "")))
 	if new_card == null:
-		button.scale = Vector2.ONE
+		button.scale = rest_scale
 		button.modulate = Color.WHITE
 		selection_locked = false
 		_enable_offer_buttons()
@@ -1286,11 +1287,11 @@ func _play_pending_wizard_meddling() -> void:
 	hint_label.text = "ПОДМЕНЕНО"
 	CARD_DS3_SKIN.update_printed_footer(button)
 
-	button.scale = Vector2(0.06, 1.0)
+	button.scale = rest_scale*Vector2(0.06, 1.0)
 	button.modulate = Color(1.0, 0.50, 0.34, 1.0)
 	var open_tween := button.create_tween()
 	open_tween.set_parallel(true)
-	open_tween.tween_property(button, "scale", Vector2.ONE, 0.20).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	open_tween.tween_property(button, "scale", rest_scale, 0.20).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	open_tween.tween_property(button, "modulate", Color.WHITE, 0.20)
 	await open_tween.finished
 
