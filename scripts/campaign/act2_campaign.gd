@@ -31,6 +31,9 @@ func _entry_allowed() -> bool:
 
 func _configure_deck(candidate: Control) -> void:
 	candidate.campaign_live=true
+	# Both fresh landing and Continue instantiate the same holder before setup.
+	candidate.route.road_favors_enabled = true
+	candidate.route.market_build_choices_enabled = true
 
 func campaign_checkpoint_available() -> bool:
 	return is_instance_valid(deck) and deck.campaign_checkpoint_available()

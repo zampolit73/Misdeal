@@ -481,7 +481,7 @@ func _offer_card(data: Dictionary, position: Vector2, slot: int) -> Button:
 	if data.id == RUN.BOSS_ID:
 		kind = "БОСС"
 	var copies := {
-		"Title": data.title, "Type": kind, "Description": OFFER_COPY.short_description(PRINTED_PREVIEWS.for_card(data, route.facts), 56),
+		"Title": data.title, "Type": kind, "Description": OFFER_COPY.short_description(_road_face(data), 56),
 		"Hint": "ПРИНЯТЬ ВЫЗОВ" if data.id == RUN.BOSS_ID else "ВЫБРАТЬ", "Mark": ""
 	}
 	for key: String in copies:
@@ -528,9 +528,23 @@ func _offer_input(event: InputEvent, button: Button, data: Dictionary, kind: Str
 	if not button.disabled and (secondary_click or keyboard) and _inspect_card(button, data, kind):
 		button.accept_event()
 
+func _road_face(data: Dictionary) -> String:
+	if route.alerted_patrol(data.id):
+		return "Тревога с вышки. Арбалетчики бьют сильнее."
+	if route.road_favors_enabled:
+		if data.id == RUN.BOSS_ID and route.facts.has("horn_stopped") and not route.facts.has("deserters_left"):
+			return "Сигнал сорван. Стрелок Гарта ослаблен."
+		if data.id == "act2_signal_horn" and route.facts.has("quiet_road"):
+			return "Вышка молчит. До сигнала 10 секунд вместо 8."
+	return PRINTED_PREVIEWS.for_card(data, route.facts)
+
 func _card_description(data: Dictionary) -> String:
-	if data.id == RUN.BOSS_ID:
-		return data.description + " " + PRINTED_PREVIEWS.for_card(data, route.facts)
+	if data.id == RUN.BOSS_ID or route.alerted_patrol(data.id):
+		return data.description + " " + _road_face(data)
+	if route.road_favors_enabled and data.id == "act2_watchtower_whistle":
+		return data.description + " Если свисток прозвучит, базовый урон стрелков у пропуска и во дворе вырастет на 2."
+	if route.road_favors_enabled and data.id == "act2_signal_horn" and not route.facts.has("deserters_left"):
+		return data.description + " Без сигнала у стрелка Гарта снизятся базовые здоровье (−14) и урон (−2)."
 	return data.description
 
 func _inspect_card(button: Button, data: Dictionary, kind: String) -> bool:
@@ -698,6 +712,9 @@ func _show_card() -> void:
 	var copy := _card_description(data)
 	if data.id == "act2_signal_horn":
 		copy = "До сигнала %d сек. " % int(data.fight.time) + copy
+		if route.road_favors_enabled:
+			copy = ("Вышка молчит. " if route.facts.has("quiet_road") else "") + "До сигнала %d с. Перехват оставит стрелка без щита." % int(data.fight.time)
+			if not route.facts.has("deserters_left"): copy += " Стрелок Гарта будет слабее."
 	if data.id == RED_RULES.LEDGER:
 		var lead: String = RUN.GART_BREAD.story_context(state).grain_source_lead
 		if lead == "three_yards_miller_witness":
@@ -708,7 +725,7 @@ func _show_card() -> void:
 	status_label.name = "ActivePartyStatus"
 	if data.has("fight"):
 		if data.id == RUN.BOSS_ID:
-			_label(panel, "Широкий удар топора задевает бойцов рядом с целью. При 50% здоровья Гарт впадает в ярость.", Rect2(542, 151, 470, 100), 18)
+			_label(panel, _gart_warning(), Rect2(542, 151, 470, 100), 18)
 		formation = null
 		var granary_preview := _granary_formation_preview()
 		if data.fight.get("alternate", false) or granary_preview:
@@ -1313,3 +1330,10 @@ func _button(parent: Control, copy: String, bounds: Rect2, action: Callable, pri
 	RESULT_STYLE._style_action(button, bounds, primary, 19, true)
 	button.pressed.connect(action)
 	return button
+
+
+func _gart_warning() -> String:
+	if state.party_roles == ["mage"]:
+		var escort := "Сначала выберите стрелка целью." if not route.facts.has("deserters_left") else "Во второй волне Гарт один."
+		return "Магу нужен запас дистанции. " + escort + " При 50% здоровья Гарт впадает в ярость."
+	return "Широкий удар топора задевает бойцов рядом с целью. При 50% здоровья Гарт впадает в ярость."

@@ -380,6 +380,9 @@ func _refresh_table(show_memory: bool = true) -> void:
 		default_wizard_line = "Я помню твой долг. Следующий бой тоже будет помнить."
 	elif RunState.cards_resolved == 0:
 		default_wizard_line = _held_line(RunState.get_card(RunState.held_card_id)) if RunState.has_held_card() else FIRST_DEAL_LINE
+		if not RunState.has_held_card():
+			var greeting := RunState.remembered_opening()
+			if not greeting.is_empty(): default_wizard_line = greeting
 	elif RunState.cards_resolved == 1 and not RunState.wizard_debt_active and not RunState.has_held_card():
 		default_wizard_line = SECOND_DEAL_LINE
 	elif RunState.cards_resolved < 4:
@@ -423,6 +426,7 @@ func _refresh_table(show_memory: bool = true) -> void:
 	if not fate_spread_button.has_node("JourneyThread"):
 		THREAD.new().present(self, RunState, 1, RunState.resolved_card_ids)
 	_animate_deal_if_needed(offers)
+	RunState.ux_sample("table")
 
 	if RunState.has_pending_wizard_meddling():
 		selection_locked = true
@@ -1146,7 +1150,7 @@ func _show_wizard_wager() -> void:
 		var returned := RunState.get_card(RunState.wizard_memory_pending_detail)
 		if returned != null:
 			returned_title = returned.title
-	TABLE_DS3_PASS.WAGER_VISUAL.set_quote(wager_panel, returned_title)
+	TABLE_DS3_PASS.WAGER_VISUAL.set_quote(wager_panel, returned_title, RunState.remembered_wager())
 	wager_root.visible = true
 	fate_spread_button.hide()
 	# The visible offer captures keyboard focus; no underlying card can be selected.
@@ -1320,6 +1324,7 @@ func _choose_card(card: RunCardData) -> void:
 	var prior := THREAD.snapshot(RunState, 1, RunState.cards_resolved + 1, card.card_id)
 	if not RunState.choose_card(card.card_id):
 		return
+	RunState.ux_sample("card",card.card_id)
 
 	_clear_ledger_relic_mark()
 	selection_locked = true

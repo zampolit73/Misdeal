@@ -60,6 +60,12 @@ static func present(battle: Control, review: Button, facts: Dictionary) -> void:
 		var health := _line(page, "%d  →  %d / %d" % [before,ceili(hp),ceili(cap)], y, 19, RESULT.NEGATIVE if role in wounded else RESULT.BONE)
 		health.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		y += 43
+	var answer := party_line(RunState.party_roles, wounded, RunState.has_jack_companion(), facts.slot, battle.first_fall)
+	if not answer.is_empty():
+		var companion := _line(page, answer, 366, 17, RESULT.GOLD)
+		companion.name = "PartyReply"
+		companion.modulate.a = 0.0
+		companion.create_tween().tween_property(companion,"modulate:a",1.0,0.35)
 	var action := "К СТОЛУ"
 	var reward := "+%d золота" % facts.earned
 	var info := "В кошельке  ·  %d" % RunState.gold
@@ -140,3 +146,22 @@ static func _line(parent: Control, value: String, y: int, point: int, tone: Colo
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(label)
 	return label
+
+
+static func party_line(party: Array, wounded: Array, jack: bool, slot: int, fallen: String) -> String:
+	if jack and "ranger" in party and ("ranger" in wounded or fallen == "ranger"):
+		return "Следопыт: «Тише, Джек. Дай мне встать»."
+	if not wounded.is_empty():
+		if "knight" in party and "knight" not in wounded:
+			return "Рыцарь: «Держись за мой ремень. Я сбавлю шаг»."
+		if "ranger" in party and "ranger" not in wounded:
+			return "Следопыт: «Привал за поворотом. Я пойду первым»."
+		if "mage" in party and "mage" not in wounded:
+			return "Маг: «Ещё шаг. Дальше я тебя подхвачу»."
+		if party.size() > 1: return "Раненые идут молча, плечом к плечу."
+	if jack and "ranger" in party and slot % 2 == 0:
+		return "Следопыт: «Хороший пёс. Теперь можно и порычать»."
+	if party.size() < 2 or slot % 3 != 1: return ""
+	if "mage" in party and "knight" in party:
+		return "Маг: «Ты опять заслонил мне цель».  Рыцарь: «И тебя»."
+	return "Следопыт: «Я считаю стрелы. Ты считай шаги»."

@@ -88,3 +88,31 @@ func test_progress_is_read_only_at_every_position_and_does_not_add_a_control() -
 	assert_false(after_load.returning)
 	assert_false(state.has_meta(&"ux21_selected"))
 
+
+func test_maneuver_uses_real_per_role_orders_and_never_commands_jack() -> void:
+	var arena := Node2D.new()
+	add_child_autofree(arena)
+	var actors: Array = []
+	var plans := {}
+	for role in ["knight","mage","ranger","jack"]:
+		var actor := _spawn(arena,0,Vector2(100,240+actors.size()*45))
+		actor.visual_role = role
+		actors.append(actor)
+		if role != "jack": plans[role] = PLAN.new()
+	actors.append(_spawn(arena,1,Vector2(520,260)))
+	var projection := INTENT.new()
+	arena.add_child(projection)
+	projection.inspect(actors,"staged")
+	assert_eq(projection.routes.size(),3)
+	PRESET.apply(plans,"staged")
+	for item in projection.routes:
+		assert_eq(item.opening,plans[item.role].orders[0].tactic)
+		assert_eq(plans[item.role].orders.size(),2 if item.role=="mage" else 3)
+	assert_null(actors[3].plan_executor)
+
+func test_party_lines_follow_the_actual_party() -> void:
+	var journey := preload("res://scripts/battle/victory_journey.gd")
+	assert_true(journey.party_line(["mage"],[],false,1,"").is_empty())
+	assert_true(journey.party_line(["ranger"],["ranger"],true,2,"").contains("Джек"))
+	assert_true(journey.party_line(["mage","knight"],["mage"],false,2,"mage").contains("Рыцарь"))
+	assert_false(journey.party_line(["ranger"],[],false,2,"").contains("Джек"))

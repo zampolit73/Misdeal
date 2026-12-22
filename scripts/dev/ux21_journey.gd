@@ -42,13 +42,29 @@ func _run() -> void:
 	load("res://scripts/core/run_save_service.gd").instance().path = "user://current_run.json"
 	var state: Node = root.get_node("RunState")
 	state.reset_run()
+	var archive: Variant = load("res://scripts/core/wizard_archive.gd").instance()
+	archive.open_profile("user://ux22_archive.json")
+	if not verify(state.remembered_opening().is_empty(), "fresh profile"): return
+	state.choose_protagonist("ranger")
+	state.active_card_id = "bone_patrol"
+	state.run_failed = true
+	state.wizard_wagers_declined = 2
+	state.set_event_outcome("jack","recruited")
+	var previous: Dictionary = load("res://scripts/core/run_save_service.gd").instance().snapshot(state).state
+	archive.observe_checkpoint(previous,"previous","2026-12-21T19:01:00")
+	archive.open_profile("user://ux22_archive.json")
+	state.reset_run()
+	if not verify(state.remembered_opening().contains(state.get_card("bone_patrol").title) and state.remembered_wager().contains("дважды"), "archive after reload"): return
 	state.choose_protagonist("knight")
 	for role in ["ranger","mage"]: state.recruit_companion(role, "Campaign Planning QA")
+	state.wizard_memory_pending_event = ""
+	state.wizard_memory_pending_detail = ""
 	state.current_offer_ids.assign(["bone_patrol","lost_purse"])
 	var table := (load("res://scenes/table/table.tscn") as PackedScene).instantiate()
 	root.add_child(table)
 	current_scene = table
 	await _frames(76)
+	if not verify(table.default_wizard_line == state.remembered_opening(), "actual dealer recalls the lost card"): return
 	await _shot("00_table")
 	if not verify(table.offer_a_button.get_meta("card_id") == "bone_patrol", "first offer"): return
 	if not await _point(table.offer_a_button): return
@@ -81,6 +97,13 @@ func _run() -> void:
 			if not verify(orders.size()==1 and orders[0].tactic==id and orders[0].priority==("support" if id=="hunt" else "nearest"), "quick plan " + id): return
 	if not await _point(ui.restore_button): return
 	if not verify(driver.plans.mage.orders == custom and not battle.combat_started, "reversible preset"): return
+	if not await _point(ui.quick_buttons.staged, false): return
+	if not verify(ui.intent.routes.size()==3 and ui.intent.routes[0].opening=="defense", "role-specific preview"): return
+	await _shot("aim_staged")
+	if not await _point(ui.quick_buttons.staged): return
+	if not verify(ui._common_plan()=="staged" and driver.plans.mage.orders.size()==2 and driver.plans.knight.orders.size()==3, "staged from field"): return
+	if not await _point(ui.restore_button): return
+	if not verify(driver.plans.mage.orders == custom, "undo staged"): return
 	ui.quick_buttons.assault.pressed.emit()
 	if ui.field.visible: ui.open_plan_button.pressed.emit()
 	await _frames(3)
@@ -98,6 +121,7 @@ func _run() -> void:
 	if not verify(battle.battle_finished and state.last_battle_won and battle.combat_elapsed > 0, "natural win"): return
 	print("UX_BATTLE ", battle.combat_elapsed)
 	await _frames(38)
+	if not verify(battle.has_node("ResultOverlay/VictoryJourney/PartyReply"),"party reaction inside existing result"): return
 	await _shot("04_result")
 	battle._finish_battle(true)
 	if not verify(battle.has_node("ResultOverlay/VictoryJourney"), "walk and results together"): return

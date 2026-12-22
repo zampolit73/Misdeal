@@ -670,6 +670,13 @@ func _jack_detail_texture(detail: String) -> Texture2D:
 	return ImageTexture.create_from_image(image) if image.load_webp_from_buffer(bytes) == OK else null
 
 func _configure_jack() -> void:
+	var rescues := 0
+	for deal in RunState.previous_deals():
+		if deal.echo.get("jack") == true: rescues += 1
+	if rescues >= 2:
+		wizard_line.text = "— Опять Джек? Ты ведь ради него сюда возвращаешься."
+	elif rescues == 1:
+		wizard_line.text = "— Он тебя не помнит. А я помню, как ты перевязал ему лапу."
 	choice_a.text = "ВЗЯТЬ ДЖЕКА\n\nПёс поможет Следопыту в боях. Место героя не занято."
 	choice_b.text = "ПРОЙТИ МИМО\n\nБез изменений.\nДжек останется у развалин."
 	choice_c.text = "ВЗЯТЬ ЖЕТОН\n\nУрон следопыта +10% до конца забега.\nДжек не присоединится."
@@ -924,7 +931,9 @@ func _configure_lost_purse() -> void:
 	choice_c.pressed.connect(_resolve_lost_purse.bind("all_in"))
 
 func _configure_candle_seller() -> void:
-	var price := RunState.get_merchant_price(25)
+	if RunState.has_jack_companion():
+		wizard_line.text = "— Джек учуял мышей в воске. Свечник сбавил цену до %d монет." % RunState.candle_price()
+	var price := RunState.candle_price()
 	_set_role_upgrade_button(choice_a, "knight", "СИНЯЯ СВЕЧА — %d" % price)
 	_set_role_upgrade_button(choice_b, "ranger", "ЗЕЛЁНАЯ СВЕЧА — %d" % price)
 	_set_role_upgrade_button(choice_c, "mage", "ФИОЛЕТОВАЯ СВЕЧА — %d" % price)
@@ -1478,7 +1487,7 @@ func _resolve_lost_purse(choice: String) -> void:
 			_finish("Кошель ваш. Кусок руки тоже. +55 золота.")
 
 func _resolve_candle_seller(role: String) -> void:
-	var price := RunState.get_merchant_price(25)
+	var price := RunState.candle_price()
 	if resolved or RunState.gold < price:
 		return
 

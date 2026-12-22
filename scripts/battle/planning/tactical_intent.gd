@@ -22,7 +22,6 @@ func clear() -> void:
 func inspect(units: Array, tactic: String) -> void:
 	clear()
 	mode = tactic
-	var order := PRESETS.step(tactic, "support" if tactic == "hunt" else "nearest")
 	var targets := 0
 	var specialists := false
 	for hero: BattleUnit in units:
@@ -30,9 +29,12 @@ func inspect(units: Array, tactic: String) -> void:
 		var center := hero.get_global_transform_with_canvas() * Vector2.ZERO
 		silhouettes.append(Rect2(center - Vector2(43,87),Vector2(86,147)))
 		if hero.team != 0 or hero.visual_role == "jack": continue
+		var order := PRESETS.step(tactic, "support" if tactic == "hunt" else "nearest")
+		if tactic == "staged":
+			order = PRESETS.staged_orders(hero.visual_role)[0]
 		var enemy := POLICY.initial_target(hero, order, hero.global_position)
 		var start := hero.get_global_transform_with_canvas() * Vector2(0, 31)
-		var item := {"start":start, "role":hero.visual_role, "range":hero.attack_range + POLICY.HOLD_RADIUS}
+		var item := {"opening":order.tactic, "start":start, "role":hero.visual_role, "range":hero.attack_range + POLICY.HOLD_RADIUS}
 		if is_instance_valid(enemy):
 			item.end = enemy.get_global_transform_with_canvas() * Vector2(0, 31)
 			targets += 1
@@ -46,11 +48,11 @@ func inspect(units: Array, tactic: String) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	var tint := HUNT if mode == "hunt" else (GUARD if mode == "defense" else GOLD)
 	var marked := {}
 	for item in routes:
 		var a: Vector2 = item.start
-		if mode == "defense":
+		var tint := HUNT if item.opening == "hunt" else (GUARD if item.opening == "defense" else GOLD)
+		if item.opening == "defense":
 			# Movement limit and potential reach in actual battle coordinates.
 			_circle(a, POLICY.HOLD_RADIUS, tint, false)
 			_circle(a, item.range, tint, true)

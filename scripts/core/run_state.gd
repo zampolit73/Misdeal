@@ -317,7 +317,22 @@ var wizard_memory_counts: Dictionary = {}
 var wizard_memory_pending_event := ""
 var wizard_memory_pending_detail := ""
 
+var _ux_observe := false
+
+func ux_sample(action: String, detail: String = "") -> void:
+	if _ux_observe:
+		print("UX22_EVENT ", JSON.stringify({"ms":Time.get_ticks_msec(),"action":action,"detail":detail,"resolved":cards_resolved}))
+
 func _ready() -> void:
+	_ux_observe = OS.is_debug_build() and "--ux22-observe" in OS.get_cmdline_user_args()
+	if _ux_observe:
+		# Fail closed if a launcher requested isolation but the OS ignored it.
+		var root := OS.get_environment("MISDEAL_UX22_PROFILE").replace("\\","/")
+		if not root.is_empty() and not OS.get_user_data_dir().replace("\\","/").simplify_path().to_lower().begins_with(root.simplify_path().to_lower()+"/"):
+			push_error("UX22: isolated profile unavailable")
+			get_tree().quit(2)
+			return
+	ux_sample("start")
 	call_deferred("_install_run_menu")
 	if remaining_card_ids.is_empty() and resolved_card_ids.is_empty() and active_card_id.is_empty():
 		reset_run()
@@ -1984,6 +1999,19 @@ func get_wizard_deal_line() -> String:
 							return "Ты прошёл мимо «%s». Мои карты помнят и отказы." % rejected_card.title
 						11:
 							return "«%s» тоже могла стать твоей судьбой. Уже близко к концу." % rejected_card.title
+	if cards_resolved == 4 or cards_resolved == 8:
+		var avoided := 0
+		for entry in fate_choice_history:
+			var left := str(entry.get("rejected",""))
+			if left.is_empty(): continue
+			var other := get_card(left)
+			var chosen := get_card(str(entry.get("chosen","")))
+			if other != null and chosen != null and other.resolution_type == "combat" and chosen.resolution_type != "combat":
+				avoided += 1
+		if avoided >= 3:
+			return "Уже %d раза мимо драки. Меч хоть из ножен выходит?" % avoided if avoided < 5 else "Столько обходных троп… Ты сам их протоптал?"
+		if artifact_ids.size() >= 4:
+			return "У тебя уже целая сокровищница. А я всё жду одной ошибки."
 	if resolved_card_ids.size() >= 2:
 		var latest := get_card(resolved_card_ids[resolved_card_ids.size() - 1])
 		var before := get_card(resolved_card_ids[resolved_card_ids.size() - 2])
@@ -2193,3 +2221,40 @@ func _install_run_menu() -> void:
 		var menu := preload("res://scripts/core/run_menu.gd").new()
 		menu.name = "RunMenu"
 		get_tree().root.add_child(menu)
+
+
+func previous_deals() -> Array[Dictionary]:
+	var uid: String = preload("res://scripts/memory/memory_profile.gd").instance().run_uid
+	return ARCHIVE.instance().recent_deals(uid)
+
+func remembered_opening() -> String:
+	var recent := previous_deals()
+	if recent.is_empty(): return ""
+	var last := recent[0]
+	if last.road.get("finished") == true:
+		return "Гарт пал. А ты опять у меня в гостях." if last.road.get("won") == true else "Южная дорога оборвалась. Сдадим заново?"
+	if last.record.won:
+		return "Надзиратель всё ещё ищет свой ключ. Начнём?"
+	var lost := str(last.echo.get("loss",""))
+	if lost == BOSS_CARD_ID or int(last.record.card) == 13:
+		return "В прошлый раз ты дошёл до XIII. Я придержал тебе место."
+	if not lost.is_empty() and CARD_PATHS.has(lost):
+		var card := get_card(lost)
+		if card != null:
+			return "Помнишь «%s»? Там ты и остался." % card.title
+	return "В прошлый раз мы расстались на карте №%d." % int(last.record.card)
+
+func remembered_wager() -> String:
+	if wizard_wagers_accepted + wizard_wagers_declined > 0: return ""
+	var recent := previous_deals()
+	if recent.is_empty(): return ""
+	var echo: Dictionary = recent[0].echo
+	if echo.get("declined") == 2:
+		return "«В прошлый раз ты дважды сказал „нет“. А сегодня?»"
+	if echo.get("accepted") == 2:
+		return "«Два пари за прошлую партию. Я даже не убирал монеты.»"
+	return ""
+
+func candle_price() -> int:
+	# One visit, one existing payment. Apply the oath after the discount.
+	return get_merchant_price(20 if has_jack_companion() else 25)

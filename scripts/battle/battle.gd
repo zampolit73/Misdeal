@@ -132,6 +132,8 @@ var side_objective_id := ""
 var side_objective_failed := false
 var first_enemy_death_seen := false
 var combat_elapsed := 0.0
+var first_fall := ""
+var first_fall_time := 0.0
 var shepherd_whistle_controller: BoneShepherdWhistleController
 var last_rite_controller: LastRiteController
 var laboratory_hazards_controller: LaboratoryHazardController
@@ -1645,6 +1647,10 @@ func _on_unit_died(dead_unit: BattleUnit) -> void:
 	if battle_finished:
 		return
 
+	if dead_unit.team == 0 and dead_unit.visual_role != "jack" and first_fall.is_empty():
+		first_fall = dead_unit.visual_role
+		first_fall_time = combat_elapsed
+
 	if dead_unit.team == 1 and side_objective_id == "bell_first" and not first_enemy_death_seen:
 		first_enemy_death_seen = true
 		if dead_unit.visual_role == "grave_bellkeeper":
@@ -1875,12 +1881,29 @@ func _start_second_wave() -> void:
 	_show_wizard_line(encounter.wave_two_wizard_line, true)
 
 
+func _loss_readout(retry: bool) -> String:
+	# On Continue the roster is fresh. Never report it as survivors of a lost attempt.
+	if first_fall.is_empty():
+		return "Перед повтором можно сменить приказы и позиции." if retry else "«Я уже продал тебе одну смерть. Второй не будет.»"
+	var standing := 0
+	var healer := false
+	var shooter := false
+	for enemy in units:
+		if not is_instance_valid(enemy) or enemy.team != 1 or not enemy.alive: continue
+		standing += 1
+		healer = healer or enemy.is_support_role()
+		shooter = shooter or enemy.minimum_range > 0 or enemy.attack_range >= 100
+	var name_ru: String = {"knight":"Рыцарь", "ranger":"Следопыт", "mage":"Маг"}.get(first_fall,"Герой")
+	var fact := "%s пал на %.1f с" % [name_ru,first_fall_time]
+	if not retry: return fact + " · Врагов в строю: %d" % standing
+	if healer: return fact + " · Поддержка уцелела. Цель для «Охоты»."
+	if shooter: return fact + " · Дальний враг уцелел. Попробуйте «Охоту»."
+	if first_fall == "mage": return fact + " · Отведите Мага дальше от врага."
+	return fact + " · Врагов: %d. Попробуйте «Манёвр»." % standing
+
 func _show_last_deal_offer() -> void:
 	result_label.text = "ПОСЛЕДНЯЯ СДЕЛКА"
-	var standing := 0
-	for opponent in units:
-		if is_instance_valid(opponent) and opponent.team == 1 and opponent.alive: standing += 1
-	result_subtitle.text = "В строю врагов — %d. Сменишь приказы и попробуешь снова?" % standing if standing > 0 else "«Не спеши умирать. У меня ещё есть к тебе предложение.»"
+	result_subtitle.text = _loss_readout(true)
 	last_deal_price_label.text = RunState.get_last_deal_price_text()
 	last_deal_price_label.visible = true
 	last_deal_accept_button.visible = true
@@ -1895,7 +1918,7 @@ func _show_last_deal_offer() -> void:
 
 func _show_final_defeat() -> void:
 	result_label.text = "ПОРАЖЕНИЕ"
-	result_subtitle.text = "«Я уже продал тебе одну смерть. Второй не будет.»"
+	result_subtitle.text = _loss_readout(false)
 	last_deal_price_label.text = "ПОСЛЕДНЯЯ СДЕЛКА УЖЕ ИСПОЛЬЗОВАНА"
 	last_deal_price_label.visible = true
 	last_deal_accept_button.visible = false
@@ -2017,6 +2040,7 @@ func _finish_battle(player_won: bool) -> void:
 	if court_verdict_controller != null:
 		court_verdict_controller.stop_verdict()
 	battle_finished = true
+	RunState.ux_sample("result", "win" if player_won else "loss")
 	battle_backdrop.call("finish_living_arena", player_won)
 	if is_instance_valid(_readability_fx):
 		_readability_fx.clear_all()

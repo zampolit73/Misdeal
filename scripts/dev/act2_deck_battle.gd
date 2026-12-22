@@ -167,9 +167,14 @@ func _load_selected_encounter() -> EncounterData:
 		if road_card.id == RUN.BOSS_ID:
 			data.planning_hint = "Сначала щитоносец и арбалетчик"
 			var reserve := "Гарт и арбалетчик" if CROSSBOW in data.second_wave_unit_paths else "Гарт один"
+			if road_card.get("late_escort",false) and CROSSBOW in data.second_wave_unit_paths:
+				reserve = "Гарт и ослабленный арбалетчик"
 			data.planning_hint_detail = "Во второй волне — %s. Перед ней можно переставить отряд." % reserve
 			data.second_wave_planning_hint = "Разведите бойцов · топор заденет соседей"
 			data.second_wave_hint = "%s. Топор заденет соседей цели. При 50%% здоровья Гарт впадает в ярость." % reserve
+			if RunState.party_roles == ["mage"]:
+				data.second_wave_planning_hint = "Маг · оставьте дистанцию до Гарта"
+				data.second_wave_hint = reserve + ". Отведите Мага к левой границе. При 50% здоровья Гарт впадает в ярость."
 			data.wave_two_status = "ВОЛНА II — Гарт. Берегитесь широкого удара топора."
 	return data
 
@@ -242,6 +247,11 @@ func _spawn_unit(data: UnitData, team: int, spawn_position: Vector2, name_overri
 		var escort: bool = road_card.id == RUN.BOSS_ID
 		data.max_hp = (41.0 if ranged else 69.0) + (8.0 if escort else 16.0) * tier
 		data.damage = (8.0 if ranged else 7.0) + (1.0 if escort else 3.0) * tier
+		if ranged and not escort and road_card.get("alerted",false):
+			data.damage += 2.0
+		if ranged and escort and battle_wave_index == 2 and road_card.get("late_escort",false):
+			data.damage -= 2.0
+			data.max_hp -= 14.0
 	super._spawn_unit(data, team, spawn_position, name_override)
 	if team == 1 and data.visual_role == "gart":
 		gart_actor = units.back()
@@ -901,7 +911,7 @@ func _finish_battle(player_won: bool) -> void:
 	if is_instance_valid(objective_panel):
 		objective_panel.hide()
 	super._finish_battle(player_won)
-	if road_card.id == RUN.BOSS_ID and isolated_encounter_review:
+	if road_card.id == RUN.BOSS_ID and isolated_encounter_review and (player_won or not campaign_result_callback.is_valid()):
 		result_subtitle.text = "Гарт повержен. Дорога в город открыта." if player_won else "Гарт удержал ворота и обоз."
 
 # QC-08: Mill-only presentation; no actor state or combat rule changes.

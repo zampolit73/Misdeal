@@ -173,3 +173,77 @@ func test_archive_identity_preserves_authored_paths_and_explicit_act2_copies() -
 	assert_eq(ARCHIVE.enemy_resource_id(copy), "", "Only registered Act II runtime copies")
 	var old := load("res://resources/units/armory_watchman.tres") as UnitData
 	assert_eq(ARCHIVE.enemy_resource_id(old), "armory_watchman", "Keep distinct Act I IDs")
+
+func test_echo_only_after_terminal_save_and_never_from_same_uid() -> void:
+	assert_true(RunState.remembered_opening().is_empty())
+	RunState.active_card_id = "bone_patrol"
+	RunState.wizard_wagers_declined = 2
+	RunState.set_event_outcome("jack","recruited")
+	_observe(profile,"echo")
+	assert_true(profile.recent_deals("").is_empty())
+	RunState.run_failed = true
+	_observe(profile,"echo")
+	_observe(profile,"echo")
+	profile.open_profile(profile.path)
+	assert_true(profile.recent_deals("echo").is_empty())
+	RunState.reset_run()
+	assert_eq(RunState.previous_deals().size(),1)
+	assert_true(RunState.previous_deals()[0].echo.jack)
+	assert_true(RunState.remembered_opening().contains(RunState.get_card("bone_patrol").title))
+	assert_true(RunState.remembered_wager().contains("дважды"))
+	RunState.wizard_wagers_accepted = 1
+	assert_true(RunState.remembered_wager().is_empty())
+	profile.history.echo.erase("echo")
+	assert_true(RunState.remembered_opening().contains("№1"))
+	assert_true(RunState.previous_deals()[0].echo.is_empty())
+
+func test_jack_candle_price_requires_living_bond_and_applies_oath_once() -> void:
+	RunState.set_event_outcome("jack","recruited")
+	assert_eq(RunState.candle_price(),25)
+	RunState.recruit_companion("ranger","QA")
+	assert_eq(RunState.candle_price(),20)
+	RunState.oath_rank = 1
+	assert_eq(RunState.candle_price(),25)
+	RunState.set_event_outcome("jack","token")
+	assert_eq(RunState.candle_price(),32)
+
+func test_road_favors_are_proven_repeatable_previews_and_single_payments() -> void:
+	var road := preload("res://scripts/core/act2_southern_road_run.gd").new()
+	road.setup(713)
+	road.road_favors_enabled = true
+	for row in [["act2_salt_for_flour","food","mill_repaired",3],["act2_carters_in_ditch","hire","carter_helped",4],["act2_last_lodging","rest","shelter_open",3]]:
+		road.active = road.remaining.filter(func(c): return c.id==row[0]).front()
+		var original := road.active.duplicate(true)
+		var base: Dictionary = road.options(RunState).filter(func(o):return o.id==row[1]).front()
+		road.facts[row[2]] = true
+		var offer: Dictionary = road.options(RunState).filter(func(o):return o.id==row[1]).front()
+		assert_eq(offer.gold, int(base.gold)+int(row[3]))
+		assert_eq(road.active,original)
+		RunState.gold = -int(offer.gold)
+		assert_false(road.resolve_event(RunState,row[1]).is_empty())
+		assert_eq(RunState.gold,0)
+		assert_true(road.active.is_empty())
+		assert_true(road.resolve_event(RunState,row[1]).is_empty())
+		assert_eq(RunState.gold,0)
+
+func test_road_alarm_requires_a_played_tower_and_cannot_stack_on_restore() -> void:
+	var road := preload("res://scripts/core/act2_southern_road_run.gd").new()
+	road.setup(713)
+	road.road_favors_enabled = true
+	road.active = road.remaining.filter(func(c):return c.id=="act2_false_pass").front()
+	assert_false(road.combat_card().has("alerted"))
+	road.history.append({"id":"act2_watchtower_whistle"})
+	assert_true(road.combat_card().alerted)
+	assert_false(road.active.has("alerted"))
+	road.facts.quiet_road = true
+	assert_false(road.combat_card().has("alerted"))
+	road.active = road.remaining.filter(func(c):return c.id=="act2_signal_horn").front()
+	assert_eq(int(road.combat_card().fight.time),10)
+	assert_eq(int(road.combat_card().fight.time),10)
+	assert_eq(int(road.active.fight.time),8)
+	road.active = road.BOSS
+	road.facts.horn_stopped = true
+	assert_true(road.combat_card().late_escort)
+	road.facts.deserters_left = true
+	assert_false(road.combat_card().has("late_escort"))
+	assert_false(road.BOSS.has("late_escort"))

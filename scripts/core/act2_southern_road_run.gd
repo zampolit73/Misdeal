@@ -113,9 +113,26 @@ func choose(card_id: String) -> bool:
 	offered.clear()
 	return true
 
-# F6-only consequence: a previously silenced watchtower delays the next alarm.
+# Campaign and optional F6 consequence: a previously silenced watchtower delays the next alarm.
 # Return an encounter-local copy; never mutate the catalog or persisted active card.
+func alerted_patrol(id: String) -> bool:
+	if not road_favors_enabled or facts.has("quiet_road"): return false
+	if id not in ["act2_false_pass", "act2_two_captains_yard"]: return false
+	for entry in history:
+		if entry.id == "act2_watchtower_whistle": return true
+	return false
+
 func combat_card() -> Dictionary:
+	if alerted_patrol(active.get("id","")):
+		var alerted := active.duplicate(true)
+		alerted.alerted = true
+		alerted.planning_hint = "Тревога с вышки · стрелки бьют сильнее"
+		alerted.planning_hint_detail = "Свисток с вышки предупредил патруль. Базовый урон арбалетчиков вырос с 14 до 16."
+		return alerted
+	if active.get("id","") == BOSS_ID and road_favors_enabled and facts.has("horn_stopped") and not facts.has("deserters_left"):
+		var gart := active.duplicate(true)
+		gart.late_escort = true
+		return gart
 	if not road_favors_enabled or active.get("id", "") != "act2_signal_horn" or not facts.has("quiet_road"):
 		return active
 	var card := active.duplicate(true)
@@ -131,6 +148,8 @@ func options(state: Node) -> Array[Dictionary]:
 	for option in _authored_options(state):
 		var entry: Dictionary = option.duplicate()
 		_apply_road_favor(entry)
+		if road_favors_enabled and active.id == "act2_no_banners_fire" and entry.id == "escort" and state.party_roles == ["mage"]:
+			entry.choice_preview = "Маг останется с Гартом один на один во второй волне. Беглецы уведут стрелка."
 		var service: String = entry.get("unique_service", "")
 		if not service.is_empty() and facts.has(service):
 			entry.owned_service = service
@@ -158,7 +177,7 @@ func options(state: Node) -> Array[Dictionary]:
 		result.append(entry)
 	return result
 
-# F6-only pilot: preserve the food/pass options, price and authored market.
+# Campaign market: preserve the food/pass options, price and authored market.
 # Two mutually exclusive protective approaches; never offer an owned relic.
 func _authored_options(state: Node) -> Array:
 	var original: Array = active.get("options", [])
@@ -311,6 +330,10 @@ func resolve_fight(state: Node, won: bool, objective: bool) -> String:
 		summary += " · " + String(FIGHT_FACT_COPY.get(fight.flag, "Цель выполнена" if fight.has("target") else "Результат записан"))
 	elif fight.has("target") and MISSED_FACT_COPY.has(fight.get("flag", "")):
 		summary += " · " + String(MISSED_FACT_COPY[fight.flag])
+	if road_favors_enabled and active.id == "act2_watchtower_whistle":
+		summary += " · +2 с у рога" if objective else " · у пропуска и во дворе стрелки бьют сильнее"
+	if road_favors_enabled and outcome == "horn_stopped" and not facts.has("deserters_left"):
+		summary += " · стрелок Гарта ослаблен"
 	if active.id == RIVER.RECEIPT:
 		outcome = "book_recovered" if objective else "book_lost"
 		if objective:
