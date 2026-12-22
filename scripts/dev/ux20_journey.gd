@@ -20,6 +20,7 @@ func _run() -> void:
 		quit(2)
 		return
 	seed(29002)
+	load("res://scripts/core/run_save_service.gd").instance().path = "user://current_run.json"
 	var state: Node = root.get_node("RunState")
 	var battle := spawn_battle("bone_patrol", ["knight","ranger","mage"])
 	current_scene = battle
@@ -30,6 +31,18 @@ func _run() -> void:
 	var ui: Node = battle.combat_plan_controller.ui
 	print("UX_OPEN field=",ui.field.visible," start=",ui.start_button.is_visible_in_tree())
 	await _shot("01_entry")
+	if not verify(ui.field.visible and ui.start_button.is_visible_in_tree(), "one-click start"): return
+	var driver: Node = battle.combat_plan_controller
+	driver.resize_plan("mage", 2)
+	var custom: Array = driver.plans.mage.orders.duplicate(true)
+	for id in ["defense", "hunt", "assault"]:
+		ui.quick_buttons[id].pressed.emit()
+		for role in driver.plans:
+			var orders: Array = driver.plans[role].orders
+			if not verify(orders.size()==1 and orders[0].tactic==id and orders[0].priority==("support" if id=="hunt" else "nearest"), "quick plan " + id): return
+	ui.restore_button.pressed.emit()
+	if not verify(driver.plans.mage.orders == custom and not battle.combat_started, "reversible preset"): return
+	ui.quick_buttons.assault.pressed.emit()
 	if ui.field.visible: ui.open_plan_button.pressed.emit()
 	await _frames(3)
 	await _shot("02_plan")
@@ -43,22 +56,25 @@ func _run() -> void:
 	battle._finish_battle(true)
 	await _frames(38)
 	await _shot("04_result")
+	battle._finish_battle(true)
+	if not verify(battle.has_node("ResultOverlay/VictoryJourney"), "walk and results together"): return
+	var save: Variant = load("res://scripts/core/run_save_service.gd").instance()
+	var slot: Variant = save.read_slot(state)
+	if not verify(not slot.is_empty() and slot.scene == save.TABLE and slot.state.gold == initial_gold+25 and slot.state.active_card_id.is_empty(), "resume at table with loot"): return
 	for i in range(12):
 		await _frames(3)
 		await _shot("motion%02d" % i)
 	if not verify(battle.continue_button.is_visible_in_tree() and not battle.continue_button.disabled, "valid victory action"): return
 	battle.continue_button.pressed.emit()
-	await _frames(58)
+	battle.continue_button.pressed.emit()
+	for n in 1500:
+		await _frames(1)
+		if is_instance_valid(current_scene) and current_scene != battle: break
+		if DisplayServer.get_name() == "headless": OS.delay_msec(1)
 	var route := current_scene.scene_file_path
 	print("UX_DESTINATION ",route)
-	if route.ends_with("reward.tscn"):
-		await _shot("05_reward")
-		var reward: Variant = current_scene
-		reward.reward_buttons[0].pressed.emit()
-		await _frames(70)
-		await _shot("06_walk")
-		await _frames(115)
-	await _frames(32)
+	if not verify(route.ends_with("table.tscn"), "no duplicate loot or travel scene"): return
+	await _frames(60)
 	if not verify(state.gold == initial_gold + 25 and state.cards_resolved == 1, "one payout and one card"): return
 	if not verify(current_scene.scene_file_path.ends_with("/table.tscn"), "return to table"): return
 	await _shot("07_table")
