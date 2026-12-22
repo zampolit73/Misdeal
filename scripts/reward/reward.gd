@@ -721,7 +721,13 @@ func _on_reward_button_pressed(index: int) -> void:
 			_refresh_run_stats()
 			_development.update_text(summary_label.text, run_stats_label.text)
 			await get_tree().create_timer(0.22).timeout
-			_setup_card_reward()
+			var card := RunState.get_active_card()
+			if card != null and card.resolution_type == "combat" and card.card_id not in ["death_wager", "crypt_guard"]:
+				var gold_before := RunState.gold
+				RunState.apply_reward("blood_coin")
+				await _finish_reward("%s   ·   +%d золота" % [upgrade.title, RunState.gold - gold_before])
+			else:
+				_setup_card_reward()
 
 		"bonus_upgrade":
 			if not RunState.claim_bonus_upgrade(option_id):
@@ -1098,7 +1104,7 @@ func _finish_reward(message: String, relic: bool = false, receipt: Dictionary = 
 	SoundDirector.play_feedback("metal" if relic else "coins", 1.18)
 	var resolved_id: String = RunState.active_card_id
 	var resolved_card: RunCardData = RunState.get_active_card()
-	var travel_context: Dictionary = preload("res://scripts/travel/travel_catalog.gd").context_for(resolved_id,"victory",RunState.party_roles,"",RunState.last_battle_won and resolved_card != null and resolved_card.resolution_type == "combat")
+	var battle_reward := RunState.last_battle_won and resolved_card != null and resolved_card.resolution_type == "combat"
 	_refresh_run_stats()
 	RunState.complete_active_card()
 	var saved: bool = RUN_SAVE.instance().write_slot(RunState)
@@ -1142,7 +1148,10 @@ func _finish_reward(message: String, relic: bool = false, receipt: Dictionary = 
 	if RunState.is_run_complete():
 		SCENE_ROUTER.change_to(self, "res://scenes/run_end/run_end.tscn")
 	else:
-		SCENE_ROUTER.after_resolution(self, travel_context)
+		if battle_reward:
+			SCENE_ROUTER.change_to(self, RUN_SAVE.TABLE)
+		else:
+			SCENE_ROUTER.after_resolution(self, preload("res://scripts/travel/travel_catalog.gd").context_for(resolved_id, "victory", RunState.party_roles, "", false))
 
 # Read-only access to full original copy. Choice callbacks remain separate.
 func _on_reward_detail_input(event: InputEvent, index: int) -> void:

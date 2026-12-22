@@ -29,6 +29,7 @@ var context: Dictionary = {}
 # Only the production router opts approved cinematics in. Direct V4 QA
 # drivers continue to inspect their original baseline, including rollback.
 var use_cinematic_v5 := false
+var victory_walk := false
 var forge_v5: Node2D
 var merchant_v5: Node2D
 var road_v5: Node2D
@@ -69,6 +70,11 @@ func _ready() -> void:
 	if data_path.is_empty(): data_path = preload("res://scripts/travel/travel_catalog.gd").resource_for(context)
 	data = load(data_path) as Resource if ResourceLoader.exists(data_path) else null
 	if data == null: return
+	if victory_walk:
+		set_process_input(false)
+		data = data.duplicate()
+		data.party_origin.x = 898.0 + 60.0 * (context.party_roles.size() - 1)
+		data.party_solo_offset = 0
 	matte = ColorRect.new()
 	matte.color = Color.BLACK
 	matte.modulate.a = 0.0
@@ -128,7 +134,7 @@ func _ready() -> void:
 	var scene_id := String(context.get("resolved_card_id", ""))
 	# Batch 02/03 have scene-owned companion choreography. The seven earlier
 	# panoramas use the shared follower, with the actual post-resolution flag.
-	if V3.enabled(scene_id) and panorama.get("pilot_active") != true and bool(context.get("jack_companion", false)) and "ranger" in role_ids:
+	if (victory_walk or V3.enabled(scene_id)) and panorama.get("pilot_active") != true and bool(context.get("jack_companion", false)) and "ranger" in role_ids:
 		var frames: SpriteFrames = VIS.side_frames("jack")
 		if frames != null and frames.has_animation("walk"):
 			_v3_jack = AnimatedSprite2D.new()
@@ -143,7 +149,13 @@ func _ready() -> void:
 	var foreground: Node2D = panorama.planes.Foreground
 	foreground.reparent(composition,false)
 	foreground.visible = true
-	_build_exit_ui(str(data.title))
+	if victory_walk:
+		stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		matte.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		matte.modulate.a = 1.0
+		composition.self_modulate.a = 1.0
+	else:
+		_build_exit_ui(str(data.title))
 	available = true
 	update_frame()
 
@@ -232,6 +244,8 @@ func _build_exit_ui(scene_title: String) -> void:
 	_build_ui(scene_title)
 
 func _build_ui(scene_title: String) -> void:
+	if use_cinematic_v5 and RunState.cards_resolved > 0:
+		scene_title = "АКТ I    ·    КАРТА %d / 12    ·    %s" % [RunState.cards_resolved, scene_title]
 	var chrome := preload("res://scripts/travel/travel_chrome.gd").build(composition, scene_title, str(context.get("narration_text", "")), str(context.get("wizard_line", "")), finish)
 	caption = chrome.caption
 	wizard = chrome.wizard
@@ -266,6 +280,7 @@ func _process(delta: float) -> void:
 	var previous := elapsed
 	elapsed += delta
 	update_frame()
+	if victory_walk: return
 	if elapsed >= duration():
 		finish()
 		return
@@ -429,7 +444,8 @@ func update_frame() -> void:
 	stage.scale = Vector2.ONE * fit
 	stage.position = (viewport_size - Vector2(1280,720)*fit) * 0.5
 	matte.size = viewport_size
-	var time := minf(elapsed,duration())
+	# Ease to a final tableau within the painted overscan. No rewind or forced exit.
+	var time := 4.0 * (1.0 - exp(-elapsed * 0.32)) if victory_walk else minf(elapsed,duration())
 	var film := _active_cinematic()
 	if is_instance_valid(film):
 		film.seek(time)
@@ -454,7 +470,7 @@ func update_frame() -> void:
 			frames[role] = VIS.side_frames(role)
 		STAGING.stage_legacy("unsent_letters", actors, role_ids, contacts, ground_fx, time, duration(), panorama.planes.Road.position - Vector2(-32,-18), data, frames, _soles)
 	else:
-		var v3 := V3.enabled(str(context.get("resolved_card_id", "")))
+		var v3 := victory_walk or V3.enabled(str(context.get("resolved_card_id", "")))
 		if v3:
 			ground_fx.gait_phases.resize(actors.size())
 			ground_fx.contact_scales.resize(actors.size())
@@ -478,8 +494,8 @@ func update_frame() -> void:
 	if is_instance_valid(_v3_jack):
 		_stage_legacy_companion()
 	ground_fx.update_contacts(contacts,time)
-	(fog.material as ShaderMaterial).set_shader_parameter("elapsed",time)
-	_update_exit_ui(time)
+	(fog.material as ShaderMaterial).set_shader_parameter("elapsed",elapsed if victory_walk else time)
+	if not victory_walk: _update_exit_ui(time)
 
 func _near_bridge_caption() -> bool:
 	if not is_instance_valid(road_v5) or road_v5.scene_id!="rattling_bridge": return false

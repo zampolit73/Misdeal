@@ -60,22 +60,31 @@ func test_victory_groups_existing_reward_and_report_with_live_bonus_copy() -> vo
 	assert_eq(battle.result_label.text, "ПОБЕДА")
 	assert_true(battle.result_subtitle.text.contains("УСЛОВИЕ ВОЛШЕБНИКА"))
 	assert_true(battle.result_subtitle.text.contains("золота"))
-	assert_eq(battle.result_backdrop.size, Vector2(640, 360))
-	assert_eq(battle.get_node("ResultOverlay/ResultEncounter").text, battle.encounter.title.to_upper())
-	for node in [battle.result_label, battle.result_subtitle, battle.get_node("ResultOverlay/ResultNote"), controller.review_button, battle.continue_button]:
-		_inside_panel(battle, node)
-	_live_copy(battle.result_subtitle)
+	var page := battle.get_node("ResultOverlay/VictoryJourney") as Control
+	assert_eq(page.size, Vector2(1280, 720))
+	assert_false(battle.result_backdrop.visible)
+	var copy: Array[String] = []
+	for child in page.get_children():
+		if child is Label:
+			_live_copy(child)
+			copy.append(child.text)
+			assert_true(page.get_global_rect().encloses(child.get_global_rect()))
+	assert_has(copy, battle.encounter.title)
+	assert_string_contains(" ".join(copy), "УСЛОВИЕ ВОЛШЕБНИКА")
+	assert_eq(battle.continue_button.text, "ВЫБРАТЬ УЛУЧШЕНИЕ")
+	for action in [controller.review_button, battle.continue_button]:
+		assert_true(page.get_global_rect().encloses(action.get_global_rect()))
 	assert_true(battle.continue_button.visible)
 	assert_true(controller.review_button.visible)
 	assert_false(battle.last_deal_accept_button.visible)
 	assert_false(battle.last_deal_refuse_button.visible)
-	assert_true(controller.review_button.get_global_rect().end.x < battle.continue_button.get_global_rect().position.x)
+	assert_true(battle.continue_button.get_global_rect().end.x < controller.review_button.get_global_rect().position.x)
 	var style: StyleBoxTexture = battle.continue_button.get_theme_stylebox("normal")
 	assert_eq(style.texture, MENU.plate_style(MENU.PRIMARY).texture)
 	assert_eq(style.texture.get_image().get_pixel(0, 0).a, 0.0)
 	assert_true(battle.continue_button.pressed.is_connected(battle._on_continue_pressed))
 	var chrome := battle.result_backdrop.get_node_or_null("_MisdealChrome") as Control
-	assert_true(chrome == null or not chrome.visible)
+	assert_true(chrome == null or not chrome.is_visible_in_tree())
 	var gold := RunState.gold
 	controller.review_button.pressed.emit()
 	assert_not_null(controller.review_dialog)
@@ -318,3 +327,27 @@ func test_classic_last_deal_retry_leaves_both_choices_unselected() -> void:
 	assert_false(battle.last_deal_accept_button.disabled)
 	assert_false(battle.last_deal_refuse_button.disabled)
 	assert_true(RunState.last_deal_pending)
+
+func test_repeat_victory_recovers_a_failed_write_without_repaying() -> void:
+	RunState.claimed_upgrade_tiers.append(0)
+	RunState.wizard_debt_active = true
+	var battle := _battle()
+	var disk := _fault_checkpoint()
+	var before := RunState.gold
+	battle._finish_battle(true)
+	var retry := _retry_button(battle)
+	assert_not_null(retry)
+	if retry == null: return
+	assert_eq(RunState.gold, before + 50)
+	assert_false(RunState.wizard_debt_active)
+	battle.continue_button.pressed.emit()
+	battle._finish_battle(true)
+	retry.pressed.emit()
+	assert_eq(FileAccess.get_file_as_bytes(_fault_path), disk)
+	assert_eq(DirAccess.remove_absolute(_fault_path + ".tmp"), OK)
+	retry.pressed.emit()
+	var saved: Dictionary = SAVE.instance().read_slot(RunState)
+	assert_eq(saved.scene, SAVE.TABLE)
+	assert_eq(saved.state.gold, before + 50)
+	assert_eq(saved.state.cards_resolved, 1)
+	assert_false(battle.continue_button.disabled)

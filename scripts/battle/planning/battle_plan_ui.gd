@@ -39,6 +39,15 @@ var transition_label: Label
 var limit_label: Label
 var board_hint: Label
 var field_hint: Label
+var quick_buttons := {}
+var restore_button: Button
+var previous_orders := {}
+const PRESETS := preload("res://scripts/battle/planning/battle_plan_presets.gd")
+const QUICK := {
+	"assault": ["Натиск", "Сблизиться с ближайшим врагом"],
+	"defense": ["Оборона", "Держать позицию и бить в радиусе атаки"],
+	"hunt": ["Охота", "Сначала целители, затем стрелки"],
+}
 var notice_text := ""
 var hover_text: Label
 var hero_roles: Array[String] = []
@@ -185,6 +194,8 @@ func build(owner_pilot: Node) -> void:
 	field_hint = _etched_label(field, "Расставьте героев, затем откройте боевой план.", Vector2(25, 6), Vector2(839, 30), 16)
 	open_plan_button = button(field, "Открыть боевой план", Vector2(958, 6), Vector2(237, 30), show_overview)
 	SKIN.action(open_plan_button, panel_font, true)
+	if pilot.has_method("is_production_mode") and pilot.is_production_mode():
+		_build_quick_plan()
 	hud = LIVE_HUD.new()
 	add_child(hud)
 	hud.build()
@@ -207,12 +218,103 @@ func _preparation_content() -> Control:
 	content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return content
 
+func _build_quick_plan() -> void:
+	start_button.reparent(preparation, false)
+	open_plan_button.text = "Приказы героев"
+	open_plan_button.position.x = 832
+	open_plan_button.size.x = 163
+	SKIN.action(open_plan_button, panel_font)
+	field_hint.position.x = 432
+	field_hint.size.x = 394
+	field_hint.add_theme_font_size_override("font_size", 15)
+	field_hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	field_hint.mouse_filter = Control.MOUSE_FILTER_PASS
+	restore_button = button(field, "Вернуть план", Vector2(696, 6), Vector2(126, 30), _restore_plan)
+	SKIN.action(restore_button, panel_font)
+	for id: String in QUICK:
+		var item := button(field, "    " + QUICK[id][0], Vector2(15 + 137 * quick_buttons.size(), 5), Vector2(131, 34), _quick_plan.bind(id))
+		item.tooltip_text = PRESETS.DESCRIPTIONS[PRESETS.IDS.find(id)]
+		item.draw.connect(_draw_quick.bind(item, id))
+		item.mouse_entered.connect(_preview_quick.bind(id))
+		item.mouse_exited.connect(_refresh_quick)
+		item.focus_entered.connect(_preview_quick.bind(id))
+		item.focus_exited.connect(_refresh_quick)
+		quick_buttons[id] = item
+		SKIN.action(item, panel_font)
+		item.add_theme_font_size_override("font_size", 17)
+
+func _draw_quick(item: Button, id: String) -> void:
+	SKIN.glyph(item, id, Vector2(22, 17), 0.78, SKIN.PALE)
+	if item.button_pressed:
+		item.draw_line(Vector2(8, 32), Vector2(123, 32), Color("#f3c46f"), 3)
+
+func _common_plan() -> String:
+	var common := ""
+	for role in hero_roles:
+		var orders: Array = pilot.plans[role].orders
+		if orders.size() != 1: return ""
+		var order: Dictionary = orders[0]
+		var id := str(order.tactic)
+		if not QUICK.has(id) or (common != "" and common != id): return ""
+		if order.get("target") != null or order.has("spawn_slot"): return ""
+		if order.priority != ("support" if id == "hunt" else "nearest"): return ""
+		common = id
+	return common
+
+func _preview_quick(id: String) -> void:
+	field_hint.text = QUICK[id][1]
+	field_hint.tooltip_text = field_hint.text
+
+func _refresh_quick() -> void:
+	if quick_buttons.is_empty(): return
+	var common := _common_plan()
+	for id in quick_buttons:
+		var item: Button = quick_buttons[id]
+		item.toggle_mode = true
+		item.set_pressed_no_signal(common == id)
+		item.queue_redraw()
+	restore_button.visible = not previous_orders.is_empty()
+	field_hint.size.x = 260 if restore_button.visible else 394
+	if common.is_empty():
+		field_hint.text = "Свой план  ·  Настроить в приказах"
+	elif pilot.battle.wave_intermission and not pilot.battle.encounter.second_wave_planning_hint.is_empty():
+		field_hint.text = pilot.battle.encounter.second_wave_planning_hint
+	elif not pilot.battle.encounter.planning_hint.is_empty():
+		field_hint.text = pilot.battle.encounter.planning_hint
+	else:
+		field_hint.text = QUICK[common][1]
+	field_hint.tooltip_text = field_hint.text
+
+func _quick_plan(id: String) -> void:
+	if not pilot.editable() or not field.visible: return
+	if _common_plan().is_empty():
+		previous_orders.clear()
+		for role in hero_roles:
+			previous_orders[role] = pilot.plans[role].orders.duplicate(true)
+	var living := {}
+	for role in hero_roles:
+		living[role] = pilot.plans[role]
+	PRESETS.apply(living, id)
+	fallback_message = ""
+	_refresh_quick()
+
+func _restore_plan() -> void:
+	if not pilot.editable() or not field.visible: return
+	for role in previous_orders:
+		pilot.plans[role].orders.assign(previous_orders[role])
+	previous_orders.clear()
+	_refresh_quick()
+
 func _set_preparation_mode(mode: PreparationMode) -> void:
 	_clear_plan_hover()
 	overview.visible = mode == PreparationMode.OVERVIEW
 	detail.visible = mode == PreparationMode.EDIT
 	picker.visible = mode == PreparationMode.PICK_TARGET
 	field.visible = mode == PreparationMode.FIELD
+	if not quick_buttons.is_empty():
+		start_button.visible = field.visible or overview.visible
+		start_button.position.y = 5 if field.visible else 0
+		if field.visible: _refresh_quick()
 	preparation.visible = mode != PreparationMode.HIDDEN
 	var compact := mode in [PreparationMode.PICK_TARGET, PreparationMode.FIELD]
 	var height := 37.0 + hero_roles.size() * 38.0
@@ -255,6 +357,7 @@ func current_plan() -> Resource:
 	return pilot.plans.get(selected_role)
 
 func set_heroes(roles: Array[String]) -> void:
+	previous_orders.clear()
 	_clear_plan_hover()
 	hero_roles = roles.duplicate()
 	if selected_role not in hero_roles:

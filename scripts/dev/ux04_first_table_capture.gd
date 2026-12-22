@@ -56,7 +56,7 @@ func _run() -> void:
 	var before: Array = state.get("rejected_card_ids").duplicate()
 	_check(offer_ids.size() == 2 and state.get("cards_resolved") == 0, "actual first offer")
 	_check(state.get("party_roles") == ["mage"], "solo Mage")
-	_check(table.get("default_wizard_line") == "Выбери одну карту — другую сброшу. ПКМ — подробности.", "first instructions")
+	_check(table.get("default_wizard_line") == "Одну карту проживёшь. Другую я сброшу. ПКМ — подробности.", "first instructions")
 	_check(line.text == table.get("default_wizard_line"), "visible first instructions")
 	_check(line.get_visible_line_count() == line.get_line_count(), "first line fits")
 	_check(hold_a.tooltip_text.contains("выбрать другую") and hold_b.tooltip_text == hold_a.tooltip_text, "hold guidance")

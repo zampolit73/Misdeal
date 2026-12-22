@@ -2,6 +2,35 @@ extends RefCounted
 ## Shared Act I cinematic captions and skip control.
 const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
 
+# The setting affects only the already settled vignette, never its result.
+const SETTINGS := "user://journey.cfg"
+const ROUTINE := ["gravedigger_shop", "candle_seller", "borrowed_boots", "ash_rest"]
+const QUIET := ["passed", "pass", "leave", "untouched", "leave_lost"]
+
+static func all_scenes() -> bool:
+	var preferences := ConfigFile.new()
+	return preferences.load(SETTINGS) == OK and preferences.get_value("journey", "all", false) == true
+
+static func should_show(id: String, action: String) -> bool:
+	if all_scenes(): return true
+	if id == "ash_rest" and action not in ["knight", "ranger", "mage"]: return true
+	if id in ROUTINE: return false
+	return not (action in QUIET and id in ["lost_purse", "curse_forge", "debtor_bones", "act2_carters_in_ditch"])
+
+static func _set_mode(toggle: Button, value: bool) -> void:
+	toggle.set_pressed_no_signal(value)
+	toggle.text = "СЦЕНЫ · ВСЕ" if value else "СЦЕНЫ · ВАЖНЫЕ"
+	toggle.tooltip_text = "Показывать и короткие бытовые сцены после покупок, отдыха и ремонта." if not value else "Пропускать обычные покупки, отдых и ремонт. Сюжетные сцены останутся."
+
+static func _change_mode(value: bool, toggle: Button) -> void:
+	var preferences := ConfigFile.new()
+	preferences.set_value("journey", "all", value)
+	if preferences.save(SETTINGS) == OK:
+		_set_mode(toggle, value)
+	else:
+		_set_mode(toggle, not value)
+		toggle.tooltip_text = "Не удалось сохранить настройку сцен."
+
 static func build(composition: Node, scene_title: String, narration: String, wizard_line: String, finish: Callable) -> Dictionary:
 	var gradient := Gradient.new()
 	gradient.set_color(0,Color(0.016,0.018,0.025,0))
@@ -29,12 +58,23 @@ static func build(composition: Node, scene_title: String, narration: String, wiz
 	var wizard := _text(composition, wizard_line,Vector2(180,682),Vector2(920,24),UI.TYPE_META)
 	wizard.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	wizard.add_theme_color_override("font_color",UI.TEXT_SECONDARY)
-	var title := _text(composition, scene_title,Vector2(52,34),Vector2(920,28),UI.TYPE_BODY)
+	var title := _text(composition, scene_title,Vector2(52,34),Vector2(778,28),UI.TYPE_BODY)
 	title.add_theme_color_override("font_color",UI.TEXT)
 	title.add_theme_color_override("font_outline_color",Color(0.018,0.014,0.012,0.96))
 	title.add_theme_constant_override("outline_size",4)
 	var skip_button := Button.new()
-	skip_button.text = "ПРОПУСТИТЬ · ESC"
+	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var mode := Button.new()
+	mode.name = "JourneyPace"
+	mode.toggle_mode = true
+	mode.position = Vector2(864,30)
+	mode.size = Vector2(196,34)
+	UI.apply_action_button(mode,UI.AGED_BRONZE,false)
+	mode.add_theme_font_size_override("font_size", UI.TYPE_CAPTION)
+	composition.add_child(mode)
+	_set_mode(mode, all_scenes())
+	mode.toggled.connect(_change_mode.bind(mode))
+	skip_button.text = "К СТОЛУ · ESC"
 	skip_button.position = Vector2(1072,30)
 	skip_button.size = Vector2(164,34)
 	UI.apply_action_button(skip_button,UI.AGED_BRONZE,false)

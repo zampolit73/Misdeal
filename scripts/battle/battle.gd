@@ -114,6 +114,7 @@ var combat_live := false
 var battle_finished := false
 var _result_save_pending := false
 var _result_navigation_started := false
+var _loot_settled := false
 # D382 — only resources with a complete second-wave plan enter intermission.
 var battle_wave_index := 1
 ## QA can compare the original art with the same battle setup.
@@ -2047,6 +2048,8 @@ func _finish_battle(player_won: bool) -> void:
 	last_deal_refuse_button.visible = false
 
 	var failed_checkpoint := ""
+	var journey := {}
+	var gold_before := RunState.gold
 	if isolated_encounter_review:
 		result_label.text = "ПОБЕДА" if player_won else "ПОРАЖЕНИЕ"
 		result_subtitle.text = "Дорога свободна. Но на мундирах — разные знаки." if player_won else "Дезертиры удержали дорогу."
@@ -2072,8 +2075,24 @@ func _finish_battle(player_won: bool) -> void:
 		if payout != null and (RunState.wizard_mark_danger_active or not side_objective_reward_text.is_empty()):
 			RunState.gold += int(payout.effect_value)
 			side_objective_reward_text += "\n%s · +%d золота" % [payout.title, int(payout.effect_value)]
-		if RunState.has_active_card() and not RUN_SAVE.instance().write_slot(RunState, RUN_SAVE.REWARD):
-			failed_checkpoint = RUN_SAVE.REWARD
+		var active := RunState.get_active_card()
+		var destination := RUN_SAVE.REWARD
+		if active != null and active.resolution_type == "combat":
+			var upgrade := RunState.is_major_upgrade_due_for_active_card()
+			var special := active.card_id in ["death_wager", "crypt_guard"]
+			journey = {"id":active.card_id, "slot":RunState.cards_resolved + 1,
+				"bonus":side_objective_reward_text, "upgrade":upgrade,
+				"pending":0 if special else 25 * RunState.get_reward_multiplier()}
+			# Commit an unconditional reward together with the resolved card.
+			# Save retry only writes this state, never repeats the reward.
+			if not upgrade and not special:
+				RunState.apply_reward("blood_coin")
+				RunState.complete_active_card()
+				_loot_settled = true
+				destination = RUN_SAVE.TABLE
+			journey["earned"] = RunState.gold - gold_before
+		if active != null and not RUN_SAVE.instance().write_slot(RunState, destination):
+			failed_checkpoint = destination
 		_play_battle_audio("victory")
 		result_label.text = "ПОБЕДА"
 		if _is_boss_encounter():
@@ -2127,7 +2146,10 @@ func _finish_battle(player_won: bool) -> void:
 		review = combat_plan_controller.review_button
 	if campaign_result_callback.is_valid():
 		campaign_result_callback.call(player_won)
-	RESULT_VISUAL.present($ResultOverlay, player_won, encounter.title, status_label.text, review)
+	if not journey.is_empty():
+		preload("res://scripts/battle/victory_journey.gd").present(self, review, journey)
+	else:
+		RESULT_VISUAL.present($ResultOverlay, player_won, encounter.title, status_label.text, review)
 	if not failed_checkpoint.is_empty():
 		_retry_result_checkpoint(failed_checkpoint)
 
@@ -2155,7 +2177,10 @@ func _on_continue_pressed() -> void:
 
 	if RunState.last_battle_won:
 		_result_navigation_started = true
-		SCENE_ROUTER.change_to(self, "res://scenes/reward/reward.tscn")
+		if _loot_settled:
+			SCENE_ROUTER.change_to(self, "res://scenes/run_end/run_end.tscn" if RunState.is_run_complete() else RUN_SAVE.TABLE)
+		else:
+			SCENE_ROUTER.change_to(self, RUN_SAVE.REWARD)
 		return
 
 	if not RunState.end_run_in_defeat("Вы проиграли бой «%s»." % encounter.title):

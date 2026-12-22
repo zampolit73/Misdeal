@@ -649,7 +649,13 @@ func _commit_offer(id: String, animate: bool) -> bool:
 	return true
 
 func _finish_offer_choice(owner_screen: Control) -> void:
-	if screen == owner_screen and phase == "choosing":
+	if screen != owner_screen or phase != "choosing": return
+	# The selected card has already been saved. Keep the briefings for
+	# alternate deployments, the timed signal, and Gart's two phases.
+	var active: Dictionary = route.active
+	if campaign_live and active.has("fight") and not active.fight.get("alternate", false) and not active.fight.has("time") and active.id not in [RUN.BOSS_ID, "act2_signal_horn", RED_RULES.RECEIPT, RED_RULES.MARKET]:
+		_open_battle()
+	else:
 		_show_card()
 
 func _granary_formation_preview() -> bool:
@@ -1035,7 +1041,7 @@ func _campaign_battle_result(won: bool) -> void:
 		battle._show_final_defeat()
 	else:
 		battle.continue_button.disabled=false
-		battle.continue_button.text="ДАЛЬШЕ"
+		battle.continue_button.text = "К РАЗВЯЗКЕ" if next == "epilogue" else "К СТОЛУ"
 		battle.result_subtitle.text=message
 		battle._set_status("Результат сохранён")
 
@@ -1094,11 +1100,10 @@ func _after_campaign_battle() -> void:
 		campaign_battle_phase="done"
 		campaign_battle_message=message
 	var next:=campaign_battle_phase
-	var id:=campaign_battle_id
 	var message:=campaign_battle_message
 	_cleanup_campaign_battle()
 	match next:
-		"offer": _continue_after(id,message)
+		"offer": _show_offers()
 		"epilogue": _show_ending()
 		"done": _show_end(false,message)
 
@@ -1112,6 +1117,9 @@ func _cleanup_campaign_battle() -> void:
 
 func _continue_after(id: String, message: String, resolved_action := "", transport_only := false) -> void:
 	last_message = message
+	if campaign_live and not preload("res://scripts/travel/travel_chrome.gd").should_show(id, resolved_action):
+		_show_offers()
+		return
 	if TRAVEL_BATCH1.FILM.supports(id, resolved_action):
 		var movie := TRAVEL_BATCH1.new()
 		if movie.prepare(id, state.party_roles, resolved_action, message):

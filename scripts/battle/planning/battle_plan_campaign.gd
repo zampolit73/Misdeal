@@ -43,6 +43,7 @@ func configure(owner_battle: Control) -> void:
 	battle.add_child(ui)
 	ui.build(self)
 	_refresh_heroes()
+	ui.show_field()
 	_hide_classic()
 	battle.combat_beginning.connect(_on_combat_beginning)
 	return_button = ui.button(ui, "Боевой план", Vector2(990, 542), Vector2(260, 31), show_planning)
