@@ -872,7 +872,7 @@
       "stream": "table",
       "role": "character",
       "goal": "Свободные складки под локтями и инерция бархата с опорой у стола. Сохранить манжеты W16.",
-      "next": "visual/table/wizard-velvet-a764 · Проверить инерцию на 24–120 Гц и оба акта.",
+      "next": "Полный прогон F5/F6 с дополнительной съёмкой сброса и остановки рукава на одной камере. Проверить обе стороны и зазор над столом.",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -880,14 +880,16 @@
         "motion",
         "native",
         "targeted",
-        "self"
+        "self",
+        "layout"
       ],
       "source": "docs/qa/WIZARD_W15.md",
       "source_revision": "160937fd2833cbd870566018211113a5fb74c70a",
       "owner": "velvet-a764",
       "paths": [
         "scripts/qa/dealer_body.gd",
-        "scripts/qa/dealer_fabric.gd"
+        "scripts/qa/dealer_fabric.gd",
+        "scripts/qa/table_3d_session.gd"
       ]
     }
   ]
