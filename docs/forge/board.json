@@ -1071,6 +1071,42 @@
       "revision": "329f78fb83c4e5ed78a5b7739c9019a7c411f795",
       "stage": "engine_integrated",
       "accepted_by": "drape-a764"
+    },
+    {
+      "id": "UX20",
+      "status": "in_progress",
+      "stream": "ux",
+      "role": "ui",
+      "goal": "Сократить путь от карты до следующего выбора в обоих актах, сохранить автобой, награды и авторскую анимацию.",
+      "next": "Аудит 4d92e099 и парные проверки подготовки, победы и возврата на qa/ux20-journey.",
+      "priority": 2,
+      "needs": [],
+      "gates": [
+        "visual",
+        "native",
+        "targeted",
+        "self"
+      ],
+      "source": "docs/CONCEPT.md",
+      "source_revision": "4d92e099c3f9b906906d4b5efd281d9682e43797",
+      "owner": "ux20-9add",
+      "paths": [
+        "scripts/battle/planning/battle_plan_ui.gd",
+        "scripts/battle/planning/battle_plan_campaign.gd",
+        "scripts/battle/battle.gd",
+        "scripts/battle/victory_journey.gd",
+        "scripts/battle/victory_journey.gd.uid",
+        "scripts/reward/reward.gd",
+        "scripts/core/scene_router.gd",
+        "scripts/travel/travel_transition.gd",
+        "scripts/travel/travel_chrome.gd",
+        "scripts/core/scene_transition.gd",
+        "scripts/dev/act2_southern_road_deck.gd",
+        "scripts/table/table.gd",
+        "scripts/dev/ux20_journey.gd",
+        "scripts/dev/ux20_journey.gd.uid",
+        "docs/qa/UX20.md"
+      ]
     }
   ]
 }
