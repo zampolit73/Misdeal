@@ -254,7 +254,7 @@ func _sleeve_cut(p: Vector3) -> Vector3:
 		var oval := Vector2(1.0,0.84 if offset.y>=0.0 else 0.67)
 		var radius := (offset/oval).length()
 		if radius>0.001:
-			var ease := 0.63*seat*smoothstep(0.125,0.194,radius)
+			var ease := 0.48*seat*smoothstep(0.125,0.194,radius)
 			var delta := 0.115*tanh((0.263-0.050*along-radius)/0.115)*ease
 			var roll := offset*(delta/radius)
 			fitted += Vector3(sign_x*roll.x,roll.y,0.0)
@@ -272,43 +272,77 @@ func _cut_piece(p: Vector3, mantle: bool, sleeve: bool) -> Vector3:
 # section to each ring, conserving its mean radius. Keep one displacement
 # per bind position so the separate gold piping never opens a crack.
 func _tailor_rings(source: ArrayMesh) -> Dictionary:
+	if source.get_surface_count()!=3:
+		return {}
 	var moved := {}
+	var anchors := PackedVector3Array()
 	for surface: int in range(2):
 		var data := source.surface_get_arrays(surface)
 		var uv: PackedVector2Array = data[Mesh.ARRAY_TEX_UV]
 		var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
-		var rows := {}
+		# The cuff's V is arc length measured per yarn. Match by rank
+		# down each warp, not by V across the non-planar binding.
+		var columns := {}
 		for i: int in range(uv.size()):
-			var key := roundi(uv[i].y*8192.0)
-			if not rows.has(key):
-				rows[key] = {}
-			rows[key][uv[i].x] = i
-		for row: Dictionary in rows.values():
-			var warp := row.keys()
-			warp.sort()
-			if warp.size()!=65:
-				continue
+			var u := uv[i].x
+			if not columns.has(u):
+				columns[u] = {}
+			columns[u][uv[i].y] = i
+		var warp := columns.keys()
+		warp.sort()
+		if warp.size()!=65:
+			return {}
+		var stations := 52 if surface==0 else 12
+		var rows: Array[PackedInt32Array] = []
+		for j in range(stations):
+			rows.append(PackedInt32Array())
+		for u: float in warp:
+			var order: Array = columns[u].keys()
+			if order.size()!=stations:
+				return {}
+			order.sort()
+			for j in range(stations):
+				rows[j].append(columns[u][order[j]])
+		for station in range(stations):
+			var row := rows[station]
+			if surface==1 and (station==0 or station==stations-1):
+				for j in range(64):
+					anchors.append(points[row[j]])
 			var centre := Vector3.ZERO
 			for j in range(64):
-				centre += points[row[warp[j]]]/64.0
+				centre += points[row[j]]/64.0
 			var ease := smoothstep(0.41,0.91,absf(centre.x))
 			# Firm interlining in the turned cuff. The hanging sleeve
 			# retains more of the asymmetric settled section.
 			var cuff := smoothstep(0.92,1.20,centre.z)
 			var mix_weight := ease*(0.68+0.21*cuff)
 			for j in range(64):
-				var p := points[row[warp[j]]]
+				var p := points[row[j]]
 				var avg := p*7.0
 				for k in range(1,7):
-					var l: int = row[warp[(j+64-k)%64]]
-					var r: int = row[warp[(j+k)%64]]
+					var l: int = row[(j+64-k)%64]
+					var r: int = row[(j+k)%64]
 					avg += (points[l]+points[r])*(7-k)
 				# Compensate for the kernel's attenuation of the fundamental.
 				var q := centre+(avg/49.0-centre)*1.03947
 				var fit := p.lerp(q,mix_weight)
 				moved[p] = fit
 				if j==0:
-					moved[points[row[warp[64]]]] = fit
+					moved[points[row[64]]] = fit
+	# The six-sided cords have no usable UVs. Their two centrelines
+	# are exactly the edge yarns of the jacquard (radii .007 and .008).
+	var gold: PackedVector3Array = source.surface_get_arrays(2)[Mesh.ARRAY_VERTEX]
+	for p in gold:
+		if moved.has(p):
+			continue
+		var best := 0.009*0.009
+		var delta := Vector3.ZERO
+		for anchor in anchors:
+			var distance := anchor.distance_squared_to(p)
+			if distance<best:
+				best = distance
+				delta = moved[anchor]-anchor
+		moved[p] = p+delta
 	return moved
 
 # Rebuild the fit normals from area-weighted faces across UV cuts and
@@ -388,7 +422,7 @@ func _fit_garment(part: MeshInstance3D, mantle: bool, sleeve: bool = false) -> v
 	if source==null or source.get_blend_shape_count()>0:
 		return
 	var shaped := ArrayMesh.new()
-	var rings := _tailor_rings(source) if sleeve and source.get_surface_count()>=2 else {}
+	var rings := _tailor_rings(source) if sleeve else {}
 	var pieces: Array[Array] = []
 	for surface: int in range(source.get_surface_count()):
 		var data := source.surface_get_arrays(surface)
