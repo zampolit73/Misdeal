@@ -889,11 +889,11 @@
     },
     {
       "id": "WIZARD-W17-DRAPE",
-      "status": "review",
+      "status": "accepted",
       "stream": "table",
       "role": "character",
       "goal": "Свободные складки под локтями и инерция бархата с опорой у стола. Сохранить манжеты W16. Контроль подъёма, возврата и затухания в F6.",
-      "next": "Проверить публикацию результатов W17 на d56175b1 и освободить файлы.",
+      "next": "Завершено",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -906,12 +906,6 @@
       ],
       "source": "docs/qa/WIZARD_W15.md",
       "source_revision": "df11c49380bd53f83ca5d82fa2178b75f87734fa",
-      "owner": "velvet-a764",
-      "paths": [
-        "scripts/qa/dealer_body.gd",
-        "scripts/qa/dealer_fabric.gd",
-        "scripts/qa/table_3d_session.gd"
-      ],
       "checks": {
         "visual": {
           "result": "PASS",
@@ -957,7 +951,8 @@
         }
       },
       "revision": "d56175b13a18336de984da5af40beff6f13bad5b",
-      "stage": "engine_integrated"
+      "stage": "engine_integrated",
+      "accepted_by": "velvet-a764"
     }
   ]
 }
