@@ -1074,11 +1074,11 @@
     },
     {
       "id": "UX20",
-      "status": "review",
+      "status": "accepted",
       "stream": "ux",
       "role": "ui",
       "goal": "Сократить путь от карты до следующего выбора в обоих актах, сохранить автобой, награды и авторскую анимацию.",
-      "next": "Сверить проверки с ревизией интерфейса и закрыть UX20. Слепой тест с Антонием остаётся отдельным наблюдением.",
+      "next": "Завершено",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -1089,24 +1089,6 @@
       ],
       "source": "docs/CONCEPT.md",
       "source_revision": "4d92e099c3f9b906906d4b5efd281d9682e43797",
-      "owner": "ux20-9add",
-      "paths": [
-        "scripts/battle/planning/battle_plan_ui.gd",
-        "scripts/battle/planning/battle_plan_campaign.gd",
-        "scripts/battle/battle.gd",
-        "scripts/battle/victory_journey.gd",
-        "scripts/battle/victory_journey.gd.uid",
-        "scripts/reward/reward.gd",
-        "scripts/core/scene_router.gd",
-        "scripts/travel/travel_transition.gd",
-        "scripts/travel/travel_chrome.gd",
-        "scripts/core/scene_transition.gd",
-        "scripts/dev/act2_southern_road_deck.gd",
-        "scripts/table/table.gd",
-        "scripts/dev/ux20_journey.gd",
-        "scripts/dev/ux20_journey.gd.uid",
-        "docs/qa/UX20.md"
-      ],
       "revision": "e017023b84ba2e10856c3dc2a1046e08f57a9b68",
       "stage": "engine_integrated",
       "checks": {
@@ -1138,7 +1120,8 @@
           "environment": "Godot 4.7.2 · Linux · проверка интерфейса, сохранений и журнала прогонов",
           "by": "ux20-9add"
         }
-      }
+      },
+      "accepted_by": "ux20-9add"
     }
   ]
 }
