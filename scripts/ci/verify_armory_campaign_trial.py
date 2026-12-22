@@ -62,6 +62,14 @@ def last_deal_payments(control):
     return result
 
 
+def victory_destination(saved, card, slot):
+    if saved["scene"] == TABLE:
+        return (not saved["active"] and saved["resolved"] == slot and
+                saved["resolved_ids"].count(card) == 1 and not saved["last_deal"])
+    return (saved["scene"] == REWARD and saved["active"] == card and
+            saved["resolved"] == slot - 1 and card not in saved["resolved_ids"])
+
+
 def check_route(control, trial, digest, mode, matched_card):
     terminal = one(control, "summary")
     need(terminal["state"]["boss"] != terminal["state"]["failed"], "invalid terminal outcome")
@@ -87,8 +95,7 @@ def check_route(control, trial, digest, mode, matched_card):
     for r in results:
         details, saved = r["details"], r["save"]
         if details["won"]:
-            need(saved["scene"] == REWARD and saved["active"] == matched_card and
-                 saved["resolved"] == slot-1 and saved["hp"] == details["hp"] and
+            need(victory_destination(saved, matched_card, slot) and saved["hp"] == details["hp"] and
                  saved["gold"] == details["gold"], "bad victory checkpoint")
         elif saved.get("last_deal"):
             need(saved["scene"] == BATTLE and saved["active"] == matched_card and
@@ -105,7 +112,14 @@ def check_route(control, trial, digest, mode, matched_card):
             need(leave["save"][key] == returned["save"][key] == click["save"][key],
                  f"Continue changed saved {key}")
         rewards = [{"mode":r["details"]["mode"],"id":r["details"]["id"]} for r in rows(trial,"reward")]
-        need(rewards, "no real reward selected")
+        if final["save"]["scene"] == TABLE:
+            before = starts[-1]["details"]["state"]
+            due = 50 if before["build"]["wizard_debt_active"] else 25
+            need(not rewards and leave["save"]["scene"] == TABLE and
+                 final["save"]["gold"] >= before["gold"] + due and
+                 returned["save"]["gold"] == final["save"]["gold"], "automatic payout or resume mismatch")
+        else:
+            need(rewards and leave["save"]["scene"] == REWARD, "no real reward selected")
         point = one(trial,"checkpoint")
         s, d = point["save"], point["details"]
         need(s["scene"] == TABLE and not s["active"] and s["resolved"] == slot and

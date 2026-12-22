@@ -44,12 +44,14 @@ func _should_replace() -> bool:
 	return is_instance_valid(state) and state.cards_resolved+1 == target_slot and not target_card.is_empty() and state.active_card_id == target_card and _eligible(state.get_card(target_card)) and state.selected_encounter_path == state.get_card(target_card).target_path
 
 func _control_scene_action(scene: Node, path: String) -> bool:
-	# Exercise Main -> Continue through the actual validated Reward checkpoint,
-	# before claiming anything. No writes or patched rewards from this driver.
-	if path == "reward" and not target_card.is_empty() and state.active_card_id == target_card:
+	# Exercise Continue from the actual pending choice or settled table.
+	var pending: bool = path == "reward" and not target_card.is_empty() and state.active_card_id == target_card
+	var paid: bool = path == "table" and _settled_target()
+	if pending or paid:
 		if not resume_requested:
 			var checkpoint: Dictionary = save.read_slot(state)
-			if checkpoint.is_empty() or checkpoint.scene != "res://scenes/reward/reward.tscn":
+			var expected := "res://scenes/table/table.tscn" if paid else "res://scenes/reward/reward.tscn"
+			if checkpoint.is_empty() or checkpoint.scene != expected:
 				push_error("KENNELS_CAMPAIGN_TRIAL_FAIL: missing reward checkpoint")
 				quit(1)
 				return true
@@ -66,11 +68,16 @@ func _control_scene_action(scene: Node, path: String) -> bool:
 		return true
 	return false
 
+func _settled_target() -> bool:
+	return not target_card.is_empty() and state.cards_resolved == target_slot and state.active_card_id.is_empty() and state.resolved_card_ids.count(target_card) == 1
+
 func _log(kind: String, fields: Dictionary = {}) -> void:
 	super._log(kind,fields)
 	if not is_instance_valid(state):
 		return
 	var relevant: bool = (kind == "deal" and fields.get("slot") == target_slot) or (state.cards_resolved+1 == target_slot and state.active_card_id == target_card and not target_card.is_empty() and kind in ["battle_start","battle_result","reward","last_deal_accept","defeat_end","resume_leave","resume_click","resume_return"]) or (kind == "checkpoint" and state.cards_resolved == target_slot) or kind == "summary"
+	if _settled_target() and kind in ["battle_result", "resume_leave", "resume_click", "resume_return"]:
+		relevant = true
 	if not relevant:
 		return
 	var data := {"kind":kind,"role":role,"seed":run_seed,"policy":policy,"boss_plan":boss_plan,"slot":target_slot,"mode":trial_mode,"target":target_card,"details":fields}

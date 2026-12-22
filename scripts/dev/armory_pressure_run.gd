@@ -31,6 +31,8 @@ func _choose_control_offer(options: Array, default_pick: Array) -> Array:
 	return default_pick
 
 func _control_scene_action(scene: Node, path: String) -> bool:
+	if path == "table" and _settled_target() and not resume_verified:
+		if super._control_scene_action(scene, path): return true
 	if path == "table" and state.cards_resolved >= target_slot:
 		_log("checkpoint",_snapshot())
 		_log("pressure_end",{"status":"resolved","state":_snapshot(),"selected":selected})
@@ -45,7 +47,7 @@ func _finish(status: String) -> void:
 
 func _log(kind: String, fields: Dictionary = {}) -> void:
 	super._log(kind,fields)
-	if not is_instance_valid(state) or state.cards_resolved+1 != target_slot or target_card.is_empty() or state.active_card_id != target_card:
+	if not is_instance_valid(state) or (not _settled_target() and (state.cards_resolved+1 != target_slot or target_card.is_empty() or state.active_card_id != target_card)):
 		return
 	if kind == "battle_result" and trial_mode == "forge":
 		var h: Node2D = current_scene.armory_hazard

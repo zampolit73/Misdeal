@@ -14,6 +14,12 @@ static func present(battle: Control, review: Button, facts: Dictionary) -> void:
 	walk.context = {"resolved_card_id":facts.id, "party_roles":RunState.party_roles.duplicate(),
 		"jack_companion":RunState.has_jack_companion(), "duration_sec":4.0}
 	battle.add_child(walk)
+	# Armory and Kennels can hold the curtain until a final fall completes.
+	# An independent CanvasLayer must respect that pause and visibility.
+	overlay.visibility_changed.connect(func():
+		walk.visible = overlay.visible
+		walk.set_process(overlay.visible)
+	)
 	for control in [battle.result_scrim, battle.result_backdrop, battle.result_label, battle.result_subtitle]:
 		control.hide()
 	var page := TextureRect.new()

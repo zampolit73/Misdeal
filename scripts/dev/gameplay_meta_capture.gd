@@ -30,6 +30,7 @@ func _run() -> void:
 	state.add_artifact("dead_mans_shield")
 	state.add_artifact("harvest_ring")
 	state.change_hero_hp("knight", state.get_hero_max_hp("knight"))
+	if not _check(archive.highest_oath() == 0, "No unlock before XIII victory"): return
 	if not await _fight_warden(true): return
 	var battle := current_scene
 	if not _check(state.last_battle_won, "Qualified Knight fixture must win XIII"): return
@@ -37,17 +38,11 @@ func _run() -> void:
 	for unit in battle.units:
 		if unit.is_boss: phase_two = unit.enraged
 	if not _check(phase_two, "Real second phase occurred"): return
-	if not _check(archive.highest_oath() == 0, "Do not unlock before the victory reward is settled"): return
+	var settled: Dictionary = save.read_slot(state)
+	if not _check(settled.finished and settled.state.boss_defeated and settled.state.gold == state.gold
+		and settled.state.resolved_card_ids.count("bone_warden") == 1 and archive.highest_oath() == 1,
+		"XIII payout and unlocks must be committed together before Continue"): return
 	battle.continue_button.pressed.emit()
-	if not await _at_scene("/reward/reward.tscn"): return
-	for frame in range(1300):
-		await process_frame
-		if not current_scene.scene_file_path.ends_with("/reward/reward.tscn"): break
-		if root.get_node("SceneTransition").get("_busy"): continue
-		for button in current_scene.reward_buttons:
-			if button.visible and not button.disabled:
-				button.pressed.emit()
-				break
 	if not await _at_scene("/run_end/run_end.tscn"): return
 	if not _check(state.boss_defeated and archive.style_unlocked("knight") and archive.highest_oath() == 1, "Real victory unlocks the protagonist style and oath I"): return
 	if not _check(archive.enemies.has("bone_warden") and archive.enemies.has("skeleton") and archive.relics.has("harvest_ring"), "Real enemy and relic entries"): return
@@ -136,7 +131,7 @@ func _fight_warden(capture_intro: bool = false) -> bool:
 		skip.button_index = MOUSE_BUTTON_LEFT
 		skip.pressed = true
 		root.push_input(skip)
-	if not _check(battle.warden_intro == null and battle.combat_plan_controller.ui.overview.visible
+	if not _check(battle.warden_intro == null and battle.combat_plan_controller.ui.field.visible and battle.combat_plan_controller.ui.start_button.is_visible_in_tree()
 		and not battle.combat_started and warden.position == entry_position, "Intro ends at the original preparation"): return false
 	if not _check(backdrop.texture != seated and backdrop.living_material.get_shader_parameter("source_plate") == backdrop.texture,
 		"Visible backdrop and Living Arenas share the empty throne"): return false

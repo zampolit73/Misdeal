@@ -7,7 +7,7 @@ from pathlib import Path
 from statistics import mean
 
 from verify_armory_campaign_trial import (
-    BATTLE, FORGE, REWARD, TABLE, QA_ID, CANONICAL_SPECIAL_TARGETS, BAD, need, rows, one,
+    BATTLE, FORGE, REWARD, TABLE, QA_ID, CANONICAL_SPECIAL_TARGETS, BAD, need, rows, one, victory_destination,
 )
 
 
@@ -69,8 +69,7 @@ def inspect(path, mode, role, seed, policy, boss_plan, slot):
         if mode == "forge":
             need(actual["art"] and actual["living"] and len(actual["enemies"]) == 3, "wrong forge")
     need(sum(r["path"] == FORGE for r in rows(control,"scene")) == (1 if mode == "forge" else 0), "forge escaped the target")
-    need(result["details"]["won"] and result["save"]["scene"] == REWARD and
-         result["save"]["active"] == target and result["save"]["resolved"] == slot-1, "target win/checkpoint regression")
+    need(result["details"]["won"] and victory_destination(result["save"], target, slot), "target win/checkpoint regression")
     need(leave["details"] == {k: v for k,v in click["details"].items() if k not in ("button","text")} == returned["details"], "Continue changed snapshot")
     for key in ("scene","active","resolved","hp","gold","formation","resolved_ids","last_deal"):
         need(leave["save"][key] == click["save"][key] == returned["save"][key], f"Continue changed {key}")
@@ -78,7 +77,14 @@ def inspect(path, mode, role, seed, policy, boss_plan, slot):
          point["save"]["resolved"] == slot and point["save"]["resolved_ids"].count(target) == 1 and
          point["save"]["hp"] == point["details"]["hp"], "reward resolution")
     rewards = rows(trial,"reward")
-    need(rewards, "no actual reward selected")
+    if result["save"]["scene"] == TABLE:
+        prior = start["details"]["state"]
+        due = 50 if prior["build"]["wizard_debt_active"] else 25
+        need(not rewards and leave["save"]["scene"] == TABLE and
+             result["save"]["gold"] >= prior["gold"] + due and
+             point["save"]["gold"] == result["save"]["gold"], "automatic payout or resume mismatch")
+    else:
+        need(rewards and leave["save"]["scene"] == REWARD, "no actual reward selected")
     need(len(sweeps) == (1 if mode == "forge" else 0), "missing sweep observation")
     if sweeps:
         s = sweeps[0]

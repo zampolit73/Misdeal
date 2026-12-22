@@ -38,21 +38,25 @@ func _run() -> void:
 	battle.continue_button.pressed.emit()
 	if not await _at_scene("/reward/reward.tscn"): return
 	var reward := current_scene
-	for attempt in range(3):
-		if reward.get("reward_mode") == "normal_loot":
-			reward.reward_buttons[0].pressed.emit()
-			break
+	var gold_before: int = state.gold
+	if not _check(reward.reward_mode == "major_upgrade", "First tier choice before automatic gold"): return
+	var chosen := false
+	for frame in 120:
+		if chosen: break
+		await process_frame
+		if reward.reward_input_locked: continue
 		for index in range(reward.reward_buttons.size()):
 			var button: Button = reward.reward_buttons[index]
-			if not button.visible or button.disabled:
-				continue
+			if not button.visible or button.disabled: continue
 			# An Executioner offer can cap the Knight's HP before the rest.
 			var upgrade: HeroUpgradeData = state.get_hero_upgrade(reward.option_ids[index])
 			if upgrade != null and upgrade.hp_bonus >= 0.0:
 				button.pressed.emit()
+				chosen = true
 				break
-		await create_timer(0.25).timeout
+	if not _check(chosen, "A real upgrade was selected"): return
 	if not await _at_scene("/table/table.tscn"): return
+	if not _check(state.gold == gold_before + 25, "Single automatic payout after upgrade"): return
 	if not _check(state.cards_resolved == 4 and state.camp_stop.slot == 4, "Reward leads to IV rest"): return
 	await _capture("first_rest.png")
 	var stop := current_scene.get_node("CampStop")
