@@ -22,11 +22,13 @@ func _ready() -> void:
 	_label(Rect2(34,17,400,42), "Расклад судьбы", 32, true)
 	status = _label(Rect2(36,61,336,32),"",21,false)
 	var discard: String = circle.table.get_node("DiscardCount").text
+	if not circle.road and not RunState.rejected_card_ids.is_empty():
+		discard += "   ·   "+circle._title(RunState.rejected_card_ids.back()).capitalize()
 	var hold := "Удержание свободно"
 	if circle.road:
 		hold = "Южная дорога"
 	elif RunState.has_held_card():
-		hold = "Удержано   ·   " + circle._title(RunState.held_card_id)
+		hold = "Удержано   ·   " + circle._title(RunState.held_card_id).capitalize()
 	elif RunState.fate_hold_used:
 		hold = "Удержание использовано"
 	_label(Rect2(855,23,390,32),hold,21,false,HORIZONTAL_ALIGNMENT_RIGHT)
@@ -60,6 +62,7 @@ func _label(rect: Rect2, value: String, size_px: int, strong: bool, align := HOR
 	label.text = value
 	label.position = rect.position
 	label.size = rect.size
+	label.clip_text = true
 	label.horizontal_alignment = align
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.add_theme_font_override("font",FONT.face(strong))
@@ -120,7 +123,8 @@ func _process(_delta: float) -> void:
 	var broken := floori(circle.count/4.0)
 	if circle.count in [4,8,12] and circle.age < circle.FLIGHT:
 		broken -= 1
-	status.text = "%d / 12     ·     Цепей на XIII   %d" % [circle.count,3-broken]
+	var lock: String = ["Три цепи", "Две цепи", "Одна цепь", "Цепи разбиты"][broken]
+	status.text = "%d / 12     ·     %s" % [circle.count,lock]
 	if closing and amount <= 0.0:
 		queue_free()
 

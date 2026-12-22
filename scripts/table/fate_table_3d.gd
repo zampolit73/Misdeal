@@ -27,6 +27,8 @@ var waiting := false
 var _thread: Node
 var _touch: Button
 var _first_deal := false
+var _hint: Control
+var _hint_y := 0.0
 var _last_pose := Vector3(-1,-1,-1)
 var _deal: Array[Button] = []
 
@@ -49,6 +51,9 @@ func install(host: Control, deck: Node, offers: Array[Button]) -> void:
 	if _first_deal:
 		age = 0.0
 	# The real button owns all gating, navigation and keyboard bindings.
+	_hint = host.get_node("CardInspectHint")
+	_hint_y = _hint.position.y
+	_hint.position.y = 694
 	var action := host.get_node("FateSpreadButton") as Button
 	_touch = Button.new()
 	_touch.name = "ReadFate"
@@ -120,6 +125,8 @@ func _watch_return() -> void:
 		waiting = not road and RunState.get_fate_milestone_due() == count
 
 func _exit_tree() -> void:
+	if is_instance_valid(_hint):
+		_hint.position.y = _hint_y
 	if is_instance_valid(_touch):
 		_touch.hide()
 		_touch.queue_free()
@@ -145,7 +152,7 @@ func _process(delta: float) -> void:
 	var t := smoothstep(0,1,zoom)
 	if t > 0:
 		# Parent resets the seated camera before this child runs each frame.
-		var center := Vector3(0,TABLE_Y,0.38)
+		var center := Vector3(0,TABLE_Y,0.20)
 		var rel := camera.position-center
 		var pitch := lerpf(atan2(rel.y,rel.z),deg_to_rad(72.0),t)
 		var radius := lerpf(Vector2(rel.y,rel.z).length(),6.53,t)
@@ -162,21 +169,29 @@ func _process(delta: float) -> void:
 		_last_pose = stamp
 
 func _pose(t: float) -> void:
-	var center := Vector3(0,TABLE_Y,lerpf(-0.64,0.38,t))
-	var unit := lerpf(0.56,0.795,t)
+	var center := Vector3(0,TABLE_Y,lerpf(-0.79,0.20,t))
+	var unit := lerpf(0.545,0.65 if road else 0.778,t)
 	var elapsed := age-FLIGHT
 	var snap := count > 0 and count%4 == 0 and elapsed < 0.70
 	var sealed := count < 12 or elapsed < 0.19
 	var pulse := 1.0-smoothstep(0.0,0.56,absf(elapsed)) if snap else 0.0
 	for i in 13:
 		var a := TAU*i/12.0
-		var side := (0.25 if i in [3,9] else 0.0)*t
+		# Widen the side stations so the corners do not hide their neighbours.
+		var station: float = [0.0,0.92,1.765,2.61,1.765,0.92][i%6]
+		# The two physical books on the road occupy the outer edges.
+		var depth := -cos(a)*1.60
+		if road:
+			station = [0.0,0.72,1.43,1.93,1.43,0.72][i%6]
+			if i in [2,4,8,10]:
+				depth *= 1.22
 		var target := center
 		if i < 12:
-			target += Vector3(sin(a)*(lerpf(1.82,2.18,t)+side),0,-cos(a)*lerpf(1.18,1.60,t))
+			target.x += lerpf(sin(a)*1.82,station*(1.0 if i<6 else -1.0),t)
+			target.z += lerpf(-cos(a)*1.03,depth,t)
 		var piece := cards[i]
-		var width := unit*(1.32 if i==12 else 1.0)
-		var roll := -sin(a*2)*0.10
+		var width := lerpf(0.72,1.03,t) if i==12 else unit
+		var roll := -sin(a*2)*0.055
 		var p := target
 		var flip := 0.0
 		if _first_deal and i < 12 and age < 1.2:
@@ -205,7 +220,7 @@ func _pose(t: float) -> void:
 			glow.position = center+Vector3.UP*0.002
 			glow.scale = Vector3.ONE*width*(2.2+1.2*pulse)
 			glow.modulate.a = (0.54 if sealed else 0.10)+pulse
-		if selected == i and i < 12:
+		if selected == i and i < 12 and (age >= FLIGHT or i != count-1):
 			p.y += 0.085*t
 			width *= 1.0+0.06*t
 		piece.position = p
