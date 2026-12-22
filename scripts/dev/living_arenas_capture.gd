@@ -170,7 +170,19 @@ func run() -> void:
 					await save_frame(id+"_wave_two")
 					wave_captured = true
 				await process_frame
-			assert(battle.battle_finished and battle.result_label.visible, id+" reached the real result screen")
+			# Ordinary campaign wins replace the legacy label with the journey.
+			# Require a rendered page and a usable action, not only a finished simulation.
+			var journey := battle.get_node_or_null("ResultOverlay/VictoryJourney") as Control
+			var ready := false
+			if journey != null:
+				ready = state.last_battle_won and journey.is_visible_in_tree() and battle.continue_button.is_visible_in_tree() and not battle.continue_button.disabled
+			else:
+				ready = battle.result_label.is_visible_in_tree()
+			if not battle.battle_finished or not ready:
+				push_error(id+" did not reach a visible result screen")
+				quit(1)
+				return
+			print("ARENA_RESULT ",id," ", "VictoryJourney" if journey != null else "Result", " win=", state.last_battle_won)
 			metrics.append({"arena":id,"scenario":"result","won":state.last_battle_won,
 				"party_size":party,"wave":battle.battle_wave_index,
 				"boss_phase_two":battle.boss_reinforcements_spawned,"phase_mix":battle.battle_backdrop.living_phase_mix})

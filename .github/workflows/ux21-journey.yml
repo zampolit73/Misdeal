@@ -6,6 +6,7 @@ on:
       - '.github/workflows/ux21-journey.yml'
       - 'scripts/dev/ux21_journey.gd'
       - 'scripts/dev/ux21_south.gd'
+      - 'scripts/dev/living_arenas_capture.gd'
       - 'scripts/battle/planning/tactical_intent.gd'
       - 'scripts/table/journey_thread.gd'
       - 'scripts/battle/victory_journey.gd'
