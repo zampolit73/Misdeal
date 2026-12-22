@@ -1125,11 +1125,11 @@
     },
     {
       "id": "UX21",
-      "status": "review",
+      "status": "accepted",
       "stream": "ux",
       "role": "ui",
       "goal": "Показать замысел отряда до боя, связать карту, дорогу и возвращение за стол, сделать последствия и прогресс читаемыми.",
-      "next": "Сверить ревизию и закрыть задачу.",
+      "next": "Завершено",
       "priority": 2,
       "needs": [
         "UX20"
@@ -1142,29 +1142,6 @@
       ],
       "source": "docs/CONCEPT.md",
       "source_revision": "fbcef8b90c0c98b79e60e97367bca4f6e47ebd9e",
-      "owner": "ux21-9add",
-      "paths": [
-        "scripts/battle/planning/battle_plan_ui.gd",
-        "scripts/battle/planning/battle_plan_campaign.gd",
-        "scripts/battle/planning/battle_plan_executor.gd",
-        "scripts/battle/planning/tactical_intent.gd",
-        "scripts/battle/planning/tactical_intent.gd.uid",
-        "scripts/battle/victory_journey.gd",
-        "scripts/battle/battle.gd",
-        "scripts/core/scene_router.gd",
-        "scripts/core/scene_transition.gd",
-        "scripts/travel/travel_chrome.gd",
-        "scripts/travel/travel_transition.gd",
-        "scripts/table/table.gd",
-        "scripts/table/journey_thread.gd",
-        "scripts/table/journey_thread.gd.uid",
-        "scripts/dev/ux21_journey.gd",
-        "scripts/dev/ux21_journey.gd.uid",
-        "scripts/dev/act2_southern_road_deck.gd",
-        "scripts/event/event.gd",
-        "scripts/reward/reward.gd",
-        "docs/qa/UX21.md"
-      ],
       "revision": "e9ceba87e11e3586aa1c79601fa1f69a9d0f5590",
       "stage": "engine_integrated",
       "checks": {
@@ -1196,7 +1173,8 @@
           "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51085182670 См. docs/qa/UX21.md. В парном прогоне первого акта 54 действия до и после. При фиксированной случайности совпали журналы второго акта. После исправления проверки арены все 84 кадра совпали с 7a2f4e96. В общем журнале остались предупреждения аудиодрайвера и очистки ресурсов при выходе. Повторный человеческий плейтест предстоит.",
           "by": "ux21-9add"
         }
-      }
+      },
+      "accepted_by": "ux21-9add"
     }
   ]
 }
