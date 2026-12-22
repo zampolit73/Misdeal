@@ -1125,11 +1125,11 @@
     },
     {
       "id": "UX21",
-      "status": "in_progress",
+      "status": "review",
       "stream": "ux",
       "role": "ui",
       "goal": "Показать замысел отряда до боя, связать карту, дорогу и возвращение за стол, сделать последствия и прогресс читаемыми.",
-      "next": "Перепроверить оба интерфейса результата Виселицы и полный нативный проход.",
+      "next": "Сверить ревизию и закрыть задачу.",
       "priority": 2,
       "needs": [
         "UX20"
@@ -1164,7 +1164,39 @@
         "scripts/event/event.gd",
         "scripts/reward/reward.gd",
         "docs/qa/UX21.md"
-      ]
+      ],
+      "revision": "e9ceba87e11e3586aa1c79601fa1f69a9d0f5590",
+      "stage": "engine_integrated",
+      "checks": {
+        "visual": {
+          "result": "PASS",
+          "revision": "e9ceba87e11e3586aa1c79601fa1f69a9d0f5590",
+          "environment": "Godot 4.7.2 · Linux Xvfb / llvmpipe · 1280×720 и 960×540",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51085182700 Проверены кадры до и после в двух разрешениях. Стрелки и зоны на поле, здоровье, ходьба, анимация печати и единственная сводка после ремонта. Для сравнения использован запуск 51053284745.",
+          "by": "ux21-9add"
+        },
+        "native": {
+          "result": "PASS",
+          "revision": "e9ceba87e11e3586aa1c79601fa1f69a9d0f5590",
+          "environment": "Godot 4.7.2 · Linux Xvfb / llvmpipe · 1280×720 и 960×540",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51085182700 Управление мышью, возврат своего плана, бой 7,23 с, одна выплата 25 золота, запись TABLE, возврат и переключение режима сцен. Южная дорога прошла 29 проверок на каждом разрешении.",
+          "by": "ux21-9add"
+        },
+        "targeted": {
+          "result": "PASS",
+          "revision": "e9ceba87e11e3586aa1c79601fa1f69a9d0f5590",
+          "environment": "Godot 4.7.2 · Linux · GUT, нативные проверки и журналы кампании",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51085182670 618/618 тестов GUT, 115194 проверок. 72/72 перехода, 22 встречи, две волны. Подтверждена реальная победа на Виселице с VictoryJourney, 20 циклов открытия и пропуска.",
+          "by": "ux21-9add"
+        },
+        "self": {
+          "result": "PASS",
+          "revision": "e9ceba87e11e3586aa1c79601fa1f69a9d0f5590",
+          "environment": "Godot 4.7.2 · Linux · GUT, нативные проверки и журналы кампании",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51085182670 См. docs/qa/UX21.md. В парном прогоне первого акта 54 действия до и после. При фиксированной случайности совпали журналы второго акта. После исправления проверки арены все 84 кадра совпали с 7a2f4e96. В общем журнале остались предупреждения аудиодрайвера и очистки ресурсов при выходе. Повторный человеческий плейтест предстоит.",
+          "by": "ux21-9add"
+        }
+      }
     }
   ]
 }
