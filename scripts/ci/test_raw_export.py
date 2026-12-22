@@ -174,6 +174,14 @@ class RawExportTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 inspect(invalid,"travel_batch02")
 
+    def test_v5_road_requires_current_full_route(self):
+        marker = "TRAVEL_ROAD_V5_LIVE_SMOKE: 112 contexts · 2245 checks · 0 failures (fallback-only=false)"
+        self.assertEqual(inspect(marker, "v5_road")["functional_gate"], "PASS")
+        for bad in (marker.replace("2245", "2207"), marker.replace("112", "111"),
+                    marker.replace("false", "true"), marker.replace("0 failures", "1 failures")):
+            with self.assertRaises(ValueError):
+                inspect(bad, "v5_road")
+
     def test_v5_gate_requires_full_normal_run_and_rejects_preterminal_errors(self):
         marker = "TRAVEL_MERCHANT_V5_LIVE_SMOKE: 69 V5 contexts · 1879 checks · 0 failures (fallback-only=false)"
         self.assertEqual(inspect(marker, "v5_merchant")["functional_gate"], "PASS")

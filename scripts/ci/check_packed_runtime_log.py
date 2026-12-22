@@ -19,7 +19,7 @@ RESOURCE_LOCATION = re.compile(r"\s+at: clear \(core/io/resource\.cpp:[0-9]+\)")
 V5_STAGES = {
     "v5_merchant": (69, 1879, True, True),
     "v5_forge": (19, 236, True, True),
-    "v5_road": (112, 2207, False, True),
+    "v5_road": (112, 2245, False, True),
     "v5_relic": (39, 1017, False, False),
     "v5_ritual": (54, 1407, False, False),
 }
