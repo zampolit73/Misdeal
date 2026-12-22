@@ -62,9 +62,11 @@ float drape(vec2 uv){
 	// the raised facing. No displacement on the shared row at 43/63.
 	float fan=smoothstep(0.37,0.50,t)*(1.0-smoothstep(0.633,0.678,t));
 	float pinch=grain*(1.0+1.7*(t-0.66))+0.10*sin(8.0*t+handed)-0.075*flex;
-	float darts=ridge((abs(pinch)-0.41)/0.127)+0.56*ridge((pinch+0.78)/0.12);
-	float turn=ridge((t-0.631+0.034*grain-0.011*flex)/0.025);
-	return over*(upper*cap*0.58+elbow*folds*(0.90+0.24*flex)+fan*(0.76*darts+0.86*turn));
+	// Round the dart junction and distribute the wrist gather across
+	// more than two stations, without moving the seam at row 43.
+	float darts=ridge((sqrt(pinch*pinch+0.011)-0.41)/0.158)+0.43*ridge((pinch+0.78)/0.15);
+	float turn=ridge((t-0.616+0.031*grain-0.010*flex)/0.036);
+	return over*(upper*cap*0.58+elbow*folds*(0.78+0.20*flex)+fan*(0.61*darts+0.64*turn));
 }
 void vertex(){
 	pleat_height=0.0;
@@ -86,10 +88,15 @@ void vertex(){
 		// comes down, the lower one carries on past the arm's stop.
 		float pull=velvet_motion.y*0.68-velvet_motion.x*handed*0.25;
 		float path=t-0.426+0.083*side-0.061*top+0.018*handed;
-		float diagonal=ridge((path-pull-0.017*strain.x)/0.044);
-		float tuck=ridge((t-0.546-0.055*side+0.029*top+0.65*pull)/0.034);
-		float roll=loose*(1.0-0.76*smoothstep(0.72,1.0,top))*(diagonal+0.78*tuck);
-		vec3 shift=NORMAL*(0.038*roll);
+		// On the bent elbow the diagonal and return used to add at full
+		// height. Broaden both, ease the valley and limit their shared
+		// crest continuously as the support changes direction.
+		float diagonal=ridge((path-pull-0.017*strain.x)/0.061);
+		float tuck=ridge((t-0.542-0.048*side+0.029*top+0.65*pull)/0.049);
+		float fullness=diagonal+0.60*tuck;
+		float roll=loose*(1.0-0.76*smoothstep(0.72,1.0,top))
+			*fullness*inversesqrt(1.0+0.69*fullness*fullness);
+		vec3 shift=NORMAL*(0.026*roll);
 		shift.xy+=free_edge*(velvet_motion.xy*1.14+vec2(-0.016*handed,-0.090+0.019*strain.x));
 		// Use the actual transformed height, including skinning and the
 		// seat scale. Leave existing low vertices alone near the leather.
@@ -98,8 +105,12 @@ void vertex(){
 		float down=max(0.0,-dot(up,shift));
 		shift+=up*(down*down/(max(0.0001,down+gap)*max(0.01,dot(up,up))));
 		VERTEX+=shift;
-		roll_light=roll;
-		pleat_height+=roll*0.58;
+		roll_light=roll*0.67;
+		pleat_height+=roll*0.44;
+		// Rows 56..63 are the original cuff return. Turn the outer
+		// half over a small cord, leaving the skin edge and welt fixed.
+		float facing_roll=smoothstep(56.0,58.0,t*63.0)*(1.0-smoothstep(58.0,61.0,t*63.0));
+		VERTEX+=NORMAL*(0.008*facing_roll*(0.62+0.38*smoothstep(-0.74,0.34,top)));
 	}
 }
 float grain(vec2 cell) {
@@ -456,13 +467,36 @@ void fragment(){
 			EMISSION+=nap_key*max(0.0,roll_light)*rake*silk_nap*(1.0-0.71*inset);
 			ROUGHNESS-=0.075*max(0.0,roll_light);
 			ALBEDO+=antique*bullion*0.31;
-			// Narrow turned silk facing visible below the embroidered cuff.
-			float turnback=smoothstep(0.884,0.914,t)*(1.0-smoothstep(0.937,0.972,t));
-			EMISSION+=vec3(0.084,0.036,0.032)*turnback*(0.50+0.50*rake)*tuft;
 			float height_bias=corded-0.54*valley+0.30*sprig+0.19*bloom;
 			vec2 ridge_slope=vec2(-dFdx(height_bias),dFdy(height_bias));
 			NORMAL=normalize(NORMAL+vec3(clamp(ridge_slope,vec2(-0.2),vec2(0.2)),0.0)*detail);
 			ROUGHNESS=mix(ROUGHNESS,0.46,clamp(0.19*inset+0.75*bullion,0.0,1.0));
+
+			// Madder silk, dark against the wrist and under the old gold
+			// welt. Both folded edges remain on the skinned return.
+			float row=t*63.0-56.0;
+			float pixel_row=clamp(fwidth(row),0.018,2.0);
+			float facing_mask=smoothstep(-0.12,0.35,row);
+			float silk_fold=(row-2.03)*0.97;
+			float round_lip=exp(-silk_fold*silk_fold);
+			float inner_shade=1.0-0.82*smoothstep(2.4,5.25,row);
+			float shade_welt=0.43+0.57*smoothstep(0.0,1.16,row);
+			float satin_light=(0.44+0.55*rake+0.29*polish)*inner_shade*shade_welt;
+			// A backstitch on the outward face shrinks to a continuous,
+			// dull line at playing distance. Close the repeat at the UV seam.
+			float stitch_phase=p.x*72.0+row*0.18;
+			float resolve=1.0-smoothstep(0.21,0.51,fwidth(stitch_phase));
+			float dash_coverage=mix(0.54,1.0-smoothstep(0.18,0.35,abs(fract(stitch_phase)-0.5)),resolve);
+			float needle=abs(row-1.10-0.035*sin(p.x*75.39822));
+			float seam_yarn=(1.0-smoothstep(0.035,0.105+0.50*pixel_row,needle))*min(1.0,0.22/pixel_row);
+			vec3 wine_silk=vec3(0.222,0.041,0.049)*(0.87+0.21*tuft+0.09*brushed);
+			vec3 fold_glint=mix(vec3(0.139,0.059,0.028),vec3(0.081,0.057,0.086),window_wrap);
+			vec3 facing_color=wine_silk+round_lip*fold_glint*(0.50+0.60*plush+0.28*brush_dir);
+			facing_color+=vec3(0.34,0.18,0.065)*seam_yarn*dash_coverage;
+			ALBEDO=mix(ALBEDO,0.71*facing_color*inner_shade*shade_welt,facing_mask);
+			EMISSION=mix(EMISSION,facing_color*satin_light,facing_mask);
+			ROUGHNESS=mix(ROUGHNESS,0.74-0.17*round_lip,facing_mask);
+			SPECULAR=mix(SPECULAR,0.10+0.12*round_lip,facing_mask);
 		}else{
 			// Retain the original jacquard. Pick out the low-contrast
 			// couching threads against an oxblood satin foundation.
