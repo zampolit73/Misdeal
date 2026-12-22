@@ -99,6 +99,12 @@ func test_real_event_scene_resolves_and_next_table_deals() -> void:
 		assert_true((table.get_node("Cards/BonePatrolCard") as Button).visible)
 
 
+class VictoryProbe extends Node:
+	var _busy := false
+	var paths: Array[String] = []
+	func change_to(path: String) -> void: paths.append(path)
+
+
 func test_real_battle_victory_opens_major_upgrade_then_loot() -> void:
 	var combat := _advance_to_first_combat()
 	assert_not_null(combat)
@@ -123,14 +129,25 @@ func test_real_battle_victory_opens_major_upgrade_then_loot() -> void:
 	assert_false(upgrades.is_empty())
 	if upgrades.is_empty():
 		return
-	assert_true(RunState.claim_major_upgrade(upgrades[0]))
-	reward.call("_setup_card_reward")
-	assert_eq(str(reward.get("reward_mode")), "normal_loot")
+	var original := get_tree().root.get_node("SceneTransition")
+	original.name = "TransitionBeforeVictoryTest"
+	var probe := VictoryProbe.new()
+	probe.name = "SceneTransition"
+	get_tree().root.add_child(probe)
 	var old_gold: int = RunState.gold
 	var expected_loot: int = 25 * RunState.get_reward_multiplier()
-	RunState.apply_reward("blood_coin")
+	var choice: String = reward.option_ids[0]
+	await get_tree().create_timer(0.6).timeout
+	reward.reward_buttons[0].pressed.emit()
+	for frame in 240:
+		if not probe.paths.is_empty(): break
+		await get_tree().process_frame
+	var paths := probe.paths.duplicate()
+	probe.free()
+	original.name = "SceneTransition"
+	assert_eq(paths, [TABLE])
+	assert_true(RunState.has_hero_upgrade(choice))
 	assert_eq(RunState.gold, old_gold + expected_loot)
-	RunState.complete_active_card()
 	assert_eq(RunState.deals_survived, 1)
 	assert_false(RunState.has_active_card())
 	var table := _scene(TABLE)
@@ -162,13 +179,13 @@ func test_boss_xiii_reward_reaches_real_run_end_screen() -> void:
 	if battle == null:
 		return
 	assert_true(bool(battle.call("_is_boss_encounter")))
+	var gold_before := RunState.gold
+	var due := 25 * RunState.get_reward_multiplier()
 	battle.call("_finish_battle", true)
-	var reward := _scene(REWARD)
-	if reward == null:
-		return
-	assert_eq(str(reward.get("reward_mode")), "normal_loot")
-	RunState.apply_reward("blood_coin")
-	RunState.complete_active_card()
+	assert_eq(RunState.gold, gold_before + due)
+	assert_eq(RunState.resolved_card_ids.count(RunState.BOSS_CARD_ID), 1)
+	assert_true(battle.has_node("ResultOverlay/VictoryJourney"))
+	assert_eq(battle.continue_button.text, "ИТОГИ АКТА")
 	assert_true(RunState.boss_defeated)
 	assert_true(RunState.is_run_complete())
 	assert_eq(RunState.cards_resolved, 12, "Boss is XIII, not a thirteenth pre-boss card")

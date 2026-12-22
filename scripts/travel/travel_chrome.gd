@@ -7,7 +7,12 @@ const SETTINGS := "user://journey.cfg"
 const ROUTINE := ["gravedigger_shop", "candle_seller", "borrowed_boots", "ash_rest"]
 const QUIET := ["passed", "pass", "leave", "untouched", "leave_lost"]
 
+# Dedicated film captures need every branch in a fresh process. Do not
+# overwrite the player's preference to exercise those routes.
+static var full_capture := false
+
 static func all_scenes() -> bool:
+	if full_capture: return true
 	var preferences := ConfigFile.new()
 	return preferences.load(SETTINGS) == OK and preferences.get_value("journey", "all", false) == true
 

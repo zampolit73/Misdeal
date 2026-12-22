@@ -33,6 +33,9 @@ static func present(battle: Control, review: Button, facts: Dictionary) -> void:
 	page.texture = texture
 	page.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	overlay.add_child(page)
+	# Godot dispatches GUI input in reverse tree order, independently of z_index.
+	# Keep the click shield behind both actions, including delayed curtain reveals.
+	overlay.move_child(page, 0)
 	RESULT._place(page, Rect2(0,0,1280,720))
 	page.draw.connect(func():
 		for y in [195, 402, 566]:

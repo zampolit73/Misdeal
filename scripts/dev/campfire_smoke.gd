@@ -4,7 +4,9 @@ var SAVE: Script
 const EVENTS := preload("res://scripts/event/final_five_events.gd")
 const CATALOG := preload("res://scripts/travel/travel_catalog.gd")
 var dest := ""
-func _initialize() -> void: call_deferred("run")
+func _initialize() -> void:
+	preload("res://scripts/travel/travel_chrome.gd").full_capture = true
+	call_deferred("run")
 func run() -> void:
 	SAVE = load("res://scripts/core/run_save_service.gd") as Script
 	dest=OS.get_cmdline_user_args()[0] if not OS.get_cmdline_user_args().is_empty() else "res://.tmp/scene04/native"

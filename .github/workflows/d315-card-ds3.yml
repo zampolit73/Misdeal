@@ -18,6 +18,7 @@ on:
       - 'scripts/table/camp_rest_view.gd'
       - 'assets/pixel/ui/camp_rest_v2/layout_1280x720.json'
       - 'tests/unit/test_run_camp_stops.gd'
+      - 'tests/unit/test_visual_polish.gd'
       - 'scripts/dev/visual_polish_matrix.gd'
       - 'tests/unit/test_unified_card_system_v1.gd'
       - 'shaders/card_ds3_ink.gdshader'

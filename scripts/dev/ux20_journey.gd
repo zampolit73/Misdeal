@@ -15,6 +15,25 @@ func _shot(label: String) -> void:
 	if not verify(image.save_png(folder.path_join(label + ".png")) == OK, "save " + label): return
 	print("UX_FRAME ",label," ",image.get_size())
 
+func _point(button: Button, click := true) -> bool:
+	var point := button.get_global_rect().get_center()
+	var motion := InputEventMouseMotion.new()
+	motion.position = point
+	root.push_input(motion, true)
+	await _frames(1)
+	if not verify(root.gui_get_hovered_control() == button, "pointer reaches " + button.text): return false
+	if click:
+		for down in [true, false]:
+			var event := InputEventMouseButton.new()
+			event.button_index = MOUSE_BUTTON_LEFT
+			event.pressed = down
+			event.button_mask = MOUSE_BUTTON_MASK_LEFT if down else 0
+			event.position = point
+			event.global_position = point
+			root.push_input(event, true)
+			await _frames(1)
+	return true
+
 func _run() -> void:
 	if not OS.get_user_data_dir().begins_with("/tmp/misdeal-control-"):
 		quit(2)
@@ -36,11 +55,11 @@ func _run() -> void:
 	driver.resize_plan("mage", 2)
 	var custom: Array = driver.plans.mage.orders.duplicate(true)
 	for id in ["defense", "hunt", "assault"]:
-		ui.quick_buttons[id].pressed.emit()
+		if not await _point(ui.quick_buttons[id]): return
 		for role in driver.plans:
 			var orders: Array = driver.plans[role].orders
 			if not verify(orders.size()==1 and orders[0].tactic==id and orders[0].priority==("support" if id=="hunt" else "nearest"), "quick plan " + id): return
-	ui.restore_button.pressed.emit()
+	if not await _point(ui.restore_button): return
 	if not verify(driver.plans.mage.orders == custom and not battle.combat_started, "reversible preset"): return
 	ui.quick_buttons.assault.pressed.emit()
 	if ui.field.visible: ui.open_plan_button.pressed.emit()
@@ -50,7 +69,7 @@ func _run() -> void:
 	await _frames(3)
 	await _shot("03_field")
 	if not ui.start_button.is_visible_in_tree(): ui.open_plan_button.pressed.emit()
-	ui.start_button.pressed.emit()
+	if not await _point(ui.start_button): return
 	var initial_gold: int = state.gold
 	for n in 1200:
 		await _frames(1)
@@ -68,7 +87,9 @@ func _run() -> void:
 		await _frames(3)
 		await _shot("motion%02d" % i)
 	if not verify(battle.continue_button.is_visible_in_tree() and not battle.continue_button.disabled, "valid victory action"): return
-	battle.continue_button.pressed.emit()
+	if not await _point(driver.review_button, false): return
+	if not await _point(battle.continue_button): return
+	if not verify(battle._result_navigation_started, "real click navigated"): return
 	battle.continue_button.pressed.emit()
 	for n in 1500:
 		await _frames(1)

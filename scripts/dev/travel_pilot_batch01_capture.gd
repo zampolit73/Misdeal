@@ -2,7 +2,9 @@ extends SceneTree
 const PILOT := preload("res://scripts/dev/travel_pilot_batch01_playtest.gd")
 var SAVE: Script
 var dest := ""
-func _initialize() -> void: call_deferred("run")
+func _initialize() -> void:
+	preload("res://scripts/travel/travel_chrome.gd").full_capture = true
+	call_deferred("run")
 func wait_for_table() -> void:
 	var deadline := Time.get_ticks_msec()+12000
 	while current_scene==null or current_scene.scene_file_path!="res://scenes/table/table.tscn" or root.has_node("TravelTransition") or bool(root.get_node("SceneTransition").get("_busy")):

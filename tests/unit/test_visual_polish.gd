@@ -165,14 +165,15 @@ func test_victory_action_draws_in_front_of_its_result_scrim() -> void:
 	var battle := _open("res://scenes/battle/battle.tscn")
 	battle.call("_finish_battle",true)
 	var button := battle.get_node("ResultOverlay/ContinueButton") as Button
-	var scrim := battle.get_node("ResultOverlay/ResultScrim") as Control
-	assert_true(button.visible)
+	var page := battle.get_node("ResultOverlay/VictoryJourney") as Control
+	assert_false(battle.get_node("ResultOverlay/ResultScrim").visible)
+	assert_true(button.is_visible_in_tree() and page.is_visible_in_tree())
 	assert_false(button.disabled)
-	assert_true(button.get_canvas() == scrim.get_canvas())
-	assert_gt(button.z_index,scrim.z_index)
-	var result_panel := battle.get_node("ResultOverlay/ResultBackdrop") as Panel
-	assert_true(result_panel.get_rect().encloses(button.get_rect()), "Victory V2 action lies inside its real result plate")
-	assert_eq(button.position, Vector2(650, 432))
+	assert_true(button.get_canvas() == page.get_canvas())
+	assert_gt(button.z_index, page.z_index)
+	assert_true(page.get_rect().encloses(button.get_rect()), "Victory action lies within the walk")
+	assert_eq(button.position - page.position, Vector2(60, 596))
+	assert_lt(button.get_rect().end.x, page.position.x + 640, "Action stays clear of the party")
 	assert_false(button.pressed.get_connections().is_empty())
 
 

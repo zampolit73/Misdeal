@@ -6,7 +6,9 @@ var dest := ""
 var rendering := false
 var records: Array[Dictionary] = []
 
-func _initialize() -> void: call_deferred("run")
+func _initialize() -> void:
+	preload("res://scripts/travel/travel_chrome.gd").full_capture = true
+	call_deferred("run")
 
 func wait_for_table() -> void:
 	var deadline := Time.get_ticks_msec()+15000

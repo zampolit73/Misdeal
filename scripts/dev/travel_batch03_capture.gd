@@ -27,6 +27,7 @@ var _dest := ""
 var _render := false
 
 func _initialize() -> void:
+	preload("res://scripts/travel/travel_chrome.gd").full_capture = true
 	call_deferred("run")
 
 func _prepare(id: String, action: String, party: String, index: int) -> void:

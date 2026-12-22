@@ -13,6 +13,7 @@ var failures := 0
 var cases := 0
 
 func _initialize() -> void:
+	preload("res://scripts/travel/travel_chrome.gd").full_capture = true
 	_run.call_deferred()
 
 func _check(ok: bool, message: String) -> void:
