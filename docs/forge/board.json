@@ -889,11 +889,11 @@
     },
     {
       "id": "WIZARD-W17-DRAPE",
-      "status": "in_progress",
+      "status": "review",
       "stream": "table",
       "role": "character",
       "goal": "Свободные складки под локтями и инерция бархата с опорой у стола. Сохранить манжеты W16. Контроль подъёма, возврата и затухания в F6.",
-      "next": "Сверить W16 и W17 на общей камере, 46 пар сброса с включённым и отключённым провисанием, оба акта, контакт и возврат.",
+      "next": "Проверить публикацию результатов W17 на d56175b1 и освободить файлы.",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -911,7 +911,53 @@
         "scripts/qa/dealer_body.gd",
         "scripts/qa/dealer_fabric.gd",
         "scripts/qa/table_3d_session.gd"
-      ]
+      ],
+      "checks": {
+        "visual": {
+          "result": "PASS",
+          "revision": "d56175b13a18336de984da5af40beff6f13bad5b",
+          "environment": "Godot 4.7.2 Compatibility Linux llvmpipe",
+          "by": "velvet-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50958615441/job/157315330869 Compared W16 and W17 on the same cameras in the hall and on the road. Wrist pose and binding held. Fixed camera release toggles W17 cloth only."
+        },
+        "motion": {
+          "result": "PASS",
+          "revision": "d56175b13a18336de984da5af40beff6f13bad5b",
+          "environment": "Godot 4.7.2 Compatibility Linux llvmpipe",
+          "by": "velvet-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50958615441/job/157315330869 LIVE_SLEEVE_PASS peak=0.0295431 tail=0.0000792. 46 fixed-camera pairs on a single discard followed by settling. Both arms also sampled locally at 24/30/60/120 Hz with Godot 4.8 test rig."
+        },
+        "native": {
+          "result": "PASS",
+          "revision": "d56175b13a18336de984da5af40beff6f13bad5b",
+          "environment": "Godot 4.7.2 Compatibility Linux llvmpipe",
+          "by": "velvet-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50958615441/job/157315331213 F5 both acts, F4, events and resume."
+        },
+        "targeted": {
+          "result": "PASS",
+          "revision": "d56175b13a18336de984da5af40beff6f13bad5b",
+          "environment": "Godot 4.7.2 GUT",
+          "by": "velvet-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50958615459/job/157315666567 614/614 GUT and Travel Batch 03"
+        },
+        "layout": {
+          "result": "PASS",
+          "revision": "d56175b13a18336de984da5af40beff6f13bad5b",
+          "environment": "Godot 4.7.2 Compatibility Linux llvmpipe",
+          "by": "velvet-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50958615441/job/157315331110 960x540 hand clearance, overlays, F4 and offer focus."
+        },
+        "self": {
+          "result": "PASS",
+          "revision": "d56175b13a18336de984da5af40beff6f13bad5b",
+          "environment": "Godot 4.7.2 Compatibility Linux llvmpipe",
+          "by": "velvet-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50958615441/job/157315331110 Native return, battle, contact and campaign. Floor constraint approximates support, no full cloth solver or target GPU claim."
+        }
+      },
+      "revision": "d56175b13a18336de984da5af40beff6f13bad5b",
+      "stage": "engine_integrated"
     }
   ]
 }
