@@ -2,6 +2,8 @@ extends SceneTree
 const RUN := preload("res://scripts/core/act2_southern_road_run.gd")
 const BATTLE := "res://scenes/battle/battle.tscn"
 const DRIVER := "res://scripts/dev/act2_deck_battle.gd"
+var build := 0
+var health_pct := 100
 var failed := false
 const ORDERS := preload("res://scripts/battle/planning/battle_plan_presets.gd")
 var plan := "assault"
@@ -15,18 +17,19 @@ func _run() -> void:
 	if not OS.get_user_data_dir().begins_with("/tmp/misdeal-control-"):
 		quit(2)
 		return
-	for id in ["act2_false_pass","act2_two_captains_yard",RUN.BOSS_ID]:
-		for party in [["mage"],["knight"],["ranger"],["knight","ranger","mage"]]:
-			for variant in [0,1]:
-				await _trial(id,party,variant)
-	for party in [["mage"],["ranger"]]:
-		for tactic in ["assault","hunt","staged","defense"]:
-			plan = tactic
-			for relic in ["","mourning_knot","iron_rosary"]:
-				gear = relic
-				for escort in [true,false]:
-					alone = not escort
-					await _trial(RUN.BOSS_ID,party,1)
+	plan = "defense"
+	gear = "mourning_knot"
+	await _trial(RUN.BOSS_ID, ["ranger"], 1)
+	gear = ""
+	for pct in [100,75]:
+		health_pct = pct
+		for upgrades in 8:
+			build = upgrades
+			for tactic in ["assault","hunt","staged","defense"]:
+				plan = tactic
+				for convoy in 3:
+					alone = convoy == 2
+					await _trial(RUN.BOSS_ID,["mage"],0 if convoy == 0 else 1)
 	print("ECHO_PAIRS_DONE ",not failed)
 	quit(1 if failed else 0)
 
@@ -37,6 +40,10 @@ func _trial(id: String, party: Array, variant: int) -> void:
 	state.choose_protagonist(party.front())
 	for role in party.slice(1): state.recruit_companion(role,"QA")
 	if not gear.is_empty() and not state.add_artifact(gear): failed = true
+	for idx in 3:
+		if (build & (1 << idx)) != 0:
+			if not state.add_hero_upgrade(["mage_wildfire","mage_glass_heart","mage_overload"][idx]): failed = true
+	state.hero_current_hp[party.front()] = state.get_hero_max_hp(party.front()) * float(health_pct) / 100.0
 	var road := RUN.new()
 	road.setup(713)
 	if alone: road.facts.deserters_left = true
@@ -69,10 +76,13 @@ func _trial(id: String, party: Array, variant: int) -> void:
 					target_stats = str(unit.max_hp)+"/"+str(unit.damage)
 		await process_frame
 	var hp := 0.0
+	var survivors := 0
 	for hero in battle.units:
-		if hero.team == 0 and hero.alive: hp += hero.hp
+		if hero.team == 0 and hero.alive:
+			hp += hero.hp
+			survivors += 1
 	if not battle.battle_finished: failed = true
-	print("ECHO_PAIR ",id," ",party," ",variant," ",plan," ",gear," alone=",alone," won=",state.last_battle_won," hp=",snappedf(hp,0.1)," time=",snappedf(battle.combat_elapsed,0.1)," reserve=",target_stats," ",battle._loss_readout(true) if not state.last_battle_won else "")
+	print("ECHO_PAIR ",id," ",party," ",variant," ",plan," ",gear," alone=",alone," won=",state.last_battle_won," hp=","%.15f" % hp," live=",survivors," build=",build," pct=",health_pct," time=",snappedf(battle.combat_elapsed,0.1)," reserve=",target_stats," ",battle._loss_readout(true) if not state.last_battle_won else "")
 	battle.queue_free()
 	await process_frame
 	await process_frame

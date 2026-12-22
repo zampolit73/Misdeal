@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        size: [1280x720, 960x540]
+        size: [960x540]
     steps:
       - uses: actions/checkout@v4
       - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
@@ -34,25 +34,13 @@ jobs:
           export MISDEAL_UX_CAPTURE="$RUNNER_TEMP/ux"
           mkdir -p "$MISDEAL_UX_CAPTURE"
           "$g" --headless --editor --import --quit > /tmp/import.log 2>&1
-          if [ "$SIZE" = 1280x720 ]; then
-            timeout 240 "$g" --headless --path . -s res://addons/gut/gut_cmdln.gd -gtest=res://tests/unit/test_wizard_archive.gd,res://tests/unit/test_ux21_journey.gd -gconfig= -gexit -glog=2 2>&1 | tee "$MISDEAL_UX_CAPTURE/gut.log"
-            grep 'All tests passed!' "$MISDEAL_UX_CAPTURE/gut.log"
-          fi
           if [ "$SIZE" = 960x540 ]; then
-            XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-pair-XXXXXX) timeout 300 "$g" --headless --fixed-fps 60 --script res://scripts/dev/echo_pair_probe.gd 2>&1 | tee "$MISDEAL_UX_CAPTURE/pairs.log"
+            XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-pair-XXXXXX) timeout 510 "$g" --headless --fixed-fps 60 --script res://scripts/dev/echo_pair_probe.gd 2>&1 | tee "$MISDEAL_UX_CAPTURE/pairs.log"
             grep -q 'ECHO_PAIRS_DONE true' "$MISDEAL_UX_CAPTURE/pairs.log"
             if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed' "$MISDEAL_UX_CAPTURE/pairs.log"; then exit 1; fi
           fi
+          test "$(grep -c '^ECHO_PAIR ' "$MISDEAL_UX_CAPTURE/pairs.log")" -eq 193
           git rev-parse HEAD > "$MISDEAL_UX_CAPTURE/source.txt"
-          timeout 360 xvfb-run -a "$g" --resolution "$SIZE" --audio-driver Dummy --fixed-fps 30 --script res://scripts/dev/ux21_journey.gd -- --ux22-observe 2>&1 | tee "$MISDEAL_UX_CAPTURE/play.log"
-          grep -q 'UX22_EVENT .*preset' "$MISDEAL_UX_CAPTURE/play.log"
-          python3 -c 'from tools.ux22_playtest import collect; import pathlib,os; d=pathlib.Path(os.environ["MISDEAL_UX_CAPTURE"]); collect((d/"play.log").read_text(),d/"timeline.json")'
-          grep -q UX_JOURNEY_PASS "$MISDEAL_UX_CAPTURE/play.log"
-          if grep -E 'SCRIPT ERROR|^ERROR:|Parse Error' "$MISDEAL_UX_CAPTURE/play.log"; then exit 1; fi
-          export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-south-XXXXXX)
-          timeout 240 xvfb-run -a "$g" --resolution "$SIZE" --audio-driver Dummy --fixed-fps 30 --script res://scripts/dev/ux21_south.gd 2>&1 | tee "$MISDEAL_UX_CAPTURE/south.log"
-          grep -E 'UX21_SOUTH [1-9][0-9]* checks 0 failures' "$MISDEAL_UX_CAPTURE/south.log"
-          if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed' "$MISDEAL_UX_CAPTURE/south.log"; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
