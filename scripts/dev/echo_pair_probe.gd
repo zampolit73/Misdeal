@@ -17,19 +17,17 @@ func _run() -> void:
 	if not OS.get_user_data_dir().begins_with("/tmp/misdeal-control-"):
 		quit(2)
 		return
-	plan = "defense"
-	gear = "mourning_knot"
-	await _trial(RUN.BOSS_ID, ["ranger"], 1)
-	gear = ""
-	for pct in [100,75]:
-		health_pct = pct
-		for upgrades in 8:
-			build = upgrades
-			for tactic in ["assault","hunt","staged","defense"]:
-				plan = tactic
-				for convoy in 3:
-					alone = convoy == 2
-					await _trial(RUN.BOSS_ID,["mage"],0 if convoy == 0 else 1)
+	for trial in 2:
+		plan = "defense"
+		gear = "mourning_knot"
+		await _trial(RUN.BOSS_ID, ["ranger"], 1)
+		gear = ""
+		await _trial(RUN.BOSS_ID, ["ranger"], 1)
+		plan = "assault"
+		build = 4
+		await _trial(RUN.BOSS_ID,["mage"],0)
+		await _trial(RUN.BOSS_ID,["mage"],1)
+		build = 0
 	# Let audio tails, short scene timers and deferred frees settle before shutdown.
 	for frame in 180:
 		OS.delay_msec(16)

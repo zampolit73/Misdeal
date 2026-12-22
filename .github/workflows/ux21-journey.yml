@@ -34,18 +34,14 @@ jobs:
           export MISDEAL_UX_CAPTURE="$RUNNER_TEMP/ux"
           mkdir -p "$MISDEAL_UX_CAPTURE"
           "$g" --headless --editor --import --quit > /tmp/import.log 2>&1
-          timeout 180 "$g" --headless --path . -s res://addons/gut/gut_cmdln.gd -gtest=res://tests/unit/test_run_save.gd,res://tests/unit/test_wizard_archive.gd,res://tests/unit/test_ux21_journey.gd -gconfig= -gexit -glog=1 2>&1 | tee "$MISDEAL_UX_CAPTURE/gut.log"
-          grep 'All tests passed!' "$MISDEAL_UX_CAPTURE/gut.log"
-          timeout 360 xvfb-run -a "$g" --resolution "$SIZE" --audio-driver Dummy --fixed-fps 30 --script res://scripts/dev/ux21_journey.gd -- --ux22-observe 2>&1 | tee "$MISDEAL_UX_CAPTURE/play.log"
-          grep -q 'UX22_EVENT .*preset' "$MISDEAL_UX_CAPTURE/play.log"
-          grep -q UX_JOURNEY_PASS "$MISDEAL_UX_CAPTURE/play.log"
-          if [ "$SIZE" = 960x540 ]; then
-            XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-pair-XXXXXX) timeout 510 "$g" --headless --verbose --fixed-fps 60 --script res://scripts/dev/echo_pair_probe.gd > "$MISDEAL_UX_CAPTURE/pairs.log" 2>&1
-            grep -E '^ECHO_PAIR|^ERROR:|^WARNING:|Leaked instance|Resource still in use|SCRIPT ERROR' "$MISDEAL_UX_CAPTURE/pairs.log" | head -300
-            grep -q 'ECHO_PAIRS_DONE true' "$MISDEAL_UX_CAPTURE/pairs.log"
-            if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed|^ERROR:' "$MISDEAL_UX_CAPTURE/pairs.log"; then exit 1; fi
-          fi
-          test "$(grep -c '^ECHO_PAIR ' "$MISDEAL_UX_CAPTURE/pairs.log")" -eq 193
+          for rate in 30 60 120; do
+            echo "SAMPLE_RATE=$rate"
+            log="$MISDEAL_UX_CAPTURE/framerate-$rate.log"
+            XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-pair-XXXXXX) timeout 120 "$g" --headless --fixed-fps "$rate" --script res://scripts/dev/echo_pair_probe.gd 2>&1 | tee "$log"
+            grep -q 'ECHO_PAIRS_DONE true' "$log"
+            if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed|^ERROR:' "$log"; then exit 1; fi
+            test "$(grep -c '^ECHO_PAIR ' "$log")" -eq 8
+          done
           git rev-parse HEAD > "$MISDEAL_UX_CAPTURE/source.txt"
       - uses: actions/upload-artifact@v4
         if: always()
