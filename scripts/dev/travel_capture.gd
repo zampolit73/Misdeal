@@ -42,25 +42,19 @@ func run() -> void:
 	await open_scene("res://scenes/battle/battle.tscn")
 	# Inject only victory, then exercise actual Reward buttons and routing.
 	current_scene._finish_battle(true)
+	assert(current_scene.has_node("ResultOverlay/VictoryJourney"))
+	await create_timer(1.20).timeout
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png(dest.path_join("reward_departure.png"))
 	current_scene.get_node("ResultOverlay/ContinueButton").pressed.emit()
 	await wait_scene("res://scenes/reward/reward.tscn")
 	assert(not root.has_node("TravelTransition"))
-	if current_scene.reward_mode=="major_upgrade":
-		current_scene.reward_buttons[0].pressed.emit()
-		while current_scene.reward_mode=="major_upgrade": await process_frame
+	assert(current_scene.reward_mode=="major_upgrade")
 	var before_gold: int=state.gold
 	current_scene.reward_buttons[0].pressed.emit()
-	while not root.has_node("TravelTransition"): await process_frame
-	assert(state.cards_resolved==1 and state.gold>before_gold)
-	var paid_gold: int=state.gold
-	# Natural ending as well as Event's immediate skip, through the real veil.
-	root.get_node("TravelTransition").tree_exiting.connect(func(): veil_at_dismiss.append(root.get_node("SceneTransition").get("_veil").modulate.a))
-	await create_timer(3.65).timeout
-	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png(dest.path_join("reward_departure.png"))
 	await wait_scene("res://scenes/table/table.tscn")
-	assert(veil_at_dismiss.size()==2 and veil_at_dismiss[1]==1.0)
-	assert(state.cards_resolved==1 and state.gold==paid_gold)
+	assert(not root.has_node("TravelTransition"))
+	assert(state.cards_resolved==1 and state.gold==before_gold+25)
 	# Saved Table loads directly through existing router, no presentation replay.
 	var service: RefCounted = load("res://scripts/core/run_save_service.gd").new()
 	var slot: Dictionary=service.snapshot(state)
@@ -74,7 +68,7 @@ func run() -> void:
 	current_scene.queue_free()
 	await process_frame
 	await process_frame
-	print("TRAVEL_NATIVE_PASS: frames; Event -> Travel -> Table; Battle(result) -> Reward -> Travel -> Table; direct load")
+	print("TRAVEL_NATIVE_PASS: frames; Event -> Travel -> Table; Battle(walk + result) -> Upgrade -> Table; direct load")
 	quit()
 func open_scene(path: String) -> void:
 	change_scene_to_file(path)

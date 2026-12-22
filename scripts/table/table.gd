@@ -16,9 +16,9 @@ const CARD_LORE_INSPECT_SCENE := preload("res://scenes/table/card_lore_inspect.t
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
 const CARD_LIFT := preload("res://scripts/table/table_card_lift.gd")
 const NAVIGATION := preload("res://scripts/table/table_navigation_v5.gd")
-const FIRST_DEAL_LINE := "Выбери одну карту — другую сброшу. ПКМ — подробности."
+const FIRST_DEAL_LINE := "Одну карту проживёшь. Другую я сброшу. ПКМ — подробности."
 const FIRST_HELD_LINE := "Эту карту я верну через две раздачи. Выбирай другую."
-const SECOND_DEAL_LINE := "Двенадцать карт, затем XIII — бой с надзирателем."
+const SECOND_DEAL_LINE := "Снова за столом. После двенадцатой карты ждёт Надзиратель."
 
 const LEFT_CARD_POSITION := TABLE_OFFER_SKIN.LEFT_CARD_POSITION
 const RIGHT_CARD_POSITION := TABLE_OFFER_SKIN.RIGHT_CARD_POSITION
@@ -1359,6 +1359,8 @@ func _animate_card_choice(chosen_card_id: String) -> void:
 			button.z_index = 30
 			if button.has_node("PrintedOfferRule"):
 				TABLE_OFFER_SKIN.animate_choice(button, tween, true)
+				# Carry the same printed card into the existing fade without adding a wait.
+				tween.chain().tween_property(button, "scale", Vector2.ONE * 1.32, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 				continue
 			tween.tween_property(button, "position", SINGLE_CARD_POSITION + Vector2((TABLE_OFFER_SKIN.CARD_SIZE.x - button.size.x) * 0.5, 24.0), 0.30).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			tween.tween_property(button, "rotation", 0.0, 0.26)

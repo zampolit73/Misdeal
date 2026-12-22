@@ -51,9 +51,12 @@ func _run() -> void:
 	await _shot("03_field")
 	if not ui.start_button.is_visible_in_tree(): ui.open_plan_button.pressed.emit()
 	ui.start_button.pressed.emit()
-	await _frames(12)
 	var initial_gold: int = state.gold
-	battle._finish_battle(true)
+	for n in 1200:
+		await _frames(1)
+		if battle.battle_finished: break
+	if not verify(battle.battle_finished and state.last_battle_won and battle.combat_elapsed > 0, "natural win"): return
+	print("UX_BATTLE ", battle.combat_elapsed)
 	await _frames(38)
 	await _shot("04_result")
 	battle._finish_battle(true)
@@ -78,5 +81,25 @@ func _run() -> void:
 	if not verify(state.gold == initial_gold + 25 and state.cards_resolved == 1, "one payout and one card"): return
 	if not verify(current_scene.scene_file_path.ends_with("/table.tscn"), "return to table"): return
 	await _shot("07_table")
+	var chrome: Variant = load("res://scripts/travel/travel_chrome.gd")
+	if not verify(chrome.should_show("ash_rest", "recruit") and not chrome.should_show("ash_rest", "mage"), "recruitment stays visible"): return
+	var film: Variant = load("res://scenes/travel/travel_transition.tscn").instantiate()
+	film.context = load("res://scripts/travel/travel_catalog.gd").context_for("lost_purse", "safe", state.party_roles)
+	film.use_cinematic_v5 = true
+	root.add_child(film)
+	await _frames(40)
+	await _shot("08_card")
+	var switch: Button = film.composition.get_node("JourneyPace")
+	switch.button_pressed = true
+	if not verify(chrome.should_show("ash_rest", "mage"), "all scenes saved"): return
+	switch.button_pressed = false
+	if not verify(not chrome.should_show("borrowed_boots", "repair"), "condensed setting saved"): return
+	film.finish()
+	film.queue_free()
+	for player in current_scene.find_children("*", "AudioStreamPlayer", true, false):
+		player.stop()
+		player.stream = null
+	current_scene.queue_free()
+	await _frames(4)
 	print("UX_JOURNEY_PASS")
 	quit(0)

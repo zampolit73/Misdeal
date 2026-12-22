@@ -244,6 +244,8 @@ func _build_exit_ui(scene_title: String) -> void:
 	_build_ui(scene_title)
 
 func _build_ui(scene_title: String) -> void:
+	if use_cinematic_v5 and RunState.cards_resolved > 0:
+		scene_title = "АКТ I    ·    КАРТА %d / 12    ·    %s" % [RunState.cards_resolved, scene_title]
 	var chrome := preload("res://scripts/travel/travel_chrome.gd").build(composition, scene_title, str(context.get("narration_text", "")), str(context.get("wizard_line", "")), finish)
 	caption = chrome.caption
 	wizard = chrome.wizard

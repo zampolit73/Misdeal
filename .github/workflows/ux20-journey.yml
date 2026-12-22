@@ -1,7 +1,11 @@
 name: UX20 journey
 on:
   push:
-    branches: [qa/ux20-journey]
+    branches: [qa/ux20-journey, main]
+    paths:
+      - '.github/workflows/ux20-journey.yml'
+      - 'scripts/dev/ux20_journey.gd'
+      - 'scripts/battle/victory_journey.gd'
 permissions:
   contents: read
 jobs:
@@ -26,9 +30,9 @@ jobs:
           mkdir -p "$MISDEAL_UX_CAPTURE"
           "$g" --headless --editor --import --quit > /tmp/import.log 2>&1
           git rev-parse HEAD > "$MISDEAL_UX_CAPTURE/source.txt"
-          timeout 180 xvfb-run -a "$g" --resolution "$SIZE" --audio-driver Dummy --fixed-fps 30 --script res://scripts/dev/ux20_journey.gd 2>&1 | tee "$MISDEAL_UX_CAPTURE/play.log"
+          timeout 360 xvfb-run -a "$g" --resolution "$SIZE" --audio-driver Dummy --fixed-fps 30 --script res://scripts/dev/ux20_journey.gd 2>&1 | tee "$MISDEAL_UX_CAPTURE/play.log"
           grep -q UX_JOURNEY_PASS "$MISDEAL_UX_CAPTURE/play.log"
-          ! grep -E 'SCRIPT ERROR|^ERROR:|Parse Error' "$MISDEAL_UX_CAPTURE/play.log"
+          if grep -E 'SCRIPT ERROR|^ERROR:|Parse Error' "$MISDEAL_UX_CAPTURE/play.log"; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

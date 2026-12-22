@@ -18,7 +18,7 @@ static func present(battle: Control, review: Button, facts: Dictionary) -> void:
 		control.hide()
 	var page := TextureRect.new()
 	page.name = "VictoryJourney"
-	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	page.mouse_filter = Control.MOUSE_FILTER_STOP
 	var ink := Gradient.new()
 	ink.offsets = PackedFloat32Array([0, 0.32, 0.47, 0.62, 1])
 	ink.colors = PackedColorArray([Color("0c0908"), Color("100e0df2"), Color("0e0b0ab8"), Color("100d0b00"), Color("100d0b00")])
@@ -68,8 +68,9 @@ static func present(battle: Control, review: Button, facts: Dictionary) -> void:
 		action = "В ЛАГЕРЬ"
 	_line(page, reward, 420, 31, RESULT.GOLD)
 	_line(page, info, 465, 19, RESULT.COPY)
-	for i in range(facts.bonus.strip_edges().split("\n",false).size()):
-		_line(page, facts.bonus.strip_edges().split("\n",false)[i], 500 + i*25, 16, RESULT.MUTED)
+	var notes: PackedStringArray = facts.bonus.strip_edges().split("\n", false)
+	for i in notes.size():
+		_line(page, notes[i], 500 + i*25, 16, RESULT.MUTED)
 	var proceed: Button = battle.continue_button
 	proceed.text = action
 	RESULT._style_action(proceed, Rect2(60, 596, 282, 60), true, 20)

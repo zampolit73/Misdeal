@@ -199,7 +199,7 @@ func _finish_win(failure: bool) -> bool:
 		await process_frame
 		var saved := _read()
 		if _check(is_instance_valid(host.battle) and host.phase=="battle", "successful retry keeps reward visible"):
-			_check(result.result_subtitle.text==saved.message and result.continue_button.text=="ДАЛЬШЕ" and not result.continue_button.disabled, "committed payout replaces retry action")
+			_check(result.result_subtitle.text==saved.message and result.continue_button.text=="К СТОЛУ" and not result.continue_button.disabled, "committed payout replaces retry action")
 			_check(not host.screen.has_node("CampaignSaveError") and note.text=="Результат сохранён", "stale error gone")
 			result.continue_button.pressed.emit()
 			await process_frame
@@ -305,6 +305,17 @@ func _run() -> void:
 	_check(legacy.version==3 and service.continue_scene(state,legacy)==SAVE.TABLE,"legacy unfinished Continue routes to normal Act I table")
 	state.run_failed=true
 	_check(service.write_slot(state) and not service.can_continue(state,_read()),"legacy defeat remains terminal")
+	# Real animated offer, distinct from the restored-card route verified below.
+	if await _start(1) and await _event():
+		var fights: Array = host.route.offered.filter(func(c): return c.has("fight"))
+		if _check(not fights.is_empty(), "fight available after horseshoe"):
+			var selected: String = fights[0].id
+			_check(host._commit_offer(selected, true), "accept printed combat card")
+			for frame in 120:
+				await process_frame
+				if host.phase != "choosing": break
+			_check(host.phase == "battle" and is_instance_valid(host.battle), "straight to deployment without extra confirmation")
+			_check(_read().phase == "card" and _read().road.active == selected, "interruption restores the chosen card")
 	if await _start(1):
 		var initial:=_read()
 		var bad:=initial.duplicate(true)
