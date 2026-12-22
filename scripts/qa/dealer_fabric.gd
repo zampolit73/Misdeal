@@ -28,6 +28,7 @@ uniform vec2 strain;
 // layer, so a QA camera can compare the same frozen pose without it.
 uniform vec3 velvet_motion = vec3(0.0,0.0,1.0);
 varying float roll_light;
+varying float gathering;
 uniform vec3 sunrise;
 uniform vec4 canopy_light;
 uniform float valance;
@@ -61,7 +62,24 @@ float drape(vec2 uv){
 	float shape=0.86*shoulder_pull*crown+arm*(crook+0.78*inner)+fan*dart;
 	return facing*shape*inversesqrt(1.0+0.32*shape*shape);
 }
+// Cloth is taken up at three uneven points along the inside of the cuff.
+// Parameterize across the sleeve with the vertical component of the
+// ring. This stays continuous across both left and right UV seams.
+float fan_folds(float t,float side,float top){
+	float spread=max(0.0,0.68-t);
+	float arch=spread*(0.86+1.9*spread);
+	float slope=top+0.12*handed*spread-0.73*velvet_motion.y*velvet_motion.z;
+	float anchor=smoothstep(0.30,0.48,t)*(1.0-smoothstep(0.603,0.681,t));
+	float width=0.117+0.19*spread;
+	float leading=ridge((slope-0.32+0.57*arch)/width);
+	float middle=ridge((slope+0.06+1.18*arch+0.035*strain.x)/(1.12*width));
+	float underside=ridge((slope+0.46+0.87*arch)/(1.25*width));
+	float pull=smoothstep(-0.1,0.80,-side)*(leading+0.83*middle+0.51*underside);
+	float outside=ridge((slope-0.22-0.63*arch+0.04*handed)/0.176);
+	return anchor*(pull+0.73*smoothstep(0.06,0.83,side)*outside);
+}
 void vertex(){
+	gathering=0.0;
 	pleat_height=0.0;
 	roll_light=0.0;
 	if(sleeve>0.5 && border<0.5){
@@ -89,7 +107,8 @@ void vertex(){
 		float fullness=diagonal+0.60*tuck;
 		float roll=loose*(1.0-0.76*smoothstep(0.72,1.0,top))
 			*fullness*inversesqrt(1.0+0.69*fullness*fullness);
-		vec3 shift=NORMAL*(0.034*roll);
+		gathering=fan_folds(t,side,top);
+		vec3 shift=NORMAL*(0.029*roll+0.032*gathering);
 		shift.xy+=free_edge*(velvet_motion.xy*1.14+vec2(-0.016*handed,-0.117+0.021*strain.x));
 		// Use the actual transformed height, including skinning and the
 		// seat scale. Leave existing low vertices alone near the leather.
@@ -99,7 +118,7 @@ void vertex(){
 		shift+=up*(down*down/(max(0.0001,down+gap)*max(0.01,dot(up,up))));
 		VERTEX+=shift;
 		roll_light=roll*0.67;
-		pleat_height+=roll*0.44;
+		pleat_height+=roll*0.44+0.64*gathering;
 		// Rows 56..63 are the original cuff return. Turn the outer
 		// half over a small cord, leaving the skin edge and welt fixed.
 		float facing_roll=smoothstep(56.0,58.0,t*63.0)*(1.0-smoothstep(58.0,61.0,t*63.0));
@@ -167,7 +186,7 @@ void fragment(){
 	float relief=(0.085*crown+0.12*tailoring)*visible*jacquard+gather+0.11*yarn_tip*tailoring+0.076*thread+0.047*nap+0.12*brushed;
 	vec2 fall=clamp(vec2(-dFdx(relief),dFdy(relief)),vec2(-0.25),vec2(0.25));
 	NORMAL=normalize(NORMAL+vec3(fall,0.0)*attenuation*(1.0-border)*1.30);
-	float tuft=0.80+(0.56*(nap-0.5)+0.22*thread)*(1.0-0.66*mantle);
+	float tuft=0.80+(0.56*(nap-0.5)+0.22*thread)*(1.0-0.66*mantle-0.46*sleeve);
 	vec2 fold_uv=vec2(0.5+0.46*cos(6.283185*p.x),0.5+0.48*cos(9.42*p.y));
 	vec3 braid=texture(damask,fold_uv).rgb;
 	vec3 cloth=(dye.rgb*0.76+weave*0.51+braid*0.08*sleeve)*tuft;
@@ -447,7 +466,7 @@ void fragment(){
 			float bloom=smoothstep(0.027,0.155,woven.g);
 			float silk_nap=(0.48+0.52*tuft)*(0.66+0.34*high_pile);
 			float shade=clamp(0.81+0.24*gather-0.47*shadow,0.29,1.07)*hollow;
-			float roll=0.95+0.28*brushed+0.26*thread;
+			float roll=0.96+0.14*brushed+0.16*thread;
 			float join=1.0-smoothstep(0.0,0.028,abs(t-0.685));
 			float stitch=abs(fract(figured*13.0)-0.5);
 			float beads=mix(0.65,1.0-smoothstep(0.21,0.37,stitch),1.0-smoothstep(0.18,0.45,fwidth(t)*91.0));
@@ -476,12 +495,18 @@ void fragment(){
 			// Raking light follows the long fold instead of lighting
 			// all of the brocade with the same flat emission.
 			float tension=smoothstep(-0.57,0.77,gather);
-			float hollowing=0.66+0.41*tension;
-			EMISSION*=mix(vec3(1.0),vec3(0.78,0.93,1.11)*hollowing*nap_gain,run);
+			float hollowing=(0.68+0.36*tension)*(1.0+0.24*gathering);
+			EMISSION*=mix(vec3(1.0),vec3(0.83,0.93,1.02)*hollowing*nap_gain,run);
 			vec3 nap_sky=mix(vec3(0.136,0.087,0.058),vec3(0.076,0.124,0.201),window_wrap);
 			if(sunrise.x>0.0){nap_sky=mix(vec3(0.078,0.092,0.124),vec3(0.175,0.120,0.072),sun_roll);}
 			float glow=(0.25+0.75*tension)*(0.22+0.53*plush+0.35*damask_lift+0.28*crest);
 			EMISSION+=nap_sky*glow*nap_gain*run*(1.0-0.75*inset)*hollow;
+			// The inner turn absorbs the sky. Only the upper lip
+			// facing the key returns a soft highlight.
+			float ridge_lit=max(0.0,gathering);
+			vec3 pile_light=mix(vec3(0.142,0.096,0.062),nap_sky,0.65*window_wrap);
+			EMISSION+=ridge_lit*pile_light*(0.50+0.36*lamp+0.28*plush)*nap_gain*hollow;
+			EMISSION*=1.0-0.29*max(0.0,-gathering);
 			ALBEDO+=antique*bullion*0.31;
 			float height_bias=corded-0.54*valley+0.30*sprig+0.19*bloom;
 			vec2 ridge_slope=vec2(-dFdx(height_bias),dFdy(height_bias));
@@ -527,11 +552,11 @@ void fragment(){
 			// Couched bullion on a garnet ground. Soften the black gaps
 			// between old stitches, leaving worn crests to catch the key.
 			float fibre_light=nap_gain*(0.69+0.22*tuft+0.19*twist*fine);
-			float wire_light=(0.14+0.40*rake+0.73*polish)*fibre_light;
+			float wire_light=(0.11+0.30*rake+0.66*polish)*fibre_light;
 			vec3 thread_color=vec3(0.72,0.502,0.263)*gold_mask;
 			vec3 pad=vec3(0.090,0.024,0.036)*curve*(0.69+0.52*damask_lift);
 			EMISSION=EMISSION*vec3(0.65,0.76,0.84)+(thread_color*wire_light+pad)*hollow;
-			ALBEDO=ALBEDO*vec3(0.68,0.77,0.85)+thread_color*0.27;
+			ALBEDO=ALBEDO*vec3(0.65,0.74,0.82)+thread_color*0.27;
 			METALLIC=0.36*gold_mask;
 		}
 	}

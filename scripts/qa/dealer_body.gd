@@ -1705,11 +1705,11 @@ void fragment(){
 	}
 	EMISSION+=shade*(1.0-selvage)*sheen*nap*(0.22+0.69*grazing+0.37*worn);
 	float crown=exp(-pow(abs(fold-0.18-0.06*(2.0*UV.x-1.0))/0.107,2.0));
-	float satin_rim=1.0-smoothstep(0.018,0.029+footprint,abs(UV.y-0.055));
+	float satin_rim=1.0-smoothstep(0.003,0.012+footprint,abs(UV.y-0.049));
 	float facing=1.0-smoothstep(0.036,0.071+footprint,UV.y);
 	vec3 wine=vec3(0.156,0.031,0.039)*(0.64+0.41*amber+0.32*sky);
 	EMISSION=mix(EMISSION*vec3(0.86,0.97,1.08),wine*nap*shade,facing);
-	EMISSION+=shade*(0.38*crown*sheen+vec3(0.41,0.218,0.082)*satin_rim*(0.29+0.54*amber+0.33*sky));
+	EMISSION+=shade*(0.38*crown*sheen+vec3(0.29,0.156,0.077)*satin_rim*(0.29+0.54*amber+0.33*sky));
 	ROUGHNESS=0.88-0.14*worn-0.085*fiber;
 	SPECULAR=0.085;
 }
