@@ -809,11 +809,11 @@
     },
     {
       "id": "WIZARD-W16",
-      "status": "in_progress",
+      "status": "review",
       "stream": "table",
       "role": "character",
       "goal": "Волшебник. Посадка рукавов, манжеты и отделка костюма двух актов.",
-      "next": "Проверить интеграцию W16 в двух актах и возврат. Сравнение visual/table/wizard-sleeve-a764 · 20d1765c · https://github.com/zampolit73/Misdeal/actions/runs/50950605905",
+      "next": "Проверить публикацию результатов W16 на e3446aa1 и освободить файлы костюма.",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -829,7 +829,46 @@
       "paths": [
         "scripts/qa/dealer_body.gd",
         "scripts/qa/dealer_fabric.gd"
-      ]
+      ],
+      "checks": {
+        "visual": {
+          "result": "PASS",
+          "revision": "e3446aa1bcb6848e5a4a89e300546763bbd0b715",
+          "environment": "Godot 4.7.2 Compatibility Linux llvmpipe",
+          "by": "sleeve-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50951626705/job/157292165805 W16 cuffs and mantle compared to W15 in 1280 and 960. The first pilot 855df0e2 skipped the left fit. Superseded by 20d1765c, paired run 50950605905. Check both DEALER_FIT lines."
+        },
+        "motion": {
+          "result": "PASS",
+          "revision": "e3446aa1bcb6848e5a4a89e300546763bbd0b715",
+          "environment": "Godot 4.7.2 Compatibility Linux llvmpipe",
+          "by": "sleeve-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50951626705/job/157292165805 Wrist, cape and motion captured at 24 fps. 96 study frames, both sleeves fitted, no skipped deformation."
+        },
+        "native": {
+          "result": "PASS",
+          "revision": "e3446aa1bcb6848e5a4a89e300546763bbd0b715",
+          "environment": "Godot 4.7.2 Compatibility Linux llvmpipe",
+          "by": "sleeve-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50951626705/job/157292165968 F5 both acts, 13 road positions, F4 swap, save and resume."
+        },
+        "targeted": {
+          "result": "PASS",
+          "revision": "e3446aa1bcb6848e5a4a89e300546763bbd0b715",
+          "environment": "Godot 4.7.2 GUT",
+          "by": "sleeve-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50951626433/job/157292566353 614/614 GUT and Travel Batch 03"
+        },
+        "self": {
+          "result": "PASS",
+          "revision": "e3446aa1bcb6848e5a4a89e300546763bbd0b715",
+          "environment": "Godot 4.7.2 Compatibility Linux llvmpipe",
+          "by": "sleeve-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50951626705/job/157292165432 960x540 native campaign, focus, hand contact, event and combat. Software reference medians 344 ms at 960 and 473 ms at 1280 on different runners, up from 239 and 375 in W15. Same scene draw and geometry counts. Target GPU pending."
+        }
+      },
+      "revision": "e3446aa1bcb6848e5a4a89e300546763bbd0b715",
+      "stage": "engine_integrated"
     }
   ]
 }
