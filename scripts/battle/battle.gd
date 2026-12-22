@@ -1897,7 +1897,7 @@ func _loss_readout(retry: bool) -> String:
 	var fact := "%s пал на %.1f с" % [name_ru,first_fall_time]
 	if not retry: return fact + " · Врагов в строю: %d" % standing
 	if healer: return fact + " · Поддержка уцелела. Цель для «Охоты»."
-	if shooter: return fact + " · Стрелок уцелел. Цель для «Охоты»."
+	if shooter: return fact + " · Дальний враг уцелел. Попробуйте «Охоту»."
 	if first_fall == "mage": return fact + " · Отведите Мага дальше от врага."
 	return fact + " · Врагов: %d. Попробуйте «Манёвр»." % standing
 

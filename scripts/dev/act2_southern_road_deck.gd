@@ -530,10 +530,10 @@ func _offer_input(event: InputEvent, button: Button, data: Dictionary, kind: Str
 
 func _road_face(data: Dictionary) -> String:
 	if route.alerted_patrol(data.id):
-		return "Тревога с вышки. Арбалетчики: +2 урона."
+		return "Тревога с вышки. Арбалетчики бьют сильнее."
 	if route.road_favors_enabled:
 		if data.id == RUN.BOSS_ID and route.facts.has("horn_stopped") and not route.facts.has("deserters_left"):
-			return "У Гарта ослабленный арбалетчик: 43 HP, 8 урона."
+			return "Сигнал сорван. Стрелок Гарта ослаблен."
 		if data.id == "act2_signal_horn" and route.facts.has("quiet_road"):
 			return "Вышка молчит. До сигнала 10 секунд вместо 8."
 	return PRINTED_PREVIEWS.for_card(data, route.facts)
@@ -542,9 +542,9 @@ func _card_description(data: Dictionary) -> String:
 	if data.id == RUN.BOSS_ID or route.alerted_patrol(data.id):
 		return data.description + " " + _road_face(data)
 	if route.road_favors_enabled and data.id == "act2_watchtower_whistle":
-		return data.description + " Если свисток прозвучит, стрелки у пропуска и во дворе получат +2 урона."
+		return data.description + " Если свисток прозвучит, базовый урон стрелков у пропуска и во дворе вырастет на 2."
 	if route.road_favors_enabled and data.id == "act2_signal_horn" and not route.facts.has("deserters_left"):
-		return data.description + " Без сигнала стрелок Гарта потеряет 14 HP и 2 урона."
+		return data.description + " Без сигнала у стрелка Гарта снизятся базовые здоровье (−14) и урон (−2)."
 	return data.description
 
 func _inspect_card(button: Button, data: Dictionary, kind: String) -> bool:
@@ -714,7 +714,7 @@ func _show_card() -> void:
 		copy = "До сигнала %d сек. " % int(data.fight.time) + copy
 		if route.road_favors_enabled:
 			copy = ("Вышка молчит. " if route.facts.has("quiet_road") else "") + "До сигнала %d с. Перехват оставит стрелка без щита." % int(data.fight.time)
-			if not route.facts.has("deserters_left"): copy += " У стрелка Гарта будет на 14 HP и 2 урона меньше."
+			if not route.facts.has("deserters_left"): copy += " Стрелок Гарта будет слабее."
 	if data.id == RED_RULES.LEDGER:
 		var lead: String = RUN.GART_BREAD.story_context(state).grain_source_lead
 		if lead == "three_yards_miller_witness":

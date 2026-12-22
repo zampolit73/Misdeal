@@ -327,8 +327,8 @@ func _ready() -> void:
 	_ux_observe = OS.is_debug_build() and "--ux22-observe" in OS.get_cmdline_user_args()
 	if _ux_observe:
 		# Fail closed if a launcher requested isolation but the OS ignored it.
-		var root := OS.get_environment("MISDEAL_UX22_PROFILE").replace("\\","/").simplify_path()
-		if not root.is_empty() and not OS.get_user_data_dir().replace("\\","/").simplify_path().to_lower().begins_with(root.to_lower()+"/"):
+		var root := OS.get_environment("MISDEAL_UX22_PROFILE").replace("\\","/")
+		if not root.is_empty() and not OS.get_user_data_dir().replace("\\","/").simplify_path().to_lower().begins_with(root.simplify_path().to_lower()+"/"):
 			push_error("UX22: isolated profile unavailable")
 			get_tree().quit(2)
 			return

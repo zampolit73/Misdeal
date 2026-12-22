@@ -167,6 +167,8 @@ func _load_selected_encounter() -> EncounterData:
 		if road_card.id == RUN.BOSS_ID:
 			data.planning_hint = "Сначала щитоносец и арбалетчик"
 			var reserve := "Гарт и арбалетчик" if CROSSBOW in data.second_wave_unit_paths else "Гарт один"
+			if road_card.get("late_escort",false) and CROSSBOW in data.second_wave_unit_paths:
+				reserve = "Гарт и ослабленный арбалетчик"
 			data.planning_hint_detail = "Во второй волне — %s. Перед ней можно переставить отряд." % reserve
 			data.second_wave_planning_hint = "Разведите бойцов · топор заденет соседей"
 			data.second_wave_hint = "%s. Топор заденет соседей цели. При 50%% здоровья Гарт впадает в ярость." % reserve

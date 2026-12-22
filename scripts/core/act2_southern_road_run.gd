@@ -126,8 +126,8 @@ func combat_card() -> Dictionary:
 	if alerted_patrol(active.get("id","")):
 		var alerted := active.duplicate(true)
 		alerted.alerted = true
-		alerted.planning_hint = "Дозор поднял тревогу · стрелки +2 урона"
-		alerted.planning_hint_detail = "Свисток с вышки предупредил патруль. Арбалетчики наносят 16 урона вместо 14."
+		alerted.planning_hint = "Тревога с вышки · стрелки бьют сильнее"
+		alerted.planning_hint_detail = "Свисток с вышки предупредил патруль. Базовый урон арбалетчиков вырос с 14 до 16."
 		return alerted
 	if active.get("id","") == BOSS_ID and road_favors_enabled and facts.has("horn_stopped") and not facts.has("deserters_left"):
 		var gart := active.duplicate(true)
@@ -331,7 +331,7 @@ func resolve_fight(state: Node, won: bool, objective: bool) -> String:
 	elif fight.has("target") and MISSED_FACT_COPY.has(fight.get("flag", "")):
 		summary += " · " + String(MISSED_FACT_COPY[fight.flag])
 	if road_favors_enabled and active.id == "act2_watchtower_whistle":
-		summary += " · +2 с у рога" if objective else " · у пропуска и во дворе стрелки получат +2 урона"
+		summary += " · +2 с у рога" if objective else " · у пропуска и во дворе стрелки бьют сильнее"
 	if road_favors_enabled and outcome == "horn_stopped" and not facts.has("deserters_left"):
 		summary += " · стрелок Гарта ослаблен"
 	if active.id == RIVER.RECEIPT:
