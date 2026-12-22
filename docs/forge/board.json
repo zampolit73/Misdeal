@@ -813,7 +813,7 @@
       "stream": "table",
       "role": "character",
       "goal": "Волшебник. Посадка рукавов, манжеты и отделка костюма двух актов.",
-      "next": "visual/table/wizard-sleeve-a764 · Проверить форму манжет в движении и посадку у стола.",
+      "next": "Проверить интеграцию W16 в двух актах и возврат. Сравнение visual/table/wizard-sleeve-a764 · 20d1765c · https://github.com/zampolit73/Misdeal/actions/runs/50950605905",
       "priority": 2,
       "needs": [],
       "gates": [

@@ -230,7 +230,27 @@ func _sleeve_cut(p: Vector3) -> Vector3:
 	var take_in := (x-center)*arm*(0.14+0.09*wrist)
 	var height := (p.y-0.46)*arm*(0.15+0.08*wrist)
 	var slope := upper*(0.052+0.16*smoothstep(0.78,1.54,p.y))
-	return p+Vector3(-sign_x*(take_in+0.036*upper),-height-slope+gather,-0.044*upper)
+	var fitted := p+Vector3(-sign_x*(take_in+0.036*upper),-height-slope+gather,-0.044*upper)
+	# Both strips, their folded returns and the two sewn cords share
+	# the same spatial map. Seat them on a sloping oval, leaving the
+	# innermost liner free. Preserve the thickness of the turned edge.
+	var seat := smoothstep(1.015,1.233,p.z)
+	if seat>0.0:
+		var along := clampf((p.z-1.19)/0.255,0.0,1.0)
+		var offset := Vector2(x-1.679-0.034*along,p.y-0.469+0.030*along)
+		var oval := Vector2(1.0,0.84 if offset.y>=0.0 else 0.67)
+		var radius := (offset/oval).length()
+		if radius>0.001:
+			var ease := 0.48*seat*smoothstep(0.125,0.194,radius)
+			var delta := 0.115*tanh((0.263-0.050*along-radius)/0.115)*ease
+			var roll := offset*(delta/radius)
+			fitted += Vector3(sign_x*roll.x,roll.y,0.0)
+	# Remove bulk from the upper arm and let the gathered velvet
+	# flare just before the cuff. Keep the underside clear of the book.
+	var bell := smoothstep(0.36,0.80,p.z)*(1.0-smoothstep(0.92,1.19,p.z))
+	fitted.y -= 0.048*upper*smoothstep(0.79,1.32,p.y)
+	fitted.y += 0.023*bell*smoothstep(0.47,0.84,p.y)
+	return fitted
 
 func _cut_piece(p: Vector3, mantle: bool, sleeve: bool) -> Vector3:
 	return _sleeve_cut(p) if sleeve else _garment_cut(p,mantle)
