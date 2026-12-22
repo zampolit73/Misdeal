@@ -1,9 +1,9 @@
 name: UX21 journey
 on:
   push:
-    branches: [qa/ux21-journey, main]
+    branches: [qa/echoes-22]
     paths:
-      - '.github/workflows/ux21-journey.yml'
+      - '**'
       - 'scripts/dev/ux21_journey.gd'
       - 'scripts/dev/ux21_south.gd'
       - 'scripts/dev/living_arenas_capture.gd'
