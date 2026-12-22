@@ -1074,11 +1074,11 @@
     },
     {
       "id": "UX20",
-      "status": "in_progress",
+      "status": "review",
       "stream": "ux",
       "role": "ui",
       "goal": "Сократить путь от карты до следующего выбора в обоих актах, сохранить автобой, награды и авторскую анимацию.",
-      "next": "Сверить режимы показа покупки свечи обычными кликами и выход из полной сцены через QA Hub. Подтвердить кадры и кампанию на main.",
+      "next": "Сверить проверки с ревизией интерфейса и закрыть UX20. Слепой тест с Антонием остаётся отдельным наблюдением.",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -1106,7 +1106,39 @@
         "scripts/dev/ux20_journey.gd",
         "scripts/dev/ux20_journey.gd.uid",
         "docs/qa/UX20.md"
-      ]
+      ],
+      "revision": "e017023b84ba2e10856c3dc2a1046e08f57a9b68",
+      "stage": "engine_integrated",
+      "checks": {
+        "visual": {
+          "result": "PASS",
+          "revision": "e017023b84ba2e10856c3dc2a1046e08f57a9b68",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51053284745 Сопоставлены кадры подготовки, боя, итогов и возврата с 51044790908. Проверены оба размера окна и 12 кадров движения в каждом. Отряд справа, итоги слева.",
+          "environment": "Godot 4.7.2 · Linux Xvfb / llvmpipe · 1280×720 и 960×540",
+          "by": "ux20-9add"
+        },
+        "native": {
+          "result": "PASS",
+          "revision": "e017023b84ba2e10856c3dc2a1046e08f57a9b68",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51053284745 Смена трёх приказов, восстановление личного плана, бой 7,23 с, одна выплата, стол, переключение режима сцен мышью в обоих окнах.",
+          "environment": "Godot 4.7.2 · Linux Xvfb / llvmpipe · 1280×720 и 960×540",
+          "by": "ux20-9add"
+        },
+        "targeted": {
+          "result": "PASS",
+          "revision": "e017023b84ba2e10856c3dc2a1046e08f57a9b68",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51053284685 615 тестов GUT, 115110 утверждений. 72/72 маршрута событий. QA Hub, 29 запусков с возвратом, планирование и вторая волна прошли.",
+          "environment": "Godot 4.7.2 · Linux · GUT 9.7.1 и Xvfb",
+          "by": "ux20-9add"
+        },
+        "self": {
+          "result": "PASS",
+          "revision": "e017023b84ba2e10856c3dc2a1046e08f57a9b68",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51053284685 Аудит и сравнение в docs/qa/UX20.md. Обе кампании пройдены. Внутренний экспорт 51052156396 на bd00b917 с тем же игровым кодом прошёл, при закрытии final_five и act1 остаются предупреждения. Повторного теста игроком пока нет.",
+          "environment": "Godot 4.7.2 · Linux · проверка интерфейса, сохранений и журнала прогонов",
+          "by": "ux20-9add"
+        }
+      }
     }
   ]
 }
