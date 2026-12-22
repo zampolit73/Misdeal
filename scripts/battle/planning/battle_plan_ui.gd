@@ -277,6 +277,7 @@ func _common_plan() -> String:
 
 func _preview_quick(id: String) -> void:
 	if not field.is_visible_in_tree() or not pilot.editable(): return
+	RunState.ux_sample("preview",id)
 	intent.inspect(pilot.battle.units, id)
 	field_hint.text = intent.warning if not intent.warning.is_empty() else QUICK[id][1]
 	if id == "staged" and hero_roles.size() == 1:
@@ -328,6 +329,7 @@ func _quick_plan(id: String) -> void:
 	var living := {}
 	for role in hero_roles:
 		living[role] = pilot.plans[role]
+	RunState.ux_sample("preset",id)
 	PRESETS.apply(living, id)
 	fallback_message = ""
 	_refresh_quick()
@@ -335,6 +337,7 @@ func _quick_plan(id: String) -> void:
 
 func _restore_plan() -> void:
 	if not pilot.editable() or not field.visible: return
+	RunState.ux_sample("undo")
 	for role in previous_orders:
 		pilot.plans[role].orders.assign(previous_orders[role])
 	previous_orders.clear()

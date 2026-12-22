@@ -2040,6 +2040,7 @@ func _finish_battle(player_won: bool) -> void:
 	if court_verdict_controller != null:
 		court_verdict_controller.stop_verdict()
 	battle_finished = true
+	RunState.ux_sample("result", "win" if player_won else "loss")
 	battle_backdrop.call("finish_living_arena", player_won)
 	if is_instance_valid(_readability_fx):
 		_readability_fx.clear_all()

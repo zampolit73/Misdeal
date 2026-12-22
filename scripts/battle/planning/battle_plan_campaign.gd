@@ -36,7 +36,7 @@ func configure(owner_battle: Control) -> void:
 			if drafts.has(hero.visual_role):
 				plan.orders.assign(drafts[hero.visual_role].duplicate(true))
 				plan.orders = plan.copy_orders()
-			elif drafts.get("_party", "") in ["assault", "defense", "hunt"]:
+			elif drafts.get("_party", "") in ["assault", "defense", "hunt", "staged"]:
 				# New companions follow the last shared order in this session.
 				# Explicit individual drafts always win. Reload clears both.
 				PRESETS.apply({hero.visual_role:plan}, drafts._party)
@@ -197,6 +197,7 @@ func start_planned_battle() -> void:
 		var runner := EXECUTOR.new(hero, plans[hero.visual_role], battle.battle_wave_index + (1 if battle.wave_intermission else 0))
 		executors[hero.visual_role] = runner
 		hero.plan_executor = runner
+	RunState.ux_sample("start_plan",ui._common_plan())
 	ui.hide_preparation()
 	ui.reset_live_orders()
 	battle._on_fight_pressed()

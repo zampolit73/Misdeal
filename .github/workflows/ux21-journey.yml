@@ -33,13 +33,18 @@ jobs:
           export MISDEAL_UX_CAPTURE="$RUNNER_TEMP/ux"
           mkdir -p "$MISDEAL_UX_CAPTURE"
           "$g" --headless --editor --import --quit > /tmp/import.log 2>&1
+          if [ "$SIZE" = 1280x720 ]; then
+            timeout 240 "$g" --headless --path . -s res://addons/gut/gut_cmdln.gd -gtest=res://tests/unit/test_wizard_archive.gd,res://tests/unit/test_ux21_journey.gd -gconfig= -gexit -glog=2 2>&1 | tee "$MISDEAL_UX_CAPTURE/gut.log"
+            grep 'All tests passed!' "$MISDEAL_UX_CAPTURE/gut.log"
+          fi
           if [ "$SIZE" = 960x540 ]; then
             XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-pair-XXXXXX) timeout 300 "$g" --headless --fixed-fps 60 --script res://scripts/dev/echo_pair_probe.gd 2>&1 | tee "$MISDEAL_UX_CAPTURE/pairs.log"
             grep -q 'ECHO_PAIRS_DONE true' "$MISDEAL_UX_CAPTURE/pairs.log"
             if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed' "$MISDEAL_UX_CAPTURE/pairs.log"; then exit 1; fi
           fi
           git rev-parse HEAD > "$MISDEAL_UX_CAPTURE/source.txt"
-          timeout 360 xvfb-run -a "$g" --resolution "$SIZE" --audio-driver Dummy --fixed-fps 30 --script res://scripts/dev/ux21_journey.gd 2>&1 | tee "$MISDEAL_UX_CAPTURE/play.log"
+          timeout 360 xvfb-run -a "$g" --resolution "$SIZE" --audio-driver Dummy --fixed-fps 30 --script res://scripts/dev/ux21_journey.gd -- --ux22-observe 2>&1 | tee "$MISDEAL_UX_CAPTURE/play.log"
+          grep -q 'UX22_EVENT .*preset' "$MISDEAL_UX_CAPTURE/play.log"
           grep -q UX_JOURNEY_PASS "$MISDEAL_UX_CAPTURE/play.log"
           if grep -E 'SCRIPT ERROR|^ERROR:|Parse Error' "$MISDEAL_UX_CAPTURE/play.log"; then exit 1; fi
           export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-south-XXXXXX)

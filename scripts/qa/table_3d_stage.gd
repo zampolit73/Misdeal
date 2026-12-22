@@ -249,7 +249,6 @@ var _danger_index := -2
 var _warning := false
 var _intro := true
 var _refusals := 0
-const DealerArchive := preload("res://scripts/core/wizard_archive.gd")
 const DealerProfile := preload("res://scripts/memory/memory_profile.gd")
 # Presentation only. An interrupted game does not replay a trophy gesture.
 static var _seen_run := ""
@@ -299,16 +298,13 @@ func _greeting(table: Node) -> float:
 	if not _outcome.is_empty():
 		return 0.0
 	if not same_run and RunState.cards_resolved==0:
-		var history: Dictionary = DealerArchive.instance().history
-		# Saved dictionaries can be sorted by run ID. Compare ISO dates.
-		var last_date := ""
-		var defeated := false
-		for entry: Dictionary in history.values():
-			if str(entry.date)>last_date:
-				last_date = str(entry.date)
-				defeated = not bool(entry.won)
-		if defeated:
-			return 0.68
+		# Use the same completed record as the spoken line, including the road.
+		var recent := RunState.previous_deals()
+		if not recent.is_empty():
+			var last := recent[0]
+			var won: bool = last.road.get("won") == true if last.road.get("finished") == true else last.record.won
+			_outcome = "respect" if won else "smirk"
+			return -0.32 if won else 0.68
 	if RunState.last_battle_won and not RunState.resolved_card_ids.is_empty():
 		var previous := RunState.get_card(RunState.resolved_card_ids.back())
 		if previous != null and previous.resolution_type == "combat":

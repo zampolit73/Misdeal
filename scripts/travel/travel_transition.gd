@@ -559,6 +559,7 @@ func _input(event: InputEvent) -> void:
 func finish() -> void:
 	if done: return
 	done = true
+	if not victory_walk: RunState.ux_sample("road_end" if elapsed >= duration() else "road_skip", str(context.get("resolved_card_id","")))
 	for child in get_children():
 		if child is AudioStreamPlayer:
 			child.stop()

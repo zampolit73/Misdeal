@@ -317,7 +317,22 @@ var wizard_memory_counts: Dictionary = {}
 var wizard_memory_pending_event := ""
 var wizard_memory_pending_detail := ""
 
+var _ux_observe := false
+
+func ux_sample(action: String, detail: String = "") -> void:
+	if _ux_observe:
+		print("UX22_EVENT ", JSON.stringify({"ms":Time.get_ticks_msec(),"action":action,"detail":detail,"resolved":cards_resolved}))
+
 func _ready() -> void:
+	_ux_observe = OS.is_debug_build() and "--ux22-observe" in OS.get_cmdline_user_args()
+	if _ux_observe:
+		# Fail closed if a launcher requested isolation but the OS ignored it.
+		var root := OS.get_environment("MISDEAL_UX22_PROFILE").replace("\\","/").simplify_path()
+		if not root.is_empty() and not OS.get_user_data_dir().replace("\\","/").simplify_path().to_lower().begins_with(root.to_lower()+"/"):
+			push_error("UX22: isolated profile unavailable")
+			get_tree().quit(2)
+			return
+	ux_sample("start")
 	call_deferred("_install_run_menu")
 	if remaining_card_ids.is_empty() and resolved_card_ids.is_empty() and active_card_id.is_empty():
 		reset_run()

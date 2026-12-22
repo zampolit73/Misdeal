@@ -426,6 +426,7 @@ func _refresh_table(show_memory: bool = true) -> void:
 	if not fate_spread_button.has_node("JourneyThread"):
 		THREAD.new().present(self, RunState, 1, RunState.resolved_card_ids)
 	_animate_deal_if_needed(offers)
+	RunState.ux_sample("table")
 
 	if RunState.has_pending_wizard_meddling():
 		selection_locked = true
@@ -1323,6 +1324,7 @@ func _choose_card(card: RunCardData) -> void:
 	var prior := THREAD.snapshot(RunState, 1, RunState.cards_resolved + 1, card.card_id)
 	if not RunState.choose_card(card.card_id):
 		return
+	RunState.ux_sample("card",card.card_id)
 
 	_clear_ledger_relic_mark()
 	selection_locked = true

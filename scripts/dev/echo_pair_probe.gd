@@ -1,7 +1,7 @@
 extends SceneTree
 const RUN := preload("res://scripts/core/act2_southern_road_run.gd")
-const BATTLE := preload("res://scenes/battle/battle.tscn")
-const DRIVER := preload("res://scripts/dev/act2_deck_battle.gd")
+const BATTLE := "res://scenes/battle/battle.tscn"
+const DRIVER := "res://scripts/dev/act2_deck_battle.gd"
 var failed := false
 
 func _initialize() -> void:
@@ -31,8 +31,8 @@ func _trial(id: String, party: Array, variant: int) -> void:
 	if variant:
 		if id == RUN.BOSS_ID: road.facts.horn_stopped = true
 		else: road.history.append({"id":"act2_watchtower_whistle"})
-	var battle := BATTLE.instantiate() as Control
-	battle.set_script(DRIVER)
+	var battle := load(BATTLE).instantiate() as Control
+	battle.set_script(load(DRIVER))
 	battle.road_card = road.combat_card()
 	battle.road_facts = road.facts
 	battle.isolated_encounter_review = true
