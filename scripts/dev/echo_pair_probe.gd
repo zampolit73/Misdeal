@@ -30,6 +30,8 @@ func _run() -> void:
 				for convoy in 3:
 					alone = convoy == 2
 					await _trial(RUN.BOSS_ID,["mage"],0 if convoy == 0 else 1)
+	# Let audio tails, short scene timers and deferred frees settle before shutdown.
+	for frame in 300: await process_frame
 	print("ECHO_PAIRS_DONE ",not failed)
 	quit(1 if failed else 0)
 

@@ -35,9 +35,10 @@ jobs:
           mkdir -p "$MISDEAL_UX_CAPTURE"
           "$g" --headless --editor --import --quit > /tmp/import.log 2>&1
           if [ "$SIZE" = 960x540 ]; then
-            XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-pair-XXXXXX) timeout 510 "$g" --headless --fixed-fps 60 --script res://scripts/dev/echo_pair_probe.gd 2>&1 | tee "$MISDEAL_UX_CAPTURE/pairs.log"
+            XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-pair-XXXXXX) timeout 510 "$g" --headless --verbose --fixed-fps 60 --script res://scripts/dev/echo_pair_probe.gd > "$MISDEAL_UX_CAPTURE/pairs.log" 2>&1
+            grep -E '^ECHO_PAIR|^ERROR:|^WARNING:|Leaked instance|Resource still in use|SCRIPT ERROR' "$MISDEAL_UX_CAPTURE/pairs.log" | head -300
             grep -q 'ECHO_PAIRS_DONE true' "$MISDEAL_UX_CAPTURE/pairs.log"
-            if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed' "$MISDEAL_UX_CAPTURE/pairs.log"; then exit 1; fi
+            if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed|^ERROR:' "$MISDEAL_UX_CAPTURE/pairs.log"; then exit 1; fi
           fi
           test "$(grep -c '^ECHO_PAIR ' "$MISDEAL_UX_CAPTURE/pairs.log")" -eq 193
           git rev-parse HEAD > "$MISDEAL_UX_CAPTURE/source.txt"
