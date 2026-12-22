@@ -956,11 +956,11 @@
     },
     {
       "id": "WIZARD-W18",
-      "status": "review",
+      "status": "accepted",
       "stream": "table",
       "role": "character",
       "goal": "Убрать резкие заломы на локтях и сформировать мягкий шёлковый подгиб у запястий. Сохранить инерцию W17.",
-      "next": "Проверить публикацию результатов W18 на a51404e0 и освободить файл костюма.",
+      "next": "Завершено",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -972,10 +972,6 @@
       ],
       "source": "docs/qa/WIZARD_W15.md",
       "source_revision": "5ec99ba515ba21506e728cc6f2b78d57c07e6890",
-      "owner": "lining-a764",
-      "paths": [
-        "scripts/qa/dealer_fabric.gd"
-      ],
       "checks": {
         "visual": {
           "result": "PASS",
@@ -1014,7 +1010,8 @@
         }
       },
       "revision": "a51404e0fdffcfc2bb30748def89929e14fe2325",
-      "stage": "engine_integrated"
+      "stage": "engine_integrated",
+      "accepted_by": "lining-a764"
     }
   ]
 }
