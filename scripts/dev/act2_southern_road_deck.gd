@@ -708,7 +708,7 @@ func _show_card() -> void:
 	status_label.name = "ActivePartyStatus"
 	if data.has("fight"):
 		if data.id == RUN.BOSS_ID:
-			_label(panel, "Широкий удар топора задевает бойцов рядом с целью. При 50% здоровья Гарт впадает в ярость.", Rect2(542, 151, 470, 100), 18)
+			_label(panel, _gart_warning(), Rect2(542, 151, 470, 100), 18)
 		formation = null
 		var granary_preview := _granary_formation_preview()
 		if data.fight.get("alternate", false) or granary_preview:
@@ -1313,3 +1313,10 @@ func _button(parent: Control, copy: String, bounds: Rect2, action: Callable, pri
 	RESULT_STYLE._style_action(button, bounds, primary, 19, true)
 	button.pressed.connect(action)
 	return button
+
+
+func _gart_warning() -> String:
+	if state.party_roles == ["mage"]:
+		var escort := "Сначала выберите стрелка целью." if not route.facts.has("deserters_left") else "Во второй волне Гарт один."
+		return "Магу нужен запас дистанции. " + escort + " При 50% здоровья Гарт впадает в ярость."
+	return "Широкий удар топора задевает бойцов рядом с целью. При 50% здоровья Гарт впадает в ярость."

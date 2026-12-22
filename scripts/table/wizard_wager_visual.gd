@@ -52,10 +52,12 @@ static func apply(scene: Control) -> void:
 		button.focus_next = neighbor
 		button.focus_previous = neighbor
 
-static func set_quote(panel: Panel, returned_title: String = "") -> void:
+static func set_quote(panel: Panel, returned_title: String = "", memory: String = "") -> void:
 	var line := "«Следующий бой станет больнее. Добыча — вдвое слаще.»"
 	if not returned_title.is_empty():
 		line = "«%s» снова на столе. Сыграем на удвоение?" % returned_title
+	elif not memory.is_empty():
+		line = memory
 	_copy(panel.get_node("Quote"), Rect2(40, 77, 664, 30), line, 17, BONE)
 
 static func _offer(panel: Panel, bounds: Rect2, art_name: String, kicker: String, value: String, detail: String) -> void:

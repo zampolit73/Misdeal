@@ -175,7 +175,11 @@ func observe_checkpoint(state: Dictionary, run_uid: String, saved_at: String) ->
 		var card: int = 13 if won else mini(13, state.cards_resolved + 1)
 		history[run_uid] = {"won":won, "role":state.protagonist_role, "party":state.party_roles.duplicate(),
 			"card":card, "relics":state.artifact_ids.duplicate(), "style":state.starting_style, "oath":state.oath_rank,
-			"last_deal":state.last_deal_used, "date":saved_at}
+			"last_deal":state.last_deal_used, "date":saved_at,
+			"echo":{"loss":"" if won else state.get("active_card_id",""),
+				"jack":state.get("event_outcomes",{}).get("jack","") == "recruited",
+				"accepted":int(state.get("wizard_wagers_accepted",0)),
+				"declined":int(state.get("wizard_wagers_declined",0))}}
 		_dirty = true
 	_evaluate_achievements(state, run_uid, saved_at)
 	_commit()
@@ -244,3 +248,24 @@ func highest_oath() -> int:
 		if entry.won:
 			highest = maxi(highest, int(entry.oath) + 1)
 	return mini(highest, CHARTER.OATHS.size() - 1)
+
+
+# Read-only: no new checkpoint on a deal, hover, retry or abandoned run.
+# Old archive records can still support a greeting based on the known slot.
+func recent_deals(current_uid: String) -> Array[Dictionary]:
+	var recent: Array[Dictionary] = []
+	for uid in history:
+		if uid == current_uid: continue
+		var item: Dictionary = history[uid]
+		var road: Variant = item.get("act2", {})
+		if not road is Dictionary: road = {}
+		var stamp := str(road.get("date",item.get("date","")))
+		var index := 0
+		while index < recent.size() and recent[index].stamp > stamp:
+			index += 1
+		if index >= 3: continue
+		var echo: Variant = item.get("echo",{})
+		if not echo is Dictionary: echo = {}
+		recent.insert(index, {"stamp":stamp, "echo":echo, "road":road, "record":item})
+		if recent.size() > 3: recent.pop_back()
+	return recent

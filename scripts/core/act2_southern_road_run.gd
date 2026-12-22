@@ -113,7 +113,7 @@ func choose(card_id: String) -> bool:
 	offered.clear()
 	return true
 
-# F6-only consequence: a previously silenced watchtower delays the next alarm.
+# Campaign and optional F6 consequence: a previously silenced watchtower delays the next alarm.
 # Return an encounter-local copy; never mutate the catalog or persisted active card.
 func combat_card() -> Dictionary:
 	if not road_favors_enabled or active.get("id", "") != "act2_signal_horn" or not facts.has("quiet_road"):
@@ -131,6 +131,8 @@ func options(state: Node) -> Array[Dictionary]:
 	for option in _authored_options(state):
 		var entry: Dictionary = option.duplicate()
 		_apply_road_favor(entry)
+		if road_favors_enabled and active.id == "act2_no_banners_fire" and entry.id == "escort" and state.party_roles == ["mage"]:
+			entry.choice_preview = "Маг останется с Гартом один на один во второй волне. Беглецы уведут стрелка."
 		var service: String = entry.get("unique_service", "")
 		if not service.is_empty() and facts.has(service):
 			entry.owned_service = service
@@ -158,7 +160,7 @@ func options(state: Node) -> Array[Dictionary]:
 		result.append(entry)
 	return result
 
-# F6-only pilot: preserve the food/pass options, price and authored market.
+# Campaign market: preserve the food/pass options, price and authored market.
 # Two mutually exclusive protective approaches; never offer an owned relic.
 func _authored_options(state: Node) -> Array:
 	var original: Array = active.get("options", [])

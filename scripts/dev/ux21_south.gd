@@ -46,6 +46,7 @@ func _run() -> void:
 		return
 	Engine.time_scale = 1.0
 	await _frames(48)
+	_check(host.route.road_favors_enabled and host.route.market_build_choices_enabled, "campaign benefits survive Continue")
 	await _shot("south_table")
 	var card: Dictionary = host.route.offered.front()
 	var before: int = state.gold
