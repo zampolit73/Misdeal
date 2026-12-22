@@ -953,6 +953,29 @@
       "revision": "d56175b13a18336de984da5af40beff6f13bad5b",
       "stage": "engine_integrated",
       "accepted_by": "velvet-a764"
+    },
+    {
+      "id": "WIZARD-W18",
+      "status": "in_progress",
+      "stream": "table",
+      "role": "character",
+      "goal": "Убрать резкие заломы на локтях и сформировать мягкий шёлковый подгиб у запястий. Сохранить инерцию W17.",
+      "next": "Проверить рукав и подкладку при сбросе на общей камере W17/W18, полный прогон двух актов.",
+      "priority": 2,
+      "needs": [],
+      "gates": [
+        "visual",
+        "motion",
+        "native",
+        "targeted",
+        "self"
+      ],
+      "source": "docs/qa/WIZARD_W15.md",
+      "source_revision": "5ec99ba515ba21506e728cc6f2b78d57c07e6890",
+      "owner": "lining-a764",
+      "paths": [
+        "scripts/qa/dealer_fabric.gd"
+      ]
     }
   ]
 }
