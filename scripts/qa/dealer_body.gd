@@ -241,8 +241,8 @@ func _sleeve_cut(p: Vector3) -> Vector3:
 		var oval := Vector2(1.0,0.84 if offset.y>=0.0 else 0.67)
 		var radius := (offset/oval).length()
 		if radius>0.001:
-			var ease := 0.55*seat*smoothstep(0.125,0.194,radius)
-			var delta := (0.263-0.050*along-radius)*ease
+			var ease := 0.48*seat*smoothstep(0.125,0.194,radius)
+			var delta := 0.115*tanh((0.263-0.050*along-radius)/0.115)*ease
 			var roll := offset*(delta/radius)
 			fitted += Vector3(sign_x*roll.x,roll.y,0.0)
 	# Remove bulk from the upper arm and let the gathered velvet

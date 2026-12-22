@@ -392,30 +392,33 @@ void fragment(){
 			float corded=run*(1.0-smoothstep(0.002,0.004+0.55*fw,edge))*min(1.0,0.009/fw);
 			float valley=run*(1.0-smoothstep(0.004,0.014+fw,edge))*min(1.0,0.024/fw);
 			// Keep the weave attached to the cut as the wrist twists.
-			vec2 figured=vec2(t*7.0+0.1,0.5+0.50*seam/width);
+			float figured=t*7.0+0.1;
 			vec3 woven=texture(brocade,UV*vec2(1.35,1.8)).rgb;
 			float bloom=smoothstep(0.027,0.155,woven.g);
 			float silk_nap=(0.48+0.52*tuft)*(0.66+0.34*high_pile);
 			float shade=clamp(0.81+0.24*gather-0.47*shadow,0.29,1.07)*hollow;
-			float roll=0.85+0.32*brushed+0.35*thread;
+			float roll=0.95+0.28*brushed+0.26*thread;
 			float join=1.0-smoothstep(0.0,0.028,abs(t-0.685));
-			float stitch=abs(fract(figured.x*13.0)-0.5);
+			float stitch=abs(fract(figured*13.0)-0.5);
 			float beads=mix(0.65,1.0-smoothstep(0.21,0.37,stitch),1.0-smoothstep(0.18,0.45,fwidth(t)*91.0));
-			float petal_dist=abs(fract(figured.x)-0.5)*2.0+0.82*across/width;
+			float petal_dist=abs(fract(figured)-0.5)*2.0+0.82*across/width;
 			float aa=clamp(7.0*fwidth(t)+fw/width,0.01,0.53);
 			float leaf=1.0-smoothstep(0.023,0.072+aa,abs(petal_dist-0.56));
 			float bud=1.0-smoothstep(0.07,0.146+aa,petal_dist);
 			float sprig=mix(0.10,leaf*0.63+bud,1.0-smoothstep(0.18,0.50,aa))*inset;
 			float bullion=corded*(0.58+0.42*beads)+0.47*sprig;
 			vec3 claret=vec3(0.202,0.041,0.054)*(0.48+0.52*damask_lift);
-			vec3 warp=vec3(0.064,0.052,0.088)*bloom*(0.42+0.58*detail);
-			float depth=shade*roll*(1.0-0.49*join);
+			vec3 warp=vec3(0.049,0.042,0.062)*bloom*(0.42+0.58*detail);
+			float depth=shade*roll*(1.0-0.37*join);
 			ALBEDO=mix(ALBEDO*vec3(0.76,0.69,0.88)+warp,claret,0.82*inset)*depth;
-			EMISSION=EMISSION*vec3(0.70,0.64,0.77)*depth*(1.0-0.63*inset);
+			EMISSION=EMISSION*vec3(0.81,0.78,0.84)*depth*(1.0-0.63*inset);
 			EMISSION+=(warp+claret*inset)*rake*silk_nap*depth;
 			EMISSION*=1.0-0.54*valley;
 			EMISSION+=antique*bullion*(rake+polish)*depth;
-			ALBEDO+=antique*bullion*0.38;
+			ALBEDO+=antique*bullion*0.31;
+			// Narrow turned silk facing visible below the embroidered cuff.
+			float turnback=smoothstep(0.884,0.914,t)*(1.0-smoothstep(0.937,0.972,t));
+			EMISSION+=vec3(0.084,0.036,0.032)*turnback*(0.50+0.50*rake)*tuft;
 			float height_bias=corded-0.54*valley+0.30*sprig+0.19*bloom;
 			vec2 ridge_slope=vec2(-dFdx(height_bias),dFdy(height_bias));
 			NORMAL=normalize(NORMAL+vec3(clamp(ridge_slope,vec2(-0.2),vec2(0.2)),0.0)*detail);
@@ -426,8 +429,10 @@ void fragment(){
 			float embroidery_mask=smoothstep(0.065,0.47,weave.r)*curve;
 			float gold_mask=clamp(0.64*embroidery_mask+0.33*gilt+0.15*bound,0.0,1.0);
 			vec3 satin_base=vec3(0.154,0.025,0.036)*(0.62+0.47*nap);
-			ALBEDO+=satin_base+antique*gold_mask*0.39;
-			EMISSION+=hollow*(satin_base*rake+antique*gold_mask*(0.70*rake+polish)*lift);
+			vec3 aged=vec3(0.76,0.90,1.0)*(0.83+0.17*tuft);
+			ALBEDO=ALBEDO*aged+satin_base*0.52+antique*gold_mask*0.21;
+			EMISSION*=aged;
+			EMISSION+=hollow*(satin_base*0.59*rake+antique*gold_mask*(0.31*rake+0.52*polish)*lift);
 			ROUGHNESS=mix(0.78,0.43,gold_mask);
 			METALLIC=0.36*gold_mask;
 		}
