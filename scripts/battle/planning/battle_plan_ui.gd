@@ -293,6 +293,11 @@ func _refresh_quick() -> void:
 		field_hint.text = pilot.battle.encounter.planning_hint
 	else:
 		field_hint.text = QUICK[common][1]
+		if not pilot.battle.wave_intermission and previous_orders.is_empty() and common == "assault":
+			match RunState.deals_survived:
+				0: field_hint.text = "Наведите на тактику, чтобы увидеть цели"
+				1: field_hint.text = "Перетащите героя, чтобы сменить позицию"
+				2: field_hint.text = "«Приказы героев» — свой план для каждого"
 	field_hint.tooltip_text = field_hint.text
 
 func _quick_plan(id: String) -> void:

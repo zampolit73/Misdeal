@@ -22,13 +22,42 @@ static func should_show(id: String, action: String) -> bool:
 	if id in ROUTINE: return false
 	return not (action in QUIET and id in ["lost_purse", "curse_forge", "debtor_bones", "act2_carters_in_ditch"])
 
+# Only repeated, non-story outcomes may play faster. Record a full
+# viewing, never a skip. Companions, rituals and consequences stay intact.
+const REPEATS := {
+	"lost_purse":["safe","greedy","all_in"],
+	"rattling_bridge":["careful","rush_success","rush_failure","scavenge"],
+	"false_weights":["fair","silence"], "unsent_letters":["release","read"],
+	"banner_seamstress":["bandages","standard"], "last_signal":["salvage"],
+}
+static func repeat_key(ctx: Dictionary) -> String:
+	var id := str(ctx.get("resolved_card_id", ""))
+	var action := str(ctx.get("visual_action", ctx.get("outcome_id", "")))
+	if full_capture or action not in REPEATS.get(id, []): return ""
+	return id + "_" + action
+
+static func pace(key: String) -> float:
+	if key.is_empty() or all_scenes(): return 1.0
+	var prefs := ConfigFile.new()
+	if prefs.load(SETTINGS) == OK and prefs.get_value("seen", key, false) == true: return 1.35
+	return 1.0
+
+static func remember(key: String) -> void:
+	if key.is_empty() or full_capture: return
+	var prefs := ConfigFile.new()
+	var status := prefs.load(SETTINGS)
+	if status not in [OK, ERR_FILE_NOT_FOUND] or prefs.has_section_key("seen", key): return
+	prefs.set_value("seen", key, true)
+	prefs.save(SETTINGS)
+
 static func _set_mode(toggle: Button, value: bool) -> void:
 	toggle.set_pressed_no_signal(value)
 	toggle.text = "СЦЕНЫ · ВСЕ" if value else "СЦЕНЫ · ВАЖНЫЕ"
-	toggle.tooltip_text = "Показывать и короткие бытовые сцены после покупок, отдыха и ремонта." if not value else "Пропускать обычные покупки, отдых и ремонт. Сюжетные сцены останутся."
+	toggle.tooltip_text = "Показывать и короткие бытовые сцены после покупок, отдыха и ремонта." if not value else "Пропускать покупки и ремонт. Знакомые дорожные сцены идут быстрее, сюжетные — целиком."
 
 static func _change_mode(value: bool, toggle: Button) -> void:
 	var preferences := ConfigFile.new()
+	preferences.load(SETTINGS)
 	preferences.set_value("journey", "all", value)
 	if preferences.save(SETTINGS) == OK:
 		_set_mode(toggle, value)

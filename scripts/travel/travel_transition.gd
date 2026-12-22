@@ -30,6 +30,8 @@ var context: Dictionary = {}
 # drivers continue to inspect their original baseline, including rollback.
 var use_cinematic_v5 := false
 var victory_walk := false
+var replay_key := ""
+var replay_speed := 1.0
 var forge_v5: Node2D
 var merchant_v5: Node2D
 var road_v5: Node2D
@@ -278,10 +280,11 @@ static func _measure_soles(role: String, frames: SpriteFrames) -> void:
 func _process(delta: float) -> void:
 	if done or not available or get_tree().paused: return
 	var previous := elapsed
-	elapsed += delta
+	elapsed += delta * replay_speed
 	update_frame()
 	if victory_walk: return
 	if elapsed >= duration():
+		preload("res://scripts/travel/travel_chrome.gd").remember(replay_key)
 		finish()
 		return
 	_play_travel_cues(previous)
@@ -476,18 +479,19 @@ func update_frame() -> void:
 			ground_fx.contact_scales.resize(actors.size())
 		for i in range(actors.size()):
 			var sprite := actors[i]
+			var wounded: bool = victory_walk and role_ids[i] in context.get("wounded", [])
 			var phase := time * WALK_FPS + i * 1.1
 			if v3:
 				var height := V3.walk_height(sprite.sprite_frames) * sprite.scale.y if not ground_fx.gait_tracks.has(i) else 1.0
 				var road_speed: float = float(panorama.speeds.Road)
-				var path := func(t: float) -> Vector2: return Vector2(t * (BODY_SPEED + road_speed), 0)
+				var path := func(t: float) -> Vector2: return Vector2(t * (BODY_SPEED + road_speed) - _lag(t, wounded), 0)
 				var stature := func(_p: Vector2) -> float: return height
 				phase = V3.actor_phase(ground_fx, i, time, duration(), path, stature)
 				ground_fx.contact_scales[i] = sprite.scale.y * 0.62
 			sprite.frame = int(phase) % sprite.sprite_frames.get_frame_count("walk")
 			# Held support poses follow the road; advance on the next authored pose.
 			var plant := 0.0 if v3 else (BODY_SPEED + float(panorama.speeds.Road)) * fposmod(phase,1.0) / WALK_FPS
-			var foot := Vector2(data.party_origin.x + time * BODY_SPEED - i * data.party_spacing - plant,data.party_origin.y + i * data.party_depth_step)
+			var foot := Vector2(data.party_origin.x + time * BODY_SPEED - i * data.party_spacing - plant - _lag(time, wounded),data.party_origin.y + i * data.party_depth_step)
 			if actors.size() == 1: foot.x += data.party_solo_offset
 			sprite.position = foot - Vector2(0,(_soles[role_ids[i]][sprite.frame]-48)*sprite.scale.y)
 			contacts[i] = foot
@@ -556,3 +560,8 @@ func finish() -> void:
 		if child is AudioStreamPlayer:
 			child.stop()
 	finished.emit()
+
+# Let a wounded walker fall a few pixels behind on alternate steps. The
+# same distance drives the pose sampler and sole contacts, including pauses.
+static func _lag(t: float, wounded: bool) -> float:
+	return 3.8*t + 1.45*(1.0-cos(5.0*t)) if wounded else 0.0

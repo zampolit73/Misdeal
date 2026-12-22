@@ -36,6 +36,10 @@ func configure(owner_battle: Control) -> void:
 			if drafts.has(hero.visual_role):
 				plan.orders.assign(drafts[hero.visual_role].duplicate(true))
 				plan.orders = plan.copy_orders()
+			elif drafts.get("_party", "") in ["assault", "defense", "hunt"]:
+				# New companions follow the last shared order in this session.
+				# Explicit individual drafts always win. Reload clears both.
+				PRESETS.apply({hero.visual_role:plan}, drafts._party)
 			plans[hero.visual_role] = plan
 		elif hero.team == 1:
 			first_wave_enemies.append(hero)
@@ -103,6 +107,9 @@ func _persist_drafts() -> void:
 		for order in clean:
 			order.target = null
 		drafts[role] = clean
+	if is_instance_valid(ui):
+		var shared: String = ui._common_plan()
+		if not shared.is_empty(): drafts._party = shared
 	RunState.set_meta("battle_plan_drafts", drafts)
 
 func _hide_classic() -> void:

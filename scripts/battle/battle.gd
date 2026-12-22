@@ -1877,7 +1877,10 @@ func _start_second_wave() -> void:
 
 func _show_last_deal_offer() -> void:
 	result_label.text = "ПОСЛЕДНЯЯ СДЕЛКА"
-	result_subtitle.text = "«Не спеши умирать. У меня ещё есть к тебе предложение.»"
+	var standing := 0
+	for opponent in units:
+		if is_instance_valid(opponent) and opponent.team == 1 and opponent.alive: standing += 1
+	result_subtitle.text = "В строю врагов — %d. Сменишь приказы и попробуешь снова?" % standing if standing > 0 else "«Не спеши умирать. У меня ещё есть к тебе предложение.»"
 	last_deal_price_label.text = RunState.get_last_deal_price_text()
 	last_deal_price_label.visible = true
 	last_deal_accept_button.visible = true
@@ -2066,8 +2069,10 @@ func _finish_battle(player_won: bool) -> void:
 			last_deal_refuse_button.visible = true
 			last_deal_refuse_button.disabled = false
 	elif player_won:
+		var entering := {}
 		for unit in units:
 			if unit.team == 0 and unit.visual_role != "jack":
+				entering[unit.visual_role] = ceili(RunState.get_hero_current_hp(unit.visual_role))
 				RunState.record_battle_health(unit.visual_role, unit.hp if unit.alive else 0.0)
 		RunState.heal_party_after_victory()
 		var side_objective_reward_text := _claim_side_objective_reward()
@@ -2080,7 +2085,7 @@ func _finish_battle(player_won: bool) -> void:
 		if active != null and active.resolution_type == "combat":
 			var upgrade := RunState.is_major_upgrade_due_for_active_card()
 			var special := active.card_id in ["death_wager", "crypt_guard"]
-			journey = {"id":active.card_id, "slot":RunState.cards_resolved + 1,
+			journey = {"before":entering, "id":active.card_id, "slot":RunState.cards_resolved + 1,
 				"bonus":side_objective_reward_text, "upgrade":upgrade,
 				"pending":0 if special else 25 * RunState.get_reward_multiplier()}
 			# Commit an unconditional reward together with the resolved card.

@@ -408,6 +408,8 @@ func _mount_offer_table(slot: int, excerpt: String, chapter_line: bool) -> void:
 	memory.pressed.connect(_show_memory)
 	var fate := table_view.get_node("FateSpreadButton") as Button
 	fate.pressed.connect(_show_journal)
+	if campaign_live:
+		preload("res://scripts/table/journey_thread.gd").new().present(table_view, state, 2, route.history)
 
 func _rejected_count() -> int:
 	# Each ordinary choice removes both offered cards; only chosen history and
@@ -625,6 +627,8 @@ func _commit_offer(id: String, animate: bool) -> bool:
 	if phase != "offer" or _offer_modal_open() or not _safe():
 		return false
 	var before:=_transaction() if campaign_live else {}
+	var echo := preload("res://scripts/table/journey_thread.gd")
+	var previous := echo.snapshot(state, 2, route.history.size()+1, id) if campaign_live and animate else {}
 	if not route.choose(id): return false
 	campaign_formation=0
 	if campaign_live and not _commit_campaign("card",last_message):
@@ -641,6 +645,7 @@ func _commit_offer(id: String, animate: bool) -> bool:
 				CARD_SKIN.UNIFIED.reset_card_lift(child)
 				child.disabled = true
 				var selected := String(child.get_meta("card_id")) == id
+				if selected and not previous.is_empty(): echo.enter(state, child, previous)
 				child.z_index = 30 if selected else 8
 				OFFER_COPY.animate_choice(child, child.create_tween().set_parallel(true), selected)
 		screen.create_tween().tween_callback(_finish_offer_choice.bind(screen)).set_delay(0.34)

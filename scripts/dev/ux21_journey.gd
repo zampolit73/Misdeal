@@ -41,11 +41,26 @@ func _run() -> void:
 	seed(29002)
 	load("res://scripts/core/run_save_service.gd").instance().path = "user://current_run.json"
 	var state: Node = root.get_node("RunState")
-	var battle := spawn_battle("bone_patrol", ["knight","ranger","mage"])
-	current_scene = battle
-	state.active_card_id = "bone_patrol"
-	state.claimed_upgrade_tiers.append(0) # A repeat fight in tier I, no pending level-up.
-	state.remaining_card_ids.erase("bone_patrol")
+	state.reset_run()
+	state.choose_protagonist("knight")
+	for role in ["ranger","mage"]: state.recruit_companion(role, "Campaign Planning QA")
+	state.current_offer_ids.assign(["bone_patrol","lost_purse"])
+	var table := (load("res://scenes/table/table.tscn") as PackedScene).instantiate()
+	root.add_child(table)
+	current_scene = table
+	await _frames(76)
+	await _shot("00_table")
+	if not verify(table.offer_a_button.get_meta("card_id") == "bone_patrol", "first offer"): return
+	if not await _point(table.offer_a_button): return
+	for n in 2200:
+		await _frames(1)
+		if n == 4: await _shot("opening")
+		if n == 7: await _shot("opening_late")
+		if is_instance_valid(current_scene) and current_scene != table: break
+		if DisplayServer.get_name() == "headless": OS.delay_msec(1)
+	if not verify(current_scene.scene_file_path.ends_with("battle.tscn"), "table to battlefield"): return
+	var battle := current_scene as Control
+	state.claimed_upgrade_tiers.append(0) # Same simple coin payout as the UX20 comparison.
 	await _frames(28)
 	var ui: Node = battle.combat_plan_controller.ui
 	print("UX_OPEN field=",ui.field.visible," start=",ui.start_button.is_visible_in_tree())
@@ -104,7 +119,12 @@ func _run() -> void:
 	var route := current_scene.scene_file_path
 	print("UX_DESTINATION ",route)
 	if not verify(route.ends_with("table.tscn"), "no duplicate loot or travel scene"): return
-	await _frames(60)
+	var thread := current_scene.get_node_or_null("FateSpreadButton/JourneyThread")
+	if not verify(thread != null and thread.count == 1 and thread.returning and thread.result.contains("+25"), "return to completed slot"): return
+	for i in 12:
+		await _frames(2)
+		await _shot("return%02d" % i)
+	await _frames(50)
 	if not verify(state.gold == initial_gold + 25 and state.cards_resolved == 1, "one payout and one card"): return
 	if not verify(current_scene.scene_file_path.ends_with("/table.tscn"), "return to table"): return
 	await _shot("07_table")
@@ -116,13 +136,17 @@ func _run() -> void:
 	root.add_child(film)
 	await _frames(40)
 	await _shot("08_card")
+	var key: String = chrome.repeat_key(film.context)
+	if not verify(not key.is_empty() and chrome.pace(key)==1.0, "full first viewing"): return
+	chrome.remember(key)
+	if not verify(chrome.pace(key)>1.0 and chrome.repeat_key({"resolved_card_id":"jack","visual_action":"recruited"})=="", "only routine repeats shortened"): return
 	var switch: Button = film.composition.get_node("JourneyPace")
 	if not verify(not chrome.should_show("candle_seller", "buy"), "ordinary purchase omitted by default"): return
 	if not await _point(switch): return
-	if not verify(chrome.should_show("ash_rest", "mage"), "all scenes saved"): return
+	if not verify(chrome.should_show("ash_rest", "mage") and chrome.pace(key)==1.0, "all scenes saved"): return
 	if not verify(chrome.should_show("candle_seller", "buy"), "all scenes includes the candle seller"): return
 	if not await _point(switch): return
-	if not verify(not chrome.should_show("borrowed_boots", "repair"), "condensed setting saved"): return
+	if not verify(not chrome.should_show("borrowed_boots", "repair") and chrome.pace(key)>1.0, "condensed setting saved"): return
 	film.finish()
 	film.queue_free()
 	for player in root.find_children("*", "AudioStreamPlayer", true, false):

@@ -1,5 +1,6 @@
 extends Control
 
+const THREAD := preload("res://scripts/table/journey_thread.gd")
 const SCENE_ROUTER := preload("res://scripts/core/scene_router.gd")
 const RUN_SAVE := preload("res://scripts/core/run_save_service.gd")
 
@@ -419,6 +420,8 @@ func _refresh_table(show_memory: bool = true) -> void:
 	_layout_offer_cards(offers.size())
 	_refresh_hold_buttons(offers)
 	_update_spread_ui()
+	if not fate_spread_button.has_node("JourneyThread"):
+		THREAD.new().present(self, RunState, 1, RunState.resolved_card_ids)
 	_animate_deal_if_needed(offers)
 
 	if RunState.has_pending_wizard_meddling():
@@ -1314,6 +1317,7 @@ func _choose_card(card: RunCardData) -> void:
 		wizard_line.tooltip_text = ""
 		_set_wizard_line(default_wizard_line)
 	var was_marked: bool = RunState.is_wizard_marked_card(card.card_id)
+	var prior := THREAD.snapshot(RunState, 1, RunState.cards_resolved + 1, card.card_id)
 	if not RunState.choose_card(card.card_id):
 		return
 
@@ -1327,6 +1331,11 @@ func _choose_card(card: RunCardData) -> void:
 		_pulse_wizard_reaction("meddle")
 	else:
 		_set_wizard_line(card.wizard_line)
+	for offer in offer_buttons:
+		if offer.visible and offer.get_meta("card_id", "") == card.card_id:
+			THREAD.enter(RunState, offer, prior)
+			break
+	if not was_marked: _pulse_wizard_reaction("attention")
 	await _animate_card_choice(card.card_id)
 
 	match card.resolution_type:
