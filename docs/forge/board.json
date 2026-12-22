@@ -806,6 +806,30 @@
       "revision": "cbd7cba293dd0b475949c371bf501138d3cb5c55",
       "stage": "engine_integrated",
       "accepted_by": "wizard-a764-live"
+    },
+    {
+      "id": "WIZARD-W16",
+      "status": "in_progress",
+      "stream": "table",
+      "role": "character",
+      "goal": "Волшебник. Посадка рукавов, манжеты и отделка костюма двух актов.",
+      "next": "visual/table/wizard-sleeve-a764 · Проверить форму манжет в движении и посадку у стола.",
+      "priority": 2,
+      "needs": [],
+      "gates": [
+        "visual",
+        "motion",
+        "native",
+        "targeted",
+        "self"
+      ],
+      "source": "docs/qa/WIZARD_W15.md",
+      "source_revision": "28553ae64dc1add380907cd7f989d344c461ffaa",
+      "owner": "sleeve-a764",
+      "paths": [
+        "scripts/qa/dealer_body.gd",
+        "scripts/qa/dealer_fabric.gd"
+      ]
     }
   ]
 }
