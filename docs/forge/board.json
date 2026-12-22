@@ -865,6 +865,30 @@
       "revision": "e3446aa1bcb6848e5a4a89e300546763bbd0b715",
       "stage": "engine_integrated",
       "accepted_by": "sleeve-a764"
+    },
+    {
+      "id": "WIZARD-W17",
+      "status": "in_progress",
+      "stream": "table",
+      "role": "character",
+      "goal": "Свободные складки под локтями и инерция бархата с опорой у стола. Сохранить манжеты W16.",
+      "next": "visual/table/wizard-velvet-a764 · Проверить инерцию на 24–120 Гц и оба акта.",
+      "priority": 2,
+      "needs": [],
+      "gates": [
+        "visual",
+        "motion",
+        "native",
+        "targeted",
+        "self"
+      ],
+      "source": "docs/qa/WIZARD_W15.md",
+      "source_revision": "160937fd2833cbd870566018211113a5fb74c70a",
+      "owner": "velvet-a764",
+      "paths": [
+        "scripts/qa/dealer_body.gd",
+        "scripts/qa/dealer_fabric.gd"
+      ]
     }
   ]
 }
