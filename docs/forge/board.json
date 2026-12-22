@@ -1015,11 +1015,11 @@
     },
     {
       "id": "WIZARD-W19",
-      "status": "in_progress",
+      "status": "review",
       "stream": "table",
       "role": "character",
       "goal": "Перекроить силуэт рукавов и мантии, связать складки с опорами и светом, убрать жёсткость отделки.",
-      "next": "Проверить W19 на main после парного просмотра caa39296 https://github.com/zampolit73/Misdeal/actions/runs/50981878819 . Сверить позы и края манжет с W18 на velvet_1 и свет мантии в обоих актах.",
+      "next": "Проверить публикацию W19 на 329f78fb и освободить файлы костюма.",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -1035,7 +1035,46 @@
       "paths": [
         "scripts/qa/dealer_body.gd",
         "scripts/qa/dealer_fabric.gd"
-      ]
+      ],
+      "checks": {
+        "visual": {
+          "result": "PASS",
+          "revision": "329f78fb83c4e5ed78a5b7739c9019a7c411f795",
+          "environment": "Godot 4.7.2 Compatibility Linux llvmpipe",
+          "by": "drape-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50982778423/job/157394598178 W18 a51404e0 and W19 on matching cameras. Check the fitted oval, both woven edges in 09_signet, the shoulder drop, reduced band and collar in 08_portrait."
+        },
+        "motion": {
+          "result": "PASS",
+          "revision": "329f78fb83c4e5ed78a5b7739c9019a7c411f795",
+          "environment": "Godot 4.7.2 Compatibility Linux llvmpipe",
+          "by": "drape-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50982778423/job/157394598178 46 matched velvet_1 poses per revision. Check cuff join, elbow folds, discard and settle. Original wrist and forearm tracks."
+        },
+        "native": {
+          "result": "PASS",
+          "revision": "329f78fb83c4e5ed78a5b7739c9019a7c411f795",
+          "environment": "Godot 4.7.2 Compatibility Linux llvmpipe",
+          "by": "drape-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50982778423/job/157394598703 Both acts, F4, events and resume. Small dark flecks at the fold on the right of the menu still at high magnification. Verify on target GPU."
+        },
+        "targeted": {
+          "result": "PASS",
+          "revision": "329f78fb83c4e5ed78a5b7739c9019a7c411f795",
+          "environment": "Godot 4.7.2 GUT",
+          "by": "drape-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50982778422/job/157395686972 614/614 GUT and Travel Batch 03"
+        },
+        "self": {
+          "result": "PASS",
+          "revision": "329f78fb83c4e5ed78a5b7739c9019a7c411f795",
+          "environment": "Godot 4.7.2 Compatibility Linux llvmpipe",
+          "by": "drape-a764",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/50982778423/job/157394598651 960x540 after 1280x720. Check actual DEALER_FIT on both arms and Mantlet, not just scene pass. Initial preview 50980138623 skipped both sleeves. Corrected compression and matched cord displacement. No hardware FPS claim."
+        }
+      },
+      "revision": "329f78fb83c4e5ed78a5b7739c9019a7c411f795",
+      "stage": "engine_integrated"
     }
   ]
 }
