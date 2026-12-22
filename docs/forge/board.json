@@ -1012,6 +1012,30 @@
       "revision": "a51404e0fdffcfc2bb30748def89929e14fe2325",
       "stage": "engine_integrated",
       "accepted_by": "lining-a764"
+    },
+    {
+      "id": "WIZARD-W19",
+      "status": "in_progress",
+      "stream": "table",
+      "role": "character",
+      "goal": "Перекроить силуэт рукавов и мантии, связать складки с опорами и светом, убрать жёсткость отделки.",
+      "next": "Сравнить с W18 при сбросе, на портрете и за столом в двух актах.",
+      "priority": 2,
+      "needs": [],
+      "gates": [
+        "visual",
+        "motion",
+        "native",
+        "targeted",
+        "self"
+      ],
+      "source": "docs/qa/WIZARD_W15.md",
+      "source_revision": "2731c1b09f1fcda630f24ad2291f069eab3a5144",
+      "owner": "drape-a764",
+      "paths": [
+        "scripts/qa/dealer_body.gd",
+        "scripts/qa/dealer_fabric.gd"
+      ]
     }
   ]
 }
