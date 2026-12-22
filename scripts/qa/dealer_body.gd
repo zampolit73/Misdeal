@@ -15,6 +15,12 @@ var head_follow := 0.0
 var morning_sun := Vector3.ZERO
 var face_layers: Array[ShaderMaterial] = []
 var sleeves: Array[ShaderMaterial] = []
+# Two independent fabric masses follow the solved forearm in rig space.
+# Only their residual motion reaches the material. The bones stay authoritative.
+var _arm_support: Array[Vector2] = [Vector2.ZERO,Vector2.ZERO]
+var _cloth_pos: Array[Vector2] = [Vector2.ZERO,Vector2.ZERO]
+var _cloth_speed: Array[Vector2] = [Vector2.ZERO,Vector2.ZERO]
+var _cloth_clock: Array[float] = [-INF,-INF]
 var mouth_pose := Vector3.ZERO
 var expression := Vector4.ZERO
 var digits: Array[int] = []
@@ -408,7 +414,7 @@ func _carry(time: float, breath: float, selected: int, beat: float) -> void:
 # Analytic two-link solve. Retain the authored bend plane and wrist roll,
 # including the live stage's elbow and wrist calibration. Both hands have
 # fixed table targets until the discard gesture explicitly lifts one.
-func _brace(i: int, sweep: float) -> void:
+func _brace(i: int, sweep: float) -> Vector2:
 	var shoulder := rig.get_bone_parent(elbows[i])
 	var upper := rig.get_bone_pose_position(elbows[i])
 	var lower := rig.get_bone_pose_position(wrists[i])
@@ -431,6 +437,27 @@ func _brace(i: int, sweep: float) -> void:
 	rig.set_bone_pose_rotation(shoulder,(parent.inverse()*a).normalized())
 	rig.set_bone_pose_rotation(elbows[i],(a.inverse()*b).normalized())
 	rig.set_bone_pose_rotation(wrists[i],(b.inverse()*swing*wrist_turn).normalized())
+	var support := elbow.lerp(target,0.54)
+	return Vector2(support.x,support.y)
+
+# Interpolate the moving support at physics substeps. A repeated render
+# at the same clock is not another integration step. Reset on camera cuts.
+func _velvet_step(i: int, time: float, support: Vector2) -> Vector2:
+	var elapsed := time-_cloth_clock[i]
+	if elapsed<0.0 or elapsed>0.25:
+		_cloth_pos[i] = support
+		_cloth_speed[i] = Vector2.ZERO
+	elif elapsed>0.0:
+		var count := maxi(1,ceili(elapsed*120.0-0.00001))
+		var h := elapsed/count
+		for k in range(count):
+			var anchor := _arm_support[i].lerp(support,float(k+1)/count)
+			_cloth_speed[i] += ((anchor-_cloth_pos[i])*154.0-_cloth_speed[i]*16.8)*h
+			_cloth_pos[i] += _cloth_speed[i]*h
+	if elapsed!=0.0:
+		_arm_support[i] = support
+		_cloth_clock[i] = time
+	return (_cloth_pos[i]-_arm_support[i]).limit_length(0.062)
 
 # Avoid the two-vector constructor snapping tiny arm corrections to identity.
 func _arc(a: Vector3, b: Vector3) -> Quaternion:
@@ -2370,10 +2397,12 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		rig.set_bone_pose_rotation(digits[index],_finger_turn(index,beat))
 	for i: int in range(2):
 		var sweep := beat if selected >= 0 and selected != i else 0.0
+		var support := _brace(i,sweep)
 		if sleeves.size() == 2:
 			var load_side := left if i == 0 else right
+			var offset := _velvet_step(i,time,support)
 			sleeves[i].set_shader_parameter("strain",Vector2(sweep,breath+0.66*load_side))
-		_brace(i,sweep)
+			sleeves[i].set_shader_parameter("velvet_motion",Vector3(offset.x,offset.y,1.0))
 
 func _offset(bone: int, delta: Vector3) -> void:
 	rig.set_bone_pose_position(bone,rig.get_bone_rest(bone).origin+delta)

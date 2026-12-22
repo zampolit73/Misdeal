@@ -24,6 +24,10 @@ uniform float hood;
 uniform float shoulder;
 uniform float handed;
 uniform vec2 strain;
+// XY is the free panel's offset in rig space. Z enables the tailored
+// layer, so a QA camera can compare the same frozen pose without it.
+uniform vec3 velvet_motion = vec3(0.0,0.0,1.0);
+varying float roll_light;
 uniform vec3 sunrise;
 uniform vec4 canopy_light;
 uniform float valance;
@@ -64,10 +68,38 @@ float drape(vec2 uv){
 }
 void vertex(){
 	pleat_height=0.0;
+	roll_light=0.0;
 	if(sleeve>0.5 && border<0.5){
 		vec2 panel=vec2(UV.x,1.0-UV.y)/repeat_scale;
 		pleat_height=drape(panel);
 		VERTEX+=NORMAL*(0.022*pleat_height);
+		// The underside spans the elbow, with zero freedom at both the
+		// armhole and the cord (row 43). The top ribbon holds its length.
+		float t=panel.y;
+		float arc=panel.x*6.283185;
+		float side=cos(arc)*handed;
+		float top=sin(arc);
+		float loose=velvet_motion.z*smoothstep(0.16,0.32,t)*(1.0-smoothstep(0.53,0.677,t));
+		float under=1.0-smoothstep(-0.74,0.87,top);
+		float free_edge=loose*(0.16+0.84*under);
+		// Two asymmetric folds fan out from the elbow. As the hand
+		// comes down, the lower one carries on past the arm's stop.
+		float pull=velvet_motion.y*0.68-velvet_motion.x*handed*0.25;
+		float path=t-0.426+0.083*side-0.061*top+0.018*handed;
+		float diagonal=ridge((path-pull-0.017*strain.x)/0.044);
+		float tuck=ridge((t-0.546-0.055*side+0.029*top+0.65*pull)/0.034);
+		float roll=loose*(1.0-0.76*smoothstep(0.72,1.0,top))*(diagonal+0.78*tuck);
+		vec3 shift=NORMAL*(0.038*roll);
+		shift.xy+=free_edge*(velvet_motion.xy*1.14+vec2(-0.016*handed,-0.090+0.019*strain.x));
+		// Use the actual transformed height, including skinning and the
+		// seat scale. Leave existing low vertices alone near the leather.
+		vec3 up=vec3(MODEL_MATRIX[0].y,MODEL_MATRIX[1].y,MODEL_MATRIX[2].y);
+		float gap=max(0.0,(MODEL_MATRIX*vec4(VERTEX,1.0)).y-1.128);
+		float down=max(0.0,-dot(up,shift));
+		shift+=up*(down*down/(max(0.0001,down+gap)*max(0.01,dot(up,up))));
+		VERTEX+=shift;
+		roll_light=roll;
+		pleat_height+=roll*0.58;
 	}
 }
 float grain(vec2 cell) {
@@ -415,6 +447,14 @@ void fragment(){
 			EMISSION+=(warp+claret*inset)*rake*silk_nap*depth;
 			EMISSION*=1.0-0.54*valley;
 			EMISSION+=antique*bullion*(rake+polish)*depth;
+			// A broad return from the pile on curved ridges, occlusion
+			// in the tuck. Use the same height as the silhouette.
+			vec3 nap_key=mix(vec3(0.153,0.098,0.075),vec3(0.106,0.144,0.204),window_wrap);
+			if(sunrise.x>0.0){
+				nap_key=mix(vec3(0.098,0.116,0.151),vec3(0.21,0.123,0.071),sun_roll);
+			}
+			EMISSION+=nap_key*max(0.0,roll_light)*rake*silk_nap*(1.0-0.71*inset);
+			ROUGHNESS-=0.075*max(0.0,roll_light);
 			ALBEDO+=antique*bullion*0.31;
 			// Narrow turned silk facing visible below the embroidered cuff.
 			float turnback=smoothstep(0.884,0.914,t)*(1.0-smoothstep(0.937,0.972,t));

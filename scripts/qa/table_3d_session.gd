@@ -406,6 +406,7 @@ func _details(stage: Node, scope := "capture") -> void:
 		await _dealer_details(stage,cam)
 		if scope=="capture" and OS.get_environment("MISDEAL_DEALER_REEL")=="1":
 			await _acting_sheet(stage,cam)
+			await _sleeve_release(stage,cam)
 	cam.transform = saved
 	cam.fov = fov
 	stage.set_process(true)
@@ -444,6 +445,40 @@ func _acting_sheet(stage: Node,cam: Camera3D) -> void:
 		return
 	print("LIVE_EXPRESSIONS_PASS count=",actor.EXPRESSION_KEYS.size())
 
+
+# Paired diagnostic only. Freeze the rig for each pair and toggle just
+# the added sleeve displacement. No campaign choice is consumed.
+func _sleeve_release(stage: Node,cam: Camera3D) -> void:
+	var actor = stage.body_study
+	if actor.sleeves.size()!=2:
+		_fail("missing sleeve material")
+		return
+	var arm := actor.sleeves[1] as ShaderMaterial
+	cam.position = Vector3(1.93,3.29,1.31)
+	cam.look_at(Vector3(2.64,1.71,-1.09))
+	cam.fov = 34.0
+	var peak := 0.0
+	var tail := 0.0
+	for tick in range(46):
+		var phase := clampf(tick/30.0,0.0,1.0)
+		actor.pose(8.0+tick/24.0,0,sin(PI*phase),phase)
+		stage._update_contact()
+		var state: Vector3 = arm.get_shader_parameter("velvet_motion")
+		tail = Vector2(state.x,state.y).length()
+		peak = maxf(peak,tail)
+		for enabled_layer: int in [0,1]:
+			arm.set_shader_parameter("velvet_motion",Vector3(state.x,state.y,float(enabled_layer)))
+			await RenderingServer.frame_post_draw
+			var frame := get_viewport().get_texture().get_image()
+			var name := "velvet_%d_%02d.webp" % [enabled_layer,tick]
+			if frame==null or frame.save_webp(evidence.path_join(name),true,0.96)!=OK:
+				_fail("capture "+name)
+				return
+	if not is_finite(peak) or peak<0.003 or peak>0.063 or tail>0.008:
+		_fail("sleeve release %.5f %.5f" % [peak,tail])
+		return
+	print("LIVE_SLEEVE_PASS pairs=46 peak=",peak," tail=",tail)
+	stage._process(0.0)
 
 func _measure_table() -> void:
 	# A rendered, unpaused table with UI. Do not charge file encoding
