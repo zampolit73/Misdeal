@@ -245,6 +245,11 @@ func _spawn_unit(data: UnitData, team: int, spawn_position: Vector2, name_overri
 		var escort: bool = road_card.id == RUN.BOSS_ID
 		data.max_hp = (41.0 if ranged else 69.0) + (8.0 if escort else 16.0) * tier
 		data.damage = (8.0 if ranged else 7.0) + (1.0 if escort else 3.0) * tier
+		if ranged and not escort and road_card.get("alerted",false):
+			data.damage += 2.0
+		if ranged and escort and battle_wave_index == 2 and road_card.get("late_escort",false):
+			data.damage -= 2.0
+			data.max_hp -= 14.0
 	super._spawn_unit(data, team, spawn_position, name_override)
 	if team == 1 and data.visual_role == "gart":
 		gart_actor = units.back()
@@ -904,7 +909,7 @@ func _finish_battle(player_won: bool) -> void:
 	if is_instance_valid(objective_panel):
 		objective_panel.hide()
 	super._finish_battle(player_won)
-	if road_card.id == RUN.BOSS_ID and isolated_encounter_review:
+	if road_card.id == RUN.BOSS_ID and isolated_encounter_review and (player_won or not campaign_result_callback.is_valid()):
 		result_subtitle.text = "Гарт повержен. Дорога в город открыта." if player_won else "Гарт удержал ворота и обоз."
 
 # QC-08: Mill-only presentation; no actor state or combat rule changes.

@@ -16,9 +16,12 @@ static func apply(plans: Dictionary, id: String) -> void:
 	if id=="custom": return
 	for role in plans:
 		var orders: Array=[step(id,"support" if id=="hunt" else "nearest")]
-		if id=="staged":
-			match str(role):
-				"knight": orders=[step("defense","nearest","time",5),step("hunt","support","personal_kill",8),step("assault")]
-				"ranger": orders=[step("hunt","support","damage_dealt",8),step("defense","weakest","time",3),step("hunt","support")]
-				"mage": orders=[step("assault","support","damage_dealt",6),step("defense")]
+		if id=="staged": orders = staged_orders(role)
 		plans[role].orders.assign(orders)
+
+static func staged_orders(role: String) -> Array:
+	match role:
+		"knight": return [step("defense","nearest","time",5),step("hunt","support","personal_kill",8),step("assault")]
+		"ranger": return [step("hunt","support","damage_dealt",8),step("defense","weakest","time",3),step("hunt","support")]
+		"mage": return [step("assault","support","damage_dealt",6),step("defense")]
+	return [step("assault")]

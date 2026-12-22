@@ -115,7 +115,24 @@ func choose(card_id: String) -> bool:
 
 # Campaign and optional F6 consequence: a previously silenced watchtower delays the next alarm.
 # Return an encounter-local copy; never mutate the catalog or persisted active card.
+func alerted_patrol(id: String) -> bool:
+	if not road_favors_enabled or facts.has("quiet_road"): return false
+	if id not in ["act2_false_pass", "act2_two_captains_yard"]: return false
+	for entry in history:
+		if entry.id == "act2_watchtower_whistle": return true
+	return false
+
 func combat_card() -> Dictionary:
+	if alerted_patrol(active.get("id","")):
+		var alerted := active.duplicate(true)
+		alerted.alerted = true
+		alerted.planning_hint = "Дозор поднял тревогу · стрелки +2 урона"
+		alerted.planning_hint_detail = "Свисток с вышки предупредил патруль. Арбалетчики наносят 16 урона вместо 14."
+		return alerted
+	if active.get("id","") == BOSS_ID and road_favors_enabled and facts.has("horn_stopped") and not facts.has("deserters_left"):
+		var gart := active.duplicate(true)
+		gart.late_escort = true
+		return gart
 	if not road_favors_enabled or active.get("id", "") != "act2_signal_horn" or not facts.has("quiet_road"):
 		return active
 	var card := active.duplicate(true)
@@ -313,6 +330,10 @@ func resolve_fight(state: Node, won: bool, objective: bool) -> String:
 		summary += " · " + String(FIGHT_FACT_COPY.get(fight.flag, "Цель выполнена" if fight.has("target") else "Результат записан"))
 	elif fight.has("target") and MISSED_FACT_COPY.has(fight.get("flag", "")):
 		summary += " · " + String(MISSED_FACT_COPY[fight.flag])
+	if road_favors_enabled and active.id == "act2_watchtower_whistle":
+		summary += " · +2 с у рога" if objective else " · у пропуска и во дворе стрелки получат +2 урона"
+	if road_favors_enabled and outcome == "horn_stopped" and not facts.has("deserters_left"):
+		summary += " · стрелок Гарта ослаблен"
 	if active.id == RIVER.RECEIPT:
 		outcome = "book_recovered" if objective else "book_lost"
 		if objective:

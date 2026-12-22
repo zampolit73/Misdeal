@@ -480,18 +480,21 @@ func update_frame() -> void:
 		for i in range(actors.size()):
 			var sprite := actors[i]
 			var wounded: bool = victory_walk and role_ids[i] in context.get("wounded", [])
+			# Healthy escorts match the wounded pace. Use the same path for
+			# contact sampling and drawing so the supporting foot stays planted.
+			var escorting: bool = victory_walk and not wounded and not context.get("wounded", []).is_empty()
 			var phase := time * WALK_FPS + i * 1.1
 			if v3:
 				var height := V3.walk_height(sprite.sprite_frames) * sprite.scale.y if not ground_fx.gait_tracks.has(i) else 1.0
 				var road_speed: float = float(panorama.speeds.Road)
-				var path := func(t: float) -> Vector2: return Vector2(t * (BODY_SPEED + road_speed) - _lag(t, wounded), 0)
+				var path := func(t: float) -> Vector2: return Vector2(t * (BODY_SPEED + road_speed) - _lag(t, wounded, escorting), 0)
 				var stature := func(_p: Vector2) -> float: return height
 				phase = V3.actor_phase(ground_fx, i, time, duration(), path, stature)
 				ground_fx.contact_scales[i] = sprite.scale.y * 0.62
 			sprite.frame = int(phase) % sprite.sprite_frames.get_frame_count("walk")
 			# Held support poses follow the road; advance on the next authored pose.
 			var plant := 0.0 if v3 else (BODY_SPEED + float(panorama.speeds.Road)) * fposmod(phase,1.0) / WALK_FPS
-			var foot := Vector2(data.party_origin.x + time * BODY_SPEED - i * data.party_spacing - plant - _lag(time, wounded),data.party_origin.y + i * data.party_depth_step)
+			var foot := Vector2(data.party_origin.x + time * BODY_SPEED - i * data.party_spacing - plant - _lag(time, wounded, escorting),data.party_origin.y + i * data.party_depth_step)
 			if actors.size() == 1: foot.x += data.party_solo_offset
 			sprite.position = foot - Vector2(0,(_soles[role_ids[i]][sprite.frame]-48)*sprite.scale.y)
 			contacts[i] = foot
@@ -563,5 +566,6 @@ func finish() -> void:
 
 # Let a wounded walker fall a few pixels behind on alternate steps. The
 # same distance drives the pose sampler and sole contacts, including pauses.
-static func _lag(t: float, wounded: bool) -> float:
+static func _lag(t: float, wounded: bool, escorting := false) -> float:
+	if escorting: return 3.8 * (t - 0.65 * (1.0 - exp(-t / 0.65)))
 	return 3.8*t + 1.45*(1.0-cos(5.0*t)) if wounded else 0.0

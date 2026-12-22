@@ -97,6 +97,13 @@ func _run() -> void:
 			if not verify(orders.size()==1 and orders[0].tactic==id and orders[0].priority==("support" if id=="hunt" else "nearest"), "quick plan " + id): return
 	if not await _point(ui.restore_button): return
 	if not verify(driver.plans.mage.orders == custom and not battle.combat_started, "reversible preset"): return
+	if not await _point(ui.quick_buttons.staged, false): return
+	if not verify(ui.intent.routes.size()==3 and ui.intent.routes[0].opening=="defense", "role-specific preview"): return
+	await _shot("aim_staged")
+	if not await _point(ui.quick_buttons.staged): return
+	if not verify(ui._common_plan()=="staged" and driver.plans.mage.orders.size()==2 and driver.plans.knight.orders.size()==3, "staged from field"): return
+	if not await _point(ui.restore_button): return
+	if not verify(driver.plans.mage.orders == custom, "undo staged"): return
 	ui.quick_buttons.assault.pressed.emit()
 	if ui.field.visible: ui.open_plan_button.pressed.emit()
 	await _frames(3)
@@ -114,6 +121,7 @@ func _run() -> void:
 	if not verify(battle.battle_finished and state.last_battle_won and battle.combat_elapsed > 0, "natural win"): return
 	print("UX_BATTLE ", battle.combat_elapsed)
 	await _frames(38)
+	if not verify(battle.has_node("ResultOverlay/VictoryJourney/PartyReply"),"party reaction inside existing result"): return
 	await _shot("04_result")
 	battle._finish_battle(true)
 	if not verify(battle.has_node("ResultOverlay/VictoryJourney"), "walk and results together"): return

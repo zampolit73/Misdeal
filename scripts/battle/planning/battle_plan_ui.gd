@@ -48,6 +48,7 @@ const QUICK := {
 	"assault": ["Натиск", "Сблизиться с ближайшим врагом"],
 	"defense": ["Оборона", "Держать позицию и бить в радиусе атаки"],
 	"hunt": ["Охота", "Сначала целители, затем стрелки"],
+	"staged": ["Манёвр", "Смена приказов по ходу боя"],
 }
 var notice_text := ""
 var hover_text: Label
@@ -230,15 +231,15 @@ func _build_quick_plan() -> void:
 	open_plan_button.position.x = 832
 	open_plan_button.size.x = 163
 	SKIN.action(open_plan_button, panel_font)
-	field_hint.position.x = 432
-	field_hint.size.x = 394
+	field_hint.position.x = 491
+	field_hint.size.x = 335
 	field_hint.add_theme_font_size_override("font_size", 15)
 	field_hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	field_hint.mouse_filter = Control.MOUSE_FILTER_PASS
 	restore_button = button(field, "Вернуть план", Vector2(696, 6), Vector2(126, 30), _restore_plan)
 	SKIN.action(restore_button, panel_font)
 	for id: String in QUICK:
-		var item := button(field, "    " + QUICK[id][0], Vector2(15 + 137 * quick_buttons.size(), 5), Vector2(131, 34), _quick_plan.bind(id))
+		var item := button(field, "    " + QUICK[id][0], Vector2(15 + 119 * quick_buttons.size(), 5), Vector2(114, 34), _quick_plan.bind(id))
 		item.tooltip_text = PRESETS.DESCRIPTIONS[PRESETS.IDS.find(id)]
 		item.draw.connect(_draw_quick.bind(item, id))
 		item.mouse_entered.connect(_preview_quick.bind(id))
@@ -250,12 +251,18 @@ func _build_quick_plan() -> void:
 		item.add_theme_font_size_override("font_size", 17)
 
 func _draw_quick(item: Button, id: String) -> void:
-	SKIN.glyph(item, id, Vector2(22, 17), 0.78, SKIN.PALE)
+	SKIN.glyph(item, "book" if id == "staged" else id, Vector2(17, 17), 0.67, SKIN.PALE)
 	if item.button_pressed:
-		SKIN.diamond(item, Vector2(119, 17), SKIN.PALE, 3.5)
-		item.draw_line(Vector2(8, 32), Vector2(123, 32), Color("#f3c46f"), 3)
+		SKIN.diamond(item, Vector2(104, 17), SKIN.PALE, 3.5)
+		item.draw_line(Vector2(8, 32), Vector2(106, 32), Color("#f3c46f"), 3)
 
 func _common_plan() -> String:
+	var staged := not hero_roles.is_empty()
+	for role in hero_roles:
+		if pilot.plans[role].orders != PRESETS.staged_orders(role):
+			staged = false
+			break
+	if staged: return "staged"
 	var common := ""
 	for role in hero_roles:
 		var orders: Array = pilot.plans[role].orders
@@ -272,6 +279,8 @@ func _preview_quick(id: String) -> void:
 	if not field.is_visible_in_tree() or not pilot.editable(): return
 	intent.inspect(pilot.battle.units, id)
 	field_hint.text = intent.warning if not intent.warning.is_empty() else QUICK[id][1]
+	if id == "staged" and hero_roles.size() == 1:
+		field_hint.text = {"knight":"Оборона → охота → натиск", "ranger":"Охота → оборона → охота", "mage":"Первый удар → оборона"}.get(hero_roles[0],QUICK[id][1])
 	field_hint.tooltip_text = field_hint.text
 
 func _refresh_quick() -> void:
@@ -280,12 +289,20 @@ func _refresh_quick() -> void:
 	var common := _common_plan()
 	for id in quick_buttons:
 		var item: Button = quick_buttons[id]
+		if id == "staged":
+			var script_lines := PackedStringArray()
+			if "knight" in hero_roles: script_lines.append("Рыцарь: через 5 с идёт в охоту, после убийства — в натиск.")
+			if "ranger" in hero_roles: script_lines.append("Следопыт: после попадания держит позицию 3 с, затем снова охотится.")
+			if "mage" in hero_roles: script_lines.append("Маг: ищет поддержку и после попадания держит позицию.")
+			item.tooltip_text = "\n".join(script_lines)
 		item.toggle_mode = true
 		item.set_pressed_no_signal(common == id)
 		item.queue_redraw()
 	restore_button.visible = not previous_orders.is_empty()
-	field_hint.size.x = 260 if restore_button.visible else 394
-	if common.is_empty():
+	field_hint.size.x = 199 if restore_button.visible else 335
+	if common == "staged":
+		field_hint.text = "Манёвр · см. приказы"
+	elif common.is_empty():
 		field_hint.text = "Свой план  ·  Настроить в приказах"
 	elif pilot.battle.wave_intermission and not pilot.battle.encounter.second_wave_planning_hint.is_empty():
 		field_hint.text = pilot.battle.encounter.second_wave_planning_hint
@@ -302,7 +319,9 @@ func _refresh_quick() -> void:
 
 func _quick_plan(id: String) -> void:
 	if not pilot.editable() or not field.visible: return
-	if _common_plan().is_empty():
+	# Preserve a custom sequence across repeated previews and allow a
+	# one-click reversal when trying the multi-stage plan for the first time.
+	if previous_orders.is_empty() and (_common_plan().is_empty() or (id == "staged" and _common_plan() != id)):
 		previous_orders.clear()
 		for role in hero_roles:
 			previous_orders[role] = pilot.plans[role].orders.duplicate(true)
