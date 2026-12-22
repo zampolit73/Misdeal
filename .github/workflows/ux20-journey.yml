@@ -1,0 +1,37 @@
+name: UX20 journey
+on:
+  push:
+    branches: [qa/ux20-journey]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [1280x720, 960x540]
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Inspect controls and production reward route
+        env:
+          SIZE: ${{ matrix.size }}
+        run: |
+          set -eo pipefail
+          g=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-ux-XXXXXX) LIBGL_ALWAYS_SOFTWARE=1
+          export MISDEAL_UX_CAPTURE="$RUNNER_TEMP/ux"
+          mkdir -p "$MISDEAL_UX_CAPTURE"
+          "$g" --headless --editor --import --quit > /tmp/import.log 2>&1
+          git rev-parse HEAD > "$MISDEAL_UX_CAPTURE/source.txt"
+          timeout 180 xvfb-run -a "$g" --resolution "$SIZE" --audio-driver Dummy --fixed-fps 30 --script res://scripts/dev/ux20_journey.gd 2>&1 | tee "$MISDEAL_UX_CAPTURE/play.log"
+          grep -q UX_JOURNEY_PASS "$MISDEAL_UX_CAPTURE/play.log"
+          ! grep -E 'SCRIPT ERROR|^ERROR:|Parse Error' "$MISDEAL_UX_CAPTURE/play.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ux-${{ matrix.size }}
+          path: ${{ runner.temp }}/ux
+          retention-days: 14
