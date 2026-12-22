@@ -92,6 +92,22 @@ static func build(composition: Node, scene_title: String, narration: String, wiz
 	var wizard := _text(composition, wizard_line,Vector2(180,682),Vector2(920,24),UI.TYPE_META)
 	wizard.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	wizard.add_theme_color_override("font_color",UI.TEXT_SECONDARY)
+	# Keep the chapter readable against snow, birches and bright skies.
+	var shade := Gradient.new()
+	shade.set_color(0, Color("100c09bf"))
+	shade.set_color(1, Color("100c0900"))
+	var falloff := GradientTexture2D.new()
+	falloff.gradient = shade
+	falloff.fill_from = Vector2(0,0.17)
+	falloff.fill_to = Vector2(0,1)
+	var band := TextureRect.new()
+	band.name = "ChapterShade"
+	band.position = Vector2.ZERO
+	band.size = Vector2(1280,108)
+	band.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	band.texture = falloff
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	composition.add_child(band)
 	var title := _text(composition, scene_title,Vector2(52,34),Vector2(778,28),UI.TYPE_BODY)
 	title.add_theme_color_override("font_color",UI.TEXT)
 	title.add_theme_color_override("font_outline_color",Color(0.018,0.014,0.012,0.96))

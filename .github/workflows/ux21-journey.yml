@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/ux21-journey.yml'
       - 'scripts/dev/ux21_journey.gd'
+      - 'scripts/dev/ux21_south.gd'
       - 'scripts/battle/planning/tactical_intent.gd'
       - 'scripts/table/journey_thread.gd'
       - 'scripts/battle/victory_journey.gd'
@@ -35,6 +36,10 @@ jobs:
           timeout 360 xvfb-run -a "$g" --resolution "$SIZE" --audio-driver Dummy --fixed-fps 30 --script res://scripts/dev/ux21_journey.gd 2>&1 | tee "$MISDEAL_UX_CAPTURE/play.log"
           grep -q UX_JOURNEY_PASS "$MISDEAL_UX_CAPTURE/play.log"
           if grep -E 'SCRIPT ERROR|^ERROR:|Parse Error' "$MISDEAL_UX_CAPTURE/play.log"; then exit 1; fi
+          export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-south-XXXXXX)
+          timeout 240 xvfb-run -a "$g" --resolution "$SIZE" --audio-driver Dummy --fixed-fps 30 --script res://scripts/dev/ux21_south.gd 2>&1 | tee "$MISDEAL_UX_CAPTURE/south.log"
+          grep -E 'UX21_SOUTH [1-9][0-9]* checks 0 failures' "$MISDEAL_UX_CAPTURE/south.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed' "$MISDEAL_UX_CAPTURE/south.log"; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -79,7 +79,14 @@ static func present(battle: Control, review: Button, facts: Dictionary) -> void:
 		action = "ИТОГИ АКТА"
 	elif not RunState.camp_stop.is_empty():
 		action = "В ЛАГЕРЬ"
-	_line(page, reward, 420, 31, RESULT.GOLD)
+	var earned := _line(page, reward, 420, 31, RESULT.GOLD)
+	if facts.earned > 0 and reward.begins_with("+"):
+		# Emphasise the settled amount without counting fictitious payments.
+		earned.position.y += 7
+		earned.self_modulate = Color(1.45,1.36,1.18)
+		var gleam := earned.create_tween().set_parallel(true)
+		gleam.tween_property(earned,"position:y",420.0,0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		gleam.tween_property(earned,"self_modulate",Color.WHITE,0.58)
 	_line(page, info, 465, 19, RESULT.COPY)
 	var notes: PackedStringArray = facts.bonus.strip_edges().split("\n", false)
 	for i in notes.size():
@@ -108,7 +115,7 @@ static func _first_kill(driver: Node) -> String:
 			if row.kind != "kill" or row.wave != 1 or row.time >= best: continue
 			best = row.time
 			var victim := str(row.target).split(" [#")[0]
-			line = "%.1f с   ·   %s побеждает цель «%s»" % [best, ROLES.get(role, role), victim]
+			line = "%.1f с   ·   %s сразил врага «%s»" % [best, ROLES.get(role, role), victim]
 	return line
 
 static func _bar(parent: Control, rect: Rect2, color: Color) -> void:
