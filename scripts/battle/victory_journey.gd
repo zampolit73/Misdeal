@@ -11,7 +11,10 @@ static func present(battle: Control, review: Button, facts: Dictionary) -> void:
 	walk.layer = overlay.layer - 1
 	walk.data_path = ROAD
 	walk.victory_walk = true
-	walk.context = {"resolved_card_id":facts.id, "party_roles":RunState.party_roles.duplicate(),
+	var wounded: Array[String] = []
+	for role in RunState.party_roles:
+		if RunState.get_hero_current_hp(role) < RunState.get_hero_max_hp(role)*0.5: wounded.append(role)
+	walk.context = {"wounded":wounded, "resolved_card_id":facts.id, "party_roles":RunState.party_roles.duplicate(),
 		"jack_companion":RunState.has_jack_companion(), "duration_sec":4.0}
 	battle.add_child(walk)
 	# Armory and Kennels can hold the curtain until a final fall completes.
@@ -45,15 +48,16 @@ static func present(battle: Control, review: Button, facts: Dictionary) -> void:
 	_line(page, "АКТ I    ·    %s    ·    %.1f с" % [slot, battle.combat_elapsed], 47, 18, RESULT.GOLD)
 	_line(page, "ПОБЕДА", 84, 54, RESULT.GOLD)
 	_line(page, battle.encounter.title, 152, 26, RESULT.COPY)
-	_line(page, "ОТРЯД ПОСЛЕ БОЯ", 214, 17, RESULT.MUTED)
+	_line(page, "ОТРЯД                         ДО БОЯ  →  ПОСЛЕ ЛЕЧЕНИЯ", 214, 16, RESULT.MUTED)
 	var y := 254
 	for role in RunState.party_roles:
 		var hp := RunState.get_hero_current_hp(role)
 		var cap := RunState.get_hero_max_hp(role)
 		_line(page, ROLES.get(role, role), y, 21, RESULT.COPY)
-		_bar(page, Rect2(222, y+10, 205, 6), Color("#4d3029"))
-		_bar(page, Rect2(222, y+10, 205 * clampf(hp/maxf(1,cap),0,1), 6), Color("#c59455"))
-		var health := _line(page, "%d / %d" % [ceil(hp),ceil(cap)], y, 19, RESULT.BONE)
+		_bar(page, Rect2(204, y+10, 151, 6), Color("#4d3029"))
+		_bar(page, Rect2(204, y+10, 151 * clampf(hp/maxf(1,cap),0,1), 6), Color("#c59455"))
+		var before := int(facts.get("before",{}).get(role,ceili(hp)))
+		var health := _line(page, "%d  →  %d / %d" % [before,ceili(hp),ceili(cap)], y, 19, RESULT.NEGATIVE if role in wounded else RESULT.BONE)
 		health.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		y += 43
 	var action := "К СТОЛУ"
@@ -75,11 +79,21 @@ static func present(battle: Control, review: Button, facts: Dictionary) -> void:
 		action = "ИТОГИ АКТА"
 	elif not RunState.camp_stop.is_empty():
 		action = "В ЛАГЕРЬ"
-	_line(page, reward, 420, 31, RESULT.GOLD)
+	var earned := _line(page, reward, 420, 31, RESULT.GOLD)
+	if facts.earned > 0 and reward.begins_with("+"):
+		# Emphasise the settled amount without counting fictitious payments.
+		earned.position.y += 7
+		earned.self_modulate = Color(1.45,1.36,1.18)
+		var gleam := earned.create_tween().set_parallel(true)
+		gleam.tween_property(earned,"position:y",420.0,0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		gleam.tween_property(earned,"self_modulate",Color.WHITE,0.58)
 	_line(page, info, 465, 19, RESULT.COPY)
 	var notes: PackedStringArray = facts.bonus.strip_edges().split("\n", false)
 	for i in notes.size():
 		_line(page, notes[i], 500 + i*25, 16, RESULT.MUTED)
+	if notes.size() < 2:
+		var summary := _first_kill(battle.combat_plan_controller)
+		if not summary.is_empty(): _line(page, summary, 500 + notes.size()*25, 17, RESULT.COPY)
 	var proceed: Button = battle.continue_button
 	proceed.text = action
 	RESULT._style_action(proceed, Rect2(60, 596, 282, 60), true, 20)
@@ -89,6 +103,20 @@ static func present(battle: Control, review: Button, facts: Dictionary) -> void:
 		actions.append(review)
 	RESULT._link_focus(actions)
 	proceed.grab_focus()
+
+static func _first_kill(driver: Node) -> String:
+	if driver == null or driver.using_classic: return ""
+	var best := INF
+	var line := ""
+	for role in driver.plans:
+		var events: Array = driver.histories.get(role, []).duplicate()
+		if driver.executors.has(role): events.append_array(driver.executors[role].journal)
+		for row: Dictionary in events:
+			if row.kind != "kill" or row.wave != 1 or row.time >= best: continue
+			best = row.time
+			var victim := str(row.target).split(" [#")[0]
+			line = "%.1f с   ·   %s сразил врага «%s»" % [best, ROLES.get(role, role), victim]
+	return line
 
 static func _bar(parent: Control, rect: Rect2, color: Color) -> void:
 	var bar := ColorRect.new()

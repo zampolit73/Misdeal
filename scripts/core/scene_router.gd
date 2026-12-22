@@ -65,6 +65,9 @@ static func after_resolution(context: Node, travel_context: Dictionary) -> void:
 	# Production may use approved V5; the overlay owns the scene-ID allowlist.
 	# Direct legacy QA views still default to V4.
 	view.use_cinematic_v5 = true
+	if context.get_tree().root.get_node_or_null("QAHubSession") == null:
+		view.replay_key = CHROME.repeat_key(travel_context)
+		view.replay_speed = CHROME.pace(view.replay_key)
 	var transition := _get_transition(context)
 	if transition.has_method("present_overlay"):
 		await transition.call("present_overlay",view)

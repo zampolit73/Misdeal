@@ -22,13 +22,42 @@ static func should_show(id: String, action: String) -> bool:
 	if id in ROUTINE: return false
 	return not (action in QUIET and id in ["lost_purse", "curse_forge", "debtor_bones", "act2_carters_in_ditch"])
 
+# Only repeated, non-story outcomes may play faster. Record a full
+# viewing, never a skip. Companions, rituals and consequences stay intact.
+const REPEATS := {
+	"lost_purse":["safe","greedy","all_in"],
+	"rattling_bridge":["careful","rush_success","rush_failure","scavenge"],
+	"false_weights":["fair","silence"], "unsent_letters":["release","read"],
+	"banner_seamstress":["bandages","standard"], "last_signal":["salvage"],
+}
+static func repeat_key(ctx: Dictionary) -> String:
+	var id := str(ctx.get("resolved_card_id", ""))
+	var action := str(ctx.get("visual_action", ctx.get("outcome_id", "")))
+	if full_capture or action not in REPEATS.get(id, []): return ""
+	return id + "_" + action
+
+static func pace(key: String) -> float:
+	if key.is_empty() or all_scenes(): return 1.0
+	var prefs := ConfigFile.new()
+	if prefs.load(SETTINGS) == OK and prefs.get_value("seen", key, false) == true: return 1.35
+	return 1.0
+
+static func remember(key: String) -> void:
+	if key.is_empty() or full_capture: return
+	var prefs := ConfigFile.new()
+	var status := prefs.load(SETTINGS)
+	if status not in [OK, ERR_FILE_NOT_FOUND] or prefs.has_section_key("seen", key): return
+	prefs.set_value("seen", key, true)
+	prefs.save(SETTINGS)
+
 static func _set_mode(toggle: Button, value: bool) -> void:
 	toggle.set_pressed_no_signal(value)
 	toggle.text = "СЦЕНЫ · ВСЕ" if value else "СЦЕНЫ · ВАЖНЫЕ"
-	toggle.tooltip_text = "Показывать и короткие бытовые сцены после покупок, отдыха и ремонта." if not value else "Пропускать обычные покупки, отдых и ремонт. Сюжетные сцены останутся."
+	toggle.tooltip_text = "Показывать и короткие бытовые сцены после покупок, отдыха и ремонта." if not value else "Пропускать покупки и ремонт. Знакомые дорожные сцены идут быстрее, сюжетные — целиком."
 
 static func _change_mode(value: bool, toggle: Button) -> void:
 	var preferences := ConfigFile.new()
+	preferences.load(SETTINGS)
 	preferences.set_value("journey", "all", value)
 	if preferences.save(SETTINGS) == OK:
 		_set_mode(toggle, value)
@@ -63,6 +92,22 @@ static func build(composition: Node, scene_title: String, narration: String, wiz
 	var wizard := _text(composition, wizard_line,Vector2(180,682),Vector2(920,24),UI.TYPE_META)
 	wizard.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	wizard.add_theme_color_override("font_color",UI.TEXT_SECONDARY)
+	# Keep the chapter readable against snow, birches and bright skies.
+	var shade := Gradient.new()
+	shade.set_color(0, Color("100c09bf"))
+	shade.set_color(1, Color("100c0900"))
+	var falloff := GradientTexture2D.new()
+	falloff.gradient = shade
+	falloff.fill_from = Vector2(0,0.17)
+	falloff.fill_to = Vector2(0,1)
+	var band := TextureRect.new()
+	band.name = "ChapterShade"
+	band.position = Vector2.ZERO
+	band.size = Vector2(1280,108)
+	band.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	band.texture = falloff
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	composition.add_child(band)
 	var title := _text(composition, scene_title,Vector2(52,34),Vector2(778,28),UI.TYPE_BODY)
 	title.add_theme_color_override("font_color",UI.TEXT)
 	title.add_theme_color_override("font_outline_color",Color(0.018,0.014,0.012,0.96))
