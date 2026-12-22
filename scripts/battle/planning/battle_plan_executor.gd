@@ -114,24 +114,25 @@ func disconnect_unit() -> void:
 static func name_of(candidate: BattleUnit) -> String:
 	return "%s [#%d]" % [candidate.display_name,candidate.get_index()] if is_instance_valid(candidate) else "—"
 
-func eligible(candidate: BattleUnit) -> bool:
-	var hero := unit()
+static func _accepts(hero: BattleUnit, candidate: BattleUnit, order: Dictionary, origin: Vector2) -> bool:
 	if not is_instance_valid(candidate) or not candidate.is_inside_tree() or not candidate.alive or candidate.team==hero.team: return false
 	if candidate.get_parent()!=hero.get_parent() or not candidate.is_in_group("combat_units"): return false
-	return orders[index].tactic!="defense" or anchor.distance_to(candidate.global_position)<=HOLD_RADIUS+hero.attack_range+candidate.body_radius
+	return order.tactic!="defense" or origin.distance_to(candidate.global_position)<=HOLD_RADIUS+hero.attack_range+candidate.body_radius
 
-func choose_target(current: BattleUnit) -> BattleUnit:
-	if eligible(current): return current
-	var choice: BattleUnit=PLAN.target_of(orders[index])
-	if not eligible(choice):
+func eligible(candidate: BattleUnit) -> bool:
+	return _accepts(unit(), candidate, orders[index], anchor)
+
+static func initial_target(hero: BattleUnit, order: Dictionary, origin: Vector2) -> BattleUnit:
+	var choice: BattleUnit=PLAN.target_of(order)
+	if not _accepts(hero, choice, order, origin):
 		choice=null
 		var score := INF
 		var best_distance := INF
-		for node in unit().get_tree().get_nodes_in_group("combat_units"):
-			if not node is BattleUnit or not eligible(node): continue
-			var distance: float=unit().global_position.distance_squared_to(node.global_position)
+		for node in hero.get_tree().get_nodes_in_group("combat_units"):
+			if not node is BattleUnit or not _accepts(hero, node, order, origin): continue
+			var distance: float=hero.global_position.distance_squared_to(node.global_position)
 			var candidate_score := distance
-			match str(orders[index].priority):
+			match str(order.priority):
 				"weakest": candidate_score=node.hp
 				"farthest": candidate_score=-distance
 				"support": candidate_score=0.0 if node.is_support_role() else (1.0 if node.minimum_range>0 or node.attack_range>=100 else 2.0)
@@ -139,6 +140,11 @@ func choose_target(current: BattleUnit) -> BattleUnit:
 				score=candidate_score
 				best_distance=distance
 				choice=node
+	return choice
+
+func choose_target(current: BattleUnit) -> BattleUnit:
+	if eligible(current): return current
+	var choice := initial_target(unit(), orders[index], anchor)
 	var previous: Variant=selected_ref.get_ref() if selected_ref!=null else null
 	if choice!=previous or not target_observed:
 		waypoint=Vector2.INF

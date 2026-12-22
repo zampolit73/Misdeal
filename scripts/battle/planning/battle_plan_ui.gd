@@ -39,6 +39,7 @@ var transition_label: Label
 var limit_label: Label
 var board_hint: Label
 var field_hint: Label
+var intent: Node2D
 var quick_buttons := {}
 var restore_button: Button
 var previous_orders := {}
@@ -219,6 +220,11 @@ func _preparation_content() -> Control:
 	return content
 
 func _build_quick_plan() -> void:
+	intent = preload("res://scripts/battle/planning/tactical_intent.gd").new()
+	intent.name = "TacticalIntent"
+	add_child(intent)
+	move_child(intent, 0)
+	intent.clear()
 	start_button.reparent(preparation, false)
 	open_plan_button.text = "Приказы героев"
 	open_plan_button.position.x = 832
@@ -246,6 +252,7 @@ func _build_quick_plan() -> void:
 func _draw_quick(item: Button, id: String) -> void:
 	SKIN.glyph(item, id, Vector2(22, 17), 0.78, SKIN.PALE)
 	if item.button_pressed:
+		SKIN.diamond(item, Vector2(119, 17), SKIN.PALE, 3.5)
 		item.draw_line(Vector2(8, 32), Vector2(123, 32), Color("#f3c46f"), 3)
 
 func _common_plan() -> String:
@@ -262,11 +269,14 @@ func _common_plan() -> String:
 	return common
 
 func _preview_quick(id: String) -> void:
-	field_hint.text = QUICK[id][1]
+	if not field.is_visible_in_tree() or not pilot.editable(): return
+	intent.inspect(pilot.battle.units, id)
+	field_hint.text = intent.warning if not intent.warning.is_empty() else QUICK[id][1]
 	field_hint.tooltip_text = field_hint.text
 
 func _refresh_quick() -> void:
 	if quick_buttons.is_empty(): return
+	intent.clear()
 	var common := _common_plan()
 	for id in quick_buttons:
 		var item: Button = quick_buttons[id]
@@ -297,6 +307,7 @@ func _quick_plan(id: String) -> void:
 	PRESETS.apply(living, id)
 	fallback_message = ""
 	_refresh_quick()
+	if quick_buttons[id].is_hovered(): _preview_quick(id)
 
 func _restore_plan() -> void:
 	if not pilot.editable() or not field.visible: return
@@ -312,6 +323,7 @@ func _set_preparation_mode(mode: PreparationMode) -> void:
 	picker.visible = mode == PreparationMode.PICK_TARGET
 	field.visible = mode == PreparationMode.FIELD
 	if not quick_buttons.is_empty():
+		intent.clear()
 		start_button.visible = field.visible or overview.visible
 		start_button.position.y = 5 if field.visible else 0
 		if field.visible: _refresh_quick()
@@ -484,7 +496,11 @@ func _hover_hero(role: String, source: Control) -> void:
 
 func _hover_order(role: String, stage: int, source: Control) -> void:
 	var orders: Array = pilot.plans[role].orders
-	_set_plan_hover(DATA.target_of(orders[stage]) if stage < orders.size() else null, source)
+	var target := DATA.target_of(orders[stage]) if stage < orders.size() else null
+	if not quick_buttons.is_empty() and target == null:
+		_hover_hero(role, source)
+	else:
+		_set_plan_hover(target, source)
 
 func _set_plan_hover(unit: BattleUnit, source: Control) -> void:
 	hovered_plan_unit = unit
