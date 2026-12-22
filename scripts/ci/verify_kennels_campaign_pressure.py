@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 
 from verify_kennels_campaign_trial import (
-    aggregate, card_type, check_route, individual, need, one,
+    TABLE, aggregate, card_type, check_route, individual, need, one,
     pool_snapshot, prefix, read, rows,
 )
 
@@ -65,7 +65,16 @@ def verify_case(directory, case):
              math.isclose(after["bar_max"], after["max_hp"]), f"{name}: incorrect health bar")
     for mode, percent in (("kennels", 0), ("kennels50", 50)):
         for row in rows(logs[mode][1], "battle_start") + rows(logs[mode][1], "battle_result"):
-            need(row["actual"]["hound_hp_percent"] == percent, f"{name}: live pressure guard lost")
+            # The resolver is scoped to the active card. A settled win must
+            # release it immediately, while pending upgrades keep it active.
+            settled = (row["kind"] == "battle_result" and row["details"]["won"] and
+                       row["save"]["scene"] == TABLE)
+            if settled:
+                need(row["save"]["resolved"] == 3 and not row["save"]["active"] and
+                     row["save"]["resolved_ids"].count(target) == 1 and
+                     row["actual"]["hound_hp_percent"] == 0, f"{name}: stale pressure after payout")
+            else:
+                need(row["actual"]["hound_hp_percent"] == percent, f"{name}: live pressure guard lost")
         for start in starts[mode]:
             enemies = start["actual"]["enemy_units"]
             need(len(enemies) == 3 and sum(e["resource"] == HOUND for e in enemies) == 2,
