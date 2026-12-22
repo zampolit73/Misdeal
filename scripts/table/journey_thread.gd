@@ -132,6 +132,12 @@ func _diamond(p: Vector2, size: float, tint: Color) -> void:
 	draw_colored_polygon(PackedVector2Array([p+Vector2.UP*size,p+Vector2.RIGHT*size,p+Vector2.DOWN*size,p+Vector2.LEFT*size]), tint)
 
 func _draw() -> void:
+	if not has_meta("on_table"):
+		_draw_track()
+	if returning:
+		_draw_receipt()
+
+func _draw_track() -> void:
 	draw_line(Vector2(-124,0),Vector2(119,0),INK,5,true)
 	draw_line(Vector2(-124,0),Vector2(119,0),Color("836342"),1,true)
 	for i in 12:
@@ -162,6 +168,8 @@ func _draw() -> void:
 		draw_circle(seal,half*0.24,SEAL)
 		draw_arc(seal,half*0.19,0,TAU,32,GOLD,1.4,true)
 		_diamond(seal,half*0.115,GOLD)
+
+func _draw_receipt() -> void:
 	if show_receipt and not result.is_empty() and progress > 0.45:
 		var alpha := smoothstep(0.45,0.96,progress) * (1.0-clampf(progress-1,0,1))
 		var f := FONT.serif(false)

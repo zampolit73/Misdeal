@@ -232,19 +232,41 @@ static func _printed_turn(button: Button, phase: float, size_factor: float, reve
 	DS3_CARD.show_deal_back(button, (phase < 0.5) == revealing)
 	button.scale = Vector2(maxf(absf(cos(angle)), 0.022), 1.0) * size_factor
 
+# Move the complete clickable offer with the art, including the landing pose
+# of the deal tween. The authored 2D coordinates remain the source of truth.
+const HALL_SCALE := 0.76
+const HALL_SHIFT := Vector2(0,62)
+
+static func seat(button: Button, progress := 1.0) -> void:
+	if button.has_meta("fate_seated"):
+		button.position += HALL_SHIFT*progress
+		button.scale *= lerpf(1.0,HALL_SCALE,progress)
+
+static func set_seated(button: Button, active: bool) -> void:
+	if button.has_meta("fate_seated") == active:
+		return
+	if active:
+		button.set_meta("fate_seated",true)
+		seat(button)
+	else:
+		button.remove_meta("fate_seated")
+		button.position -= HALL_SHIFT
+		button.scale /= HALL_SCALE
+
 static func _printed_deal_step(t: float, button: Button, rest: Vector2, from_angle: float, to_angle: float) -> void:
 	var progress := 1.0 - pow(1.0 - t, 2.4)
 	var source := Vector2(165, 485) - button.size * 0.5
 	button.position = source.lerp(rest, progress) - Vector2(0, 42 * sin(PI * t))
 	button.rotation = lerpf(from_angle, to_angle, progress)
 	_printed_turn(button, smoothstep(0.25, 0.92, t), lerpf(0.69, 1.0, progress), true)
+	seat(button,progress)
 
 static func _printed_discard_step(t: float, button: Button, start: Vector2, from_angle: float) -> void:
 	var target := Vector2(1130, 479) - button.size * 0.5
 	var progress := smoothstep(0.0, 1.0, t)
 	button.position = start.lerp(target, progress) - Vector2(0, 37 * sin(PI * t))
 	button.rotation = lerpf(from_angle, 0.13, progress)
-	_printed_turn(button, smoothstep(0.03, 0.83, t), lerpf(1.0, 0.68, progress), false)
+	_printed_turn(button, smoothstep(0.03, 0.83, t), lerpf(HALL_SCALE if button.has_meta("fate_seated") else 1.0, 0.68, progress), false)
 
 static func animate_choice(button: Button, tween: Tween, selected: bool) -> void:
 	if selected:

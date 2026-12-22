@@ -1,0 +1,189 @@
+extends Node3D
+## Presentation only. A single set of pieces stays on the actual table through
+## inspection, selection and return. No extra Camera3D, offers or save fields.
+const PRINT := preload("res://scripts/table/fate_table_print.gd")
+const CHAINS := preload("res://scripts/table/fate_table_chains.gd")
+const READER := preload("res://scripts/table/fate_table_reader.gd")
+const ART := preload("res://scripts/ui/card_art_catalog.gd")
+const OFFER := preload("res://scripts/table/table_offer_skin.gd")
+const TABLE_Y := 1.107
+const FLIGHT := 0.76
+var cards: Array[Sprite3D] = []
+var shade: Array[Sprite3D] = []
+var captions: Array[String] = []
+var details: Array[String] = []
+var count := 0
+var road := false
+var table: Control
+var camera: Camera3D
+var chains := CHAINS.new()
+var glow: Sprite3D
+var sheet: Texture2D
+var zoom := 0.0
+var reading := false
+var selected := -1
+var age := 5.0
+var waiting := false
+var _thread: Node
+var _last_pose := Vector3(-1,-1,-1)
+var _deal: Array[Button] = []
+
+func _title(id: String) -> String:
+	var data := RunState.get_card(id) if not id.is_empty() else null
+	return data.title if data != null else "—"
+
+func install(host: Control, deck: Node, offers: Array[Button]) -> void:
+	name = "FateCircle"
+	table = host
+	road = deck != null
+	camera = get_parent().camera
+	_deal.assign(offers)
+	for button in _deal:
+		OFFER.set_seated(button,true)
+	var history: Array = deck.route.history if road else RunState.resolved_card_ids
+	count = mini(history.size(),12)
+	var art := []
+	for i in 12:
+		var face: Texture2D
+		if i >= count:
+			captions.append("Следующая карта" if i == count else "Карта закрыта")
+			details.append("До XIII осталось карт: %d" % (12-count))
+		elif road:
+			var record: Dictionary = history[i]
+			captions.append(record.title)
+			details.append(record.result)
+			for data in deck.RUN.CATALOG.data:
+				if data.id == record.id:
+					face = deck._offer_art(data)
+					break
+		else:
+			var entry := RunState.get_fate_choice_history_entry(i)
+			captions.append(_title(history[i]))
+			details.append("Отвергнуто   ·   "+_title(entry.get("rejected","")))
+			face = ART.get_run_card_texture(history[i])
+		art.append(face)
+	art.append(deck._offer_art(deck.RUN.BOSS) if road else ART.get_run_card_texture(RunState.BOSS_CARD_ID))
+	captions.append("Гарт" if road else "Надзиратель")
+	details.append("Путь открыт" if count == 12 else "Цепи падут после IV, VIII и XII карт")
+	sheet = PRINT.build(self,art,count)
+	glow = _piece(15)
+	for i in 13:
+		shade.append(_piece(14))
+		cards.append(_piece(i))
+		cards[i].name = "Fate"+PRINT.ROMAN[i]
+	add_child(chains)
+	_watch_return()
+	_pose(0.0)
+
+func _piece(index: int) -> Sprite3D:
+	var card := Sprite3D.new()
+	card.texture = sheet
+	card.region_enabled = true
+	card.region_rect = PRINT.region(index)
+	card.pixel_size = 1.0 / PRINT.CELL.x
+	card.rotation.x = -PI*0.5
+	card.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+	card.render_priority = -2 if index >= 14 else 0
+	add_child(card)
+	return card
+
+func _watch_return() -> void:
+	var node := table.get_node_or_null("FateSpreadButton/JourneyThread")
+	if node == null or node == _thread:
+		return
+	_thread = node
+	node.set_meta("on_table",true)
+	node.queue_redraw()
+	if node.returning and count > 0 and not node.has_meta("dealt"):
+		node.set_meta("dealt",true)
+		age = -0.06
+		waiting = not road and RunState.get_fate_milestone_due() == count
+
+func _exit_tree() -> void:
+	for button in _deal:
+		if is_instance_valid(button):
+			OFFER.set_seated(button,false)
+	if is_instance_valid(_thread) and _thread.has_meta("on_table"):
+		_thread.remove_meta("on_table")
+		_thread.queue_redraw()
+
+func reader() -> Control:
+	var view := READER.new()
+	view.circle = self
+	return view
+
+func _process(delta: float) -> void:
+	if not is_instance_valid(table):
+		return
+	if not is_instance_valid(_thread):
+		_watch_return()
+	zoom = move_toward(zoom,1.0 if reading else 0.0,delta/(0.84 if reading else 0.60))
+	var t := smoothstep(0,1,zoom)
+	if t > 0:
+		# Parent resets the seated camera before this child runs each frame.
+		var center := Vector3(0,TABLE_Y,0.38)
+		var rel := camera.position-center
+		var pitch := lerpf(atan2(rel.y,rel.z),deg_to_rad(72.0),t)
+		var radius := lerpf(Vector2(rel.y,rel.z).length(),6.53,t)
+		camera.position = center+Vector3(rel.x*(1.0-t),sin(pitch)*radius,cos(pitch)*radius)
+		camera.look_at(Vector3(0,1.45,-0.55).lerp(center,t))
+	if waiting and (reading or RunState.get_fate_milestone_due() == 0):
+		waiting = false
+		age = -0.39
+	if not waiting:
+		age = minf(age+delta,5.0)
+	var stamp := Vector3(t,minf(age,1.65),selected)
+	if stamp != _last_pose:
+		_pose(t)
+		_last_pose = stamp
+
+func _pose(t: float) -> void:
+	var center := Vector3(0,TABLE_Y,lerpf(-0.64,0.38,t))
+	var unit := lerpf(0.56,0.795,t)
+	var elapsed := age-FLIGHT
+	var snap := count > 0 and count%4 == 0 and elapsed < 0.70
+	var sealed := count < 12 or elapsed < 0.19
+	var pulse := 1.0-smoothstep(0.0,0.56,absf(elapsed))
+	for i in 13:
+		var a := TAU*i/12.0
+		var side := (0.25 if i in [3,9] else 0.0)*t
+		var target := center
+		if i < 12:
+			target += Vector3(sin(a)*(lerpf(1.82,2.18,t)+side),0,-cos(a)*lerpf(1.18,1.60,t))
+		var piece := cards[i]
+		var width := unit*(1.32 if i==12 else 1.0)
+		var roll := -sin(a*2)*0.10
+		var p := target
+		var flip := 0.0
+		if i == count-1 and age < FLIGHT:
+			var u := clampf(age/FLIGHT,0.0,1.0)
+			p = (center+Vector3(-0.55,0.20,1.19)).lerp(target,smoothstep(0.0,1.0,u))
+			p.y += 0.64*sin(PI*u) - 0.20*u
+			width *= 1.0+0.46*sin(PI*u)
+			roll -= 0.38*(1.0-u)
+			flip = PI*(1.0-smoothstep(0.10,0.78,u))
+			piece.visible = age >= 0
+		else:
+			piece.visible = true
+		if i==12:
+			piece.region_rect = PRINT.region(13 if sealed else 12)
+			p.y += 0.055*pulse
+			if count == 12:
+				flip = PI*(1.0-smoothstep(0.02,0.36,elapsed))
+			chains.position = p
+			chains.scale = Vector3.ONE*width
+			glow.position = center+Vector3.UP*0.002
+			glow.scale = Vector3.ONE*width*(2.2+1.2*pulse)
+			glow.modulate.a = (0.54 if sealed else 0.10)+pulse
+		if selected == i and i < 12:
+			p.y += 0.085*t
+			width *= 1.0+0.06*t
+		piece.position = p
+		piece.basis = Basis(Vector3.UP,roll)*Basis(Vector3.BACK,flip)*Basis(Vector3.RIGHT,-PI*0.5)
+		piece.scale = Vector3.ONE*width
+		piece.modulate = Color("ffdfaa") if selected == i else Color.WHITE
+		shade[i].visible = piece.visible
+		shade[i].position = Vector3(p.x+0.025,TABLE_Y-0.009,p.z+0.031)
+		shade[i].scale = Vector3.ONE*width*1.47
+		shade[i].modulate.a = clampf(1.0-(p.y-TABLE_Y),0.1,1.0)
+	chains.pose(floori(count/4.0),snap,elapsed)

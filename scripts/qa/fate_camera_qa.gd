@@ -11,6 +11,7 @@ var out := OS.get_environment("MISDEAL_FATE_TEST")
 func _ready() -> void:
 	if not out.is_empty() and OS.get_user_data_dir().begins_with("/tmp/misdeal-fate-"):
 		_test.call_deferred()
+		get_tree().create_timer(32.0).timeout.connect(func(): get_tree().quit(2))
 
 func _frames(n: int, movie := "") -> void:
 	for i in n:

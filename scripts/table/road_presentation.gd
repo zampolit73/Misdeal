@@ -22,7 +22,12 @@ func _ready() -> void:
 	enabled = View.preferred()
 
 
+func _clear_fate() -> void:
+	if stage != null and stage.has_node("FateCircle"):
+		stage.get_node("FateCircle").free()
+
 func leave_screen() -> void:
+	_clear_fate()
 	table = null
 	_paint = null
 	_offers.clear()
@@ -108,6 +113,9 @@ func _apply_view(remaining: int, rejected: int) -> void:
 				for i in _offers.size():
 					if _offers[i].has_focus() or _offers[i].is_hovered():
 						_look(i)
+	_clear_fate()
+	if enabled and table != null:
+		_install_fate(stage,get_parent(),_offers)
 	_paint.visible = not enabled
 	if table == null:
 		return

@@ -306,7 +306,8 @@ func _toggle_fate_spread() -> void:
 	if not can_open_table_modal():
 		return
 
-	fate_spread_overlay = FATE_SPREAD_SCENE.instantiate() as Control
+	var circle := get_node_or_null("DealerHall/FateCircle")
+	fate_spread_overlay = circle.reader() if circle != null else FATE_SPREAD_SCENE.instantiate() as Control
 	if fate_spread_overlay == null:
 		return
 
@@ -314,17 +315,19 @@ func _toggle_fate_spread() -> void:
 	var return_to := get_viewport().gui_get_focus_owner()
 	if return_to == null:
 		return_to = fate_spread_button
-	# The inspection view owns the whole screen. Hide the live deal instead of
-	# letting offer cards/hold controls compete with the historical spread.
-	cards_root.visible = false
-	fate_spread_button.visible = false
-	spread_progress_label.visible = false
+	# The physical reader fades the live controls with the camera.
+	if circle == null:
+		cards_root.visible = false
+		fate_spread_button.visible = false
+		spread_progress_label.visible = false
 
 	fate_spread_overlay.z_index = 4095
 	fate_spread_overlay.tree_exited.connect(_on_fate_spread_closed)
 	mount_table_modal(fate_spread_overlay, return_to)
 
-	if pending_fate_milestone > 0 and fate_spread_overlay.has_method("play_milestone"):
+	if circle != null:
+		pending_fate_milestone = 0
+	elif pending_fate_milestone > 0 and fate_spread_overlay.has_method("play_milestone"):
 		var milestone := pending_fate_milestone
 		pending_fate_milestone = 0
 		fate_spread_overlay.call_deferred("play_milestone", milestone)
@@ -674,9 +677,13 @@ func _animate_card_return_from_hold(card_button: Button) -> void:
 	var tween := card_button.create_tween()
 	card_motion_tweens[card_button.name] = tween
 	tween.set_parallel(true)
+	var size_factor := 1.0
+	if card_button.has_meta("fate_seated"):
+		rest_position += TABLE_OFFER_SKIN.HALL_SHIFT
+		size_factor = TABLE_OFFER_SKIN.HALL_SCALE
 	tween.tween_property(card_button, "position", rest_position, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(card_button, "rotation", rest_rotation, 0.18)
-	tween.tween_property(card_button, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(card_button, "scale", Vector2.ONE*size_factor, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(card_button, "modulate", Color.WHITE, 0.16)
 	await tween.finished
 
@@ -767,6 +774,7 @@ func _layout_offer_cards(offer_count: int) -> void:
 			button.position = rest_position
 			button.rotation = rest_rotation
 			button.scale = Vector2.ONE
+			TABLE_OFFER_SKIN.seat(button)
 			button.modulate = Color.WHITE
 			button.z_index = 2
 
@@ -963,6 +971,7 @@ func _restore_card_pose_immediate(button: Button) -> void:
 		button.position = card_rest_positions[button.name]
 		button.rotation = float(card_rest_rotations.get(button.name, 0.0))
 	button.scale = Vector2.ONE
+	TABLE_OFFER_SKIN.seat(button)
 	button.modulate = Color.WHITE
 	button.z_index = 2
 
