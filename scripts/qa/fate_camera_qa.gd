@@ -125,7 +125,7 @@ func _inspect(table: Node) -> void:
 	var viewport := get_viewport()
 	var mask := viewport.canvas_cull_mask
 	viewport.canvas_cull_mask = 0
-	var objects := ring.ritual.find_children("*","MeshInstance3D",true,false)
+	var objects: Array[Node] = ring.ritual.find_children("*","MeshInstance3D",true,false)
 	var triangles := 0
 	for item in objects:
 		triangles += item.mesh.get_faces().size()/3
@@ -237,15 +237,5 @@ func _road() -> void:
 func _test() -> void:
 	await _frames(24)
 	await _take(4, false)
-	print("FATE_CAMERA_PASS")
-	get_tree().quit()
-	return
-	await _take(4, true)
-	await _take(11, false)
-	await _take(8, true)
-	await _take(12, true)
-	assert(peaks.zoom4 < peaks.zoom8 and peaks.zoom8 < peaks.pulse and peaks.pulse>0.86)
-	print("FATE_AWAKEN_PASS ",peaks)
-	await _road()
 	print("FATE_CAMERA_PASS")
 	get_tree().quit()

@@ -6,6 +6,9 @@ const TRAY := Vector3(3.59,0,-0.41)
 const TOME_FRAME := Transform3D(Basis(Vector3.UP,-0.24),Vector3(-3.247,0,1.21))
 const MAP_FRAME := Transform3D(Basis(Vector3.UP,0.19),Vector3(3.137,0,1.196))
 const ATLAS := preload("res://assets/pixel/table/fate_seal/relics.webp")
+# Two fixed layouts, never keyed by a run or by the cards. Retain only
+# read-only mesh data and wick anchors, never a node, light or material.
+static var _shapes := {}
 var pos := PackedVector3Array()
 var normals := PackedVector3Array()
 var tex := PackedVector2Array()
@@ -179,7 +182,7 @@ func _candles() -> void:
 	_taper(TRAY+Vector3(0.172,0.060,-0.047),0.472,0.136,2.40)
 	_taper(TRAY+Vector3(-0.045,0.060,0.183),0.282,0.127,4.19)
 
-func build(host: Node3D, road: bool, level: float) -> MeshInstance3D:
+func _forge(road: bool) -> ArrayMesh:
 	_candles()
 	if not road:
 		_binding()
@@ -198,11 +201,19 @@ func build(host: Node3D, road: bool, level: float) -> MeshInstance3D:
 	data[Mesh.ARRAY_TEX_UV] = tex
 	data[Mesh.ARRAY_TEX_UV2] = channels
 	data[Mesh.ARRAY_INDEX] = indices
-	var assembly := MeshInstance3D.new()
-	assembly.name = "DeskFittings"
 	var geometry := ArrayMesh.new()
 	geometry.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,data)
-	assembly.mesh = geometry
+	return geometry
+
+func build(host: Node3D, road: bool, level: float) -> MeshInstance3D:
+	if not _shapes.has(road):
+		var shape := _forge(road)
+		_shapes[road] = [shape,wicks.duplicate()]
+	else:
+		wicks.assign(_shapes[road][1])
+	var assembly := MeshInstance3D.new()
+	assembly.name = "DeskFittings"
+	assembly.mesh = _shapes[road][0]
 	assembly.position.y = level
 	assembly.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var mat := ShaderMaterial.new()

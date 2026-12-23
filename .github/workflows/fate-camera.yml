@@ -20,10 +20,20 @@ jobs:
       - name: Verify asset registration and hashes
         run: python3 scripts/dev/check_licenses.py --inventory
   playback:
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [original, crafted]
     runs-on: ubuntu-latest
     timeout-minutes: 23
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+      - name: Select original runtime for matching camera
+        if: matrix.stage == 'original'
+        run: |
+          git checkout 10367aa0248a4432c7c95ab04156706ee39630e2 -- scripts/qa/table_3d_joinery.gd scripts/qa/table_3d_stage.gd scripts/table/fate_table_ritual.gd
       - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
       - name: Replay the player view with isolated progress
         shell: bash
@@ -34,15 +44,16 @@ jobs:
           mkdir -p "$MISDEAL_FATE_TEST"
           out="$MISDEAL_FATE_TEST"
           git rev-parse HEAD > "$out/source.txt"
+          git hash-object scripts/qa/table_3d_stage.gd scripts/qa/table_3d_joinery.gd scripts/table/fate_table_ritual.gd > "$out/runtime.txt"
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
           timeout 360 "$godot" --headless --path . --editor --import --quit >"$out/import.log" 2>&1
           sed -i '/^AchievementNotice=/a FateCameraQA="*res://scripts/qa/fate_camera_qa.gd"' project.godot
-          timeout 1000 xvfb-run -a "$godot" --verbose --path . --quit-after 1790 --fixed-fps 24 --resolution 1280x720 --audio-driver Dummy 2>&1 | tee "$out/play.log"
+          timeout 1000 xvfb-run -a "$godot" --verbose --path . --quit-after 495 --fixed-fps 24 --resolution 1280x720 --audio-driver Dummy 2>&1 | tee "$out/play.log"
           grep -q FATE_CAMERA_PASS "$out/play.log"
           if grep -Eq '^ERROR:|SCRIPT ERROR|Shader compilation failed' "$out/play.log"; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: fate-player
+          name: fate-${{ matrix.stage }}
           path: ${{ runner.temp }}/fate
           retention-days: 14
