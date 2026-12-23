@@ -397,6 +397,8 @@ void fragment(){
 	float stain=mottling(q*vec2(5.0,21.0));
 	float chips=mottling(q*vec2(69.0,111.0));
 	float polish=0.44+0.35*stain+0.26*chips;
+	float coverage=max(fwidth(p.y),fwidth(length(p.xz)));
+	float detail=1.0-smoothstep(0.009,0.032,coverage);
 	float pool=0.64+0.25*cos(6.0*a+0.89)+0.13*cos(11.0*a-0.51);
 	float band=pow(0.5+0.5*cos(5.0*a-0.53),14.0);
 	float ridge=pow(0.5+0.5*cos(3.0*a+0.28),8.0);
@@ -427,7 +429,10 @@ void fragment(){
 		vec3 amber=mix(vec3(0.46,0.185,0.064),vec3(0.90,0.562,0.246),age)*polish;
 		float tarnish=0.74+0.22*age+0.062*chips;
 		// Recesses keep green oxide while the lip is polished by hands.
-		float oxide=(1.0-polish)*smoothstep(0.35,0.79,stain+chips*0.17);
+		float oxide=clamp(1.03-polish,0.0,1.0)*smoothstep(0.22,0.63,stain+chips*0.17);
+		// Polished witness line along the most handled brass arris.
+		float rubbed=smoothstep(4.235,4.254,radial)*(1.0-smoothstep(4.264,4.279,radial));
+		amber+=vec3(0.17,0.145,0.096)*rubbed*(0.55+0.45*chips);
 		amber=mix(amber,vec3(0.062,0.099,0.073),0.69*oxide)*weight*tarnish;
 		bright=bright/(1.0+0.46*bright);
 		ALBEDO=amber*0.63;
@@ -459,6 +464,19 @@ void fragment(){
 		float split_wood=(1.0-smoothstep(0.0,0.004+check_width,split_line))*min(1.0,0.008/check_width);
 		walnut*=1.0-0.66*split_wood*smoothstep(0.28,0.83,seed)*smoothstep(0.09,0.37,abs(run));
 		walnut*=1.0-0.33*curl*curl;
+		// Cut a repeating lancet into the fascia between the existing
+		// rosette washers. A thin ochre bevel faces the high window.
+		float u=fract(arc);
+		float cusp=abs(2.0*u-1.0);
+		float arch=abs(p.y-0.871)-0.047*(1.0-cusp*cusp)*(0.57+0.43*cos(4.0*PI*u));
+		float recess=1.0-smoothstep(-0.003,0.004+coverage,arch);
+		float facet=smoothstep(0.10,0.18,u)*(1.0-smoothstep(0.82,0.90,u))*smoothstep(4.29,4.314,radial);
+		float bevel=1.0-smoothstep(0.002,0.009+coverage,abs(arch-0.006));
+		walnut*=1.0-0.54*recess*facet;
+		walnut+=vec3(0.28,0.135,0.052)*bevel*facet*(0.39+stain)*detail;
+		float pores_long=mottling(vec2(17.0*run+seed,314.0*w+2.4*veins));
+		walnut*=1.0+detail*0.29*(pores_long-0.52);
+		walnut*=vec3(0.94,0.91,0.99);
 		ALBEDO=walnut*0.72;
 		EMISSION=walnut*(0.41+0.33*pool+0.35*high+0.26*band);
 		EMISSION+=tint*bay*(0.29+0.19*veins);

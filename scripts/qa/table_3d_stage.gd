@@ -612,6 +612,8 @@ uniform sampler2D artwork : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D velvet : source_color, filter_linear_mipmap, repeat_disable;
 // Enabled only while the table has a physical spread. Center, beat, impact.
 uniform vec4 ritual;
+uniform bool desk_book;
+uniform float wick_light = 1.0;
 uniform vec4 tray;
 uniform float corner;
 uniform vec2 turn;
@@ -637,6 +639,10 @@ float grain(vec2 v){
 }
 float groove(float d,float width,float aa){
 	return 1.0-smoothstep(width-aa,width+aa,abs(d));
+}
+float page_gap(vec2 delta,vec2 turn_axis,vec2 size){
+	vec2 nearest=abs(vec2(dot(delta,turn_axis),dot(delta,vec2(-turn_axis.y,turn_axis.x))))-size;
+	return length(max(nearest,vec2(0.0)))+min(0.0,max(nearest.x,nearest.y))-0.039;
 }
 float tray_distance(vec2 p){
 	// Mirror the two actual tray yaw angles in table space.
@@ -780,7 +786,35 @@ void fragment(){
 		float flare=halo*(0.024+0.89*beat+shock*0.52)+fracture*(0.051+beat*1.92);
 		flare+=ink*(0.052+beat+wave*(0.14+beat))*(1.0-smoothstep(1.44,1.83,r));
 		vec3 fire=vec3(0.94,0.042,0.004)*flare+vec3(0.57,0.21,0.036)*shock*fracture;
-		vec3 nap_color=dye*(0.91+0.24*wear+0.13*pores)+vec3(0.012,0.009,0.008);
+		// The pile is brushed along the table, with grazing window light on
+		// raised fibres. Keep the outer braid fixed as the seal moves.
+		float gathers=sin(angle*23.0+1.8*cloud+0.7*stain+radius*3.0);
+		float pleat=0.5+0.34*gathers+0.16*cos(angle*46.0+fold*1.7+radius*4.1);
+		float brushed=smoothstep(0.22,0.82,fold*0.72+cloud*0.43);
+		float fade=smoothstep(1.25,2.36,radius);
+		vec3 nap_color=dye*(0.94+0.30*wear+0.16*pores)+vec3(0.012,0.009,0.008);
+		nap_color*=1.0+fade*(0.26*pleat+0.27*brushed+0.28*nap-0.28);
+		nap_color+=vec3(0.022,0.018,0.026)*fade*brushed*(0.47+tooth*pores+fresnel);
+		float selvedge=smoothstep(3.14,3.43,radius)*(1.0-smoothstep(3.8,3.92,radius));
+		float thread_glint=0.3+0.55*wear+0.21*pores;
+		nap_color=mix(nap_color,vec3(0.215,0.023,0.034)*thread_glint*(0.52+pleat+0.41*brushed),selvedge*0.73);
+		float cord=groove(radius-3.79,0.015,aa)+0.58*groove(radius-3.704,0.008,aa);
+		float braid=groove(radius-3.591+0.054*cos(72.0*angle),0.012,aa);
+		braid+=groove(radius-3.591-0.054*cos(72.0*angle),0.012,aa);
+		float gold=clamp(cord+0.68*braid,0.0,1.0)*leaf_loss*thread_glint;
+		nap_color+=vec3(0.605,0.337,0.128)*gold*(0.69+0.34*pleat);
+		// Tight contact under the bronze foot and two sheets. The actual
+		// campaign folios have their own occlusion on the road.
+		vec2 wick_d=p-vec2(3.59,-0.41);
+		float metal_gap=length(wick_d)-0.35;
+		occlusion*=0.31+0.69*smoothstep(-0.014,0.112,metal_gap);
+		nap_color+=vec3(0.165,0.058,0.012)*wick_light*exp(-1.68*dot(wick_d,wick_d))*(0.55+0.45*wear);
+		if(desk_book){
+			float left=page_gap(p-vec2(-3.183,1.347),vec2(0.97134,0.23770),vec2(0.42,0.562));
+			float right=page_gap(p-vec2(3.142,1.201),vec2(0.9820,-0.18886),vec2(0.429,0.474));
+			occlusion*=0.29+0.49*smoothstep(-0.032,0.070,left)+0.22*smoothstep(0.012,0.26,left);
+			occlusion*=0.34+0.66*smoothstep(-0.037,0.076,right);
+		}
 		float cloth=1.0-smoothstep(3.83,3.99,radius);
 		ALBEDO=mix(ALBEDO,nap_color*occlusion*0.41,cloth);
 		EMISSION=mix(EMISSION,(nap_color*(0.82-halo*0.27)+fire+reflected*0.38)*occlusion,cloth);
