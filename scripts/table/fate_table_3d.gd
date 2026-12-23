@@ -220,6 +220,8 @@ func _pose(t: float) -> void:
 			p.y += 0.055*pulse
 			if count == 12:
 				flip = PI*(1.0-smoothstep(0.02,0.36,elapsed))
+				# Keep the turning edge above the wood through the half-turn.
+				p.y += 0.48*width*sin(flip)
 			chains.position = p
 			chains.scale = Vector3.ONE*width
 			glow.position = center+Vector3.UP*0.002

@@ -31,6 +31,7 @@ var _cuff_rims: Array[OmniLight3D] = []
 const ALARM_ENERGY := [0.0,0.0,0.37,1.24,2.64]
 var _alarm: OmniLight3D
 const SEAT := 0.86
+const Metalwork := preload("res://scripts/table/fate_table_metalwork.gd")
 const Joinery := preload("res://scripts/qa/table_3d_joinery.gd")
 var fittings_3d := Joinery.new()
 var _deck_value: Label
@@ -492,7 +493,9 @@ func _build_props() -> void:
 	for side: float in [-1.0,1.0]:
 		_book(Vector3(side*2.65,1.09,-1.15),0.0)
 		var back := fittings_3d.pile(self,side)
-		_quad(back,BACK_ART,Vector2(1.03,1.57),Vector3.ZERO)
+		var leaf := Metalwork.make(Metalwork.STOCK)
+		leaf.rotation.x = PI/2.0
+		back.add_child(leaf)
 	if roadside:
 		return
 	if menu_view:
@@ -512,65 +515,6 @@ func set_piles(remaining: int, rejected: int) -> void:
 	fittings_3d.display(remaining,rejected)
 	if previous!=fittings_3d.shown and _hide_material!=null:
 		_hide_material.set_shader_parameter("pile_height",fittings_3d.heights)
-
-func _quad(parent: Node3D, texture: Texture2D, size: Vector2, pos: Vector3) -> void:
-	super._quad(parent,texture,size,pos)
-	if texture != BACK_ART:
-		return
-	var face := parent.get_child(-1) as MeshInstance3D
-	var stamp := Shader.new()
-	stamp.code = """
-shader_type spatial;
-uniform sampler2D print_map : source_color, filter_linear_mipmap, repeat_disable;
-float grain(vec2 p) {
-	vec3 q=fract(vec3(p.xyx)*vec3(0.1031,0.1030,0.0973));
-	q+=dot(q,q.yzx+33.33);
-	return fract((q.x+q.y)*q.z);
-}
-float stroke(float d,float width) {
-	float aa=max(fwidth(d)*0.65,0.001);
-	return 1.0-smoothstep(width-aa,width+aa,abs(d));
-}
-void fragment(){
-	vec2 p=(UV-0.5)*vec2(1.03,1.57);
-	vec3 ink=texture(print_map,UV).rgb;
-	vec2 cut=abs(p)-vec2(0.476,0.746);
-	if (length(max(cut,vec2(0.0)))>0.039) discard;
-	float printMask=smoothstep(0.145,0.57,ink.r);
-	float radius=length(p);
-	float angle=atan(p.y,p.x+0.00001);
-	float band=stroke(radius-0.304,0.004)+stroke(radius-0.345,0.005);
-	float rays=stroke(radius-0.324,0.010)*smoothstep(0.25,0.85,cos(angle*32.0));
-	vec2 corner=abs(p)-vec2(0.426,0.694);
-	float clasp=stroke(length(corner)-0.12,0.009)*step(max(corner.x,corner.y),0.0);
-	float gild=clamp(printMask+0.68*band+0.54*rays+clasp,0.0,1.0);
-	float pores=grain(floor(UV*vec2(74.,114.)));
-	float stain=sin(p.x*21.+cos(p.y*15.))*sin(p.y*32.-p.x*13.);
-	float fray=smoothstep(0.43,0.52,max(abs(p.x),abs(p.y)-0.27));
-	vec3 leather_finish=vec3(0.147,0.093,0.068)*(0.67+0.46*pores+0.15*stain);
-	leather_finish+=vec3(0.16,0.084,0.026)*pores*fray;
-	float border=max(abs(p.x)-0.433,abs(p.y)-0.701);
-	float rules=stroke(border,0.006)+stroke(border-0.031,0.004);
-	gild=max(gild,0.76*rules);
-	float relief=gild*0.17+0.097*fray*pores;
-	NORMAL=normalize(NORMAL+vec3(-dFdx(relief),dFdy(relief),0.0));
-	vec3 foil=vec3(0.96,0.612,0.24)*(0.74+0.26*pores);
-	ALBEDO=mix(leather_finish,foil,gild);
-	ROUGHNESS=mix(0.88,0.49,gild);
-	METALLIC=gild*0.42;
-	SPECULAR=0.045;
-	EMISSION=leather_finish*0.76+foil*gild*(0.48+0.21*pores);
-}
-"""
-	var finish := ShaderMaterial.new()
-	finish.shader = stamp
-	finish.set_shader_parameter("print_map",texture)
-	face.material_override = finish
-	for inset: float in [0.042,0.081]:
-		var foil := gold if inset < 0.05 else bronze
-		for side: float in [-1.0,1.0]:
-			_box(parent,Vector3(0.009,size.y-2*inset,0.004),Vector3(side*(size.x/2-inset),0,0.004),foil)
-			_box(parent,Vector3(size.x-2*inset,0.009,0.004),Vector3(0,side*(size.y/2-inset),0.004),foil)
 
 func set_road_light(tint: Vector4, breeze: float) -> void:
 	if _hide_material != null:
