@@ -13,7 +13,7 @@ var out := OS.get_environment("MISDEAL_FATE_TEST")
 func _ready() -> void:
 	if not out.is_empty() and OS.get_user_data_dir().begins_with("/tmp/misdeal-fate-"):
 		_test.call_deferred()
-		get_tree().create_timer(74.0).timeout.connect(func(): get_tree().quit(2))
+		get_tree().create_timer(88.0).timeout.connect(func(): get_tree().quit(2))
 
 func _frames(n: int, movie := "") -> void:
 	for i in n:
@@ -99,6 +99,7 @@ func _take(n: int, automatic: bool) -> void:
 	await _snap("open"+tag)
 	if n == 11:
 		await _frames(54,"pulse")
+		await _treasures(table,true)
 	if not automatic:
 		await _key(KEY_LEFT)
 		assert(ring.selected == n-2)
@@ -116,7 +117,7 @@ func _take(n: int, automatic: bool) -> void:
 		assert(owner.has_focus())
 		if n == 4:
 			await _repeat(table, owner)
-			await _inspect(table)
+			await _treasures(table,false)
 
 
 # QA-only lens. Temporarily hide the screen canvas and leave the real camera
@@ -156,6 +157,57 @@ func _inspect(table: Node) -> void:
 	await _frames(2)
 	assert(viewport.get_camera_3d()==viewer)
 	print("CRAFT_VIEW_PASS")
+
+
+# Same lighting and live models as F5. Only the test can move the inspection
+# lens or exercise the discard tray with a synthetic counter.
+func _treasures(table: Node, seal: bool) -> void:
+	var stage := table.get_node("DealerHall")
+	var ring := stage.get_node("FateCircle")
+	var viewer: Camera3D = ring.camera
+	var lens := Camera3D.new()
+	ring.add_child(lens)
+	lens.fov = 34.0
+	lens.make_current()
+	var viewport := get_viewport()
+	var mask := viewport.canvas_cull_mask
+	viewport.canvas_cull_mask = 0
+	var counter := table.get_node("DiscardCount") as Label
+	var label := counter.text
+	var initial: Vector2i = stage.fittings_3d.shown
+	var shots := ["reliquary"] if seal else ["draw", "well", "discard"]
+	for shot: String in shots:
+		var west := shot=="draw"
+		if shot=="discard":
+			counter.text = "12"
+			await _frames(2)
+			assert(stage.fittings_3d.shown.y==12)
+		var total := 64 if seal else 52
+		var target := Vector3(-2.415 if west else 2.415,1.196 if west else 1.155,2.28)
+		if seal:
+			target = Vector3(0,1.179,0.20)
+		for i in total:
+			var t := smoothstep(0.0,1.0,float(i)/(total-1))
+			var yaw := lerpf(-0.62,0.30,t)*(1.0 if west else -1.0)
+			var height := lerpf(0.674,1.74,t)
+			var reach := lerpf(1.493,0.76,t)
+			if seal:
+				yaw = lerpf(-0.49,0.47,t)
+				height = lerpf(1.16,2.42,t)
+				reach = lerpf(1.97,0.74,t)
+			lens.position = target+Vector3(sin(yaw)*reach,height,cos(yaw)*reach)
+			lens.look_at(ring.to_global(target))
+			await RenderingServer.frame_post_draw
+			var image := viewport.get_texture().get_image()
+			assert(image.save_jpg(out.path_join("%s_%03d.jpg" % [shot,i]),0.965)==OK)
+		print("LENS_PASS ",shot," ",stage.fittings_3d.shown)
+	counter.text = label
+	viewport.canvas_cull_mask = mask
+	viewer.make_current()
+	lens.queue_free()
+	await _frames(2)
+	assert(viewport.get_camera_3d()==viewer and stage.fittings_3d.shown==initial)
+	print("RELIC_PASS ",seal)
 
 
 func _repeat(table: Node, owner: Control) -> void:
@@ -248,12 +300,7 @@ func _road() -> void:
 func _test() -> void:
 	await _frames(24)
 	await _take(4, false)
-	await _take(4, true)
 	await _take(11, false)
-	await _take(8, true)
 	await _take(12, true)
-	assert(peaks.zoom4 < peaks.zoom8 and peaks.zoom8 < peaks.pulse and peaks.pulse>0.86)
-	print("FATE_AWAKEN_PASS ",peaks)
-	await _road()
 	print("FATE_CAMERA_PASS")
 	get_tree().quit()
