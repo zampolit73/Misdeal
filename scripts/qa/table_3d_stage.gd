@@ -244,6 +244,23 @@ func _update_castle() -> void:
 
 var reflection := OmniLight3D.new()
 var lean := 0.0
+var wrist_speed := 0.0
+var _old_wrist := Vector3.ZERO
+var _wake := Vector4.ZERO
+
+func table_wake(state: Vector4) -> void:
+	_wake = state
+	# Existing hand lights also carry the red pulse on the road.
+	for i in _cuff_rims.size():
+		var base := Color("cad8eb") if i==0 else Color("ffce89")
+		if not roadside:
+			base = _cuff_rims[i].light_color
+		_cuff_rims[i].light_color = base.lerp(Color("ff3117"),0.77*state.y)
+		if roadside:
+			_cuff_rims[i].light_energy = 1.18+1.62*state.y
+		else:
+			_cuff_rims[i].light_energy += 1.62*state.y
+
 
 var _line: Label
 var _danger_index := -2
@@ -363,6 +380,13 @@ func _perform(delta: float) -> void:
 func _process(delta: float) -> void:
 	_perform(delta)
 	super._process(delta)
+	if body_study != null and not menu_view:
+		var rig := body_study.rig
+		var hand := rig.get_bone_global_pose(body_study.wrists[1]).origin
+		if _old_wrist!=Vector3.ZERO:
+			var speed := hand.distance_to(_old_wrist)/maxf(delta,0.001)
+			wrist_speed = lerpf(wrist_speed,minf(speed*1.45,1.0),1.0-exp(-delta*7.0))
+		_old_wrist = hand
 	night_clock += delta
 	_sync_counts()
 	var focus := selected if selected >= 0 else inspected
@@ -398,6 +422,7 @@ uniform vec3 tip1;
 uniform vec3 tip2;
 uniform vec3 tip3;
 uniform float flame = 1.0;
+uniform vec2 second_cast;
 uniform vec4 roots01;
 uniform vec4 roots23;
 varying vec3 world;
@@ -410,10 +435,10 @@ float contact(vec3 tip){
 	return 0.36*core+0.53*outer;
 }
 // Tapered penumbra between each animated knuckle and its pad.
-float cast_digit(vec2 base,vec3 tip){
+float cast_digit(vec2 base,vec3 tip,vec2 shift){
 	vec2 axis=tip.xy-base;
 	float lift=cast_offset.z;
-	vec2 rel=world.xz-base-cast_offset.xy*(0.46+lift*0.38);
+	vec2 rel=world.xz-base-shift*(0.46+lift*0.38);
 	float u=clamp(dot(rel,axis)/max(dot(axis,axis),0.00001),0.0,1.0);
 	float width=mix(0.119,0.069,u)+0.15*lift+0.042*(1.0-tip.z);
 	float gap=length(rel-u*axis);
@@ -428,11 +453,16 @@ void fragment(){
 	// the light from the nearest lantern. Spread the penumbra with lift.
 	vec2 displaced=(world.xz-palm.xy-cast_offset.xy)/(vec2(0.58,0.65)+cast_offset.z*0.18);
 	float penumbra=(1.0-smoothstep(0.02,1.0,dot(displaced,displaced)))*(0.36-0.21*cast_offset.z);
-	float digit_shade=max(max(cast_digit(roots01.xy,tip0),cast_digit(roots01.zw,tip1)),
-		max(cast_digit(roots23.xy,tip2),cast_digit(roots23.zw,tip3)));
+	vec2 shift=cast_offset.xy;
+	float digit_shade=max(max(cast_digit(roots01.xy,tip0,shift),cast_digit(roots01.zw,tip1,shift)),
+		max(cast_digit(roots23.xy,tip2,shift),cast_digit(roots23.zw,tip3,shift)));
+	float warm=max(max(cast_digit(roots01.xy,tip0,second_cast),cast_digit(roots01.zw,tip1,second_cast)),
+		max(cast_digit(roots23.xy,tip2,second_cast),cast_digit(roots23.zw,tip3,second_cast)));
+	warm=max(warm,cast_digit(palm.xy,thumb,second_cast));
+	penumbra+=warm*(palm.x>0.0?0.58:0.16);
 	penumbra=max(penumbra,digit_shade);
 	float density=shadow+(1.0-shadow)*fingers*0.91;
-	ALPHA=density+(1.0-density)*penumbra*flame;
+	ALPHA=clamp(density+(1.0-density)*penumbra*flame,0.0,0.94);
 }
 """
 	var shadow := ShaderMaterial.new()
@@ -461,6 +491,9 @@ func _update_contact() -> void:
 			var lamp_x := Room.EAST_LAMP_X if center.x>0.0 and not roadside else Room.WEST_LAMP_X
 			var lantern := Vector2(signf(center.x)*lamp_x,-5.82)
 			var offset := (Vector2(center.x,center.z)-lantern).normalized()*(0.094+0.61*lift)
+			var secondary := Vector2(center.x-3.59,center.z+0.41).normalized()
+			var throw_length := (0.086+0.67*lift)*(1.0+0.061*sin(9.7*night_clock))*(1.0-0.8*_wake.w)
+			material.set_shader_parameter("second_cast",secondary*throw_length)
 			material.set_shader_parameter("cast_offset",Vector3(offset.x,offset.y,lift))
 			var thumb := rig.to_global(wrist*Vector3(-0.29 if i == 1 else 0.29,-0.137,0.454))
 			material.set_shader_parameter("thumb",Vector3(thumb.x,thumb.z,1.0-smoothstep(1.105,1.22,thumb.y)))
@@ -712,6 +745,7 @@ void fragment(){
 	NORMAL=normalize(NORMAL+vec3(-dFdx(height),dFdy(height),0.0)*0.49);
 	ALBEDO=mix(hide*0.58,inlay*0.61,foil)*occlusion;
 	EMISSION=(mix(hide*0.78,inlay*0.73,foil)+vec3(1.0,0.55,0.23)*shine*breath+reflected)*occlusion;
+	float cloth_ridge=0.0;
 	if(ritual.x>0.0){
 		// Keep the compass below XIII while the same cards open out on the felt.
 		// The rolled edge, palm contacts, pile and book occlusion stay in place.
@@ -740,14 +774,73 @@ void fragment(){
 		vec3 nap_color=dye*(0.94+0.30*wear+0.16*pores)+vec3(0.012,0.009,0.008);
 		nap_color*=1.0+fade*(0.26*pleat+0.27*brushed+0.28*nap-0.28);
 		nap_color+=vec3(0.022,0.018,0.026)*fade*brushed*(0.47+tooth*pores+fresnel);
+		// Nap bends flat at the real wells and at the dealer's palms.
+		// Coarse tufts survive the long view. Fine filaments fade below a pixel.
+		vec2 palm_delta=(vec2(abs(p.x),p.y)-vec2(2.25,-1.68))/vec2(0.64,0.73);
+		float flattened=max(1.0-smoothstep(-0.055,0.12,seat),
+			1.0-smoothstep(0.17,1.04,dot(palm_delta,palm_delta)));
+		float bias=fold*0.47+0.26*stain+0.16*wear+0.11*pebble;
+		vec2 brush=normalize(vec2(0.24+0.63*cloud-0.77*flattened,0.96-0.31*stain));
+		float sheen=0.5+0.5*dot(brush,eye.xz);
+		float tufts=grain(vec2(p.x*24.0+p.y*6.0,p.y*43.0+2.6*cloud));
+		float fibre=grain(vec2(119.0*p.x-31.0*p.y,45.0*p.y)+3.4*bias);
+		float fuzz=mix(tufts,fibre,0.78*tooth);
+		float gloss=(0.37+0.88*sheen*sheen)*(0.42+0.72*bias+0.22*fuzz);
+		nap_color*=0.87+0.16*gloss+0.22*(fuzz-0.5)*(1.0-flattened);
+		nap_color+=vec3(0.030,0.018,0.038)*gloss*fade*(0.44+0.92*fresnel)*(1.0-0.73*flattened);
+		nap_color=mix(nap_color,nap_color*vec3(0.69,0.63,0.73),flattened);
+		// Moonlight from the left lancet stops at the edge of the road canopy.
+		float shaft=exp(-pow(abs(p.x+2.83+0.22*p.y),2.0)*3.51);
+		float moon=shaft*(1.0-smoothstep(-1.3,1.62,p.y))*(desk_book?1.0:0.18);
+		nap_color+=vec3(0.046,0.083,0.148)*moon*gloss*(0.64+0.58*fuzz)*(1.0-0.53*red_sky);
+		// Old goblet ring, irregular scorch marks and a scattering of dried wax.
+		vec2 cup=p-vec2(-2.902,0.53);
+		float ring_dist=length(cup)-0.228+0.008*tufts;
+		float stain_arc=groove(ring_dist,0.015,aa)*smoothstep(0.14,0.72,wear+cup.x*0.97);
+		nap_color*=1.0-0.57*stain_arc-0.16*(1.0-smoothstep(-0.05,0.0,ring_dist));
+		nap_color+=vec3(0.122,0.057,0.021)*groove(ring_dist-0.019,0.006,aa)*stain_arc;
+		if(p.x>2.37){
+			float ash=min(length(p-vec2(2.93,-0.74)),length(p-vec2(3.07,-0.81))+0.024)+0.024*fuzz;
+			nap_color*=0.21+0.79*smoothstep(0.023,0.094,ash);
+			nap_color+=vec3(0.093,0.036,0.013)*groove(ash-0.064,0.012,aa)*tufts;
+			vec2 spill=p-vec2(3.12,-0.114);
+			float wax_dist=min(length(spill)-0.045,length(spill+vec2(0.049,-0.023))-0.028);
+			wax_dist=min(wax_dist,length(spill+vec2(0.144,0.029))-0.024);
+			wax_dist=min(wax_dist,length(spill+vec2(0.094,-0.074))-0.012);
+			float drop=1.0-smoothstep(-aa,aa,wax_dist);
+			float lip=groove(wax_dist+0.014,0.007,aa);
+			nap_color*=0.53+0.47*smoothstep(0.0,0.027,wax_dist);
+			nap_color=mix(nap_color,vec3(0.31,0.031,0.013)*(0.56+0.37*fuzz+0.43*lip*wick_light),drop);
+		}
 		float selvedge=smoothstep(3.14,3.43,radius)*(1.0-smoothstep(3.8,3.92,radius));
 		float thread_glint=0.3+0.55*wear+0.21*pores;
 		nap_color=mix(nap_color,vec3(0.215,0.023,0.034)*thread_glint*(0.52+pleat+0.41*brushed),selvedge*0.73);
-		float cord=groove(radius-3.79,0.015,aa)+0.58*groove(radius-3.704,0.008,aa);
-		float braid=groove(radius-3.591+0.054*cos(72.0*angle),0.012,aa);
-		braid+=groove(radius-3.591-0.054*cos(72.0*angle),0.012,aa);
-		float gold=clamp(cord+0.68*braid,0.0,1.0)*leaf_loss*thread_glint;
-		nap_color+=vec3(0.605,0.337,0.128)*gold*(0.69+0.34*pleat);
+		// Alternate the over/under crossing and shade the two twisted cords
+		// with an occlusion trough, raised shoulder and narrow glancing crest.
+		float twist=angle*72.0;
+		float rise=0.062*cos(twist);
+		float row=radius-3.567;
+		float first=row-rise;
+		float other=row+rise;
+		float thread=smoothstep(-0.21,0.21,sin(twist));
+		float d0=mix(other,first,thread);
+		float d1=mix(first,other,thread);
+		float top=1.0-smoothstep(0.012,0.019+aa,d0>0.0?d0:-d0);
+		float bottom=1.0-smoothstep(0.011,0.018+aa,abs(d1));
+		float relief=clamp(1.0-abs(d0)*51.0,0.0,1.0);
+		float strand=0.5+0.5*cos(720.0*angle+52.0*row+2.1*pores);
+		float welt=groove(radius-3.732,0.014,aa)+groove(radius-3.417,0.009,aa);
+		float gap=min(abs(first),abs(other));
+		float trench=1.0-smoothstep(0.008,0.049+aa,gap);
+		nap_color*=1.0-0.49*trench;
+		float crossing=0.36+0.64*smoothstep(0.005,0.043,abs(d0));
+		float braid=top*(0.51+0.72*relief)+(1.0-top)*bottom*crossing*0.86;
+		float gold=clamp(welt+braid,0.0,1.36)*(0.56+0.44*leaf_loss)*thread_glint;
+		gold*=0.78+0.35*mix(0.5,strand,tooth)+0.24*sheen;
+		nap_color+=vec3(0.67,0.358,0.122)*gold*(0.68+0.32*pleat);
+		nap_color+=vec3(0.55,0.41,0.21)*gold*gleam;
+		nap_color+=vec3(0.54,0.019,0.004)*omens.y*(0.41+0.91*braid)*fade*selvedge;
+		cloth_ridge=0.38*braid+0.17*welt+0.17*(fuzz-0.5)*(1.0-flattened)*fade;
 		// Tight contact under the bronze foot and two sheets. The actual
 		// campaign folios have their own occlusion on the road.
 		vec2 wick_d=p-vec2(3.59,-0.41);
@@ -801,6 +894,8 @@ void fragment(){
 		inlaid=clamp(stud+gilt*burnish+0.76*scale,0.0,1.0);
 		float seam=groove(radial-3.524,0.014,aa)+groove(radial-3.854,0.013,aa);
 		wood.rgb*=1.0-0.65*seam;
+		wood.rgb=scars(wood.rgb,position_ws,azimuth,pixel_length,wear);
+		wood.rgb+=vec3(0.429,0.008,0.001)*tool*omens.x*(0.26+1.34*omens.y);
 		vec3 panel=mix(wood.rgb*0.89,inlay*0.93,inlaid);
 		vec3 varnish=panel*(0.81+0.19*stain+0.30*gleam);
 		varnish+=reflected*(0.53+0.19*wear)+vec3(0.15,0.084,0.044)*gleam*burnish;
@@ -810,7 +905,9 @@ void fragment(){
 	vec2 slope=clamp(vec2(-dFdx(cut_normal),dFdy(cut_normal)),vec2(-0.28),vec2(0.28));
 	NORMAL=normalize(NORMAL+vec3(slope,0.0)*visible_wood*0.65);
 	float polish=mix(0.15,0.41+0.37*inlaid+0.26*wood.a,visible_wood);
+	NORMAL=normalize(NORMAL+vec3(-dFdx(cloth_ridge),dFdy(cloth_ridge),0.0)*0.73);
 	vec3 light_pool=amber_pool(position_ws,vec3(0,1,0),eye,polish);
+	EMISSION*=1.0-0.58*omens.w*exp(-dot(p-vec2(3.59,-0.41),p-vec2(3.59,-0.41)));
 	EMISSION+=light_pool*(0.63+0.55*polish)*(0.58+0.41*wear+0.31*pores)*(1.0-0.68*engraving)*occlusion;
 	if(canopy_light.a>0.0){
 		// Project scallops across the leather in world space so camera

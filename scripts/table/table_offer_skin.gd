@@ -234,6 +234,7 @@ static func _printed_turn(button: Button, phase: float, size_factor: float, reve
 
 # Move the complete clickable offer with the art, including the landing pose
 # of the deal tween. The authored 2D coordinates remain the source of truth.
+const CUT_PAPER := preload("res://scripts/table/fate_table_paper.gd")
 const HALL_SCALE := 0.76
 const HALL_SHIFT := Vector2(0,62)
 
@@ -245,6 +246,7 @@ static func seat(button: Button, progress := 1.0) -> void:
 static func set_seated(button: Button, active: bool) -> void:
 	if button.has_meta("fate_seated") == active:
 		return
+	CUT_PAPER.attach(button,active)
 	if active:
 		button.set_meta("fate_seated",true)
 		seat(button)
@@ -260,6 +262,14 @@ static func _printed_deal_step(t: float, button: Button, rest: Vector2, from_ang
 	button.rotation = lerpf(from_angle, to_angle, progress)
 	_printed_turn(button, smoothstep(0.25, 0.92, t), lerpf(0.69, 1.0, progress), true)
 	seat(button,progress)
+	if button.has_meta("fate_seated"):
+		# Land before the existing tween ends. Static friction absorbs
+		# the last lateral slip and a smaller pitch rebound.
+		var slide := smoothstep(0.62,0.84,t)*(1.0-smoothstep(0.84,1.0,t))
+		var contact := clampf((t-0.78)/0.22,0.0,1.0)
+		button.position += Vector2(-9,5)*slide
+		button.rotation += 0.027*sin(PI*contact)*(1.0-contact)
+		button.scale.y *= 1.0-0.035*sin(PI*contact*2.0)*(1.0-contact)
 
 static func _printed_discard_step(t: float, button: Button, start: Vector2, from_angle: float) -> void:
 	var target := Vector2(1130, 479) - button.size * 0.5

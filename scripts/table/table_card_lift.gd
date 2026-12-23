@@ -19,6 +19,7 @@ uniform vec2 tilt;
 uniform float height_px = 0.0;
 uniform float face_scale = 1.0;
 uniform float focal_length = 550.0;
+uniform vec3 crease;
 void vertex() {
     vec2 d = VERTEX - pivot;
     vec2 p = vec2(dot(d, axis_x)/dot(axis_x, axis_x),
@@ -29,6 +30,11 @@ void vertex() {
     float sx = sin(tilt.x);
     vec3 r = vec3(cy*p.x, p.y, -sy*p.x);
     r = vec3(r.x, cx*r.y - sx*r.z, sx*r.y + cx*r.z);
+    if(crease.z>0.0){
+        vec2 sheet_pos=clamp(p/crease.xy,vec2(-1.0),vec2(1.0));
+        r.z+=crease.z*(1.0-sheet_pos.y*sheet_pos.y)*(1.0-0.21*sheet_pos.x);
+        r.y-=crease.z*0.23*sheet_pos.x*sheet_pos.y;
+    }
     float k = focal_length / (focal_length - r.z);
     VERTEX = pivot + axis_x*r.x*k + axis_y*r.y*k - vec2(0.0, height_px);
 }
@@ -307,6 +313,12 @@ func _paint() -> void:
 	var face_scale := 1.0 + (_raised_scale - 1.0) * height - 0.012 * contact
 	projection.set_shader_parameter("height_px", _limited_rise(tx, face_scale, _rise * height) - 2.0 * contact * _shadow_factor)
 	projection.set_shader_parameter("face_scale", face_scale)
+	var seated := button.has_meta("fate_seated")
+	if seated:
+		var flex := height*(6.0+10.0*(1.0-height))
+		projection.set_shader_parameter("crease",Vector3(frame.size.x*0.5,frame.size.y*0.5,flex))
+	else:
+		projection.set_shader_parameter("crease",Vector3.ZERO)
 	# The shadow remains in the stationary host's plane, not in the shader.
 	var offset := Vector2(3.0 + 8.0 * height, 5.0 + 11.0 * height - 3.0 * contact) * _shadow_factor
 	if _printed_offer:
@@ -324,6 +336,15 @@ func _paint() -> void:
 		cast_style.shadow_size = roundi(5.0 + 14.0 * height - 3.0 * contact)
 		cast_style.bg_color.a = 0.58 - 0.28 * height + 0.08 * contact
 		cast_style.shadow_color = Color(0.045, 0.016, 0.006, 0.71 - 0.20 * height)
+	if seated:
+		# The live offers are seated at reduced scale, and the candle
+		# throws the right-hand shadow away from the tray.
+		if _table:
+			cast_shadow.scale *= button.scale
+		var away := -1.0 if button.position.x>490.0 else 0.46
+		cast_shadow.position.x += away*height*13.0
+		cast_shadow.position.y += 3.0*height
+		cast_style.shadow_size = roundi(4.0+16.0*height)
 	rim.visible = height > 0.025
 	rim.self_modulate = Color(0.94, 0.80, 0.63, height * clampf(0.66 - angles.y * 1.0, 0.42, 0.88))
 

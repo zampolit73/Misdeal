@@ -243,11 +243,27 @@ shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 uniform sampler2D plates : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform float flicker = 1.0;
+uniform float seconds;
+uniform vec4 omens;
+varying float taper;
 uniform vec3 firelight = vec3(1.0);
 varying vec3 p;
 varying vec3 axis;
 varying vec2 part;
 void vertex(){
+	taper=0.0;
+	if(UV2.x==3.0 || UV2.x==4.0){
+		// Match the three original taper axes, including the bent wick.
+		vec2 v=VERTEX.xz-vec2(3.59,-0.41);
+		float a=distance(v,vec2(-0.13,-0.104));
+		float b=distance(v,vec2(0.172,-0.047));
+		float c=distance(v,vec2(-0.045,0.183));
+		taper=c<min(a,b)?2.0:(b<a?1.0:0.0);
+		float loss=taper<0.5?0.29:(taper<1.5?0.176:0.107);
+		float h=taper<0.5?0.725:(taper<1.5?0.472:0.282);
+		float fall=UV2.x==4.0?1.0:clamp((VERTEX.y-0.060)/(h-0.066),0.0,1.0);
+		VERTEX.y-=loss*omens.z*fall;
+	}
 	p=VERTEX;
 	axis=NORMAL;
 	part=UV2;
@@ -269,7 +285,7 @@ void fragment(){
 	float stain=patina(plane*26.0+grain*0.37);
 	float mottled=0.67+grain*0.25+stain*0.39;
 	vec3 view_dir=normalize(CAMERA_POSITION_WORLD-(INV_VIEW_MATRIX*vec4(VERTEX,1.0)).xyz);
-	vec3 flame=vec3(3.46,0.88,-0.51)-p;
+	vec3 flame=vec3(3.46,0.88-0.29*omens.z,-0.51)-p;
 	float near_light=1.0/(1.0+dot(flame,flame)*2.6);
 	vec3 key=normalize(mix(vec3(-0.53,0.82,0.45),normalize(flame),0.5*near_light));
 	float side=clamp(dot(n,key),0.0,1.0);
@@ -299,7 +315,7 @@ void fragment(){
 		color=mix(brass,vec3(0.119,0.15,0.113),verdigris*0.59)*relief*mottled;
 		// A separate pin of reflected fire from each wick on the bronze.
 		if(near_light>0.04){
-			vec3 rays[3]={flame,vec3(3.77,0.64,-0.46)-p,vec3(3.54,0.45,-0.227)-p};
+			vec3 rays[3]={flame,vec3(3.77,0.64-0.176*omens.z,-0.46)-p,vec3(3.54,0.45-0.107*omens.z,-0.227)-p};
 			for(int i=0;i<3;i++){
 				float glint=pow(max(0.0,dot(n,normalize(view_dir+normalize(rays[i])))),29.0);
 				lit+=vec3(1.0,0.52,0.13)*firelight[i]*glint*mottled/(1.0+dot(rays[i],rays[i])*2.4);
@@ -321,12 +337,24 @@ void fragment(){
 		float stria=patina(vec2(UV.x*9.0,p.y*4.7));
 		float gleam=pow(max(0.0,dot(n,normalize(vec3(-0.34,0.25,1.0)))),14.0);
 		color=mix(vec3(0.196,0.022,0.031),vec3(0.62,0.062,0.039),0.72*stria+0.16*grain)*relief;
-		float wick=p.z>-0.36?firelight.z:(p.x>3.61?firelight.y:firelight.x);
+		float wick=taper<0.5?firelight.x:(taper<1.5?firelight.y:firelight.z);
 		float bleed=exp(-max(UV.y,0.0)*7.3)*(0.45+0.55*relief);
 		lit=vec3(0.83,0.235,0.044)*hot*hot*(0.42+0.41*stain)*wick;
 		lit+=vec3(0.49,0.093,0.015)*bleed*wick;
 		lit+=vec3(0.26,0.123,0.077)*(gleam+0.42*edge+0.45*rim)*mottled;
-		rough=0.42;
+		// Viscous runnels form a rounded head and leave a tapering track.
+		float phase=fract(seconds*0.098+0.34*taper+0.19);
+		float h=mix(0.045,0.34-0.068*taper,phase*phase);
+		float path=UV.x-1.46-0.14*taper-0.056*sin(21.0*UV.y);
+		float dx=abs(sin(2.0*path))*0.071;
+		float bead=length(vec2(dx,(UV.y-h)*0.73));
+		float wet=1.0-smoothstep(0.009,0.021,bead);
+		wet=max(wet,(1.0-smoothstep(0.003,0.011,dx))*(1.0-smoothstep(h-0.018,h,UV.y))*0.67);
+		wet*=smoothstep(0.0,0.07,phase)*(1.0-smoothstep(0.83,1.0,phase));
+		color*=1.0+0.49*wet;
+		lit+=vec3(0.84,0.40,0.085)*wet*wick*(0.12+0.69*(1.0-smoothstep(0.002,0.009,abs(dx-0.008))));
+		lit+=vec3(0.57,0.085,0.014)*wick*bleed*pow(1.0-abs(dot(n,view_dir)),1.8);
+		rough=0.42-0.26*wet;
 	}else if(k==4){
 		color=vec3(0.021,0.011,0.016);
 	}else if(k==5||k==6){
@@ -366,6 +394,10 @@ void fragment(){
 	}
 	ALBEDO=color*0.43;
 	EMISSION=color*(0.80+near_light*vec3(0.184,0.066,0.026)*flicker)+lit;
+	// Red light on the faces of coins, brass and wax turned to XIII.
+	float inner=max(0.0,dot(n,normalize(vec3(-p.x,1.1,-p.z))));
+	EMISSION+=vec3(0.34,0.027,0.008)*omens.y*(0.13+0.87*inner)*(0.21+metal+rim);
+	EMISSION*=1.0-omens.w*0.59*near_light;
 	METALLIC=metal;
 	ROUGHNESS=rough;
 }
@@ -378,12 +410,17 @@ shader_type spatial;
 render_mode blend_add, unshaded, depth_draw_never, cull_disabled;
 varying float drift;
 varying float heat;
+varying float draw_in;
 void vertex(){
 	vec3 anchor=MODEL_MATRIX[3].xyz;
 	drift=MODEL_MATRIX[0].y;
 	heat=length(MODEL_MATRIX[1].xyz);
+	draw_in=max(0.0,-MODEL_MATRIX[2].x);
+	// Project the pull towards the centre even when seen from the side.
+	vec3 pull=normalize(vec3(-anchor.x,0.0,0.20-anchor.z));
 	vec3 world=anchor+INV_VIEW_MATRIX[0].xyz*VERTEX.x+
 		INV_VIEW_MATRIX[1].xyz*VERTEX.y*length(MODEL_MATRIX[1].xyz);
+	world+=pull*draw_in*max(0.0,VERTEX.y+0.012)*0.94;
 	POSITION=PROJECTION_MATRIX*VIEW_MATRIX*vec4(world,1.0);
 }
 void fragment(){
@@ -399,6 +436,6 @@ void fragment(){
 	float root=(1.0-smoothstep(0.024,0.089,length(vec2(x,p.y*0.78))));
 	ALBEDO=vec3(1.0,0.43,0.069)*body+vec3(0.73,0.87,0.62)*core;
 	ALBEDO+=vec3(0.98,0.43,0.092)*glow*heat+vec3(0.19,0.22,0.46)*root;
-	ALPHA=1.0;
+	ALPHA=smoothstep(0.0,0.49,heat);
 }
 """

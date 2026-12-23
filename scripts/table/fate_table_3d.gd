@@ -7,6 +7,8 @@ const CHAINS := preload("res://scripts/table/fate_table_chains.gd")
 const READER := preload("res://scripts/table/fate_table_reader.gd")
 const ART := preload("res://scripts/ui/card_art_catalog.gd")
 const OFFER := preload("res://scripts/table/table_offer_skin.gd")
+const PAPER := preload("res://scripts/table/fate_table_paper.gd")
+var leaves: Array[ShaderMaterial] = []
 const TABLE_Y := 1.107
 const FLIGHT := 0.76
 var cards: Array[Sprite3D] = []
@@ -98,6 +100,8 @@ func install(host: Control, deck: Node, offers: Array[Button]) -> void:
 		shade.append(_piece(14))
 		cards.append(_piece(i))
 		cards[i].name = "Fate"+PRINT.ROMAN[i]
+		if i<12:
+			leaves.append(PAPER.sheet(cards[i],sheet,PRINT.BACK,i))
 	add_child(chains)
 	add_child(ritual)
 	ritual.mount(get_parent(),road)
@@ -199,16 +203,24 @@ func _pose(t: float) -> void:
 		var roll := -sin(a*2)*0.095 + (0.036*sin(i*4.7) if i<12 else 0.0)
 		var p := target
 		var flip := 0.0
+		var curve := 0.0
 		if _first_deal and i < 12 and age < 1.2:
 			var u := clampf((age-i*0.052)/0.52,0.0,1.0)
 			p = Vector3(-2.415,1.58,2.28).lerp(target,smoothstep(0.0,1.0,u))
-			p.y += 0.22*sin(PI*u)
+			p.y += 0.22*sin(PI*u)+0.34*width*sin(PI*smoothstep(0.0,1.0,u))
+			curve = 0.073*sin(PI*u)
 			roll -= (1.0-u)*0.62
 			piece.visible = u > 0
-		elif i == count-1 and age < FLIGHT:
+		elif i == count-1 and age < FLIGHT+0.21:
 			var u := clampf(age/FLIGHT,0.0,1.0)
 			p = (center+Vector3(-0.55,0.20,1.19)).lerp(target,smoothstep(0.0,1.0,u))
-			p.y += 0.64*sin(PI*u) - 0.20*u
+			# Approach tangent to the felt, slide a few centimetres and
+			# settle without changing when the breaking link is released.
+			var land := clampf(elapsed/0.21,0.0,1.0)
+			var glide := smoothstep(0.61,1.0,u)*(1.0-land)*(1.0-land)
+			p.z += 0.10*glide
+			p.y += 0.64*sin(PI*u)-0.20*u+0.027*sin(PI*land)*(1.0-land)
+			curve = 0.097*sin(PI*u)+0.025*sin(PI*land)*(1.0-land)
 			width *= 1.0+0.46*sin(PI*u)
 			roll -= 0.38*(1.0-u)
 			flip = PI*(1.0-smoothstep(0.10,0.78,u))
@@ -230,12 +242,18 @@ func _pose(t: float) -> void:
 		if selected == i and i < 12 and (age >= FLIGHT or i != count-1):
 			p.y += 0.085*t
 			width *= 1.0+0.06*t
+		if i<12:
+			var raised := t if selected==i else 0.0
+			leaves[i].set_shader_parameter("motion",Vector2(curve+0.034*raised,raised))
 		piece.position = p
 		piece.basis = Basis(Vector3.UP,roll)*Basis(Vector3.BACK,flip)*Basis(Vector3.RIGHT,-PI*0.5)
 		piece.scale = Vector3.ONE*width
 		piece.modulate = Color("ffdfaa") if selected == i else Color.WHITE
 		shade[i].visible = piece.visible
-		shade[i].position = Vector3(p.x+0.025,TABLE_Y-0.009,p.z+0.031)
-		shade[i].scale = Vector3.ONE*width*1.47
-		shade[i].modulate.a = clampf(1.0-(p.y-TABLE_Y),0.1,1.0)
+		var lift := maxf(0.0,p.y-TABLE_Y)
+		var cast := Vector2(p.x-3.59,p.z+0.41).normalized() if p.x>1.7 else Vector2(0.39,0.92)
+		shade[i].position = Vector3(p.x+cast.x*(0.026+0.41*lift),TABLE_Y-0.009,p.z+cast.y*(0.034+0.43*lift))
+		shade[i].rotation.y = roll
+		shade[i].scale = Vector3.ONE*width*(1.44+0.51*lift)
+		shade[i].modulate.a = clampf(1.0-1.21*lift,0.1,1.0)
 	chains.pose(floori(count/4.0),snap,elapsed)
