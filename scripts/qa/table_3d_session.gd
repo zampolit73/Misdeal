@@ -524,9 +524,14 @@ func _dealer_details(stage: Node,cam: Camera3D) -> void:
 		actor.say("")
 		actor.act(0.0,true,false)
 		actor.act(5.78,false,false)
-		var tap: Quaternion = actor._finger_turn(1,0.0)
+		actor.pose(old_time+5.78,-1,0.0)
+		var tap: Quaternion = actor.rig.get_bone_pose_rotation(actor.digits[1])
+		var bend: Quaternion = actor.rig.get_bone_pose_rotation(actor.hands.tips[1])
 		actor.act(7.95,false,false)
-		if actor.window_glance<0.85 or tap.angle_to(actor._finger_turn(1,0.0))<0.1:
+		actor.pose(old_time+13.73,-1,0.0)
+		var rest_turn: Quaternion = actor.rig.get_bone_pose_rotation(actor.digits[1])
+		var rest_tip: Quaternion = actor.rig.get_bone_pose_rotation(actor.hands.tips[1])
+		if actor.window_glance<0.85 or tap.angle_to(rest_turn)<0.1 or bend.angle_to(rest_tip)<0.055:
 			_fail("missing long idle")
 			return
 		actor.act(4.35,false,false)

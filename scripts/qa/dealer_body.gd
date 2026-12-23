@@ -24,6 +24,7 @@ var _cloth_clock: Array[float] = [-INF,-INF]
 var mouth_pose := Vector3.ZERO
 var expression := Vector4.ZERO
 var digits: Array[int] = []
+var hands := preload("res://scripts/qa/dealer_hands.gd").new()
 var portrait: MeshInstance3D
 
 # Runtime glTF images may arrive without a mip chain. Generate it once per
@@ -835,6 +836,7 @@ func mount() -> bool:
 	if lids.has(-1) or irises.has(-1) or brows.has(-1) or beard < 0 or eyes.has(-1) or digits.has(-1) or chest < 0 or elbows.has(-1) or wrists.has(-1):
 		return false
 	_shape_locks()
+	hands.bind(rig,digits,wrists)
 	var meshes := model.find_children("*", "MeshInstance3D", true, false)
 	_filter_maps(meshes)
 	var skin := ShaderMaterial.new()
@@ -889,7 +891,7 @@ void fragment() {
 	float detail = 1.0-smoothstep(0.38,1.25,length(fwidth(UV))*162.0);
 	float pores = mix(0.5,skin_grain(grain_uv*vec2(295.0,354.0)),detail);
 	float patina = skin_grain(grain_uv*vec2(56.0,84.0));
-	float pigment = 0.82+0.18*pores+0.16*patina;
+	float pigment = 0.89+0.112*pores+0.094*patina;
 	// Cluster pigment in the exposed back of the hand, away from the nails.
 	float freckled=smoothstep(0.14,0.28,y)*(1.0-smoothstep(0.43,0.64,y));
 	float speck=skin_grain(grain_uv*vec2(128.0,142.0));
@@ -918,7 +920,7 @@ void fragment() {
 	float vein=exp(-pow(abs(UV.x-axis)/spread,2.0)-pow(abs(y-0.322)/0.137,4.0))*0.011/spread;
 	float fork=0.468-0.45*(y-0.359)+0.014*sin(y*37.0);
 	vein+=0.71*exp(-pow(abs(UV.x-fork)/spread,2.0)-pow(abs(y-0.408)/0.08,4.0))*0.011/spread;
-	base*=vec3(1.0-0.26*vein,1.0-0.045*vein,1.0+0.038*vein);
+	base*=vec3(1.0-0.18*vein,1.0-0.045*vein,1.0+0.038*vein);
 	float age=smoothstep(0.71,0.95,skin_grain(grain_uv*vec2(88.0,124.0)));
 	float thumb=1.0-smoothstep(0.14,0.177,UV.x);
 	float axis_thumb=y-0.50-0.48*(UV.x-0.097)+0.004*sin(UV.x*86.0);
@@ -935,7 +937,26 @@ void fragment() {
 	base*=mix(vec3(1.0),vec3(1.05,0.88,0.83),0.61*pad+0.52*joint);
 	float joint_rim=digits_mask*exp(-pow(abs(fold-0.068)/(0.028+aa*0.4),2.0));
 	base*=vec3(1.0)+vec3(0.12,0.065,0.041)*joint_rim-vec3(0.07,0.09,0.11)*bend;
-	float relief=0.13*joint_rim+0.23*tendon_core-0.075*crease_pair+0.31*vein+0.39*pores-0.26*bend-0.12*worn+0.25*tendon-0.33*thumb_fold-0.14*fine_bend;
+	// Flattened extensor cords, branches of the dorsal venous arch and
+	// folds follow the unposed hand rather than the viewing direction.
+	float arch_x=UV.x-0.389;
+	float shaft=(UV.x-0.394)/spacing;
+	float dx=fract(shaft)-0.5;
+	float back=smoothstep(0.16,0.27,y)*(1.0-smoothstep(0.46,0.57,y))*digits_mask;
+	float branch_y=0.304+0.16*arch_x+0.026*cos(41.0*arch_x)+0.008*sin(92.0*arch_x);
+	float breadth=0.0047+0.49*fwidth(y);
+	float arch=exp(-pow(abs(y-branch_y)/breadth,2.0))*back*0.0047/breadth;
+	float line=abs(arch_x+0.082+0.61*(y-0.31)+0.013*sin(39.0*y));
+	float spur=exp(-pow(line/breadth,2.0))*back*0.0047/breadth;
+	float blood=clamp(0.41*vein+0.40*arch+0.48*spur,0.0,1.0);
+	float sinew=back*pow(max(0.0,0.5-0.5*cos(6.283185*arch_x/(0.055+0.034*smoothstep(0.19,0.43,y)))),5.0);
+	float age_patch=smoothstep(0.64,0.85,skin_grain(UV*vec2(47.0,58.0)+vec2(17.0,9.0)))*back;
+	float hinge=min(abs(along-0.461),abs(along-0.749));
+	float buckle=along+0.018*sin(6.1*dx+1.76*finger)+0.038*dx*dx+0.018*(patina-0.5);
+	float furrow=abs(fract((27.0+1.93*finger)*buckle)-0.5);
+	float short_fold=(1.0-smoothstep(0.025,0.119,hinge))*(1.0-smoothstep(0.16,0.45,abs(dx)));
+	float wrinkles=(0.19+0.73*patina)*short_fold*(1.0-smoothstep(0.022,0.182+0.34*fwidth(furrow),furrow))*digits_mask*detail;
+	float relief=0.26*sinew+0.31*blood-0.19*wrinkles+0.13*joint_rim+0.23*tendon_core-0.075*crease_pair+0.228*vein+0.23*pores-0.26*bend-0.12*worn+0.25*tendon-0.33*thumb_fold-0.14*fine_bend;
 	NORMAL=normalize(NORMAL+vec3(-dFdx(relief),dFdy(relief),0.0)*detail*0.85);
 	// The inter-finger and ring shadows travel with the hand. Sample
 	// world light with the current skinned normal during a dismissal.
@@ -945,17 +966,31 @@ void fragment() {
 	float window = pow(max(0.0,dot(n,normalize(vec3(0.88,0.51,-0.21)))),2.0)*COLOR.b;
 	float warm = (0.45+0.55*COLOR.a)*smoothstep(0.25,0.76,y);
 	vec3 flesh = base*vec3(0.98,1.02,1.04)*tone*occlusion*pigment;
+	flesh*=vec3(1.0)-age_patch*vec3(0.21,0.37,0.36)-wrinkles*vec3(0.23,0.35,0.33);
+	flesh=mix(flesh,flesh*vec3(0.55,0.87,1.07),blood);
+	flesh+=sinew*vec3(0.032,0.026,0.021);
+	// The pads catch grazing light across the ridges of the print.
+	float pattern=length(vec2(1.04*(UV.x-0.073),0.82*(y-0.59)));
+	float whorl=pattern*3020.0+1.92*sin(93.0*y);
+	float thumb_pad=thumb*smoothstep(0.49,0.59,y);
+	float fingerprint=sin(whorl)*thumb_pad*(1.0-smoothstep(1.18,3.10,fwidth(whorl)));
+	flesh*=1.0+0.042*fingerprint-0.21*thumb_pad*edge;
+	flesh*=vec3(1.0+0.028*thumb_pad,1.0-0.057*thumb_pad,1.0-0.054*thumb_pad);
 	float vascular=clamp(0.62*joint+0.51*pad+0.46*crown+0.23*thumb_joint,0.0,1.0);
-	flesh*=vec3(1.0+0.069*vascular,1.0-0.072*vascular,1.0-0.093*vascular);
+	flesh*=vec3(1.0+0.054*vascular,1.0-0.137*vascular,1.0-0.116*vascular);
 	flesh+=joint*vec3(0.043,0.016,0.012);
 	float branching=abs(UV.x-0.375-0.19*(y-0.22)-0.012*sin(y*34.0));
 	float branch=exp(-pow(branching/(0.007+0.46*fwidth(UV.x)),2.0))*fan*detail;
 	flesh*=vec3(1.0)-branch*vec3(0.21,0.029,0.044);
 	flesh+=contact*vec3(0.037,0.022,0.014)*tendon_core*(0.71+0.29*detail);
 	flesh*=1.0-0.1*detail*fine_bend;
-	ALBEDO = flesh*contact*(1.0-0.46*edge);
-	EMISSION = (vec3(0.137,0.075,0.038)*candle*(0.46+edge)
-		+vec3(0.13,0.17,0.24)*window*(0.22+edge)
+	// Restrict the reflected warmth to the pads. A soft occlusion line
+	// under the three shanks reads even from the seated camera.
+	float shank=exp(-pow(abs(along-0.244)/0.073,4.0))*digits_mask*(1.0-step(2.5,finger));
+	flesh*=1.0-0.48*shank;
+	ALBEDO = flesh*contact*(1.0-0.34*edge);
+	EMISSION = (vec3(0.094,0.057,0.039)*candle*(0.46+edge)
+		+vec3(0.143,0.194,0.285)*window*(0.22+edge)
 		+flesh*vec3(0.23,0.17,0.13)*warm)*contact;
 	// The raised knuckle catches the high window. Let the much softer
 	// candle bounce reach the turning edge of a finger without filling the gaps.
@@ -971,66 +1006,69 @@ void fragment() {
 			vec3(0.057,0.062,0.076)*candle+vec3(0.21,0.131,0.072)*sunward*(0.33+edge)
 			+vec3(0.099,0.083,0.063)*sheen+vec3(0.063,0.028,0.015)*thin*edge));
 	}
-	ROUGHNESS=clamp(0.63-0.12*joint-0.08*crown+0.12*pores+0.08*bend,0.48,0.84);
+	ROUGHNESS=clamp(0.64-0.14*joint-0.10*crown+0.073*pores+0.11*bend-0.065*sinew,0.44,0.84);
 	SPECULAR=0.22;
 }
 """
 	skin.set_shader_parameter("sunrise",morning_sun)
-	skin.set_shader_parameter("complexion", Color("78503f"))
+	skin.set_shader_parameter("complexion", Color("845e50"))
 	var nail := ShaderMaterial.new()
 	nail.shader = Shader.new()
 	nail.shader.code = """
 shader_type spatial;
 render_mode cull_disabled;
 void fragment(){
-	// Growth coordinate runs from the cuticle towards the fingertip.
+	// Subsurface rose at the fold, ivory free margin and cloudy lunula.
 	float x=2.0*UV.x-1.0;
 	float y=UV.y;
-	float border=min(min(y,1.0-y),0.5-abs(UV.x-0.5));
-	float bed=smoothstep(0.0,0.12,border);
-	float moon=1.0-smoothstep(0.12,0.19,y+x*x*0.19);
-	float tip=smoothstep(0.79,0.93,y-x*x*0.045);
-	float ridge=sin(38.0*x+1.3*sin(7.7*x)+y*0.86)*(1.0-smoothstep(0.04,0.12,fwidth(x)));
-	vec3 plate=mix(vec3(0.235,0.106,0.071),vec3(0.535,0.365,0.296),bed);
-	ALBEDO=plate+vec3(0.105,0.127,0.115)*(moon*0.64+tip*0.84)+ridge*0.008;
-	float crescent=exp(-pow(abs(y-0.805-0.07*x*x)*18.0,2.0));
-	float nail_edge=bed*(1.0-smoothstep(0.68,0.93,abs(x)));
-	ALBEDO*=vec3(0.84,0.89,0.94)+0.087*nail_edge;
-	ALBEDO+=vec3(0.087,0.063,0.042)*crescent*nail_edge;
-	ALBEDO*=1.0-0.23*(1.0-nail_edge)*(1.0-tip);
-	float cuticle=exp(-pow(abs(y+0.16*x*x-0.165)*24.0,2.0))*bed;
-	ALBEDO=mix(ALBEDO,vec3(0.43,0.221,0.155),0.62*cuticle);
-	ALBEDO*=1.0-0.18*tip*(0.56+0.44*sin(x*13.2));
-	NORMAL=normalize(NORMAL+vec3(-0.055*x,0.047*cuticle,0.0));
-	SPECULAR=0.10+0.23*nail_edge;
-	ROUGHNESS=0.55-0.11*bed+ridge*0.018;
+	float w=max(fwidth(y),0.016);
+	float side=abs(x);
+	float root=y-0.101*x*x;
+	float end=y+0.078*x*x+0.019*sin(x*5.4);
+	float bed=smoothstep(-0.04,0.21+w,root)*(1.0-smoothstep(0.72,1.02,side));
+	float halfmoon=(1.0-smoothstep(0.14,0.24+w,y+0.16*x*x))*bed;
+	float edge=smoothstep(0.795-w*0.37,0.87+w*0.37,end);
+	float split=1.0-smoothstep(0.0,0.048+w*0.44,abs(x-0.35-(y-0.91)*0.45));
+	float ridge=sin(51.0*x+1.06*sin(7.7*x)+y*0.78)*(1.0-smoothstep(0.03,0.126,fwidth(x)));
+	float rim=exp(-pow(abs(end-0.797)/(0.034+w*0.36),2.0));
+	vec3 plate=mix(vec3(0.296,0.145,0.108),vec3(0.49,0.303,0.246),bed);
+	plate+=vec3(0.11,0.158,0.146)*halfmoon+ridge*0.014;
+	plate=mix(plate,vec3(0.572,0.436,0.31)*(0.82+0.18*bed),edge);
+	ALBEDO=plate*(1.0-0.19*rim-0.23*edge*split);
+	float arc=pow(max(0.0,dot(normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL)),normalize(vec3(-0.54,0.74,0.43)))),13.0);
+	EMISSION=vec3(0.084,0.068,0.049)*bed*arc+vec3(0.055,0.049,0.041)*edge;
+	SPECULAR=0.115+0.115*bed;
+	ROUGHNESS=0.55-0.108*bed+ridge*0.026+0.10*edge;
 }
 """
 	var ruby := ShaderMaterial.new()
+	hands.stone = ruby
 	ruby.shader = Shader.new()
 	ruby.shader.code = """
 shader_type spatial;
 render_mode cull_disabled;
+uniform vec3 hearth;
+uniform vec2 seal;
 void fragment(){
-	vec3 n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
+	vec2 p=(UV2-vec2(0.5))*2.0;
+	float radius=length(p);
+	float angle=atan(p.y,p.x+0.00001);
+	float wedge=floor((angle+3.141593)*1.909859);
+	float ray=cos((wedge+0.5)*0.523599+2.2*VIEW.x-1.7*VIEW.y);
+	float cut=smoothstep(0.33,0.41,radius)*(1.0-smoothstep(0.84,0.98,radius));
+	float facet=ray*ray*cut;
 	vec3 r=normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL));
-	float fire=pow(max(0.0,dot(r,normalize(vec3(-0.57,0.66,0.48)))),9.0);
-	float cold=pow(max(0.0,dot(r,normalize(vec3(0.89,0.31,0.23)))),13.0);
-	float rim=1.0-clamp(abs(dot(VIEW,NORMAL)),0.0,1.0);
-	float heart=pow(max(0.0,dot(n,normalize(vec3(0.49,-0.38,0.78)))),4.0);
-	ALBEDO=vec3(0.285,0.016,0.033)*(0.65+0.65*heart);
-	EMISSION=vec3(0.067,0.001,0.008)+vec3(0.40,0.018,0.029)*heart+vec3(0.16,0.018,0.022)*rim
-		+vec3(0.97,0.74,0.49)*fire+vec3(0.28,0.33,0.42)*cold;
-	// Two paths through the dark red stone. Long paths die out first in green.
-	vec3 ray_in=refract(-VIEW,NORMAL,0.563);
-	float path_l=1.0/max(0.24,abs(dot(ray_in,NORMAL)));
-	vec3 transmittance=exp(-vec3(0.81,3.6,3.2)*path_l);
-	float facet=pow(max(0.0,dot(ray_in,normalize(vec3(-0.28,-0.36,-0.8)))),8.0);
-	ALBEDO*=0.51+0.68*facet;
-	EMISSION=EMISSION*(0.68+0.25*rim)+transmittance*facet*(0.68+0.54*fire);
-	SPECULAR=0.31;
-	ROUGHNESS=0.24;
-	METALLIC=0.09;
+	float fire=pow(max(0.0,dot(r,normalize(vec3(-0.56,0.73,0.41)))),20.0);
+	float window=pow(max(0.0,dot(r,normalize(vec3(0.85,0.48,-0.24)))),24.0);
+	float inner=1.0-smoothstep(0.12,0.94,length(p-vec2(0.17,0.20)));
+	float girdle=exp(-pow(abs(radius-0.74)*20.0,2.0))*cut;
+	ALBEDO=vec3(0.21,0.008,0.022)*(0.38+inner+0.71*facet);
+	EMISSION=vec3(0.52,0.016,0.038)*(0.046+0.47*inner+0.54*facet+0.28*girdle+0.39*seal.x)
+		+vec3(1.23,0.89,0.61)*fire*(0.45+0.55*hearth.x)*(1.0-seal.y)
+		+vec3(0.47,0.55,0.69)*window;
+	SPECULAR=0.42;
+	ROUGHNESS=0.17+0.095*cut;
+	METALLIC=0.045;
 }
 """
 	var metal := ShaderMaterial.new()
@@ -1050,22 +1088,33 @@ void fragment(){
 	ALBEDO=mix(ALBEDO,vec3(0.069,0.065,0.032),oxide*0.73);
 	METALLIC=0.74-0.36*oxide;
 	ROUGHNESS=0.28+0.25*oxide;
-	// Incised lozenges within the central torus. Integrate the fine
-	// scratches when the bevel becomes subpixel in the gameplay view.
-	vec2 gold_uv=UV*vec2(24.0,3.0);
-	float resolve=1.0-smoothstep(0.18,0.68,length(fwidth(gold_uv)));
-	vec2 tile=abs(fract(gold_uv)-0.5);
-	float engraving=(1.0-smoothstep(0.021,0.094,abs(tile.x+tile.y-0.39)))*resolve;
-	float scratch=pow(max(0.0,sin(31.0*gold_uv.x+3.0*sin(gold_uv.y*12.0))),8.0)*resolve;
-	ALBEDO*=1.0-0.62*engraving;
-	ROUGHNESS+=0.18*engraving+0.086*scratch;
-	NORMAL=normalize(NORMAL+vec3(-dFdx(engraving),dFdy(engraving),0.0)*0.13);
-	EMISSION=vec3(0.93,0.69,0.34)*(hit*(0.51+0.49*COLOR.g)+0.33*band*COLOR.a)
+	// Distinct signet, black enamel band and braided antique gold band.
+	float hand_id=floor(UV2.x*0.5);
+	float azimuth=UV2.x-hand_id*2.0;
+	float v=UV2.y;
+	vec2 tile=vec2(azimuth*14.0,v);
+	float pixel=min(0.45,length(fwidth(tile))*0.39);
+	float center=1.0-smoothstep(0.178,0.293+pixel,abs(v-0.5));
+	float diamond=abs(fract(tile.x)-0.5)+1.52*abs(v-0.5);
+	float chased=1.0-smoothstep(0.031,0.103+pixel,abs(diamond-0.344));
+	float strand=0.5+0.5*cos(6.283185*(tile.x+v*1.17));
+	float detail=1.0-smoothstep(0.09,0.43,pixel);
+	float ridge=center*(hand_id>1.5 ? strand : chased)*detail;
+	float enamel=(1.0-ridge)*center*(hand_id<0.5 ? 0.96 : 0.53);
+	float scuff=sin(193.0*azimuth+v*1.5)*sin(89.0*azimuth-1.2*v);
+	vec3 gold=mix(vec3(0.65,0.311,0.087),vec3(0.91,0.602,0.252),ridge+0.10*scuff);
+	vec3 aged=mix(gold,vec3(0.085,0.073,0.048),0.70*oxide);
+	ALBEDO=mix(aged,vec3(0.027,0.028,0.039),enamel);
+	ROUGHNESS=0.249+0.176*oxide+0.084*scuff*detail+0.11*enamel;
+	METALLIC=0.82-0.51*enamel;
+	NORMAL=normalize(NORMAL+vec3(-dFdx(ridge),dFdy(ridge),0.0)*0.18);
+	float glint=pow(max(0.0,dot(r,normalize(vec3(0.03,0.74,0.67)))),19.0);
+	EMISSION=vec3(1.15,0.76,0.31)*(hit*(0.51+0.49*COLOR.g)+0.31*band*COLOR.a)
 		+vec3(0.56,0.51,0.40)*rim*(0.55+0.45*COLOR.b);
 	EMISSION+=hearth.x*vec3(0.59,0.33,0.09)*hit*hit*COLOR.g;
 	EMISSION+=hearth.y*mix(vec3(0.16,0.22,0.34),vec3(0.50,0.13,0.047),hearth.z)*rim*rim;
-	EMISSION=EMISSION*(1.0-0.61*engraving)+vec3(0.24,0.13,0.041)*scratch*band;
-	EMISSION+=vec3(0.105,0.048,0.012)*(1.0-oxide)*(0.27+0.73*band);
+	EMISSION+=vec3(0.203,0.097,0.024)*(0.61+0.39*COLOR.r)*(0.34+0.61*band+0.49*ridge);
+	EMISSION=EMISSION*(1.0-0.85*enamel)+vec3(1.0,0.78,0.42)*glint*(0.71+0.37*ridge);
 }
 """
 	# The tiny interlocked links have a broader response than the signets.
@@ -2396,34 +2445,6 @@ func act(delta: float, occupied: bool, danger: bool) -> void:
 	window_glance = lerpf(window_glance,turn,1.0-exp(-11.0*delta))
 
 
-func _finger_turn(index: int, beat: float) -> Quaternion:
-	var finger := index%4
-	var side := -1.0 if index<4 else 1.0
-	var pause := _gesture_clock()
-	var tap := 0.0
-	var polish := 0.0
-	if index<3:
-		# Two short sequences. A finger lifts slowly and falls quickly.
-		for at: float in [5.5,6.29,21.8]:
-			var t := pause-at-0.095*(2-finger)
-			tap += smoothstep(0.0,0.18,t)*(1.0-smoothstep(0.18,0.257,t))
-	elif index>=4:
-		var t := pause-9.1
-		polish = smoothstep(0.0,0.44,t)*(1.0-smoothstep(1.01,1.59,t))
-	var ring := polish*(0.5+0.5*cos(8.6*pause))
-	var angle := 0.018*absf(finger-1.0)+0.014*(1.0+sin(1.7*idle_age+index))
-	angle += (0.22*tap+0.11*polish*(1.0 if finger==2 else 0.41))*(1.0-beat)
-	var spread := side*(finger-1.4)*0.021
-	# Unequal release of the fingers as pressure leaves the palm.
-	var release := smoothstep(0.04,0.37,absf(mood))*(1.0-beat)
-	var curl := 0.5+0.5*sin(2.6*_reaction_age+0.74*finger+side)
-	angle += release*curl*(0.014+0.008*finger)
-	spread += side*release*(curl-0.5)*0.024
-	if finger==1 or finger==2:
-		spread += side*(1.0 if finger==1 else -1.0)*0.045*ring
-	return Quaternion(Vector3.UP,spread)*Quaternion(Vector3.RIGHT,-angle)
-
-
 func aim(yaw: float, pitch: float, focus_yaw: float = INF) -> void:
 	hood_target = Vector2(yaw,pitch)
 	head_follow = clampf(yaw / 0.17,-1.0,1.0)
@@ -2492,6 +2513,7 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	mouth_pose.z = clampf(mouth_pose.z+maxf(0.0,-_residue.w-0.002)*(1.0-voice.x),0.0,1.0)
 	if signet_light!=null:
 		signet_light.set_shader_parameter("hearth",hearth)
+		hands.stone.set_shader_parameter("hearth",hearth)
 	for layer in face_layers:
 		layer.set_shader_parameter("hearth",hearth)
 		layer.set_shader_parameter("phoneme",voice)
@@ -2525,8 +2547,7 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		var arch := 0.016*appraisal[i]-0.005*appraisal[1-i]+0.012*gather-0.006*mouth_pose[1-i]+0.040*raised-0.011*attended-0.012*beat+0.005*breath*side-0.004*blink
 		_offset(brows[i],Vector3(-side*0.008*pressure,arch,0.004*raised))
 	rig.set_bone_pose_rotation(beard,Quaternion(Vector3.RIGHT,0.013*sin(time*1.9)+beat*0.047+0.022*voice.x))
-	for index: int in range(digits.size()):
-		rig.set_bone_pose_rotation(digits[index],_finger_turn(index,beat))
+	hands.pose(rig,digits,time,_gesture_clock(),selected,beat,progress,mood,suspicion,attended)
 	for i: int in range(2):
 		var sweep := beat if selected >= 0 and selected != i else 0.0
 		var support := _brace(i,sweep)
