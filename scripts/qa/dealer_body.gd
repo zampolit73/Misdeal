@@ -1092,6 +1092,40 @@ void fragment(){
 	ROUGHNESS=0.55-0.108*bed+ridge*0.026+0.10*edge;
 }
 """
+	clasp_ruby = ShaderMaterial.new()
+	clasp_ruby.shader = Shader.new()
+	clasp_ruby.shader.code = """
+shader_type spatial;
+render_mode cull_disabled;
+uniform vec3 hearth;
+uniform vec2 seal;
+void fragment(){
+	vec2 p=(UV2-vec2(0.5))*2.0;
+	float radius=length(p);
+	float angle=atan(p.y,p.x+0.00001);
+	float wedge=floor((angle+3.141593)*1.909859);
+	float ray=cos((wedge+0.5)*0.523599+2.2*VIEW.x-1.7*VIEW.y);
+	float cut=smoothstep(0.33,0.41,radius)*(1.0-smoothstep(0.84,0.98,radius));
+	float facet=ray*ray*cut;
+	// Flat crown facets over the existing convex stone.
+	vec3 plane=normalize(cross(dFdx(VERTEX),dFdy(VERTEX)));
+	if(dot(plane,NORMAL)<0.0){plane=-plane;}
+	NORMAL=normalize(mix(NORMAL,plane,0.85*cut));
+	vec3 r=normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL));
+	float fire=pow(max(0.0,dot(r,normalize(vec3(-0.56,0.73,0.41)))),20.0);
+	float window=pow(max(0.0,dot(r,normalize(vec3(0.85,0.48,-0.24)))),24.0);
+	float inner=1.0-smoothstep(0.12,0.94,length(p-vec2(0.17,0.20)));
+	float girdle=exp(-pow(abs(radius-0.74)*20.0,2.0))*cut;
+	ALBEDO=vec3(0.21,0.008,0.022)*(0.38+inner+0.71*facet);
+	EMISSION=vec3(0.52,0.016,0.038)*(0.046+0.47*inner+0.54*facet+0.28*girdle+0.39*seal.x)
+		+vec3(1.23,0.89,0.61)*fire*(0.45+0.55*hearth.x)*(1.0-seal.y)
+		+vec3(0.47,0.55,0.69)*window;
+	EMISSION+=vec3(0.94,0.078,0.015)*seal.x*(0.60*inner+0.54*girdle+facet);
+	SPECULAR=0.42;
+	ROUGHNESS=0.17+0.095*cut;
+	METALLIC=0.045;
+}
+"""
 	var onyx := ShaderMaterial.new()
 	hands.nails = nail
 	hands.stone = onyx
@@ -1147,11 +1181,11 @@ void fragment(){
 	float sky=pow(max(0.0,dot(r,normalize(vec3(0.87,0.45,0.19)))),17.0);
 	float strip=pow(max(0.0,1.0-abs(r.y-0.57)),7.0);
 	vec3 alloy=mix(vec3(0.23,0.206,0.173),vec3(0.64,0.55,0.38),trim)*(0.93+0.07*patina);
-	ALBEDO=alloy*(1.0-0.84*recess);
+	ALBEDO=alloy*(1.0-0.84*recess)*COLOR.r;
 	ROUGHNESS=0.37+recess*0.25-trim*0.11;
 	METALLIC=0.79-0.44*recess;
-	EMISSION=(alloy*(0.29+0.61*strip)+vec3(1.0,0.71,0.37)*hit*(0.59+0.4*hearth.x)
-		+vec3(0.58,0.63,0.71)*sky)*(1.0-0.95*recess);
+	EMISSION=(alloy*(0.29*COLOR.a+0.61*strip*COLOR.r)+vec3(1.0,0.71,0.37)*hit*COLOR.g*(0.59+0.4*hearth.x)
+		+vec3(0.58,0.63,0.71)*sky*COLOR.b)*(1.0-0.95*recess);
 }
 """
 	# The tiny interlocked links have a broader response than the signets.
@@ -1195,7 +1229,7 @@ void fragment(){
 				elif finish.resource_name.begins_with("Horn"):
 					mesh.set_surface_override_material(j,nail)
 				elif finish.resource_name.begins_with("Garnet"):
-					mesh.set_surface_override_material(j,onyx)
+					mesh.set_surface_override_material(j,clasp_ruby if mesh.name == &"Mantlet" else onyx)
 		if String(mesh.name).begins_with("Hand"):
 			var palm := skin.duplicate() as ShaderMaterial
 			var index := 0 if mesh.name==&"HandL" else 1
@@ -2349,6 +2383,7 @@ void fragment(){
 
 # Transient acting controls. All times follow the live table's unpaused clock.
 var voice := Vector2.ZERO
+var clasp_ruby: ShaderMaterial
 var signet_light: ShaderMaterial
 var hearth := Vector3.ZERO
 var mood := 0.0
@@ -2557,6 +2592,9 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	if signet_light!=null:
 		signet_light.set_shader_parameter("hearth",hearth)
 		hands.stone.set_shader_parameter("hearth",hearth)
+		clasp_ruby.set_shader_parameter("hearth",hearth)
+		var pulse: Variant = hands.stone.get_shader_parameter("seal")
+		clasp_ruby.set_shader_parameter("seal",pulse if pulse != null else Vector2.ZERO)
 	for layer in face_layers:
 		layer.set_shader_parameter("hearth",hearth)
 		layer.set_shader_parameter("phoneme",voice)

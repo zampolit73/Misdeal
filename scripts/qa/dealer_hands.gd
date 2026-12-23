@@ -280,11 +280,19 @@ func _weights(data: Array, slots: PackedInt32Array, base: int, nail: bool) -> vo
 const SEATS := [Vector3(-1.962,0.479,1.854),Vector3(1.619,0.470,1.874)]
 const RING_FINGERS := [3,0]
 
-func _piece(tool: SurfaceTool, bind_id: int, point: Vector3, uv: Vector2, normal: Vector3) -> void:
+func _piece(tool: SurfaceTool, bind_id: int, point: Vector3, uv: Vector2, normal: Vector3, metal: bool = true) -> void:
 	tool.set_bones(PackedInt32Array([bind_id,0,0,0]))
 	tool.set_weights(PackedFloat32Array([1.0,0.0,0.0,0.0]))
 	tool.set_uv(uv)
 	tool.set_normal(normal)
+	# Local exposure of the band to ambient light, candles, window and table.
+	# The underside is sheltered by the finger. The crown clears the knuckle.
+	if metal:
+		var open := 0.68+0.32*normal.y
+		var fire := 0.62+0.38*normal.dot(Vector3(0.77,0.61,-0.19))
+		var sky := 0.59+0.41*normal.dot(Vector3(-0.76,0.52,-0.38))
+		var bounce := 0.71-0.29*normal.y
+		tool.set_color(Color(open,fire,sky,bounce))
 	tool.add_vertex(point)
 
 func _jewel(hand: int, face: bool, bind_id: int) -> Array:
@@ -331,7 +339,7 @@ func _jewel(hand: int, face: bool, bind_id: int) -> Array:
 				var normal := (pts[2]-pts[0]).cross(pts[1]-pts[0]).normalized()
 				var order := [0,1,2] if face and j==1 else [0,1,2,1,3,2]
 				for k: int in order:
-					_piece(tool,bind_id,pts[k],coords[k],normal)
+					_piece(tool,bind_id,pts[k],coords[k],normal,not face)
 	return tool.commit_to_arrays()
 
 # Independent MCP extension and PIP flexion. Let the distal joint trail
