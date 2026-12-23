@@ -46,7 +46,9 @@ func _ready() -> void:
 	bg.bg_color = Color("211310f8")
 	bg.border_color = Color("ba834c")
 	bg.set_border_width_all(2)
-	bg.set_corner_radius_all(4)
+	bg.set_corner_radius_all(6)
+	bg.shadow_size = 4
+	bg.shadow_color = Color("060402ba")
 	for key in ["normal","hover","pressed","focus"]:
 		back.add_theme_stylebox_override(key,bg)
 	back.position = Vector2(1048,632)
@@ -79,7 +81,25 @@ func _draw() -> void:
 		draw_rect(Rect2(0,i*4,size.x,4),veil)
 		draw_rect(Rect2(0,size.y-4-i*4,size.x,4),veil)
 
+	# Project the numbers from the real cards, including the current lean.
+	# Keep the inscriptions clear while the last card is in the air.
+	if circle.zoom < 0.68:
+		return
+	var cam: Camera3D = circle.camera
+	var font := FONT.face(true)
+	for i in 13:
+		if i == circle.count-1 and circle.age < circle.FLIGHT:
+			continue
+		var card: Sprite3D = circle.cards[i]
+		var p := cam.unproject_position(card.to_global(Vector3(0,0.70,0)))
+		var px := 24 if i==12 else 19
+		p += Vector2(-35,-7 if i!=12 else -5)
+		var ink := Color("ffdf98") if i==circle.selected else Color("ebbf83")
+		draw_string_outline(font,p,PRINT.ROMAN[i],HORIZONTAL_ALIGNMENT_CENTER,70,px,5,Color("120907"))
+		draw_string(font,p,PRINT.ROMAN[i],HORIZONTAL_ALIGNMENT_CENTER,70,px,ink)
+
 func _select(i: int) -> void:
+	queue_redraw()
 	circle.selected = i
 	title.text = PRINT.ROMAN[i]+"    "+circle.captions[i]
 	detail.text = circle.details[i]
@@ -116,6 +136,8 @@ func _input(event: InputEvent) -> void:
 
 func _process(_delta: float) -> void:
 	var amount: float = circle.zoom
+	if amount<1.0 or circle.age<1.8:
+		queue_redraw()
 	modulate.a = smoothstep(0.49,0.98,amount)
 	for layer in layers:
 		if is_instance_valid(layer):

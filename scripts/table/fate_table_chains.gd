@@ -29,7 +29,7 @@ func _ready() -> void:
 		link.outer_radius = 0.042
 		link.rings = 16
 		link.ring_segments = 8
-		strands.append(_batch(link, LINKS, Color("cd955a"),0.31))
+		strands.append(_batch(link, LINKS, Color("b99170"),0.24))
 	var spark := BoxMesh.new()
 	spark.size = Vector3(0.018,0.018,0.06)
 	embers = _batch(spark, 27, Color("ff9429"),2.7)
@@ -41,18 +41,18 @@ func pose(done: int, breaking: bool, time: float) -> void:
 		strands[i].visible = i >= done or (snapping and time < 0.64)
 		if not strands[i].visible:
 			continue
-		var angle: float = [0.0,0.86,-0.86][i]
+		var angle: float = [0.0,0.97,-0.97][i]
 		var turn := Basis(Vector3.UP,angle)
 		for j in LINKS:
 			var offset := j - 7
 			var s := signf(offset + 0.25)
 			var u := clampf((time - absf(offset)*0.017)/0.52,0,1) if snapping else 0.0
-			var at := Vector3(offset*(0.073 if i == 0 else 0.093),0.105-i*0.025,0)
+			var at := Vector3(offset*(0.073 if i == 0 else 0.106),0.105-i*0.025,0)
 			at.x += s*u*(0.86+0.23*cos(j))
 			at.y += (0.32+0.15*sin(j*1.7))*4.0*u*(1.0-u)
 			at.z += sin(j*5.1)*u*0.46
 			var basis := Basis(Vector3.RIGHT, (0.22 if j%2 else 1.04)+s*u*9)
-			basis = Basis(Vector3.UP,s*u*5.0)*basis.scaled(Vector3(1.76,1,1))
+			basis = Basis(Vector3.UP,s*u*5.0)*basis.scaled(Vector3(1.88,1,1))
 			basis = basis.scaled(Vector3.ONE*maxf(0.001,1.0-smoothstep(0.42,1.0,u)))
 			strands[i].multimesh.set_instance_transform(j,Transform3D(turn*basis,turn*at))
 	embers.visible = breaking and time >= 0.0 and time < 0.54

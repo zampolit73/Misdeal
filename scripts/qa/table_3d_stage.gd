@@ -609,6 +609,9 @@ func _build_table() -> void:
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 uniform sampler2D artwork : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D velvet : source_color, filter_linear_mipmap, repeat_disable;
+// Enabled only while the table has a physical spread. Center, beat, impact.
+uniform vec4 ritual;
 uniform vec4 tray;
 uniform float corner;
 uniform vec2 turn;
@@ -758,6 +761,30 @@ void fragment(){
 	NORMAL=normalize(NORMAL+vec3(-dFdx(height),dFdy(height),0.0)*0.49);
 	ALBEDO=mix(hide*0.58,inlay*0.61,foil)*occlusion;
 	EMISSION=(mix(hide*0.78,inlay*0.73,foil)+vec3(1.0,0.55,0.23)*shine*breath+reflected)*occlusion;
+	if(ritual.x>0.0){
+		// Keep the compass below XIII while the same cards open out on the felt.
+		// The rolled edge, palm contacts, pile and book occlusion stay in place.
+		vec2 q=p-vec2(0.0,ritual.y*(1.0-smoothstep(1.1,3.65,length(p))));
+		float r=length(q);
+		float beat=ritual.z;
+		float shock=ritual.w;
+		vec2 st=q*mix(0.159,0.127,smoothstep(1.32,3.58,r));
+		vec3 dye=texture(velvet,vec2(0.50,0.476)+st).rgb;
+		float ink=smoothstep(0.043,0.42,dye.r-dye.g);
+		float halo=1.0-smoothstep(0.36,1.56,r);
+		float theta=atan(q.y,q.x+0.0001);
+		float wave=groove(r-0.97-0.39*beat,0.017,aa);
+		float cut_angle=abs(sin(theta*18.0+2.9*grain(q*9.0)+0.49*grain(q*51.0)));
+		float split_light=1.0-smoothstep(0.024,0.145+aa*3.0,cut_angle);
+		float fracture=split_light*smoothstep(0.34,0.62,r)*(1.0-smoothstep(0.66,1.02+0.27*stain+beat*0.22,r));
+		float flare=halo*(0.024+0.89*beat+shock*0.52)+fracture*(0.051+beat*1.92);
+		flare+=ink*(0.052+beat+wave*(0.14+beat))*(1.0-smoothstep(1.44,1.83,r));
+		vec3 fire=vec3(0.94,0.042,0.004)*flare+vec3(0.57,0.21,0.036)*shock*fracture;
+		vec3 nap_color=dye*(0.91+0.24*wear+0.13*pores)+vec3(0.012,0.009,0.008);
+		float cloth=1.0-smoothstep(3.83,3.99,radius);
+		ALBEDO=mix(ALBEDO,nap_color*occlusion*0.41,cloth);
+		EMISSION=mix(EMISSION,(nap_color*(0.82-halo*0.27)+fire+reflected*0.38)*occlusion,cloth);
+	}
 	if(canopy_light.a>0.0){
 		// Project scallops across the leather in world space so camera
 		// lean cannot drag the penumbra along with the eye.

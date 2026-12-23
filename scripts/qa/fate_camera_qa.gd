@@ -6,19 +6,24 @@ const IDS := ["whispering_well", "moon_seal", "bone_patrol", "ash_rest",
 	"iron_wall", "last_bell", "bone_tax", "echo_crypt"]
 const REJECTED := ["false_weights", "grave_bell", "jack", "debtor_bones", "candle_seller",
 	"bone_shepherd", "bone_swarm", "gallows_volley", "last_camp", "wizard_tithe", "faceless_card", "curse_forge"]
+var peaks := {}
 var out := OS.get_environment("MISDEAL_FATE_TEST")
 
 func _ready() -> void:
 	if not out.is_empty() and OS.get_user_data_dir().begins_with("/tmp/misdeal-fate-"):
 		_test.call_deferred()
-		get_tree().create_timer(42.0).timeout.connect(func(): get_tree().quit(2))
+		get_tree().create_timer(60.0).timeout.connect(func(): get_tree().quit(2))
 
 func _frames(n: int, movie := "") -> void:
 	for i in n:
 		await RenderingServer.frame_post_draw
+		if movie.begins_with("zoom") or movie=="pulse":
+			var ring := get_tree().current_scene.get_node("DealerHall/FateCircle")
+			var value: float = ring.ritual.strength
+			peaks[movie] = maxf(value,peaks.get(movie,0.0))
 		if not movie.is_empty():
 			var image := get_viewport().get_texture().get_image()
-			assert(image.save_jpg(out.path_join("%s_%03d.jpg" % [movie, i]), 0.95) == OK)
+			assert(image.save_jpg(out.path_join("%s_%03d.jpg" % [movie, i]), 0.91) == OK)
 
 func _snap(label: String) -> void:
 	await RenderingServer.frame_post_draw
@@ -58,7 +63,7 @@ func _take(n: int, automatic: bool) -> void:
 	assert(get_tree().change_scene_to_file("res://scenes/table/table.tscn") == OK)
 	await get_tree().scene_changed
 	var table := get_tree().current_scene
-	var tag := str(n)
+	var tag := "4break" if n == 4 and automatic else str(n)
 	if not table.has_node("DealerHall/FateCircle"):
 		await get_tree().process_frame
 	assert(table.has_node("DealerHall/FateCircle"))
@@ -76,11 +81,18 @@ func _take(n: int, automatic: bool) -> void:
 	assert(is_instance_valid(table.fate_spread_overlay))
 	assert(ring.camera == camera and ring.zoom == 1.0 and ring.cards.size() == 13)
 	assert(ring.count == n and ring.age > 1.5)
+	assert(ring.ritual.clasp.visible == (n < 12))
+	assert(ring.ritual.finish.get_shader_parameter("ritual").x == 1.0)
+	assert(ring.ritual.flames.size()==3)
+	if n == 12:
+		assert(ring.ritual.strength<0.05)
 	for i in 3:
 		assert(ring.chains.strands[i].visible == (i >= floori(n/4.0)))
 	for card in ring.cards:
 		assert(card.visible and get_viewport().get_visible_rect().has_point(camera.unproject_position(card.position)))
 	await _snap("open"+tag)
+	if n == 11:
+		await _frames(54,"pulse")
 	if not automatic:
 		await _key(KEY_LEFT)
 		assert(ring.selected == n-2)
@@ -96,7 +108,8 @@ func _take(n: int, automatic: bool) -> void:
 	assert(ring.zoom == 0.0 and ring.camera == camera)
 	if not automatic:
 		assert(owner.has_focus())
-		await _repeat(table, owner)
+		if n == 4:
+			await _repeat(table, owner)
 
 
 func _repeat(table: Node, owner: Control) -> void:
@@ -185,8 +198,12 @@ func _road() -> void:
 func _test() -> void:
 	await _frames(24)
 	await _take(4, false)
+	await _take(4, true)
+	await _take(11, false)
 	await _take(8, true)
 	await _take(12, true)
+	assert(peaks.zoom4 < peaks.zoom8 and peaks.zoom8 < peaks.pulse and peaks.pulse>0.86)
+	print("FATE_AWAKEN_PASS ",peaks)
 	await _road()
 	print("FATE_CAMERA_PASS")
 	get_tree().quit()

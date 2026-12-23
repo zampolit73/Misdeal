@@ -4209,6 +4209,23 @@
         "assets/pixel/table/act2_roadside/gate.webp": "7fc323767391b7afcd7afeeba8652e7061f75740661f344f81e6637755b6d7df",
         "assets/pixel/table/act2_roadside/oak.webp": "a107fdc6c705b34f982115c32891b2526598a8d413515a22c3672124c884b2de"
       }
+    },
+    {
+      "id": "fate-velvet-seal",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ChatGPT ImageGen",
+      "revision": "2026-12-23 / XIII, WebP q94",
+      "obtained_on": "2026-12-23",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Project-specific generations in ChatGPT using only the owner-selected Misdeal mockup based on the project's two Godot captures. No third-party references, packages or supplementary fonts. Project-origin evidence and source hashes in registry. Commercial release and exclusivity are separate reviews.",
+      "evidence": "docs/VISUAL_ASSET_REGISTRY.md",
+      "files": {
+        "assets/pixel/table/fate_seal/relics.webp": "a4a5c9f8d702eb64f5825df1d273d452d79de99634804dde265f6727763734ba",
+        "assets/pixel/table/fate_seal/velvet.webp": "6a53b4e96d5eb05340048e30b8ffb139a1b8a88be04405f07df0e72491dd55a4"
+      }
     }
   ],
   "release": {
