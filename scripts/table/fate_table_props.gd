@@ -243,6 +243,7 @@ shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 uniform sampler2D plates : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform float flicker = 1.0;
+uniform vec3 firelight = vec3(1.0);
 varying vec3 p;
 varying vec3 axis;
 varying vec2 part;
@@ -296,6 +297,14 @@ void fragment(){
 			lit=vec3(0.42,0.23,0.09)*max(face,0.0);
 		}
 		color=mix(brass,vec3(0.119,0.15,0.113),verdigris*0.59)*relief*mottled;
+		// A separate pin of reflected fire from each wick on the bronze.
+		if(near_light>0.04){
+			vec3 rays[3]={flame,vec3(3.77,0.64,-0.46)-p,vec3(3.54,0.45,-0.227)-p};
+			for(int i=0;i<3;i++){
+				float glint=pow(max(0.0,dot(n,normalize(view_dir+normalize(rays[i])))),29.0);
+				lit+=vec3(1.0,0.52,0.13)*firelight[i]*glint*mottled/(1.0+dot(rays[i],rays[i])*2.4);
+			}
+		}
 		lit+=vec3(0.55,0.322,0.124)*(0.72*rim+edge*0.46)*(0.5+0.5*grain);
 		metal=0.74;
 		rough=0.29+0.21*(1.0-stain);
@@ -304,7 +313,10 @@ void fragment(){
 		float stria=patina(vec2(UV.x*9.0,p.y*4.7));
 		float gleam=pow(max(0.0,dot(n,normalize(vec3(-0.34,0.25,1.0)))),14.0);
 		color=mix(vec3(0.196,0.022,0.031),vec3(0.62,0.062,0.039),0.72*stria+0.16*grain)*relief;
-		lit=(vec3(0.74,0.186,0.039)*hot*hot*(0.36+0.34*stain)+vec3(0.23,0.066,0.027)*hot)*flicker;
+		float wick=p.x>3.62?firelight.y:(p.z>-0.37?firelight.z:firelight.x);
+		float bleed=exp(-max(UV.y,0.0)*7.3)*(0.45+0.55*relief);
+		lit=vec3(0.83,0.235,0.044)*hot*hot*(0.42+0.41*stain)*wick;
+		lit+=vec3(0.49,0.093,0.015)*bleed*wick;
 		lit+=vec3(0.26,0.123,0.077)*(gleam+0.42*edge+0.45*rim)*mottled;
 		rough=0.42;
 	}else if(k==4){
@@ -357,9 +369,11 @@ const FIRE := """
 shader_type spatial;
 render_mode blend_add, unshaded, depth_draw_never, cull_disabled;
 varying float drift;
+varying float heat;
 void vertex(){
 	vec3 anchor=MODEL_MATRIX[3].xyz;
 	drift=MODEL_MATRIX[0].y;
+	heat=length(MODEL_MATRIX[1].xyz);
 	vec3 world=anchor+INV_VIEW_MATRIX[0].xyz*VERTEX.x+
 		INV_VIEW_MATRIX[1].xyz*VERTEX.y*length(MODEL_MATRIX[1].xyz);
 	POSITION=PROJECTION_MATRIX*VIEW_MATRIX*vec4(world,1.0);
@@ -367,14 +381,16 @@ void vertex(){
 void fragment(){
 	vec2 p=vec2(UV.x-0.5,0.5-UV.y)*2.0;
 	float t=clamp((p.y+0.026)/0.72,0.0,1.0);
-	float lean=drift*t*(1.3*t-0.4);
+	float lean=drift*t*(1.45*t-0.45)+0.027*sin(t*6.3+drift*8.0)*t;
 	float x=abs(p.x-lean);
 	float feather=clamp(fwidth(p.x),0.006,0.126);
 	float bulb=0.153*pow(1.0-t,0.8)*smoothstep(-0.054,0.161,p.y);
 	float body=(1.0-smoothstep(bulb*0.74,bulb+0.013+feather,x))*smoothstep(-0.05,0.066,p.y)*(1.0-smoothstep(0.49,0.73,p.y));
 	float core=1.0-smoothstep(0.049,0.091+feather,length(vec2(x,(p.y-0.176)*0.46)));
 	float glow=exp(-4.9*length(vec2(x,p.y-0.19)))*(1.0-smoothstep(0.71,0.98,length(p)));
-	ALBEDO=vec3(1.0,0.31,0.037)*body+vec3(0.51,0.86,0.56)*core+vec3(0.92,0.34,0.068)*glow;
+	float root=(1.0-smoothstep(0.024,0.089,length(vec2(x,p.y*0.78))));
+	ALBEDO=vec3(1.0,0.43,0.069)*body+vec3(0.73,0.87,0.62)*core;
+	ALBEDO+=vec3(0.98,0.43,0.092)*glow*heat+vec3(0.19,0.22,0.46)*root;
 	ALPHA=1.0;
 }
 """

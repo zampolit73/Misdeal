@@ -552,6 +552,7 @@ func _build_table() -> void:
 		leather_finish.shader.code = """
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
+""" + Joinery.WOOD + """
 uniform sampler2D artwork : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D velvet : source_color, filter_linear_mipmap, repeat_disable;
 // Enabled only while the table has a physical spread. Center, beat, impact.
@@ -752,7 +753,7 @@ void fragment(){
 		vec2 wick_d=p-vec2(3.59,-0.41);
 		float metal_gap=length(wick_d)-0.35;
 		occlusion*=0.31+0.69*smoothstep(-0.014,0.112,metal_gap);
-		nap_color+=vec3(0.165,0.058,0.012)*wick_light*exp(-1.68*dot(wick_d,wick_d))*(0.55+0.45*wear);
+		nap_color+=vec3(0.112,0.046,0.018)*wick_light*exp(-1.68*dot(wick_d,wick_d))*(0.55+0.45*wear);
 		if(desk_book){
 			float left=page_gap(p-vec2(-3.183,1.347),vec2(0.97134,0.23770),vec2(0.42,0.562));
 			float right=page_gap(p-vec2(3.142,1.201),vec2(0.9820,-0.18886),vec2(0.429,0.474));
@@ -763,6 +764,54 @@ void fragment(){
 		ALBEDO=mix(ALBEDO,nap_color*occlusion*0.41,cloth);
 		EMISSION=mix(EMISSION,(nap_color*(0.82-halo*0.27)+fire+reflected*0.38)*occlusion,cloth);
 	}
+	// The velvet ends at a bound welt. A broad walnut ring remains under
+	// the brass rule and the original minute marks on both table layouts.
+	float radial=length(p);
+	float visible_wood=smoothstep(3.49,3.55,radial);
+	vec4 wood=vec4(0.0);
+	float engraving=0.0;
+	float inlaid=0.0;
+	float cut_normal=0.0;
+	if(radial>3.45){
+		float azimuth=atan(p.y,p.x+0.00001);
+		wood=oak(position_ws,azimuth,pixel_length);
+		// Gothic tracery. A chisel shadow and an opposing bright slope
+		// straddle each cut, with worn gold left only on the centre fleuron.
+		float x=abs(fract(azimuth*5.09295818)-0.5)*2.0;
+		float v=radial-3.688;
+		float bow=sin(PI*x);
+		float stem=0.087*bow*(0.62+0.38*x);
+		float scroll=abs(abs(v)-stem);
+		float spur=abs(abs(v)-0.052*max(0.0,sin(PI*(x-0.30)/0.7)));
+		spur+=0.24*max(0.0,0.30-x);
+		float thorn=abs(0.165*x+abs(v)-0.056);
+		float trace=min(min(scroll,spur),thorn);
+		float lines=min(abs(radial-3.564),abs(radial-3.806));
+		float d=min(lines,trace);
+		float tool=1.0-smoothstep(0.003,0.009+aa*0.59,d);
+		float shoulder=1.0-smoothstep(0.003,0.014+aa*0.55,abs(d-0.014));
+		float shade=1.0-smoothstep(0.075,0.125,abs(v));
+		float burnish=0.38+0.48*wear+0.14*pores;
+		engraving=clamp(0.83*tool+0.19*shade,0.0,1.0);
+		cut_normal=0.18*shoulder-0.46*tool+0.24*wood.a;
+		wood.rgb*=1.0-0.72*engraving;
+		wood.rgb+=vec3(0.152,0.069,0.021)*shoulder*burnish;
+		float stud=1.0-smoothstep(0.012,0.022+aa,x*0.306+abs(v));
+		float gilt=groove(thorn,0.006,aa)+0.81*groove(lines,0.004,aa);
+		inlaid=clamp(stud+gilt*burnish+0.94*scale+foil*smoothstep(4.18,4.24,radius),0.0,1.0);
+		float seam=groove(radial-3.524,0.014,aa)+groove(radial-3.854,0.013,aa);
+		wood.rgb*=1.0-0.65*seam;
+		vec3 panel=mix(wood.rgb,inlay*1.12,inlaid);
+		vec3 varnish=panel*(0.81+0.19*stain+0.30*gleam);
+		varnish+=reflected*(0.53+0.19*wear)+vec3(0.15,0.084,0.044)*gleam*burnish;
+		ALBEDO=mix(ALBEDO,panel*0.63*occlusion,visible_wood);
+		EMISSION=mix(EMISSION,varnish*occlusion,visible_wood);
+	}
+	vec2 slope=clamp(vec2(-dFdx(cut_normal),dFdy(cut_normal)),vec2(-0.28),vec2(0.28));
+	NORMAL=normalize(NORMAL+vec3(slope,0.0)*visible_wood*0.65);
+	float polish=mix(0.15,0.41+0.37*inlaid+0.26*wood.a,visible_wood);
+	vec3 light_pool=amber_pool(position_ws,vec3(0,1,0),eye,polish);
+	EMISSION+=light_pool*(0.63+0.55*polish)*(0.58+0.41*wear+0.31*pores)*(1.0-0.68*engraving)*occlusion;
 	if(canopy_light.a>0.0){
 		// Project scallops across the leather in world space so camera
 		// lean cannot drag the penumbra along with the eye.
@@ -773,7 +822,8 @@ void fragment(){
 		EMISSION*=canopy;
 	}
 	ROUGHNESS=mix(0.83-0.13*wear-0.08*cloud-0.12*pressure-0.16*press,0.42,foil);
-	METALLIC=foil*0.40;
+	ROUGHNESS=mix(ROUGHNESS,0.58-0.19*wood.a+0.18*engraving-0.20*inlaid,visible_wood);
+	METALLIC=mix(foil*0.40,0.53*inlaid,visible_wood);
 	SPECULAR=0.039+0.035*wear;
 }
 """

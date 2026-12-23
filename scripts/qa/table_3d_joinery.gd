@@ -324,7 +324,59 @@ void fragment(){
 
 # The radial profile is in world metres. UV2 records the finish and the
 # value of each cut. The inset disk and the drape tuck under its returns.
+# All flutes and leaves share the moulding surface. Cache only geometry,
+# since the hall and the road have independent light and time.
+static var _turned: Mesh
+
 func rim(parent: Node3D) -> void:
+	var lip := MeshInstance3D.new()
+	lip.name = "TurnedRim"
+	if _turned == null:
+		_turned = _turn()
+	lip.mesh = _turned
+	_rim_finish = edge_material(false)
+	lip.material_override = _rim_finish
+	parent.add_child(lip)
+
+# Lenticular cut with a spine. A pair of dark slopes either side of the
+# raised ridge lets the nearest light pick out one arris at a time.
+func _leaf(theta: float, span: float, seat: float, bow: float, breadth: float, top: bool) -> void:
+	var prev := PackedVector3Array()
+	var radius := 4.18 if top else 4.317
+	for i in 8:
+		var u := i/7.0
+		var swell := sin(PI*u)
+		var phase := theta+span*u/radius
+		var r := Vector3(cos(phase),0,sin(phase))
+		var width := breadth*(0.08+0.92*swell)*(1.22-0.39*u)
+		var row := PackedVector3Array()
+		for k in 5:
+			var offset := seat+bow*swell+width*(k-2)*0.5
+			var cut: float = [-0.002,0.008,0.018,0.010,-0.002][k]
+			cut *= (0.19+0.81*swell)*(0.68 if top else 1.0)
+			if top:
+				row.append(r*(radius+offset)+Vector3.UP*(1.1085+0.132*offset+cut))
+			else:
+				row.append(r*(radius+cut)+Vector3.UP*(0.87-offset))
+			if i>0 and k>0:
+				var tint: float = [0.0,0.37,1.46,0.97,0.49][k]
+				_tool.set_uv2(Vector2(3,tint*(0.71+0.29*swell)))
+				_face(prev[k-1],prev[k],row[k],row[k-1])
+		prev = row
+
+func _leaves() -> void:
+	# Side panels terminate short of the peened metal rosettes. The
+	# smaller pair on the horizontal lip flanks the brass witness line.
+	for i in 32:
+		var angle := (i+0.5)*TAU/32.0
+		for sign_y: float in [-1.0,1.0]:
+			_leaf(angle-0.312/4.317,0.624,0.0,0.040*sign_y,0.018,false)
+			for x: float in [-0.129,0.014]:
+				_leaf(angle+x/4.317,0.115,0.0,0.015*sign_y,0.012,false)
+			for x: float in [-0.388,0.02]:
+				_leaf(angle+x/4.18,0.368,0.0,0.020*sign_y,0.015,true)
+
+func _turn() -> Mesh:
 	_tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var profile := PackedVector4Array([
 		Vector4(4.069,1.054,0,0.42),Vector4(4.075,1.086,0,0.48),
@@ -365,11 +417,12 @@ func rim(parent: Node3D) -> void:
 			_face(frame*(a*ra),frame*(a*0.035+Vector3.UP*0.017),
 				frame*(b*0.035+Vector3.UP*0.017),frame*(b*rb))
 		_pin(frame,Vector3.UP*0.013,0.037)
+	_leaves()
 	_binding()
 	_tool.index()
-	var lip := _attach(parent,"TurnedRim",Vector3.ZERO,0.0)
-	_rim_finish = edge_material(false)
-	lip.material_override = _rim_finish
+	var cast := _tool.commit()
+	_tool.clear()
+	return cast
 
 # Waxed thread sinks below the leather at both ends of each span.
 # Its entire cross section lives inside the outer two tooling lines.
@@ -394,11 +447,85 @@ func _binding() -> void:
 					_face(prev[k-1],row[k-1],point,prev[k])
 			prev=row
 
+const WOOD := """
+// Shared world-space figure for the table, turned rim and hand-cut leaves.
+// Store relative brightness in alpha so roughness follows open pores.
+uniform vec3 firelight = vec3(0.0);
+float oak_noise(vec2 v){
+	vec2 j=floor(v);
+	vec2 t=fract(v);
+	t=t*t*(3.0-2.0*t);
+	vec4 n=vec4(j.x+j.y*91.0)+vec4(0.0,1.0,91.0,92.0);
+	n=fract(n*0.1031);
+	n*=n+33.33;
+	n=fract(n*(n+n));
+	return mix(mix(n.x,n.y,t.x),mix(n.z,n.w,t.x),t.y);
+}
+vec4 oak(vec3 pt,float angle,float footprint){
+	float radius=length(pt.xz);
+	float sector=angle*5.09295818;
+	float idx=mod(floor(sector),32.0);
+	float seed=fract(0.5747*idx+0.01*idx*idx+0.21);
+	float u=fract(sector);
+	float x=(u-0.5)*0.808;
+	// Run the figure over the corner rather than stretching it vertically.
+	float y=radius-3.82+max(0.0,1.06-pt.y)*0.88;
+	float fine=1.0-smoothstep(0.003,0.014,footprint);
+	float mid=1.0-smoothstep(0.009,0.028,footprint);
+	vec2 knot=vec2((x+0.23-0.51*seed)*0.52,y-0.105+0.29*seed);
+	float hole=length(knot);
+	float knot_gain=smoothstep(0.27,0.59,seed);
+	float knot_curve=exp(-hole*hole*66.0)*knot_gain;
+	float bend=oak_noise(vec2(2.4*x+idx,3.5*y));
+	float w=y+0.043*bend+0.046*x*(seed-0.4)+0.019*sin(x*6.8+idx)
+		+0.085*knot_curve*clamp(knot.y*20.0,-1.0,1.0);
+	float flow=oak_noise(vec2(5.25*x+idx*12.0,w*31.0));
+	float section=w*25.0+0.29*flow+0.31*bend+seed;
+	float ring=0.5+0.5*cos(6.283185*section);
+	float late=pow(ring,5.0)*mid;
+	float strand=oak_noise(vec2(11.0*x+idx*7.53,w*161.0+flow));
+	float pores=oak_noise(vec2(43.0*x+idx,w*242.0+2.6*flow));
+	float hair=fine*(0.43*(strand-0.5)-0.34*smoothstep(0.64,0.92,pores));
+	float grade=0.23+0.22*seed+0.51*flow+0.28*(bend-0.5)+hair-0.34*late;
+	grade-=knot_gain*(1.0-smoothstep(0.009,0.042,hole));
+	vec3 body=mix(vec3(0.074,0.019,0.012),vec3(0.475,0.192,0.066),clamp(grade,0.0,1.0));
+	float split=abs(y-0.53*seed+0.05+0.021*bend+0.005*flow);
+	float check=(1.0-smoothstep(0.0008,0.0033+0.44*footprint,split))*mid;
+	float seam=min(u,1.0-u);
+	body*=1.0-0.67*check*smoothstep(0.04,0.31,abs(x));
+	body*=0.41+0.59*smoothstep(0.0,0.011+footprint,seam);
+	body+=vec3(0.092,0.051,0.021)*mid*(1.0-smoothstep(0.0,0.006,abs(u-0.013)));
+	return vec4(body,grade);
+}
+// The three terms correspond to the tall, rear and front wicks. Only
+// evaluate the moving reflection in the candle quadrant.
+vec3 amber_pool(vec3 pos,vec3 normal,vec3 eye,float polish){
+	vec3 result=vec3(0.0);
+	vec3 v=pos-vec3(3.59,1.086,-0.41);
+	float d2=dot(v,v);
+	if(d2<3.24 && firelight.x>0.0){
+		vec3 bounce=reflect(-eye,normal);
+		vec3 light_pos[3]={vec3(-0.119,0.89,-0.104),vec3(0.179,0.64,-0.047),vec3(-0.05,0.45,0.183)};
+		for(int i=0;i<3;i++){
+			vec3 ray=light_pos[i]-v;
+			vec3 dir=normalize(ray);
+			float diffuse=max(0.0,dot(normal,dir));
+			float glint=pow(max(0.0,dot(bounce,dir)),14.0+23.0*polish);
+			float falloff=firelight[i]/(1.0+dot(ray,ray)*3.91);
+			result+=falloff*(vec3(0.45,0.181,0.048)*diffuse+vec3(0.91,0.54,0.163)*glint*polish);
+		}
+		result*=1.0-smoothstep(1.15,3.24,d2);
+	}
+	return result;
+}
+"""
+
 func edge_material(metal: bool) -> ShaderMaterial:
 	var mat := ShaderMaterial.new()
 	mat.shader = Shader.new()
 	mat.shader.code = """
 shader_type spatial;
+""" + WOOD + """
 uniform bool brass;
 uniform vec2 lanterns = vec2(0.0,1.0);
 varying vec2 cut;
@@ -442,14 +569,14 @@ void fragment(){
 	vec3 opening=normalize(vec3(sign(p.x)*6.18,2.62,-5.95)-p);
 	float bay=pow(max(0.0,dot(reflected,opening)),12.0);
 	vec3 tint=mix(vec3(0.14,0.225,0.346),vec3(0.47,0.11,0.032)*lanterns.y,lanterns.x);
-	if(cut.x>1.5){
+	if(cut.x>1.5 && cut.x<2.5){
 		float twist=0.5+0.5*cos(216.0*a*2.0+1.6*axis.y);
 		vec3 flax=vec3(0.52,0.284,0.132)*weight*(0.71+0.22*twist+0.14*stain);
 		ALBEDO=flax*0.78;
 		EMISSION=flax*(0.38+0.27*high)+tint*bay*0.16;
 		METALLIC=0.0;
 		ROUGHNESS=0.77;
-	}else if(brass||cut.x>0.5){
+	}else if(brass||(cut.x>0.5 && cut.x<1.5)){
 		// Glancing warm light runs across the high spots of the rolled lip.
 		float rim=pow(1.0-clamp(abs(dot(NORMAL,VIEW)),0.0,1.0),2.0);
 		float bright=0.11+0.27*high+0.24*rim+0.35*pow(high,9.0)+0.93*band*(0.28+0.72*high);
@@ -470,48 +597,24 @@ void fragment(){
 		METALLIC=0.71;
 		ROUGHNESS=0.38+0.26*(1.0-polish)+0.11*oxide;
 	}else{
-		// Quarter-sawn segments, with figure curving around small knots.
-		float arc=a*5.09295818;
-		float board=floor(arc);
-		float seam=min(fract(arc),1.0-fract(arc));
-		float joint=smoothstep(0.002,0.019,seam);
-		float seed=hash_at(vec2(mod(board,32.0),4.13));
-		float run=(fract(arc)-0.48)*0.848;
-		float w=p.y-0.51*(radial-4.16)+0.073*seed;
-		vec2 knot=vec2((run-0.15+seed*0.31)*0.35,w-0.98);
-		float curl=exp(-dot(knot,knot)*97.0);
-		float fiber=w*86.0+0.98*stain+0.72*sin(run*5.5+seed*6.28)+2.66*curl;
-		float veins=mottling(vec2(run*3.14+seed*39.0,fiber));
-		float ray=0.5+0.5*cos(3.7*fiber+veins*3.15);
-		float pore=smoothstep(0.58,0.93,veins);
-		vec3 walnut=mix(vec3(0.139,0.043,0.025),vec3(0.46,0.208,0.09),
-			0.29*stain+0.46*veins+0.16*ray+0.09*seed);
-		walnut*=weight*(0.53+0.47*joint)*(1.0-0.26*pore)*(0.84+0.23*chips);
-		float split_line=abs(w-0.974+0.038*seed+0.016*curl+0.004*veins);
-		float check_width=max(0.003,fwidth(w));
-		float split_wood=(1.0-smoothstep(0.0,0.004+check_width,split_line))*min(1.0,0.008/check_width);
-		walnut*=1.0-0.66*split_wood*smoothstep(0.28,0.83,seed)*smoothstep(0.09,0.37,abs(run));
-		walnut*=1.0-0.33*curl*curl;
-		// Cut a repeating lancet into the fascia between the existing
-		// rosette washers. A thin ochre bevel faces the high window.
-		float u=fract(arc);
-		float cusp=abs(2.0*u-1.0);
-		float arch=abs(p.y-0.871)-0.047*(1.0-cusp*cusp)*(0.57+0.43*cos(4.0*PI*u));
-		float recess=1.0-smoothstep(-0.003,0.004+coverage,arch);
-		float facet=smoothstep(0.10,0.18,u)*(1.0-smoothstep(0.82,0.90,u))*smoothstep(4.29,4.314,radial);
-		float bevel=1.0-smoothstep(0.002,0.009+coverage,abs(arch-0.006));
-		walnut*=1.0-0.54*recess*facet;
-		walnut+=vec3(0.28,0.135,0.052)*bevel*facet*(0.39+stain)*detail;
-		float pores_long=mottling(vec2(17.0*run+seed,314.0*w+2.4*veins));
-		walnut*=1.0+detail*0.29*(pores_long-0.52);
-		walnut*=vec3(0.94,0.91,0.99);
-		ALBEDO=walnut*0.72;
-		EMISSION=walnut*(0.41+0.33*pool+0.35*high+0.26*band);
-		EMISSION+=tint*bay*(0.29+0.19*veins);
-		EMISSION+=vec3(0.38,0.218,0.116)*(0.39*sparkle+0.24*incidence)*(0.51+0.49*veins)*weight;
+		vec4 timber=oak(p,a,coverage);
+		float leaf=step(2.5,cut.x);
+		float field=(1.0-smoothstep(0.052,0.078,abs(p.y-0.87)))*smoothstep(4.29,4.31,radial);
+		float bed=1.0-smoothstep(0.042,0.061,abs(radial-4.18));
+		float dim=(1.0-leaf)*max(field,bed)*0.56;
+		float wear=clamp(0.63*timber.a+0.27*stain+0.14*chips,0.0,1.0);
+		vec3 walnut=timber.rgb*weight*(1.0-dim);
+		float facet=leaf*(0.34+0.66*max(0.0,dot(axis,normalize(vec3(-0.4,1.0,0.37)))));
+		walnut+=vec3(0.266,0.133,0.044)*facet*weight*(0.71+0.43*wear);
+		ALBEDO=walnut*0.66;
+		EMISSION=walnut*(0.58+0.33*pool+0.31*high+0.19*band);
+		EMISSION+=tint*bay*(0.28+0.26*wear);
+		EMISSION+=vec3(0.40,0.247,0.123)*(0.56*sparkle+0.15*incidence)*(0.34+0.69*wear)*weight;
 		METALLIC=0.02;
-		ROUGHNESS=0.41+0.17*stain+0.12*pore;
+		ROUGHNESS=0.57+0.11*stain-0.25*wear;
 	}
+	float glaze=clamp(1.06-ROUGHNESS+0.49*METALLIC,0.0,1.0);
+	EMISSION+=amber_pool(p,axis,view_dir,glaze)*(0.55+0.52*glaze)*polish*weight;
 }
 """
 	mat.set_shader_parameter("brass",metal)
