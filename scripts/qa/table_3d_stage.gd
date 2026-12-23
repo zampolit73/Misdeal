@@ -250,6 +250,8 @@ var _wake := Vector4.ZERO
 
 func table_wake(state: Vector4) -> void:
 	_wake = state
+	if body_study!=null and body_study.hands.stone!=null:
+		body_study.hands.stone.set_shader_parameter("seal",Vector2(state.y,state.w))
 	# Existing hand lights also carry the red pulse on the road.
 	for i in _cuff_rims.size():
 		var base := Color("cad8eb") if i==0 else Color("ffce89")
@@ -495,7 +497,8 @@ func _update_contact() -> void:
 			var throw_length := (0.086+0.67*lift)*(1.0+0.061*sin(9.7*night_clock))*(1.0-0.8*_wake.w)
 			material.set_shader_parameter("second_cast",secondary*throw_length)
 			material.set_shader_parameter("cast_offset",Vector3(offset.x,offset.y,lift))
-			var thumb := rig.to_global(wrist*Vector3(-0.29 if i == 1 else 0.29,-0.137,0.454))
+			var fingers = body_study.hands
+			var thumb := rig.to_global(rig.get_bone_global_pose(fingers.thumbs[i])*fingers.thumb_pads[i])
 			material.set_shader_parameter("thumb",Vector3(thumb.x,thumb.z,1.0-smoothstep(1.105,1.22,thumb.y)))
 			var first := Vector3.ZERO
 			for index: int in range(4):
@@ -505,13 +508,8 @@ func _update_contact() -> void:
 					first = knuckle
 				else:
 					material.set_shader_parameter("roots01" if index==1 else "roots23",Vector4(first.x,first.z,knuckle.x,knuckle.z))
-				var side := -1.0 if i == 0 else 1.0
-				var reach: float = [0.419,0.454,0.409,0.328][index]
-				# Mirror the rest spread and hand_form scale in dealer_anatomy.py.
-				var bend: float = [-0.014,-0.002,0.010,0.032][index]
-				var asymmetry: float = [0.003,0.002,0.003,0.006][index]
-				var lateral := side*((index-1.5)*0.0287+1.148*(bend+side*asymmetry))
-				var tip := rig.to_global(digit*Vector3(lateral,-0.141,reach*1.025))
+				var idx := 4*i+index
+				var tip := rig.to_global(rig.get_bone_global_pose(fingers.tips[idx])*fingers.pads[idx])
 				var darkness := 1.0-smoothstep(1.105,1.22,tip.y)
 				material.set_shader_parameter("tip"+str(index),Vector3(tip.x,tip.z,darkness))
 

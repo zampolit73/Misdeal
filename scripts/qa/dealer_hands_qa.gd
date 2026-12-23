@@ -38,6 +38,11 @@ func _run() -> void:
 		var joint := rig.get_bone_global_pose(actor.wrists[i])
 		wrist.append(rig.to_global(joint.origin))
 		print("WRIST ",i," ",wrist[i]," ",rig.global_transform)
+	var fingers = actor.hands
+	assert(fingers.middle.size()==8 and fingers.tips.size()==8 and fingers.thumbs.size()==2)
+	for j in 8:
+		assert(rig.get_bone_parent(fingers.tips[j])==fingers.middle[j])
+		assert(rig.get_bone_parent(fingers.middle[j])==actor.digits[j])
 	var offers := RunState.current_offer_ids.duplicate()
 	for take in ["table","drum","stone","lift","candle","return"]:
 		var hand := 1 if take=="stone" or take=="candle" else 0
@@ -52,6 +57,8 @@ func _run() -> void:
 			viewport.canvas_cull_mask = saved
 		var frames := 72 if closeup else 36
 		var peak := 0.0
+		var curl := 0.0
+		var height := 9.0
 		for i in frames:
 			var u := smoothstep(0.0,1.0,float(i)/(frames-1))
 			if take=="drum" or take=="stone" or take=="candle":
@@ -79,9 +86,14 @@ func _run() -> void:
 			lens.look_at(target)
 			await RenderingServer.frame_post_draw
 			_shot(take,i)
+			for j in 4:
+				var index := hand*4+j
+				var point := rig.to_global(rig.get_bone_global_pose(fingers.tips[index])*fingers.pads[index])
+				height = minf(height,point.y)
+				curl = maxf(curl,rig.get_bone_pose_rotation(fingers.middle[index]).get_angle())
 			var actual := rig.to_global(rig.get_bone_global_pose(actor.wrists[hand]).origin)
 			peak = maxf(peak,actual.distance_to(wrist[hand]))
-		print("HAND_TAKE ",take," peak=",peak)
+		print("HAND_TAKE ",take," peak=",peak," curl=",curl," pad=",height)
 		if take=="drum" or take=="stone":
 			assert(peak<0.005)
 		if take=="lift":
