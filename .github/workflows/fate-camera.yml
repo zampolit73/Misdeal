@@ -37,7 +37,9 @@ jobs:
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
           timeout 360 "$godot" --headless --path . --editor --import --quit >"$out/import.log" 2>&1
           sed -i '/^AchievementNotice=/a FateCameraQA="*res://scripts/qa/fate_camera_qa.gd"' project.godot
-          timeout 1190 xvfb-run -a "$godot" --verbose --path . --quit-after 2150 --fixed-fps 24 --resolution 1280x720 --audio-driver Dummy 2>&1 | tee "$out/play.log"
+          timeout 1190 xvfb-run -a "$godot" --verbose --path . --quit-after 2650 --fixed-fps 24 --resolution 1280x720 --audio-driver Dummy 2>&1 | tee "$out/play.log"
+          grep -q OFFER_RETURN_PASS "$out/play.log"
+          grep -q SURVEY_PASS "$out/play.log"
           grep -q "LENS_PASS reliquary" "$out/play.log"
           grep -q CARVING_PASS "$out/play.log"
           grep -q CRAFT_VIEW_PASS "$out/play.log"

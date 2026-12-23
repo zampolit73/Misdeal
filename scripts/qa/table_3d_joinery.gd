@@ -454,6 +454,53 @@ const WOOD := """
 // Shared world-space figure for the table, turned rim and hand-cut leaves.
 // Store relative brightness in alpha so roughness follows open pores.
 uniform vec3 firelight = vec3(0.0);
+uniform vec4 omens;
+// Small historical marks are fixed in table space. The upper player's
+// edge is rubbed smooth while the far side is darkened with old oil.
+vec3 scars(vec3 wood,vec3 pt,float a,float footprint,float fleck){
+	float r=length(pt.xz);
+	float front=smoothstep(-0.85,2.02,pt.z);
+	wood*=mix(vec3(0.78,0.78,0.85),vec3(1.09,1.06,1.0),front);
+	float width=min(0.015,footprint);
+	// Knife tallies, with an oblique fifth stroke. Only a few sections.
+	float run=fract(a*5.09295818)-0.50;
+	float segment=mod(floor(a*5.09295818),32.0);
+	float mark=step(0.62,fract(segment*0.3511+0.11));
+	float v=(r>4.10?r-4.33:r-3.75)-max(0.0,1.04-pt.y)*0.75;
+	float u=(run-0.211)*0.81+v*0.24;
+	float slash=abs(fract(u*23.6)-0.5)*0.042;
+	float tally=max(slash,max(abs(v)-0.044,abs(u)-0.083));
+	tally=min(tally,max(abs(v+u*0.42),abs(u)-0.092));
+	float cut=(1.0-smoothstep(0.002,0.006+width,tally))*mark;
+	float scar=abs(tally-0.009);
+	wood*=1.0-0.84*cut;
+	wood+=vec3(0.18,0.105,0.035)*mark*(1.0-smoothstep(0.001,0.004+width,scar))*fleck;
+	// Two displaced maker's marks, a crescent and a forked staff.
+	// They belong to particular boards, never to a card or a future result.
+	if(segment==8.0 || segment==30.0 || segment==16.0){
+		vec2 sig=vec2(0.81*run+0.23,v+0.073);
+		float moon=max(abs(length(sig)-0.062),sig.x+0.007);
+		float hollow=max(abs(length(sig-vec2(0.038,0.0))-0.074),sig.x+0.007);
+		float fork=min(max(abs(sig.x),abs(sig.y)-0.058),
+			max(abs(sig.y-0.010-abs(sig.x)),abs(sig.x)-0.046));
+		float rune=segment==8.0?fork:min(moon,hollow);
+		wood*=1.0-0.82*(1.0-smoothstep(0.002,0.009+width,rune));
+		wood+=vec3(0.17,0.086,0.037)*fleck*(1.0-smoothstep(0.0,0.005+width,abs(rune-0.012)));
+	}
+	// A broken, gold-filled repair wanders across the grain and down the lip.
+	float vein=run*0.81+0.141+0.34*v+0.011*sin(v*97.0+segment)+0.007*sin(v*176.0+0.5*segment);
+	float branch=vein-0.073+abs(v)*0.84;
+	float crack=min(abs(vein),abs(branch)+max(abs(v)-0.081,0.0));
+	float split=1.0-smoothstep(0.002,0.007+width,crack);
+	float joint=1.0-smoothstep(0.0,0.004,abs(run)-0.44);
+	float seam=step(0.72,fract(segment*0.736+0.42));
+	wood*=1.0-0.71*seam*(1.0-smoothstep(0.004,0.013+width,crack));
+	wood+=vec3(0.74,0.417,0.143)*seam*split*smoothstep(0.16,0.65,fleck);
+	float trace=split*(0.32+0.68*joint)*smoothstep(0.04,0.46,fleck);
+	wood+=vec3(0.81,0.018,0.003)*trace*omens.x*(0.31+1.36*omens.y);
+	return wood;
+}
+
 float oak_noise(vec2 v){
 	vec2 j=floor(v);
 	vec2 t=fract(v);
@@ -511,6 +558,7 @@ vec3 amber_pool(vec3 pos,vec3 normal,vec3 eye,float polish){
 		vec3 light_pos[3]={vec3(-0.119,0.89,-0.104),vec3(0.179,0.64,-0.047),vec3(-0.05,0.45,0.183)};
 		for(int i=0;i<3;i++){
 			vec3 ray=light_pos[i]-v;
+			ray.y-=omens.z*vec3(0.29,0.176,0.107)[i];
 			vec3 dir=normalize(ray);
 			float diffuse=max(0.0,dot(normal,dir));
 			float glint=pow(max(0.0,dot(bounce,dir)),14.0+23.0*polish);
@@ -591,6 +639,7 @@ void fragment(){
 		float rubbed=smoothstep(4.235,4.254,radial)*(1.0-smoothstep(4.264,4.279,radial));
 		amber+=vec3(0.17,0.145,0.096)*rubbed*(0.55+0.45*chips);
 		amber=mix(amber,vec3(0.062,0.099,0.073),0.69*oxide)*weight*tarnish;
+		amber*=1.0-omens.z*(0.16+0.25*oxide);
 		bright=bright/(1.0+0.46*bright);
 		ALBEDO=amber*0.63;
 		EMISSION=amber*bright*pool+vec3(0.25,0.135,0.073)*rim*chips+vec3(0.19,0.17,0.19)*ridge*polish*high;
@@ -599,6 +648,7 @@ void fragment(){
 		// A low reflection catches the rosette facets below the rolled lip.
 		float boss=1.0-smoothstep(0.055,0.092,abs(p.y-0.87));
 		float flank=0.5+0.5*dot(axis,normalize(vec3(-0.71,0.56,0.45)));
+		EMISSION+=vec3(0.32,0.019,0.006)*omens.y*(0.35+0.61*high);
 		EMISSION+=boss*amber*(0.11+0.64*flank*flank)*tarnish;
 		METALLIC=0.71;
 		ROUGHNESS=0.38+0.26*(1.0-polish)+0.11*oxide;
@@ -613,6 +663,8 @@ void fragment(){
 		float facet=leaf*(0.34+0.66*max(0.0,dot(axis,normalize(vec3(-0.4,1.0,0.37)))));
 		walnut+=vec3(0.132,0.062,0.027)*facet*weight*(0.71+0.43*wear);
 		walnut*=1.0-0.16*leaf;
+		walnut=scars(walnut,p,a,coverage,stain);
+		walnut+=vec3(0.51,0.014,0.004)*leaf*omens.x*(0.15+0.91*omens.y)*weight;
 		ALBEDO=walnut*0.66;
 		EMISSION=walnut*(0.58+0.33*pool+0.31*high+0.19*band);
 		EMISSION+=tint*bay*(0.28+0.26*wear);
