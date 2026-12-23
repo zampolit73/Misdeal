@@ -11,14 +11,14 @@ var out := OS.get_environment("MISDEAL_FATE_TEST")
 func _ready() -> void:
 	if not out.is_empty() and OS.get_user_data_dir().begins_with("/tmp/misdeal-fate-"):
 		_test.call_deferred()
-		get_tree().create_timer(42.0).timeout.connect(func(): get_tree().quit(2))
+		get_tree().create_timer(60.0).timeout.connect(func(): get_tree().quit(2))
 
 func _frames(n: int, movie := "") -> void:
 	for i in n:
 		await RenderingServer.frame_post_draw
 		if not movie.is_empty():
 			var image := get_viewport().get_texture().get_image()
-			assert(image.save_jpg(out.path_join("%s_%03d.jpg" % [movie, i]), 0.95) == OK)
+			assert(image.save_jpg(out.path_join("%s_%03d.jpg" % [movie, i]), 0.91) == OK)
 
 func _snap(label: String) -> void:
 	await RenderingServer.frame_post_draw
@@ -58,7 +58,7 @@ func _take(n: int, automatic: bool) -> void:
 	assert(get_tree().change_scene_to_file("res://scenes/table/table.tscn") == OK)
 	await get_tree().scene_changed
 	var table := get_tree().current_scene
-	var tag := str(n)
+	var tag := "4break" if n == 4 and automatic else str(n)
 	if not table.has_node("DealerHall/FateCircle"):
 		await get_tree().process_frame
 	assert(table.has_node("DealerHall/FateCircle"))
@@ -81,6 +81,8 @@ func _take(n: int, automatic: bool) -> void:
 	for card in ring.cards:
 		assert(card.visible and get_viewport().get_visible_rect().has_point(camera.unproject_position(card.position)))
 	await _snap("open"+tag)
+	if n == 11:
+		await _frames(54,"pulse")
 	if not automatic:
 		await _key(KEY_LEFT)
 		assert(ring.selected == n-2)
@@ -96,7 +98,8 @@ func _take(n: int, automatic: bool) -> void:
 	assert(ring.zoom == 0.0 and ring.camera == camera)
 	if not automatic:
 		assert(owner.has_focus())
-		await _repeat(table, owner)
+		if n == 4:
+			await _repeat(table, owner)
 
 
 func _repeat(table: Node, owner: Control) -> void:
@@ -185,6 +188,8 @@ func _road() -> void:
 func _test() -> void:
 	await _frames(24)
 	await _take(4, false)
+	await _take(4, true)
+	await _take(11, false)
 	await _take(8, true)
 	await _take(12, true)
 	await _road()
