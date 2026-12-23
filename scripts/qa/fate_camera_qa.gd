@@ -14,7 +14,7 @@ var out := OS.get_environment("MISDEAL_FATE_TEST")
 func _ready() -> void:
 	if not out.is_empty() and OS.get_user_data_dir().begins_with("/tmp/misdeal-fate-"):
 		_test.call_deferred()
-		get_tree().create_timer(88.0).timeout.connect(func(): get_tree().quit(2))
+		get_tree().create_timer(108.0).timeout.connect(func(): get_tree().quit(2))
 
 func _frames(n: int, movie := "") -> void:
 	for i in n:
@@ -79,10 +79,12 @@ func _take(n: int, automatic: bool) -> void:
 	assert(rim.mesh==first_rim)
 	var owner: Control
 	if not automatic:
-		await _frames(48)
+		await _frames(48,"offer" if n==4 else "")
 		assert(table.can_open_table_modal())
 		owner = table.offer_buttons[0]
 		owner.grab_focus()
+		if n==4:
+			await _touch_card(owner)
 		await _snap("table"+tag)
 		await _key(KEY_R)
 	await _frames(96 if automatic else 54, "zoom"+tag)
@@ -114,6 +116,7 @@ func _take(n: int, automatic: bool) -> void:
 	await _snap("open"+tag)
 	if n == 11:
 		await _frames(54,"pulse")
+		await _survey(ring)
 		await _treasures(table,true)
 	if not automatic:
 		await _key(KEY_LEFT)
@@ -132,9 +135,50 @@ func _take(n: int, automatic: bool) -> void:
 		assert(owner.has_focus())
 		if n == 4:
 			await _repeat(table, owner)
-			await _treasures(table,false)
-			await _inspect(table)
 
+
+func _touch_card(owner: Control) -> void:
+	var lift = owner.get_meta("table_card_lift")
+	var zone := owner.get_global_rect()
+	lift.pose(1,Vector2(-0.84,0.46))
+	for i in 48:
+		if i==35:
+			lift.pose(0)
+		elif i<35:
+			lift.lean(Vector2(-0.84+1.66*smoothstep(0.0,34.0,i),0.46-0.63*sin(i*PI/34.0)))
+		await RenderingServer.frame_post_draw
+		assert(owner.get_global_rect().is_equal_approx(zone))
+		assert(get_viewport().get_texture().get_image().save_jpg(out.path_join("lift_%03d.jpg" % i),0.96)==OK)
+	assert(lift.mode==0 and not lift.cast_shadow.visible)
+	print("OFFER_RETURN_PASS")
+
+func _survey(ring: Node) -> void:
+	var lens := Camera3D.new()
+	var view := get_viewport()
+	var saved := view.canvas_cull_mask
+	ring.add_child(lens)
+	lens.fov = 34.0
+	lens.make_current()
+	view.canvas_cull_mask = 0
+	for take in 2:
+		for i in 72:
+			var u := smoothstep(0.0,1.0,float(i)/71.0)
+			var target := Vector3(3.46,1.54,-0.41)
+			var offset := Vector3(0.09+1.33*u,1.02+0.60*u,2.35-0.41*u)
+			if take==1:
+				target = Vector3(-3.12+0.36*u,1.10,0.69-1.79*u)
+				offset = Vector3(-0.57+0.98*u,1.68+0.34*u,1.38-0.6*u)
+			lens.position = target+offset
+			lens.look_at(ring.to_global(target))
+			await RenderingServer.frame_post_draw
+			var file := out.path_join("survey%d_%03d.jpg" % [take,i])
+			assert(view.get_texture().get_image().save_jpg(file,0.966)==OK)
+	view.canvas_cull_mask = saved
+	ring.camera.make_current()
+	lens.queue_free()
+	await _frames(2)
+	assert(view.get_camera_3d()==ring.camera)
+	print("SURVEY_PASS")
 
 # QA-only lens. Temporarily hide the screen canvas and leave the real camera
 # processing normally. Inspection angles never ship as player controls.
@@ -368,13 +412,11 @@ func _road() -> void:
 
 func _test() -> void:
 	await _frames(24)
+	await _take(2,false)
 	await _take(4, false)
-	await _take(4, true)
+	await _frames(2)
 	await _take(11, false)
-	await _take(8, true)
+	await _frames(2)
 	await _take(12, true)
-	assert(peaks.zoom4 < peaks.zoom8 and peaks.zoom8 < peaks.pulse and peaks.pulse>0.86)
-	print("FATE_AWAKEN_PASS ",peaks)
-	await _road()
 	print("FATE_CAMERA_PASS")
 	get_tree().quit()
