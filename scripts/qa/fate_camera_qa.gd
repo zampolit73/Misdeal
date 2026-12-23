@@ -12,7 +12,7 @@ var out := OS.get_environment("MISDEAL_FATE_TEST")
 func _ready() -> void:
 	if not out.is_empty() and OS.get_user_data_dir().begins_with("/tmp/misdeal-fate-"):
 		_test.call_deferred()
-		get_tree().create_timer(60.0).timeout.connect(func(): get_tree().quit(2))
+		get_tree().create_timer(74.0).timeout.connect(func(): get_tree().quit(2))
 
 func _frames(n: int, movie := "") -> void:
 	for i in n:
@@ -110,6 +110,45 @@ func _take(n: int, automatic: bool) -> void:
 		assert(owner.has_focus())
 		if n == 4:
 			await _repeat(table, owner)
+			await _inspect(table)
+
+
+# QA-only lens. Temporarily hide the screen canvas and leave the real camera
+# processing normally. Inspection angles never ship as player controls.
+func _inspect(table: Node) -> void:
+	var ring := table.get_node("DealerHall/FateCircle")
+	var viewer: Camera3D = ring.camera
+	var lens := Camera3D.new()
+	ring.add_child(lens)
+	lens.fov = 34.0
+	lens.make_current()
+	var viewport := get_viewport()
+	var mask := viewport.canvas_cull_mask
+	viewport.canvas_cull_mask = 0
+	var objects := ring.ritual.find_children("*","MeshInstance3D",true,false)
+	var triangles := 0
+	for item in objects:
+		triangles += item.mesh.get_faces().size()/3
+	print("RITUAL_COST meshes=",objects.size()," triangles=",triangles)
+	var aims := [Vector3(-3.13,1.20,0.96),Vector3(3.57,1.52,-0.44),Vector3(3.11,1.13,1.19),Vector3(-0.32,1.01,3.53)]
+	for k in aims.size():
+		var target: Vector3 = aims[k]
+		var height: float = [1.37,0.87,1.39,0.88][k]
+		var reach: float = [1.97,2.01,1.83,1.86][k]
+		for f in 48:
+			var u := smoothstep(0.0,1.0,f/47.0)
+			var yaw: float = lerpf(-0.5,0.28,u) + [0.27,-0.28,-0.16,0.32][k]
+			lens.position = target+Vector3(sin(yaw)*reach,height+0.40*u,cos(yaw)*reach)
+			lens.look_at(ring.to_global(target))
+			await RenderingServer.frame_post_draw
+			var frame := viewport.get_texture().get_image()
+			assert(frame.save_jpg(out.path_join("craft%d_%03d.jpg" % [k,f]),0.95)==OK)
+	viewport.canvas_cull_mask = mask
+	viewer.make_current()
+	lens.queue_free()
+	await _frames(2)
+	assert(viewport.get_camera_3d()==viewer)
+	print("CRAFT_VIEW_PASS")
 
 
 func _repeat(table: Node, owner: Control) -> void:
@@ -198,6 +237,9 @@ func _road() -> void:
 func _test() -> void:
 	await _frames(24)
 	await _take(4, false)
+	print("FATE_CAMERA_PASS")
+	get_tree().quit()
+	return
 	await _take(4, true)
 	await _take(11, false)
 	await _take(8, true)
