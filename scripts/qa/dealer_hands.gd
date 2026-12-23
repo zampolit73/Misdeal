@@ -21,6 +21,7 @@ var pads := PackedVector3Array()
 var thumb_pads := PackedVector3Array()
 var lift_tail := PackedFloat32Array()
 var flex := PackedVector3Array()
+var distal := PackedFloat32Array()
 var last_time := -INF
 var stone: ShaderMaterial
 
@@ -43,6 +44,7 @@ func _joint(side: float, i: int, f: float, height: float) -> Vector3:
 
 func bind(skel: Skeleton3D, digits: Array[int], wrists: Array[int]) -> void:
 	flex.resize(8)
+	distal.resize(8)
 	lift_tail.resize(8)
 	for hand in 2:
 		var side := 2.0*hand-1.0
@@ -53,7 +55,7 @@ func bind(skel: Skeleton3D, digits: Array[int], wrists: Array[int]) -> void:
 			var b := _bone(skel,a,"Distal"+label,_joint(side,i,0.752,0.366))
 			middle.append(a)
 			tips.append(b)
-			pads.append(skel.get_bone_global_rest(b).affine_inverse()*_joint(side,i,0.94,0.3))
+			pads.append(skel.get_bone_global_rest(b).affine_inverse()*_contour(_joint(side,i,0.94,0.3),i))
 		var thumb := _bone(skel,wrists[hand],"ThumbTip"+suffix,_form(side,1.438,0.369,1.777))
 		thumbs.append(thumb)
 		thumb_pads.append(skel.get_bone_global_rest(thumb).affine_inverse()*_form(side,1.402,0.304,1.869))
@@ -133,6 +135,33 @@ func _pad(p: Vector3, finger: int) -> Vector3:
 	var cap := 0.0065*soft*roll-0.0035*roll*(1.0-soft)
 	return Vector3(lerpf(tip.x,p.x,taper),p.y+0.003*roll*(1.0-soft),p.z+cap)
 
+# Preserve the base and the three ring seats. Use the same longitudinal
+# coordinate on the fitted skin and nail, which have unrelated UV islands.
+func _contour(point: Vector3, finger: int) -> Vector3:
+	if finger<0:
+		return point
+	var side := signf(point.x)
+	var f: float = (point.z-_form(side,1.724,0.3,1.738).z)/(1.056*SPANS[finger])
+	if f<=0.322:
+		return point
+	var axis := _joint(side,finger,clampf(f,0.0,1.0),0.33)
+	var shaft := smoothstep(0.322,0.464,f)*(1.0-smoothstep(0.68,0.845,f))
+	var waist := exp(-pow((f-0.636)*12.0,2.0))
+	var knuckle := exp(-pow((f-0.466)*13.0,2.0))
+	var taper: float = [0.134,0.122,0.188,0.146][finger]
+	var width := 1.0-taper*shaft-0.043*waist+0.031*knuckle
+	# Let the outer two digits converge gently towards the middle.
+	var curve: float = [0.0,0.002,-0.008,-0.019][finger]
+	var arc := smoothstep(0.423,0.98,f)
+	var p := point
+	p.x = axis.x+(point.x-axis.x)*width+side*curve*arc
+	# Ease the high proximal ridge into a lower, slightly asymmetric crown.
+	# Do not move the table-facing pad or the index's gripping surface.
+	var top := smoothstep(0.346,0.465,p.y)
+	p.y -= top*(0.012*shaft+0.006*waist-0.004*knuckle)
+	p.y += 0.0028*knuckle*side*(point.x-axis.x)*18.0*top
+	return p
+
 func _surface_normals(data: Array, points: PackedVector3Array, normals: PackedVector3Array, edited: PackedByteArray) -> void:
 	var idx: PackedInt32Array = data[Mesh.ARRAY_INDEX]
 	var smooth := PackedVector3Array()
@@ -194,7 +223,7 @@ func _weights(data: Array, slots: PackedInt32Array, base: int, nail: bool) -> vo
 		if weights[k]<0.999 or slots[bones[k]] < -1:
 			continue
 		var finger := slots[bones[k]]
-		var shaped := _pad(points[j],finger)
+		var shaped := _contour(_pad(points[j],finger),finger)
 		edited[j] = int(nail or shaped!=points[j])
 		points[j] = shaped
 		var to := base+8
@@ -221,7 +250,7 @@ func _weights(data: Array, slots: PackedInt32Array, base: int, nail: bool) -> vo
 			var y := uv[j].y
 			var crown := (1.0-x*x)*sin(PI*y)
 			var edge := smoothstep(0.73,1.0,absf(x))*smoothstep(0.66,1.0,y)
-			points[j] += normals[j]*(0.00068+0.0013*crown-0.0014*edge)
+			points[j] += normals[j]*(0.00068+0.00075*crown-0.0014*edge)
 			points[j].z -= 0.003*edge
 			# Narrow only the free corners. Keep the root inside its fold.
 			points[j].x -= 0.0025*x*y*y
@@ -312,7 +341,13 @@ func pose(skel: Skeleton3D, digits: Array[int], time: float, pause: float, selec
 			var lift := 0.005+0.005*sin(1.81*time+index)+0.008*lead
 			lift += (0.34*tap+arch+feel)*(1.0-sweep)+0.097*curl+lift_tail[index]
 			var fold := (0.21*gather+0.87*arch+feel*0.71)*(1.0-sweep)+0.426*curl+0.53*lift_tail[index]
-			var fan := side*(finger-1.4)*(0.023-0.043*curl)
+			# Relaxed resting cascade. Raise the base as the last joints bend
+			# so that the pad remains supported rather than sliding below the felt.
+			var rest: float = [0.032,0.058,0.112,0.182][finger]
+			rest *= (1.0-close)*(1.0-caress)*(1.0-sweep)*(1.0-polish)*(1.0-tap)
+			lift += 0.57*rest+0.081*lead*curl
+			fold += rest
+			var fan := side*(finger-1.4)*(0.012-0.029*curl)
 			if finger==1 or finger==2:
 				fan += side*(1.0 if finger==1 else -1.0)*0.031*twist
 			var tense := close*(0.76+0.24*lead)
@@ -323,12 +358,20 @@ func pose(skel: Skeleton3D, digits: Array[int], time: float, pause: float, selec
 			var target := Vector3(lift,fold,fan).lerp(Vector3(0.006,0.0,0.0),hush)
 			var value := flex[index].lerp(target,blend)
 			if hold>0.0:
-				var pinch := Vector3(PINCH_LIFT+opening,0.255,0.0322) if finger==0 else Vector3(0.09-0.016*finger,0.083,0.0)
+				# Open from the middle joint without folding the web at the root.
+				var pinch := Vector3(PINCH_LIFT+0.12*opening,0.255-1.42*opening,0.0322) if finger==0 else Vector3(0.09-0.016*finger,0.083,0.0)
 				value = value.lerp(pinch,hold)
 			flex[index] = value
 			skel.set_bone_pose_rotation(digits[index],Quaternion(Vector3.UP,value.z)*Quaternion(Vector3.RIGHT,-value.x))
 			skel.set_bone_pose_rotation(middle[index],Quaternion(Vector3.RIGHT,value.y))
-			skel.set_bone_pose_rotation(tips[index],Quaternion(Vector3.RIGHT,0.59*value.y))
+			# The fingertip follows the middle joint during flexion. During
+			# extension never carry a stale bend down into the table or card.
+			var ratio: float = [0.59,0.61,0.58,0.54][finger]
+			var end := value.y*ratio
+			var follow := 1.0 if elapsed<0.0 or elapsed>0.2 else 1.0-exp(-(26.0-6.0*lead)*elapsed)
+			var trailing := minf(end,lerpf(distal[index],end,follow))
+			distal[index] = lerpf(trailing,end,hold)
+			skel.set_bone_pose_rotation(tips[index],Quaternion(Vector3.RIGHT,distal[index]))
 
 func light(heat: float) -> void:
 	if nails==null:
