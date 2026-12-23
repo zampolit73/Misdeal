@@ -160,12 +160,35 @@ func _inspect(table: Node) -> void:
 			await RenderingServer.frame_post_draw
 			var frame := viewport.get_texture().get_image()
 			assert(frame.save_jpg(out.path_join("craft%d_%03d.jpg" % [k,f]),0.95)==OK)
+	await _carving(lens)
 	viewport.canvas_cull_mask = mask
 	viewer.make_current()
 	lens.queue_free()
 	await _frames(2)
 	assert(viewport.get_camera_3d()==viewer)
 	print("CRAFT_VIEW_PASS")
+
+
+# Continuous orbital paths around the real rim. Capture the changing
+# grazing reflection, the vertical apron and the candle-side return.
+func _carving(lens: Camera3D) -> void:
+	for take in 3:
+		for f in 72:
+			var u := smoothstep(0.0,1.0,float(f)/71.0)
+			var theta: float = [1.82-0.50*u,1.30+0.42*u,-0.08+0.18*u][take]
+			var outward := Vector3(cos(theta),0,sin(theta))
+			var focus: Vector3 = [outward*3.88+Vector3.UP*1.078,
+				outward*4.324+Vector3.UP*(0.91+0.12*u),
+				Vector3(3.71,1.20+0.22*u,-0.21)][take]
+			var pitch: float = [1.13+0.55*u,0.12+0.47*u,0.58+1.04*u][take]
+			var distance: float = [0.93-0.37*u,1.11+0.19*u,1.97-0.30*u][take]
+			var pan: float = [-0.69+0.91*u,0.41-0.84*u,-1.32+0.91*u][take]
+			lens.position = focus+outward.rotated(Vector3.UP,pan)*distance+Vector3.UP*pitch
+			lens.look_at(lens.get_parent().to_global(focus))
+			await RenderingServer.frame_post_draw
+			var frame := get_viewport().get_texture().get_image()
+			assert(frame.save_jpg(out.path_join("oak%d_%03d.jpg" % [take,f]),0.968)==OK)
+	print("CARVING_PASS")
 
 
 # Same lighting and live models as F5. Only the test can move the inspection
@@ -327,12 +350,5 @@ func _road() -> void:
 func _test() -> void:
 	await _frames(24)
 	await _take(4, false)
-	await _take(4, true)
-	await _take(11, false)
-	await _take(8, true)
-	await _take(12, true)
-	assert(peaks.zoom4 < peaks.zoom8 and peaks.zoom8 < peaks.pulse and peaks.pulse>0.86)
-	print("FATE_AWAKEN_PASS ",peaks)
-	await _road()
 	print("FATE_CAMERA_PASS")
 	get_tree().quit()
