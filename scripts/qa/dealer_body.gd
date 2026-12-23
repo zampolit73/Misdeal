@@ -546,6 +546,11 @@ func _brace(i: int, sweep: float) -> Vector2:
 	var wrist_turn := Quaternion(Vector3.RIGHT,0.115*sweep)*Quaternion(Vector3.BACK,inward*0.12*sweep)
 	var anchor := rig.get_bone_global_rest(shoulder).origin
 	var target := anchor+upper+swing*lower
+	if i==0:
+		target += Vector3(0.125,0.107,0.024)*hands.carry
+	var caress := maxf(hands.outcome,0.0)*(1.0-sweep)*(1.0-hands.hush)
+	if i==1:
+		target += Vector3(-0.062,0.0,0.035)*caress*sin(hands.stroke*TAU)
 	var root := rig.get_bone_pose(chest)*rig.get_bone_pose_position(shoulder)
 	var axis := target-root
 	var distance := maxf(0.001,axis.length())
@@ -846,6 +851,10 @@ shader_type spatial;
 render_mode diffuse_burley;
 uniform vec4 complexion : source_color;
 uniform vec3 sunrise;
+uniform vec4 effort;
+uniform vec4 bearing;
+uniform float handed;
+uniform float flame;
 // HandRest tracks the fitted palm even while IK pins the wrist.
 // Stay off the nail seats and the three signet bands at t=0.246.
 void vertex(){
@@ -858,11 +867,18 @@ void vertex(){
 	float fan_line=pow(max(0.0,sin(3.141593*fract(shaft))),4.0);
 	float extensor=smoothstep(0.12,0.27,UV.y)*(1.0-smoothstep(0.38,0.477,UV.y));
 	float bone=exp(-pow(abs(t-0.028)*11.0,2.0))+0.62*exp(-pow(abs(t-0.458)*17.0,2.0));
-	VERTEX+=NORMAL*dorsal*fan_line*(0.006*extensor+0.007*bone);
+	int slot=int(index_f);
+	float load=effort[slot];
+	float arch=0.5+0.5*sin(1.34*index_f+handed);
+	float vein_x=0.424+0.39*(UV.y-0.28)+0.009*sin(42.0*UV.y+7.208)+0.004*sin(73.0*UV.y);
+	float vessel=exp(-pow(abs(UV.x-vein_x)*69.0,2.0))*extensor;
+	VERTEX+=NORMAL*dorsal*(fan_line*((0.006+0.006*load)*extensor+(0.009+0.002*arch+0.004*load)*bone)+0.003*vessel);
 	// Flatten the dependent pad progressively. Only the underside of the
 	// distal segment participates. The table-facing surface can only rise.
 	float contact_pad=(1.0-smoothstep(0.304,0.339,VERTEX.y))*smoothstep(0.69,0.96,t);
-	VERTEX.y+=0.004*contact_pad*(1.0-smoothstep(-0.85,-0.26,NORMAL.y));
+	float pressure=contact_pad*bearing[slot]*smoothstep(0.17,0.23,UV.x);
+	VERTEX.y+=0.005*pressure*(1.0-smoothstep(-0.85,-0.26,NORMAL.y));
+	VERTEX.x+=0.003*pressure*NORMAL.x;
 }
 float freckle(vec2 cell) {
 	vec3 p=fract(cell.xyx*vec3(0.1031,0.0934,0.0973));
@@ -988,6 +1004,18 @@ void fragment() {
 	// under the three shanks reads even from the seated camera.
 	float shank=exp(-pow(abs(along-0.244)/0.073,4.0))*digits_mask*(1.0-step(2.5,finger));
 	flesh*=1.0-0.48*shank;
+	// Old tapered cut over one metacarpal, with a smaller nick on the other hand.
+	float scar_line=y-0.337-handed*(0.49*arch_x+0.007*sin(48.0*arch_x));
+	float span_s=arch_x-0.062*handed;
+	float scar_end=1.0-smoothstep(0.023,0.101+0.025*handed,abs(span_s));
+	float sw=0.0042+0.48*fwidth(scar_line);
+	float scar=exp(-pow(abs(scar_line)/sw,2.0))*scar_end*0.0042/sw;
+	float lip=exp(-pow(abs(scar_line-0.007)/sw,2.0))*scar_end*0.0042/sw;
+	float dark_tip=digits_mask*smoothstep(0.73,0.98,along);
+	float spots=smoothstep(0.67,0.92,skin_grain(UV*vec2(23.0,32.0)+handed*3.0))*back;
+	flesh*=vec3(1.0)-vec3(0.22,0.29,0.21)*dark_tip-vec3(0.25,0.42,0.44)*spots;
+	flesh=flesh*(1.0-0.33*lip)+vec3(0.119,0.081,0.063)*scar;
+	flesh+=effort[int(finger)]*(0.64*joint+tendon_core)*vec3(0.042,0.036,0.030);
 	ALBEDO = flesh*contact*(1.0-0.34*edge);
 	EMISSION = (vec3(0.094,0.057,0.039)*candle*(0.46+edge)
 		+vec3(0.143,0.194,0.285)*window*(0.22+edge)
@@ -1000,6 +1028,10 @@ void fragment() {
 	float thin=smoothstep(0.48,0.84,y)*(1.0-smoothstep(0.89,0.96,y));
 	EMISSION+=contact*occlusion*(vec3(0.085,0.103,0.139)*sheen*(0.25+0.75*COLOR.b)
 		+vec3(0.10,0.038,0.021)*(thin+0.40*joint)*edge*(0.44+0.56*COLOR.a));
+	vec3 world_p=(INV_VIEW_MATRIX*vec4(VERTEX,1.0)).xyz;
+	vec3 lamp=normalize(vec3(3.59,1.94,-0.41)-world_p);
+	float transmission=pow(max(0.0,dot(-n,lamp)),1.6)*edge*(thin+thumb_pad);
+	EMISSION+=vec3(0.29,0.054,0.021)*transmission*flame*contact;
 	if(sunrise.x>0.0){
 		float sunward=smoothstep(-0.24,0.79,dot(n,sunrise));
 		EMISSION=contact*(flesh*(0.16+0.14*warm)+occlusion*(
@@ -1017,6 +1049,7 @@ void fragment() {
 	nail.shader.code = """
 shader_type spatial;
 render_mode cull_disabled;
+uniform float flame;
 void fragment(){
 	// Subsurface rose at the fold, ivory free margin and cloudy lunula.
 	float x=2.0*UV.x-1.0;
@@ -1024,7 +1057,7 @@ void fragment(){
 	float w=max(fwidth(y),0.016);
 	float side=abs(x);
 	float root=y-0.101*x*x;
-	float end=y+0.078*x*x+0.019*sin(x*5.4);
+	float end=y+0.078*x*x+0.019*sin(x*5.4)+0.012*sin(19.0*x+2.1*y)+0.027*exp(-pow(abs(x+0.29)*16.0,2.0));
 	float bed=smoothstep(-0.04,0.21+w,root)*(1.0-smoothstep(0.72,1.02,side));
 	float halfmoon=(1.0-smoothstep(0.14,0.24+w,y+0.16*x*x))*bed;
 	float edge=smoothstep(0.795-w*0.37,0.87+w*0.37,end);
@@ -1034,14 +1067,19 @@ void fragment(){
 	vec3 plate=mix(vec3(0.296,0.145,0.108),vec3(0.49,0.303,0.246),bed);
 	plate+=vec3(0.11,0.158,0.146)*halfmoon+ridge*0.014;
 	plate=mix(plate,vec3(0.572,0.436,0.31)*(0.82+0.18*bed),edge);
-	ALBEDO=plate*(1.0-0.19*rim-0.23*edge*split);
+	float dirt=exp(-pow(abs(end-0.794)/(0.027+w*0.45),2.0))*(0.48+0.44*side+0.13*sin(21.0*x));
+	ALBEDO=plate*(1.0-0.22*rim-0.27*edge*split-0.47*dirt);
+	NORMAL=normalize(NORMAL+0.042*vec3(-dFdx(ridge),dFdy(ridge),0.0));
 	float arc=pow(max(0.0,dot(normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL)),normalize(vec3(-0.54,0.74,0.43)))),13.0);
 	EMISSION=vec3(0.084,0.068,0.049)*bed*arc+vec3(0.055,0.049,0.041)*edge;
-	SPECULAR=0.115+0.115*bed;
+	float thin_edge=edge*pow(1.0-abs(dot(NORMAL,VIEW)),1.2);
+	EMISSION+=vec3(0.172,0.079,0.037)*flame*(thin_edge+arc*bed);
+	SPECULAR=0.16+0.15*bed;
 	ROUGHNESS=0.55-0.108*bed+ridge*0.026+0.10*edge;
 }
 """
 	var ruby := ShaderMaterial.new()
+	hands.nails = nail
 	hands.stone = ruby
 	ruby.shader = Shader.new()
 	ruby.shader.code = """
@@ -1057,6 +1095,10 @@ void fragment(){
 	float ray=cos((wedge+0.5)*0.523599+2.2*VIEW.x-1.7*VIEW.y);
 	float cut=smoothstep(0.33,0.41,radius)*(1.0-smoothstep(0.84,0.98,radius));
 	float facet=ray*ray*cut;
+	// Flat crown facets over the existing convex stone.
+	vec3 plane=normalize(cross(dFdx(VERTEX),dFdy(VERTEX)));
+	if(dot(plane,NORMAL)<0.0){plane=-plane;}
+	NORMAL=normalize(mix(NORMAL,plane,0.85*cut));
 	vec3 r=normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL));
 	float fire=pow(max(0.0,dot(r,normalize(vec3(-0.56,0.73,0.41)))),20.0);
 	float window=pow(max(0.0,dot(r,normalize(vec3(0.85,0.48,-0.24)))),24.0);
@@ -1066,6 +1108,7 @@ void fragment(){
 	EMISSION=vec3(0.52,0.016,0.038)*(0.046+0.47*inner+0.54*facet+0.28*girdle+0.39*seal.x)
 		+vec3(1.23,0.89,0.61)*fire*(0.45+0.55*hearth.x)*(1.0-seal.y)
 		+vec3(0.47,0.55,0.69)*window;
+	EMISSION+=vec3(0.94,0.078,0.015)*seal.x*(0.60*inner+0.54*girdle+facet);
 	SPECULAR=0.42;
 	ROUGHNESS=0.17+0.095*cut;
 	METALLIC=0.045;
@@ -1106,7 +1149,11 @@ void fragment(){
 	vec3 aged=mix(gold,vec3(0.085,0.073,0.048),0.70*oxide);
 	ALBEDO=mix(aged,vec3(0.027,0.028,0.039),enamel);
 	ROUGHNESS=0.249+0.176*oxide+0.084*scuff*detail+0.11*enamel;
-	METALLIC=0.82-0.51*enamel;
+	float groove=center*detail*(1.0-smoothstep(0.014,0.066+pixel,abs(diamond-0.26)));
+	float verdigris=clamp(oxide*0.56+groove*0.72,0.0,0.92);
+	ALBEDO=mix(ALBEDO,vec3(0.042,0.076,0.047),verdigris);
+	ROUGHNESS+=0.16*verdigris;
+	METALLIC=0.82-0.51*enamel-0.19*verdigris;
 	NORMAL=normalize(NORMAL+vec3(-dFdx(ridge),dFdy(ridge),0.0)*0.18);
 	float glint=pow(max(0.0,dot(r,normalize(vec3(0.03,0.74,0.67)))),19.0);
 	EMISSION=vec3(1.15,0.76,0.31)*(hit*(0.51+0.49*COLOR.g)+0.31*band*COLOR.a)
@@ -1114,7 +1161,11 @@ void fragment(){
 	EMISSION+=hearth.x*vec3(0.59,0.33,0.09)*hit*hit*COLOR.g;
 	EMISSION+=hearth.y*mix(vec3(0.16,0.22,0.34),vec3(0.50,0.13,0.047),hearth.z)*rim*rim;
 	EMISSION+=vec3(0.203,0.097,0.024)*(0.61+0.39*COLOR.r)*(0.34+0.61*band+0.49*ridge);
-	EMISSION=EMISSION*(1.0-0.85*enamel)+vec3(1.0,0.78,0.42)*glint*(0.71+0.37*ridge);
+	vec3 pos=(INV_VIEW_MATRIX*vec4(VERTEX,1.0)).xyz;
+	vec3 light_ray=normalize(vec3(3.59,1.92+0.07*hearth.x,-0.41)-pos);
+	float flame=pow(max(0.0,dot(r,light_ray)),44.0);
+	EMISSION+=flame*vec3(1.41,0.71,0.19)*hearth.x;
+	EMISSION=EMISSION*(1.0-0.85*enamel-0.12*groove)+vec3(1.0,0.78,0.42)*glint*(0.71+0.37*ridge);
 }
 """
 	# The tiny interlocked links have a broader response than the signets.
@@ -1160,7 +1211,11 @@ void fragment(){
 				elif finish.resource_name.begins_with("Garnet"):
 					mesh.set_surface_override_material(j,ruby)
 		if String(mesh.name).begins_with("Hand"):
-			mesh.material_override = skin
+			var palm := skin.duplicate() as ShaderMaterial
+			var index := 0 if mesh.name==&"HandL" else 1
+			palm.set_shader_parameter("handed",float(index*2-1))
+			hands.palms[index] = palm
+			mesh.material_override = palm
 		if mesh.name in [&"Cowl", &"SleeveL", &"SleeveR", &"Mantlet"]:
 			for i: int in range(mesh.mesh.get_surface_count()):
 				var seam := mesh.mesh.surface_get_material(i) as StandardMaterial3D
@@ -2311,6 +2366,7 @@ var voice := Vector2.ZERO
 var signet_light: ShaderMaterial
 var hearth := Vector3.ZERO
 var mood := 0.0
+var _hand_cue := 0.0
 var suspicion := 0.0
 var idle_age := 0.0
 var window_glance := 0.0
@@ -2351,6 +2407,7 @@ func set_viseme(opening: float, rounding: float) -> void:
 	_viseme = Vector2(clampf(opening,0.0,1.0),clampf(rounding,0.0,1.0))
 
 func react_to(cue: String) -> void:
+	_hand_cue = -1.0 if cue=="fury" else (1.0 if cue=="smirk" else 0.0)
 	_accent = 0.0
 	_intent = EXPRESSION_KEYS.get(cue,Vector4.ZERO)
 	_reaction_age = 0.0
@@ -2547,14 +2604,17 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		var arch := 0.016*appraisal[i]-0.005*appraisal[1-i]+0.012*gather-0.006*mouth_pose[1-i]+0.040*raised-0.011*attended-0.012*beat+0.005*breath*side-0.004*blink
 		_offset(brows[i],Vector3(-side*0.008*pressure,arch,0.004*raised))
 	rig.set_bone_pose_rotation(beard,Quaternion(Vector3.RIGHT,0.013*sin(time*1.9)+beat*0.047+0.022*voice.x))
+	hands.stroke = clampf(_reaction_age/1.98,0.0,1.0)
+	hands.outcome = _hand_cue*smoothstep(0.12,0.48,_reaction_age)*(1.0-smoothstep(1.02,1.93,_reaction_age))
 	hands.pose(rig,digits,time,_gesture_clock(),selected,beat,progress,mood,suspicion,attended)
+	hands.light(hearth.x)
 	for i: int in range(2):
 		var sweep := beat if selected >= 0 and selected != i else 0.0
 		var support := _brace(i,sweep)
 		if sleeves.size() == 2:
 			var load_side := left if i == 0 else right
 			var offset := _velvet_step(i,time,support)
-			sleeves[i].set_shader_parameter("strain",Vector2(sweep,breath+0.66*load_side))
+			sleeves[i].set_shader_parameter("strain",Vector2(sweep+0.48*hands.carry*(1-i),breath+0.66*load_side+0.14*hands.outcome))
 			sleeves[i].set_shader_parameter("velvet_motion",Vector3(offset.x,offset.y,1.0))
 
 func _offset(bone: int, delta: Vector3) -> void:

@@ -344,6 +344,7 @@ func _perform(delta: float) -> void:
 			if RunState.boss_defeated and not uid.is_empty() and uid != _acknowledged_road:
 				_acknowledged_road = uid
 				body_study.react_to("respect")
+				body_study._hand_cue = -1.0
 		body_study.act(delta,inspected>=0 or selected>=0 or hovered>=0,false)
 		return
 	var table := get_parent()
@@ -381,6 +382,12 @@ func _perform(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	_perform(delta)
+	if body_study!=null and not menu_view:
+		var circle = get_node_or_null("FateCircle")
+		if circle!=null and circle.count>0 and not circle.waiting and selected<0:
+			body_study.hands.deal(circle.age+delta,circle.count==12)
+		else:
+			body_study.hands.deal(5.0,false)
 	super._process(delta)
 	if body_study != null and not menu_view:
 		var rig := body_study.rig
@@ -430,7 +437,7 @@ uniform vec4 roots23;
 varying vec3 world;
 void vertex(){world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;}
 float contact(vec3 tip){
-	vec2 p=(world.xz-tip.xy)/vec2(0.122,0.187);
+	vec2 p=(world.xz-tip.xy)/(vec2(0.114,0.171)*(1.0+0.49*(1.0-tip.z)));
 	float d=dot(p,p);
 	float core=(1.0-smoothstep(0.018,0.38,d))*tip.z;
 	float outer=(1.0-smoothstep(0.04,1.38,d))*tip.z;
@@ -498,6 +505,7 @@ func _update_contact() -> void:
 			material.set_shader_parameter("second_cast",secondary*throw_length)
 			material.set_shader_parameter("cast_offset",Vector3(offset.x,offset.y,lift))
 			var fingers = body_study.hands
+			var bearing := Vector4.ZERO
 			var thumb := rig.to_global(rig.get_bone_global_pose(fingers.thumbs[i])*fingers.thumb_pads[i])
 			material.set_shader_parameter("thumb",Vector3(thumb.x,thumb.z,1.0-smoothstep(1.105,1.22,thumb.y)))
 			var first := Vector3.ZERO
@@ -510,8 +518,10 @@ func _update_contact() -> void:
 					material.set_shader_parameter("roots01" if index==1 else "roots23",Vector4(first.x,first.z,knuckle.x,knuckle.z))
 				var idx := 4*i+index
 				var tip := rig.to_global(rig.get_bone_global_pose(fingers.tips[idx])*fingers.pads[idx])
-				var darkness := 1.0-smoothstep(1.105,1.22,tip.y)
+				bearing[index] = 1.0-smoothstep(1.096,1.133,tip.y)
+				var darkness := (1.0-smoothstep(1.105,1.22,tip.y))*(0.74+0.26*bearing[index])
 				material.set_shader_parameter("tip"+str(index),Vector3(tip.x,tip.z,darkness))
+			fingers.palms[i].set_shader_parameter("bearing",bearing)
 
 func _build_props() -> void:
 	# Bounced light from the two flanking lanterns.

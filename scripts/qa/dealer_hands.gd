@@ -45,6 +45,8 @@ func bind(skel: Skeleton3D, digits: Array[int], wrists: Array[int]) -> void:
 		var thumb := _bone(skel,wrists[hand],"ThumbTip"+suffix,_form(side,1.438,0.369,1.777))
 		thumbs.append(thumb)
 		thumb_pads.append(skel.get_bone_global_rest(thumb).affine_inverse()*_form(side,1.402,0.304,1.869))
+		# A single rigid axle drives the stone, claws and shank together.
+		settings.append(_bone(skel,digits[hand*4+1],"Setting"+suffix,_joint(side,1,0.246,0.422)))
 		for prefix in ["Hand","Signets"]:
 			var part := skel.get_node(prefix+suffix) as MeshInstance3D
 			_fit(part,skel,hand,digits,wrists[hand])
@@ -68,6 +70,7 @@ func _fit(part: MeshInstance3D, skel: Skeleton3D, hand: int, digits: Array[int],
 		for bone: int in [middle[hand*4+i],tips[hand*4+i]]:
 			skin.add_bind(bone,skel.get_bone_global_rest(bone).affine_inverse())
 	skin.add_bind(thumbs[hand],skel.get_bone_global_rest(thumbs[hand]).affine_inverse())
+	skin.add_bind(settings[hand],skel.get_bone_global_rest(settings[hand]).affine_inverse())
 	var source := part.mesh
 	var shaped := ArrayMesh.new()
 	for s in source.get_surface_count():
@@ -77,7 +80,7 @@ func _fit(part: MeshInstance3D, skel: Skeleton3D, hand: int, digits: Array[int],
 		if nail or String(part.name).begins_with("Hand"):
 			_weights(data,slots,base,nail)
 		else:
-			_jewel(data,mat.resource_name.begins_with("Garnet"),slots)
+			_jewel(data,mat.resource_name.begins_with("Garnet"),slots,base+9)
 		shaped.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,data)
 		shaped.surface_set_material(s,mat)
 		shaped.surface_set_name(s,source.surface_get_name(s))
@@ -210,7 +213,7 @@ func _weights(data: Array, slots: PackedInt32Array, base: int, nail: bool) -> vo
 			points[j].z -= 0.003*edge
 			# Narrow only the free corners. Keep the root inside its fold.
 			points[j].x -= 0.0025*x*y*y
-			points[j].z += 0.0016*(1.0-x*x)*y
+			points[j].z += 0.0016*(1.0-x*x)*y+0.0011*y*y*y*sin(7.4*x+float(finger)*2.8)
 			normals[j] = (normals[j]+Vector3(0.17*x,0.0,0.11*(y-0.4))).normalized()
 	_surface_normals(data,points,normals,edited)
 	data[Mesh.ARRAY_BONES] = bones
@@ -218,7 +221,7 @@ func _weights(data: Array, slots: PackedInt32Array, base: int, nail: bool) -> vo
 	data[Mesh.ARRAY_VERTEX] = points
 	data[Mesh.ARRAY_NORMAL] = normals
 
-func _jewel(data: Array, gem: bool, slots: PackedInt32Array) -> void:
+func _jewel(data: Array, gem: bool, slots: PackedInt32Array, setting: int) -> void:
 	# The geometric centre survives even on primitives without exported UVs.
 	var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
 	var bones: PackedInt32Array = data[Mesh.ARRAY_BONES]
@@ -229,15 +232,19 @@ func _jewel(data: Array, gem: bool, slots: PackedInt32Array) -> void:
 		bounds = bounds.expand(p)
 	for j in points.size():
 		var p := points[j]
+		var band := slots[bones[j*4]]
+		if band==1:
+			bones[j*4] = setting
 		if gem:
 			st[j] = Vector2((p.x-bounds.position.x)/bounds.size.x,(p.z-bounds.position.z)/bounds.size.z)
 		else:
-			var i := clampi(slots[bones[j*4]],0,2)
+			var i := clampi(band,0,2)
 			var center := _joint(signf(p.x),i,0.246,0.422)
 			var d := p-center
 			# Seam lies beneath the finger. Encode the band number and cross section.
 			st[j] = Vector2(atan2(d.x,d.y)/TAU+0.5+2.0*i,0.5+(d.z+0.23*d.y)/0.042)
 	data[Mesh.ARRAY_TEX_UV2] = st
+	data[Mesh.ARRAY_BONES] = bones
 
 # Independent MCP extension and PIP flexion. Let the distal joint trail
 # slightly on the rise and straighten before the pad reaches the table.
@@ -252,19 +259,26 @@ func pose(skel: Skeleton3D, digits: Array[int], time: float, pause: float, selec
 		var sweep := clampf(beat,0,1) if selected>=0 and selected!=hand else 0.0
 		var polish := watch if hand==1 else 0.0
 		var turn := polish*(0.5+0.5*cos(6.7*(pause-9.60)))
+		var hold := grip if hand==0 else 0.0
+		var free := (1.0-hush)*(1.0-hold)*(1.0-sweep)
+		var close := maxf(-outcome,0.0)*free
+		var caress := maxf(outcome,0.0)*free
+		var spin := (0.14*turn-0.047*polish)*free
+		skel.set_bone_pose_rotation(settings[hand],Quaternion(Vector3(0,-0.22,1).normalized(),spin))
 		var thumb := 0.16*polish+0.12*turn+0.34*sweep+0.023*attention
+		thumb = lerpf(thumb*(1.0-hush)+0.23*close,0.0,hold)
 		skel.set_bone_pose_rotation(thumbs[hand],Quaternion(Vector3.UP,side*thumb*0.94)*Quaternion(Vector3.RIGHT,-thumb))
 		for finger in 4:
 			var index := hand*4+finger
 			var tap := 0.0
 			var gather := 0.0
 			if hand==0:
-				for start: float in [5.31,6.25,21.72]:
+				for start: float in [5.31,6.25,6.82,21.72]:
 					var t := pause-start-0.119*(3-finger)
 					var scale: float = [1.0,0.94,0.81,0.47][finger]
 					if start>6.0 and finger>1:
 						continue
-					if start>20.0 and finger==1:
+					if start>6.5 and finger==1:
 						continue
 					tap += scale*smoothstep(0.0,0.226,t)*(1.0-smoothstep(0.247,0.36,t))
 					gather += scale*smoothstep(0.061,0.254,t)*(1.0-smoothstep(0.254,0.349,t))
@@ -289,8 +303,48 @@ func pose(skel: Skeleton3D, digits: Array[int], time: float, pause: float, selec
 			var fan := side*(finger-1.4)*(0.023-0.043*curl)
 			if finger==1 or finger==2:
 				fan += side*(1.0 if finger==1 else -1.0)*0.031*twist
-			var value := flex[index].lerp(Vector3(lift,fold,fan),blend)
+			var tense := close*(0.76+0.24*lead)
+			var drag := caress*sin(stroke*TAU-0.49*finger)
+			lift += 0.33*tense+0.037*caress+0.028*drag
+			fold += 0.79*tense+0.063*caress+0.054*drag
+			fan += side*(0.026*drag-0.012*tense*(finger-1.5))
+			var target := Vector3(lift,fold,fan).lerp(Vector3(0.006,0.0,0.0),hush)
+			var value := flex[index].lerp(target,blend)
+			if hold>0.0:
+				var pinch := Vector3(PINCH_LIFT+opening,0.0,0.0322) if finger==0 else Vector3(0.09-0.016*finger,0.083,0.0)
+				value = value.lerp(pinch,hold)
 			flex[index] = value
 			skel.set_bone_pose_rotation(digits[index],Quaternion(Vector3.UP,value.z)*Quaternion(Vector3.RIGHT,-value.x))
 			skel.set_bone_pose_rotation(middle[index],Quaternion(Vector3.RIGHT,value.y))
 			skel.set_bone_pose_rotation(tips[index],Quaternion(Vector3.RIGHT,0.59*value.y))
+
+var palms: Array[ShaderMaterial] = [null,null]
+var nails: ShaderMaterial
+var opening := 0.0
+var grip := 0.0
+var carry := 0.0
+var hush := 0.0
+var outcome := 0.0
+var stroke := 0.0
+const PINCH_LIFT := 0.390
+var settings: Array[int] = []
+
+func light(heat: float) -> void:
+	if nails==null:
+		return
+	nails.set_shader_parameter("flame",heat)
+	for hand in 2:
+		var load := Vector4.ZERO
+		for j in 4:
+			var v := flex[hand*4+j]
+			load[j] = clampf(1.75*v.y+0.8*v.x,0.0,1.0)
+		palms[hand].set_shader_parameter("effort",load)
+		palms[hand].set_shader_parameter("flame",heat)
+
+# The stage samples this before arm IK. The sheet then follows the solved
+# wrist in the same frame. The final link arrests the idle before it parts.
+func deal(age: float, final_link: bool) -> void:
+	grip = smoothstep(-0.17,-0.015,age)*(1.0-smoothstep(0.258,0.418,age))
+	carry = grip*(0.22+0.78*smoothstep(-0.02,0.203,age))
+	opening = 0.078*(1.0-smoothstep(0.0,0.070,age))+0.126*smoothstep(0.182,0.255,age)
+	hush = smoothstep(0.42,0.62,age)*(1.0-smoothstep(0.95,1.28,age)) if final_link else 0.0
