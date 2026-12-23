@@ -43,8 +43,8 @@ func _run() -> void:
 	for j in 8:
 		assert(rig.get_bone_parent(fingers.tips[j])==fingers.middle[j])
 		assert(rig.get_bone_parent(fingers.middle[j])==actor.digits[j])
-	var offers := RunState.current_offer_ids.duplicate()
-	for take in ["table","drum","stone","lift","candle","return"]:
+	var offers: Array = RunState.current_offer_ids.duplicate()
+	for take: String in ["table","drum","stone","lift","candle","return"]:
 		var hand := 1 if take=="stone" or take=="candle" else 0
 		var side := float(hand*2-1)
 		var target := wrist[hand]+Vector3(side*0.023,-0.035,0.708)
