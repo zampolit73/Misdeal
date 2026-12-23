@@ -31,6 +31,7 @@ var waiting := false
 var _thread: Node
 var _touch: Button
 var _first_deal := false
+var _dealer: Node3D
 var _hint: Control
 var _hint_y := 0.0
 var _last_pose := Vector3(-1,-1,-1)
@@ -45,6 +46,8 @@ func install(host: Control, deck: Node, offers: Array[Button]) -> void:
 	table = host
 	road = deck != null
 	camera = get_parent().camera
+	if get_parent().has_method("table_wake"):
+		_dealer = get_parent().body_study
 	_deal.assign(offers)
 	for button in _deal:
 		OFFER.set_seated(button,true)
@@ -213,16 +216,30 @@ func _pose(t: float) -> void:
 			piece.visible = u > 0
 		elif i == count-1 and age < FLIGHT+0.21:
 			var u := clampf(age/FLIGHT,0.0,1.0)
-			p = (center+Vector3(-0.55,0.20,1.19)).lerp(target,smoothstep(0.0,1.0,u))
+			var start := center+Vector3(-0.55,0.20,1.19)
+			var yaw := roll-0.38
+			var clear := 1.0
+			if is_instance_valid(_dealer):
+				# Face down. The .91 x 1.37 sheet has a .014 thick rim.
+				# Seat its short edge across the thumb nail and index pad.
+				var edge := Vector3(0.455,0.0,0.685).rotated(Vector3.UP,PI/4.0)
+				start = _dealer.deal_corner(age)+edge*0.545
+				# Slide the edge out before rolling it over. Same landing tick.
+				var slide := smoothstep(0.182,0.321,age)
+				start += Vector3(0.178,0.0,0.176)*slide
+				clear = smoothstep(0.254,0.36,age)
+				u = clampf((age-0.254)/(FLIGHT-0.254),0.0,1.0)
+				yaw = PI/4.0
+			p = start.lerp(target,smoothstep(0.0,1.0,u))
 			# Approach tangent to the felt, slide a few centimetres and
 			# settle without changing when the breaking link is released.
 			var land := clampf(elapsed/0.21,0.0,1.0)
 			var glide := smoothstep(0.61,1.0,u)*(1.0-land)*(1.0-land)
 			p.z += 0.10*glide
-			p.y += 0.64*sin(PI*u)+0.027*sin(PI*land)*(1.0-land)
+			p.y += 0.64*clear*sin(PI*u)+0.027*sin(PI*land)*(1.0-land)
 			curve = 0.097*sin(PI*u)+0.025*sin(PI*land)*(1.0-land)
 			width *= 1.0+0.46*sin(PI*u)
-			roll -= 0.38*(1.0-u)
+			roll = lerpf(yaw,roll,smoothstep(0.0,1.0,u))
 			flip = PI*(1.0-smoothstep(0.10,0.78,u))
 			piece.visible = age >= 0
 		else:
