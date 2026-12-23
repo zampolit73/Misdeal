@@ -2,6 +2,7 @@ extends Node3D
 ## Presentation only. A single set of pieces stays on the actual table through
 ## inspection, selection and return. No extra Camera3D, offers or save fields.
 const PRINT := preload("res://scripts/table/fate_table_print.gd")
+const RITUAL := preload("res://scripts/table/fate_table_ritual.gd")
 const CHAINS := preload("res://scripts/table/fate_table_chains.gd")
 const READER := preload("res://scripts/table/fate_table_reader.gd")
 const ART := preload("res://scripts/ui/card_art_catalog.gd")
@@ -17,6 +18,7 @@ var road := false
 var table: Control
 var camera: Camera3D
 var chains := CHAINS.new()
+var ritual := RITUAL.new()
 var glow: Sprite3D
 var sheet: Texture2D
 var zoom := 0.0
@@ -90,13 +92,15 @@ func install(host: Control, deck: Node, offers: Array[Button]) -> void:
 	art.append(deck._offer_art(deck.RUN.BOSS) if road else ART.get_run_card_texture(RunState.BOSS_CARD_ID))
 	captions.append("Гарт" if road else "Надзиратель")
 	details.append("Путь открыт" if count == 12 else "Цепи падут после IV, VIII и XII карт")
-	sheet = PRINT.build(self,art,count)
+	sheet = PRINT.build(self,art,count,captions)
 	glow = _piece(15)
 	for i in 13:
 		shade.append(_piece(14))
 		cards.append(_piece(i))
 		cards[i].name = "Fate"+PRINT.ROMAN[i]
 	add_child(chains)
+	add_child(ritual)
+	ritual.mount(get_parent(),road)
 	_watch_return()
 	_pose(0.0)
 
@@ -167,6 +171,7 @@ func _process(delta: float) -> void:
 	if stamp != _last_pose:
 		_pose(t)
 		_last_pose = stamp
+	ritual.advance(delta,count,age-FLIGHT,cards[12].position,chains.scale.x,chains)
 
 func _pose(t: float) -> void:
 	var center := Vector3(0,TABLE_Y,lerpf(-0.79,0.20,t))
@@ -190,8 +195,8 @@ func _pose(t: float) -> void:
 			target.x += lerpf(sin(a)*1.82,station*(1.0 if i<6 else -1.0),t)
 			target.z += lerpf(-cos(a)*1.03,depth,t)
 		var piece := cards[i]
-		var width := lerpf(0.72,1.03,t) if i==12 else unit
-		var roll := -sin(a*2)*0.055
+		var width := lerpf(0.72,1.09,t) if i==12 else unit
+		var roll := -sin(a*2)*0.095 + (0.036*sin(i*4.7) if i<12 else 0.0)
 		var p := target
 		var flip := 0.0
 		if _first_deal and i < 12 and age < 1.2:
@@ -219,7 +224,7 @@ func _pose(t: float) -> void:
 			chains.scale = Vector3.ONE*width
 			glow.position = center+Vector3.UP*0.002
 			glow.scale = Vector3.ONE*width*(2.2+1.2*pulse)
-			glow.modulate.a = (0.54 if sealed else 0.10)+pulse
+			glow.modulate.a = (0.07 if sealed else 0.02)+pulse*0.29
 		if selected == i and i < 12 and (age >= FLIGHT or i != count-1):
 			p.y += 0.085*t
 			width *= 1.0+0.06*t
