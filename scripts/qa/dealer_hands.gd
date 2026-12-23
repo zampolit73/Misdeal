@@ -7,6 +7,7 @@ var tips := PackedInt32Array()
 var thumbs := PackedInt32Array()
 var pads := PackedVector3Array()
 var thumb_pads := PackedVector3Array()
+var lift_tail := PackedFloat32Array()
 var flex := PackedVector3Array()
 var last_time := -INF
 var stone: ShaderMaterial
@@ -30,6 +31,7 @@ func _joint(side: float, i: int, f: float, height: float) -> Vector3:
 
 func bind(skel: Skeleton3D, digits: Array[int], wrists: Array[int]) -> void:
 	flex.resize(8)
+	lift_tail.resize(8)
 	for hand in 2:
 		var side := 2.0*hand-1.0
 		var suffix := "L" if hand==0 else "R"
@@ -82,12 +84,68 @@ func _fit(part: MeshInstance3D, skel: Skeleton3D, hand: int, digits: Array[int],
 	part.skin = skin
 	part.mesh = shaped
 
+# Shape the pads and the fitted nail plates in the same bind space.
+# The lateral axis follows the thumb, about 25 degrees off the other digits.
+func _pad(p: Vector3, finger: int) -> Vector3:
+	var side := signf(p.x)
+	if finger<0:
+		if p.z<1.754 or absf(p.x)>1.56:
+			return p
+		var forward := Vector3(-0.426*side,0,0.905).normalized()
+		var lateral := Vector3(forward.z,0,-forward.x)
+		var origin := Vector3(1.429*side,0.363,1.874)
+		var local := p-origin
+		var t := local.dot(forward)
+		var x := local.dot(lateral)
+		var mask := smoothstep(-0.097,-0.032,t)*(1.0-smoothstep(0.064,0.102,absf(x)))
+		# Roll the upper pad towards the nail. Keep the weight-bearing
+		# underside level and replace the flat end with an oval cap.
+		var top := smoothstep(-0.054,0.04,local.y)
+		var bulge := maxf(0.0,1.0-pow(absf(x)/0.058,2.0)-pow(absf(local.y)/0.078,2.0))
+		var along := 0.014*bulge*smoothstep(0.018,0.057,t)+0.016*top
+		var edge := smoothstep(0.022,0.066,t)
+		var trim := (-0.11*edge+0.052*(1.0-edge))*x
+		var height := -0.009*edge*top+0.005*edge*(1.0-top)
+		return p+mask*(lateral*trim+forward*along+Vector3.UP*height)
+	var tip := _joint(side,finger,0.91,0.33)
+	var depth := p.z-tip.z
+	if depth < -0.069:
+		return p
+	var x := (p.x-tip.x)/(0.042 if finger==3 else 0.051)
+	var roll := smoothstep(-0.034,0.037,depth)
+	var taper := 1.0-0.09*roll
+	var soft := maxf(0.0,1.0-x*x)
+	var cap := 0.0065*soft*roll-0.0035*roll*(1.0-soft)
+	return Vector3(lerpf(tip.x,p.x,taper),p.y+0.003*roll*(1.0-soft),p.z+cap)
+
+func _surface_normals(data: Array, points: PackedVector3Array, normals: PackedVector3Array, edited: PackedByteArray) -> void:
+	var idx: PackedInt32Array = data[Mesh.ARRAY_INDEX]
+	var smooth := PackedVector3Array()
+	smooth.resize(points.size())
+	for i in range(0,idx.size(),3):
+		var a := idx[i]
+		var b := idx[i+1]
+		var c := idx[i+2]
+		if edited[a]+edited[b]+edited[c]==0:
+			continue
+		var n := (points[c]-points[a]).cross(points[b]-points[a])
+		smooth[a] += n
+		smooth[b] += n
+		smooth[c] += n
+	for i in points.size():
+		if edited[i] and smooth[i].length_squared()>1e-18:
+			var n := smooth[i].normalized()
+			if n.dot(normals[i])>0.0:
+				normals[i] = normals[i].lerp(n,0.79).normalized()
+
 func _weights(data: Array, slots: PackedInt32Array, base: int, nail: bool) -> void:
 	var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
 	var uv: PackedVector2Array = data[Mesh.ARRAY_TEX_UV]
 	var bones: PackedInt32Array = data[Mesh.ARRAY_BONES]
 	var weights: PackedFloat32Array = data[Mesh.ARRAY_WEIGHTS]
 	var normals: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
+	var edited := PackedByteArray()
+	edited.resize(points.size())
 	var roots := PackedInt32Array([-1,-1,-1,-1])
 	for k in slots.size():
 		if slots[k]>=0:
@@ -121,6 +179,9 @@ func _weights(data: Array, slots: PackedInt32Array, base: int, nail: bool) -> vo
 		if weights[k]<0.999 or slots[bones[k]] < -1:
 			continue
 		var finger := slots[bones[k]]
+		var shaped := _pad(points[j],finger)
+		edited[j] = int(nail or shaped!=points[j])
+		points[j] = shaped
 		var to := base+8
 		var amount := 1.0
 		if finger==-1:
@@ -147,7 +208,11 @@ func _weights(data: Array, slots: PackedInt32Array, base: int, nail: bool) -> vo
 			var edge := smoothstep(0.73,1.0,absf(x))*smoothstep(0.66,1.0,y)
 			points[j] += normals[j]*(0.00068+0.0013*crown-0.0014*edge)
 			points[j].z -= 0.003*edge
+			# Narrow only the free corners. Keep the root inside its fold.
+			points[j].x -= 0.0025*x*y*y
+			points[j].z += 0.0016*(1.0-x*x)*y
 			normals[j] = (normals[j]+Vector3(0.17*x,0.0,0.11*(y-0.4))).normalized()
+	_surface_normals(data,points,normals,edited)
 	data[Mesh.ARRAY_BONES] = bones
 	data[Mesh.ARRAY_WEIGHTS] = weights
 	data[Mesh.ARRAY_VERTEX] = points
@@ -186,8 +251,9 @@ func pose(skel: Skeleton3D, digits: Array[int], time: float, pause: float, selec
 		var side := hand*2.0-1.0
 		var sweep := clampf(beat,0,1) if selected>=0 and selected!=hand else 0.0
 		var polish := watch if hand==1 else 0.0
-		var thumb := 0.11*polish+0.19*sweep+0.017*attention
-		skel.set_bone_pose_rotation(thumbs[hand],Quaternion(Vector3.UP,side*thumb*0.67)*Quaternion(Vector3.RIGHT,-thumb))
+		var turn := polish*(0.5+0.5*cos(6.7*(pause-9.60)))
+		var thumb := 0.16*polish+0.12*turn+0.34*sweep+0.023*attention
+		skel.set_bone_pose_rotation(thumbs[hand],Quaternion(Vector3.UP,side*thumb*0.94)*Quaternion(Vector3.RIGHT,-thumb))
 		for finger in 4:
 			var index := hand*4+finger
 			var tap := 0.0
@@ -202,15 +268,24 @@ func pose(skel: Skeleton3D, digits: Array[int], time: float, pause: float, selec
 						continue
 					tap += scale*smoothstep(0.0,0.226,t)*(1.0-smoothstep(0.247,0.36,t))
 					gather += scale*smoothstep(0.061,0.254,t)*(1.0-smoothstep(0.254,0.349,t))
-			var twist := polish*(0.54+0.46*cos(7.6*(pause-9.47)))
-			var arch := polish*float([0.040,0.174,0.105,0.026][finger])
+			var twist := turn
+			var arch := polish*float([0.038,0.146,0.072,0.018][finger])+turn*float([0.066,0.124,0.042,0.021][finger])
 			var lead := float(finger)/3.0
-			var curl := sweep*(0.68+0.32*sin(PI*(progress-0.18*lead)))*(0.32+0.68*lead)
+			# The index leads the throw. The outer fingers close later and
+			# unfurl one by one while the wrist returns to the table.
+			var lag := 0.16*lead
+			var release := smoothstep(0.51+lag,0.82+0.16*lead,progress)
+			var curl := sweep*smoothstep(0.04,0.25+lag,progress)*(1.0-release)*(0.18+0.99*lead)
+			var settle := smoothstep(0.58,0.79,progress)*(1.0-smoothstep(0.87,1.0,progress))
+			if selected>=0 and selected!=hand:
+				lift_tail[index] = (0.162-0.033*finger)*settle
+			else:
+				lift_tail[index] *= 1.0-blend
 			var feel := smoothstep(0.02,0.86,absf(mood))*0.042*(0.65+0.35*sin(3.7*time+index))
 			feel += (0.049*attention+0.103*suspicion) if finger==0 else 0.009*attention
 			var lift := 0.005+0.005*sin(1.81*time+index)+0.008*lead
-			lift += (0.34*tap+arch+feel)*(1.0-sweep)+0.122*curl
-			var fold := (0.21*gather+0.87*arch+feel*0.71)*(1.0-sweep)+0.39*curl
+			lift += (0.34*tap+arch+feel)*(1.0-sweep)+0.097*curl+lift_tail[index]
+			var fold := (0.21*gather+0.87*arch+feel*0.71)*(1.0-sweep)+0.426*curl+0.53*lift_tail[index]
 			var fan := side*(finger-1.4)*(0.023-0.043*curl)
 			if finger==1 or finger==2:
 				fan += side*(1.0 if finger==1 else -1.0)*0.031*twist

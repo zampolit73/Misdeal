@@ -11,6 +11,7 @@ on:
       - 'scripts/qa/table_3d_stage.gd'
       - 'tools/table_3d/body.glb'
       - 'scripts/qa/dealer_body.gd'
+      - 'scripts/qa/dealer_hands.gd'
       - 'scripts/qa/dealer_drape.gd'
       - 'tools/table_3d/check_drape.gd'
       - 'scripts/qa/dealer_fabric.gd'
