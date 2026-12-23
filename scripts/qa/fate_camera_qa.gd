@@ -8,6 +8,7 @@ const REJECTED := ["false_weights", "grave_bell", "jack", "debtor_bones", "candl
 	"bone_shepherd", "bone_swarm", "gallows_volley", "last_camp", "wizard_tithe", "faceless_card", "curse_forge"]
 var peaks := {}
 var first_castle_mesh: Mesh
+var first_rim: Mesh
 var out := OS.get_environment("MISDEAL_FATE_TEST")
 
 func _ready() -> void:
@@ -70,6 +71,12 @@ func _take(n: int, automatic: bool) -> void:
 	assert(table.has_node("DealerHall/FateCircle"))
 	var ring := table.get_node("DealerHall/FateCircle")
 	var camera: Camera3D = ring.camera
+	var rim := table.get_node("DealerHall/TurnedRim") as MeshInstance3D
+	if first_rim == null:
+		first_rim = rim.mesh
+		assert(first_rim.get_surface_count()==1)
+		print("RIM_TRIANGLES ",first_rim.get_faces().size()/3)
+	assert(rim.mesh==first_rim)
 	var owner: Control
 	if not automatic:
 		await _frames(48)
@@ -160,12 +167,45 @@ func _inspect(table: Node) -> void:
 			await RenderingServer.frame_post_draw
 			var frame := viewport.get_texture().get_image()
 			assert(frame.save_jpg(out.path_join("craft%d_%03d.jpg" % [k,f]),0.95)==OK)
+	await _carving(lens)
 	viewport.canvas_cull_mask = mask
 	viewer.make_current()
 	lens.queue_free()
 	await _frames(2)
 	assert(viewport.get_camera_3d()==viewer)
 	print("CRAFT_VIEW_PASS")
+
+
+# Continuous orbital paths around the real rim. Capture the changing
+# grazing reflection, the vertical apron and the candle-side return.
+func _carving(lens: Camera3D) -> void:
+	var ritual = lens.get_parent().ritual
+	var low := Vector3.ONE*10.0
+	var high := Vector3.ZERO
+	for take in 3:
+		for f in 72:
+			var u := smoothstep(0.0,1.0,float(f)/71.0)
+			var theta: float = [1.82-0.50*u,1.30+0.42*u,-0.08+0.18*u][take]
+			var outward := Vector3(cos(theta),0,sin(theta))
+			var focus: Vector3 = [outward*3.88+Vector3.UP*1.078,
+				outward*4.324+Vector3.UP*(0.91+0.12*u),
+				Vector3(3.71,1.20+0.22*u,-0.21)][take]
+			var pitch: float = [1.13+0.55*u,0.12+0.47*u,0.58+1.04*u][take]
+			var distance: float = [0.93-0.37*u,1.11+0.19*u,1.97-0.30*u][take]
+			var pan: float = [-0.69+0.91*u,0.41-0.84*u,-1.32+0.91*u][take]
+			lens.position = focus+outward.rotated(Vector3.UP,pan)*distance+Vector3.UP*pitch
+			lens.look_at(lens.get_parent().to_global(focus))
+			await RenderingServer.frame_post_draw
+			var lamps: Vector3 = ritual.rim.get_shader_parameter("firelight")
+			assert(lamps==ritual.finish.get_shader_parameter("firelight"))
+			assert(lamps==ritual.patina.get_shader_parameter("firelight"))
+			low = low.min(lamps)
+			high = high.max(lamps)
+			var frame := get_viewport().get_texture().get_image()
+			assert(frame.save_jpg(out.path_join("oak%d_%03d.jpg" % [take,f]),0.968)==OK)
+	for i in 3:
+		assert(low[i]>0.0 and high[i]-low[i]>0.32 and high[i]<1.9)
+	print("CARVING_PASS ",low," ",high)
 
 
 # Same lighting and live models as F5. Only the test can move the inspection
@@ -313,6 +353,8 @@ func _road() -> void:
 	assert(ring.captions[12] == "Гарт")
 	var road_mesh := ring.ritual.get_node("DeskFittings") as MeshInstance3D
 	assert(road_mesh.mesh!=first_castle_mesh)
+	assert(stage.get_node("TurnedRim").mesh==first_rim)
+	assert(ring.ritual.rim.get_shader_parameter("firelight").x>0)
 	assert(not ring.ritual.plate.visible and not ring.ritual.clasp.visible)
 	assert(stage.has_node("DrawPile/Leaves/UpperCard/CompassLeaf"))
 	assert(road_mesh.mesh.get_aabb().position.x>3.0)

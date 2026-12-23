@@ -6,6 +6,7 @@ const SURFACE := 1.086
 const PROPS := preload("res://scripts/table/fate_table_props.gd")
 var patina: ShaderMaterial
 var finish: ShaderMaterial
+var rim: ShaderMaterial
 var clasp: MeshInstance3D
 var plate: MeshInstance3D
 var flames: Array[MeshInstance3D] = []
@@ -16,6 +17,9 @@ var strength := 0.0
 
 func mount(stage: Node, road: bool) -> void:
 	finish = stage._hide_material
+	var edge := stage.get_node_or_null("TurnedRim") as MeshInstance3D
+	if edge != null:
+		rim = edge.material_override
 	if finish != null:
 		finish.set_shader_parameter("velvet",VELVET)
 		finish.set_shader_parameter("desk_book",not road)
@@ -37,22 +41,39 @@ func mount(stage: Node, road: bool) -> void:
 		flames.append(flame)
 	light = OmniLight3D.new()
 	light.position = PROPS.TRAY+Vector3.UP*(SURFACE+0.95)
-	light.light_color = Color("ff873c")
-	light.omni_range = 1.68
+	light.omni_range = 2.03
+	light.light_color = Color("ffac59")
 	add_child(light)
 
 func _exit_tree() -> void:
+	if rim != null:
+		rim.set_shader_parameter("firelight",Vector3.ZERO)
 	if finish != null:
+		finish.set_shader_parameter("firelight",Vector3.ZERO)
 		finish.set_shader_parameter("ritual",Vector4.ZERO)
 		finish.set_shader_parameter("velvet",null)
 
 func advance(delta: float, count: int, flight_time: float, center: Vector3, width: float, chains: Node3D) -> void:
 	clock += delta
+	# One slow cross-draught, three different wicks. Drive the flame,
+	# wax and reflections together without three more shadow maps.
+	var wind := sin(2.73*clock)+0.42*sin(4.21*clock+1.14)
+	var power_w := Vector3.ZERO
 	for i in flames.size():
-		var flicker := sin(clock*9.7+i)+0.65*sin(clock*13.1-i)
-		flames[i].rotation.z = 0.094*flicker
-		flames[i].scale.y = 1.0+0.082*flicker
-	light.light_energy = 1.04+0.091*sin(clock*9.7)+0.047*sin(clock*13.1)
+		var flutter := sin(clock*(7.7+i*0.51)+i*2.4)+0.58*sin(clock*12.4-i)
+		var flame := flames[i]
+		var glow := 1.0+0.105*wind+0.085*flutter
+		flame.rotation.z = 0.094*wind+0.081*flutter
+		flame.scale.y = glow*(1.08-0.075*i)
+		power_w[i] = glow*glow*(1.0-0.11*i)
+	var energy := power_w.dot(Vector3(0.45,0.37,0.28))
+	light.light_energy = 1.27*energy
+	light.position = PROPS.TRAY+Vector3(0.032*wind,SURFACE+0.67+0.076*energy,0.015*wind)
+	if rim != null:
+		rim.set_shader_parameter("firelight",power_w)
+	if finish != null:
+		finish.set_shader_parameter("firelight",power_w)
+	patina.set_shader_parameter("firelight",power_w)
 	patina.set_shader_parameter("flicker",light.light_energy)
 	# Ramp up on landing, never anticipate the next offer. The final surge
 	# dies back after the lock breaks so the boss illustration stays legible.

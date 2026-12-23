@@ -39,6 +39,7 @@ jobs:
           sed -i '/^AchievementNotice=/a FateCameraQA="*res://scripts/qa/fate_camera_qa.gd"' project.godot
           timeout 1190 xvfb-run -a "$godot" --verbose --path . --quit-after 2150 --fixed-fps 24 --resolution 1280x720 --audio-driver Dummy 2>&1 | tee "$out/play.log"
           grep -q "LENS_PASS reliquary" "$out/play.log"
+          grep -q CARVING_PASS "$out/play.log"
           grep -q CRAFT_VIEW_PASS "$out/play.log"
           grep -q FATE_CAMERA_PASS "$out/play.log"
           if grep -Eq '^ERROR:|SCRIPT ERROR|Shader compilation failed' "$out/play.log"; then exit 1; fi
