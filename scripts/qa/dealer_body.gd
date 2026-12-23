@@ -864,7 +864,7 @@ uniform vec4 bearing;
 uniform float handed;
 uniform float flame;
 // HandRest tracks the fitted palm even while IK pins the wrist.
-// Stay off the nail seats and the three signet bands at t=0.246.
+// Stay off the nail seats and the ring seats.
 void vertex(){
 	float step_x=0.091+0.025*clamp((UV.y-0.438)*3.54,0.0,1.0);
 	float shaft=(UV.x-0.394)/step_x;
@@ -880,7 +880,7 @@ void vertex(){
 	float arch=0.5+0.5*sin(1.34*index_f+handed);
 	float vein_x=0.424+0.39*(UV.y-0.28)+0.009*sin(42.0*UV.y+7.208)+0.004*sin(73.0*UV.y);
 	float vessel=exp(-pow(abs(UV.x-vein_x)*69.0,2.0))*extensor;
-	VERTEX+=NORMAL*dorsal*(fan_line*((0.006+0.006*load)*extensor+(0.009+0.002*arch+0.004*load)*bone)+0.003*vessel);
+	VERTEX+=NORMAL*dorsal*(fan_line*((0.010+0.008*load)*extensor+(0.009+0.002*arch+0.004*load)*bone)+0.005*vessel);
 	// Flatten the dependent pad progressively. Only the underside of the
 	// distal segment participates. The table-facing surface can only rise.
 	float contact_pad=(1.0-smoothstep(0.304,0.339,VERTEX.y))*smoothstep(0.69,0.96,t);
@@ -972,7 +972,7 @@ void fragment() {
 	float arch=exp(-pow(abs(y-branch_y)/breadth,2.0))*back*0.0047/breadth;
 	float line=abs(arch_x+0.082+0.61*(y-0.31)+0.013*sin(39.0*y));
 	float spur=exp(-pow(line/breadth,2.0))*back*0.0047/breadth;
-	float blood=clamp(0.41*vein+0.40*arch+0.48*spur,0.0,1.0);
+	float blood=clamp(0.64*vein+0.62*arch+0.69*spur,0.0,1.0);
 	float sinew=back*pow(max(0.0,0.5-0.5*cos(6.283185*arch_x/(0.055+0.034*smoothstep(0.19,0.43,y)))),5.0);
 	float age_patch=smoothstep(0.64,0.85,skin_grain(UV*vec2(47.0,58.0)+vec2(17.0,9.0)))*back;
 	float hinge=min(abs(along-0.461),abs(along-0.749));
@@ -991,7 +991,7 @@ void fragment() {
 	float warm = (0.45+0.55*COLOR.a)*smoothstep(0.25,0.76,y);
 	vec3 flesh = base*vec3(0.98,1.02,1.04)*tone*occlusion*pigment;
 	flesh*=vec3(1.0)-age_patch*vec3(0.21,0.37,0.36)-wrinkles*vec3(0.23,0.35,0.33);
-	flesh=mix(flesh,flesh*vec3(0.55,0.87,1.07),blood);
+	flesh=mix(flesh,flesh*vec3(0.49,0.76,0.91),blood);
 	flesh+=sinew*vec3(0.032,0.026,0.021);
 	// The pads catch grazing light across the ridges of the print.
 	float pattern=length(vec2(1.04*(UV.x-0.073),0.82*(y-0.59)));
@@ -1008,21 +1008,24 @@ void fragment() {
 	flesh*=vec3(1.0)-branch*vec3(0.21,0.029,0.044);
 	flesh+=contact*vec3(0.037,0.022,0.014)*tendon_core*(0.71+0.29*detail);
 	flesh*=1.0-0.1*detail*fine_bend;
-	// Restrict the reflected warmth to the pads. A soft occlusion line
-	// under the three shanks reads even from the seated camera.
-	float shank=exp(-pow(abs(along-0.244)/0.073,4.0))*digits_mask*(1.0-step(2.5,finger));
-	flesh*=1.0-0.48*shank;
-	// Old tapered cut over one metacarpal, with a smaller nick on the other hand.
-	float scar_line=y-0.337-handed*(0.49*arch_x+0.007*sin(48.0*arch_x));
-	float span_s=arch_x-0.062*handed;
-	float scar_end=1.0-smoothstep(0.023,0.101+0.025*handed,abs(span_s));
-	float sw=0.0042+0.48*fwidth(scar_line);
-	float scar=exp(-pow(abs(scar_line)/sw,2.0))*scar_end*0.0042/sw;
-	float lip=exp(-pow(abs(scar_line-0.007)/sw,2.0))*scar_end*0.0042/sw;
+	// The keeper wears silver on his right little finger and the seal
+	// on his left index. Only those two shafts carry a cast shadow.
+	float band=handed<0.0 ? step(2.5,finger) : 1.0-step(0.5,finger);
+	float shank=exp(-pow(abs(along-0.284)/(handed<0.0 ? 0.065 : 0.104),4.0))*digits_mask*band;
+	flesh*=1.0-0.47*shank;
+	// Healed diagonal seam across the right metacarpals. A narrow shadow
+	// and broken raised edges keep the scar embedded in the skin.
+	float scar_line=y-0.345-0.646*arch_x-0.007*sin(43.0*arch_x)-0.0025*cos(131.0*arch_x);
+	float scar_end=(1.0-smoothstep(0.128,0.186,abs(arch_x)))*(1.0-step(0.0,handed));
+	float sw=0.008+0.36*fwidth(scar_line);
+	float scar=exp(-pow(abs(scar_line)/sw,2.0))*scar_end*0.008/sw;
+	float lip=exp(-pow(abs(scar_line-0.011)/sw,2.0))*scar_end*0.008/sw;
 	float dark_tip=digits_mask*smoothstep(0.73,0.98,along);
 	float spots=smoothstep(0.67,0.92,skin_grain(UV*vec2(23.0,32.0)+handed*3.0))*back;
 	flesh*=vec3(1.0)-vec3(0.22,0.29,0.21)*dark_tip-vec3(0.25,0.42,0.44)*spots;
-	flesh=flesh*(1.0-0.33*lip)+vec3(0.119,0.081,0.063)*scar;
+	flesh=mix(flesh*(1.0-0.39*lip),vec3(0.58,0.257,0.167)*(0.80+0.42*patina),scar);
+	float tissue=scar*(1.0+0.38*sin(201.0*arch_x))-0.46*lip;
+	NORMAL=normalize(NORMAL+vec3(-dFdx(tissue),dFdy(tissue),0.0)*0.44);
 	flesh+=effort[int(finger)]*(0.64*joint+tendon_core)*vec3(0.042,0.036,0.030);
 	ALBEDO = flesh*contact*(1.0-0.34*edge);
 	EMISSION = (vec3(0.094,0.057,0.039)*candle*(0.46+edge)
@@ -1051,7 +1054,7 @@ void fragment() {
 }
 """
 	skin.set_shader_parameter("sunrise",morning_sun)
-	skin.set_shader_parameter("complexion", Color("845e50"))
+	skin.set_shader_parameter("complexion", Color("92674c"))
 	var nail := ShaderMaterial.new()
 	nail.shader = Shader.new()
 	nail.shader.code = """
@@ -1076,7 +1079,10 @@ void fragment(){
 	plate+=vec3(0.11,0.158,0.146)*halfmoon+ridge*0.014;
 	plate=mix(plate,vec3(0.572,0.436,0.31)*(0.82+0.18*bed),edge);
 	float dirt=exp(-pow(abs(end-0.794)/(0.027+w*0.45),2.0))*(0.48+0.44*side+0.13*sin(21.0*x));
-	ALBEDO=plate*(1.0-0.22*rim-0.27*edge*split-0.47*dirt);
+	float stain=smoothstep(0.48,1.06,y+0.124*sin(8.0*x)+0.058*sin(23.0*x));
+	float ink=stain*stain*(0.55+0.38*cos(x*13.0+y*6.0));
+	plate=mix(plate*vec3(0.85,0.87,0.90),vec3(0.044,0.031,0.061),ink);
+	ALBEDO=plate*(1.0-0.14*rim-0.23*edge*split-0.30*dirt);
 	NORMAL=normalize(NORMAL+0.042*vec3(-dFdx(ridge),dFdy(ridge),0.0));
 	float arc=pow(max(0.0,dot(normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL)),normalize(vec3(-0.54,0.74,0.43)))),13.0);
 	EMISSION=vec3(0.084,0.068,0.049)*bed*arc+vec3(0.055,0.049,0.041)*edge;
@@ -1086,40 +1092,38 @@ void fragment(){
 	ROUGHNESS=0.55-0.108*bed+ridge*0.026+0.10*edge;
 }
 """
-	var ruby := ShaderMaterial.new()
+	var onyx := ShaderMaterial.new()
 	hands.nails = nail
-	hands.stone = ruby
-	ruby.shader = Shader.new()
-	ruby.shader.code = """
+	hands.stone = onyx
+	onyx.shader = Shader.new()
+	onyx.shader.code = """
 shader_type spatial;
-render_mode cull_disabled;
 uniform vec3 hearth;
 uniform vec2 seal;
 void fragment(){
-	vec2 p=(UV2-vec2(0.5))*2.0;
-	float radius=length(p);
-	float angle=atan(p.y,p.x+0.00001);
-	float wedge=floor((angle+3.141593)*1.909859);
-	float ray=cos((wedge+0.5)*0.523599+2.2*VIEW.x-1.7*VIEW.y);
-	float cut=smoothstep(0.33,0.41,radius)*(1.0-smoothstep(0.84,0.98,radius));
-	float facet=ray*ray*cut;
-	// Flat crown facets over the existing convex stone.
-	vec3 plane=normalize(cross(dFdx(VERTEX),dFdy(VERTEX)));
-	if(dot(plane,NORMAL)<0.0){plane=-plane;}
-	NORMAL=normalize(mix(NORMAL,plane,0.85*cut));
+	// Gold inlay on the flat table of a faceted octagonal stone.
+	vec2 p=UV;
+	float aa=clamp(0.48*length(fwidth(p)),0.014,0.26);
+	float x=abs(p.x+0.415);
+	float y=abs(p.y);
+	float caps=abs(y-0.358);
+	float diagonal=abs(x-0.62*y)-0.039;
+	float crossbar=max(abs(x-0.219)-0.083,caps-0.032);
+	float dx=min(max(diagonal,y-0.36),crossbar);
+	float stems=min(abs(p.x-0.038),min(abs(p.x-0.297),abs(p.x-0.556)));
+	float di=min(max(stems-0.037,y-0.36),max(stems-0.093,caps-0.03));
+	float letter=1.0-smoothstep(-aa,aa,min(dx,di));
+	float border=max(max(abs(p.x),y),0.707107*(abs(p.x)+y));
+	float line=1.0-smoothstep(0.008,0.023+aa,abs(border-0.833));
+	float mark=max(letter,line*0.58)*min(1.0,0.11/aa);
 	vec3 r=normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL));
-	float fire=pow(max(0.0,dot(r,normalize(vec3(-0.56,0.73,0.41)))),20.0);
-	float window=pow(max(0.0,dot(r,normalize(vec3(0.85,0.48,-0.24)))),24.0);
-	float inner=1.0-smoothstep(0.12,0.94,length(p-vec2(0.17,0.20)));
-	float girdle=exp(-pow(abs(radius-0.74)*20.0,2.0))*cut;
-	ALBEDO=vec3(0.21,0.008,0.022)*(0.38+inner+0.71*facet);
-	EMISSION=vec3(0.52,0.016,0.038)*(0.046+0.47*inner+0.54*facet+0.28*girdle+0.39*seal.x)
-		+vec3(1.23,0.89,0.61)*fire*(0.45+0.55*hearth.x)*(1.0-seal.y)
-		+vec3(0.47,0.55,0.69)*window;
-	EMISSION+=vec3(0.94,0.078,0.015)*seal.x*(0.60*inner+0.54*girdle+facet);
-	SPECULAR=0.42;
-	ROUGHNESS=0.17+0.095*cut;
-	METALLIC=0.045;
+	float high=pow(max(0.0,dot(r,normalize(vec3(0.81,0.54,-0.11)))),22.0);
+	vec3 gold=vec3(0.91,0.56,0.19);
+	ALBEDO=mix(vec3(0.021,0.014,0.018),gold,mark);
+	METALLIC=0.12+mark*0.52;
+	ROUGHNESS=0.31-0.11*mark;
+	EMISSION=gold*mark*(0.52+0.16*hearth.x)+vec3(0.27,0.33,0.37)*high;
+	EMISSION+=vec3(1.0,0.12,0.02)*seal.x*(0.074+1.76*mark+0.12*line);
 }
 """
 	var metal := ShaderMaterial.new()
@@ -1129,51 +1133,25 @@ void fragment(){
 shader_type spatial;
 uniform vec3 hearth;
 void fragment(){
-	// Narrow highlights from the candle banks separated by dark tarnish.
+	bool rim=UV.x>1.5;
+	float v=abs(UV.y);
+	float t=fract(UV.x)*20.0;
+	float diamond=abs(fract(t)-0.5)+0.56*v;
+	float aa=clamp(fwidth(t)*0.35,0.02,0.5);
+	float cut=(1.0-smoothstep(0.024,0.076+aa,abs(diamond-0.37)))*(1.0-smoothstep(0.18,0.47,aa));
+	float trim=rim ? (1.0-smoothstep(0.025,0.082,abs(v-0.9))) : smoothstep(0.52,0.73,v);
+	float recess=rim ? 0.0 : cut;
+	float patina=sin(UV.x*136.0+v*12.0)*sin(UV.x*47.0-v*4.2);
 	vec3 r=normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL));
-	float hit=pow(max(0.0,dot(r,normalize(vec3(-0.66,0.68,0.34)))),14.0);
-	float rim=pow(max(0.0,dot(r,normalize(vec3(0.87,0.45,0.19)))),20.0);
-	float band=pow(max(0.0,1.0-abs(r.y-0.58)),6.0);
-	ALBEDO=vec3(0.46,0.243,0.086)*(0.58+0.42*COLOR.r);
-	float oxide=1.0-smoothstep(0.22,0.90,COLOR.r);
-	ALBEDO=mix(ALBEDO,vec3(0.069,0.065,0.032),oxide*0.73);
-	METALLIC=0.74-0.36*oxide;
-	ROUGHNESS=0.28+0.25*oxide;
-	// Distinct signet, black enamel band and braided antique gold band.
-	float hand_id=floor(UV2.x*0.5);
-	float azimuth=UV2.x-hand_id*2.0;
-	float v=UV2.y;
-	vec2 tile=vec2(azimuth*14.0,v);
-	float pixel=min(0.45,length(fwidth(tile))*0.39);
-	float center=1.0-smoothstep(0.178,0.293+pixel,abs(v-0.5));
-	float diamond=abs(fract(tile.x)-0.5)+1.52*abs(v-0.5);
-	float chased=1.0-smoothstep(0.031,0.103+pixel,abs(diamond-0.344));
-	float strand=0.5+0.5*cos(6.283185*(tile.x+v*1.17));
-	float detail=1.0-smoothstep(0.09,0.43,pixel);
-	float ridge=center*(hand_id>1.5 ? strand : chased)*detail;
-	float enamel=(1.0-ridge)*center*(hand_id<0.5 ? 0.96 : 0.53);
-	float scuff=sin(193.0*azimuth+v*1.5)*sin(89.0*azimuth-1.2*v);
-	vec3 gold=mix(vec3(0.65,0.311,0.087),vec3(0.91,0.602,0.252),ridge+0.10*scuff);
-	vec3 aged=mix(gold,vec3(0.085,0.073,0.048),0.70*oxide);
-	ALBEDO=mix(aged,vec3(0.027,0.028,0.039),enamel);
-	ROUGHNESS=0.249+0.176*oxide+0.084*scuff*detail+0.11*enamel;
-	float groove=center*detail*(1.0-smoothstep(0.014,0.066+pixel,abs(diamond-0.26)));
-	float verdigris=clamp(oxide*0.56+groove*0.72,0.0,0.92);
-	ALBEDO=mix(ALBEDO,vec3(0.042,0.076,0.047),verdigris);
-	ROUGHNESS+=0.16*verdigris;
-	METALLIC=0.82-0.51*enamel-0.19*verdigris;
-	NORMAL=normalize(NORMAL+vec3(-dFdx(ridge),dFdy(ridge),0.0)*0.18);
-	float glint=pow(max(0.0,dot(r,normalize(vec3(0.03,0.74,0.67)))),19.0);
-	EMISSION=vec3(1.15,0.76,0.31)*(hit*(0.51+0.49*COLOR.g)+0.31*band*COLOR.a)
-		+vec3(0.56,0.51,0.40)*rim*(0.55+0.45*COLOR.b);
-	EMISSION+=hearth.x*vec3(0.59,0.33,0.09)*hit*hit*COLOR.g;
-	EMISSION+=hearth.y*mix(vec3(0.16,0.22,0.34),vec3(0.50,0.13,0.047),hearth.z)*rim*rim;
-	EMISSION+=vec3(0.203,0.097,0.024)*(0.61+0.39*COLOR.r)*(0.34+0.61*band+0.49*ridge);
-	vec3 pos=(INV_VIEW_MATRIX*vec4(VERTEX,1.0)).xyz;
-	vec3 light_ray=normalize(vec3(3.59,1.92+0.07*hearth.x,-0.41)-pos);
-	float flame=pow(max(0.0,dot(r,light_ray)),44.0);
-	EMISSION+=flame*vec3(1.41,0.71,0.19)*hearth.x;
-	EMISSION=EMISSION*(1.0-0.85*enamel-0.12*groove)+vec3(1.0,0.78,0.42)*glint*(0.71+0.37*ridge);
+	float hit=pow(max(0.0,dot(r,normalize(vec3(-0.66,0.68,0.34)))),15.0);
+	float sky=pow(max(0.0,dot(r,normalize(vec3(0.87,0.45,0.19)))),17.0);
+	float strip=pow(max(0.0,1.0-abs(r.y-0.57)),7.0);
+	vec3 alloy=mix(vec3(0.23,0.206,0.173),vec3(0.64,0.55,0.38),trim)*(0.93+0.07*patina);
+	ALBEDO=alloy*(1.0-0.84*recess);
+	ROUGHNESS=0.37+recess*0.25-trim*0.11;
+	METALLIC=0.79-0.44*recess;
+	EMISSION=(alloy*(0.29+0.61*strip)+vec3(1.0,0.71,0.37)*hit*(0.59+0.4*hearth.x)
+		+vec3(0.58,0.63,0.71)*sky)*(1.0-0.95*recess);
 }
 """
 	# The tiny interlocked links have a broader response than the signets.
@@ -1217,7 +1195,7 @@ void fragment(){
 				elif finish.resource_name.begins_with("Horn"):
 					mesh.set_surface_override_material(j,nail)
 				elif finish.resource_name.begins_with("Garnet"):
-					mesh.set_surface_override_material(j,ruby)
+					mesh.set_surface_override_material(j,onyx)
 		if String(mesh.name).begins_with("Hand"):
 			var palm := skin.duplicate() as ShaderMaterial
 			var index := 0 if mesh.name==&"HandL" else 1

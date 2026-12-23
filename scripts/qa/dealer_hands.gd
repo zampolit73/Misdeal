@@ -2,7 +2,7 @@ extends RefCounted
 ## Articulation of the two fitted HandRest surfaces. All pivots are expressed
 ## in the same skeleton space as tools/table_3d/dealer_body.py, hand_form.
 const SPANS := [0.419,0.454,0.409,0.328]
-const PINCH_LIFT := 0.542
+const PINCH_LIFT := 0.512
 const PASS_OFFSET := Vector3(0.125,0.107,0.024)
 var palms: Array[ShaderMaterial] = [null,null]
 var nails: ShaderMaterial
@@ -42,6 +42,15 @@ func _joint(side: float, i: int, f: float, height: float) -> Vector3:
 	bend += side*float([0.003,0.002,0.003,0.006][i])
 	return _form(side,1.724+(i-1.5)*pitch+bend*smoothstep(0.35,0.91,f),height,1.738+SPANS[i]*f)
 
+# Extend the shafts below the rings. Apply the longitudinal correction
+# to the skin, nail bed and both pivots before building the inverse binds.
+func _reach(p: Vector3, finger: int) -> Vector3:
+	var span: float = SPANS[finger]*1.056
+	var u := (p.z-1.753568)/span
+	var length: float = [0.042,0.066,0.053,0.031][finger]
+	p.z += length*smoothstep(0.325,0.89,u)
+	return p
+
 func bind(skel: Skeleton3D, digits: Array[int], wrists: Array[int]) -> void:
 	flex.resize(8)
 	distal.resize(8)
@@ -51,16 +60,16 @@ func bind(skel: Skeleton3D, digits: Array[int], wrists: Array[int]) -> void:
 		var suffix := "L" if hand==0 else "R"
 		for i in 4:
 			var label := suffix+str(i)
-			var a := _bone(skel,digits[hand*4+i],"Middle"+label,_joint(side,i,0.476,0.423))
-			var b := _bone(skel,a,"Distal"+label,_joint(side,i,0.752,0.366))
+			var a := _bone(skel,digits[hand*4+i],"Middle"+label,_reach(_joint(side,i,0.476,0.423),i))
+			var b := _bone(skel,a,"Distal"+label,_reach(_joint(side,i,0.752,0.366),i))
 			middle.append(a)
 			tips.append(b)
 			pads.append(skel.get_bone_global_rest(b).affine_inverse()*_contour(_joint(side,i,0.94,0.3),i))
 		var thumb := _bone(skel,wrists[hand],"ThumbTip"+suffix,_form(side,1.438,0.369,1.777))
 		thumbs.append(thumb)
 		thumb_pads.append(skel.get_bone_global_rest(thumb).affine_inverse()*_form(side,1.402,0.304,1.869))
-		# A single rigid axle drives the stone, claws and shank together.
-		settings.append(_bone(skel,digits[hand*4+1],"Setting"+suffix,_joint(side,1,0.246,0.422)))
+		# The ring and its bezel turn together on the fitted digit.
+		settings.append(_bone(skel,digits[hand*4+RING_FINGERS[hand]],"Setting"+suffix,SEATS[hand]))
 		for prefix in ["Hand","Signets"]:
 			var part := skel.get_node(prefix+suffix) as MeshInstance3D
 			_fit(part,skel,hand,digits,wrists[hand])
@@ -94,10 +103,13 @@ func _fit(part: MeshInstance3D, skel: Skeleton3D, hand: int, digits: Array[int],
 		if nail or String(part.name).begins_with("Hand"):
 			_weights(data,slots,base,nail)
 		else:
-			_jewel(data,mat.resource_name.begins_with("Garnet"),slots,base+9)
+			var face := mat.resource_name.begins_with("Garnet")
+			if hand==0 and face:
+				continue
+			data = _jewel(hand,face,base+9)
 		shaped.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,data)
-		shaped.surface_set_material(s,mat)
-		shaped.surface_set_name(s,source.surface_get_name(s))
+		shaped.surface_set_material(shaped.get_surface_count()-1,mat)
+		shaped.surface_set_name(shaped.get_surface_count()-1,source.surface_get_name(s))
 	part.skin = skin
 	part.mesh = shaped
 
@@ -121,8 +133,8 @@ func _pad(p: Vector3, finger: int) -> Vector3:
 		var bulge := maxf(0.0,1.0-pow(absf(x)/0.058,2.0)-pow(absf(local.y)/0.078,2.0))
 		var along := 0.014*bulge*smoothstep(0.018,0.057,t)+0.016*top
 		var edge := smoothstep(0.022,0.066,t)
-		var trim := (-0.11*edge+0.052*(1.0-edge))*x
-		var height := -0.009*edge*top+0.005*edge*(1.0-top)
+		var trim := (-0.19*edge-0.095*(1.0-edge))*x
+		var height := -0.009*edge*top+0.005*edge*(1.0-top)+0.0006*top*(1.0-edge)
 		return p+mask*(lateral*trim+forward*along+Vector3.UP*height)
 	var tip := _joint(side,finger,0.91,0.33)
 	var depth := p.z-tip.z
@@ -135,7 +147,7 @@ func _pad(p: Vector3, finger: int) -> Vector3:
 	var cap := 0.0065*soft*roll-0.0035*roll*(1.0-soft)
 	return Vector3(lerpf(tip.x,p.x,taper),p.y+0.003*roll*(1.0-soft),p.z+cap)
 
-# Preserve the base and the three ring seats. Use the same longitudinal
+# Preserve the base and the two ring seats. Use the same longitudinal
 # coordinate on the fitted skin and nail, which have unrelated UV islands.
 func _contour(point: Vector3, finger: int) -> Vector3:
 	if finger<0:
@@ -148,19 +160,20 @@ func _contour(point: Vector3, finger: int) -> Vector3:
 	var shaft := smoothstep(0.322,0.464,f)*(1.0-smoothstep(0.68,0.845,f))
 	var waist := exp(-pow((f-0.636)*12.0,2.0))
 	var knuckle := exp(-pow((f-0.466)*13.0,2.0))
-	var taper: float = [0.134,0.122,0.188,0.146][finger]
-	var width := 1.0-taper*shaft-0.043*waist+0.031*knuckle
+	var taper: float = [0.139,0.145,0.209,0.121][finger]
+	var width := 1.0-taper*shaft-0.082*waist+0.067*knuckle
 	# Let the outer two digits converge gently towards the middle.
-	var curve: float = [0.0,0.002,-0.008,-0.019][finger]
+	var curve: float = [0.0,0.003,-0.005,-0.014][finger]
 	var arc := smoothstep(0.423,0.98,f)
 	var p := point
 	p.x = axis.x+(point.x-axis.x)*width+side*curve*arc
 	# Ease the high proximal ridge into a lower, slightly asymmetric crown.
 	# Do not move the table-facing pad or the index's gripping surface.
 	var top := smoothstep(0.346,0.465,p.y)
-	p.y -= top*(0.012*shaft+0.006*waist-0.004*knuckle)
+	var profile: float = [0.017,0.012,0.014,0.031][finger]
+	p.y -= top*(profile*shaft+0.011*waist-0.005*knuckle)
 	p.y += 0.0028*knuckle*side*(point.x-axis.x)*18.0*top
-	return p
+	return _reach(p,finger)
 
 func _surface_normals(data: Array, points: PackedVector3Array, normals: PackedVector3Array, edited: PackedByteArray) -> void:
 	var idx: PackedInt32Array = data[Mesh.ARRAY_INDEX]
@@ -262,30 +275,64 @@ func _weights(data: Array, slots: PackedInt32Array, base: int, nail: bool) -> vo
 	data[Mesh.ARRAY_VERTEX] = points
 	data[Mesh.ARRAY_NORMAL] = normals
 
-func _jewel(data: Array, gem: bool, slots: PackedInt32Array, setting: int) -> void:
-	# The geometric centre survives even on primitives without exported UVs.
-	var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
-	var bones: PackedInt32Array = data[Mesh.ARRAY_BONES]
-	var st := PackedVector2Array()
-	st.resize(points.size())
-	var bounds := AABB(points[0],Vector3.ZERO)
-	for p in points:
-		bounds = bounds.expand(p)
-	for j in points.size():
-		var p := points[j]
-		var band := slots[bones[j*4]]
-		if band==1:
-			bones[j*4] = setting
-		if gem:
-			st[j] = Vector2((p.x-bounds.position.x)/bounds.size.x,(p.z-bounds.position.z)/bounds.size.z)
-		else:
-			var i := clampi(band,0,2)
-			var center := _joint(signf(p.x),i,0.246,0.422)
-			var d := p-center
-			# Seam lies beneath the finger. Encode the band number and cross section.
-			st[j] = Vector2(atan2(d.x,d.y)/TAU+0.5+2.0*i,0.5+(d.z+0.23*d.y)/0.042)
-	data[Mesh.ARRAY_TEX_UV2] = st
-	data[Mesh.ARRAY_BONES] = bones
+# A short turned silver band and an octagonal onyx seal. All dimensions
+# refer to the fitted proximal joints in the GLB's rest space.
+const SEATS := [Vector3(-1.962,0.479,1.854),Vector3(1.619,0.470,1.874)]
+const RING_FINGERS := [3,0]
+
+func _piece(tool: SurfaceTool, bind_id: int, point: Vector3, uv: Vector2, normal: Vector3) -> void:
+	tool.set_bones(PackedInt32Array([bind_id,0,0,0]))
+	tool.set_weights(PackedFloat32Array([1.0,0.0,0.0,0.0]))
+	tool.set_uv(uv)
+	tool.set_normal(normal)
+	tool.add_vertex(point)
+
+func _jewel(hand: int, face: bool, bind_id: int) -> Array:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var center: Vector3 = SEATS[hand]
+	var frame := Basis(Vector3.UP,-0.103)*Basis(Vector3.RIGHT,0.13 if hand==1 else -0.06)
+	if not face:
+		# Closed, bevelled cross section with slightly recessed engraving.
+		var profile := [Vector2(-1,-0.006),Vector2(-1,0.001),Vector2(-0.85,0.004),
+			Vector2(-0.69,0.004),Vector2(-0.58,0.0025),Vector2(0.58,0.0025),
+			Vector2(0.69,0.004),Vector2(0.85,0.004),Vector2(1,0.001),
+			Vector2(1,-0.006),Vector2(-1,-0.006)]
+		var radius := Vector2(0.039,0.045) if hand==0 else Vector2(0.043,0.049)
+		for i in 40:
+			for j in profile.size()-1:
+				for k: int in [0,1,2,2,1,3]:
+					var u := (i+(k%2))/40.0
+					var a := TAU*u
+					var sample: Vector2 = profile[j+(k>>1)]
+					var radial := Vector2(sin(a),cos(a))
+					var span := 0.016 if hand==0 else 0.021+0.020*pow(maxf(0,cos(a)),4)
+					var q := radial*(radius+Vector2.ONE*sample.y)
+					var cut: Vector2 = profile[j+1]-profile[j]
+					var n := Vector3(radial.x,radial.y,0)*cut.x*span-Vector3.BACK*cut.y
+					_piece(tool,bind_id,center+frame*Vector3(q.x,q.y,span*sample.x),Vector2(u,sample.x),frame*n.normalized())
+	if hand==1:
+		var seat := center+frame*Vector3(0,0.058,0)
+		var tilt := frame*Basis(Vector3.RIGHT,0.095)
+		var path := [Vector2(0.64,-0.019),Vector2(1,0.0),Vector2(1,0.011),
+			Vector2(0.94,0.015),Vector2(0.82,0.015),Vector2(0.80,0.013)]
+		if face:
+			path = [Vector2(0.805,0.013),Vector2(0.744,0.016),Vector2(0,0.016)]
+		for i in 8:
+			for j in path.size()-1:
+				var pts: Array[Vector3] = []
+				var coords: Array[Vector2] = []
+				for k in 4:
+					var a := TAU*(i+0.5+k%2)/8.0
+					var step: Vector2 = path[j+(k>>1)]
+					var xy := Vector2(cos(a),sin(a))*step.x
+					pts.append(seat+tilt*Vector3(xy.x*0.061,step.y,xy.y*0.075))
+					coords.append(xy/0.744 if face else Vector2(2.0+float(i+k%2)/8.0,step.x))
+				var normal := (pts[2]-pts[0]).cross(pts[1]-pts[0]).normalized()
+				var order := [0,1,2] if face and j==1 else [0,1,2,1,3,2]
+				for k: int in order:
+					_piece(tool,bind_id,pts[k],coords[k],normal)
+	return tool.commit_to_arrays()
 
 # Independent MCP extension and PIP flexion. Let the distal joint trail
 # slightly on the rise and straighten before the pad reaches the table.
@@ -324,7 +371,7 @@ func pose(skel: Skeleton3D, digits: Array[int], time: float, pause: float, selec
 					tap += scale*smoothstep(0.0,0.226,t)*(1.0-smoothstep(0.247,0.36,t))
 					gather += scale*smoothstep(0.061,0.254,t)*(1.0-smoothstep(0.254,0.349,t))
 			var twist := turn
-			var arch := polish*float([0.038,0.146,0.072,0.018][finger])+turn*float([0.066,0.124,0.042,0.021][finger])
+			var arch := polish*float([0.138,0.057,0.033,0.012][finger])+turn*float([0.116,0.072,0.031,0.014][finger])
 			var lead := float(finger)/3.0
 			# The index leads the throw. The outer fingers close later and
 			# unfurl one by one while the wrist returns to the table.
@@ -343,16 +390,16 @@ func pose(skel: Skeleton3D, digits: Array[int], time: float, pause: float, selec
 			var fold := (0.21*gather+0.87*arch+feel*0.71)*(1.0-sweep)+0.426*curl+0.53*lift_tail[index]
 			# Relaxed resting cascade. Raise the base as the last joints bend
 			# so that the pad remains supported rather than sliding below the felt.
-			var rest: float = [0.032,0.058,0.112,0.182][finger]
+			var rest: float = [0.042,0.081,0.102,0.147][finger]
 			rest *= (1.0-close)*(1.0-caress)*(1.0-sweep)*(1.0-polish)*(1.0-tap)
 			lift += 0.57*rest+0.081*lead*curl
 			fold += rest
-			var fan := side*(finger-1.4)*(0.012-0.029*curl)
-			if finger==1 or finger==2:
-				fan += side*(1.0 if finger==1 else -1.0)*0.031*twist
+			var fan := side*(finger-1.4)*(0.021-0.033*curl)
+			if finger==0 or finger==1:
+				fan += side*(-1.0 if finger==0 else 1.0)*0.021*twist
 			var tense := close*(0.76+0.24*lead)
 			var drag := caress*sin(stroke*TAU-0.49*finger)
-			lift += 0.435*tense+0.037*caress+0.028*drag
+			lift += 0.474*tense+0.043*caress+0.028*drag
 			fold += 0.79*tense+0.063*caress+0.054*drag
 			fan += side*(0.026*drag-0.012*tense*(finger-1.5))
 			var target := Vector3(lift,fold,fan).lerp(Vector3(0.006,0.0,0.0),hush)
