@@ -114,7 +114,7 @@ jobs:
 
   player:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
@@ -132,7 +132,9 @@ jobs:
           if grep -Fq TABLE_3D_PROFILE evidence/driver.log; then exit 1; fi
           export XDG_DATA_HOME="$RUNNER_TEMP/f5-player"
           sed -i '/^AchievementNotice=/a F5Smoke="*res://scripts/qa/table_view_smoke.gd"' project.godot
-          LIBGL_ALWAYS_SOFTWARE=1 timeout 240s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 1280x720 2>&1 | tee evidence/player.log
+          # On software GL the final 72 portrait frames follow all 192 road frames.
+          # Preserve both full captures and the scripted in-game time limits.
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 360s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 1280x720 2>&1 | tee evidence/player.log
           grep -Fq F5_TABLE_PASS evidence/player.log
           if grep -Eq '^ERROR:|SCRIPT ERROR|Shader compilation failed' evidence/player.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
