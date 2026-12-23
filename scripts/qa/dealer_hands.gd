@@ -142,7 +142,7 @@ func _pad(p: Vector3, finger: int) -> Vector3:
 		return p
 	var x := (p.x-tip.x)/(0.042 if finger==3 else 0.051)
 	var roll := smoothstep(-0.034,0.037,depth)
-	var taper := 1.0-0.09*roll
+	var taper := 1.0-0.065*roll
 	var soft := maxf(0.0,1.0-x*x)
 	var cap := 0.0065*soft*roll-0.0035*roll*(1.0-soft)
 	return Vector3(lerpf(tip.x,p.x,taper),p.y+0.003*roll*(1.0-soft),p.z+cap)
@@ -160,10 +160,13 @@ func _contour(point: Vector3, finger: int) -> Vector3:
 	var shaft := smoothstep(0.322,0.464,f)*(1.0-smoothstep(0.68,0.845,f))
 	var waist := exp(-pow((f-0.636)*12.0,2.0))
 	var knuckle := exp(-pow((f-0.466)*13.0,2.0))
-	var taper: float = [0.139,0.145,0.209,0.121][finger]
-	var width := 1.0-taper*shaft-0.082*waist+0.067*knuckle
+	var taper: float = [0.133,0.139,0.166,0.112][finger]
+	# Keep a continuous taper from the proximal joint to the tuft. The
+	# same map is used on the nail so it does not slide off its bed.
+	var tuft := smoothstep(0.68,0.905,f)
+	var width := 1.0-taper*shaft+0.017*waist-0.022*knuckle-0.126*tuft
 	# Let the outer two digits converge gently towards the middle.
-	var curve: float = [0.0,0.003,-0.005,-0.014][finger]
+	var curve: float = [0.0,0.006,-0.009,-0.028][finger]
 	var arc := smoothstep(0.423,0.98,f)
 	var p := point
 	p.x = axis.x+(point.x-axis.x)*width+side*curve*arc
@@ -171,7 +174,7 @@ func _contour(point: Vector3, finger: int) -> Vector3:
 	# Do not move the table-facing pad or the index's gripping surface.
 	var top := smoothstep(0.346,0.465,p.y)
 	var profile: float = [0.017,0.012,0.014,0.031][finger]
-	p.y -= top*(profile*shaft+0.011*waist-0.005*knuckle)
+	p.y -= top*(profile*shaft+0.002*waist+0.004*knuckle)
 	p.y += 0.0028*knuckle*side*(point.x-axis.x)*18.0*top
 	return _reach(p,finger)
 
@@ -201,6 +204,9 @@ func _weights(data: Array, slots: PackedInt32Array, base: int, nail: bool) -> vo
 	var bones: PackedInt32Array = data[Mesh.ARRAY_BONES]
 	var weights: PackedFloat32Array = data[Mesh.ARRAY_WEIGHTS]
 	var normals: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
+	var plate_ids := PackedVector2Array()
+	if nail:
+		plate_ids.resize(points.size())
 	var edited := PackedByteArray()
 	edited.resize(points.size())
 	var roots := PackedInt32Array([-1,-1,-1,-1])
@@ -258,17 +264,21 @@ func _weights(data: Array, slots: PackedInt32Array, base: int, nail: bool) -> vo
 			weights[k] = 1.0-amount
 			weights[k+1] = amount
 		if nail:
+			# UV islands overlap. Give each fitted plate a stable wear pattern.
+			plate_ids[j] = Vector2(float(finger+1),signf(points[j].x))
 			# Round the existing fitted plate into the lateral nail folds.
 			var x := uv[j].x*2.0-1.0
 			var y := uv[j].y
 			var crown := (1.0-x*x)*sin(PI*y)
 			var edge := smoothstep(0.73,1.0,absf(x))*smoothstep(0.66,1.0,y)
-			points[j] += normals[j]*(0.00068+0.00075*crown-0.0014*edge)
+			points[j] += normals[j]*(0.00035+0.00116*crown-0.0014*edge)
 			points[j].z -= 0.003*edge
 			# Narrow only the free corners. Keep the root inside its fold.
-			points[j].x -= 0.0025*x*y*y
+			points[j].x -= 0.0017*x*y*y
 			points[j].z += 0.0016*(1.0-x*x)*y+0.0011*y*y*y*sin(7.4*x+float(finger)*2.8)
 			normals[j] = (normals[j]+Vector3(0.17*x,0.0,0.11*(y-0.4))).normalized()
+	if nail:
+		data[Mesh.ARRAY_TEX_UV2] = plate_ids
 	_surface_normals(data,points,normals,edited)
 	data[Mesh.ARRAY_BONES] = bones
 	data[Mesh.ARRAY_WEIGHTS] = weights
@@ -402,7 +412,13 @@ func pose(skel: Skeleton3D, digits: Array[int], time: float, pause: float, selec
 			rest *= (1.0-close)*(1.0-caress)*(1.0-sweep)*(1.0-polish)*(1.0-tap)
 			lift += 0.57*rest+0.081*lead*curl
 			fold += rest
-			var fan := side*(finger-1.4)*(0.021-0.033*curl)
+			# Loosen the fan at release, then close the outside fingers in order.
+			var relaxed := (1.0-sweep)*(1.0-close)*(1.0-tap)*(1.0-polish)
+			var drift := 0.5+0.5*sin(1.59*time-0.57*finger+side)
+			var fan := side*(finger-1.4)*(0.010-0.022*curl-relaxed*(0.016+0.006*drift))
+			var idle := relaxed*(0.009+0.014*finger)*drift
+			lift += 0.61*idle
+			fold += idle
 			if finger==0 or finger==1:
 				fan += side*(-1.0 if finger==0 else 1.0)*0.021*twist
 			var tense := close*(0.76+0.24*lead)
