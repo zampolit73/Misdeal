@@ -21,7 +21,7 @@ func _check() -> void:
 	var dealer := BODY.new()
 	stage.add_child(dealer)
 	var start := Time.get_ticks_usec()
-	if not dealer.mount() or dealer.rig.get_bone_count() != 25+7+30+18 or not dealer.check_motion():
+	if not dealer.mount() or dealer.rig.get_bone_count() != 25+7+30+18+2 or not dealer.check_motion():
 		quit(4)
 		return
 	# Each additional bind belongs to the live hand. The original GLB is pinned above.
@@ -31,6 +31,12 @@ func _check() -> void:
 			quit(18)
 			return
 	for i in 2:
+		# The shank, claws and stone must turn on one axle per middle finger.
+		var setting := dealer.rig.find_bone("SettingL" if i==0 else "SettingR")
+		if setting<0 or dealer.hands.settings.size()!=2 or dealer.hands.settings[i]!=setting or dealer.rig.get_bone_parent(setting)!=dealer.digits[4*i+1]:
+			push_error("Invalid signet axle")
+			quit(20)
+			return
 		if dealer.rig.get_bone_parent(dealer.hands.thumbs[i])!=dealer.wrists[i]:
 			push_error("Invalid thumb joint")
 			quit(19)
