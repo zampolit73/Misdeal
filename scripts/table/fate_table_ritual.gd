@@ -1,12 +1,13 @@
 extends Node3D
 ## Local to one FateCircle. No gameplay clocks or random draws.
-const PRINT := preload("res://scripts/table/fate_table_print.gd")
+const METAL := preload("res://scripts/table/fate_table_metalwork.gd")
 const VELVET := preload("res://assets/pixel/table/fate_seal/velvet.webp")
 const SURFACE := 1.086
 const PROPS := preload("res://scripts/table/fate_table_props.gd")
 var patina: ShaderMaterial
 var finish: ShaderMaterial
-var clasp: Sprite3D
+var clasp: MeshInstance3D
+var plate: MeshInstance3D
 var flames: Array[MeshInstance3D] = []
 var light: OmniLight3D
 var phase := 0.0
@@ -18,9 +19,10 @@ func mount(stage: Node, road: bool) -> void:
 	if finish != null:
 		finish.set_shader_parameter("velvet",VELVET)
 		finish.set_shader_parameter("desk_book",not road)
-	clasp = _sprite(PRINT.SKULL,0.321,Vector3.ZERO,0.0)
-	clasp.name = "SkullClasp"
-	clasp.render_priority = 4
+	clasp = METAL.make(METAL.SKULL)
+	plate = METAL.make(METAL.SEAL)
+	add_child(plate)
+	add_child(clasp)
 	var smith := PROPS.new()
 	var furniture := smith.build(self,road,SURFACE)
 	patina = furniture.material_override
@@ -43,18 +45,6 @@ func _exit_tree() -> void:
 	if finish != null:
 		finish.set_shader_parameter("ritual",Vector4.ZERO)
 		finish.set_shader_parameter("velvet",null)
-
-func _sprite(region: Rect2, width: float, at: Vector3, yaw: float) -> Sprite3D:
-	var piece := Sprite3D.new()
-	piece.texture = PRINT.RELICS
-	piece.region_enabled = true
-	piece.region_rect = region
-	piece.pixel_size = width/region.size.x
-	piece.position = at
-	piece.basis = Basis(Vector3.UP,yaw)*Basis(Vector3.RIGHT,-PI/2)
-	piece.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	add_child(piece)
-	return piece
 
 func advance(delta: float, count: int, flight_time: float, center: Vector3, width: float, chains: Node3D) -> void:
 	clock += delta
@@ -82,9 +72,19 @@ func advance(delta: float, count: int, flight_time: float, center: Vector3, widt
 	var strain := (1.0-release)*pow(charge,3.0)*(0.3+beat)
 	chains.rotation.y = sin(31.0*clock)*strain*0.028
 	chains.position.x = center.x+0.016*strain*sin(43.0*clock)
+	var power := Vector2(strength,shock)
+	chains.temper(power)
+	plate.visible = not last or flight_time<0.19
+	if plate.visible:
+		plate.position = center
+		plate.scale = Vector3.ONE*width
+		plate.rotation.z = -PI*smoothstep(0.02,0.36,flight_time) if last else 0.0
+		plate.material_override.set_shader_parameter("breath",power)
 	clasp.visible = release<1.0
 	if clasp.visible:
-		clasp.position = center+Vector3(0.36*release,0.139*width+0.54*sin(PI*release),0.86*release)
-		clasp.rotation.y = chains.rotation.y+release*4.0
-		clasp.scale = Vector3.ONE*width*(1.0+0.048*strength)*(1.0-release)
-		clasp.modulate = Color(1.13+strength*0.68,1.08,1.0,1.0-release)
+		var flight := sin(PI*release)
+		var grip := 1.0-release
+		clasp.position = center+Vector3(0.43*release,0.148*width+0.57*flight,0.86*release)
+		clasp.rotation = Vector3(-0.84*flight,chains.rotation.y+release*4.0,-0.61*flight)
+		clasp.scale = Vector3.ONE*width*(1.0+0.033*strength)*grip
+		clasp.material_override.set_shader_parameter("breath",power)

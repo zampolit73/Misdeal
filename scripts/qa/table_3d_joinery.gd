@@ -191,13 +191,18 @@ func display(draw: int,discard: int) -> void:
 		var height := LINING
 		for leaf: int in range(limit):
 			var phase := leaf+0.43*i
-			var layer := Transform3D(Basis(Vector3.UP,sin(phase*1.81)*0.004),Vector3(sin(phase)*0.002,0,cos(phase*1.61)*0.010))
+			# Keep the first few leaves inside the brass stops. A slight
+			# shear and twist makes the upper signatures individually visible.
+			var lift := smoothstep(0.102,0.173,height)
+			var yaw := (0.003+0.017*lift)*sin(phase*1.81)
+			var shear := (0.003+0.009*lift)*sin(phase*0.91)
+			var layer := Transform3D(Basis(Vector3.UP,yaw),Vector3(shear,0,cos(phase*1.61)*(0.009+0.012*lift)))
 			var top := leaf==limit-1
 			if top:
 				layer = Transform3D.IDENTITY
-			var h := 0.011 if leaf<6 else 0.00375
+			var h := 0.010 if leaf<6 else 0.0043
 			var stock := Finish.EDGE if leaf%6==3 or top else Finish.PAPER
-			_plate(layer,height,Vector2(1.03,1.57)*PILE_SCALE,h,0.030,h*0.23,stock,0.92+0.17*sin(phase*1.94)+0.06*cos(phase*0.57))
+			_plate(layer,height,Vector2(1.03,1.57)*PILE_SCALE,h,0.030,h*0.23,stock,0.95+0.11*sin(phase*1.94)+0.055*cos(phase*0.57))
 			height += h
 		stack.mesh = _tool.commit()
 		_tool.clear()
@@ -262,6 +267,17 @@ void fragment(){
 		color*=0.82+0.36*pleat;
 		color+=vec3(0.316,0.149,0.053)*thread*(0.46+0.47*wear);
 		color+=vec3(0.41,0.238,0.093)*(0.74*blind+0.91*foil)*(0.55+0.45*wear);
+		// A lunar calendar is visible in the vacant lining.
+		float ray=abs(sin(a*12.0));
+		float bevel=1.0-smoothstep(0.007,0.012+aa,abs(r-0.281));
+		float hour=1.0-smoothstep(0.018,0.019+aa,abs(r-0.260)+0.084*ray);
+		float pearl=1.0-smoothstep(0.018,0.024+aa,length(st-vec2(0.105,-0.052)));
+		vec2 tuft=abs(st)-vec2(0.252,0.441);
+		float corner=abs(tuft.x)+abs(tuft.y);
+		float braid=1.0-smoothstep(0.005,0.009+aa,abs(corner-0.061));
+		float spur=1.0-smoothstep(0.016,0.021+aa,abs(r-0.393)+abs(st.x)*0.66);
+		color+=vec3(0.53,0.314,0.123)*(bevel*0.68+hour+pearl+braid+spur)*(0.58+0.46*wear);
+		color+=vec3(0.24,0.022,0.014)*pleat*shade;
 		lustre=0.16+0.29*blind;
 	}else if(finish.x<3.5){
 		// The paper stays matte. The worn leaf survives on the bevels
@@ -273,14 +289,26 @@ void fragment(){
 		float life=smoothstep(0.35,0.77,edge_age+0.18*tips);
 		float gild=life*(0.11+0.35*tips+0.41*abs(axis.y));
 		float foot=smoothstep(0.059,0.145,local_p.y);
-		vec3 fibre=mix(vec3(0.306,0.192,0.12),vec3(0.681,0.49,0.305),laid);
+		vec3 fibre=mix(vec3(0.455,0.296,0.173),vec3(0.925,0.763,0.49),laid);
+		float bevel=smoothstep(0.15,0.8,abs(axis.y));
+		fibre*=0.86+0.21*bevel+0.18*life;
 		color=mix(fibre,vec3(0.69,0.382,0.114),gild);
 		color*=(0.72+0.28*foot)*(0.84+0.19*wear+0.08*pits);
 		lustre=0.39*gild;
 	}else if(finish.x<4.5){
-		color=vec3(0.224,0.097,0.049)*(0.68+0.49*wear);
+		color=vec3(0.36,0.155,0.059)*(0.67+0.62*wear);
 	}else{
 		color=vec3(0.103,0.066,0.059)*(0.79+0.46*wear);
+	}
+	if(finish.x>2.5&&finish.x<4.5){
+		float w=local_p.x+0.21*local_p.y;
+		float tip=1.0-smoothstep(0.051,0.093,abs(abs(w)-0.277));
+		float bind=1.0-smoothstep(0.004,0.011,abs(abs(w)-0.215));
+		float mark=abs(w)+0.89*abs(local_p.y-0.179);
+		float lozenge=1.0-smoothstep(0.006,0.011,abs(mark-0.057));
+		float accent=clamp(0.73*tip+bind+lozenge,0.0,1.0)*smoothstep(0.49,0.57,abs(local_p.z));
+		color=mix(color,vec3(0.742,0.436,0.117)*(0.61+wear*0.49),accent);
+		lustre+=0.32*accent;
 	}
 	color*=v;
 	float paper=step(2.5,finish.x)*(1.0-step(4.5,finish.x));
