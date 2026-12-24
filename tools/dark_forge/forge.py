@@ -1,4 +1,4 @@
-"""DARK FORGE 3.0 — repository-backed, single-writer task dispatcher."""
+"""DARK FORGE 4.0 — repository-backed, single-writer task dispatcher."""
 import argparse
 import json
 import os
@@ -468,6 +468,13 @@ def publish(a):
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="action", required=True)
+    art = sub.add_parser("art", help="Offline preview and review checkpoints (Linux)")
+    art.add_argument("source", type=Path)
+    art.add_argument("--out", type=Path, required=True)
+    art.add_argument("--before", type=Path)
+    art.add_argument("--task", choices=["auto", "preview", "model", "signet-lod", "engraving", "cloth"], default="auto")
+    art.add_argument("--experimental", action="store_true", help="Allow isolated BoneDry trials")
+    art.add_argument("--refresh", action="store_true", help="New checkpoint without reusing a result")
     sculta = sub.add_parser("sculta", help="Export a trusted Sculta 0.5.0 scene to OBJ or GLB")
     sculta.add_argument("source", type=Path)
     sculta.add_argument("output", type=Path)
@@ -550,6 +557,10 @@ def brief_changes(previous):
 
 def main():
     a = parser().parse_args()
+    if a.action == "art":
+        from lab.author import execute
+        print(json.dumps(execute(a.source, a.out, a.task, a.before, a.experimental, a.refresh)))
+        return
     if a.action == "sculta":
         source, output = a.source.resolve(), a.output.absolute()
         if not source.is_file() or source.suffix != ".sculta":
