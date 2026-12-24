@@ -1,4 +1,4 @@
-"""DARK FORGE 4.0 — repository-backed, single-writer task dispatcher."""
+"""DARK FORGE 5.0 — repository-backed, single-writer task dispatcher."""
 import argparse
 import json
 import os
@@ -468,6 +468,8 @@ def publish(a):
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="action", required=True)
+    from v5 import commands
+    commands.register(sub)
     art = sub.add_parser("art", help="Offline preview and review checkpoints (Linux)")
     art.add_argument("source", type=Path)
     art.add_argument("--out", type=Path, required=True)
@@ -557,6 +559,10 @@ def brief_changes(previous):
 
 def main():
     a = parser().parse_args()
+    from v5 import commands
+    if a.action in commands.ACTIONS:
+        print(json.dumps(commands.run(a)))
+        return
     if a.action == "art":
         from lab.author import execute
         print(json.dumps(execute(a.source, a.out, a.task, a.before, a.experimental, a.refresh)))

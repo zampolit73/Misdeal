@@ -1,0 +1,51 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misdeal · DARK FORGE 5.0</title>
+<style>
+*{box-sizing:border-box}body{margin:3vh auto;padding:0 16px;max-width:1020px;background:#121416;color:#e9decc;font:16px/1.55 system-ui}
+header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}
+small,summary,label{color:#cfb584}h1{font:normal 30px Georgia;margin:12px 0}button,select{background:#28292b;padding:9px 13px;color:inherit;border:1px solid #655741;border-radius:6px;font-size:15px}
+button:active,button:hover{background:#443828}input{accent-color:#daa958;flex:1;min-width:65px}#box{overflow:auto;margin:14px 0 6px;background:black}canvas{display:block;width:100%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}details{border-top:1px solid #494137;padding:12px 0}p{font-size:14px;color:#bbb5ae}summary,button,select{cursor:pointer}
+</style>
+<header><small>MISDEAL　 /　 DARK FORGE 5.0</small><small id="hash"></small></header>
+<h1>Хранитель печати　·　XIII</h1>
+<nav><select aria-label="План" id="take"></select><select id="mode" aria-label="Просмотр"><option>Шторка</option><option>Разница ×4</option><option>Было</option><option>Стало</option></select>
+<button id="zoom">Масштаб ×1</button><button id="flag">К замечанию</button></nav>
+<div id="box"><canvas id="view"></canvas></div>
+<div class="row">Было<input id="split" aria-label="Граница" type="range" value="50">Стало</div>
+<div class="row"><button id="play">▶ Пуск</button><input id="seek" aria-label="Кадр" type="range" value="0" min="0"><span id="counter"></span></div>
+<p id="caption"></p><p id="note"></p><details><summary>История и замеры</summary><pre id="stats"></pre></details>
+<p>Создатель DARK FORGE — Валерий Руссков</p>
+<script>
+const data=/*RECORD*/, $=id=>document.getElementById(id), ctx=$('view').getContext('2d',{willReadFrequently:true});
+const names={stone:'Крупный план',medium:'Средний план',table:'Игровая камера',candle:'При свечах',deal:'Раздача'};
+let rows,images,playing=false,last=0,z=1;
+for(const name in data.takes)$('take').add(new Option(names[name]||name,name));
+$('hash').textContent=data.refs.map(x=>x.slice(0,8)).join(' → ');
+$('stats').textContent=JSON.stringify({версии:data.refs,рост:data.warnings,замеры:data.stats,этапы:data.timeline},null,2);
+$('note').textContent=(data.locked?'Параметры камер совпали. ':'Архивная пара без сверки параметров камеры. ')+'24 кадра/с. Разница в яркости измерена на оригиналах по шкале 0–255. Для просмотра кадры уменьшены. Замечания требуют проверки художником.';
+if(data.warnings.length)$('note').textContent+=' '+data.warnings.join(' / ');
+function draw(){
+ let i=+$('seek').value,[a,b]=images[i],m=$('mode').selectedIndex;
+ if(!a.naturalWidth||!b.naturalWidth)return;
+ let w=a.naturalWidth,h=a.naturalHeight,x=Math.round(w*$('split').value/100);
+ if(ctx.canvas.width!=w||ctx.canvas.height!=h){ctx.canvas.width=w;ctx.canvas.height=h}
+ ctx.drawImage(m===3?b:a,0,0);
+ if(m===0){if(x<w)ctx.drawImage(b,x,0,w-x,h,x,0,w-x,h);ctx.fillStyle='#f2ca84';ctx.fillRect(x,0,1,h)}
+ if(m===1){ctx.globalCompositeOperation='difference';ctx.drawImage(b,0,0);ctx.globalCompositeOperation='source-over';
+ let p=ctx.getImageData(0,0,w,h);for(let j=0;j<p.data.length;j++)if(j%4!==3)p.data[j]*=4;ctx.putImageData(p,0,0)}
+ $('counter').textContent=(i+1)+' / '+rows.length;
+ $('caption').textContent='Δ '+rows[i][0]+'　·　'+(rows[i][1].join(', ')||'Нет замечаний по яркости и контрасту');
+}
+function select(){
+ rows=data.takes[$('take').value];$('seek').max=rows.length-1;$('seek').value=0;
+ images=rows.map((r,i)=>r.slice(2).map(s=>{let a=new Image();a.onload=()=>{if(i==+$('seek').value)draw()};a.src='data:image/jpeg;base64,'+s;return a}));
+ $('flag').disabled=!rows.some(r=>r[1].length);draw()
+}
+$('take').onchange=select;$('seek').oninput=$('split').oninput=$('mode').onchange=draw;
+$('zoom').onclick=()=>{z=z==4?1:z*2;ctx.canvas.style.width=z*100+'%';$('zoom').textContent='Масштаб ×'+z};
+$('flag').onclick=()=>{if(playing)$('play').click();for(let j=1;j<=rows.length;j++){let i=(+$('seek').value+j)%rows.length;if(rows[i][1].length){$('seek').value=i;draw();break}}};
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Ⅱ Пауза':'▶ Пуск';last=performance.now()};
+function tick(t){if(playing){let n=Math.floor((t-last)*24/1000);if(n>0){last+=n*1000/24;$('seek').value=(+$('seek').value+n)%rows.length;draw()}}requestAnimationFrame(tick)}
+select();requestAnimationFrame(tick)
+</script></html>

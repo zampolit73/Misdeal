@@ -1,4 +1,4 @@
-name: DARK FORGE 4.0 studio
+name: DARK FORGE 5.0 studio
 on:
   workflow_dispatch:
     inputs:
@@ -11,6 +11,7 @@ on:
     paths:
       - '.github/workflows/forge-art.yml'
       - 'tools/dark_forge/lab/**'
+      - 'tools/dark_forge/v5/**'
       - 'tools/dark_forge/prepare4.sh'
 permissions:
   contents: read
@@ -27,19 +28,34 @@ jobs:
           sparse-checkout: |
             tools/dark_forge
             scripts/ci
+      - id: abi
+        run: echo "compiler=$(rustc -Vv | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: toolchain
+        with:
+          path: |
+            ${{ runner.temp }}/df4
+            ${{ runner.temp }}/engine
+          key: df5-linux-24-${{ runner.arch }}-${{ env.EXPERIMENT }}-${{ steps.abi.outputs.compiler }}-${{ hashFiles('tools/dark_forge/prepare4.sh', 'scripts/ci/install_godot_linux.sh') }}
       - name: Install pinned Linux authoring tools
         run: |
           set -euo pipefail
           opt=()
           if [ "$EXPERIMENT" = true ]; then opt+=(--experimental); fi
-          bash tools/dark_forge/prepare4.sh "$RUNNER_TEMP/df4" "${opt[@]}"
+          if [[ "${{ steps.toolchain.outputs.cache-hit }}" == true ]]; then
+            (cd "$RUNNER_TEMP" && sha256sum -c df4/SHA256SUMS)
+          else
+            bash tools/dark_forge/prepare4.sh "$RUNNER_TEMP/df4" "${opt[@]}"
+            bash scripts/ci/install_godot_linux.sh "$RUNNER_TEMP/engine"
+            (cd "$RUNNER_TEMP" && sha256sum df4/* engine/* > checks && mv checks df4/SHA256SUMS)
+          fi
           echo "$RUNNER_TEMP/df4" >> "$GITHUB_PATH"
           sudo apt-get update -qq
-          sudo apt-get install --no-install-recommends -y blender inkscape python3-numpy
-          bash scripts/ci/install_godot_linux.sh "$RUNNER_TEMP/engine"
+          sudo apt-get install --no-install-recommends -y blender inkscape python3-numpy python3-pil
       - name: Render, bake, and check warm reuse
         run: |
           set -euo pipefail
+          python3 tools/dark_forge/forge.py timer model --out "$RUNNER_TEMP/log.jsonl"
           lab=tools/dark_forge/lab
           opt=()
           if [ "$EXPERIMENT" = true ]; then opt+=(--experimental); fi
@@ -47,6 +63,7 @@ jobs:
           p="$RUNNER_TEMP/study"
           PYTHONPATH=tools/dark_forge/signet python3 -c 'from bench import design,pipe; print("\n".join(pipe(design())))' > "$p/ring.sculta"
           python3 tools/dark_forge/forge.py sculta "$p/ring.sculta" "$p/ring.obj"
+          python3 tools/dark_forge/forge.py timer check --out "$RUNNER_TEMP/log.jsonl"
           python3 "$lab/verify.py" "$p/checks" "$p/ring.obj" --sculta "$p/ring.sculta" "${opt[@]}"
           python3 "$lab/study.py" "$p/comparison" "$p/ring.obj"
           mkdir "$RUNNER_TEMP/isolated"
@@ -57,6 +74,19 @@ jobs:
           grep -q 'DF4_IMPORT_PASS lod2000' "$p/import.log"
           grep -q 'DF4_IMPORT_PASS lod3500' "$p/import.log"
           if [ "$EXPERIMENT" = true ]; then grep -q 'DF4_IMPORT_PASS cloth' "$p/import.log"; fi
+      - name: Check template library and parallel signet finishes
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/study"
+          forge() { /usr/bin/python3 tools/dark_forge/forge.py "$@"; }
+          forge timer variants --out "$RUNNER_TEMP/log.jsonl"
+          forge materials --out "$p/materials"
+          forge variants "$p/ring.obj" --names bronze silver iron --out "$p/variants" > "$p/variants.json"
+          forge variants "$p/ring.obj" --names bronze silver iron --out "$p/variants" > "$p/warm.json"
+          python3 -c 'import sys,json; assert sum(r["reused"] for r in json.load(open(sys.argv[1])))==3' "$p/warm.json"
+          forge audit "$p/checks" --out "$p/assets.json"
+          forge timer finish --out "$RUNNER_TEMP/log.jsonl" > "$p/stages.json"
+          cat "$p/stages.json" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -3,6 +3,15 @@
   "version": 1,
   "art": [
     {
+      "id": "keeper-b",
+      "match": ["scripts/qa/keeper*", "scripts/qa/dealer_hand*", "scripts/table/fate_table_3d.gd", "tools/table_3d/keeper*", "tools/dark_forge/signet/*"],
+      "source": "docs/forge/ART_BIBLE.md",
+      "anchor": "Хранитель печати · B",
+      "keep": "Печатка справа, серебро и шрам слева. Стол и камера закреплены.",
+      "avoid": "Пересечения пальцев с картой, исчезновение XIII в блике.",
+      "checks": ["visual", "native"]
+    },
+    {
       "id": "visible-first",
       "match": ["assets/*", "shaders/*", "scripts/ui/*", "scripts/table/*", "scripts/qa/*", "scripts/battle/*", "scenes/*", "tools/table_3d/*"],
       "source": "docs/DECISIONS.md",

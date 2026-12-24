@@ -6,6 +6,9 @@ on:
     paths:
       - '.github/workflows/dealer-hands.yml'
       - 'scripts/qa/dealer_hands*.gd'
+      - 'scripts/qa/keeper*.tres'
+      - 'tools/dark_forge/v5/motion.gd'
+      - 'tools/dark_forge/v5/budgets.py'
       - 'scripts/qa/dealer_body.gd'
       - 'scripts/table/fate_table_3d.gd'
 permissions:
@@ -16,7 +19,17 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - uses: actions/cache@v4
+        id: engine
+        with:
+          path: /tmp/godot-bin
+          key: hands-linux-${{ runner.arch }}-${{ hashFiles('scripts/ci/install_godot_linux.sh') }}
+      - if: steps.engine.outputs.cache-hit != 'true'
+        run: |
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          cd /tmp/godot-bin
+          sha256sum Godot* > SHA256SUMS
+      - run: cd /tmp/godot-bin && sha256sum -c SHA256SUMS
       - name: Check and capture finger contacts and return
         shell: bash
         run: |
@@ -28,10 +41,15 @@ jobs:
           git rev-parse HEAD > "$out/source.txt"
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
           timeout 360 "$godot" --headless --path . --editor --import --quit >"$out/import.log" 2>&1
+          cp tools/dark_forge/v5/motion.gd "$RUNNER_TEMP/df5-motion.gd"
+          timeout 90 "$godot" --headless --path . --script "$RUNNER_TEMP/df5-motion.gd" >"$out/motion.log" 2>&1
+          grep '^DF5_MOTION ' "$out/motion.log"
           sed -i '/^AchievementNotice=/a HandsQA="*res://scripts/qa/dealer_hands_qa.gd"' project.godot
           timeout 710 xvfb-run -a "$godot" --path . --quit-after 880 --fixed-fps 24 --resolution 1280x720 --audio-driver Dummy 2>&1 | tee "$out/play.log"
           grep -q DEALER_HANDS_PASS "$out/play.log"
           if grep -Eq '^ERROR:|SCRIPT ERROR|Shader compilation failed' "$out/play.log"; then exit 1; fi
+      - name: Verify motion and record rendering budgets
+        run: python3 tools/dark_forge/v5/budgets.py "$RUNNER_TEMP/hands"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

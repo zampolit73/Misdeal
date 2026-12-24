@@ -8,7 +8,27 @@ func _ready() -> void:
 		_run.call_deferred()
 		get_tree().create_timer(50.0).timeout.connect(func(): get_tree().quit(2))
 
+var metrics: FileAccess
+var last_sample := 0
+var last_take := ""
+
 func _shot(take: String, i: int) -> void:
+	if metrics == null:
+		metrics = FileAccess.open(out.path_join("frames.jsonl"),FileAccess.WRITE)
+	var stamp := Time.get_ticks_usec()
+	var cam := get_viewport().get_camera_3d()
+	metrics.store_line(JSON.stringify({
+		"take":take,"frame":i,
+		"interval_us":stamp-last_sample if last_take==take else 0,
+		"camera":str(cam.global_transform) if cam else "",
+		"fov":cam.fov if cam else 0.0,
+		"draws":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+		"primitives":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME),
+		"texture_bytes":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED),
+		"video_bytes":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED)
+	}))
+	last_take = take
+	last_sample = stamp
 	var image := get_viewport().get_texture().get_image()
 	assert(image.save_jpg(out.path_join("%s_%03d.jpg"%[take,i]),0.967)==OK)
 
@@ -123,6 +143,7 @@ func _run() -> void:
 	assert(viewport.get_camera_3d()==original and RunState.current_offer_ids==offers)
 	assert(table.can_open_table_modal())
 	await _deal()
+	metrics.close()
 	print("DEALER_HANDS_PASS")
 	get_tree().quit()
 

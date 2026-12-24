@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 import time
 
-from . import lods
+from . import lods, stages
 
 HERE = Path(__file__).resolve().parent
 TOOLS = {'preview': ['jolteon'], 'signet-lod': ['hullyeah', 'jolteon'],
@@ -100,7 +100,7 @@ def execute(source, out, task='auto', before=None, experimental=False, refresh=F
         if not path:
             raise ValueError(f'Missing {tool}. Run prepare4.sh or use existing Blender/Godot review.')
         deps.append(Path(path).resolve())
-    deps.append(HERE/'author.py')
+    deps.extend([HERE/'author.py', HERE/'stages.py'])
     if task == 'signet-lod':
         deps.append(HERE/'lods.py')
     if task == 'cloth':
@@ -139,14 +139,17 @@ def execute(source, out, task='auto', before=None, experimental=False, refresh=F
     calls=[]
     def run(*cmd):
         t=time.perf_counter()
-        try:
-            proc=subprocess.run(cmd,capture_output=True,text=True,timeout=120)
-        except subprocess.TimeoutExpired as exc:
-            raise ValueError(f'{cmd[0]} timeout. Previous checkpoints retained.') from exc
-        msg=proc.stdout+proc.stderr
-        calls.append(dict(cmd=list(map(str,cmd)),ms=(time.perf_counter()-t)*1000,log=msg))
-        if proc.returncode:
-            raise ValueError(str(cmd[0])+' rejected input: '+msg[-520:])
+        def invoke():
+            try:
+                proc = subprocess.run(cmd,capture_output=True,text=True,timeout=120)
+            except subprocess.TimeoutExpired as exc:
+                raise ValueError(f'{cmd[0]} timeout. Previous checkpoints retained.') from exc
+            msg = proc.stdout+proc.stderr
+            if proc.returncode:
+                raise ValueError(str(cmd[0])+' rejected input: '+msg[-520:])
+            return msg
+        msg, reused = stages.cached(cmd,spec,out,refresh,invoke)
+        calls.append(dict(cmd=list(map(str,cmd)),ms=(time.perf_counter()-t)*1000,log=msg,reused=reused))
         return msg
     final=out/(key+'-'+str(time.time_ns()))
     with tempfile.TemporaryDirectory(dir=out) as tmp:
