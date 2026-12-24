@@ -280,6 +280,7 @@ if '--' in sys.argv:
                 parts.append(ob)
             else:
                 copy=ob.copy();copy.data=ob.data.copy()
+                copy.modifiers.clear()  # do not inherit the opposite armature
                 for v in copy.data.vertices:v.co.x*=-1
                 copy.data.flip_normals()
                 copy.name=ob.name[:-1]+suffix
