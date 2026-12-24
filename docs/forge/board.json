@@ -1331,11 +1331,11 @@
     },
     {
       "id": "CITYARC24",
-      "status": "in_progress",
+      "status": "review",
       "stream": "table",
       "role": "technical-artist",
       "goal": "Смена вида города A–B–C в I акте при возврате после IV и IX карт, восстановление по прогрессу.",
-      "next": "Исправлено пересечение имён в тесте, сдвинута съёмка гонца. Повторно проверить кампанию в двух разрешениях и отсутствие повтора перехода.",
+      "next": "Сверить подтверждения с ревизией и завершить техническую проверку.",
       "priority": 1,
       "needs": [],
       "gates": [
@@ -1351,7 +1351,39 @@
         "scripts/qa/table_3d_vigil.gd",
         "scripts/qa/table_3d_stage.gd",
         "scripts/qa/table_3d_session.gd"
-      ]
+      ],
+      "stage": "engine_integrated",
+      "revision": "6c33c95e425bdbd568759ada399365785d9bbdeb",
+      "checks": {
+        "native": {
+          "result": "PASS",
+          "revision": "6c33c95e425bdbd568759ada399365785d9bbdeb",
+          "environment": "Godot 4.7.2 · Linux · нативная съёмка и самопроверка",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51598223696 F5, кампания 960×540 и 1280×720, LIVE_DISTRICTS_PASS.",
+          "by": "arc9add"
+        },
+        "motion": {
+          "result": "PASS",
+          "revision": "6c33c95e425bdbd568759ada399365785d9bbdeb",
+          "environment": "Godot 4.7.2 · Linux · нативная съёмка и самопроверка",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51598223696 LIVE_WATCH_PASS, 3 дубля по 24 кадра. Дополнительные парные дубли 51594922978 после IV и IX, на XIII. 324 совпадения камеры и движений ведущего.",
+          "by": "arc9add"
+        },
+        "visual": {
+          "result": "PASS",
+          "revision": "6c33c95e425bdbd568759ada399365785d9bbdeb",
+          "environment": "Godot 4.7.2 · Linux · нативная съёмка и самопроверка",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51598223696 Проверены кадры 1280×720, окна фаз 0, 2, 3 и 4, туман и последовательность A → B → C.",
+          "by": "arc9add"
+        },
+        "self": {
+          "result": "PASS",
+          "revision": "6c33c95e425bdbd568759ada399365785d9bbdeb",
+          "environment": "Godot 4.7.2 · Linux · нативная съёмка и самопроверка",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51598223733 624/624 GUT. Восстановление вида по прогрессу без новых полей.",
+          "by": "arc9add"
+        }
+      }
     }
   ]
 }
