@@ -1229,11 +1229,11 @@
     },
     {
       "id": "KEEPER56",
-      "status": "review",
+      "status": "accepted",
       "stream": "table",
       "role": "technical-artist",
       "goal": "Уточнить кожу, волосы, бороду и физику мантии Хранителя. Сохранить стол и камеру.",
-      "next": "Сверить подтверждения с ревизией и завершить техническую проверку.",
+      "next": "Завершено",
       "priority": 1,
       "needs": [],
       "gates": [
@@ -1244,11 +1244,6 @@
       ],
       "source": "docs/forge/ART_BIBLE.md",
       "source_revision": "68e5684c61832646635baa614c773a57e0df32de",
-      "owner": "fibre79",
-      "paths": [
-        "scripts/qa/dealer_body.gd",
-        "scripts/qa/dealer_drape.gd"
-      ],
       "stage": "engine_integrated",
       "revision": "9e2f315afec9cfaab3bffead4840d8fb7af13353",
       "checks": {
@@ -1280,7 +1275,8 @@
           "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51575389952 624/624 GUT. Проверены совпадения камеры, сохранена геометрия стола.",
           "by": "fibre79"
         }
-      }
+      },
+      "accepted_by": "fibre79"
     }
   ]
 }
