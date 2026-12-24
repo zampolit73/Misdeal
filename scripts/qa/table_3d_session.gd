@@ -160,10 +160,10 @@ func _study_castle(stage: Node, preview := false) -> void:
 			_fail("city restore %d"%total)
 			return
 		if total in [4,9]:
-			var start := float(districts[total]-1)
-			for sample: int in range(3):
-				var value := probe.city_at(total,false,sample*1.2,sample<2)
-				if not is_equal_approx(value,start+0.5*sample):
+			var city_origin := float(districts[total]-1)
+			for city_tick: int in range(3):
+				var value := probe.city_at(total,false,city_tick*1.2,city_tick<2)
+				if not is_equal_approx(value,city_origin+0.5*city_tick):
 					probe.free()
 					_fail("city transition %d"%total)
 					return
@@ -245,7 +245,7 @@ func _watch_details(stage: Node) -> void:
 		lens.set_frustum(104.0*pixel,offset*pixel,cam.near,cam.far)
 		stage.preview_phase = 2 if take==1 else 0
 		for tick: int in range(24):
-			stage.night_clock = float([2.45,8.78,0.34][take])+tick/12.0
+			stage.night_clock = float([2.45,4.36,0.34][take])+tick/12.0
 			stage._update_castle()
 			window.render_target_update_mode = SubViewport.UPDATE_ONCE
 			await RenderingServer.frame_post_draw
