@@ -32,6 +32,7 @@ runs:
         HIT: ${{ steps.restore.outputs.cache-hit }}
       run: |
         set -euo pipefail
+        if [[ "$HIT" != true ]]; then python3 scripts/ci/import_cache.py diagnose; fi
         python3 scripts/ci/import_cache.py verify "$HIT"
         mkdir -p "$RUNNER_TEMP/misdeal-smart-qa"
         log="$RUNNER_TEMP/misdeal-smart-qa/import.log"
