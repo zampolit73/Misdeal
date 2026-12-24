@@ -861,6 +861,7 @@ uniform vec4 complexion : source_color;
 uniform vec3 sunrise;
 uniform vec4 effort;
 uniform vec4 bearing;
+uniform float awakening;
 uniform float handed;
 uniform float flame;
 // HandRest tracks the fitted palm even while IK pins the wrist.
@@ -884,9 +885,11 @@ void vertex(){
 	// Flatten the dependent pad progressively. Only the underside of the
 	// distal segment participates. The table-facing surface can only rise.
 	float contact_pad=(1.0-smoothstep(0.304,0.339,VERTEX.y))*smoothstep(0.69,0.96,t);
+	// The stage supplies distance-to-felt weights from the fitted pads.
 	float pressure=contact_pad*bearing[slot]*smoothstep(0.17,0.23,UV.x);
-	VERTEX.y+=0.005*pressure*(1.0-smoothstep(-0.85,-0.26,NORMAL.y));
-	VERTEX.x+=0.003*pressure*NORMAL.x;
+	pressure*=1.0-smoothstep(0.961,0.999,t);
+	VERTEX.y+=0.0034*pressure*(1.0-smoothstep(-0.85,-0.26,NORMAL.y));
+	VERTEX.x+=0.0045*pressure*NORMAL.x;
 }
 float freckle(vec2 cell) {
 	vec3 p=fract(cell.xyx*vec3(0.1031,0.0934,0.0973));
@@ -1032,20 +1035,29 @@ void fragment() {
 	flesh*=1.0-0.47*shank;
 	// Healed diagonal seam across the right metacarpals. A narrow shadow
 	// and broken raised edges keep the scar embedded in the skin.
-	float scar_line=y-0.365-0.573*arch_x-0.007*sin(43.0*arch_x)-0.0025*cos(131.0*arch_x);
+	float scar_line=y-0.355-0.55*arch_x-0.008*sin(41.0*UV.x)-0.0016*cos(131.0*arch_x);
 	float scar_end=(1.0-smoothstep(0.146,0.207,abs(arch_x)))*(1.0-step(0.0,handed));
-	float sw=0.010+0.31*fwidth(scar_line);
+	float sw=0.0076+0.33*fwidth(scar_line);
 	float healed=exp(-pow(abs(scar_line)/(sw*2.48),2.0))*scar_end*detail;
 	float stitch=0.5+0.5*sin(168.0*arch_x+1.8*patina+scar_line*43.0);
 	flesh*=vec3(1.0)-healed*vec3(0.14,0.34,0.26)*(0.60+0.40*stitch);
-	float scar=exp(-pow(abs(scar_line)/sw,2.0))*scar_end*0.010/sw;
-	float lip=exp(-pow(abs(scar_line-0.011)/sw,2.0))*scar_end*0.010/sw;
+	float scar=exp(-pow(abs(scar_line)/sw,2.0))*scar_end*0.0076/sw;
+	float lip=exp(-pow(abs(scar_line-0.011)/sw,2.0))*scar_end*0.0076/sw;
 	float dark_tip=digits_mask*smoothstep(0.73,0.98,along);
 	float spots=smoothstep(0.67,0.92,skin_grain(UV*vec2(23.0,32.0)+handed*3.0))*back;
 	flesh*=vec3(1.0)-vec3(0.22,0.29,0.21)*dark_tip-vec3(0.25,0.42,0.44)*spots;
-	flesh=mix(flesh*(1.0-0.55*lip),vec3(0.68,0.342,0.258)*(0.72+0.36*patina+0.23*stitch),scar);
+	flesh=mix(flesh*(1.0-0.37*lip),vec3(0.415,0.205,0.173)*(0.72+0.36*patina+0.23*stitch),scar);
 	float tissue=scar*(1.0+0.38*sin(201.0*arch_x))-0.46*lip;
 	NORMAL=normalize(NORMAL+vec3(-dFdx(tissue),dFdy(tissue),0.0)*0.44);
+	// Wrist folds follow the hand under the cuff. A thin branching
+	// trace is visible only while the seal is awake.
+	float crease_axis=y+0.009*sin(UV.x*31.0)+0.0025*patina;
+	float wrist_fold=min(abs(crease_axis-0.048),abs(crease_axis-0.098));
+	float crease=(1.0-smoothstep(0.002,0.006+fwidth(y),wrist_fold))*detail;
+	float strain=dot(effort,vec4(0.25));
+	flesh*=1.0-crease*(0.23+0.19*strain);
+	float network=max(vein,max(spur,arch))*smoothstep(0.10,0.35,y)*awakening;
+	flesh=mix(flesh,vec3(0.049,0.014,0.021),0.72*clamp(network,0.0,1.0));
 	flesh+=effort[int(finger)]*(0.64*joint+tendon_core)*vec3(0.042,0.036,0.030);
 	ALBEDO = flesh*contact*(1.0-0.34*edge);
 	EMISSION = (vec3(0.061,0.042,0.031)*candle*(0.46+edge)
@@ -1062,7 +1074,9 @@ void fragment() {
 	vec3 world_p=(INV_VIEW_MATRIX*vec4(VERTEX,1.0)).xyz;
 	vec3 lamp=normalize(vec3(3.59,1.94,-0.41)-world_p);
 	float transmission=pow(max(0.0,dot(-n,lamp)),1.6)*edge*(thin+thumb_pad);
-	EMISSION+=vec3(0.29,0.054,0.021)*transmission*flame*contact;
+	float wrap=pow(clamp(dot(-view_n,normalize(lamp+n*0.32)),0.0,1.0),3.0);
+	EMISSION+=vec3(0.33,0.065,0.031)*(transmission+wrap*thin*0.28)*flame*contact;
+	EMISSION+=vec3(0.094,0.015,0.006)*network*contact;
 	if(sunrise.x>0.0){
 		float sunward=smoothstep(-0.24,0.79,dot(n,sunrise));
 		EMISSION=contact*(flesh*(0.16+0.14*warm)+occlusion*(
@@ -1092,27 +1106,27 @@ void fragment(){
 	float end=y+0.078*x*x+0.019*sin(x*5.4+seed)+0.012*sin(19.0*x+2.1*y)+0.027*exp(-pow(abs(x+0.48*sin(seed))*16.0,2.0));
 	float bed=smoothstep(-0.04,0.21+w,root)*(1.0-smoothstep(0.72,1.02,side));
 	float halfmoon=(1.0-smoothstep(0.14,0.24+w,y+0.16*x*x))*bed;
-	float edge=smoothstep(0.795-w*0.37,0.87+w*0.37,end);
+	float edge=smoothstep(0.878-w*0.37,0.968+w*0.37,end);
 	float split=1.0-smoothstep(0.0,0.048+w*0.44,abs(x-0.55*cos(seed)-(y-0.91)*0.45));
 	float ridge=sin(51.0*x+1.06*sin(7.7*x)+y*0.78)*(1.0-smoothstep(0.03,0.126,fwidth(x)));
 	float rim=exp(-pow(abs(end-0.797)/(0.034+w*0.36),2.0));
-	vec3 plate=mix(vec3(0.19,0.094,0.077),vec3(0.352,0.218,0.187)*(0.96+0.065*cos(seed)),bed);
-	plate+=vec3(0.11,0.158,0.146)*halfmoon+ridge*0.014;
-	plate=mix(plate,vec3(0.572,0.436,0.31)*(0.82+0.18*bed),edge);
+	vec3 plate=mix(vec3(0.23,0.129,0.106),vec3(0.36,0.235,0.21)*(0.96+0.065*cos(seed)),bed);
+	plate+=vec3(0.11,0.158,0.146)*halfmoon+ridge*0.007;
+	plate=mix(plate,vec3(0.397,0.305,0.278)*(0.82+0.18*bed),edge);
 	float dirt=exp(-pow(abs(end-0.794)/(0.027+w*0.45),2.0))*(0.48+0.44*side+0.13*sin(21.0*x));
 	// Ink gathers under the margin and only creeps up one lateral fold.
 	float sidewall=smoothstep(0.38,1.06,x*sin(seed));
 	float wick=0.035*sin(13.0*x+seed)+0.019*sin(34.0*x-1.7*seed);
-	float ink=smoothstep(0.63,0.98,y+wick+0.24*sidewall+0.061*sin(seed));
-	float depth=0.47+0.24*cos(seed)+0.14*sidewall;
+	float ink=smoothstep(0.77,1.12,y+wick+0.24*sidewall+0.061*sin(seed));
+	float depth=0.32+0.18*cos(seed)+0.12*sidewall;
 	plate=mix(plate,vec3(0.054,0.034,0.046),depth*ink);
 	plate*=0.90+0.1*bed;
-	ALBEDO=plate*(1.0-0.14*rim-0.23*edge*split-0.30*dirt);
-	NORMAL=normalize(NORMAL+0.042*vec3(-dFdx(ridge),dFdy(ridge),0.0));
+	ALBEDO=plate*(1.0-0.069*rim-0.15*edge*split-0.14*dirt);
+	NORMAL=normalize(NORMAL+0.013*vec3(-dFdx(ridge),dFdy(ridge),0.0));
 	float arc=pow(max(0.0,dot(normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL)),normalize(vec3(-0.54,0.74,0.43)))),13.0);
-	EMISSION=vec3(0.084,0.068,0.049)*bed*arc+vec3(0.036,0.029,0.022)*edge*(1.0-ink*depth);
+	EMISSION=vec3(0.084,0.068,0.049)*bed*arc+vec3(0.009,0.008,0.007)*edge*(1.0-ink*depth);
 	float thin_edge=edge*pow(max(0.0,1.0-abs(dot(NORMAL,VIEW))),1.2);
-	EMISSION+=vec3(0.095,0.052,0.026)*flame*(thin_edge+arc*bed);
+	EMISSION+=vec3(0.057,0.034,0.024)*flame*(thin_edge+arc*bed);
 	SPECULAR=0.16+0.15*bed;
 	ROUGHNESS=0.55-0.108*bed+ridge*0.026+0.10*edge;
 }
@@ -2625,6 +2639,8 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		clasp_ruby.set_shader_parameter("hearth",hearth)
 		var pulse: Variant = hands.stone.get_shader_parameter("seal")
 		clasp_ruby.set_shader_parameter("seal",pulse if pulse != null else Vector2.ZERO)
+		for hand_material: ShaderMaterial in hands.palms:
+			hand_material.set_shader_parameter("awakening",clampf(pulse.x,0.0,1.0) if pulse is Vector2 else 0.0)
 	for layer in face_layers:
 		layer.set_shader_parameter("hearth",hearth)
 		layer.set_shader_parameter("phoneme",voice)

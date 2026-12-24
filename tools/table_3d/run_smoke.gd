@@ -31,6 +31,21 @@ func _check() -> void:
 			quit(18)
 			return
 	for i in 2:
+		var suffix := "L" if i==0 else "R"
+		var hand := dealer.rig.get_node("Hand"+suffix) as MeshInstance3D
+		var rings := dealer.rig.get_node("Signets"+suffix) as MeshInstance3D
+		if hand.mesh.surface_get_array_len(0)!=6066 or rings.mesh.surface_get_array_len(0)!=1690:
+			push_error("Keeper cast missing from dealer pack")
+			quit(21)
+			return
+		var ids: PackedVector2Array = rings.mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV2]
+		var plates := {}
+		for id in ids:
+			plates[roundi(id.x)] = true
+		if plates.size()!=5 or rings.mesh.get_surface_count()!=2+i:
+			push_error("Invalid nail plates or setting on "+suffix)
+			quit(22)
+			return
 		# Check the silver band on the little finger and onyx seal on the index.
 		var setting := dealer.rig.find_bone("SettingL" if i==0 else "SettingR")
 		if setting<0 or dealer.hands.settings.size()!=2 or dealer.hands.settings[i]!=setting or dealer.rig.get_bone_parent(setting)!=dealer.digits[3 if i==0 else 4]:
