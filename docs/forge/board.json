@@ -1280,11 +1280,11 @@
     },
     {
       "id": "CARDBC24",
-      "status": "in_progress",
+      "status": "review",
       "stream": "table",
       "role": "technical-artist",
       "goal": "Раздача B с более низкой дугой и C для проклятий и особых карт, без изменения стола и камеры.",
-      "next": "Сверить запуск F5, кампанию, GUT и контакты на main. [Парная запись](https://github.com/zampolit73/Misdeal/actions/runs/51583252455).",
+      "next": "Сверить подтверждения с ревизией и завершить техническую проверку.",
       "priority": 1,
       "needs": [],
       "gates": [
@@ -1299,7 +1299,39 @@
       "paths": [
         "scripts/table/fate_table_3d.gd",
         "scripts/table/fate_table_paper.gd"
-      ]
+      ],
+      "stage": "engine_integrated",
+      "revision": "84e0a6be191ae07e9f35641ec88913122be88c6f",
+      "checks": {
+        "native": {
+          "result": "PASS",
+          "revision": "84e0a6be191ae07e9f35641ec88913122be88c6f",
+          "environment": "Godot 4.7.2 · Linux · нативная съёмка и самопроверка",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51584076869 F5, кампания 960×540 и 1280×720.",
+          "by": "cards9add"
+        },
+        "motion": {
+          "result": "PASS",
+          "revision": "84e0a6be191ae07e9f35641ec88913122be88c6f",
+          "environment": "Godot 4.7.2 · Linux · нативная съёмка и самопроверка",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51584076872 Контакт с углом карты и 648/648 совпадений трансформации камеры и FOV с 9e2f315a. Движения рук сохранены.",
+          "by": "cards9add"
+        },
+        "visual": {
+          "result": "PASS",
+          "revision": "84e0a6be191ae07e9f35641ec88913122be88c6f",
+          "environment": "Godot 4.7.2 · Linux · нативная съёмка и самопроверка",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51584076906 Проверки расклада и камеры, также сверены deal в 51584076872. Синхронные дубли 51583252455 для тех же двух скриптов. Обе карты в двух ракурсах, 432 пары с совпадающими камерой, XIII и временем, конечная поза одинакова.",
+          "by": "cards9add"
+        },
+        "self": {
+          "result": "PASS",
+          "revision": "84e0a6be191ae07e9f35641ec88913122be88c6f",
+          "environment": "Godot 4.7.2 · Linux · нативная съёмка и самопроверка",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51584077533 624/624 GUT. Проверка маршрутизации пяти исключений и двух обычных карт выполнена в 51583252455.",
+          "by": "cards9add"
+        }
+      }
     }
   ]
 }
