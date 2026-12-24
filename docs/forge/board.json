@@ -1284,7 +1284,7 @@
       "stream": "table",
       "role": "technical-artist",
       "goal": "Раздача B с более низкой дугой и C для проклятий и особых карт, без изменения стола и камеры.",
-      "next": "Парная съёмка qa/fate-card-bc-24",
+      "next": "Сверить запуск F5, кампанию, GUT и контакты на main. [Парная запись](https://github.com/zampolit73/Misdeal/actions/runs/51583252455).",
       "priority": 1,
       "needs": [],
       "gates": [

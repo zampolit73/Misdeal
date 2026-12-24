@@ -25,6 +25,8 @@ on:
       - 'scripts/qa/table_view_smoke.gd'
       - 'scripts/ui/main_menu_table.gd'
       - 'scripts/table/table.gd'
+      - 'scripts/table/fate_table_3d.gd'
+      - 'scripts/table/fate_table_paper.gd'
   workflow_dispatch:
 permissions:
   contents: read

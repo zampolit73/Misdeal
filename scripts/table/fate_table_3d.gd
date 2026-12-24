@@ -30,6 +30,14 @@ var age := 5.0
 var waiting := false
 var _thread: Node
 var _touch: Button
+# The flight is selected from the resolved card once, never from the
+# rejected offer, previous draw, or XIII. No random state or save fields.
+const CURSED := ["curse_forge","cursed_armory","cursed_kennels"]
+var _haunted := false
+
+static func _uses_haunt(card_id: String, label: String) -> bool:
+	return card_id in CURSED or label == "ОСОБОЕ"
+
 var _first_deal := false
 var _dealer: Node3D
 var _hint: Control
@@ -53,6 +61,14 @@ func install(host: Control, deck: Node, offers: Array[Button]) -> void:
 		OFFER.set_seated(button,true)
 	var history: Array = deck.route.history if road else RunState.resolved_card_ids
 	count = mini(history.size(),12)
+	if count > 0:
+		if road:
+			var last: Dictionary = history[count-1]
+			_haunted = _uses_haunt(last.id,last.get("type_label",""))
+		else:
+			var id: String = history[count-1]
+			var resolved := RunState.get_card(id)
+			_haunted = _uses_haunt(id,resolved.type_label if resolved != null else "")
 	_first_deal = count == 0 and not host.has_meta("circle_seen")
 	host.set_meta("circle_seen",true)
 	if _first_deal:
@@ -206,6 +222,8 @@ func _pose(t: float) -> void:
 		var roll := -sin(a*2)*0.095 + (0.036*sin(i*4.7) if i<12 else 0.0)
 		var p := target
 		var flip := 0.0
+		var pitch := 0.0
+		var twist := 0.0
 		var curve := 0.0
 		if _first_deal and i < 12 and age < 1.2:
 			var u := clampf((age-i*0.052)/0.52,0.0,1.0)
@@ -218,7 +236,6 @@ func _pose(t: float) -> void:
 			var u := clampf(age/FLIGHT,0.0,1.0)
 			var start := center+Vector3(-0.55,0.20,1.19)
 			var yaw := roll-0.38
-			var clear := 1.0
 			if is_instance_valid(_dealer):
 				# Face down. The .91 x 1.37 sheet has a .014 thick rim.
 				# Seat its short edge across the thumb nail and index pad.
@@ -227,20 +244,47 @@ func _pose(t: float) -> void:
 				# Slide the edge out before rolling it over. Same landing tick.
 				var slide := smoothstep(0.182,0.321,age)
 				start += Vector3(0.178,0.0,0.176)*slide
-				clear = smoothstep(0.254,0.36,age)
 				u = clampf((age-0.254)/(FLIGHT-0.254),0.0,1.0)
 				yaw = PI/4.0
-			p = start.lerp(target,smoothstep(0.0,1.0,u))
-			# Approach tangent to the felt, slide a few centimetres and
-			# settle without changing when the breaking link is released.
+			# Keep the printed sheet at its true width. Same hand release,
+			# final position and chain cue for both paths.
 			var land := clampf(elapsed/0.21,0.0,1.0)
-			var glide := smoothstep(0.61,1.0,u)*(1.0-land)*(1.0-land)
-			p.z += 0.10*glide
-			p.y += 0.64*clear*sin(PI*u)+0.027*sin(PI*land)*(1.0-land)
-			curve = 0.097*sin(PI*u)+0.025*sin(PI*land)*(1.0-land)
-			width *= 1.0+0.46*sin(PI*u)
-			roll = lerpf(yaw,roll,smoothstep(0.0,1.0,u))
-			flip = PI*(1.0-smoothstep(0.10,0.78,u))
+			var arc := 4.0*u*(1.0-u)
+			var settle := 1.0-land
+			var travel := smoothstep(0.0,1.0,u)
+			var turn := smoothstep(0.12,0.82,u)
+			var rise := 0.59*arc
+			var drift := -0.25*arc
+			var slip := 0.078
+			var bank := 0.42
+			var bow := 0.17
+			var rebound := 0.048
+			if _haunted:
+				# Hold against gravity before snapping down to the same spot.
+				travel = 0.48*smoothstep(0.0,0.38,u)+0.52*smoothstep(0.59,1.0,u)
+				turn = 0.22*smoothstep(0.03,0.34,u)+0.78*smoothstep(0.57,0.926,u)
+				rise = 0.49*smoothstep(0.0,0.32,u)*(1.0-smoothstep(0.66,1.0,u))
+				drift = 0.14*sin(TAU*u)*arc
+				slip = 0.018
+				bank = -0.29
+				bow = 0.12
+				rebound = 0.069
+			flip = PI*(1.0-turn)
+			p = start.lerp(target,travel)
+			p.z += drift+slip*smoothstep(0.53,1.0,u)*settle*settle
+			roll = lerpf(yaw,roll,travel)+bank*arc
+			if _haunted:
+				roll -= 0.96*arc*sin(TAU*u)
+			var release := smoothstep(0.165,0.254,age)
+			var ring_down := sin(land*2.5*PI)*settle*settle
+			pitch = bank*arc*cos(PI*u)+rebound*2.0*ring_down
+			twist = bow*0.61*arc*sin(TAU*u)
+			curve = bow*(arc*(0.54+0.66*sin(PI*turn))+ring_down)
+			curve -= 0.035*release*(1.0-smoothstep(0.0,0.17,u))
+			# Project the rotating half extents onto the table normal.
+			# Keep the low edge clear, then dissipate the landing impulse.
+			var low := width*(0.455*absf(sin(flip))+0.685*absf(sin(pitch)*cos(flip)))
+			p.y += rise+maxf(0.0,low-rise*0.31)+0.022*absf(ring_down)
 			piece.visible = age >= 0
 		else:
 			piece.visible = true
@@ -262,8 +306,10 @@ func _pose(t: float) -> void:
 		if i<12:
 			var raised := t if selected==i else 0.0
 			leaves[i].set_shader_parameter("motion",Vector2(curve+0.034*raised,raised))
+		if count > 0 and i == count-1:
+			leaves[i].set_shader_parameter("flex",Vector2(twist,1.0 if not _first_deal and age < FLIGHT+0.21 else 0.0))
 		piece.position = p
-		piece.basis = Basis(Vector3.UP,roll)*Basis(Vector3.BACK,flip)*Basis(Vector3.RIGHT,-PI*0.5)
+		piece.basis = Basis(Vector3.UP,roll)*Basis(Vector3.BACK,flip)*Basis(Vector3.RIGHT,pitch-PI*0.5)
 		piece.scale = Vector3.ONE*width
 		piece.modulate = Color("ffdfaa") if selected == i else Color.WHITE
 		shade[i].visible = piece.visible

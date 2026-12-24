@@ -1,3 +1,5 @@
+**Раздача карт · CARDBC24 · 24 декабря 2026.** Original motion curves and parchment deformation in scripts/table/fate_table_3d.gd and scripts/table/fate_table_paper.gd. Preserves the existing art and rig. No new assets, imports or dependencies. [Comparison](https://github.com/zampolit73/Misdeal/actions/runs/51583252455).
+
 **Хранитель печати · KEEPER56 · 24 декабря 2026.** Project-original shader, fibre geometry and bend forces in scripts/qa/dealer_body.gd and scripts/qa/dealer_drape.gd, using existing character maps and rig. No new imports, dependencies or third-party material. [Paired study](https://github.com/zampolit73/Misdeal/actions/runs/51574066675).
 
 **Хранитель печати · KEEPER55 · 24 декабря 2026.** Project-original procedural character refinements in scripts/qa/dealer_body.gd, built on the existing rig and maps. Rest-space facial displacement, ocular reflection, hair guide changes, asymmetric fold field, embroidery and time-driven acting. No new external assets, runtime dependencies, texture files or mesh imports. [Native comparison](https://github.com/zampolit73/Misdeal/actions/runs/51565430078).
