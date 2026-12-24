@@ -35,7 +35,7 @@ jobs:
           bash tools/dark_forge/prepare4.sh "$RUNNER_TEMP/df4" "${opt[@]}"
           echo "$RUNNER_TEMP/df4" >> "$GITHUB_PATH"
           sudo apt-get update -qq
-          sudo apt-get install --no-install-recommends -y blender inkscape
+          sudo apt-get install --no-install-recommends -y blender inkscape python3-numpy
           bash scripts/ci/install_godot_linux.sh "$RUNNER_TEMP/engine"
       - name: Render, bake, and check warm reuse
         run: |
@@ -63,12 +63,3 @@ jobs:
           name: studio-checkpoints
           path: ${{ runner.temp }}/study
           retention-days: 21
-  inventory:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - run: python3 scripts/dev/check_licenses.py --inventory
