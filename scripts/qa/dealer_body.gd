@@ -2297,10 +2297,10 @@ void fragment(){
 	float striation=sin(186.0*stream+1.1*sin(59.0*stream));
 	float part=dense*depth*(1.0-lip_shadow)*smoothstep(1.025,1.315,y);
 	float flank_silver=wrinkle(ax-0.204+0.023*sin(12.0*y+3.0*x),0.034)*smoothstep(1.39,1.67,y);
-	float streak=part*(0.55+0.45*striation)*(grey_sweep+flank_silver);
+	float silver_streak=part*(0.55+0.45*striation)*(grey_sweep+flank_silver);
 	hair*=1.0+part*(0.22*striation-0.075);
 	glint*=1.0+part*(0.29*striation-0.13);
-	glint+=edge_tint*(0.74*streak+0.29*part*filtered*wispy*wispy);
+	glint+=edge_tint*(0.74*silver_streak+0.29*part*filtered*wispy*wispy);
 	vec3 under=mix(pigment.rgb*veil,mix(diffuse,hair,locks),painted);
 	ALBEDO=mix(under,pigment.rgb*0.71,shine);
 	EMISSION=mix(scatter,glint,locks)*painted+pigment.rgb*shine*(0.30+0.21*shine);
