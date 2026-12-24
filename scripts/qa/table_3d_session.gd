@@ -161,9 +161,9 @@ func _study_castle(stage: Node, preview := false) -> void:
 			return
 		if total in [4,9]:
 			var city_origin := float(districts[total]-1)
-			for city_tick: int in range(3):
-				var value := probe.city_at(total,false,city_tick*1.2,city_tick<2)
-				if not is_equal_approx(value,city_origin+0.5*city_tick):
+			for city_tick: int in range(4):
+				var value := probe.city_at(total,false,city_tick*1.2,city_tick!=2)
+				if not is_equal_approx(value,city_origin+0.5*mini(city_tick,2)):
 					probe.free()
 					_fail("city transition %d"%total)
 					return
