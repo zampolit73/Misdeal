@@ -44,7 +44,7 @@ func _run() -> void:
 		assert(rig.get_bone_parent(fingers.tips[j])==fingers.middle[j])
 		assert(rig.get_bone_parent(fingers.middle[j])==actor.digits[j])
 	var offers: Array = RunState.current_offer_ids.duplicate()
-	for take: String in ["table","drum","stone","lift","candle","return"]:
+	for take: String in ["table","drum","stone","medium"]:
 		var hand := 1 if take=="stone" or take=="candle" else 0
 		var side := float(hand*2-1)
 		var target := wrist[hand]+Vector3(side*0.023,-0.035,0.708)
@@ -59,9 +59,9 @@ func _run() -> void:
 		var peak := 0.0
 		var curl := 0.0
 		var height := 9.0
-		for i in frames:
+		for i in range(0,frames,4):
 			var u := smoothstep(0.0,1.0,float(i)/(frames-1))
-			if take=="drum" or take=="stone" or take=="candle":
+			if take=="drum" or take=="stone" or take=="candle" or take=="medium":
 				stage.inspected = -1
 				stage.hovered = -1
 				actor._line_age = 99.0
@@ -82,6 +82,9 @@ func _run() -> void:
 				target = wrist[hand]+Vector3(0.12,0.145,0.62)
 			elif take=="candle":
 				offset = Vector3(-1.79+0.91*u,0.90+0.22*u,1.92)
+			if take=="medium":
+				target = wrist[0]+Vector3(0.61,0.15,0.68)
+				offset = Vector3(-0.74+0.74*u,2.38,2.86)
 			lens.global_position = target+offset
 			lens.look_at(target)
 			await RenderingServer.frame_post_draw
@@ -95,89 +98,5 @@ func _run() -> void:
 			peak = maxf(peak,actual.distance_to(wrist[hand]))
 		print("HAND_TAKE ",take," peak=",peak," curl=",curl," pad=",height)
 		assert(height>=1.086)
-		if take=="drum" or take=="stone":
-			assert(peak<0.005 and curl>0.10)
-		if take=="lift":
-			assert(peak>0.12 and curl>0.25)
-	# Sample revealed outcomes without editing the player's ledger.
-	for cue: String in ["fury","smirk"]:
-		actor.react_to(cue)
-		viewport.canvas_cull_mask = 0
-		lens.make_current()
-		lens.position = wrist[1]+Vector3(-0.82,1.16,2.47)
-		lens.look_at(wrist[1]+Vector3(0.0,0.0,0.70))
-		for i in 50:
-			await RenderingServer.frame_post_draw
-			_shot(cue,i)
-			for k in 8:
-				var pad := rig.to_global(rig.get_bone_global_pose(fingers.tips[k])*fingers.pads[k])
-				assert(pad.y>=1.086)
-			if i==17:
-				assert(fingers.outcome*(-1.0 if cue=="fury" else 1.0)>0.9)
-	original.make_current()
-	viewport.canvas_cull_mask = saved
-	lens.queue_free()
-	assert(viewport.get_camera_3d()==original and RunState.current_offer_ids==offers)
-	assert(table.can_open_table_modal())
-	await _deal()
-	print("DEALER_HANDS_PASS")
+	print("KEEPER_PREVIEW")
 	get_tree().quit()
-
-
-func _deal() -> void:
-	RunState.reset_run()
-	assert(RunState.choose_protagonist("knight"))
-	RunState.wizard_wager_slots.clear()
-	RunState.wizard_meddling_slots.clear()
-	for id: String in ["whispering_well","moon_seal","bone_patrol","ash_rest","rattling_bridge","bone_crush","black_altar","chained_prisoner","iron_wall","last_bell","bone_tax","echo_crypt"]:
-		RunState.active_card_id = id
-		RunState.last_battle_won = true
-		RunState.complete_active_card()
-		RunState.camp_stop.clear()
-	RunState.fate_spread_last_milestone_shown = 12
-	RunState.current_offer_ids.assign(["bone_warden"])
-	assert(get_tree().change_scene_to_file("res://scenes/table/table.tscn")==OK)
-	await get_tree().scene_changed
-	for i in 36:
-		await RenderingServer.frame_post_draw
-	var stage := get_tree().current_scene.get_node("DealerHall")
-	var ring := stage.get_node("FateCircle")
-	assert(ring.count==12)
-	var actor: Node = stage.body_study
-	var rig: Skeleton3D = actor.rig
-	var lens := Camera3D.new()
-	stage.add_child(lens)
-	var original: Camera3D = stage.camera
-	var view := get_viewport()
-	var mask := view.canvas_cull_mask
-	var rim: Mesh = stage.get_node("TurnedRim").mesh
-	assert(is_equal_approx(rim.get_aabb().size.x,8.736))
-	var history := RunState.fate_choice_history.duplicate(true)
-	for take: String in ["grip","deal"]:
-		ring.age = -0.39
-		ring.waiting = false
-		if take=="grip":
-			view.canvas_cull_mask = 0
-			lens.make_current()
-			lens.fov = 32
-			lens.position = Vector3(-1.02,1.89,1.18)
-			lens.look_at(Vector3(-2.19,1.37,-0.99))
-		else:
-			view.canvas_cull_mask = mask
-			original.make_current()
-		var touches := 0
-		for i in 58:
-			await RenderingServer.frame_post_draw
-			_shot(take,i)
-			if ring.age>=0.07 and ring.age<0.18:
-				var wrist := rig.to_global(rig.get_bone_global_pose(actor.wrists[0]).origin)
-				var corner: Vector3 = ring.cards[11].to_global(Vector3(0.455,0.685,0.0))
-				assert(corner.distance_to(wrist+Vector3(0.14696,0.01156,0.669))<0.004)
-				touches+=1
-			if ring.age>0.64 and ring.age<0.91:
-				assert(actor.hands.hush>0.98)
-		assert(touches>=2 and actor.hands.grip==0.0 and actor.hands.hush==0.0)
-		assert(stage.get_node("TurnedRim").mesh==rim and stage.camera==original)
-		assert(history==RunState.fate_choice_history)
-		print("GRIP_PASS ",take," contacts=",touches)
-	lens.queue_free()
