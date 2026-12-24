@@ -13,7 +13,7 @@ from . import lods
 
 HERE = Path(__file__).resolve().parent
 TOOLS = {'preview': ['jolteon'], 'signet-lod': ['hullyeah', 'jolteon'],
-         'engraving': ['clipen', 'inkscape'], 'cloth': ['bonedry'],
+         'engraving': ['clipen', 'inkscape'], 'cloth': ['bonedry', 'blender'],
          'model': ['sculta', 'jolteon']}
 
 
@@ -67,7 +67,11 @@ def make(task, src, before, run):
                   for p in m['primitives'])
         if not count or not data.get('animations'):
             raise ValueError('Static cloth export')
-        return dict(experimental=True, frames=json.loads(log)['clip_frames'], targets=count)
+        frames = json.loads(log)['clip_frames']
+        run('blender','-b','--factory-startup','-t','4','--python-exit-code','1',
+            '-P', HERE/'cloth_check.py','--','cloth.glb',str(frames))
+        contacts = json.loads(Path('contacts.json').read_text())
+        return dict(experimental=True, frames=frames, targets=count, contacts=contacts)
     for path, label in [(before,'before'),(src,'after')]:
         if not path:
             continue
@@ -99,6 +103,8 @@ def execute(source, out, task='auto', before=None, experimental=False, refresh=F
     deps.append(HERE/'author.py')
     if task == 'signet-lod':
         deps.append(HERE/'lods.py')
+    if task == 'cloth':
+        deps.append(HERE/'cloth_check.py')
     inputs={name+p.suffix:p for name,p in [('source',source),('previous',before)] if p}
     for p in inputs.values():
         if p.suffix=='.glb':
@@ -114,8 +120,11 @@ def execute(source, out, task='auto', before=None, experimental=False, refresh=F
     out=out.resolve()
     out.mkdir(parents=True,exist_ok=True)
     def result(folder,hit):
-        return dict(checkpoint=str(folder), cache_hit=hit, elapsed_ms=(time.perf_counter()-started)*1000,
-                    task=task, review_required=True)
+        summary = dict(checkpoint=str(folder), cache_hit=hit, elapsed_ms=(time.perf_counter()-started)*1000,
+                       task=task, review_required=True)
+        if task=='cloth':
+            summary['experiment'] = json.loads((folder/'contacts.json').read_text())
+        return summary
     if not refresh:
         for folder in sorted(out.glob(key+'-*'),reverse=True):
             try:
