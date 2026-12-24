@@ -1,5 +1,7 @@
 **Город за окнами · CITYARC24 · 24 декабря 2026.** Original procedural Act I skyline, geometry, movement and lighting from the [approved study](https://github.com/zampolit73/Misdeal/commit/882498e1a7392af0bd8018c15ccdd1ba71c2ef97) in scripts/qa/table_3d_vigil.gd. Existing banner and stonework, no external inputs or new imports.
 
+**Верхний город · 24 декабря 2026.** Original procedural skyline terraces, facade lighting and atmospheric shading in scripts/qa/table_3d_vigil.gd. No imported assets.
+
 **Городские ворота и звонница · 24 декабря 2026.** Original procedural bell, belfry, gate arches, masonry and weather lighting in scripts/qa/table_3d_vigil.gd. No external assets.
 
 **Пластика караула · 24 декабря 2026.** Original arm and leg articulation, collar, plates, procedural fabric folds and metal finish in scripts/qa/table_3d_vigil.gd. No third-party content.

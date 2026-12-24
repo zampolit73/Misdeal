@@ -125,9 +125,7 @@ func build() -> void:
 			shaft(post,0.81,0.002,0.78+0.37*sin(i*9.0),SLATE,0.85,4)
 			for j: int in range(3):
 				_window(post+Vector3(0.235*(j-1),-0.31,0.54),0.109,0.156)
-		for i: int in range(9):
-			var base := Vector3(side*(11.52+0.86*i),0.25+0.78*sin(i*8.63),-26.12+0.87*cos(3.8*i))
-			_keep(base,0.43+0.13*cos(6.7*i),i%3!=0)
+		_high_ward(side)
 	# Square west gatehouse, paired turrets on the distant eastern ridge.
 	_gatehouse(Vector3(-10.93,1.73,-15.68))
 	_keep(Vector3(-12.31,1.21,-21.2),0.384,true)
@@ -370,6 +368,81 @@ func _belfry(p: Vector3) -> void:
 		for k: int in range(4):
 			var buttress := turret+Vector3.BACK.rotated(Vector3.UP,PI*k*0.5)*0.293
 			shaft(buttress-Vector3.UP*1.11,0.073,0.057,1.118,WALL,1.08,6)
+
+# Lay out the distant district in the sky plane, then project each terrace
+# onto its own depth. This preserves the clear notch beneath the west moon.
+func _high_ward(side: float) -> void:
+	for tier in range(3):
+		var count: int = [26,19,14][tier]
+		var lane: float = [16.12,16.55,17.01][tier] if side>0 else [15.67,15.41,15.03][tier]
+		for j in range(count):
+			var key := 103*tier+j+(53 if side>0 else 0)
+			var spacing := 9.1/count
+			var x := 13.42+(j+0.5+0.13*sin(key*17.1))*spacing
+			var width := spacing*(0.76+0.39*_seed(key+71))
+			var channel := absf(x-lane)
+			if channel<spacing*0.59 and tier>0:
+				continue
+			var skyline := 1.43-0.69*tier+0.24*sin(x*2.64+side)+0.48*_seed(key+1)
+			skyline-=0.53*exp(-channel*channel*2.3)
+			var roof := (j+2*tier+(3 if side<0 else 0))%6
+			var rise := width*(0.57+_seed(key+321)*0.71)
+			if roof==3:
+				rise*=1.61
+			if side<0 and absf(x-17.24)<1.41:
+				skyline=minf(skyline,1.51-rise)
+			var z := -29.89+3.15*tier+0.47*_seed(key+29)
+			_ridge_house(side*x,skyline,z,width,rise,roof,key)
+	# A pair of stepped towers above a transverse nave. The east ridge is
+	# deliberately lower than the roof lantern of the existing belfry.
+	var site := 19.65 if side<0 else 15.59
+	_ridge_house(side*site,1.62,-28.96,1.21,0.56,1,137)
+	for s: float in [-1,1]:
+		_ridge_house(side*(site+s*0.49),1.92+s*0.11,-28.38,0.31,0.86+s*0.21,3 if s>0 else 4,145+int(s))
+	_ridge_house(side*(14.79 if side<0 else 19.24),1.39,-25.01,0.67,0.67,4,182)
+
+func _ridge_house(x: float, y: float, z: float, width: float, rise: float, roof: int, key: int) -> void:
+	var scale_at := (7.85-z)/38.85
+	var eave := Vector3(x*scale_at,3.99+(y-3.99)*scale_at,z)
+	var span := Vector3.RIGHT*width*scale_at*0.5
+	var up := Vector3.UP*rise*scale_at
+	var depth := Vector3.FORWARD*width*0.48
+	var bottom := Vector3.DOWN*4.3
+	var a := eave-span
+	var b := eave+span
+	var tint := float(key+1)
+	face(a+bottom,b+bottom,b,a,21,tint)
+	var near := a if x>0 else b
+	face(near+bottom,near+depth+bottom,near+depth,near,22,tint)
+	var lip := Vector3.BACK*0.013
+	face(a+lip-Vector3.UP*0.047,b+lip-Vector3.UP*0.047,b+lip,a+lip,23,tint)
+	if roof==0 or roof==5:
+		var ridge := eave+up
+		face(a,b,ridge,ridge,22,tint)
+		face(near,ridge,ridge+depth,near+depth,23,tint)
+		if roof==5:
+			var chimney := eave+span*0.56+up*0.32
+			face(chimney,chimney+span*0.26,chimney+span*0.26+up*0.74,chimney+up*0.74,22,tint)
+	elif roof==2:
+		for k in range(3):
+			var merlon := a+span*0.76*k
+			face(merlon,merlon+span*0.47,merlon+span*0.47+up*0.29,merlon+up*0.29,22,tint)
+	else:
+		var tip := eave+up+depth*0.5
+		var top := span*(0.58 if roof==1 else 0.06)
+		if roof==4:
+			# Copper lantern, two chamfers and a short needle.
+			var last := span
+			var centre := eave
+			for row: Vector2 in [Vector2(0.27,1.08),Vector2(0.56,0.82),Vector2(0.78,0.22),Vector2(1.25,0.03)]:
+				var next := eave+up*row.x
+				face(centre-last,centre+last,next+span*row.y,next-span*row.y,23,tint)
+				last=span*row.y
+				centre=next
+		else:
+			face(a,b,tip+top,tip-top,23,tint)
+			var corner := tip-top if x>0 else tip+top
+			face(near,near+depth,corner,corner,22,tint)
 
 func _tenement(p: Vector3,r: float,k: int) -> void:
 	var rise := 0.55+0.32*_seed(k+9)
@@ -779,7 +852,9 @@ void vertex(){
 	float seed=UV2.y;
 	float t=hours;
 	float town_phase=(2.90+0.05*min(night,2.0))*(1.0-abs(district_id-1.0));
-	if(mat>19.5){
+	if(mat>20.5){
+		VERTEX.x-=sign(VERTEX.x)*0.103*VERTEX.y;
+	}else if(mat>19.5){
 		VERTEX.x-=0.103*VERTEX.y;
 	}else if(mat>18.5){
 		float toll=sin(t*2.64-(seed>2.5?0.57:0.0));
@@ -976,7 +1051,31 @@ void fragment(){
 	float mist=cloud(vec2(p.x*0.43-t*0.071,p.y*2.91-p.z*0.19))*0.71+0.26;
 	float glow=0.9+0.10*sin(t*4.5+p.x*3.7)+0.062*cos(t*7.0+p.y*4.4);
 	vec3 col=vec3(0.0);
-	if(mat>19.5){
+	if(mat>20.5){
+		// Distant walls, returns and roofs. Light sits in fixed window cells,
+		// while haze travels more slowly across the upper terrace.
+		float far_bank=smoothstep(22.4,30.25,-p.z);
+		float hill_fog=cloud(vec2(p.x*0.72-t*(0.14-0.085*far_bank),p.y*2.72+p.z*0.64));
+		float hollow=1.0-smoothstep(0.29,2.39,p.y+0.56*hill_fog);
+		vec3 rim_sky=dawn*vec3(0.59,0.282,0.186)+siege*vec3(0.52,0.092,0.068)+eclipse*vec3(0.067,0.46,0.51);
+		vec3 rock=dawn*vec3(0.061,0.042,0.11)+siege*vec3(0.074,0.027,0.064)+eclipse*vec3(0.017,0.054,0.10);
+		float grade=0.67+0.49*fract(seed*0.618);
+		col=rock*grade*(mat>22.5?0.72:(mat>21.5?0.55:1.0));
+		if(mat<21.5){
+			vec2 plot=vec2(UV.x*(seed>137.0?2.0:3.0),(1.0-UV.y)*15.0);
+			vec2 cell=floor(plot);
+			float home=hash(cell+seed*0.71);
+			vec2 pane=abs(fract(plot)-0.5);
+			float lamp=(1.0-smoothstep(0.067,0.236,pane.x))*(1.0-smoothstep(0.13,0.36,pane.y));
+			float lit=step(0.69+0.11*siege+0.13*eclipse,home)*(silent?0.0:1.0);
+			vec3 glass=dawn*vec3(1.0,0.61,0.24)+siege*vec3(1.0,0.26,0.047)+eclipse*vec3(0.21,0.95,0.81);
+			col+=glass*lamp*lit*(0.82+0.16*sin(t*1.91+home*193.0));
+			col+=rim_sky*0.26*smoothstep(0.84,0.99,UV.x);
+		}
+		float aerial=0.08+0.35*far_bank+0.14*hill_fog+0.19*hollow;
+		col=mix(col,mix(rim_sky,haze,0.31+0.48*hollow),aerial);
+		col+=rim_sky*0.21*siege*hill_fog*glow;
+	}else if(mat>19.5){
 		float bay=0.48+0.42*sin(3.14159*UV.x)+0.10*cos(t*1.9);
 		col=mix(vec3(0.99,0.52,0.155),vec3(1.0,0.175,0.032),siege);
 		col=mix(col,vec3(0.14,0.86,0.83),eclipse)*bay*(silent?0.12:1.0);
