@@ -44,7 +44,7 @@ func _run() -> void:
 		assert(rig.get_bone_parent(fingers.tips[j])==fingers.middle[j])
 		assert(rig.get_bone_parent(fingers.middle[j])==actor.digits[j])
 	var offers: Array = RunState.current_offer_ids.duplicate()
-	for take: String in ["table","drum","stone","lift","candle","return"]:
+	for take: String in ["table","drum","stone","lift","candle","return","medium"]:
 		var hand := 1 if take=="stone" or take=="candle" else 0
 		var side := float(hand*2-1)
 		var target := wrist[hand]+Vector3(side*0.023,-0.035,0.708)
@@ -61,7 +61,7 @@ func _run() -> void:
 		var height := 9.0
 		for i in frames:
 			var u := smoothstep(0.0,1.0,float(i)/(frames-1))
-			if take=="drum" or take=="stone" or take=="candle":
+			if take=="drum" or take=="stone" or take=="candle" or take=="medium":
 				stage.inspected = -1
 				stage.hovered = -1
 				actor._line_age = 99.0
@@ -82,6 +82,9 @@ func _run() -> void:
 				target = wrist[hand]+Vector3(0.12,0.145,0.62)
 			elif take=="candle":
 				offset = Vector3(-1.79+0.91*u,0.90+0.22*u,1.92)
+			if take=="medium":
+				target = wrist[0]+Vector3(0.61,0.15,0.68)
+				offset = Vector3(-0.74+0.74*u,2.38,2.86)
 			lens.global_position = target+offset
 			lens.look_at(target)
 			await RenderingServer.frame_post_draw

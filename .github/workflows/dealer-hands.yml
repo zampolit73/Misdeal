@@ -2,7 +2,7 @@ name: Dealer hands
 on:
   workflow_dispatch:
   push:
-    branches: [main, qa/dealer-fingers-23, qa/dealer-contact-23]
+    branches: [main, qa/keeper-blender-baseline-24, qa/dealer-fingers-23, qa/dealer-contact-23]
     paths:
       - '.github/workflows/dealer-hands.yml'
       - 'scripts/qa/dealer_hands*.gd'
@@ -16,6 +16,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rig-reference
+          path: tools/table_3d/body.glb
+          retention-days: 1
       - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
       - name: Check and capture finger contacts and return
         shell: bash
