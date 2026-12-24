@@ -1021,6 +1021,37 @@ void vertex(){
 	n=NORMAL;
 	if(mat>4.5&&mat<7.5) n.x*=seed>24.0?-1.0:(south?1.0:-1.0);
 }
+// Integrate only the air beyond the bridge. Stop at the visible surface so
+// the west standard, patrol, and near stonework stay in front of the haze.
+vec3 ward_light(vec3 base,vec3 surface,float time_s,float dawn_mix,float siege_mix,float eclipse_mix,float cover_mix){
+	vec3 eye=vec3(0.0,3.99,7.85);
+	vec3 ray=(surface-eye)/(eye.z-surface.z);
+	float extent=clamp(-surface.z-17.45,0.0,12.95);
+	float step_len=extent*0.25;
+	float west=step(ray.x,0.0);
+	vec3 light_tint=dawn_mix*vec3(1.0,0.55,0.244)+siege_mix*vec3(1.0,0.244,0.086)+eclipse_mix*vec3(0.125,0.76,0.88);
+	vec3 air_tint=dawn_mix*vec3(0.285,0.206,0.323)+siege_mix*vec3(0.337,0.121,0.19)+eclipse_mix*vec3(0.045,0.213,0.292);
+	float through=1.0;
+	vec3 scatter=vec3(0.0);
+	for(int tap=0;tap<4;tap++){
+		vec3 q=eye+ray*(25.30+(float(tap)+0.5)*step_len);
+		float drift_air=noise_at(vec2(q.x*0.59+q.z*0.34-time_s*0.116,q.y*1.47+q.z*0.21));
+		float stratum=1.0-smoothstep(0.76,3.63,q.y-0.44*drift_air);
+		float extinction=(0.013+0.025*drift_air)*stratum;
+		float trans=exp(-extinction*step_len);
+		// Broad shafts through cloud breaks, narrow towards the lunar side.
+		float slope=mix(0.53,-0.45,west);
+		float lateral=q.x+slope*(2.85-q.y)+mix(-0.36,0.24,west)*(-q.z-24.0);
+		float opening=noise_at(vec2(1.65*lateral+0.052*time_s,0.027*time_s));
+		float beam=smoothstep(0.32,0.78,opening)*(1.0-0.53*cover_mix);
+		float lift=exp(-0.82*abs(q.y-1.61))*west;
+		float flare=siege_mix*(1.0-smoothstep(0.42,2.56,q.y))*(0.44+0.18*sin(2.3*time_s+q.x));
+		vec3 source=air_tint+light_tint*(0.105+0.52*beam+0.42*lift+flare);
+		scatter+=through*(1.0-trans)*source;
+		through*=trans;
+	}
+	return base*through+scatter;
+}
 void fragment(){
 	float mat=mod(floor(UV2.x+0.5),32.0);
 	float seed=UV2.y;
@@ -1072,9 +1103,15 @@ void fragment(){
 			col+=glass*lamp*lit*(0.82+0.16*sin(t*1.91+home*193.0));
 			col+=rim_sky*0.26*smoothstep(0.84,0.99,UV.x);
 		}
-		float aerial=0.08+0.35*far_bank+0.14*hill_fog+0.19*hollow;
+		float aerial=0.036+0.31*far_bank+0.09*hill_fog+0.10*hollow;
 		col=mix(col,mix(rim_sky,haze,0.31+0.48*hollow),aerial);
-		col+=rim_sky*0.21*siege*hill_fog*glow;
+		col+=rim_sky*0.19*siege*hill_fog*glow;
+		// Reflected light in the gap between the gate and the upper town.
+		if(p.x<0.0){
+			vec2 portal=vec2(p.x*38.85/(7.85-p.z)+17.48,3.99+(p.y-3.99)*38.85/(7.85-p.z)-1.27);
+			float gleam=exp(-0.36*portal.x*portal.x-0.78*portal.y*portal.y);
+			col+=gleam*(0.29+0.13*hill_fog)*mix(rim_sky,vec3(0.64,0.48,0.39),0.22*dawn);
+		}
 	}else if(mat>19.5){
 		float bay=0.48+0.42*sin(3.14159*UV.x)+0.10*cos(t*1.9);
 		col=mix(vec3(0.99,0.52,0.155),vec3(1.0,0.175,0.032),siege);
@@ -1322,7 +1359,7 @@ void fragment(){
 		if(mat>2.5&&mat<3.5)density*=0.27;
 		float wraith=cloud(vec2(p.x*0.97-drift*1.23,p.y*3.3+0.31*fog));
 		density+=0.26*smoothstep(0.33,0.71,wraith)*low*(1.0-smoothstep(1.41,2.72,p.y));
-		density*=0.64+0.36*smoothstep(14.8,22.0,-p.z);
+		density*=0.38+0.40*smoothstep(14.8,22.0,-p.z);
 		// The smoke catches the first small fires, well before the whole sky turns red.
 		float onset=step(1.5,town_phase)*(1.0-smoothstep(2.0,3.0,town_phase));
 		vec2 ember=vec2((abs(p.x)-0.49*(7.85-p.z))*0.79,(p.y+0.86)*1.14);
@@ -1493,7 +1530,11 @@ void fragment(){
 			float thread=1.0-smoothstep(0.012,0.039,abs(border-0.076));
 			col=mix(col,vec3(0.66,0.341,0.1),0.71*thread);
 			col*=0.73+0.27*cos(6.4*UV.x-2.36*t);
-			col=mix(col,haze,0.19+0.17*mist);
+			col=mix(col,haze,0.056+0.064*mist);
+			float trim_width=clamp(fwidth(UV.y),0.016,0.16);
+			float selvedge=1.0-smoothstep(0.012,0.046+trim_width,border);
+			vec3 sunlit=dawn*vec3(1.0,0.65,0.29)+siege*vec3(1.0,0.39,0.116)+eclipse*vec3(0.23,0.76,0.83);
+			col+=sunlit*selvedge*(0.19+0.42*(1.0-UV.y))*(0.86+0.14*cos(UV.x*6.4-t*2.36));
 		}else col=vec3(0.93,0.34,0.04)*glow;
 	}
 	if(mat>0.5&&mat<15.5){
@@ -1508,10 +1549,16 @@ void fragment(){
 		}else{
 			float fade=0.48+0.52*sin(p.x*1.87-2.28*t+p.y);
 			float cold=col.r*(0.52+0.63*fade);
-			col=col*vec3(0.41,0.56,0.88)+cold*vec3(0.073,0.87,0.72);
+			vec3 eclipsed=col*vec3(0.41,0.56,0.88)+cold*vec3(0.073,0.87,0.72);
+			// Preserve the heraldic dye on cloth, including its cold edge.
+			col=(mat>12.5&&mat<13.5)?mix(col,eclipsed,0.27):eclipsed;
 			if(mat<4.5) col+=vec3(0.018,0.106,0.088)*smoothstep(0.21,0.68,mist)*ground;
 			if(mat>13.5) col*=1.2;
 		}
+	}
+	// Keep the sky and lunar disc clean, and leave lamps and glass emissive.
+	if(p.z< -17.45 && ((mat>0.5&&mat<2.5)||mat>20.5)){
+		col=ward_light(col,p,t,dawn,siege,eclipse,overcast);
 	}
 	vec3 veil_color=mix(vec3(0.29,0.17,0.21),vec3(0.09,0.21,0.27),step(1.0,district_id));
 	ALBEDO=mix(col,veil_color,bank*(0.87+0.12*mist));
