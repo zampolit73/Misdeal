@@ -1182,34 +1182,17 @@ shader_type spatial;
 uniform vec3 hearth;
 uniform vec2 seal;
 void fragment(){
-	// Gold inlay on the flat table of a faceted octagonal stone.
-	vec2 p=UV;
-	float aa=clamp(0.48*length(fwidth(p)),0.014,0.26);
-	float x=abs(p.x+0.415);
-	float y=abs(p.y);
-	float caps=abs(y-0.358);
-	float diagonal=abs(x-0.62*y)-0.039;
-	float crossbar=max(abs(x-0.219)-0.083,caps-0.032);
-	float dx=min(max(diagonal,y-0.36),crossbar);
-	float stems=min(abs(p.x-0.038),min(abs(p.x-0.297),abs(p.x-0.556)));
-	float di=min(max(stems-0.037,y-0.36),max(stems-0.093,caps-0.03));
-	float letter=1.0-smoothstep(-aa,aa,min(dx,di));
-	float border=max(max(abs(p.x),y),0.707107*(abs(p.x)+y));
-	float line=1.0-smoothstep(0.008,0.023+aa,abs(border-0.833));
-	float mark=max(letter,line*0.58)*min(1.0,0.11/aa);
+	// Physical XIII, serifs and lozenges. UV.x selects the actual inlay.
+	float mark=step(0.5,UV.x);
 	vec3 r=normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL));
 	float high=pow(max(0.0,dot(r,normalize(vec3(0.81,0.54,-0.11)))),22.0);
-	// Polish remains along the cut letters, with a recessed dark lip.
-	float cut=min(dx,di);
-	float lip=(1.0-smoothstep(0.015,0.047+aa,abs(cut)))*(1.0-mark);
-	float wear=0.5+0.25*cos(19.0*p.x+7.4*p.y)+0.25*sin(46.0*p.y-29.0*p.x);
-	float facet=smoothstep(0.94,1.02,border);
-	vec3 gold=mix(vec3(0.59,0.313,0.105),vec3(0.88,0.592,0.243),wear);
-	ALBEDO=mix(vec3(0.018,0.013,0.017)*(1.0-0.53*lip+0.46*facet),gold,mark);
-	METALLIC=0.12+mark*0.52;
-	ROUGHNESS=0.29-0.086*mark+0.091*wear+0.087*lip;
-	EMISSION=gold*mark*(0.35+0.14*hearth.x)+vec3(0.17,0.19,0.21)*high*(0.73+0.66*facet);
-	EMISSION+=vec3(1.0,0.12,0.02)*seal.x*(0.074+1.76*mark+0.12*line);
+	float wear=0.5+0.5*sin(UV.y*32.0);
+	vec3 gold=mix(vec3(0.63,0.312,0.086),vec3(0.94,0.61,0.20),wear);
+	ALBEDO=mix(vec3(0.017,0.010,0.016),gold,mark);
+	METALLIC=0.14+mark*0.59;
+	ROUGHNESS=0.26-0.076*mark+0.082*wear;
+	EMISSION=gold*mark*(0.46+0.17*hearth.x)+vec3(0.17,0.19,0.21)*high;
+	EMISSION+=vec3(1.0,0.12,0.02)*seal.x*(0.074+1.76*mark);
 }
 """
 	var metal := ShaderMaterial.new()
@@ -1219,13 +1202,13 @@ void fragment(){
 shader_type spatial;
 uniform vec3 hearth;
 void fragment(){
-	bool rim=UV.x>1.5;
+	bool rim=UV.x>2.5;
 	float v=abs(UV.y);
 	float t=fract(UV.x)*20.0;
 	float diamond=abs(fract(t)-0.5)+0.56*v;
 	float aa=clamp(fwidth(t)*0.35,0.02,0.5);
 	float cut=(1.0-smoothstep(0.024,0.076+aa,abs(diamond-0.37)))*(1.0-smoothstep(0.18,0.47,aa));
-	float trim=rim ? (1.0-smoothstep(0.025,0.082,abs(v-0.9))) : smoothstep(0.52,0.73,v);
+	float trim=rim ? step(3.5,UV.x) : smoothstep(0.52,0.73,v);
 	float recess=rim ? 0.0 : cut;
 	float patina=sin(UV.x*136.0+v*12.0)*sin(UV.x*47.0-v*4.2);
 	vec3 r=normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL));
@@ -1233,6 +1216,9 @@ void fragment(){
 	float sky=pow(max(0.0,dot(r,normalize(vec3(0.87,0.45,0.19)))),17.0);
 	float strip=pow(max(0.0,1.0-abs(r.y-0.57)),7.0);
 	vec3 alloy=mix(vec3(0.23,0.206,0.173),vec3(0.64,0.55,0.38),trim)*(0.93+0.07*patina);
+	if(rim){
+		alloy=mix(vec3(0.31,0.105,0.036),vec3(0.91,0.47,0.125),trim)*(0.95+0.05*patina);
+	}
 	ALBEDO=alloy*(1.0-0.84*recess)*COLOR.r;
 	ROUGHNESS=0.37+recess*0.25-trim*0.11;
 	METALLIC=0.79-0.44*recess;

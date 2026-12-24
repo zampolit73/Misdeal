@@ -1,6 +1,7 @@
 extends RefCounted
 ## Blender casts share the existing dealer's skeleton and material slots.
 const CAST := preload("res://scripts/qa/keeper_cast.tres")
+const XIII := preload("res://scripts/qa/keeper_xiii.tres")
 const SPANS := [0.419,0.454,0.409,0.328]
 const PINCH_LIFT := 0.507
 const PASS_OFFSET := Vector3(0.125,0.107,0.024)
@@ -109,7 +110,7 @@ func _fit(part: MeshInstance3D, skel: Skeleton3D, hand: int, digits: Array[int],
 			var face := mat.resource_name.begins_with("Garnet")
 			if hand==0 and face:
 				continue
-			data = _jewel(hand,face,base+9)
+			data = _silver(base+9) if hand==0 else _xiii(face,base+9)
 		shaped.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,data)
 		shaped.surface_set_material(shaped.get_surface_count()-1,mat)
 		shaped.surface_set_name(shaped.get_surface_count()-1,source.surface_get_name(s))
@@ -118,9 +119,9 @@ func _fit(part: MeshInstance3D, skel: Skeleton3D, hand: int, digits: Array[int],
 
 # The export stores rest space and a pair of local bone IDs per vertex.
 # Never apply the old GLB hand reshaping to the sculpted surfaces.
-func _array(key: String) -> PackedByteArray:
-	var compressed: PackedByteArray = CAST.get_meta(key)
-	return compressed.decompress(CAST.get_meta(key+"_bytes"),FileAccess.COMPRESSION_DEFLATE)
+func _array(key: String, source: Resource = CAST) -> PackedByteArray:
+	var compressed: PackedByteArray = source.get_meta(key)
+	return compressed.decompress(source.get_meta(key+"_bytes"),FileAccess.COMPRESSION_DEFLATE)
 
 func _cast(slots: PackedInt32Array, base: int, nail: bool, hand: int) -> Array:
 	var key := "nail_" if nail else "skin_"
@@ -187,100 +188,77 @@ func _cast(slots: PackedInt32Array, base: int, nail: bool, hand: int) -> Array:
 const SEATS := [Vector3(-1.962,0.479,1.854),Vector3(1.619,0.470,1.874)]
 const RING_FINGERS := [3,0]
 
-func _piece(tool: SurfaceTool, bind_id: int, point: Vector3, uv: Vector2, normal: Vector3, metal: bool = true) -> void:
+func _exposure(normal: Vector3) -> Color:
+	var open := 0.68+0.32*normal.y
+	var fire := 0.62+0.38*normal.dot(Vector3(0.77,0.61,-0.19))
+	var sky := 0.59+0.41*normal.dot(Vector3(-0.76,0.52,-0.38))
+	return Color(open,fire,sky,0.71-0.29*normal.y)
+
+# Sculta's bronze mount and gold-on-onyx relief share the SettingR pivot.
+func _xiii(face: bool, bind_id: int) -> Array:
+	var key := "face_" if face else "mount_"
+	var pos := _array(key+"pos",XIII).to_vector3_array()
+	var normals := _array(key+"norm",XIII).to_vector3_array()
+	var frame := Basis(Vector3.UP,-0.103)*Basis(Vector3.RIGHT,0.225)
+	var fit := Vector3(0.00535,0.00545,0.0055)
+	var colors := PackedColorArray()
+	var bones := PackedInt32Array()
+	var weights := PackedFloat32Array()
+	bones.resize(4*pos.size())
+	weights.resize(4*pos.size())
+	for i in pos.size():
+		pos[i] = SEATS[1]+frame*(pos[i]*fit)
+		normals[i] = frame*(normals[i]/fit).normalized()
+		bones[4*i] = bind_id
+		weights[4*i] = 1.0
+		if not face:
+			colors.append(_exposure(normals[i]))
+	var data := []
+	data.resize(Mesh.ARRAY_MAX)
+	data[Mesh.ARRAY_VERTEX] = pos
+	data[Mesh.ARRAY_NORMAL] = normals
+	data[Mesh.ARRAY_TEX_UV] = _array(key+"uv",XIII).to_vector2_array()
+	data[Mesh.ARRAY_INDEX] = _array(key+"idx",XIII).to_int32_array()
+	data[Mesh.ARRAY_BONES] = bones
+	data[Mesh.ARRAY_WEIGHTS] = weights
+	if not face:
+		data[Mesh.ARRAY_COLOR] = colors
+	return data
+
+func _piece(tool: SurfaceTool, bind_id: int, point: Vector3, uv: Vector2, normal: Vector3) -> void:
 	tool.set_bones(PackedInt32Array([bind_id,0,0,0]))
 	tool.set_weights(PackedFloat32Array([1.0,0.0,0.0,0.0]))
 	tool.set_uv(uv)
 	tool.set_normal(normal)
-	# Local exposure of the band to ambient light, candles, window and table.
-	# The underside is sheltered by the finger. The crown clears the knuckle.
-	if metal:
-		var open := 0.68+0.32*normal.y
-		var fire := 0.62+0.38*normal.dot(Vector3(0.77,0.61,-0.19))
-		var sky := 0.59+0.41*normal.dot(Vector3(-0.76,0.52,-0.38))
-		var bounce := 0.71-0.29*normal.y
-		tool.set_color(Color(open,fire,sky,bounce))
+	tool.set_color(_exposure(normal))
 	tool.add_vertex(point)
 
-func _jewel(hand: int, face: bool, bind_id: int) -> Array:
+func _silver(bind_id: int) -> Array:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var center: Vector3 = SEATS[hand]
-	var frame := Basis(Vector3.UP,-0.103)*Basis(Vector3.RIGHT,0.13 if hand==1 else -0.06)
-	if not face:
-		# Closed, bevelled cross section with slightly recessed engraving.
-		var profile := [Vector2(-1,-0.006),Vector2(-1,0.001),Vector2(-0.85,0.004),
-			Vector2(-0.69,0.004),Vector2(-0.58,0.0025),Vector2(-0.29,0.0025),Vector2(0,0.0025),Vector2(0.29,0.0025),Vector2(0.58,0.0025),
-			Vector2(0.69,0.004),Vector2(0.85,0.004),Vector2(1,0.001),
-			Vector2(1,-0.006),Vector2(-1,-0.006)]
-		var radius := Vector2(0.039,0.045) if hand==0 else Vector2(0.043,0.049)
-		for i in 160:
-			for j in profile.size()-1:
-				for k: int in [0,1,2,2,1,3]:
-					var u := (i+(k%2))/160.0
-					var a := TAU*u
-					var sample: Vector2 = profile[j+(k>>1)]
-					var radial := Vector2(sin(a),cos(a))
-					var span := 0.016 if hand==0 else 0.021+0.020*pow(maxf(0,cos(a)),4)
-					var chisel := absf(fposmod(20.0*u,1.0)-0.5)+0.56*absf(sample.x)
-					var recess := 0.00155*(1.0-smoothstep(0.02,0.16,absf(chisel-0.37)))
-					var q := radial*(radius+Vector2.ONE*(sample.y-recess))
-					var cut: Vector2 = profile[j+1]-profile[j]
-					var n := Vector3(radial.x,radial.y,0)*cut.x*span-Vector3.BACK*cut.y
-					_piece(tool,bind_id,center+frame*Vector3(q.x,q.y,span*sample.x),Vector2(u,sample.x),frame*n.normalized())
-	if hand==1:
-		var seat := center+frame*Vector3(0,0.058,0)
-		var tilt := frame*Basis(Vector3.RIGHT,0.095)
-		var path := [Vector2(0.64,-0.019),Vector2(1,0.0),Vector2(1,0.011),
-			Vector2(0.94,0.015),Vector2(0.82,0.015),Vector2(0.80,0.013)]
-		if face:
-			path = [Vector2(0.805,0.013),Vector2(0.744,0.016),Vector2(0,0.016)]
-		for i in 8:
-			for j in path.size()-1:
-				var pts: Array[Vector3] = []
-				var coords: Array[Vector2] = []
-				for k in 4:
-					var a := TAU*(i+0.5+k%2)/8.0
-					var step: Vector2 = path[j+(k>>1)]
-					var xy := Vector2(cos(a),sin(a))*step.x
-					pts.append(seat+tilt*Vector3(xy.x*0.061,step.y,xy.y*0.075))
-					coords.append(xy/0.744 if face else Vector2(2.0+float(i+k%2)/8.0,step.x))
-				var normal := (pts[2]-pts[0]).cross(pts[1]-pts[0]).normalized()
-				var order := [0,1,2] if face and j==1 else [0,1,2,1,3,2]
-				for k: int in order:
-					_piece(tool,bind_id,pts[k],coords[k],normal,not face)
-		if face:
-			# Physical gold inlay with two sloped shoulders. Coordinates
-			# match the anti-aliased distant inscription in dealer_body.
-			var top := seat+tilt*Vector3(0,0.016,0)
-			for slope in [-1.0,1.0]:
-				_inlay(tool,bind_id,top,tilt,Vector2(-0.415-0.223*slope,-0.36),
-					Vector2(-0.415+0.223*slope,0.36),0.026,0.0012+0.0001*slope)
-			for x in [0.038,0.297,0.556]:
-				_inlay(tool,bind_id,top,tilt,Vector2(x,-0.36),Vector2(x,0.36),0.031,0.0013)
-				for y in [-0.358,0.358]:
-					_inlay(tool,bind_id,top,tilt,Vector2(x-0.085,y),Vector2(x+0.085,y),0.024,0.0014)
+	var center: Vector3 = SEATS[0]
+	var frame := Basis(Vector3.UP,-0.103)*Basis(Vector3.RIGHT,-0.06)
+	# Closed, bevelled cross section with slightly recessed engraving.
+	var profile := [Vector2(-1,-0.006),Vector2(-1,0.001),Vector2(-0.85,0.004),
+		Vector2(-0.69,0.004),Vector2(-0.58,0.0025),Vector2(-0.29,0.0025),Vector2(0,0.0025),Vector2(0.29,0.0025),Vector2(0.58,0.0025),
+		Vector2(0.69,0.004),Vector2(0.85,0.004),Vector2(1,0.001),
+		Vector2(1,-0.006),Vector2(-1,-0.006)]
+	var radius := Vector2(0.039,0.045)
+	for i in 160:
+		for j in profile.size()-1:
+			for k: int in [0,1,2,2,1,3]:
+				var u := (i+(k%2))/160.0
+				var a := TAU*u
+				var sample: Vector2 = profile[j+(k>>1)]
+				var radial := Vector2(sin(a),cos(a))
+				var span := 0.016
+				var chisel := absf(fposmod(20.0*u,1.0)-0.5)+0.56*absf(sample.x)
+				var recess := 0.00155*(1.0-smoothstep(0.02,0.16,absf(chisel-0.37)))
+				var q := radial*(radius+Vector2.ONE*(sample.y-recess))
+				var cut: Vector2 = profile[j+1]-profile[j]
+				var n := Vector3(radial.x,radial.y,0)*cut.x*span-Vector3.BACK*cut.y
+				_piece(tool,bind_id,center+frame*Vector3(q.x,q.y,span*sample.x),Vector2(u,sample.x),frame*n.normalized())
 	return tool.commit_to_arrays()
-
-func _inlay(tool: SurfaceTool, bind_id: int, seat: Vector3, tilt: Basis,
-		a: Vector2, b: Vector2, width: float, height: float) -> void:
-	var across := (b-a).normalized().orthogonal()*width
-	var profile := [Vector2(-1,0),Vector2(-0.55,height),Vector2(0.55,height),Vector2(1,0)]
-	for j in 3:
-		var points: Array[Vector3] = []
-		var tex: Array[Vector2] = []
-		for k in 4:
-			var step: Vector2 = profile[j+(k>>1)]
-			var p := (a if k%2==0 else b)+across*step.x
-			tex.append(p)
-			points.append(seat+tilt*Vector3(p.x*0.045384,step.y,p.y*0.0558))
-		var n := (points[2]-points[0]).cross(points[1]-points[0]).normalized()
-		var order := [0,1,2,1,3,2]
-		if n.dot(tilt.y)<0:
-			order.reverse()
-			n = -n
-		for k: int in order:
-			_piece(tool,bind_id,points[k],tex[k],n,false)
 
 # Independent MCP extension and PIP flexion. Let the distal joint trail
 # slightly on the rise and straighten before the pad reaches the table.

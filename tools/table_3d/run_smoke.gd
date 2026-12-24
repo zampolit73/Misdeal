@@ -75,6 +75,30 @@ func _check() -> void:
 			push_error("Invalid signet axle")
 			quit(20)
 			return
+		if i==1:
+			var mount := rings.mesh.surface_get_arrays(1)
+			var face := rings.mesh.surface_get_arrays(2)
+			var axle := rings.skin.get_bind_count()-1
+			if rings.skin.get_bind_bone(axle)!=setting or rings.mesh.surface_get_array_index_len(1)!=16272 or rings.mesh.surface_get_array_index_len(2)!=984:
+				push_error("Missing Sculta XIII mount or relief")
+				quit(25)
+				return
+			for surface: Array in [mount,face]:
+				var tags := {}
+				var uv: PackedVector2Array = surface[Mesh.ARRAY_TEX_UV]
+				var joints: PackedInt32Array = surface[Mesh.ARRAY_BONES]
+				var weights: PackedFloat32Array = surface[Mesh.ARRAY_WEIGHTS]
+				for j in uv.size():
+					tags[roundi(uv[j].x)] = true
+					if joints[4*j]!=axle or weights[4*j]<0.999:
+						push_error("XIII detached from SettingR")
+						quit(26)
+						return
+				if tags.size()!=2:
+					push_error("Missing XIII finish")
+					quit(27)
+					return
+			print("KEEPER_XIII_PASS triangles=5752")
 		if dealer.rig.get_bone_parent(dealer.hands.thumbs[i])!=dealer.wrists[i]:
 			push_error("Invalid thumb joint")
 			quit(19)
