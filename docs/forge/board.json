@@ -1328,6 +1328,30 @@
         }
       },
       "accepted_by": "cards9add"
+    },
+    {
+      "id": "CITYARC24",
+      "status": "in_progress",
+      "stream": "table",
+      "role": "technical-artist",
+      "goal": "Смена вида города A–B–C в I акте при возврате после IV и IX карт, восстановление по прогрессу.",
+      "next": "Проверить переходы в qa/city-arc-24",
+      "priority": 1,
+      "needs": [],
+      "gates": [
+        "native",
+        "motion",
+        "visual",
+        "self"
+      ],
+      "source": "docs/forge/ART_BIBLE.md",
+      "source_revision": "bf73b8fc9532adb072644b31dcbd33cd22af5153",
+      "owner": "arc9add",
+      "paths": [
+        "scripts/qa/table_3d_vigil.gd",
+        "scripts/qa/table_3d_stage.gd",
+        "scripts/qa/table_3d_session.gd"
+      ]
     }
   ]
 }
