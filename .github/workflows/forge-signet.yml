@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: tools/dark_forge/signet
+          sparse-checkout: tools/dark_forge
       - name: Prepare isolated modeling tools
         run: |
           set -eu
@@ -29,10 +29,19 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends blender
       - name: Compare cold processes
-        run: python3 tools/dark_forge/signet/bench.py "$RUNNER_TEMP/xiii"
+        run: python3 tools/dark_forge/forge.py signet "$RUNNER_TEMP/xiii"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: xiii
           path: ${{ runner.temp }}/xiii
           retention-days: 14
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 scripts/dev/check_licenses.py --inventory

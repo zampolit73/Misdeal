@@ -468,6 +468,8 @@ def publish(a):
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="action", required=True)
+    signet = sub.add_parser("signet", help="Compare Sculta and Blender on Keeper XIII (Linux)")
+    signet.add_argument("output", type=Path, help="New output directory")
     validation = sub.add_parser("validate")
     validation.add_argument("--base")
     validation.add_argument("--tracked", action="store_true",
@@ -545,6 +547,10 @@ def brief_changes(previous):
 
 def main():
     a = parser().parse_args()
+    if a.action == "signet":
+        subprocess.run([sys.executable, str(ROOT / "tools/dark_forge/signet/bench.py"),
+                        str(a.output.resolve())], check=True)
+        return
     if a.action == "index":
         print(json.dumps(context.build(), ensure_ascii=False))
         return
