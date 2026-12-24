@@ -1,0 +1,48 @@
+name: Fate card motion study
+on:
+  push:
+    branches: [qa/fate-card-bc-24]
+permissions:
+  contents: read
+jobs:
+  card:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [oldB, newB, oldC, newC]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Select the unmodified reference for the paired takes
+        if: startsWith(matrix.profile, 'old')
+        run: git restore --source=2948e129c846d5f947d54e143c7fff1562d8de0f -- scripts/table/fate_table_3d.gd scripts/table/fate_table_paper.gd
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: standard
+      - name: Capture one twelfth card, two lenses
+        shell: bash
+        env:
+          CARD_PROFILE: ${{ matrix.profile }}
+        run: |
+          set -euo pipefail
+          export LIBGL_ALWAYS_SOFTWARE=1
+          out="$RUNNER_TEMP/card"
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/source.txt"
+          sed -i '/^AchievementNotice=/a CardStudy="*res://scripts/qa/fate_card_study.gd"' project.godot
+          for take in close game; do
+            export CARD_TAKE="$take" CARD_OUT="$out"
+            export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-card-XXXXXX)
+            timeout 460 xvfb-run -a /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --path . --fixed-fps 60 --resolution 1280x720 --quit-after 280 --audio-driver Dummy 2>&1 | tee "$out/$take.log"
+            grep -q CARD_STUDY_PASS "$out/$take.log"
+            if grep -Eq '^ERROR:|SCRIPT ERROR|Shader compilation failed' "$out/$take.log"; then exit 1; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: card-${{ matrix.profile }}
+          path: ${{ runner.temp }}/card
+          retention-days: 14
