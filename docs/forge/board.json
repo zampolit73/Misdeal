@@ -1277,6 +1277,29 @@
         }
       },
       "accepted_by": "fibre79"
+    },
+    {
+      "id": "CARDBC24",
+      "status": "in_progress",
+      "stream": "table",
+      "role": "technical-artist",
+      "goal": "Раздача B с более низкой дугой и C для проклятий и особых карт, без изменения стола и камеры.",
+      "next": "Парная съёмка qa/fate-card-bc-24",
+      "priority": 1,
+      "needs": [],
+      "gates": [
+        "native",
+        "motion",
+        "visual",
+        "self"
+      ],
+      "source": "docs/forge/ART_BIBLE.md",
+      "source_revision": "fdbb997a1a501e6b7e2ba883253c6f6335b3d64a",
+      "owner": "cards9add",
+      "paths": [
+        "scripts/table/fate_table_3d.gd",
+        "scripts/table/fate_table_paper.gd"
+      ]
     }
   ]
 }
