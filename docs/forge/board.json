@@ -1233,7 +1233,7 @@
       "stream": "table",
       "role": "technical-artist",
       "goal": "Уточнить кожу, волосы, бороду и физику мантии Хранителя. Сохранить стол и камеру.",
-      "next": "Проверить ткани и портрет на visual/table/KEEPER56-fibre79",
+      "next": "Проверить F5, F6, GUT, мантию и камеры на main. Парные кадры https://github.com/zampolit73/Misdeal/actions/runs/51574066675. Первое превью 51573427994 выявило конфликт имён шейдера, исправлен в dcb25995.",
       "priority": 1,
       "needs": [],
       "gates": [

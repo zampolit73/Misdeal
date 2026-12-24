@@ -15,6 +15,8 @@ var previous := PackedVector3Array()
 var targets := PackedVector3Array()
 var mobility := PackedFloat32Array()
 var links: Array[Vector3] = []
+# Frame-local force from the fold between the yoke and free hem.
+var bend := PackedVector3Array()
 var ready := false
 
 # Across the shoulder from neck to hem. Down the front from back yoke
@@ -41,6 +43,7 @@ func _link(a: int, b: int) -> void:
 	links.append(Vector3(a,b,rest[a].distance_to(rest[b])))
 
 func bind(part: MeshInstance3D, rig: Skeleton3D, chest: int, head: int) -> void:
+	bend.resize(COUNT)
 	var skin := part.skin.duplicate() as Skin
 	var base := skin.get_bind_count()
 	var head_slot := -1
@@ -114,6 +117,27 @@ func bind(part: MeshInstance3D, rig: Skeleton3D, chest: int, head: int) -> void:
 	part.skin = skin
 	part.mesh = shaped
 
+# Three-point bending springs resist changes to the tailored curvature.
+# When the warp shortens, drive the fold outwards instead of through
+# the ribcage. Evaluate all columns before advancing any mass.
+func _bend_forces(frame: Transform3D) -> void:
+	for side in [0,PANEL]:
+		for col in range(WIDTH):
+			var mid: int = side+3*WIDTH+col
+			var a := mid-WIDTH
+			var b := mid+WIDTH
+			var chord := pos[b]-pos[a]
+			var span := frame.basis*(rest[b]-rest[a])
+			var loss := clampf(span.length()-chord.length(),0.0,0.085)
+			var roll := frame.basis*Vector3(0.24*signf(rest[mid].x),0.0,1.0)
+			var curve := frame.basis*(rest[mid]-0.5*(rest[b]+rest[a]))
+			var error := 0.5*(pos[b]+pos[a])+curve-pos[mid]
+			var rate := (velocity[a]+velocity[b])*0.5-velocity[mid]
+			var force := error*84.0+rate*4.2+roll*loss*(72.0 if col==1 else 38.0)
+			bend[mid] = force
+			bend[a] = -0.5*force
+			bend[b] = -0.5*force
+
 func advance(rig: Skeleton3D, frame: Transform3D, shoulders: Array[Vector3], dt: float) -> void:
 	if joints.size()!=COUNT:
 		return
@@ -139,6 +163,7 @@ func advance(rig: Skeleton3D, frame: Transform3D, shoulders: Array[Vector3], dt:
 		var goal := PackedVector3Array()
 		goal.resize(COUNT)
 		for tick in range(steps):
+			_bend_forces(frame)
 			var alpha := float(tick+1)/steps
 			for i in range(COUNT):
 				goal[i] = previous[i].lerp(targets[i],alpha)
@@ -149,6 +174,7 @@ func advance(rig: Skeleton3D, frame: Transform3D, shoulders: Array[Vector3], dt:
 					var free := mobility[i]
 					var stiffness := lerpf(295.0,68.0,free)
 					var force := (goal[i]-pos[i])*stiffness+Vector3.DOWN*lerpf(3.8,5.2,free)
+					force += bend[i]*free
 					var drag := lerpf(yoke_drag,hem_drag,free)
 					pos[i] += velocity[i]*h*drag+force*h*h
 			# Unilateral stretch constraints allow the warp to buckle.
