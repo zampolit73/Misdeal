@@ -45,6 +45,12 @@ func _town() -> void:
 					shaft(a-Vector3.UP*0.249,0.046,0.055,0.023,BRIDGE,1.16,6)
 	elif district=="B":
 		for p: Vector3 in [Vector3(-9.30,0.31,-14.64),Vector3(-11.47,0.57,-15.12),Vector3(10.01,0.42,-17.33),Vector3(12.47,0.86,-17.29)]:
+			if p.x<0:
+				# Put the base of each plume behind a real ridge. Carry the
+				# roof along the view ray so the silhouette covers its origin.
+				var gable := Vector3(p.x+0.11,p.y-0.47,p.z+0.47)
+				_tenement(gable,0.493,34 if p.x< -10.0 else 37)
+				_window(gable+Vector3(0,0.062,0.384),0.118,0.212,2.26)
 			var w := Vector3.RIGHT*0.51
 			var h := Vector3.UP*2.58
 			face(p-w-0.31*h,p+w-0.31*h,p+w+h,p-w+h,BLAZE,11.0)
@@ -1013,7 +1019,7 @@ void fragment(){
 		float flame=smoke*0.84+soft*0.39-0.99*max(0.0,h)-0.73*dist;
 		if(seed>10.0){
 			flame+=0.158+0.092*sin(18.0*p.x+4.37*t+soft*6.0)-0.25*dist;
-			if(altitude< -0.24+0.18*dist+0.08*soft) discard;
+			if(altitude< -0.087+0.16*dist+0.07*soft) discard;
 		}
 		if(dist>0.94||flame<0.104) discard;
 		vec3 smoke_light=mix(vec3(0.19,0.166,0.196),vec3(0.55,0.146,0.057),cinder);
@@ -1021,9 +1027,9 @@ void fragment(){
 		col+=vec3(0.15,0.55,0.17)*smoothstep(0.41,0.80,flame);
 		col=mix(smoke_light*0.71,col,smoothstep(-0.176,0.055,altitude));
 		if(seed>10.0){
-			col=mix(vec3(0.144,0.063,0.102),vec3(1.0,0.23,0.032),smoothstep(0.12,0.49,flame));
+			col=mix(vec3(0.33,0.084,0.067),vec3(1.0,0.23,0.032),smoothstep(0.12,0.49,flame));
 			col+=vec3(0.1,0.56,0.22)*smoothstep(0.39,0.72,flame);
-			col*=smoothstep(-0.26,0.025,altitude)*0.85+0.15;
+			col*=smoothstep(-0.105,0.085,altitude)*0.67+0.33;
 		}
 	}else if(mat<11.5){
 		if(mat>10.5){
