@@ -7,6 +7,7 @@ import statistics
 import subprocess
 import sys
 import time
+from inspect_mesh import compare
 
 
 def design():
@@ -87,7 +88,11 @@ def main(folder):
         report[key] = {m: statistics.median(row[m] for row in report['runs'] if row['tool']==key)
                        for m in ('ms', 'cpu_ms', 'rss_mib', 'size')}
         print(key, report[key])
+    report['geometry'] = compare(folder, [p[0] for p in parts])
+    report['cpu'] = next((s.split(':', 1)[1].strip() for s in Path('/proc/cpuinfo').read_text().splitlines() if s.startswith('model name')), platform.processor())
     (folder/'metrics.json').write_text(json.dumps(report, indent=2)+'\n')
+    if report["geometry"]["max_vertex_distance"] > .001:
+        raise ValueError("XIII geometry mismatch")
 
 
 if __name__ == '__main__':

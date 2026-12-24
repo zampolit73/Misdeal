@@ -28,4 +28,4 @@ for name, kind, args, scale, rot, pos, width in json.loads(Path('ring.json').rea
     obj.rotation_euler = [math.radians(a) for a in rot]
     obj.location = pos
 bpy.ops.wm.obj_export(filepath=str(Path('blender.obj').resolve()), forward_axis='Y',
-                      up_axis='Z', export_uv=False, export_materials=False, export_triangulated_mesh=True)
+                      up_axis='Z', export_uv=False, export_materials=False, export_triangulated_mesh=False)
