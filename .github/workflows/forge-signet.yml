@@ -1,0 +1,38 @@
+name: DARK FORGE XIII
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/forge-signet-xiii]
+    paths:
+      - 'tools/dark_forge/signet/**'
+      - '.github/workflows/forge-signet.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/dark_forge/signet
+      - name: Prepare isolated modeling tools
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/wrong-nebula/sculta/releases/download/v0.5.0/sculta-linux-x86_64-musl.tar.gz -o sculta.tar.gz
+          echo '376e6c287dc23b3622499f3f01a407b3445799592fa677d11553ae0c3d2674bc  sculta.tar.gz' | sha256sum -c -
+          mkdir bin
+          tar xzf sculta.tar.gz -C bin --no-same-owner
+          dirname "$(find "$RUNNER_TEMP/bin" -type f -name sculta -print -quit)" >> "$GITHUB_PATH"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender
+      - name: Compare cold processes
+        run: python3 tools/dark_forge/signet/bench.py "$RUNNER_TEMP/xiii"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xiii
+          path: ${{ runner.temp }}/xiii
+          retention-days: 14
