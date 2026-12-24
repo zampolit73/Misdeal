@@ -1,0 +1,6 @@
+base = biped_rig("keeper_test", res=24, stiffness=0.6, cor=true, mode="cor")
+ | cloth_cape("mantle", attach="chest", width_top=0.43, width_bottom=0.74, length=0.78, cols=10, rows=14, material="mantle", color=(0.18,0.05,0.08))
+clip = base
+ | animate(name="keeper_wind", duration=1.5, fps=24, loop=false)
+ | turntable(turns=0.04)
+ | cloth_sim(wind=(-0.9,0.15,0.0), gust=0.28, substeps=8, iterations=6, collide_body=true)
