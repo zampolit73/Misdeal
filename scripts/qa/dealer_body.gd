@@ -128,7 +128,7 @@ func _taper_rings(data: Array) -> int:
 				continue
 			var f := station/4.0
 			var taper := 0.085+0.915*smoothstep(-0.09,1.0,f)
-			var inset := Vector3(0.009*sin(guide*3.7),0.018+0.009*cos(guide*4.2),-0.020)
+			var inset := Vector3(0.009*sin(guide*3.7),0.010+0.006*cos(guide*4.2),-0.032)
 			for index: int in indices:
 				points[index] = center+(points[index]-center)*taper+inset*(1.0-f)*(1.0-f)
 			count += 1
@@ -176,9 +176,9 @@ func _hood_cut(p: Vector3) -> Vector3:
 	q.z += 0.011*crown*sin(p.x*12.0+2.0*p.z)*spine
 	# Compress the far panel into the seam, leaving the brow opening clear.
 	var pull_line := p.y+0.31*p.z+0.26*absf(p.x)-2.64+0.052*p.x
-	var tension_fold := exp(-pow(pull_line*9.4,2.0))-0.74*exp(-pow((pull_line+0.113)*13.0,2.0))
+	var tension_fold := exp(-pow(pull_line*6.9,2.0))-0.74*exp(-pow((pull_line+0.133)*9.0,2.0))
 	var drape_mask := smoothstep(0.13,0.39,absf(p.x))*smoothstep(1.99,2.22,p.y)*(1.0-binding)
-	q += Vector3(signf(p.x),0.65,0.62)*drape_mask*(0.049*tension_fold-0.018)
+	q += Vector3(signf(p.x),0.65,0.62)*drape_mask*(0.016*tension_fold-0.012)
 	return q
 
 func _collar_cut(p: Vector3) -> Vector3:
@@ -1482,9 +1482,9 @@ void vertex(){
 	float cleft_axis=x+0.019*sin(7.1*y+0.34);
 	float parting=clamp(cleft_axis*25.0,-1.0,1.0);
 	float combed=sin(39.0*cleft_axis+2.1*y);
-	VERTEX.x+=free_end*(0.022*parting-0.012+0.009*combed);
-	VERTEX.y+=fringe*(0.041*(1.0-abs(parting))+0.027*parting-0.013);
-	VERTEX.z+=free_end*(follow_through.y+0.008*group+0.015*combed);
+	VERTEX.x+=free_end*(0.011*parting-0.008+0.007*combed);
+	VERTEX.y+=fringe*(0.022*(1.0-abs(parting))+0.018*parting-0.010);
+	VERTEX.z+=free_end*(follow_through.y+0.008*group+0.009*combed);
 	// Soft wrap proxy derived from the raised diagonal edge of _wrap_point.
 	// Project only trailing tips near the clavicle. Keep the roots anchored.
 	float clearance=0.722+0.171*smoothstep(0.021,0.226,abs(VERTEX.x));
@@ -1513,7 +1513,7 @@ func _chin_bundles() -> ArrayMesh:
 		var u := (strand+rng.randf())/72.0-1.0
 		var side := absf(u)
 		var turn := rng.randf_range(-0.009,0.009)
-		var start := 1.705-0.007*side+0.015*pow(side,4.0)+rng.randf_range(-0.007,0.006)
+		var start := 1.696-0.011*side+0.015*pow(side,4.0)+rng.randf_range(-0.007,0.006)
 		var length := rng.randf_range(0.097,0.224)-0.031*side
 		var width := rng.randf_range(0.00065,0.0019)
 		var arc := rng.randf_range(0.0,TAU)
@@ -1521,10 +1521,10 @@ func _chin_bundles() -> ArrayMesh:
 		var depth := rng.randf_range(-0.008,0.010)
 		for station: int in range(10):
 			var t := station/9.0
-			var x := u*(0.118+0.026*t)+turn*t+0.005*t*sin(arc+7.0*t)
+			var x := u*(0.118+0.026*t)+turn*t+0.005*t*sin(arc+7.0*t)+0.009*sin(t*PI)*u
 			var y := start-length*t
-			var z := 0.788-0.032*side*side+0.108*sin(1.83*t)+depth+0.006*sin(arc+5.0*t)
-			var radius := width*(0.16+0.84*smoothstep(0.0,0.27,t))*(1.0-0.97*t*t)
+			var z := 0.785-0.032*side*side+0.116*sin(1.83*t)+depth+0.006*sin(arc+5.0*t)
+			var radius := width*(0.075+0.925*smoothstep(0.0,0.31,t))*(1.0-0.97*t*t)
 			var follow := smoothstep(0.04,0.66,t)
 			for edge: int in [-1,1]:
 				var point := Vector3(x+radius*edge,y,z+radius*edge*cos(arc+3.0*t))
@@ -1597,7 +1597,7 @@ func _feather_roots(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) 
 		var end := 1.082+0.196*pow(absf(u),1.85)+0.037*sin(7*guide)+0.023*cos(1.7*guide)
 		for strand: int in range(9):
 			var offset := rng.randf_range(-0.014,0.014)
-			var root := rng.randf_range(-0.038,0.003)
+			var root := rng.randf_range(-0.024,0.012)
 			var length := rng.randf_range(0.14,0.31)
 			# Keep the authored 9 x 9 root strips per guide. Let three
 			# cross the next lock at mid-length without new vertices.
@@ -1915,12 +1915,12 @@ void fragment(){
 	float piping=(1.0-smoothstep(0.003,0.010+footprint,abs(margin_uv)))*min(1.0,0.012/footprint);
 	float stitch_phase=UV.x*86.0+margin_uv*3.2;
 	float stitch_lod=1.0-smoothstep(0.19,0.54,fwidth(stitch_phase));
-	float glimmer=0.70+0.30*stitch_lod*cos(6.283185*stitch_phase);
-	vec3 gilt=mix(vec3(0.29,0.128,0.049),vec3(0.61,0.364,0.139),glimmer);
+	float glimmer=0.73+0.20*stitch_lod*cos(6.283185*stitch_phase);
+	vec3 gilt=mix(vec3(0.115,0.037,0.013),vec3(0.31,0.162,0.069),glimmer);
 	float plush=smoothstep(0.05,0.78,velvet)*(1.0-selvage);
-	ALBEDO=mix(ALBEDO*vec3(0.89,0.85,0.98),gilt*shade,0.66*piping);
-	EMISSION+=shade*(gilt*glimmer*piping*(0.32+amber+0.48*sky)+plush*sheen*0.76);
-	ROUGHNESS=0.88-0.14*worn-0.085*fiber-0.31*piping;
+	ALBEDO=mix(ALBEDO*vec3(0.89,0.85,0.98),gilt*shade,0.40*piping);
+	EMISSION+=shade*(gilt*glimmer*piping*(0.20+0.61*amber+0.36*sky)+plush*sheen*0.76);
+	ROUGHNESS=0.88-0.14*worn-0.085*fiber-0.16*piping;
 	SPECULAR=0.085;
 }
 """
@@ -2254,11 +2254,15 @@ void fragment(){
 	float break_line=wrinkle(lock_axis+0.004,0.018);
 	float lock_rim=clamp((ax-0.088)*4.7,0.0,1.0);
 	float ribbon=dense*depth*(0.4+0.6*smoothstep(1.01,1.55,y))*(0.63+0.29*waves+0.08*filtered*variation);
-	float grayness=0.28+0.88*grey_sweep+0.44*lock_rim;
+	float grayness=0.29+0.77*grey_sweep+0.45*lock_rim;
+	// Fine pale hairs cross dark cores without tracing their polygon edges.
+	float wispy=filtered*(0.5+0.5*sin(676.0*comb_coord+sin(14.0*y+flow_x*64.0)));
+	float patina=dense*depth*wispy*wispy*(1.0-lip_shadow);
+	glint+=patina*(0.41+0.59*grey_sweep)*vec3(0.063,0.073,0.085);
 	vec3 edge_tint=mix(vec3(0.214,0.172,0.133),vec3(0.15,0.191,0.254),window_side);
-	hair*=1.0-dense*(0.29*break_line+0.10*(1.0-waves));
-	glint*=1.0-dense*(0.42*break_line+0.15*(1.0-waves));
-	glint+=ribbon*edge_tint*grayness*(0.75+0.31*silk_lobe)*(1.0-0.75*lip_shadow);
+	hair*=1.0-dense*(0.19*break_line+0.10*(1.0-waves));
+	glint*=1.0-dense*(0.25*break_line+0.15*(1.0-waves));
+	glint+=ribbon*edge_tint*grayness*(0.63+0.27*silk_lobe)*(1.0-0.75*lip_shadow);
 	glint+=upper*coarse*depth*edge_tint*(0.16+0.32*flank)*(0.7+0.3*waves);
 	vec3 under=mix(pigment.rgb*veil,mix(diffuse,hair,locks),painted);
 	ALBEDO=mix(under,pigment.rgb*0.71,shine);
@@ -2389,7 +2393,7 @@ void fragment(){
 		// old glint geometry. Let them shift against the pupil during turns.
 		vec2 lamp=lens-vec2(-0.395-0.10*gaze_shift,0.265-0.12*abs(gaze_shift));
 		float radius=max(0.168,0.69*fwidth(lens.x));
-		float glint_energy=min(1.34,0.065/(radius*radius));
+		float glint_energy=min(1.34,0.051/(radius*radius));
 		float candle=feature(lamp/vec2(radius,1.32*radius))*glint_energy;
 		float reflection=feature((lens-vec2(0.36-0.16*gaze_shift,0.24))*vec2(3.5,5.7));
 		vec3 iris_color=vec3(0.019,0.011,0.008)+vec3(0.396,0.196,0.054)*amber;
@@ -2406,7 +2410,7 @@ void fragment(){
 			iris_color+=vec3(0.081,0.038,0.009)*amber*far_field;
 		}
 		float iris_return=wrinkle(r-0.66,0.124+0.22*blur)*light*pupil*border;
-		iris_color+=iris_return*vec3(0.24,0.116,0.029)*(0.74+0.38*far_field);
+		iris_color+=iris_return*vec3(0.158,0.084,0.022)*(0.74+0.38*far_field);
 		iris_color*=1.0-0.38*smoothstep(0.76,1.0,r);
 		float canopy=1.0-0.54*smoothstep(0.11,0.94,lens.y+0.3*lens.x*lens.x);
 		ALBEDO=iris_color*0.76*canopy;
@@ -2445,8 +2449,10 @@ void fragment(){
 	strand*=mix(0.70+0.21*sin(3.14159*UV.y),1.0,brow);
 	strand=mix(strand,0.33*(1.0-0.54*brow),0.39*distant);
 	float rim=0.45+0.55*abs(dot(NORMAL,VIEW));
+	float lip_root=(1.0-smoothstep(0.058,0.146,abs(x)))*smoothstep(1.640,1.70,y)*(1.0-smoothstep(1.70,1.729,y));
+	ALPHA*=1.0-lip_root*(1.0-smoothstep(0.05,0.30,UV.y))*0.90;
 	float guard_band=exp(-pow(abs(x+0.113+0.017*sin(9.0*y))*19.0,2.0));
-	strand*=1.0+0.42*guard_band*(1.0-brow)*root;
+	strand*=1.0+0.29*guard_band*(1.0-brow)*root;
 	float silver_tip=(1.0-brow)*smoothstep(0.58,0.87,UV.x);
 	strand*=1.10+0.32*silver_tip;
 	tint=mix(tint,vec3(0.86,0.89,0.98),silver_tip*0.42);
