@@ -1,0 +1,43 @@
+name: Twin window city films
+on:
+  push:
+    branches: [qa/city-arc-24]
+permissions:
+  contents: read
+jobs:
+  city:
+    runs-on: ubuntu-latest
+    timeout-minutes: 23
+    strategy:
+      fail-fast: false
+      matrix:
+        city: [old4, new4, old9, new9, old12, new12]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - if: startsWith(matrix.city, 'old')
+        run: git restore --source=e29411673bdfd44625caad8e8fb285c90c3e06e4 -- scripts/qa/table_3d_vigil.gd scripts/qa/table_3d_stage.gd scripts/qa/table_3d_session.gd
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: standard
+      - name: Record both windows and the unchanged seat
+        shell: bash
+        env:
+          WINDOW_CITY: ${{ matrix.city }}
+        run: |
+          set -euo pipefail
+          export LIBGL_ALWAYS_SOFTWARE=1 WINDOW_OUT="$RUNNER_TEMP/film"
+          mkdir -p "$WINDOW_OUT"
+          git rev-parse HEAD > "$WINDOW_OUT/source.txt"
+          sed -i '/^AchievementNotice=/a CityFilm="*res://scripts/qa/city_film.gd"' project.godot
+          export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-film-XXXXXX)
+          timeout 850 xvfb-run -a /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --path . --fixed-fps 24 --resolution 1280x720 --quit-after 245 --audio-driver Dummy 2>&1 | tee "$WINDOW_OUT/play.log"
+          grep -q CITY_PASS "$WINDOW_OUT/play.log"
+          if grep -Eq '^ERROR:|SCRIPT ERROR|Shader compilation failed' "$WINDOW_OUT/play.log"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: film-${{ matrix.city }}
+          path: ${{ runner.temp }}/film
+          retention-days: 14

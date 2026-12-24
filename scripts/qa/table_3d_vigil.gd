@@ -15,6 +15,101 @@ static func cloud_transit(seconds: float, phase: int) -> float:
 
 var chimneys := PackedVector3Array()
 
+# UI card I appears at zero resolved. Preserve the five independent
+# gallery lighting phases and the dealer's existing performance.
+const CROSSING_SECONDS := 2.4
+var _layer := 0
+var _last_count := -1
+var _crossing_start := -100.0
+var _played := false
+
+static func district_for(resolved: int, boss: bool) -> int:
+	if boss or resolved >= 9:
+		return 2
+	return 1 if resolved >= 4 else 0
+
+func city_at(resolved: int, boss: bool, seconds: float, returning: bool) -> float:
+	var target := district_for(resolved,boss)
+	if resolved != _last_count:
+		_played = false
+		_crossing_start = -100.0
+		_last_count = resolved
+	if not boss and resolved in [4,9]:
+		if returning and not _played:
+			_crossing_start = seconds
+			_played = true
+		if _played:
+			return float(target-1)+smoothstep(0.0,CROSSING_SECONDS,seconds-_crossing_start)
+	return float(target)
+
+# Stonework emits every primitive through face(). Reserve UV2 banks
+# for the three exclusive sets. Common masonry remains in bank zero.
+func face(a: Vector3,b: Vector3,c: Vector3,d: Vector3,kind: int,tone := 1.0,uvs := PackedVector2Array()) -> void:
+	super.face(a,b,c,d,kind+32*_layer,tone,uvs)
+
+
+# Three different silhouettes, all beyond the lintels and in the courtyard batch.
+func _town(district: int) -> void:
+	if district==0:
+		for k in range(4):
+			var x: float = [-10.22,-9.46,-8.44,-7.71][k]
+			var eave: float = [0.68,0.18,0.28,0.63][k]
+			var base := Vector3(x,eave,-12.88-0.28*(k%2))
+			_tenement(base,0.405,k+31)
+			for s: float in [-1,1]:
+				rod(base+Vector3(0.326*s,0,0.37),base+Vector3(0,0.49,0.37),0.025,WALL,0.92)
+				rod(base+Vector3(0.337*s,-0.05,0.37),base+Vector3(0,-0.37,0.37),0.021,WALL,0.62)
+			_window(base+Vector3(0,0.082,0.38),0.146,0.204,1.76)
+		# Lanterns strung between the outer gables.
+		for side: float in [-1,1]:
+			for i in range(20):
+				var u := i/20.0
+				var v := (i+1)/20.0
+				var anchor := Vector3(side*8.35,1.12 if side<0 else 2.54,-11.78)
+				var a := anchor+Vector3(3.52*(u-0.5),-1.67*u*(1.0-u)+side*u*0.26,0)
+				var b := anchor+Vector3(3.52*(v-0.5),-1.67*v*(1.0-v)+side*v*0.26,0)
+				rod(a,b,0.008,BRIDGE,0.47)
+				if i%3==1:
+					rod(a,a-Vector3.UP*0.114,0.008,BRIDGE,0.66)
+					shaft(a-Vector3.UP*0.125,0.064,0.017,0.049,BRIDGE,1.61,6)
+					shaft(a-Vector3.UP*0.233,0.041,0.049,0.111,16,float(i),6)
+					shaft(a-Vector3.UP*0.249,0.046,0.055,0.023,BRIDGE,1.16,6)
+	elif district==1:
+		for p: Vector3 in [Vector3(-9.30,0.31,-14.64),Vector3(-11.47,0.57,-15.12),Vector3(10.01,0.42,-17.33),Vector3(12.47,0.86,-17.29)]:
+			if p.x<0:
+				# Put the base of each plume behind a real ridge. Carry the
+				# roof along the view ray so the silhouette covers its origin.
+				var gable := Vector3(p.x+0.11,p.y-0.47,p.z+0.47)
+				_tenement(gable,0.493,34 if p.x< -10.0 else 37)
+				_window(gable+Vector3(0,0.062,0.384),0.118,0.212,2.26)
+			var w := Vector3.RIGHT*0.51
+			var h := Vector3.UP*2.58
+			face(p-w-0.31*h,p+w-0.31*h,p+w+h,p-w+h,BLAZE,11.0)
+		# Twin needle chapels and their outlying pinnacles.
+		for side: float in [-1,1]:
+			for k in range(4):
+				var x: float = [9.14,9.76,12.12,12.71][k]
+				var p := Vector3(side*x,1.37+0.5*sin(k*2.7+side),-16.68)
+				_keep(p,0.211 if k%2==0 else 0.305,true)
+				shaft(p+Vector3.UP*0.21,0.215,0.012,1.02+k%2*0.48,SLATE,1.58,8)
+				rod(p+Vector3(0,0.37,0),p+Vector3(side*0.52,-0.29,0),0.057,WALL,1.51)
+				for y: float in [0.29,0.68,1.08]:
+					shaft(p+Vector3.UP*y,0.22*(1.0-y*0.58),0.19*(1.0-y*0.58),0.037,WALL,1.9,8)
+	else:
+		# Shattered north towers lift away from their foundations.
+		for side: float in [-1,1]:
+			for i in range(31):
+				var x := side*(9.7+_seed(i+121)*4.56)
+				var p := Vector3(x,0.45+3.29*_seed(i+155),-18.37)
+				var r := 0.023+0.068*_seed(i+312)
+				shaft(p,r*0.3,r,2.4*r,17,float(i),5)
+				shaft(p+Vector3.UP*2.4*r,r,0.001,0.92*r,17,float(i),5)
+		# Hooded pilgrims in single file with irregular gaps, below the rose.
+		for i in range(5):
+			var mid := Vector3(0,0,-16.45-0.08*(i%2))
+			var w := Vector3.RIGHT*(0.58+0.08*sin(i*3.9))
+			face(mid-w,mid+w,mid+w+Vector3.UP*(1.01+0.146*cos(i*4.6)),mid-w+Vector3.UP*(1.01+0.146*cos(i*4.6)),18,float(i))
+
 func build() -> void:
 	name = "CastleWatch"
 	extra_cull_margin = 8.0
@@ -52,6 +147,10 @@ func build() -> void:
 			var eave := -0.59+0.071*j+0.53*sin(j*2.17+side*3.6)
 			var depth := -18.02-0.72*(j%2)-0.14*cos(j*0.83)
 			_tenement(Vector3(side*x,eave,depth),0.36+0.038*sin(j*3.61),j+(11 if side>0 else 0))
+	for district in 3:
+		_layer = district+1
+		_town(district)
+	_layer = 0
 	_viaduct()
 	_patrol()
 	_patrol(true)
@@ -245,7 +344,8 @@ func _tenement(p: Vector3,r: float,k: int) -> void:
 	if k%3!=1:
 		var flue := p+Vector3(0.51*r,rise+0.16,-0.11)
 		block(flue-Vector3.UP*0.34,Vector3(0.136,0.68,0.136),WALL,1.16)
-		chimneys.append(flue+Vector3(-signf(flue.x)*0.103*flue.y,0.032,0))
+		if _layer==0:
+			chimneys.append(flue+Vector3(-signf(flue.x)*0.103*flue.y,0.032,0))
 		block(flue,Vector3(0.175,0.073,0.175),WALL,1.74)
 
 func _viaduct() -> void:
@@ -472,13 +572,21 @@ func _birds() -> void:
 		face(Vector3(-0.201,0.029,0),Vector3(-0.016,0.026,0),Vector3(-0.018,-0.026,0),Vector3(-0.177,-0.044,0),CROW,id)
 		face(Vector3(0.057,0.05,0),Vector3(0.151,0.015,0),Vector3(0.071,-0.004,0),Vector3(0.057,0.05,0),CROW,id)
 		for s: float in [-1,1]:
-			var wrist := Vector3(s*0.168,0.142,0.016)
-			var heel := Vector3(s*0.16,0.022,0.016)
-			face(Vector3(-0.065,0.018,0),wrist,heel,Vector3(0.061,-0.025,0),CROW,id)
-			for j in 5:
-				var tip := Vector3(s*(0.365+0.036*sin(0.89*j)),0.152-0.034*j,0.01)
-				face(heel.lerp(wrist,1.0-0.2*j),tip,tip-Vector3(s*0.026,0.019,0),
-					heel.lerp(wrist,0.8-0.2*j),CROW,id)
+			var wrist := Vector3(s*0.174,0.112,-0.048)
+			var heel := Vector3(s*0.156,0.008,0.071)
+			var elbow := Vector3(s*0.098,0.053,0.018)
+			face(Vector3(s*0.011,0.025,-0.03),elbow,heel,Vector3(s*0.014,-0.032,0.056),CROW,id)
+			face(elbow,wrist,heel,heel,CROW,id)
+			# A solid hand wing breaks into primaries only near its tip.
+			var finger := Vector3(s*0.29,0.11,-0.065)
+			var trailing := Vector3(s*0.268,0.026,0.064)
+			face(wrist,finger,trailing,heel,CROW,id)
+			for j in 6:
+				var f := j/6.0
+				var reach := 0.373+0.032*sin(0.98*j)-0.008*j
+				var tip := Vector3(s*reach,0.122-0.017*j,-0.048+0.025*j)
+				face(finger.lerp(trailing,f),tip,tip-Vector3(s*0.027,0.013,-0.005),
+					finger.lerp(trailing,f+0.167),CROW,id)
 
 
 const NIGHT_SHADER := """
@@ -486,6 +594,7 @@ shader_type spatial;
 render_mode unshaded,cull_disabled;
 uniform sampler2D standard_map : source_color, hint_default_black, filter_linear_mipmap, repeat_disable;
 uniform float hours;
+uniform float district_id;
 uniform float overcast;
 uniform float night;
 uniform bool south;
@@ -497,7 +606,7 @@ varying vec3 costume;
 varying vec3 carried;
 varying float rest_y;
 float route(float seconds,bool courier){
-	return courier?mod(seconds+6.8,13.0)/7.1:mod(seconds+3.85,30.0)/14.6;
+	return courier?mod(seconds+11.23,13.0)/7.1:mod(seconds+3.85,30.0)/14.6;
 }
 float beat_at(float travel,bool courier){
 	return travel*(courier?11.0:13.0);
@@ -527,9 +636,21 @@ float noise_at(vec2 v){
 }
 float cloud(vec2 v){return noise_at(v)*0.58+noise_at(v*2.54)*0.28+noise_at(v*5.38)*0.14;}
 void vertex(){
-	float mat=UV2.x;
+	float mat=mod(floor(UV2.x+0.5),32.0);
 	float seed=UV2.y;
 	float t=hours;
+	float town_phase=(2.90+0.05*min(night,2.0))*(1.0-abs(district_id-1.0));
+	if(mat>17.5){
+		float x=13.94-0.824*t+seed*0.83+0.14*sin(seed*7.3);
+		VERTEX.x+=x;
+		VERTEX.y+=-0.56+0.16*(x-9.0)+0.075*sin(2.6*t+seed*3.2);
+	}else if(mat>16.5){
+		VERTEX.x+=0.069*sin(VERTEX.y*6.4+seed);
+		VERTEX.y+=0.27*cos(t*1.29+seed*5.13);
+		VERTEX.x+=0.11*sin(t*0.81+seed*4.3);
+	}else if(mat>15.5){
+		VERTEX.x+=0.012*sin(2.1*t+0.086*seed);
+	}
 	visible_part=1.0;
 	rest_y=VERTEX.y;
 	costume=vec3(0.0);
@@ -598,9 +719,9 @@ void vertex(){
 		VERTEX.x=x+dir*VERTEX.x;
 		VERTEX.y+=-0.615+0.16*(x-9.0);
 		VERTEX.z-=runner?16.65:16.90;
-		if(walk>1.0||(runner?night<2.5:night>3.5)) visible_part=0.0;
+		if(district_id>1.5||walk>1.0||(runner?town_phase<2.5:town_phase>3.5)) visible_part=0.0;
 	}else if(mat>7.5&&mat<8.5){
-		float age=mod(t+0.06,31.0)-seed*0.39;
+		float age=mod(t-1.53,31.0)-seed*0.67;
 		float stroke=age*(10.7+0.64*seed)+seed*1.77;
 		float coast=smoothstep(0.39,0.91,cos(2.9*age+seed));
 		// The wrist leads the feather tips through the downstroke.
@@ -613,7 +734,8 @@ void vertex(){
 		VERTEX.z+=0.081*feather*(1.0-coast)*cos(flap);
 		VERTEX.x*=1.0-0.23*wing*wing*lift-0.13*feather*(1.0-coast)*max(0.0,cos(flap));
 		VERTEX.z+=0.11*lift*cos(stroke)*(1.0-coast);
-		VERTEX+=vec3(-13.51+age*1.65,3.23-0.23*seed+0.18*sin(age*1.93+seed),-15.40+seed*0.44);
+		VERTEX*=0.78+0.072*cos(seed*3.7);
+		VERTEX+=vec3(-13.51+age*1.65,3.21-0.21*seed+0.18*sin(age*1.93+seed),-15.40+seed*0.44);
 		if(age<0.0||age>4.5) visible_part=0.0;
 	}else if(mat>9.5&&mat<11.5){
 		bool ash=mat<10.5;
@@ -622,39 +744,78 @@ void vertex(){
 		VERTEX.x+=draft*0.117+(ash?1.32:0.19)*(cycle-0.5);
 		VERTEX.y+=(ash?-1.76:-0.52)*(cycle-0.5);
 		visible_part=smoothstep(0.0,0.13,cycle)*(1.0-smoothstep(0.84,1.0,cycle));
-		if(ash&&(night<2.5||seed>33.0+19.0*(night-3.0)*3.0)) visible_part=0.0;
+		if(ash&&(town_phase<2.5||seed>33.0+19.0*(town_phase-3.0)*3.0)) visible_part=0.0;
 	}
 	// A small correction for the steep seated camera keeps tall masonry
 	// upright, while the bridge and the patrol stay on the same plane.
 	if(mat>12.5 && mat<13.5){
-		float gust=sin(t*1.77+1.17*night-UV.x*5.1);
-		float flex=UV.x*(0.62+0.25*night+0.21*overcast);
+		float gust=sin(t*1.77+1.17*town_phase-UV.x*5.1);
+		float flex=UV.x*(0.62+0.25*town_phase+0.21*overcast);
 		VERTEX.y+=flex*(0.089*gust+0.041*cos(t*4.18-UV.x*8.6));
 		VERTEX.z+=flex*0.21*sin(6.4*UV.x-2.36*t);
 		VERTEX.x+=0.103*VERTEX.y;
 	}
-	if((mat>0.5&&mat<3.5)||mat>13.5) VERTEX.x-=sign(VERTEX.x)*0.103*VERTEX.y;
+	if((mat>0.5&&mat<3.5)||(mat>13.5&&mat<15.5)) VERTEX.x-=sign(VERTEX.x)*0.103*VERTEX.y;
+	// Cull exclusive geometry before rasterization outside the transition.
+	float batch=floor((UV2.x+0.25)/32.0);
+	if(batch>0.5 && abs(batch-1.0-district_id)>0.69) VERTEX=vec3(0.0,0.0,-32.0);
 	p=VERTEX;
 	n=NORMAL;
 }
 void fragment(){
-	float mat=UV2.x;
+	float mat=mod(floor(UV2.x+0.5),32.0);
 	float seed=UV2.y;
 	float t=hours;
+	float town_phase=(2.90+0.05*min(night,2.0))*(1.0-abs(district_id-1.0));
 	if(visible_part<0.08) discard;
-	float red=smoothstep(1.7,4.4,night);
-	float fog_amount=smoothstep(0.0,1.52,night);
+	float layer=floor((UV2.x+0.25)/32.0);
+	float red=smoothstep(1.7,4.4,town_phase);
+	float fog_amount=smoothstep(0.0,1.52,town_phase);
 	float distant=smoothstep(11.8,26.3,-p.z);
-	float drift=t*(0.066+0.021*night);
+	float drift=t*(0.066+0.021*town_phase);
 	float fog=cloud(p.xy*vec2(0.58,1.9)+vec2(-drift*1.6,0.018*t));
 	float low=1.0-smoothstep(-1.97,1.76+fog_amount*1.82,p.y-0.179*(p.z+22.0)-fog*0.72);
 	vec3 haze=mix(vec3(0.118,0.232,0.382),vec3(0.52,0.128,0.064),red);
-	float cinder=smoothstep(1.72,3.36,night);
+	float dawn=clamp(1.0-district_id,0.0,1.0);
+	float eclipse=clamp(district_id-1.0,0.0,1.0);
+	float siege=1.0-dawn-eclipse;
+	haze=mix(haze,vec3(0.338,0.208,0.264),dawn);
+	haze=mix(haze,vec3(0.066,0.283,0.296),eclipse);
+	// A soft moving bank passes over the silhouette as the skyline changes.
+	float passage=fract(district_id);
+	float gate=0.35+0.3*fog;
+	float bank=1.0-smoothstep(0.015,0.30,abs(passage-gate));
+	float district=floor(district_id)+step(gate,passage);
+	if(layer>0.5 && abs(layer-1.0-district)>0.4) discard;
+	float cinder=smoothstep(1.72,3.36,town_phase);
 	float ground=1.0-smoothstep(-1.3,3.90,p.y);
 	float mist=cloud(vec2(p.x*0.43-t*0.071,p.y*2.91-p.z*0.19))*0.71+0.26;
 	float glow=0.9+0.10*sin(t*4.5+p.x*3.7)+0.062*cos(t*7.0+p.y*4.4);
 	vec3 col=vec3(0.0);
-	if(mat<0.5){
+	if(mat>17.5){
+		// Tapered ragged shroud, shaded hood and a light behind its opening.
+		vec2 q=vec2(UV.x-0.5,UV.y);
+		float wake=sin(t*2.6+seed*1.7-q.y*7.0);
+		q.x-=q.y*q.y*(0.19+0.061*wake);
+		float side=q.x+0.058*(1.0-q.y);
+		float hood_width=0.017+0.094*smoothstep(0.025,0.189,q.y);
+		float shroud=0.075+0.116*smoothstep(0.197,0.303,q.y)-0.041*smoothstep(0.32,0.46,q.y)+0.082*smoothstep(0.44,0.91,q.y);
+		float edge=abs(side)-mix(hood_width,shroud,smoothstep(0.181,0.221,q.y));
+		float tatters=0.91+0.028*sin(63.0*q.x+2.1*t)+0.034*wake-0.13*abs(side);
+		if(edge>0.0||q.y>tatters||q.y<0.028) discard;
+		float fold=0.5+0.5*cos(side*65.0+1.1*wake+q.y*3.5);
+		float hem=smoothstep(0.63,0.92,q.y);
+		float trim=exp(-abs(edge+0.009)*89.0);
+		float mantle=exp(-abs(q.y-0.372+0.25*abs(side))*82.0);
+		col=vec3(0.025,0.062,0.116)+vec3(0.14,0.59,0.54)*(fold*0.32+hem*0.47+trim*0.61+0.51*mantle);
+		float recess=length(vec2((side+0.039)*1.14,(q.y-0.165)*0.84));
+		if(recess<0.060) col=vec3(0.018,0.016,0.043);
+		col+=vec3(0.95,0.82,0.34)*exp(-119.0*length(vec2(side+0.019,q.y-0.303)));
+	}else if(mat>16.5){
+		col=vec3(0.029,0.052,0.094)+vec3(0.19,0.74,0.68)*max(0.0,-n.y)*glow;
+	}else if(mat>15.5){
+		col=vec3(1.0,0.59,0.19)*glow*(0.8+0.12*cos(p.x*5.0+t*2.1));
+	}else if(mat<0.5){
 		// A waning disc, veiled by the same cloud bank that crosses the west keep.
 		vec2 lunar=p.xy-vec2(-17.24,2.93);
 		float d=length(lunar);
@@ -688,6 +849,43 @@ void fragment(){
 		col*=1.0-0.31*shadow_bank*corona;
 		inferno+=vec3(0.22,0.061,0.008)*underlight*vault;
 		col=mix(col,inferno,red);
+		// The same cloud noise catches the characteristic light of each sky.
+		float folds=cloud(p.xy*vec2(0.48,1.56)-vec2(t*0.208,0.013*t));
+		float horizon=1.0-smoothstep(0.64,4.81,p.y+1.83*(folds-0.51));
+		vec3 sky_mix=vec3(0.0);
+		if(dawn>0.0){
+			vec3 dusk=mix(vec3(0.054,0.133,0.29),vec3(0.99,0.466,0.177),horizon);
+			float cloudline=smoothstep(0.28,0.72,folds);
+			col=mix(dusk,vec3(0.192,0.15,0.298),0.67*cloudline);
+			col+=vec3(0.52,0.254,0.093)*exp(-abs(folds-0.397)*22.0)*horizon;
+			col+=vec3(0.49,0.35,0.19)*corona+vec3(0.92,0.94,0.67)*disk*umbra*veil;
+			sky_mix+=col*dawn;
+		}
+		if(siege>0.0){
+			float streak=cloud(vec2(p.x*0.97-t*0.24,p.y*2.19));
+			float rift=smoothstep(0.27,0.78,horizon+0.35*streak-0.56*folds);
+			col=mix(vec3(0.029,0.045,0.101),vec3(0.68,0.18,0.065),rift);
+			col+=vec3(0.44,0.096,0.012)*horizon*streak+vec3(0.125,0.106,0.155)*folds;
+			col+=vec3(0.66,0.14,0.024)*corona*(1.0-folds);
+			col+=vec3(0.88,0.56,0.21)*(1.0-smoothstep(0.69,0.72,d))*(1.0-0.83*folds);
+			sky_mix+=col*siege;
+		}
+		if(eclipse>0.0){
+			float wave=0.5+0.5*sin(4.6*p.x+2.4*folds+1.1*t+sin(p.y*2.0+t)*1.3);
+			vec3 aurora=vec3(0.032,0.73,0.61)*pow(wave,3.0)*smoothstep(0.37,0.72,folds);
+			col=vec3(0.037,0.026,0.104)+vec3(0.025,0.43,0.392)*horizon+aurora*0.57;
+			col+=vec3(0.22,0.116,0.355)*vapor*(1.0-horizon);
+			float theta=atan(lunar.y,lunar.x+0.00001);
+			float edge=d-0.74-0.014*sin(13.0*theta+t*2.5);
+			float ray=0.54+0.23*sin(17.0*theta+t*1.5)+0.19*cos(27.0*theta-t);
+			col+=vec3(0.37,0.99,0.84)*exp(-abs(edge)*(4.7-3.18*ray));
+			col=mix(vec3(0.018,0.008,0.052),col,smoothstep(-0.045,0.004,edge));
+			col+=vec3(0.81,1.0,0.92)*exp(-abs(edge)*32.0);
+			float etching=exp(-abs(d-1.24)*47.0)*smoothstep(-0.55,0.04,cos(13.0*theta-0.56*t));
+			col+=vec3(0.33,0.82,0.75)*etching;
+			sky_mix+=col*eclipse;
+		}
+		col=sky_mix;
 	}else if(mat<4.5){
 		float light_side=abs(dot(normalize(n),vec3(-0.87,0.13,0.47)));
 		float stone=0.72+0.21*noise_at(p.xy*6.0)+0.14*hash(floor(p.xy*14.0));
@@ -695,21 +893,22 @@ void fragment(){
 		col=vec3(0.029,0.063,0.111)*(0.48+0.79*light_side)*stone*seed;
 		col+=mix(vec3(0.056,0.093,0.136),vec3(0.24,0.052,0.013),red)*rim*light_side;
 		float lamp=route(t,false);
+		if(district_id>1.5) lamp=2.0;
 		float direction=south?1.0:-1.0;
 		float watch_x=10.69+direction*((lamp-0.50)*5.46+lamp_offset(lamp,false));
-		if(mat<3.5&&lamp<=1.0&&night<3.5&&p.x>0.0&&p.z< -17.13){
+		if(mat<3.5&&lamp<=1.0&&town_phase<3.5&&p.x>0.0&&p.z< -17.13){
 			float scale_depth=(7.85-p.z)/24.68;
 			float walk_beat=beat_at(lamp,false);
 			float height=-0.615+0.16*(watch_x-9.0)+1.08*(0.73+body_rise(walk_beat,false)+wrist_delta(walk_beat,false).y);
 			vec2 hot=vec2(p.x-watch_x*scale_depth,p.y-(3.99+(height-3.99)*scale_depth));
 			col+=vec3(0.431,0.152,0.015)*glow*exp(-dot(hot,hot)*6.56);
 		}
-		if(mat>3.5&&lamp<=1.0&&night<3.5){
+		if(mat>3.5&&lamp<=1.0&&town_phase<3.5){
 			vec2 torch_delta=vec2((p.x-watch_x)*2.93,(p.y+0.67-0.16*(p.x-9.0))*4.21);
 			col+=vec3(0.47,0.159,0.019)*glow*exp(-dot(torch_delta,torch_delta));
 		}
 		float flight=route(t,true);
-		if(night>2.5 && mat>3.5 && flight<1.0){
+		if(town_phase>2.5 && mat>3.5 && flight<1.0){
 			float lane_x=10.69-(flight-0.5)*5.46-lamp_offset(flight,true);
 			vec2 pool_uv=vec2(p.x-lane_x,p.y+0.67-0.16*(p.x-9.0))*vec2(3.7,4.6);
 			col+=vec3(0.69,0.215,0.027)*glow*exp(-dot(pool_uv,pool_uv));
@@ -726,8 +925,8 @@ void fragment(){
 			float guard_gap=p.x-(10.69+direction*(lamp-0.5)*5.46);
 			float runner_gap=p.x-(10.69-(flight-0.5)*5.46);
 			float shade=0.0;
-			if(lamp<=1.0&&night<3.5) shade=exp(-28.0*guard_gap*guard_gap);
-			if(flight<=1.0&&night>2.5) shade=max(shade,exp(-38.0*runner_gap*runner_gap));
+			if(lamp<=1.0&&town_phase<3.5) shade=exp(-28.0*guard_gap*guard_gap);
+			if(flight<=1.0&&town_phase>2.5) shade=max(shade,exp(-38.0*runner_gap*runner_gap));
 			col*=1.0-0.82*shade*exp(-95.0*deck*deck);
 		}
 		if(mat>1.5&&mat<2.5) {
@@ -806,7 +1005,7 @@ void fragment(){
 		density+=0.26*smoothstep(0.33,0.71,wraith)*low*(1.0-smoothstep(1.41,2.72,p.y));
 		density*=0.64+0.36*smoothstep(14.8,22.0,-p.z);
 		// The smoke catches the first small fires, well before the whole sky turns red.
-		float onset=step(1.5,night)*(1.0-smoothstep(2.0,3.0,night));
+		float onset=step(1.5,town_phase)*(1.0-smoothstep(2.0,3.0,town_phase));
 		vec2 ember=vec2((abs(p.x)-0.49*(7.85-p.z))*0.79,(p.y+0.86)*1.14);
 		col+=onset*vec3(0.41,0.088,0.008)*exp(-dot(ember,ember))*glow;
 		if(mat>3.5) density*=0.19;
@@ -866,18 +1065,28 @@ void fragment(){
 	}else if(mat<8.5){
 		col=vec3(0.014,0.019,0.032);
 	}else if(mat<9.5){
-		if(night<1.5 || (night<2.5 && abs(seed-1.0)>0.1 && abs(seed-3.0)>0.1)) discard;
+		if(town_phase<1.5 || (town_phase<2.5 && abs(seed-1.0)>0.1 && abs(seed-3.0)>0.1)) discard;
 		float altitude=1.0-UV.y*1.42;
-		float h=altitude/(0.365+0.19*(night-2.0));
+		if(seed>10.0) altitude=1.0-UV.y*1.31;
+		float h=altitude/(0.365+0.19*(town_phase-2.0));
 		float dist=abs((UV.x-0.5)*2.0+0.145*sin(7.1*h-t*2.64+seed));
 		float smoke=cloud(vec2(p.x*4.91,h*3.2-1.07*t));
 		float soft=cloud(vec2(p.x*2.51,h*1.84-0.53*t));
 		float flame=smoke*0.84+soft*0.39-0.99*max(0.0,h)-0.73*dist;
+		if(seed>10.0){
+			flame+=0.158+0.092*sin(18.0*p.x+4.37*t+soft*6.0)-0.25*dist;
+			if(altitude< -0.087+0.16*dist+0.07*soft) discard;
+		}
 		if(dist>0.94||flame<0.104) discard;
 		vec3 smoke_light=mix(vec3(0.19,0.166,0.196),vec3(0.55,0.146,0.057),cinder);
 		col=mix(smoke_light,vec3(0.981,0.251,0.039),smoothstep(0.09,0.45,flame));
 		col+=vec3(0.15,0.55,0.17)*smoothstep(0.41,0.80,flame);
 		col=mix(smoke_light*0.71,col,smoothstep(-0.176,0.055,altitude));
+		if(seed>10.0){
+			col=mix(vec3(0.33,0.084,0.067),vec3(1.0,0.23,0.032),smoothstep(0.12,0.49,flame));
+			col+=vec3(0.1,0.56,0.22)*smoothstep(0.39,0.72,flame);
+			col*=smoothstep(-0.105,0.085,altitude)*0.67+0.33;
+		}
 	}else if(mat<11.5){
 		if(mat>10.5){
 			float beam=1.0-smoothstep(0.18,0.73,abs(abs(p.x)-4.58-p.y*0.49));
@@ -950,6 +1159,24 @@ void fragment(){
 			col=mix(col,haze,0.19+0.17*mist);
 		}else col=vec3(0.93,0.34,0.04)*glow;
 	}
-	ALBEDO=col;
+	if(mat>0.5&&mat<15.5){
+		if(district<0.5){
+			if(mat<4.5){
+				col*=vec3(1.32,0.952,0.756);
+				col+=vec3(0.215,0.094,0.034)*max(0.0,dot(n,vec3(0.73,0.5,0.31)))*smoothstep(-0.31,2.45,p.y);
+			}
+		}else if(district<1.5){
+			if(mat<4.5) col*=vec3(0.84,0.69,0.94);
+			if(mat>13.5) col*=vec3(1.18,0.51,0.31);
+		}else{
+			float fade=0.48+0.52*sin(p.x*1.87-2.28*t+p.y);
+			float cold=col.r*(0.52+0.63*fade);
+			col=col*vec3(0.41,0.56,0.88)+cold*vec3(0.073,0.87,0.72);
+			if(mat<4.5) col+=vec3(0.018,0.106,0.088)*smoothstep(0.21,0.68,mist)*ground;
+			if(mat>13.5) col*=1.2;
+		}
+	}
+	vec3 veil_color=mix(vec3(0.29,0.17,0.21),vec3(0.09,0.21,0.27),step(1.0,district_id));
+	ALBEDO=mix(col,veil_color,bank*(0.87+0.12*mist));
 }
 """
