@@ -23,7 +23,8 @@ def design():
         yield name, "cyl", [radius, h, 8], [1, 1.17, 1], [0, 0, 22.5], [0, 0, z], bevel
 
     def line(name, x, y, w, length, angle=0):
-        return "gold_" + name, "box", [w, length, .24], [1, 1, 1], [0, 0, angle], [x, y, 13.68], 0
+        z = 13.70 if name.startswith("serif") else 13.69 if name == "cross1" else 13.68
+        return "gold_" + name, "box", [w, length, .24], [1, 1, 1], [0, 0, angle], [x, y, z], 0
 
     for i, a in enumerate([-29, 29]):
         yield line(f"cross{i}", -3.95, 0, [.37, .65][i], 5.35, a)
