@@ -1331,11 +1331,11 @@
     },
     {
       "id": "CITYARC24",
-      "status": "review",
+      "status": "accepted",
       "stream": "table",
       "role": "technical-artist",
       "goal": "Смена вида города A–B–C в I акте при возврате после IV и IX карт, восстановление по прогрессу.",
-      "next": "Сверить подтверждения с ревизией и завершить техническую проверку.",
+      "next": "Завершено",
       "priority": 1,
       "needs": [],
       "gates": [
@@ -1346,12 +1346,6 @@
       ],
       "source": "docs/forge/ART_BIBLE.md",
       "source_revision": "bf73b8fc9532adb072644b31dcbd33cd22af5153",
-      "owner": "arc9add",
-      "paths": [
-        "scripts/qa/table_3d_vigil.gd",
-        "scripts/qa/table_3d_stage.gd",
-        "scripts/qa/table_3d_session.gd"
-      ],
       "stage": "engine_integrated",
       "revision": "6c33c95e425bdbd568759ada399365785d9bbdeb",
       "checks": {
@@ -1383,7 +1377,8 @@
           "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51598223733 624/624 GUT. Восстановление вида по прогрессу без новых полей.",
           "by": "arc9add"
         }
-      }
+      },
+      "accepted_by": "arc9add"
     }
   ]
 }
