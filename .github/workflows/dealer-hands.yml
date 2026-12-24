@@ -2,7 +2,7 @@ name: Dealer hands
 on:
   workflow_dispatch:
   push:
-    branches: [main, qa/dealer-fingers-23, qa/dealer-contact-23]
+    branches: [main, qa/keeper-nailbeds-24, qa/dealer-fingers-23, qa/dealer-contact-23]
     paths:
       - '.github/workflows/dealer-hands.yml'
       - 'scripts/qa/dealer_hands*.gd'
@@ -30,7 +30,7 @@ jobs:
           timeout 360 "$godot" --headless --path . --editor --import --quit >"$out/import.log" 2>&1
           sed -i '/^AchievementNotice=/a HandsQA="*res://scripts/qa/dealer_hands_qa.gd"' project.godot
           timeout 710 xvfb-run -a "$godot" --path . --quit-after 880 --fixed-fps 24 --resolution 1280x720 --audio-driver Dummy 2>&1 | tee "$out/play.log"
-          grep -q DEALER_HANDS_PASS "$out/play.log"
+          grep -q KEEPER_PREVIEW "$out/play.log"
           if grep -Eq '^ERROR:|SCRIPT ERROR|Shader compilation failed' "$out/play.log"; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()

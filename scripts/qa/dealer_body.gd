@@ -931,7 +931,12 @@ void fragment() {
 	float split=abs(fold-0.051-0.011*sin(196.0*UV.x+along*17.0));
 	float fine_bend=digits_mask*(1.0-smoothstep(0.002,0.008+aa*0.43,split))*detail;
 	float crown = exp(-pow(abs(along-0.455)*11.0,2.0));
-	float cuticle = digits_mask*(1.0-smoothstep(0.008,0.013+aa*0.53,abs(along-0.85)));
+	// UV2 follows the actual Blender nail margin rather than a stripe
+	// at a fixed distance from the joint. Fade the detail at table scale.
+	float nail_aa=min(0.6,fwidth(UV2.x));
+	float wall=(1.0-smoothstep(0.65,0.99,UV2.y))*smoothstep(-0.25,0.05,UV2.y);
+	float cuticle=wall*(1.0-smoothstep(0.025,0.16+nail_aa,abs(UV2.x)))*detail;
+	float roll=wall*(1.0-smoothstep(0.04,0.20+nail_aa,abs(UV2.x-0.24)))*detail;
 	float tendon = smoothstep(0.19,0.40,y)*(1.0-smoothstep(0.44,0.70,y))*ridge;
 	vec3 base = complexion.rgb*mix(0.64,1.0,smoothstep(0.11,0.34,y));
 	// Dark valleys between the tendons, warm knuckle pads, cool worn tips.
@@ -983,7 +988,7 @@ void fragment() {
 	float furrow=abs(fract((27.0+1.93*finger)*buckle)-0.5);
 	float short_fold=(1.0-smoothstep(0.025,0.119,hinge))*(1.0-smoothstep(0.16,0.45,abs(dx)));
 	float wrinkles=(0.19+0.73*patina)*short_fold*(1.0-smoothstep(0.022,0.182+0.34*fwidth(furrow),furrow))*digits_mask*detail;
-	float relief=0.18*sinew+0.26*blood-0.19*wrinkles+0.13*joint_rim+0.23*tendon_core-0.075*crease_pair+0.228*vein+0.15*pores-0.13*bend-0.12*worn+0.25*tendon-0.33*thumb_fold-0.14*fine_bend;
+	float relief=0.13*roll-0.085*cuticle+0.18*sinew+0.26*blood-0.19*wrinkles+0.13*joint_rim+0.23*tendon_core-0.075*crease_pair+0.228*vein+0.15*pores-0.13*bend-0.12*worn+0.25*tendon-0.33*thumb_fold-0.14*fine_bend;
 	// Two crossing families of oblique lines, interrupted by the joints.
 	// Filter against the pixel footprint before shrinking to table scale.
 	vec2 skin_uv=UV+vec2(0.009*patina,0.006*speck);
@@ -1058,6 +1063,8 @@ void fragment() {
 	flesh*=1.0-crease*(0.23+0.19*strain);
 	float network=max(vein,max(spur,arch))*smoothstep(0.10,0.35,y)*awakening;
 	flesh=mix(flesh,vec3(0.049,0.014,0.021),0.72*clamp(network,0.0,1.0));
+	flesh+=roll*vec3(0.033,0.013,0.012);
+	flesh*=vec3(1.0)-vec3(0.025,0.087,0.064)*cuticle;
 	flesh+=effort[int(finger)]*(0.64*joint+tendon_core)*vec3(0.042,0.036,0.030);
 	ALBEDO = flesh*contact*(1.0-0.34*edge);
 	EMISSION = (vec3(0.061,0.042,0.031)*candle*(0.46+edge)
@@ -1102,33 +1109,34 @@ void fragment(){
 	float w=max(fwidth(y),0.016);
 	float side=abs(x);
 	float seed=1.72*UV2.x+2.83*UV2.y;
-	float root=y-0.101*x*x;
-	float end=y+0.078*x*x+0.019*sin(x*5.4+seed)+0.012*sin(19.0*x+2.1*y)+0.027*exp(-pow(abs(x+0.48*sin(seed))*16.0,2.0));
-	float bed=smoothstep(-0.04,0.21+w,root)*(1.0-smoothstep(0.72,1.02,side));
-	float halfmoon=(1.0-smoothstep(0.14,0.24+w,y+0.16*x*x))*bed;
-	float edge=smoothstep(0.878-w*0.37,0.968+w*0.37,end);
-	float split=1.0-smoothstep(0.0,0.048+w*0.44,abs(x-0.55*cos(seed)-(y-0.91)*0.45));
-	float ridge=sin(51.0*x+1.06*sin(7.7*x)+y*0.78)*(1.0-smoothstep(0.03,0.126,fwidth(x)));
-	float rim=exp(-pow(abs(end-0.797)/(0.034+w*0.36),2.0));
-	vec3 plate=mix(vec3(0.23,0.129,0.106),vec3(0.36,0.235,0.21)*(0.96+0.065*cos(seed)),bed);
-	plate+=vec3(0.11,0.158,0.146)*halfmoon+ridge*0.007;
-	plate=mix(plate,vec3(0.397,0.305,0.278)*(0.82+0.18*bed),edge);
-	float dirt=exp(-pow(abs(end-0.794)/(0.027+w*0.45),2.0))*(0.48+0.44*side+0.13*sin(21.0*x));
-	// Ink gathers under the margin and only creeps up one lateral fold.
+	float digit=UV2.x;
+	float thumb=1.0-step(0.5,digit);
+	float working=(1.0-step(0.5,abs(digit-1.0)))*(1.0-step(0.0,UV2.y));
+	float root=y+0.056*x*x;
+	float bed=smoothstep(-0.02,0.15+w,root)*(1.0-smoothstep(0.79,1.04,side));
+	float arch=0.18+0.065*thumb+0.029*cos(seed);
+	float moon=1.0-smoothstep(arch-0.055-w,arch+0.035+w,y+0.19*x*x);
+	float ridge=sin(57.0*x+1.6*sin(9.0*x+seed)+y*0.81)*(1.0-smoothstep(0.028,0.104,fwidth(x)));
+	float edge_y=y+0.027*sin(6.7*x+seed)+0.011*sin(21.0*x+2.6*seed)+0.051*x*x;
+	float lip=smoothstep(0.855-0.37*w,0.956+0.37*w,edge_y-0.041*working);
 	float sidewall=smoothstep(0.38,1.06,x*sin(seed));
-	float wick=0.035*sin(13.0*x+seed)+0.019*sin(34.0*x-1.7*seed);
-	float ink=smoothstep(0.77,1.12,y+wick+0.24*sidewall+0.061*sin(seed));
-	float depth=0.32+0.18*cos(seed)+0.12*sidewall;
-	plate=mix(plate,vec3(0.054,0.034,0.046),depth*ink);
-	plate*=0.90+0.1*bed;
-	ALBEDO=plate*(1.0-0.069*rim-0.15*edge*split-0.14*dirt);
-	NORMAL=normalize(NORMAL+0.013*vec3(-dFdx(ridge),dFdy(ridge),0.0));
-	float arc=pow(max(0.0,dot(normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL)),normalize(vec3(-0.54,0.74,0.43)))),13.0);
-	EMISSION=vec3(0.084,0.068,0.049)*bed*arc+vec3(0.009,0.008,0.007)*edge*(1.0-ink*depth);
-	float thin_edge=edge*pow(max(0.0,1.0-abs(dot(NORMAL,VIEW))),1.2);
-	EMISSION+=vec3(0.057,0.034,0.024)*flame*(thin_edge+arc*bed);
-	SPECULAR=0.16+0.15*bed;
-	ROUGHNESS=0.55-0.108*bed+ridge*0.026+0.10*edge;
+	float split=1.0-smoothstep(0.0,0.04+w,abs(x+0.48-(y-0.93)*0.27));
+	float stain=smoothstep(0.72,1.13,edge_y+0.20*sidewall+0.038*sin(seed));
+	float dirt=stain*(0.13+0.07*cos(seed)+0.18*sidewall+0.25*split*working);
+	vec3 rose=mix(vec3(0.235,0.122,0.090),vec3(0.395,0.217,0.178),bed);
+	rose*=0.96+0.064*sin(seed)+0.024*ridge;
+	rose+=vec3(0.074,0.104,0.108)*moon*bed;
+	vec3 horn=mix(rose,vec3(0.435,0.332,0.282),lip);
+	ALBEDO=mix(horn,vec3(0.045,0.021,0.028),dirt);
+	NORMAL=normalize(NORMAL+0.012*vec3(-dFdx(ridge),dFdy(ridge),0.0));
+	vec3 r=normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL));
+	float cool=pow(max(0.0,dot(r,normalize(vec3(0.64,0.62,0.44)))),19.0);
+	float arc=pow(max(0.0,dot(r,normalize(vec3(-0.54,0.74,0.43)))),16.0);
+	float gloss=(0.22+0.78*bed)*(1.0-0.49*lip);
+	EMISSION=vec3(0.045,0.020,0.014)*bed*(1.0-dirt);
+	EMISSION+=gloss*(vec3(0.087,0.061,0.039)*arc*(0.54+flame)+vec3(0.052,0.068,0.09)*cool);
+	SPECULAR=0.17+0.17*gloss;
+	ROUGHNESS=0.52-0.132*gloss+ridge*0.021+0.094*lip+0.06*dirt;
 }
 """
 	clasp_ruby = ShaderMaterial.new()

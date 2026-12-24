@@ -177,13 +177,49 @@ def coordinates(k,p):
     pitch=.091+.025*min(1,3.54*t*lengths[i])
     return (mix(uv[0],.394+(i-1.5)*pitch+.81*(x-finger_axis(i,t)),vals[i]),
             mix(uv[1],.438+t*lengths[i],vals[i]))
-def sculpt(k,p):
+# Per-side fit in the unmirrored bind space: half width, plate length,
+# setback from tip, root arc, distal arc, lateral rake, offset, crown.
+# Index is worn short by the cards, middle is long and gently convex,
+# ring tapers towards the middle, little finger has a narrow hooked edge.
+beds={
+    'R':[(.0234,.069,.015,.013,.008, .0028,-.0012,.0033),
+         (.0225,.081,.013,.015,.012,-.0014, .0008,.0038),
+         (.0209,.074,.013,.014,.013,-.0031,-.0006,.0041),
+         (.0166,.059,.011,.011,.012, .0023,-.0013,.0036),
+         (.0283,.075,.027,.014,.010,-.0030, .0030,.0036)],
+    'L':[(.0229,.066,.017,.011,.006,-.0035,.0006,.0032),
+         (.0231,.079,.014,.014,.012, .0011,.0013,.0043),
+         (.0204,.076,.012,.014,.011,-.0014,.0002,.0040),
+         (.0169,.056,.014,.012,.009,-.0022,.0007,.0038),
+         (.0272,.073,.028,.015,.012, .0029,.0032,.0041)]}
+def centre(i,z):
+    return 1.406-.366*(z-1.88) if i==4 else finger_axis(i,parameter(i,z))
+def border(i,side):
+    half,length,gap,root,lip,rake,offset,crown=beds[side][i]
+    start=(1.955 if i==4 else ends[i])-gap-length
+    return half,length,start,root,lip,rake,offset,crown
+def margin(i,x,z,side):
+    half,length,start,root,lip,rake,offset,crown=border(i,side)
+    local=x-centre(i,z)
+    dz=z-start-(.34*local if i==4 else 0)
+    f=dz/length
+    a=(x-centre(i,z)-offset-rake*(f-.5))/half
+    edge=max(abs(a)-1,(root*a*a-dz)/half,(dz-length+lip*a*a)/half)
+    return edge,f
+def skin_field(k,v,side):
+    x,y,z=engine(v.co)
+    i,vals=sample(k)
+    if vals[i]<.9 or z<(1.80 if i==4 else 1.90):return (1.,-1.)
+    edge,f=margin(i,x,z,side)
+    upper=smooth(.324,.351,y) if i!=4 else smooth(.365,.414,y)
+    return (mix(1.,min(edge,1.),upper),min(1.6,max(-1.,f)))
+def sculpt(k,p,side):
     x,y,z=p; i,vals=sample(k)
     u,v=coordinates(k,p)
     # Model the two wrist creases and the healed seam into the dorsal surface.
     seam=v-.355-.55*(u-.389)-.008*sin(41*u)
     back=smooth(.441,.505,y)
-    y+=back*(.004*gauss(seam/.014)-.002*gauss((seam-.018)/.011))*smooth(.215,.27,u)*(1-smooth(.505,.54,u))
+    y+=(side=="L")*back*(.004*gauss(seam/.014)-.002*gauss((seam-.018)/.011))*smooth(.215,.27,u)*(1-smooth(.505,.54,u))
     y-=back*.0035*sum(gauss((z-f-.009*sin(x*26))/.013) for f in [1.341,1.394])
     if i==4:
         y+=.0235*gauss((z-1.865)/.045)*smooth(.345,.418,y)
@@ -191,9 +227,36 @@ def sculpt(k,p):
         t=parameter(i,z)
         d=(x-finger_axis(i,t))/.044
         y-=.0028*sum(gauss((t-t0-.017*d*d)/.018) for t0 in [.462,.497,.743])*max(0,1-d*d)*smooth(.33,.391,y)
+    # Seat the translucent plate between a rounded fold at the matrix and
+    # two low lateral walls. Leave the underside and ring bores untouched.
+    if vals[i]>.95 and z>(1.80 if i==4 else 1.90):
+        local=x-centre(i,z)
+        if i!=4:
+            # Broader working joint on the index, a tapered ring finger,
+            # and an inward curve on the fifth finger.
+            t=parameter(i,z)
+            waist=gauss((t-.623)/.13)
+            knuckle=gauss((t-.469)/.067)
+            tuft=smooth(.74,.97,t)
+            width=1+[.052,.071,.016,-.024][i]*knuckle-[.055,.084,.093,.068][i]*waist
+            width+=[.003,-.012,-.041,-.052][i]*tuft
+            bow=[-.002,.0016,-.0046,-.0067][i]*(1.0 if side=='L' else .76)
+            x+=local*(width-1)+bow*gauss((t-.66)/.164)
+            y+=smooth(.34,.425,y)*([.005,.008,.003,.004][i]*knuckle-.0026*waist)
+        else:
+            x-=local*.093*smooth(1.84,1.91,z)
+        edge,f=margin(i,x,z,side)
+        bed=smooth(-.21,.02,-edge)
+        fold=gauss((edge-.055)/.176)*(1-smooth(.62,.95,f))
+        # Thumb opposition and the index grip are measured at these pads.
+        mask=smooth(.317,.349,y) if i!=4 else smooth(.365,.414,y)
+        y+=mask*(.0024*fold-.0020*bed)
     return (x,y,z)
-for v in mesh.vertices:v.co=xyz(sculpt(v.index,engine(v.co)))
-mesh.update()
+raw=[engine(v.co) for v in mesh.vertices]
+def cast(side):
+    for v,p in zip(mesh.vertices,raw):v.co=xyz(sculpt(v.index,p,side))
+    mesh.update()
+cast('R')
 def check(m):
     m.calc_loop_triangles()
     tree=BVHTree.FromPolygons([v.co for v in m.vertices],[tuple(f.vertices) for f in m.loop_triangles],all_triangles=True)
@@ -202,42 +265,55 @@ def check(m):
     for a,b in intersections[:3]: print(engine(m.vertices[m.loop_triangles[a].vertices[0]].co))
     assert not intersections, "Intersecting triangles in "+m.name
     return tree
-tree=check(mesh)
-# Nail shells curve over the actual subdivided beds, with a tucked root,
-# a lifted centre, individual corners, a rounded lip and a closed underside.
-npts=[];nfaces=[];nuv=[];nweights=[]
-for i in range(5):
-    thumb=i==4
-    half=[.023,.0226,.0215,.0187,.027][i]
-    length=[.073,.076,.070,.058,.068][i]
-    start=(1.926 if thumb else ends[i]-.012)-length
-    origin=len(npts); cols=13; rows=13
-    for layer in [0,1]:
-        for j in range(rows):
-            f=j/(rows-1)
-            for k in range(cols):
-                a=k/(cols-1)*2-1
-                u=a*half*(1-.18*(1-f)**7-.125*f**9)
-                z=start+f*length+(.006-.012*f)*a*a+.0011*sin(6*a+i)*f**5
-                if thumb:x=1.406-.366*(z-1.88)+u+.004;z+=.34*u
-                else:x=finger_axis(i,parameter(i,z))+u
-                hit,n,_,_=tree.ray_cast(xyz((x,.65,z)),Vector((0,0,-1)),.4)
-                assert hit is not None,(i,x,z)
-                crown=.0017+.0022*(1-a*a)*sin(pi*f)-.0025*a**6-.0032*(1-f)**7+.0017*f**6
-                q=engine(hit)+Vector((0,max(-.00175,crown) if not layer else -.0034,0))
-                npts.append(q);nuv.append(((a+1)*.5,f));nweights.append((13 if thumb else 6+2*i,0,0))
-                r=len(npts)-1
-                if j and k:
-                    face=(r-cols-1,r-1,r,r-cols)
-                    nfaces.append(face[::-1] if layer else face)
-    boundary=list(range(cols))+[cols*j+cols-1 for j in range(1,rows)]+list(range(rows*cols-2,(rows-1)*cols-1,-1))+[cols*j for j in range(rows-2,0,-1)]
-    for j,k in enumerate(boundary):
-        a,b=origin+boundary[j-1],origin+k
-        nfaces.append((a,b,b+cols*rows,a+cols*rows))
-nails=new('Keratin_R',npts,nfaces)
-check(nails.data)
-# Store typed little-endian arrays as a text Godot Resource. One cast is
-# mirrored by the binder. Neither wrist nor finger weights depend on vertex order.
+def fit_plates(side):
+    tree=check(mesh)
+    # Nail shells curve over the actual subdivided beds, with a tucked root,
+    # a lifted centre, individual corners, a rounded lip and a closed underside.
+    npts=[];nfaces=[];nuv=[];nweights=[]
+    for i in range(5):
+        thumb=i==4
+        half,length,start,root,lip,rake,offset,rise=border(i,side)
+        origin=len(npts); cols=13; rows=13
+        for layer in [0,1]:
+            for j in range(rows):
+                f=j/(rows-1)
+                for k in range(cols):
+                    a=k/(cols-1)*2-1
+                    # Oval proximal arch and asymmetric free edge. A tiny
+                    # chip at the corner of the dealing index interrupts the lip.
+                    chip=.0037*gauss((a+.5)/.19) if side=='L' and i==0 else 0
+                    u=a*half*(1-.32*(1-f)**4-(.19+.03*i)*f**6)
+                    z=start+f*length+mix(root,-lip,f)*(u/half)**2
+                    z+=rake*(u/half)*f+(.00065*sin(6*a+i)-chip)*f**6
+                    x=centre(i,z)+u+offset+rake*(f-.5)
+                    if thumb:z+=.34*u
+                    hit,n,_,_=tree.ray_cast(xyz((x,.65,z)),Vector((0,0,-1)),.4)
+                    assert hit is not None,(i,x,z)
+                    crown=.0013+rise*(1-a*a)*sin(pi*f)**.75
+                    crown-=.0029*a**6+.0028*(1-f)**6
+                    crown+=.00135*f**6*(1-.64*a*a)
+                    q=engine(hit)+Vector((0,max(-.00175,crown) if not layer else -.0034,0))
+                    npts.append(q);nuv.append(((a+1)*.5,f));nweights.append((13 if thumb else 6+2*i,0,0))
+                    r=len(npts)-1
+                    if j and k:
+                        face=(r-cols-1,r-1,r,r-cols)
+                        nfaces.append(face[::-1] if layer else face)
+        boundary=list(range(cols))+[cols*j+cols-1 for j in range(1,rows)]+list(range(rows*cols-2,(rows-1)*cols-1,-1))+[cols*j for j in range(rows-2,0,-1)]
+        for j,k in enumerate(boundary):
+            a,b=origin+boundary[j-1],origin+k
+            nfaces.append((a,b,b+cols*rows,a+cols*rows))
+    nails=new('Keratin_'+side,npts,nfaces)
+    check(nails.data)
+    return nails,nuv,nweights
+cast('L')
+other,_,_=fit_plates('L')
+left_skin=mesh.copy()
+cast('R')
+nails,nuv,nweights=fit_plates('R')
+left={'skin':left_skin,'nail':other.data}
+bpy.data.objects.remove(other,do_unlink=True)
+# Store typed little-endian arrays as a text Godot Resource. Shared topology,
+# binding and UVs, with independent positions and normals on each side.
 out=['[gd_resource type="Resource" format=3]','','[resource]']
 def pack(key,fmt,data):
     binary=b''.join(struct.pack('<'+fmt,*v) for v in data)
@@ -261,6 +337,13 @@ for ob,prefix in [(obj,'skin'),(nails,'nail')]:
             if w:group.add([k],w,'REPLACE')
     pack(prefix+'_pos','fff',points)
     pack(prefix+'_normal','fff',norms)
+    alt=left[prefix]
+    alt.update()
+    if ob==obj:
+        for surface,side in [(mesh,'R'),(alt,'L')]:
+            pack('fold_'+side,'ff',[skin_field(v.index,v,side) for v in surface.vertices])
+    pack(prefix+'_left_pos','fff',[engine(v.co) for v in alt.vertices])
+    pack(prefix+'_left_normal','fff',[engine(v.normal) for v in alt.vertices])
     pack(prefix+'_uv','ff',uv)
     pack(prefix+'_bind','BBH',[(a,b,round(f*65535)) for a,b,f in links])
     pack(prefix+'_index','iii',[list(tri.vertices)[::-1] for tri in m.loop_triangles])
@@ -281,7 +364,10 @@ if '--' in sys.argv:
             else:
                 copy=ob.copy();copy.data=ob.data.copy()
                 copy.modifiers.clear()  # do not inherit the opposite armature
-                for v in copy.data.vertices:v.co.x*=-1
+                alt=left['skin' if ob==obj else 'nail']
+                for v in copy.data.vertices:
+                    v.co=alt.vertices[v.index].co
+                    v.co.x*=-1
                 copy.data.flip_normals()
                 copy.name=ob.name[:-1]+suffix
                 bpy.context.collection.objects.link(copy)
