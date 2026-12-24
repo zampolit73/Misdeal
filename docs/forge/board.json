@@ -1178,11 +1178,11 @@
     },
     {
       "id": "KEEPER55",
-      "status": "in_progress",
+      "status": "review",
       "stream": "table",
       "role": "technical-artist",
       "goal": "Хранитель печати — лицо, борода, мантия и пластика без изменений стола и камеры.",
-      "next": "Проверить F5, обе ширины F6, GUT, сыгранные реакции, камеру и запись рук на main. Парный кандидат c7f3bff9a08612124c230830f83b22859570e6c0 https://github.com/zampolit73/Misdeal/actions/runs/51565430078. Первый проход 51564140584 сохранён для сравнения складок и канта.",
+      "next": "Сверить подтверждения с ревизией и завершить техническую проверку.",
       "priority": 1,
       "needs": [],
       "gates": [
@@ -1196,7 +1196,39 @@
       "owner": "wiz9add",
       "paths": [
         "scripts/qa/dealer_body.gd"
-      ]
+      ],
+      "stage": "engine_integrated",
+      "revision": "08fa0b30d54bece16c6372298d14ca34c85ad07f",
+      "checks": {
+        "native": {
+          "result": "PASS",
+          "revision": "08fa0b30d54bece16c6372298d14ca34c85ad07f",
+          "environment": "Godot 4.7.2 · Linux · нативная съёмка и самопроверка",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51566869635 F5 и оба размера 1280×720, 960×540. Кампания, восстановление, бой.",
+          "by": "wiz9add"
+        },
+        "motion": {
+          "result": "PASS",
+          "revision": "08fa0b30d54bece16c6372298d14ca34c85ad07f",
+          "environment": "Godot 4.7.2 · Linux · нативная съёмка и самопроверка",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51566870237 648/648 одинаковых трансформаций камеры и FOV относительно 0355f58e, контакты и движение рук при 30/60/120 Гц сохранены.",
+          "by": "wiz9add"
+        },
+        "visual": {
+          "result": "PASS",
+          "revision": "08fa0b30d54bece16c6372298d14ca34c85ad07f",
+          "environment": "Godot 4.7.2 · Linux · нативная съёмка и самопроверка",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51566869635 Сравнение с 51529174161 при том же режиме съёмки. 08_portrait, dealer_expression, study 032–095, mouth 00–61. Взгляд и седина различимы в портрете, общий силуэт сохранён.",
+          "by": "wiz9add"
+        },
+        "self": {
+          "result": "PASS",
+          "revision": "08fa0b30d54bece16c6372298d14ca34c85ad07f",
+          "environment": "Godot 4.7.2 · Linux · нативная съёмка и самопроверка",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51566869700 624/624 GUT. Проверены игровые кадры, геометрия стола и сценарии камеры без правок.",
+          "by": "wiz9add"
+        }
+      }
     }
   ]
 }
