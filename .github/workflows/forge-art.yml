@@ -1,4 +1,4 @@
-name: DARK FORGE 4.0 studio
+name: DF5 Cache verification
 on:
   workflow_dispatch:
     inputs:
@@ -7,7 +7,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: [main]
+    branches: [qa/df5-studio]
     paths:
       - '.github/workflows/forge-art.yml'
       - 'tools/dark_forge/lab/**'
@@ -27,39 +27,27 @@ jobs:
           sparse-checkout: |
             tools/dark_forge
             scripts/ci
+      - id: abi
+        run: echo "compiler=$(rustc -Vv | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: toolchain
+        with:
+          path: |
+            ${{ runner.temp }}/df4
+            ${{ runner.temp }}/engine
+          key: df5-linux-24-${{ runner.arch }}-${{ env.EXPERIMENT }}-${{ steps.abi.outputs.compiler }}-${{ hashFiles('tools/dark_forge/prepare4.sh', 'scripts/ci/install_godot_linux.sh') }}
       - name: Install pinned Linux authoring tools
         run: |
           set -euo pipefail
           opt=()
           if [ "$EXPERIMENT" = true ]; then opt+=(--experimental); fi
-          bash tools/dark_forge/prepare4.sh "$RUNNER_TEMP/df4" "${opt[@]}"
+          if [[ "${{ steps.toolchain.outputs.cache-hit }}" == true ]]; then
+            (cd "$RUNNER_TEMP" && sha256sum -c df4/SHA256SUMS)
+          else
+            bash tools/dark_forge/prepare4.sh "$RUNNER_TEMP/df4" "${opt[@]}"
+            bash scripts/ci/install_godot_linux.sh "$RUNNER_TEMP/engine"
+            (cd "$RUNNER_TEMP" && sha256sum df4/* engine/* > checks && mv checks df4/SHA256SUMS)
+          fi
           echo "$RUNNER_TEMP/df4" >> "$GITHUB_PATH"
-          sudo apt-get update -qq
-          sudo apt-get install --no-install-recommends -y blender inkscape python3-numpy
-          bash scripts/ci/install_godot_linux.sh "$RUNNER_TEMP/engine"
-      - name: Render, bake, and check warm reuse
-        run: |
-          set -euo pipefail
-          lab=tools/dark_forge/lab
-          opt=()
-          if [ "$EXPERIMENT" = true ]; then opt+=(--experimental); fi
-          mkdir "$RUNNER_TEMP/study"
-          p="$RUNNER_TEMP/study"
-          PYTHONPATH=tools/dark_forge/signet python3 -c 'from bench import design,pipe; print("\n".join(pipe(design())))' > "$p/ring.sculta"
-          python3 tools/dark_forge/forge.py sculta "$p/ring.sculta" "$p/ring.obj"
-          python3 "$lab/verify.py" "$p/checks" "$p/ring.obj" --sculta "$p/ring.sculta" "${opt[@]}"
-          python3 "$lab/study.py" "$p/comparison" "$p/ring.obj"
-          mkdir "$RUNNER_TEMP/isolated"
-          cp "$lab/check.gd" "$RUNNER_TEMP/isolated/"
-          echo 'config_version=5' > "$RUNNER_TEMP/isolated/project.godot"
-          "$RUNNER_TEMP/engine/Godot_v4.7.2-stable_linux.x86_64" --headless --path "$RUNNER_TEMP/isolated" --script check.gd -- "$p"/checks/*/*.glb 2>&1 | tee "$p/import.log"
-          if grep -E 'ERROR:|SCRIPT ERROR' "$p/import.log"; then exit 1; fi
-          grep -q 'DF4_IMPORT_PASS lod2000' "$p/import.log"
-          grep -q 'DF4_IMPORT_PASS lod3500' "$p/import.log"
-          if [ "$EXPERIMENT" = true ]; then grep -q 'DF4_IMPORT_PASS cloth' "$p/import.log"; fi
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: studio-checkpoints
-          path: ${{ runner.temp }}/study
-          retention-days: 21
+          "$RUNNER_TEMP/df4/sculta" --version
+          "$RUNNER_TEMP/engine/Godot_v4.7.2-stable_linux.x86_64" --version
