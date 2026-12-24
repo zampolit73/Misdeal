@@ -468,6 +468,9 @@ def publish(a):
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="action", required=True)
+    sculta = sub.add_parser("sculta", help="Export a trusted Sculta 0.5.0 scene to OBJ or GLB")
+    sculta.add_argument("source", type=Path)
+    sculta.add_argument("output", type=Path)
     signet = sub.add_parser("signet", help="Compare Sculta and Blender on Keeper XIII (Linux)")
     signet.add_argument("output", type=Path, help="New output directory")
     validation = sub.add_parser("validate")
@@ -547,6 +550,23 @@ def brief_changes(previous):
 
 def main():
     a = parser().parse_args()
+    if a.action == "sculta":
+        source, output = a.source.resolve(), a.output.absolute()
+        if not source.is_file() or source.suffix != ".sculta":
+            raise ValueError("Expected an existing .sculta source")
+        if output.suffix not in (".obj", ".glb") or output.exists() or output.is_symlink():
+            raise ValueError("Provide a new .obj or .glb path")
+        if subprocess.check_output(["sculta", "--version"], text=True).strip() != "sculta 0.5.0":
+            raise ValueError("Use Sculta 0.5.0 for reproducible exports")
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+            staged = Path(tmp) / output.name
+            subprocess.run(["sculta", "eval", "--strict", "--scene", "--out",
+                            str(staged), str(source)], cwd=source.parent, check=True)
+            if not staged.is_file() or not staged.stat().st_size:
+                raise ValueError("No geometry exported")
+            os.link(staged, output)
+        return
     if a.action == "signet":
         subprocess.run([sys.executable, str(ROOT / "tools/dark_forge/signet/bench.py"),
                         str(a.output.resolve())], check=True)

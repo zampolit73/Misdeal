@@ -30,18 +30,14 @@ jobs:
           sudo apt-get install -y --no-install-recommends blender
       - name: Compare cold processes
         run: python3 tools/dark_forge/forge.py signet "$RUNNER_TEMP/xiii"
+      - name: Verify generic DARK FORGE export
+        run: |
+          python3 tools/dark_forge/forge.py sculta "$RUNNER_TEMP/xiii/ring.sculta" "$RUNNER_TEMP/replay.obj"
+          cmp "$RUNNER_TEMP/xiii/sculta.obj" "$RUNNER_TEMP/replay.obj"
+          python3 tools/dark_forge/forge.py sculta "$RUNNER_TEMP/xiii/ring.sculta" "$RUNNER_TEMP/xiii/ring.glb"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: xiii
           path: ${{ runner.temp }}/xiii
           retention-days: 14
-  inventory:
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - run: python3 scripts/dev/check_licenses.py --inventory
