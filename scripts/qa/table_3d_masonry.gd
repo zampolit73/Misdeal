@@ -84,10 +84,23 @@ func _sill_lamp(p: Vector3) -> void:
 			Vector4(0.412,0.194,0.191,0.021),Vector4(0.433,0.177,0.114,0.073),
 			Vector4(0.505,0.118,0.08,0.056),Vector4(0.558,0.086,0.031,0.036)]:
 		shaft(p+Vector3.UP*k.x,k.y,k.z,k.w,BRASS,1.07 if k.w<0.03 else 0.54,8)
-	shaft(p+Vector3.UP*0.086,0.139,0.136,0.304,LIGHT,1.0,8)
+	# Rolled beads on the foot and lid, with an undercut below the cap.
+	shaft(p+Vector3.UP*0.017,0.198,0.201,0.009,BRASS,1.44,8)
+	shaft(p+Vector3.UP*0.388,0.171,0.174,0.011,BRASS,1.26,8)
+	shaft(p+Vector3.UP*0.413,0.199,0.199,0.008,BRASS,1.46,8)
+	shaft(p+Vector3.UP*0.56,0.087,0.079,0.012,BRASS,1.37,8)
+	shaft(p+Vector3.UP*0.583,0.043,0.029,0.031,BRASS,1.28,8)
 	for i: int in range(8):
-		var radial := Vector3.BACK.rotated(Vector3.UP,(i+0.5)*PI/4)
+		var radial := Vector3.BACK.rotated(Vector3.UP,i*PI/4)
+		var next := radial.rotated(Vector3.UP,PI/4)
+		var lower := p+Vector3.UP*0.087
+		var upper := p+Vector3.UP*0.391
+		face(lower+radial*0.143,lower+next*0.143,upper+next*0.143,upper+radial*0.143,LIGHT)
 		var a := p+radial*0.154
+		# Hammered square studs and a collar where each bar forks.
+		shaft(a+Vector3.UP*0.29,0.018,0.019,0.018,BRASS,1.28,6)
+		rod(p+radial*0.173+Vector3.UP*0.076,p+radial*0.188+Vector3.UP*0.076,0.012,BRASS,1.53)
+		rod(p+radial*0.186+Vector3.UP*0.425,p+radial*0.205+Vector3.UP*0.425,0.011,BRASS,1.56)
 		shaft(a+Vector3.UP*0.08,0.013,0.012,0.324,BRASS,0.57,5)
 		shaft(a+Vector3.UP*0.079,0.024,0.013,0.064,BRASS,1.21,5)
 		rod(p+radial*0.181+Vector3.UP*0.435,p+radial*0.074+Vector3.UP*0.567,0.011,BRASS,1.34)

@@ -808,6 +808,12 @@ void fragment(){
 	if(p.x>0.0){
 		lamp_q=(q-vec3(east_lamp.x,1.211,-5.83))/east_lamp.y+vec3(5.72,1.211,-5.83);
 	}
+	// In the same mirrored, unscaled frame on both sills. The bright
+	// part moves less than the tip and drives the bar shadows as well.
+	vec3 cage=lamp_q-vec3(5.72,1.211,-5.83);
+	float gust_phase=t*4.26+1.85*side;
+	float draught=(0.78+0.32*wind_force)*(0.033*sin(gust_phase)+0.014*sin(9.3*t-side)+0.009*cos(13.7*t+side));
+	vec3 ember=vec3(draught*0.42,0.202+0.011*sin(7.13*t+side),0.011*sin(gust_phase*1.31));
 	float lamp=pool((lamp_q-vec3(5.72,1.43,-5.80))*vec3(1.88,2.21,1.73));
 	// Side-wall coordinates shared by the lamp pools, shelves and floor.
 	vec2 offset=q.xz-wall_plane.xy;
@@ -937,7 +943,22 @@ void fragment(){
 			stone_color*=1.0-0.43*mould;
 			vec3 hearth=vec3(0.34,0.142,0.033)*flicker;
 			float pool_lamp=pool((lamp_q-vec3(5.72,1.36,-5.73))*vec3(1.02,2.45,1.82));
-			stone_color+=hearth*pool_lamp*(0.45+0.68*bounce);
+			float bars=0.0;
+			float reach=length(cage.xz);
+			if(reach>0.165 && reach<1.72 && abs(cage.y)<1.48){
+				// Intersect the ray from the hot core with the eight upright bars.
+				vec2 axis=(cage.xz-ember.xz)/length(cage.xz-ember.xz);
+				float offset_l=dot(ember.xz,axis);
+				float hit_l=sqrt(max(0.0,0.154*0.154-dot(ember.xz,ember.xz)+offset_l*offset_l))-offset_l;
+				vec2 post=ember.xz+axis*hit_l;
+				float intercept=mix(ember.y,cage.y,hit_l/length(cage.xz-ember.xz));
+				float delta=abs(sin(4.0*atan(post.x,post.y+0.00001)));
+				float blur=0.12+0.32*smoothstep(0.24,1.35,reach);
+				bars=(1.0-smoothstep(0.08,0.34+blur,delta))*smoothstep(0.074,0.117,intercept)*(1.0-smoothstep(0.318,0.408,intercept));
+				bars*=smoothstep(0.17,0.26,reach)*(1.0-smoothstep(0.65,1.65,reach));
+			}
+			stone_color+=hearth*pool_lamp*(0.45+0.68*bounce)*(1.0-0.86*bars);
+			stone_color*=1.0-0.44*bars*pool_lamp;
 			float foot_lamp=pool((lamp_q-vec3(5.72,1.21,-5.83))*vec3(5.7,14.0,5.7));
 			stone_color*=1.0-0.79*foot_lamp;
 			float side_bay=pool((local-vec3(0.0,2.57,0.13))*vec3(0.61,0.57,1.63));
@@ -1286,12 +1307,48 @@ void fragment(){
 			float bronze=pool((lamp_q-vec3(5.72,1.47,-5.83))*vec3(3.0,2.91,3.0));
 			col+=vec3(0.418,0.19,0.035)*(ridge+0.23*chip)*flicker*bronze;
 			col+=blue*0.59*bronze*pow(abs(normal.x),4.0);
+			if(length(cage.xz)<0.219 && cage.y>=-0.003 && cage.y<0.761){
+				float hammer=grain(st*92.0)+0.37*grain(st*171.0);
+				float oxide=smoothstep(0.39,0.88,hammer+0.19*mineral);
+				float polish_edge=smoothstep(0.98,1.48,value);
+				float lip_wear=clamp(0.18+0.74*polish_edge+0.26*ridge,0.0,1.0);
+				float copper=lip_wear*(0.84-0.52*oxide);
+				vec3 metal=mix(vec3(0.034,0.026,0.023),vec3(0.31,0.159,0.057),copper);
+				float angle=atan(cage.x,cage.z+0.00001);
+				float vent=1.0-smoothstep(0.15,0.42,abs(sin(8.0*angle+1.57)));
+				vent*=smoothstep(0.499,0.513,cage.y)*(1.0-smoothstep(0.539,0.554,cage.y));
+				float reflected_fire=abs(dot(normal,normalize(ember-cage)));
+				metal*=0.46+0.63*hammer+0.54*abs(normal.y);
+				metal+=vec3(0.38,0.138,0.027)*flicker*reflected_fire*(0.24+0.76*ridge);
+				metal+=blue*(0.21+0.58*ridge)*max(0.0,normal.y);
+				col=mix(metal,vec3(0.016,0.009,0.006)+vec3(0.34,0.082,0.009)*flicker,vent);
+			}
 		}
 	}else if(mat<9.5){
 		col=vec3(1.42,0.71,0.135)*value*1.18*flicker;
 		if(mat>8.5){
-			float core=pool((lamp_q-vec3(5.72,1.437,-5.67))*vec3(11.6,7.9,3.78));
-			col=vec3(0.29,0.103,0.029)+vec3(2.46,1.52,0.54)*core*flicker;
+			// Project the wick through each pane onto the axial plane.
+			// The eye and frame use the same pre-batter room coordinates.
+			vec3 sight=q-vec3(0.0,3.99,8.392);
+			vec2 wick_uv=cage.xy-cage.z*sight.xy/sight.z;
+			float height_l=0.183+0.016*sin(7.13*t+side)+0.012*cos(11.2*t+side);
+			float h=clamp((wick_uv.y-0.137)/height_l,0.0,1.0);
+			float bend=draught*h*h+0.008*h*sin(gust_phase*2.11-7.0*h);
+			float across=abs(wick_uv.x-bend);
+			float width_l=0.045*pow(max(0.0,sin(h*3.14159)),0.61)*(1.26-0.81*h);
+			float soft=clamp(sample_width*0.67,0.003,0.025);
+			float body=(1.0-smoothstep(width_l-soft,width_l+soft,across))*smoothstep(0.132,0.155,wick_uv.y)*(1.0-smoothstep(0.137+height_l-soft,0.137+height_l+soft,wick_uv.y));
+			float core=exp(-pow(across*38.0,2.0)-pow(abs(h-0.29)*4.16,2.0))*step(0.137,wick_uv.y);
+			float halo=pool(vec3((wick_uv-ember.xy)*vec2(10.2,7.8),0.0));
+			float soot=smoothstep(0.256,0.404,cage.y+0.052*(chip-0.5)+0.024*mineral);
+			float edge_glass=1.0-smoothstep(0.04,0.21,min(UV.x,1.0-UV.x));
+			float transmission=clamp(0.97-0.65*soot-0.21*edge_glass-0.12*chip,0.12,1.0);
+			vec3 flame_color=vec3(1.69,0.638,0.073)*body+vec3(1.81,1.65,0.86)*core;
+			float wick_line=(1.0-smoothstep(0.005,0.012,abs(wick_uv.x)))*(1.0-smoothstep(0.146,0.164,wick_uv.y));
+			col=vec3(0.045,0.023,0.016)+blue*(0.04+0.16*edge_glass+0.11*mineral);
+			col+=transmission*flicker*(flame_color+vec3(1.16,0.394,0.044)*halo+vec3(0.15,0.034,0.006));
+			col*=1.0-0.81*wick_line;
+			col+=vec3(0.14,0.102,0.066)*smoothstep(0.79,0.93,chip)*edge_glass;
 		}
 	}else if(mat<10.5){
 		if(abs(value-2.0)>0.25){
@@ -1557,6 +1614,10 @@ void fragment(){
 		ALBEDO=vec3(0.91,0.338,0.049)*veil+vec3(0.51,0.30,0.109)*core;
 		if(west_flame){
 			ALBEDO=vec3(1.19,0.266,0.016)*veil+vec3(0.68,0.226,0.041)*core;
+		}
+		// Keep scattered light off the centre of the lantern glass.
+		if(abs(UV2.y-1.13)<0.02){
+			ALBEDO*=0.49+0.45*smoothstep(0.09,0.52,r);
 		}
 		ALPHA=0.47*UV2.y*flicker;
 	}else{

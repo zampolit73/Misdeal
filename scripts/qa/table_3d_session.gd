@@ -254,6 +254,23 @@ func _watch_details(stage: Node) -> void:
 				window.queue_free()
 				_fail("watch detail")
 				return
+	# Matched times from the seat. Only the inspection lens changes.
+	window.size = Vector2i(400,480)
+	for lamp_side: int in range(2):
+		var lamp_offset := Vector2(-364,103) if lamp_side==0 else Vector2(343,96)
+		lens.set_frustum(82.0*pixel,lamp_offset*pixel,cam.near,cam.far)
+		stage.preview_phase = 0
+		for lamp_tick: int in range(24):
+			stage.night_clock = 1.60+lamp_tick/12.0
+			stage._update_castle()
+			window.render_target_update_mode = SubViewport.UPDATE_ONCE
+			await RenderingServer.frame_post_draw
+			var lamp_shot := window.get_texture().get_image()
+			if lamp_shot==null or lamp_shot.save_webp(evidence.path_join("lantern_%d_%02d.webp"%[lamp_side,lamp_tick]),false)!=OK:
+				window.queue_free()
+				_fail("lantern detail")
+				return
+	print("LIVE_LANTERN_PASS 2 takes x 24 frames")
 	window.queue_free()
 	print("LIVE_WATCH_PASS 3 takes x 24 frames")
 
