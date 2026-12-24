@@ -1178,11 +1178,11 @@
     },
     {
       "id": "KEEPER55",
-      "status": "review",
+      "status": "accepted",
       "stream": "table",
       "role": "technical-artist",
       "goal": "Хранитель печати — лицо, борода, мантия и пластика без изменений стола и камеры.",
-      "next": "Сверить подтверждения с ревизией и завершить техническую проверку.",
+      "next": "Завершено",
       "priority": 1,
       "needs": [],
       "gates": [
@@ -1193,10 +1193,6 @@
       ],
       "source": "docs/forge/ART_BIBLE.md",
       "source_revision": "0355f58e0e7c4f248e8401c68f70e9bdc508d587",
-      "owner": "wiz9add",
-      "paths": [
-        "scripts/qa/dealer_body.gd"
-      ],
       "stage": "engine_integrated",
       "revision": "08fa0b30d54bece16c6372298d14ca34c85ad07f",
       "checks": {
@@ -1228,7 +1224,8 @@
           "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51566869700 624/624 GUT. Проверены игровые кадры, геометрия стола и сценарии камеры без правок.",
           "by": "wiz9add"
         }
-      }
+      },
+      "accepted_by": "wiz9add"
     }
   ]
 }
