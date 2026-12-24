@@ -51,3 +51,4 @@ jobs:
           echo "$RUNNER_TEMP/df4" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/df4/sculta" --version
           "$RUNNER_TEMP/engine/Godot_v4.7.2-stable_linux.x86_64" --version
+          echo "Repeat run"
