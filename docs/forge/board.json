@@ -1280,11 +1280,11 @@
     },
     {
       "id": "CARDBC24",
-      "status": "review",
+      "status": "accepted",
       "stream": "table",
       "role": "technical-artist",
       "goal": "Раздача B с более низкой дугой и C для проклятий и особых карт, без изменения стола и камеры.",
-      "next": "Сверить подтверждения с ревизией и завершить техническую проверку.",
+      "next": "Завершено",
       "priority": 1,
       "needs": [],
       "gates": [
@@ -1295,11 +1295,6 @@
       ],
       "source": "docs/forge/ART_BIBLE.md",
       "source_revision": "fdbb997a1a501e6b7e2ba883253c6f6335b3d64a",
-      "owner": "cards9add",
-      "paths": [
-        "scripts/table/fate_table_3d.gd",
-        "scripts/table/fate_table_paper.gd"
-      ],
       "stage": "engine_integrated",
       "revision": "84e0a6be191ae07e9f35641ec88913122be88c6f",
       "checks": {
@@ -1331,7 +1326,8 @@
           "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51584077533 624/624 GUT. Проверка маршрутизации пяти исключений и двух обычных карт выполнена в 51583252455.",
           "by": "cards9add"
         }
-      }
+      },
+      "accepted_by": "cards9add"
     }
   ]
 }
