@@ -1,0 +1,29 @@
+name: Private tool verification
+on:
+  push:
+    branches: [qa/forge-four-tools]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/dark_forge
+          persist-credentials: false
+      - run: bash tools/dark_forge/prepare4.sh "$RUNNER_TEMP/forge4"
+      - name: Bundle non-runtime test tools
+        run: |
+          cd "$RUNNER_TEMP/forge4"
+          rm sculta
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/wrong-nebula/jolteon/211fdc43be42782a6597f5432a77b14f6e5b5b29/LICENSE -o jolteon.license || curl -fsSL https://raw.githubusercontent.com/wrong-nebula/jolteon/211fdc43be42782a6597f5432a77b14f6e5b5b29/LICENSE -o jolteon.license
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/wrong-nebula/hullyeah/v0.4.0/LICENSE -o hullyeah.license || curl -fsSL https://raw.githubusercontent.com/wrong-nebula/hullyeah/v0.4.0/LICENSE -o hullyeah.license
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/wrong-nebula/clipen/v0.6.0/LICENSE-MIT -o clipen.license || curl -fsSL https://raw.githubusercontent.com/wrong-nebula/clipen/v0.6.0/LICENSE -o clipen.license
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/wrong-nebula/bonedry/v0.2.0/LICENSE-MIT -o bonedry.license || curl -fsSL https://raw.githubusercontent.com/wrong-nebula/bonedry/v0.2.0/LICENSE -o bonedry.license
+          sha256sum bonedry clipen jolteon hullyeah
+      - uses: actions/upload-artifact@v4
+        with:
+          name: private-tools
+          path: ${{ runner.temp }}/forge4
+          retention-days: 1
