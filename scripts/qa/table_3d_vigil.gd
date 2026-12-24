@@ -427,17 +427,20 @@ func _arm(root: Vector3, joint: Vector3, grip: Vector3, sleeve: float, bracer: f
 	var lower := grip-joint
 	var u := upper.length()*1000.0
 	var v := lower.length()*1000.0
-	_profile(root,[Vector4(0,-24,0,0),Vector4(0,-12,34,37),Vector4(0,8,42,42),
-		Vector4(-3,u*0.48,38,37),Vector4(0,u*0.87,33,34),Vector4(0,u,33,33),
+	_profile(root,[Vector4(0,-24,0,0),Vector4(0,-12,34,37),Vector4(0,8,36,37),
+		Vector4(-3,u*0.43,34,34),Vector4(0,u*0.66,31,31),Vector4(0,u*0.76,34,34),Vector4(0,u*0.88,27,27),Vector4(0,u,29,29),
 		Vector4(0,u+19,24,24),Vector4(0,u+29,0,0)],COAT,sleeve,10,Basis(Quaternion(Vector3.UP,upper.normalized())))
 	var axis := Basis(Quaternion(Vector3.UP,lower.normalized()))
 	_profile(joint,[Vector4(0,-18,0,0),Vector4(0,-10,26,26),Vector4(0,7,34,35),
-		Vector4(0,v*0.31,36,35),Vector4(0,v*0.61,29,29),Vector4(0,v-23,22,23),
+		Vector4(0,v*0.28,31,30),Vector4(0,v*0.61,25,24),Vector4(0,v-23,22,23),
 		Vector4(0,v-8,21,21)],COAT,bracer,10,axis)
 	_profile(joint,[Vector4(0,v-48,25,25),Vector4(0,v-45,31,31),
-		Vector4(0,v-39,32,32),Vector4(0,v-29,27,28),Vector4(0,v-26,22,22)],COAT,bracer,10,axis)
-	_oval(grip,Vector3(34,32,28),glove)
-	_oval(grip+Vector3(-0.009,0.014,0.019),Vector3(20,14,15),glove,8)
+		Vector4(0,v-39,29,29),Vector4(0,v-29,27,28),Vector4(0,v-26,22,22)],COAT,bracer,10,axis)
+	_oval(joint,Vector3(32,32,32),bracer)
+	for i in range(3):
+		_oval(grip+Vector3(0.014,0.012-0.012*i,0.006),Vector3(16,8,19),glove,7)
+	_oval(grip,Vector3(29,24,22),glove)
+	_oval(grip+Vector3(-0.009,0.014,0.019),Vector3(17,12,13),glove,8)
 
 
 func _watch_leg(z: float, part: float) -> void:
@@ -447,12 +450,16 @@ func _watch_leg(z: float, part: float) -> void:
 		Vector4(21,13,59,32),Vector4(19,22,55,31),Vector4(12,29,44,30),
 		Vector4(4,38,34,29),Vector4(0,52,27,26),Vector4(-2,70,27,25),
 		Vector4(-5,96,34,30),Vector4(-5,114,36,33),Vector4(-2,139,33,31),
-		Vector4(1,154,32,31),Vector4(4,165,36,34),Vector4(4,177,37,35),
-		Vector4(1,191,36,35),Vector4(0,218,42,39),Vector4(0,255,47,42),
+		Vector4(1,154,32,31),Vector4(7,165,32,31),Vector4(8,177,33,32),
+		Vector4(4,191,32,31),Vector4(0,218,38,36),Vector4(-3,255,43,40),
 		Vector4(0,285,43,39),Vector4(0,306,0,0)],STRIDE,part)
 	_profile(hip,[Vector4(-4,119,33,32),Vector4(-4,125,39,37),Vector4(-3,136,40,37),
 		Vector4(-2,140,38,36),Vector4(-2,141,31,30)],STRIDE,part)
 
+
+	if part<24.0:
+		_profile(hip,[Vector4(11,144,25,29),Vector4(17,156,32,35),Vector4(18,172,33,36),
+			Vector4(13,185,28,34),Vector4(9,192,24,30)],STRIDE,part,9)
 
 func _watch_head(runner: bool, tag: float) -> void:
 	var iron := tag+2.0
@@ -488,13 +495,13 @@ func _watch_head(runner: bool, tag: float) -> void:
 		_profile(Vector3.ZERO,[Vector4(-78,535,0,0),Vector4(-69,537,64,44),
 			Vector4(-51,548,80,63),Vector4(-26,564,92,75),Vector4(-8,575,98,81),
 			Vector4(-3,585,97,83),Vector4(-3,601,91,81),Vector4(-4,619,82,76),
-			Vector4(-6,635,68,65),Vector4(-8,648,49,48),Vector4(-10,656,27,28),
-			Vector4(-11,659,0,0)],COAT,iron,20)
-		_oval(Vector3(0.041,0.58,0),Vector3(73,9,79),iron,16)
+			Vector4(-6,635,68,65),Vector4(-14,650,47,44),Vector4(-16,661,17,19),
+			Vector4(-16,667,0,0)],COAT,iron,20)
+		_oval(Vector3(0.041,0.58,0),Vector3(72,6,76),iron,16)
 		# Overlapping visor, eye slit and bevor below the brow.
-		_oval(Vector3(0.052,0.561,0),Vector3(52,12,67),dark,12)
-		_profile(Vector3.ZERO,[Vector4(22,491,38,41),Vector4(29,525,62,65),
-			Vector4(32,549,73,68),Vector4(31,553,67,65)],COAT,iron,12)
+		_oval(Vector3(0.052,0.561,0),Vector3(57,15,69),dark,12)
+		_profile(Vector3.ZERO,[Vector4(22,488,40,43),Vector4(29,518,57,60),
+			Vector4(36,545,75,66),Vector4(31,553,67,65)],COAT,iron,12)
 		rod(Vector3(-0.065,0.634,0),Vector3(-0.097,0.684,0),0.015,COAT,tag+3.0)
 		for k in range(3):
 			for i in range(8):
@@ -507,17 +514,31 @@ func _watch_head(runner: bool, tag: float) -> void:
 				face(tips[0],tips[2],tips[3],tips[1],COAT,16.0+(k%2))
 		_oval(Vector3(0.002,0.641,0),Vector3(51,22,6),tag+3.0)
 		for s: float in [-1.0,1.0]:
-			_oval(Vector3(-0.004,0.548,s*0.056),Vector3(46,43,18),iron)
-			_oval(Vector3(0.008,0.558,s*0.074),Vector3(9,9,5),tag+3.0,8)
+			_oval(Vector3(-0.004,0.548,s*0.056),Vector3(38,38,14),iron)
+			_oval(Vector3(0.008,0.558,s*0.074),Vector3(6,6,4),tag+3.0,8)
 			var shoulder := Vector3(0,0.427,s*0.092)
+			for i in range(3):
+				var base := shoulder+Vector3(-0.005*i,-0.012-0.018*i,s*0.009*i)
+				_profile(base,[Vector4(0,0,61-i*4,57-i*4),Vector4(0,5,64-i*4,59-i*4),
+					Vector4(0,22,56-i*4,52-i*4)],COAT,iron,10)
 			_profile(shoulder,[Vector4(0,0,66,68),Vector4(0,17,66,68),Vector4(0,39,58,58),
 				Vector4(0,55,40,41),Vector4(0,62,0,0)],COAT,iron)
 			_profile(shoulder,[Vector4(0,-3,60,60),Vector4(0,0,69,70),
-				Vector4(0,10,69,70),Vector4(0,13,64,65)],COAT,tag+3.0)
+				Vector4(0,3,69,70),Vector4(0,6,64,65)],COAT,tag+3.0)
 
 
 # UV2.y stores a costume piece. The courier occupies the second bank.
 # All parts remain in the existing courtyard surface.
+# Architecture varies tone per face. Costumes use that channel as a rigid part ID.
+func _watch_case(p: Vector3, size: Vector3, part: float) -> void:
+	var x := Vector3.RIGHT*size.x*0.5
+	var y := Vector3.UP*size.y*0.5
+	var z := Vector3.BACK*size.z*0.5
+	for side: float in [-1.0,1.0]:
+		face(p-x-y+z*side,p+x-y+z*side,p+x+y+z*side,p-x+y+z*side,COAT,part)
+		face(p+x*side-y-z,p+x*side-y+z,p+x*side+y+z,p+x*side+y-z,COAT,part)
+		face(p-x+y*side+z,p+x+y*side+z,p+x+y*side-z,p-x+y*side-z,COAT,part)
+
 func _patrol(runner := false) -> void:
 	var tag := 32.0 if runner else 0.0
 	var cloth := tag+1.0
@@ -532,42 +553,52 @@ func _patrol(runner := false) -> void:
 		Vector4(7,410,83,105),Vector4(9,441,89,113),Vector4(0,465,77,106),
 		Vector4(-6,480,60,86)],COAT,iron if not runner else cloth)
 	shaft(Vector3(0,0.335,0),0.082,0.083,0.028,COAT,hide,12)
-	block(Vector3(0.079,0.352,0.023),Vector3(0.016,0.032,0.038),COAT,brass)
-	shaft(Vector3(0,0.465,0),0.117,0.052,0.057,COAT,cloth,10)
+	_watch_case(Vector3(0.079,0.352,0.023),Vector3(0.016,0.032,0.038),brass)
+	# Raised collar meets the jaw even at the top of a stride.
+	_profile(Vector3.ZERO,[Vector4(-8,451,98,123),Vector4(-9,466,93,118),
+		Vector4(-12,480,81,92),Vector4(-9,486,72,81),Vector4(-8,504,65,74),
+		Vector4(-8,522,58,64)],COAT,cloth if runner else iron,14)
+	_profile(Vector3.ZERO,[Vector4(-9,473,89,106),Vector4(-9,477,88,107),
+		Vector4(-9,481,84,99)],COAT,hide if runner else brass)
+	if runner:
+		for j in range(3):
+			var collar := Vector3(-0.011,0.47+0.016*j,0)
+			_profile(collar,[Vector4(0,0,78-j*4,94-j*6),Vector4(0,8,85-j*4,99-j*6),
+				Vector4(0,19,76-j*4,87-j*6)],COAT,cloth,12,Basis(Vector3.BACK,0.12-0.12*j))
 	_watch_head(runner,tag)
 	if runner:
 		# Cross-body strap, tooled dispatch pouch, flap and clasp.
 		rod(Vector3(0.062,0.482,0.076),Vector3(-0.063,0.317,0.102),0.016,COAT,hide)
-		block(Vector3(-0.069,0.308,0.099),Vector3(0.132,0.098,0.055),COAT,hide)
-		block(Vector3(-0.069,0.334,0.134),Vector3(0.132,0.044,0.014),COAT,tag+7.0)
-		block(Vector3(-0.069,0.308,0.146),Vector3(0.023,0.030,0.011),COAT,brass)
+		_watch_case(Vector3(-0.069,0.308,0.099),Vector3(0.132,0.098,0.055),hide)
+		_watch_case(Vector3(-0.069,0.334,0.134),Vector3(0.132,0.044,0.014),tag+7.0)
+		_watch_case(Vector3(-0.069,0.308,0.146),Vector3(0.023,0.030,0.011),brass)
 	else:
 		rod(Vector3(-0.02,0.337,0.096),Vector3(-0.259,0.128,0.098),0.017,COAT,hide)
 		rod(Vector3(-0.237,0.147,0.098),Vector3(-0.259,0.128,0.098),0.018,COAT,brass)
 	# The back arm holds a light. A rigid wrist transform keeps the grip closed.
 	var hand := Vector3(0.197,0.402 if runner else 0.464,-0.058)
 	var elbow := Vector3(0.044,0.353,-0.091)
-	_arm(Vector3(0,0.459,-0.079),elbow,hand,cloth,tag+8.0,tag+9.0)
+	_arm(Vector3(0,0.459,-0.079),elbow,hand,tag+18.0,tag+19.0,tag+9.0)
 	if runner:
 		var lamp := hand-Vector3.UP*0.155
 		rod(hand,lamp,0.009,COAT,tag+9.0)
 		shaft(lamp,0.048,0.048,0.086,TORCH,tag+1.0,6)
 		for h: float in [0.0,0.088]:
-			shaft(lamp+Vector3.UP*h,0.061,0.034,0.024,COAT,tag+9.0,6)
+			_profile(lamp+Vector3.UP*h,[Vector4(0,0,55,55),Vector4(0,22,35,35),Vector4(0,24,0,0)],COAT,tag+9.0,8)
 		for s: float in [-1.0,1.0]:
 			var bar := lamp+Vector3(s*0.045,0,0.022)
 			rod(bar,bar+Vector3.UP*0.09,0.007,COAT,tag+9.0)
 	else:
 		var cup := hand+Vector3(0.038,0.167,0)
 		rod(hand-(cup-hand)*0.64,cup,0.014,COAT,9.0)
-		shaft(cup,0.023,0.049,0.054,COAT,9.0,8)
+		_profile(cup,[Vector4(0,0,23,23),Vector4(0,54,49,49),Vector4(0,55,0,0)],COAT,9.0,8)
 		shaft(cup+Vector3.UP*0.051,0.032,0.048,0.061,TORCH,1.0,7)
 		shaft(cup+Vector3.UP*0.112,0.048,0.001,0.115,TORCH,2.0,7)
 	# Near arm and convex heater shield.
-	var near_arm := tag+10.0
+	var near_arm := tag+20.0
 	var fist := Vector3(0.087,0.392 if runner else 0.365,0.141)
 	var near_elbow := Vector3(-0.041,0.356,0.138 if runner else 0.125)
-	_arm(Vector3(0,0.445,0.103),near_elbow,fist,near_arm,near_arm,near_arm)
+	_arm(Vector3(0,0.445,0.103),near_elbow,fist,near_arm,tag+21.0,tag+22.0)
 	if not runner:
 		# The shield rim must clear the outermost glove even at full swing.
 		# Z is unchanged by the arm and shield animation.
@@ -637,6 +668,7 @@ varying vec3 p;
 varying vec3 n;
 varying float visible_part;
 varying vec3 costume;
+varying vec3 weave_pos;
 varying vec3 carried;
 varying float rest_y;
 float route(float seconds,bool courier){
@@ -651,7 +683,7 @@ vec2 wrist_delta(float cycles,bool courier){
 }
 float body_rise(float cycles,bool courier){
 	float step_wave=sin(cycles*6.2831853);
-	return step_wave*step_wave*(courier?0.037:0.021);
+	return step_wave*step_wave*(courier?0.022:0.012);
 }
 float lamp_offset(float travel,bool courier){
 	float stride_time=beat_at(travel,courier);
@@ -679,6 +711,16 @@ float passer(float x,float y,float beat){
 	float arm=length(vec2(x-0.214-0.062*cos(beat),y-0.662+0.087*sin(beat)))-0.095;
 	return 1.0-smoothstep(-0.013,0.023,min(head,min(torso,arm)));
 }
+mat2 watch_turn(float a){
+	return mat2(vec2(cos(a),sin(a)),vec2(-sin(a),cos(a)));
+}
+// Transform a rest segment onto the articulated centreline without scaling its radius.
+vec2 watch_link(vec2 point_in,vec2 root,vec2 tip,vec2 a,vec2 b){
+	vec2 d=normalize(tip-root);
+	vec2 e=normalize(b-a);
+	vec2 rel=point_in-root;
+	return a+e*dot(rel,d)*(length(b-a)/length(tip-root))+vec2(-e.y,e.x)*dot(rel,vec2(-d.y,d.x));
+}
 void vertex(){
 	float mat=mod(floor(UV2.x+0.5),32.0);
 	float seed=UV2.y;
@@ -697,6 +739,7 @@ void vertex(){
 	}
 	visible_part=1.0;
 	rest_y=VERTEX.y;
+	weave_pos=VERTEX;
 	costume=vec3(0.0);
 	carried=vec3(0.0);
 	if(mat>4.5&&mat<7.5){
@@ -713,10 +756,10 @@ void vertex(){
 		// Longer stride silhouette, smaller cranium and independent neck pitch.
 		float crown=smoothstep(0.49,0.56,VERTEX.y);
 		if(mat<5.5&&piece<8.0 || abs(piece-16.0)<0.1 || abs(piece-17.0)<0.1){
-			VERTEX.xz*=1.0-0.17*crown;
-			VERTEX.y-=0.14*crown*(VERTEX.y-0.51);
-			VERTEX.x+=crown*(0.009*sin(pace+0.44)+0.011*cos(t*1.9));
-			VERTEX.y+=crown*0.007*cos(2.0*pace+0.52);
+			VERTEX.xz*=1.0-0.26*crown;
+			VERTEX.y-=0.19*crown*(VERTEX.y-0.51);
+			VERTEX.x+=crown*(0.005*sin(pace+0.44)+0.011*cos(t*1.9));
+			VERTEX.y+=crown*0.004*cos(2.0*pace+0.52);
 		}
 		if(mat>5.5&&mat<6.5){
 			// During stance the boot moves backwards by exactly the distance
@@ -728,29 +771,50 @@ void vertex(){
 			float stride=reach*(0.5*duty-phase+smoothstep(0.0,1.0,swing));
 			float lift=sin(3.14159265*swing);
 			float toe=lift*lift*(runner?0.098:0.063);
-			// A rigid sole follows the incline. Blend the shin into the
-			// thigh about a rounded knee, flexing more as the foot lifts.
-			float ankle_weight=1.0-smoothstep(0.052,0.286,VERTEX.y);
-			float flex=4.0*ankle_weight*(1.0-ankle_weight);
-			float bend=0.014+toe*0.84+0.009*cos(pace*2.0);
-			float roll=-0.29*sin(6.2831853*swing)*lift*lift*(runner?1.0:0.62);
-			float angle=roll*(1.0-smoothstep(0.034,0.088,VERTEX.y));
-			vec2 foot=VERTEX.xy-vec2(0.0,0.042);
-			VERTEX.xy=mat2(vec2(cos(angle),sin(angle)),vec2(-sin(angle),cos(angle)))*foot+vec2(0.0,0.042);
-			VERTEX.x+=stride*ankle_weight+flex*bend;
-			VERTEX.y+=mix(bounce,toe,ankle_weight)+0.16*dir*VERTEX.x*ankle_weight;
+			// Solve the knee from the hip and ankle. Flat stance follows the bridge.
+			vec2 hip=vec2(0.0,0.327+bounce);
+			vec2 ankle=vec2(stride,0.041+toe+0.16*dir*stride);
+			vec2 leg=ankle-hip;
+			float span=length(leg);
+			float bone=runner?0.154:0.151;
+			float arc=sqrt(max(0.00012,bone*bone-0.25*span*span));
+			vec2 knee=hip+leg*0.5+vec2(-leg.y,leg.x)*(arc/span);
+			vec2 boot=VERTEX.xy-vec2(0.0,0.041);
+			float roll=-0.46*sin(6.2831853*swing)*lift*lift*(runner?1.0:0.56);
+			boot=watch_turn(roll)*boot;
+			boot.y+=0.16*dir*boot.x;
+			vec2 shin=watch_link(VERTEX.xy,vec2(0.0,0.041),vec2(0.0,0.166),ankle,knee);
+			vec2 thigh=watch_link(VERTEX.xy,vec2(0.0,0.166),vec2(0.0,0.282),knee,hip);
+			VERTEX.xy=mix(ankle+boot,mix(shin,thigh,smoothstep(0.141,0.191,rest_y)),smoothstep(0.033,0.071,rest_y));
 		}else{
 			// Keep the lantern vertical below the courier's fist.
 			bool held=mat>6.5||abs(piece-9.0)<0.1;
-			if(runner) VERTEX.x+=0.21*max(0.0,(held?0.402:VERTEX.y)-0.22);
+			float lean=runner?0.21:0.0;
 			if(held){
-				VERTEX.xy+=wrist;
-			}else if(abs(piece-8.0)<0.1){
-				VERTEX.xy+=wrist*smoothstep(0.055,0.181,VERTEX.x);
-			}else if(piece>=10.0&&piece<13.5){
-				float follow=piece>10.5?1.0:1.0-smoothstep(0.368,0.456,VERTEX.y);
-				VERTEX.x-=follow*(runner?0.095:0.033)*cos(pace-0.23);
-				VERTEX.y+=follow*0.016*sin(pace-0.45);
+				VERTEX.xy+=wrist+vec2(lean*0.182,0.0);
+			}else if(piece>=17.5&&piece<19.5){
+				vec2 shoulder=vec2(0.0,0.459);
+				vec2 joint=vec2(0.044,0.353);
+				vec2 grip=vec2(0.197,runner?0.402:0.464);
+				vec2 a=shoulder+vec2(lean*0.239,0.0);
+				vec2 c=grip+wrist+vec2(lean*0.182,0.0);
+				vec2 axis=c-a;
+				float along=0.5+(dot(joint-shoulder,joint-shoulder)-dot(grip-joint,grip-joint))/(2.0*dot(axis,axis));
+				float depth=sqrt(max(0.0002,dot(joint-shoulder,joint-shoulder)-along*along*dot(axis,axis)));
+				vec2 b=a+axis*along+normalize(vec2(axis.y,-axis.x))*depth;
+				VERTEX.xy=piece<18.5?watch_link(VERTEX.xy,shoulder,joint,a,b):watch_link(VERTEX.xy,joint,grip,b,c);
+			}else if(piece>=19.5||(piece>=10.5&&piece<13.5)){
+				vec2 root=vec2(0.0,0.445);
+				vec2 elbow=vec2(-0.041,0.356);
+				vec2 palm=vec2(0.087,runner?0.392:0.365);
+				float drive=cos(pace-0.18);
+				mat2 upper=watch_turn((runner?0.91:0.24)*drive-(runner?0.27:0.0));
+				mat2 lower=watch_turn((runner?0.68:0.12)*cos(pace-0.48));
+				vec2 joint=root+vec2(lean*0.225,0.0)+upper*(elbow-root);
+				vec2 fist=joint+lower*(palm-elbow);
+				if(abs(piece-20.0)<0.1) VERTEX.xy=joint+upper*(VERTEX.xy-elbow);
+				else if(piece>20.5) VERTEX.xy=fist+lower*(VERTEX.xy-palm);
+				else VERTEX.xy=fist+watch_turn(0.083*drive)*(VERTEX.xy-palm);
 			}else if(piece>15.5){
 				float trail=smoothstep(0.08,0.38,-VERTEX.x);
 				VERTEX.y+=trail*(0.029*sin(t*7.3+VERTEX.x*15.0+piece)+0.011*cos(pace));
@@ -762,6 +826,7 @@ void vertex(){
 				VERTEX.z+=free_hem*0.034*sin(pace-8.0*VERTEX.y);
 				VERTEX.y+=free_hem*(0.014*gust+0.013*cos(2.0*pace));
 			}
+			if(runner&&!held&&piece<17.5) VERTEX.x+=lean*max(0.0,VERTEX.y-0.22);
 			if(mat>6.5&&!runner){
 				float height_factor=smoothstep(0.681,0.858,VERTEX.y-wrist.y);
 				VERTEX.x+=height_factor*(0.043*sin(t*11.8)+0.022*sin(t*17.7)-0.056-0.04*overcast);
@@ -771,7 +836,7 @@ void vertex(){
 		}
 		costume=VERTEX;
 		carried=vec3(lamp_offset(walk,runner)/body_scale,(runner?0.293:0.73)+bounce+wrist.y,-0.058);
-		VERTEX.y+=0.045*smoothstep(0.04,0.29,rest_y);
+		if(mat<5.5||mat>6.5) VERTEX.y+=0.045;
 		VERTEX*=body_scale;
 		VERTEX.x=x+dir*VERTEX.x;
 		VERTEX.y+=-0.615+0.16*(x-9.0);
@@ -1083,21 +1148,21 @@ void fragment(){
 		vec3 toward=carried-costume;
 		float fire=glow*max(0.0,dot(normal,normalize(toward)))/(1.0+6.8*dot(toward,toward));
 		float skyward=max(0.0,dot(normal,vec3(-0.47,0.84,0.27)));
-		vec3 dye=messenger?vec3(0.086,0.214,0.207):vec3(0.37,0.037,0.052);
+		vec3 dye=messenger?vec3(0.049,0.136,0.128):vec3(0.21,0.032,0.044);
 		float steel=0.0;
 		if(mat>5.5){
 			dye=vec3(0.071,0.044,0.046)*mix(0.72,1.64,step(1.5,item));
 			if(rest_y>0.12&&rest_y<0.141) dye=vec3(0.29,0.149,0.063);
-			if(!messenger&&rest_y>0.054&&rest_y<0.119){
-				dye=vec3(0.105,0.155,0.211);
+			if(!messenger&&((rest_y>0.054&&rest_y<0.119)||(rest_y>0.146&&rest_y<0.19))){
+				dye=vec3(0.072,0.083,0.093);
 				steel=0.57;
 			}
 			if(rest_y<0.011) dye*=0.47;
 		}else if(abs(item-2.0)<0.1||abs(item-8.0)<0.1){
-			dye=messenger?vec3(0.24,0.107,0.048):vec3(0.188,0.265,0.382);
+			dye=messenger?vec3(0.24,0.107,0.048):vec3(0.106,0.134,0.15);
 			steel=messenger?0.0:1.0;
 		}else if(abs(item-3.0)<0.1||abs(item-13.0)<0.1){
-			dye=vec3(0.62,0.351,0.095);
+			dye=vec3(0.405,0.225,0.087);
 			steel=0.73;
 		}else if(abs(item-5.0)<0.1){
 			dye=vec3(0.69,0.325,0.156);
@@ -1106,9 +1171,16 @@ void fragment(){
 		}else if(abs(item-7.0)<0.1){
 			dye=vec3(0.48,0.198,0.069);
 		}else if(abs(item-11.0)<0.1){
-			dye=vec3(0.56,0.061,0.044);
+			dye=vec3(0.275,0.046,0.028);
 		}else if(abs(item-12.0)<0.1){
 			dye=vec3(0.21,0.018,0.042);
+		}else if(item>17.5){
+			bool vambrace=abs(item-19.0)<0.1||abs(item-21.0)<0.1;
+			if(vambrace){
+				dye=messenger?vec3(0.106,0.048,0.024):vec3(0.112,0.129,0.147);
+				steel=messenger?0.0:0.82;
+			}
+			if(item>21.5) dye=vec3(0.078,0.04,0.022);
 		}else if(item>15.5){
 			dye=(messenger?vec3(0.91,0.22,0.029):vec3(0.61,0.029,0.044))*mix(0.52,1.0,step(16.5,item));
 		}else if(item>13.5){
@@ -1116,13 +1188,19 @@ void fragment(){
 		}else if(item>3.5){
 			dye=vec3(0.139,0.068,0.034);
 		}
-		col=dye*(0.56+0.34*abs(normal.z)+0.25*skyward);
-		col+=mix(vec3(0.083,0.145,0.244),vec3(0.297,0.079,0.023),red)*skyward*(0.45+steel);
-		col+=vec3(0.78,0.351,0.086)*fire*(0.39+0.61*steel);
-		// A narrow moon reflection describes the curvature of the sallet.
+		// Broad worn facets and narrow broken highlights, locked to rest coordinates.
+		vec2 cut=weave_pos.xy+weave_pos.z*vec2(0.67,-0.45);
+		float wear=noise_at(cut*vec2(47.0,85.0));
+		float fabric_fold=sin(weave_pos.y*96.0+weave_pos.x*21.0+2.2*sin(cut.x*35.0));
+		float occlusion=1.0-0.43*exp(-abs(rest_y-0.481)*57.0)-0.25*exp(-abs(rest_y-0.337)*71.0);
+		float cloth=1.0-steel;
+		dye*=occlusion*(0.81+0.31*wear+cloth*0.13*fabric_fold);
+		col=dye*(0.47+0.26*abs(normal.z)+0.48*skyward);
+		col+=mix(vec3(0.041,0.069,0.102),vec3(0.121,0.044,0.024),red)*skyward*(0.37+steel);
+		col+=vec3(0.65,0.278,0.089)*fire*(0.28+0.51*steel);
 		float sheen=max(0.0,dot(normal,normalize(vec3(-0.42,0.61,0.69))));
-		col+=steel*vec3(0.37,0.48,0.62)*pow(sheen,18.0);
-		col+=vec3(0.041,0.054,0.075)*mist;
+		col+=steel*vec3(0.38,0.41,0.43)*pow(sheen,27.0)*(0.33+wear);
+		col+=vec3(0.029,0.035,0.049)*mist;
 	}else if(mat<7.5){
 		float flame_line=costume.y-carried.y;
 		float core=1.0-smoothstep(0.007,0.115,flame_line);
