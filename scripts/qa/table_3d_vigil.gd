@@ -44,6 +44,10 @@ func _town() -> void:
 					shaft(a-Vector3.UP*0.233,0.041,0.049,0.111,16,float(i),6)
 					shaft(a-Vector3.UP*0.249,0.046,0.055,0.023,BRIDGE,1.16,6)
 	elif district=="B":
+		for p: Vector3 in [Vector3(-9.30,0.31,-14.64),Vector3(-11.47,0.57,-15.12),Vector3(10.01,0.42,-17.33),Vector3(12.47,0.86,-17.29)]:
+			var w := Vector3.RIGHT*0.51
+			var h := Vector3.UP*2.58
+			face(p-w-0.31*h,p+w-0.31*h,p+w+h,p-w+h,BLAZE,11.0)
 		# Twin needle chapels and their outlying pinnacles.
 		for side: float in [-1,1]:
 			for k in range(4):
@@ -65,9 +69,9 @@ func _town() -> void:
 				shaft(p+Vector3.UP*2.4*r,r,0.001,0.92*r,17,float(i),5)
 		# Hooded pilgrims in single file with irregular gaps, below the rose.
 		for i in range(5):
-			var mid := Vector3(0,0,-16.45)
-			var w := Vector3.RIGHT*0.34
-			face(mid-w,mid+w,mid+w+Vector3.UP*1.10,mid-w+Vector3.UP*1.10,18,float(i))
+			var mid := Vector3(0,0,-16.45-0.08*(i%2))
+			var w := Vector3.RIGHT*(0.58+0.08*sin(i*3.9))
+			face(mid-w,mid+w,mid+w+Vector3.UP*(1.01+0.146*cos(i*4.6)),mid-w+Vector3.UP*(1.01+0.146*cos(i*4.6)),18,float(i))
 
 func build() -> void:
 	name = "CastleWatch"
@@ -528,13 +532,21 @@ func _birds() -> void:
 		face(Vector3(-0.201,0.029,0),Vector3(-0.016,0.026,0),Vector3(-0.018,-0.026,0),Vector3(-0.177,-0.044,0),CROW,id)
 		face(Vector3(0.057,0.05,0),Vector3(0.151,0.015,0),Vector3(0.071,-0.004,0),Vector3(0.057,0.05,0),CROW,id)
 		for s: float in [-1,1]:
-			var wrist := Vector3(s*0.168,0.142,0.016)
-			var heel := Vector3(s*0.16,0.022,0.016)
-			face(Vector3(-0.065,0.018,0),wrist,heel,Vector3(0.061,-0.025,0),CROW,id)
-			for j in 5:
-				var tip := Vector3(s*(0.365+0.036*sin(0.89*j)),0.152-0.034*j,0.01)
-				face(heel.lerp(wrist,1.0-0.2*j),tip,tip-Vector3(s*0.026,0.019,0),
-					heel.lerp(wrist,0.8-0.2*j),CROW,id)
+			var wrist := Vector3(s*0.174,0.112,-0.048)
+			var heel := Vector3(s*0.156,0.008,0.071)
+			var elbow := Vector3(s*0.098,0.053,0.018)
+			face(Vector3(s*0.011,0.025,-0.03),elbow,heel,Vector3(s*0.014,-0.032,0.056),CROW,id)
+			face(elbow,wrist,heel,heel,CROW,id)
+			# A solid hand wing breaks into primaries only near its tip.
+			var finger := Vector3(s*0.29,0.11,-0.065)
+			var trailing := Vector3(s*0.268,0.026,0.064)
+			face(wrist,finger,trailing,heel,CROW,id)
+			for j in 6:
+				var f := j/6.0
+				var reach := 0.373+0.032*sin(0.98*j)-0.008*j
+				var tip := Vector3(s*reach,0.122-0.017*j,-0.048+0.025*j)
+				face(finger.lerp(trailing,f),tip,tip-Vector3(s*0.027,0.013,-0.005),
+					finger.lerp(trailing,f+0.167),CROW,id)
 
 
 const NIGHT_SHADER := """
@@ -592,6 +604,7 @@ void vertex(){
 		VERTEX.x+=x;
 		VERTEX.y+=-0.56+0.16*(x-9.0)+0.075*sin(2.6*t+seed*3.2);
 	}else if(mat>16.5){
+		VERTEX.x+=0.069*sin(VERTEX.y*6.4+seed);
 		VERTEX.y+=0.27*cos(t*1.29+seed*5.13);
 		VERTEX.x+=0.11*sin(t*0.81+seed*4.3);
 	}else if(mat>15.5){
@@ -667,7 +680,7 @@ void vertex(){
 		VERTEX.z-=runner?16.65:16.90;
 		if(district_id>1.5||walk>1.0||(runner?night<2.5:night>3.5)) visible_part=0.0;
 	}else if(mat>7.5&&mat<8.5){
-		float age=mod(t-1.53,31.0)-seed*0.39;
+		float age=mod(t-1.53,31.0)-seed*0.67;
 		float stroke=age*(10.7+0.64*seed)+seed*1.77;
 		float coast=smoothstep(0.39,0.91,cos(2.9*age+seed));
 		// The wrist leads the feather tips through the downstroke.
@@ -680,7 +693,8 @@ void vertex(){
 		VERTEX.z+=0.081*feather*(1.0-coast)*cos(flap);
 		VERTEX.x*=1.0-0.23*wing*wing*lift-0.13*feather*(1.0-coast)*max(0.0,cos(flap));
 		VERTEX.z+=0.11*lift*cos(stroke)*(1.0-coast);
-		VERTEX+=vec3(-13.51+age*1.65,3.23-0.23*seed+0.18*sin(age*1.93+seed),-15.40+seed*0.44);
+		VERTEX*=0.78+0.072*cos(seed*3.7);
+		VERTEX+=vec3(-13.51+age*1.65,3.21-0.21*seed+0.18*sin(age*1.93+seed),-15.40+seed*0.44);
 		if(age<0.0||age>4.5) visible_part=0.0;
 	}else if(mat>9.5&&mat<11.5){
 		bool ash=mat<10.5;
@@ -726,20 +740,22 @@ void fragment(){
 	if(mat>17.5){
 		// Tapered ragged shroud, shaded hood and a light behind its opening.
 		vec2 q=vec2(UV.x-0.5,UV.y);
-		float wake=sin(t*3.6+seed*1.7-q.y*9.0);
-		q.x-=q.y*q.y*(0.20+0.079*wake);
-		float h=length(vec2(q.x*1.19,(q.y-0.18)*1.96));
-		float robe=abs(q.x)-0.098-0.125*q.y-0.045*sin(q.y*9.0);
-		float tatters=0.83+0.064*sin(41.0*q.x+2.8*t)+0.038*wake;
-		if((h>0.165&&(robe>0.0||q.y<0.23))||q.y>tatters) discard;
-		float hem=smoothstep(0.42,0.93,q.y);
-		float seam=exp(-abs(robe+0.012)*67.0);
-		float silk=0.45+0.38*sin(48.0*q.x+q.y*8.0+wake);
-		col=vec3(0.027,0.092,0.176)+vec3(0.057,0.44,0.41)*(silk*0.54+hem+seam);
-		if(h<0.166){
-			col=vec3(0.011,0.023,0.061)+vec3(0.12,0.85,0.67)*smoothstep(0.093,0.173,h);
-			col+=vec3(0.56,0.87,0.83)*exp(-90.0*length(vec2(abs(q.x+0.024)-0.028,q.y-0.171)));
-		}
+		float wake=sin(t*2.6+seed*1.7-q.y*7.0);
+		q.x-=q.y*q.y*(0.19+0.061*wake);
+		float side=q.x+0.058*(1.0-q.y);
+		float hood_width=0.017+0.094*smoothstep(0.025,0.189,q.y);
+		float shroud=0.075+0.116*smoothstep(0.197,0.303,q.y)-0.041*smoothstep(0.32,0.46,q.y)+0.082*smoothstep(0.44,0.91,q.y);
+		float edge=abs(side)-mix(hood_width,shroud,smoothstep(0.181,0.221,q.y));
+		float tatters=0.91+0.028*sin(63.0*q.x+2.1*t)+0.034*wake-0.13*abs(side);
+		if(edge>0.0||q.y>tatters||q.y<0.028) discard;
+		float fold=0.5+0.5*cos(side*65.0+1.1*wake+q.y*3.5);
+		float hem=smoothstep(0.63,0.92,q.y);
+		float trim=exp(-abs(edge+0.009)*89.0);
+		float mantle=exp(-abs(q.y-0.372+0.25*abs(side))*82.0);
+		col=vec3(0.025,0.062,0.116)+vec3(0.14,0.59,0.54)*(fold*0.32+hem*0.47+trim*0.61+0.51*mantle);
+		float recess=length(vec2((side+0.039)*1.14,(q.y-0.165)*0.84));
+		if(recess<0.060) col=vec3(0.018,0.016,0.043);
+		col+=vec3(0.95,0.82,0.34)*exp(-119.0*length(vec2(side+0.019,q.y-0.303)));
 	}else if(mat>16.5){
 		col=vec3(0.029,0.052,0.094)+vec3(0.19,0.74,0.68)*max(0.0,-n.y)*glow;
 	}else if(mat>15.5){
@@ -989,16 +1005,26 @@ void fragment(){
 	}else if(mat<9.5){
 		if(night<1.5 || (night<2.5 && abs(seed-1.0)>0.1 && abs(seed-3.0)>0.1)) discard;
 		float altitude=1.0-UV.y*1.42;
+		if(seed>10.0) altitude=1.0-UV.y*1.31;
 		float h=altitude/(0.365+0.19*(night-2.0));
 		float dist=abs((UV.x-0.5)*2.0+0.145*sin(7.1*h-t*2.64+seed));
 		float smoke=cloud(vec2(p.x*4.91,h*3.2-1.07*t));
 		float soft=cloud(vec2(p.x*2.51,h*1.84-0.53*t));
 		float flame=smoke*0.84+soft*0.39-0.99*max(0.0,h)-0.73*dist;
+		if(seed>10.0){
+			flame+=0.158+0.092*sin(18.0*p.x+4.37*t+soft*6.0)-0.25*dist;
+			if(altitude< -0.24+0.18*dist+0.08*soft) discard;
+		}
 		if(dist>0.94||flame<0.104) discard;
 		vec3 smoke_light=mix(vec3(0.19,0.166,0.196),vec3(0.55,0.146,0.057),cinder);
 		col=mix(smoke_light,vec3(0.981,0.251,0.039),smoothstep(0.09,0.45,flame));
 		col+=vec3(0.15,0.55,0.17)*smoothstep(0.41,0.80,flame);
 		col=mix(smoke_light*0.71,col,smoothstep(-0.176,0.055,altitude));
+		if(seed>10.0){
+			col=mix(vec3(0.144,0.063,0.102),vec3(1.0,0.23,0.032),smoothstep(0.12,0.49,flame));
+			col+=vec3(0.1,0.56,0.22)*smoothstep(0.39,0.72,flame);
+			col*=smoothstep(-0.26,0.025,altitude)*0.85+0.15;
+		}
 	}else if(mat<11.5){
 		if(mat>10.5){
 			float beam=1.0-smoothstep(0.18,0.73,abs(abs(p.x)-4.58-p.y*0.49));
