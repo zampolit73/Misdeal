@@ -1,3 +1,5 @@
+**Город за окнами · CITYARC24 · 24 декабря 2026.** Original procedural Act I skyline, geometry, movement and lighting from the [approved study](https://github.com/zampolit73/Misdeal/commit/882498e1a7392af0bd8018c15ccdd1ba71c2ef97) in scripts/qa/table_3d_vigil.gd. Existing banner and stonework, no external inputs or new imports.
+
 **Раздача карт · CARDBC24 · 24 декабря 2026.** Original motion curves and parchment deformation in scripts/table/fate_table_3d.gd and scripts/table/fate_table_paper.gd. Preserves the existing art and rig. No new assets, imports or dependencies. [Comparison](https://github.com/zampolit73/Misdeal/actions/runs/51583252455).
 
 **Хранитель печати · KEEPER56 · 24 декабря 2026.** Project-original shader, fibre geometry and bend forces in scripts/qa/dealer_body.gd and scripts/qa/dealer_drape.gd, using existing character maps and rig. No new imports, dependencies or third-party material. [Paired study](https://github.com/zampolit73/Misdeal/actions/runs/51574066675).

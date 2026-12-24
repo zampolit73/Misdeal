@@ -219,6 +219,19 @@ func _update_castle() -> void:
 	hall.light(night_clock,phase,hover,found,preview_phase>=0)
 	hall.finish.set_shader_parameter("overcast",transit)
 	watch.finish.set_shader_parameter("overcast",transit)
+	# Restore directly from the existing run. Only a fresh journey receipt
+	# triggers the mist, never opening the reader or loading a checkpoint.
+	var resolved := 0 if menu_view else RunState.cards_resolved
+	var district: float
+	if preview_phase >= 0:
+		district = float(Vigil.district_for(phase*3,phase==4))
+	else:
+		var returning := false
+		if resolved in [4,9]:
+			var receipt := get_node_or_null("../FateSpreadButton/JourneyThread")
+			returning = receipt != null and receipt.returning and receipt.count==resolved
+		district = watch.city_at(resolved,not menu_view and RunState.is_boss_due(),night_clock,returning)
+	watch.finish.set_shader_parameter("district_id",district)
 	watch.advance(night_clock,phase,RunState.has_castle_fact(RunState.CASTLE_FACT_MARCH),
 		RunState.has_castle_fact(RunState.CASTLE_FACT_SILENCED))
 	if _hide_material != null:

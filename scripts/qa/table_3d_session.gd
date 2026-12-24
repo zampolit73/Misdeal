@@ -152,6 +152,23 @@ func _study_castle(stage: Node, preview := false) -> void:
 	stage._update_castle()
 	print("LIVE_GLASS_PASS 0 12 24, flues=12")
 	var thresholds := [0,0,0,1,1,1,2,2,2,3,3,3,4]
+	var districts := [0,0,0,0,1,1,1,1,1,2,2,2,2]
+	var probe := STAGE.Vigil.new()
+	for total: int in range(13):
+		if probe.city_at(total,total==12,0.0,false)!=float(districts[total]):
+			probe.free()
+			_fail("city restore %d"%total)
+			return
+		if total in [4,9]:
+			var start := float(districts[total]-1)
+			for sample: int in range(3):
+				var value := probe.city_at(total,false,sample*1.2,sample<2)
+				if not is_equal_approx(value,start+0.5*sample):
+					probe.free()
+					_fail("city transition %d"%total)
+					return
+	probe.free()
+	print("LIVE_DISTRICTS_PASS I-XIII and both returns")
 	for resolved: int in range(13):
 		if STAGE.Vigil.phase_for(resolved,resolved==12) != thresholds[resolved]:
 			_fail("castle thresholds")
@@ -226,7 +243,7 @@ func _watch_details(stage: Node) -> void:
 	for take: int in range(3):
 		var offset := Vector2(-400,140) if take==2 else Vector2(390,116)
 		lens.set_frustum(104.0*pixel,offset*pixel,cam.near,cam.far)
-		stage.preview_phase = 4 if take==1 else 0
+		stage.preview_phase = 2 if take==1 else 0
 		for tick: int in range(24):
 			stage.night_clock = float([2.45,8.78,0.34][take])+tick/12.0
 			stage._update_castle()

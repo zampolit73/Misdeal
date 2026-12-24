@@ -1335,7 +1335,7 @@
       "stream": "table",
       "role": "technical-artist",
       "goal": "Смена вида города A–B–C в I акте при возврате после IV и IX карт, восстановление по прогрессу.",
-      "next": "Проверить переходы в qa/city-arc-24",
+      "next": "Проверить F5, кампанию, GUT, переходы и окна на интегрированной ревизии. Парные дубли https://github.com/zampolit73/Misdeal/actions/runs/51594922978",
       "priority": 1,
       "needs": [],
       "gates": [
