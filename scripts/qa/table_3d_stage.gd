@@ -232,6 +232,7 @@ func _update_castle() -> void:
 			returning = receipt != null and receipt.returning and receipt.count==resolved
 		district = watch.city_at(resolved,not menu_view and RunState.is_boss_due(),night_clock,returning)
 	watch.finish.set_shader_parameter("district_id",district)
+	hall.finish.set_shader_parameter("city_light",district)
 	watch.advance(night_clock,phase,RunState.has_castle_fact(RunState.CASTLE_FACT_MARCH),
 		RunState.has_castle_fact(RunState.CASTLE_FACT_SILENCED))
 	if _hide_material != null:

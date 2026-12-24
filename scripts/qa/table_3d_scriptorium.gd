@@ -386,6 +386,47 @@ func _arch(x: float,z: float,h: float,w: float,rise: float,r: float,kind: int) -
 	for side: float in [-1,1]:
 		face(jewel-Vector3.UP*r*0.36,jewel+Vector3.RIGHT*side*r*0.133,jewel+Vector3.UP*r*0.265,jewel+Vector3.BACK*r*0.115,kind,1.55+side*0.36)
 
+# Dog-tooth carving follows the flat band of the outer archivolt.
+# Its four cut leaves share a recessed centre and catch light independently.
+func _arch_flowers(x: float, edge: float) -> void:
+	for j in range(8):
+		var t := (j+0.5)/8.0
+		var centre := _curve(x,3.55,edge*1.161,0.981,t,REAR+0.172)
+		var tangent := Vector3(-2.322*edge*t,0.981*(1.32-0.64*t),0)
+		var across := Vector3(tangent.y,-tangent.x,0).normalized()*edge*0.061
+		var along := tangent*0.052
+		var depth := 0.048+0.009*sin(x+3.41*j+edge)
+		var rim := [along,across,-along,-across]
+		var bud := centre+Vector3.BACK*depth*0.68
+		for k in range(4):
+			var direction: Vector3 = rim[k]
+			var flank: Vector3 = rim[(k+1)%4]
+			var root := centre+direction*0.91+Vector3.BACK*0.004
+			var ridge := centre+direction*0.53+Vector3.BACK*depth
+			for signum: float in [-1,1]:
+				var notch := centre+direction*0.38+flank*signum*0.47+Vector3.BACK*0.009
+				face(root,ridge,notch,notch,CARVED,1.36+0.29*signum)
+				face(notch,ridge,bud,bud,CARVED,0.76+0.21*signum)
+
+# Splayed courses continue behind the existing round shafts. All new
+# stone stays outside the clear opening, even at the narrow spring line.
+func _bay_return(x: float, edge: float) -> void:
+	var foot := Vector3(x+edge*1.012,1.212,REAR-0.147)
+	var back := Vector3(edge*0.164,0,-0.485)
+	for i in range(7):
+		var a := foot+Vector3.UP*(i*0.325)
+		var b := a+Vector3.UP*0.325
+		var inset := Vector3.RIGHT*edge*(0.027+0.008*sin(i*3.7+x))
+		var low := a+Vector3.UP*0.017
+		var high := b-Vector3.UP*0.019
+		face(a+inset,a+back+inset,low+back,low,CARVED,0.54)
+		face(low,low+back,high+back,high,CARVED,0.96+0.13*sin(x+2.1*i))
+		face(high,high+back,b+back+inset,b+inset,CARVED,1.54)
+	for level: float in [1.63,2.29,2.97]:
+		var ring := Vector3(x+edge*1.027,level,REAR-0.126)
+		shaft(ring+Vector3.UP*0.042,0.107,0.118,0.019,CARVED,1.56,12)
+		shaft(ring+Vector3.UP*0.061,0.118,0.098,0.028,CARVED,0.83,12)
+
 func _bay(s: float) -> void:
 	var x := BAY*s
 	for side: float in [-1,1]:
@@ -396,6 +437,8 @@ func _bay(s: float) -> void:
 	# A second ring recessed into the reveal, tying the view to the wall thickness.
 	_arch(x,REAR-0.155,3.49,0.962,0.738,0.217,CARVED)
 	for edge: float in [-1,1]:
+		_arch_flowers(x,edge)
+		_bay_return(x,edge)
 		_column(x+edge*1.027,REAR-0.126,3.49,0.097)
 	_cusps(Vector3(x,3.421,REAR-0.13))
 	# Five open quatrefoils cut through the parapet.
@@ -679,6 +722,7 @@ uniform vec2 east_lamp;
 uniform vec3 west_wick;
 uniform float hours;
 uniform float night;
+uniform float city_light;
 uniform float wind_force;
 uniform float overcast;
 uniform vec3 hovered;
@@ -1181,6 +1225,32 @@ void fragment(){
 				float spill=pool(vec3((abs(along)-1.17)*3.6,(p.y-2.58)*0.91,depth_in*1.7));
 				stone_color+=mix(vec3(0.028,0.061,0.109),vec3(0.161,0.034,0.012),mineral)*spill*(0.51+restored);
 			}
+		}
+		// Restrict the city bounce to stone within the two window surrounds.
+		// Coordinates are local to the original room, before the wall batter.
+		if(!floor_tile && bay_edge<1.68 && p.y>1.05 && p.y<5.09 && p.z< -5.37){
+			float dusk_city=clamp(1.0-city_light,0.0,1.0);
+			float cold_city=clamp(city_light-1.0,0.0,1.0);
+			float burning=1.0-dusk_city-cold_city;
+			vec3 outside=dusk_city*vec3(0.51,0.294,0.15)+burning*vec3(0.79,0.163,0.044)*flicker+cold_city*vec3(0.085,0.47,0.56);
+			float hood=smoothstep(3.35,3.92,p.y);
+			float edge_mask=smoothstep(0.71,0.94,bay_edge)*(1.0-smoothstep(1.16,1.61,bay_edge));
+			float upper_mask=hood*(1.0-smoothstep(4.55,5.06,p.y));
+			float sill_mask=1.0-smoothstep(0.022,0.163,abs(p.y-1.18));
+			float surround=max(max(edge_mask,upper_mask),sill_mask)*(1.0-smoothstep(-5.77,-5.37,p.z));
+			vec3 from_bay=normalize(vec3(-side*bay*0.92,2.91-p.y,-0.62));
+			float grazing=min(1.0,abs(dot(normal,from_bay)));
+			float sunken=smoothstep(-6.42,-5.78,p.z);
+			float worn=smoothstep(0.24,0.76,chip*0.60+mineral*0.40);
+			float undercut=1.0-smoothstep(0.32,0.91,value);
+			float recess_contact=0.28*undercut+0.18*(1.0-sunken)+0.19*pow(1.0-grazing,3.0);
+			float chisel=smoothstep(0.90,1.47,value)*(0.42+0.58*worn);
+			float abrasion=smoothstep(0.54,0.81,chip+0.15*fine)*chisel;
+			stone_color+=vec3(0.118,0.097,0.071)*surround*abrasion*(0.36+0.64*grazing);
+			float glint=0.88+0.12*cos(t*1.36+3.09*p.y+side);
+			float reflected=(0.108+0.32*grazing+0.24*chisel)*(1.0-0.36*overcast)*glint;
+			stone_color*=1.0-surround*recess_contact;
+			stone_color+=surround*(outside*reflected+vec3(0.11,0.096,0.077)*chisel)*(0.46+0.54*sunken)*(1.0-0.77*undercut);
 		}
 		col=value*stone_color*age*(0.35+0.65*bevel);
 		col+=vec3(0.066,0.057,0.052)*rim*(0.26+0.56*upper)*age;
