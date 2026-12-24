@@ -57,7 +57,11 @@ def finish(key):
     return m
 
 
-if preset=='library':
+if preset=='shelf':
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    from props import build
+    build(s,finish)
+elif preset=='library':
     for key in catalog:
         finish(key)
     bpy.ops.wm.save_as_mainfile(filepath=str(Path('library.blend').resolve()),compress=True)

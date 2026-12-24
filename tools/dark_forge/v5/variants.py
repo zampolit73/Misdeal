@@ -20,9 +20,10 @@ def build(src, names, out, workers=2, refresh=False):
     bank = json.loads((HERE/'materials.json').read_text())['presets']
     if not names or len(set(names))!=len(names) or not 1<=workers<=3:
         raise ValueError("Unique variants, 1 to 3 workers")
-    if 'library' in names and names!=['library']:
+    special = names in (['library'],['shelf'])
+    if {'library','shelf'}.intersection(names) and (not special or src is not None):
         raise ValueError("Build the library separately")
-    if names!=['library'] and (not src or src.suffix!='.obj' or not set(names)<=bank.keys()):
+    if not special and (not src or src.suffix!='.obj' or not set(names)<=bank.keys()):
         raise ValueError("Expected standalone OBJ and known presets")
     if src and b'mtllib' in src.read_bytes().lower():
         raise ValueError("Use standalone geometry")
@@ -34,12 +35,16 @@ def build(src, names, out, workers=2, refresh=False):
                   source=sha(src) if src else None, platform=list(os.uname())[::2])
     def worker(name):
         start = time.perf_counter()
-        presets = bank if name=='library' else {k:bank[k] for k in sorted({name,'old_gold','onyx'})}
+        presets = bank if special else {k:bank[k] for k in sorted({name,'old_gold','onyx'})}
         spec = dict(shared, name=name, presets=presets)
+        if name=='shelf':
+            spec['builder']=sha(HERE/'props.py')
         key = hashlib.sha256(json.dumps(spec,sort_keys=True).encode()).hexdigest()
         def result(folder,hit):
             return dict(name=name,path=str(folder),reused=hit,ms=(time.perf_counter()-start)*1000)
         target = ['library.blend'] if name=='library' else ['source.obj','mesh.json','proof.png']
+        if name=='shelf':
+            target=['shelf.blend','geometry.json','before.png','after.png']
         target += ['presets.json']
         if not refresh:
             for old in sorted(out.glob(key+'-*'),reverse=True):

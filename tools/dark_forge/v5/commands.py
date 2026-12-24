@@ -3,7 +3,7 @@ import json
 import time
 from pathlib import Path
 
-ACTIONS=('materials','variants','review','audit','timer')
+ACTIONS=('materials','variants','review','audit','timer','shelf','reference','insights')
 
 
 def register(sub):
@@ -12,7 +12,12 @@ def register(sub):
         p.add_argument('--out',required=True,type=Path)
         if name in ('variants','audit'):
             p.add_argument('source',type=Path)
-        if name in ('variants','materials'):
+        if name=='reference':
+            p.add_argument('before',type=Path)
+            p.add_argument('after',type=Path)
+        if name=='insights':
+            p.add_argument('sources',nargs='+',type=Path)
+        if name in ('variants','materials','shelf'):
             p.add_argument('--refresh',action='store_true')
         if name=='variants':
             p.add_argument('--names',nargs='+',required=True)
@@ -76,6 +81,12 @@ def run(a):
     if out.is_relative_to(Path(__file__).resolve().parents[3]):
         raise ValueError('Keep studio outputs outside the project')
     out.parent.mkdir(parents=True,exist_ok=True)
+    if a.action in ('reference','insights'):
+        from .metrics import compare,analyze
+        r=compare(a.before,a.after) if a.action=='reference' else analyze(a.sources)
+        with out.open('x') as f:
+            json.dump(r,f,indent=2)
+        return r
     if a.action=='timer':
         return tick(out,a.stage,a.retry)
     if a.action=='review':
@@ -87,6 +98,8 @@ def run(a):
             json.dump(report,f,indent=2)
         return dict(textures=len(report['textures']),duplicates=len(report['duplicates']),path=str(out))
     from .variants import build
+    if a.action=='shelf':
+        return build(None,['shelf'],out,refresh=a.refresh)
     if a.action=='materials':
         return build(None,['library'],out,refresh=a.refresh)
     if 'library' in a.names:

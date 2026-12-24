@@ -1,6 +1,11 @@
 name: Dealer hands
 on:
   workflow_dispatch:
+    inputs:
+      preview:
+        type: boolean
+        description: Include parallel draft cameras
+        default: true
   push:
     branches: [main, qa/dealer-fingers-23, qa/dealer-contact-23]
     paths:
@@ -14,6 +19,50 @@ on:
 permissions:
   contents: read
 jobs:
+  drafts:
+    if: github.event_name == 'push' || inputs.preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: standard
+      - name: Parallel draft cameras
+        run: |
+          set -euo pipefail
+          sed -i '/^AchievementNotice=/a HandsQA="*res://scripts/qa/dealer_hands_qa.gd"' project.godot
+          d="$RUNNER_TEMP/drafts"
+          mkdir "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          export LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1
+          pids=()
+          display=110
+          for take in table stone medium; do
+            display=$((display+1))
+            (
+              export MISDEAL_HANDS_TEST="$d/$take" MISDEAL_PREVIEW_TAKE="$take"
+              export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-hands-XXXXXX)
+              mkdir "$MISDEAL_HANDS_TEST"
+              timeout 300 xvfb-run -a -n "$display" /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --path . --quit-after 180 --fixed-fps 24 --resolution 640x360 --audio-driver Dummy >"$d/$take.log" 2>&1
+              grep -q "DF55_DRAFT $take" "$d/$take.log"
+              if grep -Eq '^ERROR:|SCRIPT ERROR|Shader compilation failed' "$d/$take.log"; then exit 1; fi
+              mv "$d/$take/"*.jpg "$d/"
+            ) &
+            pids+=("$!")
+          done
+          rc=0
+          for pid in "${pids[@]}"; do wait "$pid" || rc=1; done
+          test "$rc" = 0
+          test "$(find "$d" -name '*.jpg' | wc -l)" = 180
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: draft-cameras
+          path: ${{ runner.temp }}/drafts
+          retention-days: 7
   playback:
     runs-on: ubuntu-latest
     timeout-minutes: 20

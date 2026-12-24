@@ -1,4 +1,4 @@
-"""DARK FORGE 5.0 — repository-backed, single-writer task dispatcher."""
+"""DARK FORGE 5.5 — repository-backed, single-writer task dispatcher."""
 import argparse
 import json
 import os

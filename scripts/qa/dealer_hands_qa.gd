@@ -8,6 +8,7 @@ func _ready() -> void:
 		_run.call_deferred()
 		get_tree().create_timer(50.0).timeout.connect(func(): get_tree().quit(2))
 
+var quick := OS.get_environment("MISDEAL_PREVIEW_TAKE")
 var metrics: FileAccess
 var last_sample := 0
 var last_take := ""
@@ -65,6 +66,8 @@ func _run() -> void:
 		assert(rig.get_bone_parent(fingers.middle[j])==actor.digits[j])
 	var offers: Array = RunState.current_offer_ids.duplicate()
 	for take: String in ["table","drum","stone","lift","candle","return","medium"]:
+		if quick!="" and quick!=take:
+			continue
 		var hand := 1 if take=="stone" or take=="candle" else 0
 		var side := float(hand*2-1)
 		var target := wrist[hand]+Vector3(side*0.023,-0.035,0.708)
@@ -122,6 +125,12 @@ func _run() -> void:
 			assert(peak<0.005 and curl>0.10)
 		if take=="lift":
 			assert(peak>0.12 and curl>0.25)
+	if quick!="":
+		assert(quick in ["table","medium","stone"] and metrics!=null)
+		metrics.close()
+		print("DF55_DRAFT ",quick)
+		get_tree().quit()
+		return
 	# Sample revealed outcomes without editing the player's ledger.
 	for cue: String in ["fury","smirk"]:
 		actor.react_to(cue)

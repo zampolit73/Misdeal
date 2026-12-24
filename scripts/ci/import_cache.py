@@ -14,8 +14,8 @@ def key(records):
         path = row.split(b"\t", 1)[1]
         # Retain all sidecars, import configuration, addons, shaders, assets,
         # project settings and the installer (including the engine checksum).
-        if (path.endswith(b".md") or path.startswith(b"tools/dark_forge/") or
-                path in (b"docs/forge/board.json", b".github/workflows/dark-forge.yml")):
+        if (path.endswith(b".md") or path.startswith((b"tools/dark_forge/", b".github/workflows/")) or
+                path == b"docs/forge/board.json"):
             continue
         if path.startswith((b"scripts/", b"tests/")) and path.endswith(b".gd"):
             continue
@@ -47,7 +47,7 @@ def verify(root, stamp, hit):
                 return True
         except (OSError, ValueError):
             pass
-    print("Clean import required")
+    print("Clean import required:", "integrity or layout mismatch" if hit else "no exact entry or cache disabled")
     if root.is_symlink() or root.is_file():
         root.unlink()
     elif root.exists():
@@ -61,6 +61,16 @@ if __name__ == "__main__":
     stamp = Path(".godot/forge-import.sha256")
     if sys.argv[1] == "key":
         print(key(subprocess.check_output(["git", "ls-tree", "-rz", "HEAD"])))
+    elif sys.argv[1] == "diagnose":
+        head = subprocess.check_output(["git","ls-tree","-rz","HEAD"])
+        print("Godot resource key", key(head))
+        prior = subprocess.run(["git","ls-tree","-rz","HEAD^"], capture_output=True)
+        if prior.returncode == 0:
+            changed = set(head.split(b"\0")) ^ set(prior.stdout.split(b"\0"))
+            paths = sorted({r.split(b"\t",1)[1] for r in changed if r and key(r)!=key(b"")})
+            print("Changed inputs",len(paths),repr(paths[:12]))
+        else:
+            print("Parent unavailable in shallow checkout. Use fetch-depth 2 for path diagnostics.")
     elif sys.argv[1] == "seal":
         stamp.write_text(fingerprint(root))
     elif sys.argv[1] == "verify":

@@ -1,4 +1,4 @@
-name: DARK FORGE 5.0 studio
+name: DARK FORGE 5.5 studio
 on:
   workflow_dispatch:
     inputs:
@@ -52,17 +52,28 @@ jobs:
           echo "$RUNNER_TEMP/df4" >> "$GITHUB_PATH"
           sudo apt-get update -qq
           sudo apt-get install --no-install-recommends -y blender inkscape python3-numpy python3-pil
-      - name: Render, bake, and check warm reuse
+      - name: Render first signet preview
         run: |
           set -euo pipefail
           python3 tools/dark_forge/forge.py timer model --out "$RUNNER_TEMP/log.jsonl"
-          lab=tools/dark_forge/lab
-          opt=()
-          if [ "$EXPERIMENT" = true ]; then opt+=(--experimental); fi
           mkdir "$RUNNER_TEMP/study"
           p="$RUNNER_TEMP/study"
           PYTHONPATH=tools/dark_forge/signet python3 -c 'from bench import design,pipe; print("\n".join(pipe(design())))' > "$p/ring.sculta"
           python3 tools/dark_forge/forge.py sculta "$p/ring.sculta" "$p/ring.obj"
+          python3 tools/dark_forge/forge.py art "$p/ring.obj" --out "$p/preview"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signet-first-look
+          path: ${{ runner.temp }}/study/preview/*/after.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: Verify original and two simplified meshes
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/study"
+          lab=tools/dark_forge/lab
+          opt=()
+          if [ "$EXPERIMENT" = true ]; then opt+=(--experimental); fi
           python3 tools/dark_forge/forge.py timer check --out "$RUNNER_TEMP/log.jsonl"
           python3 "$lab/verify.py" "$p/checks" "$p/ring.obj" --sculta "$p/ring.sculta" "${opt[@]}"
           python3 "$lab/study.py" "$p/comparison" "$p/ring.obj"
@@ -85,8 +96,18 @@ jobs:
           forge variants "$p/ring.obj" --names bronze silver iron --out "$p/variants" > "$p/warm.json"
           python3 -c 'import sys,json; assert sum(r["reused"] for r in json.load(open(sys.argv[1])))==3' "$p/warm.json"
           forge audit "$p/checks" --out "$p/assets.json"
+          forge timer shelf --out "$RUNNER_TEMP/log.jsonl"
+          forge shelf --out "$p/shelf"
+          forge reference "$p"/shelf/*/before.png "$p"/shelf/*/after.png --out "$p/reference.json"
+          python3 -c 'import sys,json; assert json.load(open(sys.argv[1]))["silhouette_iou"] >= 0.999' "$p/reference.json"
+          hullyeah eval --strict --in "$p/ring.obj" -e '| assert(watertight)' --out "$p/hero.glb"
+          cp tools/dark_forge/v5/detail*.gd "$RUNNER_TEMP/isolated/"
+          timeout 45 "$RUNNER_TEMP/engine/Godot_v4.7.2-stable_linux.x86_64" --headless --path "$RUNNER_TEMP/isolated" --script detail_test.gd -- "$p/hero.glb" "$p"/checks/*/lod3500.glb "$p"/checks/*/lod2000.glb 2>&1 | tee "$p/detail.log"
+          grep -q 'DF55_LOD_PASS' "$p/detail.log"
+          if grep -E 'ERROR:|SCRIPT ERROR' "$p/detail.log"; then exit 1; fi
           forge timer finish --out "$RUNNER_TEMP/log.jsonl" > "$p/stages.json"
-          cat "$p/stages.json" >> "$GITHUB_STEP_SUMMARY"
+          forge insights "$p/stages.json" --out "$p/insights.json"
+          cat "$p/insights.json" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

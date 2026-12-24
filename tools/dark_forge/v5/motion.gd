@@ -3,6 +3,21 @@ extends SceneTree
 func _initialize() -> void:
 	call_deferred("_run")
 
+# Reusable normalized dealer cues. Keep the original 12-second baseline.
+const CUES = {
+	"deal":[0.0,0.0], "lift":[0.0,0.0], "drum":[5.0,0.0],
+	"stone":[8.55,0.0], "fury":[0.0,-1.0], "smirk":[0.0,1.0]
+}
+
+static func apply_cue(dealer, cue: String, t: float) -> void:
+	var action := CUES.keys().find(cue)
+	assert(action>=0)
+	dealer.hands.deal(t-0.25 if cue=="deal" else -2.0,cue=="deal")
+	dealer.idle_age = CUES[cue][0]+t
+	dealer._hand_cue = CUES[cue][1]
+	dealer._reaction_age = t
+	dealer.pose(20+action*3+t,1 if cue=="lift" else -1,sin(t*PI*0.5) if cue=="lift" else 0.0,t*0.5)
+
 func _run() -> void:
 	var report := {}
 	for rate: int in [30,60,120]:
@@ -26,18 +41,18 @@ func _run() -> void:
 		var accel := 0.0
 		var gap := INF
 		var curl := 0.0
-		for action in 6:
+		for cue: String in CUES:
 			var previous := PackedVector3Array()
 			var velocity := PackedVector3Array()
 			velocity.resize(8)
 			for i in range(2*rate):
 				var t := float(i)/rate
-				hand.deal(t-0.25 if action==0 else -2.0,action==0)
-				dealer.idle_age = [0.,0.,5.,8.55,0.,0.][action]+t
-				dealer._hand_cue = [0.,0.,0.,0.,-1.,1.][action]
-				dealer._reaction_age = t
-				dealer.pose(20+action*3+t,1 if action==1 else -1,sin(t*PI*0.5) if action==1 else 0.0,t*0.5)
+				apply_cue(dealer,cue,t)
 				rig.force_update_all_bone_transforms()
+				for joint in [dealer.chest,dealer.head,dealer.wrists[0],dealer.wrists[1]]:
+					if not rig.get_bone_global_pose(joint).is_finite():
+						quit(4)
+						return
 				var now := PackedVector3Array()
 				for k in 8:
 					var v: Vector3 = rig.to_global(rig.get_bone_global_pose(hand.tips[k])*hand.pads[k])
