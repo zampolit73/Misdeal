@@ -260,9 +260,41 @@ func _rose_window(p: Vector3) -> void:
 		if j%4==0:
 			rod(front+u*0.395,front+u*0.501,0.029,WALL,2.55)
 
+# Pointed relieving arches. The two inner curves meet above the clear opening.
+func _arcade(centre: Vector3, across: Vector3, height: float, width: float) -> void:
+	for side: float in [-1,1]:
+		for j in range(6):
+			var points: Array[Vector3] = []
+			for t: float in [j/6.0,(j+1)/6.0]:
+				var along := side*(1.0-t*t)
+				var rise := t*(1.24-0.24*t)
+				var edge := centre+across*along+Vector3.UP*height*rise
+				points.append(edge)
+				points.append(edge+width*(Vector3.UP*t+across.normalized()*along))
+			face(points[0],points[2],points[3],points[1],WALL,1.53+0.36*cos(j*3.1))
+			var lip := Vector3.UP*width*0.27+Vector3.BACK*0.008
+			face(points[1],points[3],points[3]+lip,points[1]+lip,WALL,2.22)
+
 func _gatehouse(p: Vector3) -> void:
 	_keep(p,0.668,false,true)
 	_watch_gallery(p)
+	# West gate. A pair of flying buttresses frames the occupied gallery.
+	for side: float in [-1,1]:
+		var pier := p+Vector3(side*1.084,-1.25,0.04)
+		shaft(pier-Vector3.UP*2.5,0.158,0.098,2.61,WALL,1.21,6)
+		shaft(pier,0.164,0.151,0.086,WALL,1.78,6)
+		shaft(pier+Vector3.UP*0.084,0.143,0.081,0.284,WALL,1.32,6)
+		shaft(pier+Vector3.UP*0.36,0.16,0.009,0.69,SLATE,1.51,6)
+		shaft(pier+Vector3.UP*1.035,0.026,0.003,0.186,WALL,1.63,6)
+		var link := Vector3(-side*0.292,0,0.12)
+		_arcade(pier+link-Vector3.UP*0.202,link,0.368,0.083)
+		rod(pier+Vector3.UP*0.147,pier+2.0*link+Vector3.UP*0.493,0.056,WALL,1.82)
+		for y: float in [-0.12,-0.46,-0.93]:
+			shaft(pier+Vector3.UP*y,0.128,0.131,0.042,WALL,1.9,6)
+	for i in range(5):
+		var outward := Vector3.BACK.rotated(Vector3.UP,0.432+(i-2)*0.491)
+		var centre := p+outward*0.732-Vector3.UP*0.681
+		_arcade(centre,Vector3.UP.cross(outward)*0.126,0.234,0.035)
 	for s: float in [-1,1]:
 		var foot := p+Vector3(0.71*s,-0.67+0.16*s,-0.42)
 		_keep(foot,0.243,true)
@@ -296,22 +328,39 @@ func _belfry(p: Vector3) -> void:
 	_rose_window(p)
 	var floor_at := p+Vector3.UP*0.096
 	shaft(floor_at,0.54,0.452,0.118,WALL,1.44,8)
-	for i: int in range(8):
-		var radial := Vector3.BACK.rotated(Vector3.UP,(i+0.5)*TAU/8.0)
-		var base := floor_at+radial*0.39+Vector3.UP*0.114
-		shaft(base,0.061,0.05,0.524,WALL,1.27,5)
-		shaft(base+Vector3.UP*0.419,0.054,0.112,0.108,WALL,1.38,5)
-		if i%2==0:
-			var pinn := floor_at+radial*0.558
-			shaft(pinn,0.099,0.065,0.482,WALL,1.38,6)
-			shaft(pinn+Vector3.UP*0.476,0.092,0.002,0.426,SLATE,1.3,6)
-	shaft(floor_at+Vector3.UP*0.113,0.306,0.303,0.498,WALL,0.51,8)
-	for j: int in range(-1,2):
-		_window(floor_at+Vector3(0.166*j,0.174,0.319),0.096,0.29)
-	var roof := floor_at+Vector3.UP*0.636
+	# Orient the open bay towards the seat. No central column through the bell.
+	var outward := Vector3(-0.421,0,0.907).normalized()
+	var across := Vector3.UP.cross(outward)
+	for side: float in [-1,1]:
+		for depth: float in [-1,1]:
+			var base := floor_at+across*0.337*side+outward*0.245*depth+Vector3.UP*0.105
+			shaft(base,0.072,0.054,0.652,WALL,1.41,7)
+			shaft(base,0.105,0.084,0.087,WALL,1.93,7)
+			shaft(base+Vector3.UP*0.51,0.066,0.123,0.121,WALL,1.88,7)
+		var pinn := floor_at+across*0.516*side
+		shaft(pinn,0.103,0.074,0.62,WALL,1.38,6)
+		shaft(pinn+Vector3.UP*0.58,0.114,0.009,0.51,SLATE,1.45,6)
+	_arcade(floor_at+outward*0.264+Vector3.UP*0.535,across*0.34,0.23,0.06)
+	var back := floor_at-outward*0.31+Vector3.UP*0.1
+	var rise := Vector3.UP*0.636
+	face(back-across*0.38,back+across*0.38,back+across*0.38+rise,back-across*0.38+rise,20)
+	# The bell uses local coordinates. Its yoke is the origin for both swings.
+	_profile(Vector3.ZERO,[Vector4(0,-372,0,0),Vector4(0,-372,184,184),
+		Vector4(0,-349,191,191),Vector4(0,-325,164,164),Vector4(0,-265,138,138),
+		Vector4(0,-118,112,112),Vector4(0,-75,91,91),Vector4(0,-52,27,27),
+		Vector4(0,0,24,24)],19,1.0,16)
+	shaft(Vector3(0,-0.43,0),0.017,0.012,0.39,19,3.0,7)
+	shaft(Vector3(0,-0.449,0),0.032,0.042,0.054,19,3.0,7)
+	var roof := floor_at+Vector3.UP*0.753
 	shaft(roof,0.539,0.569,0.067,WALL,1.22,8)
 	shaft(roof+Vector3.UP*0.065,0.607,0.298,0.442,SLATE,1.42,8)
 	shaft(roof+Vector3.UP*0.49,0.307,0.019,1.093,SLATE,1.07,8)
+	for i: int in range(8):
+		var radial := Vector3.BACK.rotated(Vector3.UP,i*TAU/8.0)
+		var shoulder := roof+radial*0.307+Vector3.UP*0.498
+		rod(roof+radial*0.612+Vector3.UP*0.069,shoulder,0.018,WALL,2.01)
+		rod(shoulder,roof+Vector3.UP*1.568,0.011,WALL,1.85)
+	shaft(roof+Vector3.UP*0.481,0.337,0.332,0.043,WALL,2.13,8)
 	shaft(roof+Vector3.UP*1.556,0.034,0.008,0.363,WALL,1.3)
 	for s: float in [-1,1]:
 		var turret := p+Vector3(s*0.799,-0.219-0.29*s,0.159)
@@ -336,6 +385,9 @@ func _tenement(p: Vector3,r: float,k: int) -> void:
 		face(drip,ridge,ridge-Vector3.BACK*0.77,drip-Vector3.BACK*0.77,SLATE,1.46 if s<0 else 0.71)
 		rod(drip,ridge,0.031,SLATE,2.17)
 		block(end+Vector3(0.86*r*s,-0.56,0.009),Vector3(0.035,1.12,0.035),WALL,0.46)
+		if k>=30 or k%3==0:
+			rod(end+Vector3(s*r*0.83,0.018,0.038),end+Vector3(0,rise*0.65,0.038),0.021,WALL,0.53)
+			rod(end+Vector3(s*r*0.82,-0.035,0.041),end+Vector3(s*r*0.14,-0.456,0.041),0.018,WALL,0.47)
 		for level: int in range(2):
 			_window(end+Vector3(0.444*r*s,-0.38-0.53*level,0.027),0.089,0.18,0.72)
 	_window(end+Vector3(0,0.094,0.021),0.087,0.115,0.41)
@@ -346,6 +398,7 @@ func _tenement(p: Vector3,r: float,k: int) -> void:
 		block(flue-Vector3.UP*0.34,Vector3(0.136,0.68,0.136),WALL,1.16)
 		if _layer==0:
 			chimneys.append(flue+Vector3(-signf(flue.x)*0.103*flue.y,0.032,0))
+		block(flue-Vector3.UP*0.124,Vector3(0.152,0.048,0.152),WALL,1.49)
 		block(flue,Vector3(0.175,0.073,0.175),WALL,1.74)
 
 func _viaduct() -> void:
@@ -726,7 +779,15 @@ void vertex(){
 	float seed=UV2.y;
 	float t=hours;
 	float town_phase=(2.90+0.05*min(night,2.0))*(1.0-abs(district_id-1.0));
-	if(mat>17.5){
+	if(mat>19.5){
+		VERTEX.x-=0.103*VERTEX.y;
+	}else if(mat>18.5){
+		float toll=sin(t*2.64-(seed>2.5?0.57:0.0));
+		float swing=toll*(0.14+0.53*town_phase/3.0)*(seed>2.5?1.24:1.0);
+		VERTEX.xy=watch_turn(swing)*VERTEX.xy;
+		VERTEX+=vec3(13.58,2.032,-21.41);
+		VERTEX.x-=0.103*VERTEX.y;
+	}else if(mat>17.5){
 		float x=13.94-0.824*t+seed*0.83+0.14*sin(seed*7.3);
 		VERTEX.x+=x;
 		VERTEX.y+=-0.56+0.16*(x-9.0)+0.045*sin((2.1+0.16*seed)*t+seed*3.2);
@@ -915,7 +976,15 @@ void fragment(){
 	float mist=cloud(vec2(p.x*0.43-t*0.071,p.y*2.91-p.z*0.19))*0.71+0.26;
 	float glow=0.9+0.10*sin(t*4.5+p.x*3.7)+0.062*cos(t*7.0+p.y*4.4);
 	vec3 col=vec3(0.0);
-	if(mat>17.5){
+	if(mat>19.5){
+		float bay=0.48+0.42*sin(3.14159*UV.x)+0.10*cos(t*1.9);
+		col=mix(vec3(0.99,0.52,0.155),vec3(1.0,0.175,0.032),siege);
+		col=mix(col,vec3(0.14,0.86,0.83),eclipse)*bay*(silent?0.12:1.0);
+	}else if(mat>18.5){
+		float bronze=0.14+0.44*max(0.0,dot(n,vec3(-0.71,0.37,0.57)));
+		col=vec3(0.32,0.176,0.067)*bronze+0.09*haze;
+		col+=vec3(0.36,0.23,0.11)*smoothstep(0.88,0.99,abs(n.y));
+	}else if(mat>17.5){
 		// Tapered ragged shroud, shaded hood and a light behind its opening.
 		vec2 q=vec2(UV.x-0.5,UV.y);
 		float wake=sin(t*2.6+seed*1.7-q.y*7.0);
@@ -944,7 +1013,7 @@ void fragment(){
 	}else if(mat>16.5){
 		col=vec3(0.029,0.052,0.094)+vec3(0.19,0.74,0.68)*max(0.0,-n.y)*glow;
 	}else if(mat>15.5){
-		col=vec3(1.0,0.59,0.19)*glow*(0.8+0.12*cos(p.x*5.0+t*2.1));
+		col=vec3(1.0,0.61,0.19)*glow*(1.17+0.23*cos(p.x*5.0+t*2.1));
 	}else if(mat<0.5){
 		// A waning disc, veiled by the same cloud bank that crosses the west keep.
 		vec2 lunar=p.xy-vec2(-17.24,2.93);
@@ -1062,7 +1131,12 @@ void fragment(){
 		if(mat>1.5&&mat<2.5) {
 			float seam=smoothstep(0.83,0.97,fract(p.y*6.17));
 			float tile=fract(p.x*9.31+0.5*mod(floor(p.y*6.17),2.0));
-			float slate=0.76+0.16*seam+0.09*light_side-0.095*step(0.83,tile);
+			float slate=0.62+0.26*seam+0.12*light_side-0.135*step(0.83,tile);
+			float course=floor(p.y*6.17);
+			float slab=hash(vec2(floor(p.x*9.31+0.5*mod(course,2.0)),course));
+			slate+=0.25*slab;
+			float wet=pow(max(0.0,1.0-abs(n.z)),2.0)*seam;
+			col+=vec3(0.072,0.092,0.128)*wet*(0.36+slab);
 			col*=slate;
 			col+=vec3(0.035,0.053,0.085)*seam*light_side*(1.0-red);
 		}
@@ -1088,9 +1162,18 @@ void fragment(){
 		float breakwater=ward*(1.0-smoothstep(0.0,1.4,p.y));
 		col=mix(col,haze,distant*(0.21+0.21*mist+0.49*pale)*(1.0-0.34*breakwater));
 		if(mat<1.5){
-			float sill=fract(p.y*8.2);
-			float cut=0.06*(1.0-smoothstep(0.07,0.18,sill));
-			col*=1.0-cut;
+			vec2 masonry=vec2((p.x+0.61*p.z)*3.92,p.y*8.2);
+			masonry.x+=0.5*mod(floor(masonry.y),2.0);
+			vec2 bed=fract(masonry);
+			float variation=hash(floor(masonry));
+			float mortar=min(min(bed.x,1.0-bed.x)*1.9,min(bed.y,1.0-bed.y));
+			float detail=1.0-smoothstep(0.38,0.97,fwidth(masonry.y));
+			float joint_shadow=1.0-smoothstep(0.03,0.136,mortar);
+			col*=1.0+detail*(0.33*(variation-0.5)-0.29*joint_shadow);
+			col+=vec3(0.07,0.059,0.046)*detail*light_side*smoothstep(0.78,0.95,bed.y);
+			// Reflected fire rolls up the lower courses. Keep the sky clear.
+			float bounce=exp(-abs(p.y-0.26)*1.8)*siege*(0.42+0.58*cloud(p.xy*1.2-vec2(0.0,t*0.42)));
+			col+=vec3(0.24,0.048,0.006)*bounce*(0.4+light_side);
 			float trim=step(0.96,fract(p.y*1.94));
 			col+=vec3(0.017,0.021,0.029)*trim*light_side;
 		}
@@ -1120,12 +1203,21 @@ void fragment(){
 			float shutter=fract(t*0.037+seed*12.61);
 			float open_amount=smoothstep(0.21,0.29,shutter)*(1.0-smoothstep(0.49,0.54,shutter));
 			float shade=step(0.77,fract(seed*7.51))*open_amount*smoothstep(0.00,0.19,UV.x-1.0+open_amount*0.87);
+			float lead_x=smoothstep(0.014,0.088,abs(UV.x-0.5));
+			float lead_y=smoothstep(0.012,0.07,abs(UV.y-0.39));
+			float tracery=0.44+0.56*lead_x*lead_y;
+			burn*=mix(1.0,tracery,1.0-smoothstep(0.09,0.33,fwidth(UV.x)));
 			burn*=room_pulse*(1.0-0.90*figure*step(0.41,seed))*(1.0-0.91*shade);
-			burn*=1.0-0.66*red*(1.0-step(0.79,seed));
-			col+=vec3(1.21,0.558,0.124)*burn*glow*seed*slit;
+			burn*=1.0-0.49*red*(1.0-step(0.79,seed));
+			col+=vec3(1.38,0.691,0.188)*burn*glow*seed*slit;
 			col+=vec3(0.32,0.092,0.014)*burn*glow*exp(-dot(pane,pane)*1.8);
 			col+=vec3(0.086,0.034,0.005)*burn*exp(-dot(pane,pane));
 		}
+		// Soft bands between the rear ridge, the market and the bridge.
+		float ridge_depth=smoothstep(18.75,26.25,-p.z);
+		float vapour=cloud(vec2(p.x*0.31-t*0.046,p.y*2.17+p.z*0.09));
+		float valley=1.0-smoothstep(-0.14,2.28,p.y-vapour*0.81);
+		col=mix(col,haze*(0.97+0.36*vapour),ridge_depth*(0.17+0.36*valley));
 		float density=low*(0.32+fog_amount*0.77)*(0.15+fog*0.69);
 		density+=0.19*mist*ground;
 		if(mat>2.5&&mat<3.5)density*=0.27;
@@ -1288,7 +1380,9 @@ void fragment(){
 			vec3 panes=mix(ruby,amber,0.63+0.31*cos(4.0*angle))*glass*uneven;
 			panes+=vec3(0.39,0.146,0.037)*ring+vec3(0.92,0.521,0.138)*heart;
 			col+=panes*(0.66+0.029*sin(t*2.0)-0.17*overcast)*(1.0-0.29*red);
-			col=mix(col,haze,0.21+0.25*mist);
+			float chase=pow(max(0.0,cos(angle+0.79*t)),6.0);
+			col+=panes*(0.19+0.53*chase)*glow;
+			col=mix(col,haze,0.15+0.14*mist);
 		}else if(mat>12.5){
 			// Only one D416 mark by the hoist, clear of the two fly tips.
 			vec2 stamp=(UV-vec2(0.32,0.50))/vec2(0.34,0.97)+0.5;
@@ -1296,7 +1390,10 @@ void fragment(){
 			float panel_mask=smoothstep(0.0,0.10,min(margin.x,margin.y));
 			vec3 ink=texture(standard_map,stamp).rgb;
 			col=mix(vec3(0.29,0.018,0.036),ink*1.52,panel_mask);
-			col*=0.78+0.22*cos(6.4*UV.x-2.36*t);
+			float border=min(UV.y,1.0-UV.y);
+			float thread=1.0-smoothstep(0.012,0.039,abs(border-0.076));
+			col=mix(col,vec3(0.66,0.341,0.1),0.71*thread);
+			col*=0.73+0.27*cos(6.4*UV.x-2.36*t);
 			col=mix(col,haze,0.19+0.17*mist);
 		}else col=vec3(0.93,0.34,0.04)*glow;
 	}
