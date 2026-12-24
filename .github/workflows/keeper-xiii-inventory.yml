@@ -1,0 +1,18 @@
+name: Keeper XIII inventory
+on:
+  push:
+    branches: [qa/keeper-xiii-inventory]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 scripts/dev/check_licenses.py --inventory
+      - name: Check approved resource
+        run: echo "37a9852f80add10ef9d48d3b81b591b2ac5ab09923602b3838bcd3ca57be6b67  scripts/qa/keeper_xiii.tres" | sha256sum -c -
