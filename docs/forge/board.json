@@ -1175,6 +1175,28 @@
         }
       },
       "accepted_by": "ux21-9add"
+    },
+    {
+      "id": "KEEPER55",
+      "status": "in_progress",
+      "stream": "table",
+      "role": "technical-artist",
+      "goal": "Хранитель печати — лицо, борода, мантия и пластика без изменений стола и камеры.",
+      "next": "Проверить парные кадры и движение в visual/table/KEEPER55-wiz9add",
+      "priority": 1,
+      "needs": [],
+      "gates": [
+        "native",
+        "motion",
+        "visual",
+        "self"
+      ],
+      "source": "docs/forge/ART_BIBLE.md",
+      "source_revision": "0355f58e0e7c4f248e8401c68f70e9bdc508d587",
+      "owner": "wiz9add",
+      "paths": [
+        "scripts/qa/dealer_body.gd"
+      ]
     }
   ]
 }
