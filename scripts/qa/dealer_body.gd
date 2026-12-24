@@ -1672,6 +1672,10 @@ func _feather_ends(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) -
 				var spring := smoothstep(0.42,0.98,f)
 				x += spring*(0.012*sin(5.0*f+guide*2.4)+0.006*spread*strand)
 				z += 0.013*spring*cos(7.0*f+guide*1.2)
+				# Split the clump at its free end, with individual curling tips.
+				var fan := (strand-3.0)/3.0
+				x += spring*fan*(0.014+0.009*sin(guide*1.31+f*9.0))
+				z += 0.009*fan*sin(PI*f)+0.008*spring*cos(guide+strand*1.84)
 				var radius := width*(1.0-0.96*f*f)
 				for edge: int in [-1,1]:
 					_add_hair_vertex(brush,Vector3(x+edge*radius,y,z),Vector3(u*0.6,-0.13,1),beard,tone,f)
@@ -1705,6 +1709,10 @@ func _brow_fibres() -> ArrayMesh:
 				var q := (x-0.043)/0.208
 				var y := 2.079+height+0.031*sin(q*2.65)-0.019*q*q+side*0.004
 				y += bend*sin(PI*f)+(0.012-0.018*turn)*(f-0.45)
+				# Sparse wiry guard hairs emerge above the swept brow.
+				if strand%9==0:
+					y += 0.012*sin(PI*f*0.83)-0.007*turn*f*f
+					x += 0.009*f*turn
 				var z := 0.789-0.135*q*q+0.026*sin(PI*q)-0.025*q+depth+0.005*sin(PI*f)
 				var w := width*(0.16+0.84*smoothstep(0,0.25,f))*(1.0-0.94*f*f)
 				for edge: int in [-1,1]:
@@ -2095,7 +2103,26 @@ void fragment(){
 	float ala=feature(vec2((ax-0.057)*47.0,(y-1.86-0.14*x)*77.0));
 	float socket_tint=orbital*feature(vec2((ax-0.127)*11.0,(y-2.006)*34.0));
 	skin*=vec3(1.0)+pores*0.33-vec3(0.32,0.48,0.52)*ala-vec3(0.11,0.18,0.09)*socket_tint;
-	float relief=pores*0.25+grey.r*0.83-0.085*crease-0.067*tracks-0.036*spots;
+	// Nasolabial fold rolls over the cheek. Break the reflected edge
+	// into shorter runs where the beard grows through the cheek.
+	float fold_height=clamp((1.89-y)*5.65,0.0,1.0);
+	float fold_path=0.063+0.108*fold_height-0.037*fold_height*fold_height;
+	float groove=ax-fold_path-0.004*sin(y*43.0+3.0*x)-0.008*x;
+	float midface=flesh*(1.0-smoothstep(1.876,1.908,y))*smoothstep(1.722,1.80,y);
+	float fold_line=midface*wrinkle(groove,0.0065);
+	float bank=midface*wrinkle(groove-0.017,0.013);
+	// Band-limited, object-space pore pits. Offset and vary each cell
+	// independently. The slope affects highlights as well as pigmentation.
+	vec2 pit_uv=vec2(x*141.0+y*32.0,y*122.0-x*28.0);
+	vec2 seed=fract(floor(pit_uv)*mat2(vec2(0.31831,0.75488),vec2(0.56984,0.41421)));
+	seed=fract((seed+0.17)*(seed.yx+0.33)*39.61);
+	vec2 pore_center=fract(pit_uv)-0.5-(seed-0.5)*0.48;
+	float radius2=dot(pore_center,pore_center*vec2(1.0,0.68));
+	float pit=exp(-radius2*(61.0+57.0*seed.y))*grain*plane*(0.38+0.62*seed.x);
+	float weather=plane*cheek*(0.46+0.54*sin(88.0*x+sin(93.0*y)))*grain;
+	skin*=vec3(1.0)+vec3(0.02,-0.035,-0.044)*weather-0.118*pit
+		-vec3(0.19,0.245,0.26)*fold_line+vec3(0.103,0.077,0.062)*bank;
+	float relief=0.062*bank-0.098*fold_line-0.108*pit+pores*0.25+grey.r*0.83-0.085*crease-0.067*tracks-0.036*spots;
 	vec2 delta=vec2(-dFdx(relief),dFdy(relief));
 	vec3 softened=normalize(NORMAL+vec3(clamp(delta,vec2(-0.11),vec2(0.11)),0.0)*grain*0.88);
 	NORMAL=normalize(mix(NORMAL,softened,flesh));
@@ -2264,6 +2291,16 @@ void fragment(){
 	glint*=1.0-dense*(0.25*break_line+0.15*(1.0-waves));
 	glint+=ribbon*edge_tint*grayness*(0.63+0.27*silk_lobe)*(1.0-0.75*lip_shadow);
 	glint+=upper*coarse*depth*edge_tint*(0.16+0.32*flank)*(0.7+0.3*waves);
+	// Cool silver ridges, warm recesses. Taper each group towards
+	// its root and let the two cheeks grey at different heights.
+	float stream=comb_coord+0.006*sin(17.0*y+43.0*x);
+	float striation=sin(186.0*stream+1.1*sin(59.0*stream));
+	float part=dense*depth*(1.0-lip_shadow)*smoothstep(1.025,1.315,y);
+	float flank_silver=wrinkle(ax-0.204+0.023*sin(12.0*y+3.0*x),0.034)*smoothstep(1.39,1.67,y);
+	float streak=part*(0.55+0.45*striation)*(grey_sweep+flank_silver);
+	hair*=1.0+part*(0.22*striation-0.075);
+	glint*=1.0+part*(0.29*striation-0.13);
+	glint+=edge_tint*(0.74*streak+0.29*part*filtered*wispy*wispy);
 	vec3 under=mix(pigment.rgb*veil,mix(diffuse,hair,locks),painted);
 	ALBEDO=mix(under,pigment.rgb*0.71,shine);
 	EMISSION=mix(scatter,glint,locks)*painted+pigment.rgb*shine*(0.30+0.21*shine);
@@ -2275,7 +2312,7 @@ void fragment(){
 	EMISSION=mix(EMISSION,reflected,0.82*flesh*temple);
 	EMISSION+=flesh*lid_skin*ridge_light*vec3(0.016,0.009,0.007);
 	SPECULAR=mix(0.105*veil*ao,0.015,locks)+0.15*shine;
-	ROUGHNESS=0.73+0.25*locks-0.37*shine-flesh*(0.19*shine_zone+0.075*nose+0.11*pores-0.055*orbital);
+	ROUGHNESS=0.73+0.12*pit+0.05*fold_line+0.25*locks-0.37*shine-flesh*(0.19*shine_zone+0.075*nose+0.11*pores-0.055*orbital);
 	SPECULAR+=0.106*flesh*shine_zone*veil;
 	// A cheek catches light below the eye bag as the mouth corner rises.
 	float lift_side=mix(mouth.x,mouth.y,step(0.0,x));
@@ -2454,7 +2491,10 @@ void fragment(){
 	float guard_band=exp(-pow(abs(x+0.113+0.017*sin(9.0*y))*19.0,2.0));
 	strand*=1.0+0.29*guard_band*(1.0-brow)*root;
 	float silver_tip=(1.0-brow)*smoothstep(0.58,0.87,UV.x);
-	strand*=1.10+0.32*silver_tip;
+	float filament=sin(6.28*UV.y+19.0*UV.x+3.8*x);
+	float glancing=smoothstep(0.36,0.98,filament)*silver*root;
+	strand*=1.05+0.38*silver_tip+0.48*glancing*(1.0-distant);
+	strand*=1.0+0.40*brow*silver*root;
 	tint=mix(tint,vec3(0.86,0.89,0.98),silver_tip*0.42);
 	if(sunrise.x>0.0){
 		tint=mix(vec3(0.92,0.94,0.99),vec3(1.15,0.96,0.74),edge);
