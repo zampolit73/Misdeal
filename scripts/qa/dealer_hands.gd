@@ -336,7 +336,7 @@ func pose(skel: Skeleton3D, digits: Array[int], time: float, pause: float, selec
 			feel += (0.049*attention+0.103*suspicion) if finger==0 else 0.009*attention
 			var lift := 0.005+0.005*sin(1.81*time+index)+0.008*lead
 			lift += (0.34*tap+arch+feel)*(1.0-sweep)+0.097*curl+lift_tail[index]
-			var fold := (0.21*gather+0.87*arch+feel*0.71)*(1.0-sweep)+0.426*curl+0.53*lift_tail[index]
+			var fold := (0.266*gather+0.87*arch+feel*0.71)*(1.0-sweep)+0.426*curl+0.53*lift_tail[index]
 			# Relaxed resting cascade. Raise the base as the last joints bend
 			# so that the pad remains supported rather than sliding below the felt.
 			var rest: float = [0.057,0.092,0.16,0.237][finger]
