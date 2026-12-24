@@ -18,8 +18,8 @@ var middle := PackedInt32Array()
 var tips := PackedInt32Array()
 var thumbs := PackedInt32Array()
 # Contact samples at the low vertices of the cast, before skinning.
-const SUPPORT := [Vector3(1.576374,0.298453,2.211629),Vector3(1.715157,0.29878,2.270382),
-	Vector3(1.854939,0.300678,2.212698),Vector3(1.9848,0.304668,2.110267)]
+const SUPPORT := [Vector3(1.576279,0.298453,2.211629),Vector3(1.715232,0.29878,2.270382),
+	Vector3(1.854722,0.300678,2.212698),Vector3(1.984486,0.304668,2.110267)]
 var pads := PackedVector3Array()
 var thumb_pads := PackedVector3Array()
 var lift_tail := PackedFloat32Array()
@@ -70,7 +70,7 @@ func bind(skel: Skeleton3D, digits: Array[int], wrists: Array[int]) -> void:
 			pads.append(skel.get_bone_global_rest(b).affine_inverse()*(SUPPORT[i]*Vector3(side,1,1)))
 		var thumb := _bone(skel,wrists[hand],"ThumbTip"+suffix,_form(side,1.438,0.369,1.777))
 		thumbs.append(thumb)
-		thumb_pads.append(skel.get_bone_global_rest(thumb).affine_inverse()*Vector3(1.400625*side,0.304368,1.900709))
+		thumb_pads.append(skel.get_bone_global_rest(thumb).affine_inverse()*Vector3(1.40043*side,0.304368,1.900709))
 		# The ring and its bezel turn together on the fitted digit.
 		settings.append(_bone(skel,digits[hand*4+RING_FINGERS[hand]],"Setting"+suffix,SEATS[hand]))
 		for prefix in ["Hand","Signets"]:
@@ -124,8 +124,9 @@ func _array(key: String) -> PackedByteArray:
 
 func _cast(slots: PackedInt32Array, base: int, nail: bool, hand: int) -> Array:
 	var key := "nail_" if nail else "skin_"
-	var pts := _array(key+"pos").to_vector3_array()
-	var normals := _array(key+"normal").to_vector3_array()
+	var profile := key+"left_" if hand==0 else key
+	var pts := _array(profile+"pos").to_vector3_array()
+	var normals := _array(profile+"normal").to_vector3_array()
 	var uv := _array(key+"uv").to_vector2_array()
 	var idx := _array(key+"index").to_int32_array()
 	var links := _array(key+"bind")
@@ -178,6 +179,7 @@ func _cast(slots: PackedInt32Array, base: int, nail: bool, hand: int) -> Array:
 		arrays[Mesh.ARRAY_TEX_UV2] = ids
 	else:
 		arrays[Mesh.ARRAY_COLOR] = masks
+		arrays[Mesh.ARRAY_TEX_UV2] = _array("fold_L" if hand==0 else "fold_R").to_vector2_array()
 	return arrays
 
 # A short turned silver band and an octagonal onyx seal. All dimensions
@@ -339,7 +341,7 @@ func pose(skel: Skeleton3D, digits: Array[int], time: float, pause: float, selec
 			var fold := (0.266*gather+0.87*arch+feel*0.71)*(1.0-sweep)+0.426*curl+0.53*lift_tail[index]
 			# Relaxed resting cascade. Raise the base as the last joints bend
 			# so that the pad remains supported rather than sliding below the felt.
-			var rest: float = [0.057,0.092,0.16,0.237][finger]
+			var rest: float = [0.046,0.098,0.183,0.261][finger]
 			rest *= (1.0-close)*(1.0-caress)*(1.0-sweep)*(1.0-polish)*(1.0-tap)
 			lift += 0.60*rest+0.081*lead*curl
 			fold += rest
@@ -347,7 +349,11 @@ func pose(skel: Skeleton3D, digits: Array[int], time: float, pause: float, selec
 			var relaxed := (1.0-sweep)*(1.0-close)*(1.0-tap)*(1.0-polish)
 			var drift := 0.5+0.5*sin(1.59*time-0.57*finger+side)
 			var fan := side*(finger-1.4)*(0.010-0.022*curl-relaxed*(0.036+0.009*drift))
-			var idle := relaxed*(0.009+0.014*finger)*drift
+			# Shift the resting axes independently. Fade into the measured
+			# pinch below and keep the signet clear of the middle finger.
+			var splay: float = [0.010,-0.009,-0.029,-0.022][finger] if hand==0 else [-0.019,0.014,-0.005,-0.030][finger]
+			fan += side*splay*relaxed
+			var idle := relaxed*(0.011+0.014*finger)*drift
 			lift += 0.61*idle
 			fold += idle
 			if finger==0 or finger==1:

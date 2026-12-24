@@ -30,6 +30,7 @@ func _check() -> void:
 			push_error("Invalid phalanx chain")
 			quit(18)
 			return
+	var first_plates := PackedVector3Array()
 	for i in 2:
 		var suffix := "L" if i==0 else "R"
 		var hand := dealer.rig.get_node("Hand"+suffix) as MeshInstance3D
@@ -46,6 +47,28 @@ func _check() -> void:
 			push_error("Invalid nail plates or setting on "+suffix)
 			quit(22)
 			return
+		var margin: PackedVector2Array = hand.mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV2]
+		var inside := 0
+		for field in margin:
+			if field.x<0.0:
+				inside+=1
+		if margin.size()!=6066 or inside==0:
+			push_error("Missing nail bed field on "+suffix)
+			quit(23)
+			return
+		var fitted: PackedVector3Array = rings.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		if i==0:
+			first_plates = fitted
+		else:
+			var independent := {}
+			for j in fitted.size():
+				var reflected := first_plates[j]*Vector3(-1,1,1)
+				if fitted[j].distance_to(reflected)>0.001:
+					independent[roundi(ids[j].x)] = true
+			if independent.size()!=5:
+				push_error("Keeper nail shapes were mirrored")
+				quit(24)
+				return
 		# Check the silver band on the little finger and onyx seal on the index.
 		var setting := dealer.rig.find_bone("SettingL" if i==0 else "SettingR")
 		if setting<0 or dealer.hands.settings.size()!=2 or dealer.hands.settings[i]!=setting or dealer.rig.get_bone_parent(setting)!=dealer.digits[3 if i==0 else 4]:
