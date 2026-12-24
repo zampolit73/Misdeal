@@ -7,7 +7,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: [qa/forge-four-review, main]
+    branches: [qa/forge-four-review]
     paths:
       - '.github/workflows/forge-art.yml'
       - 'tools/dark_forge/lab/**'
@@ -29,7 +29,7 @@ jobs:
             scripts/ci
       - name: Install pinned Linux authoring tools
         run: |
-          set -eu
+          set -euo pipefail
           opt=()
           if [ "$EXPERIMENT" = true ]; then opt+=(--experimental); fi
           bash tools/dark_forge/prepare4.sh "$RUNNER_TEMP/df4" "${opt[@]}"
@@ -39,7 +39,7 @@ jobs:
           bash scripts/ci/install_godot_linux.sh "$RUNNER_TEMP/engine"
       - name: Render, bake, and check warm reuse
         run: |
-          set -eu
+          set -euo pipefail
           lab=tools/dark_forge/lab
           opt=()
           if [ "$EXPERIMENT" = true ]; then opt+=(--experimental); fi
@@ -63,3 +63,12 @@ jobs:
           name: studio-checkpoints
           path: ${{ runner.temp }}/study
           retention-days: 21
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 scripts/dev/check_licenses.py --inventory
