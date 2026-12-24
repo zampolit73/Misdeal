@@ -30,6 +30,7 @@ var age := 5.0
 var waiting := false
 var _thread: Node
 var _touch: Button
+var study_profile := OS.get_environment("CARD_PROFILE")
 var _first_deal := false
 var _dealer: Node3D
 var _hint: Control
@@ -206,6 +207,8 @@ func _pose(t: float) -> void:
 		var roll := -sin(a*2)*0.095 + (0.036*sin(i*4.7) if i<12 else 0.0)
 		var p := target
 		var flip := 0.0
+		var pitch := 0.0
+		var twist := 0.0
 		var curve := 0.0
 		if _first_deal and i < 12 and age < 1.2:
 			var u := clampf((age-i*0.052)/0.52,0.0,1.0)
@@ -241,6 +244,56 @@ func _pose(t: float) -> void:
 			width *= 1.0+0.46*sin(PI*u)
 			roll = lerpf(yaw,roll,smoothstep(0.0,1.0,u))
 			flip = PI*(1.0-smoothstep(0.10,0.78,u))
+			if i==11 and study_profile in ["A","B","C"] and is_instance_valid(_dealer):
+				# Same release and contact ticks. Keep real width throughout.
+				width = unit
+				var arc := 4.0*u*(1.0-u)
+				var settle := 1.0-land
+				var mode_b := study_profile=="B"
+				var mode_c := study_profile=="C"
+				var travel := 1.0-pow(1.0-u,2.1)
+				var turn := smoothstep(0.035,0.715,u)
+				var rise := 0.23*arc
+				var drift := 0.045*arc
+				var slip := 0.146
+				var bank := 0.11
+				var bow := 0.055
+				var rebound := 0.022
+				if mode_b:
+					travel = smoothstep(0.0,1.0,u)
+					turn = smoothstep(0.12,0.82,u)
+					rise = 0.69*arc
+					drift = -0.25*arc
+					slip = 0.078
+					bank = 0.42
+					bow = 0.17
+					rebound = 0.048
+				elif mode_c:
+					# Hold against gravity before snapping down to the same spot.
+					travel = 0.48*smoothstep(0.0,0.38,u)+0.52*smoothstep(0.59,1.0,u)
+					turn = 0.22*smoothstep(0.03,0.34,u)+0.78*smoothstep(0.57,0.926,u)
+					rise = 0.49*smoothstep(0.0,0.32,u)*(1.0-smoothstep(0.66,1.0,u))
+					drift = 0.14*sin(TAU*u)*arc
+					slip = 0.018
+					bank = -0.29
+					bow = 0.12
+					rebound = 0.069
+				flip = PI*(1.0-turn)
+				p = start.lerp(target,travel)
+				p.z += drift+slip*smoothstep(0.53,1.0,u)*settle*settle
+				roll = lerpf(yaw,roll,travel)+bank*arc
+				if mode_c:
+					roll -= 0.96*arc*sin(TAU*u)
+				var release := smoothstep(0.165,0.254,age)
+				var ring_down := sin(land*2.5*PI)*settle*settle
+				pitch = bank*arc*cos(PI*u)+rebound*2.0*ring_down
+				twist = bow*0.61*arc*sin(TAU*u)
+				curve = bow*(arc*(0.54+0.66*sin(PI*turn))+ring_down)
+				curve -= 0.035*release*(1.0-smoothstep(0.0,0.17,u))
+				# Project the rotating half extents onto the table normal.
+				# Keep the low edge clear, then dissipate the landing impulse.
+				var low := width*(0.455*absf(sin(flip))+0.685*absf(sin(pitch)*cos(flip)))
+				p.y += rise+maxf(0.0,low-rise*0.31)+0.022*absf(ring_down)
 			piece.visible = age >= 0
 		else:
 			piece.visible = true
@@ -262,8 +315,10 @@ func _pose(t: float) -> void:
 		if i<12:
 			var raised := t if selected==i else 0.0
 			leaves[i].set_shader_parameter("motion",Vector2(curve+0.034*raised,raised))
+		if i==11 and not study_profile.is_empty():
+			leaves[i].set_shader_parameter("torsion",twist)
 		piece.position = p
-		piece.basis = Basis(Vector3.UP,roll)*Basis(Vector3.BACK,flip)*Basis(Vector3.RIGHT,-PI*0.5)
+		piece.basis = Basis(Vector3.UP,roll)*Basis(Vector3.BACK,flip)*Basis(Vector3.RIGHT,pitch-PI*0.5)
 		piece.scale = Vector3.ONE*width
 		piece.modulate = Color("ffdfaa") if selected == i else Color.WHITE
 		shade[i].visible = piece.visible

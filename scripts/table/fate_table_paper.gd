@@ -110,13 +110,17 @@ uniform sampler2D atlas : source_color,filter_linear,repeat_disable;
 uniform sampler2D verso : source_color,filter_linear_mipmap,repeat_disable;
 uniform vec2 cell;
 uniform vec2 motion;
+uniform float torsion;
 varying float bend;
 void vertex(){
 	vec2 t=UV*2.0-1.0;
 	float corner=max(0.0,abs(t.x)+abs(t.y)-1.57);
 	float curl=corner*corner*(0.11+0.04*sin(cell.x*3.1+cell.y));
 	bend=motion.x*(1.0-t.y*t.y)*(0.92-0.18*t.x);
+	bend+=torsion*t.x*t.y;
 	VERTEX.z+=curl+bend;
+	// Preserve the apparent arc length of the bent centreline.
+	VERTEX.y*=1.0-1.36*motion.x*motion.x;
 }
 void fragment(){
 	vec2 page=(cell+mix(vec2(0.048,0.033),vec2(0.952,0.967),UV))*0.25;
