@@ -19,6 +19,12 @@ const ASSAULT_MOVE_MULTIPLIER := 1.15
 # A melee hunter should clear a nearby frontline threat before crossing the field
 # toward a distant healer/archer. Ranged hunters retain their full priority.
 const HUNT_MELEE_THREAT_RADIUS := 165.0
+# Individual battle-plan orders only. The classic party orders keep their own rules.
+const PLAN_DEFENSE_DAMAGE_TAKEN := 0.70
+const PLAN_HUNT_QUARRY_DAMAGE := 1.25
+const PLAN_HUNT_MOVE_MULTIPLIER := 1.15
+const PLAN_HUNT_STRIKE_PAUSE := 0.3
+const QUARRY_MIN_RANGE := 100.0
 const HUNT_MELEE_RANGE_CUTOFF := 100.0
 const ART_BASE_POSITION := Vector2(0.0, -16.0)
 const ANIM_CELL_HEIGHT := 96.0
@@ -186,6 +192,7 @@ var alive := true
 var relic_effects: Dictionary = {}
 var can_receive_relic_cover := false
 var starting_style := ""
+var _hunt_strike_pause := 0.0
 var _relic_guard_used := false
 var _relic_spell_used := false
 var _relic_kill_used := false
@@ -706,6 +713,7 @@ func start_combat() -> void:
 	_relic_ash_ready = false
 	_relic_open_guard_used = false
 	_relic_elapsed = 0.0
+	_hunt_strike_pause = 0.0
 	if team != 0 and not is_boss and not show_enemy_name:
 		name_label.visible = false
 	attack_cooldown = randf_range(0.0, 0.25)
@@ -868,6 +876,8 @@ func _process(delta: float) -> void:
 			if shared_edge and delta > 0.0:
 				approach_speed = minf(movement_speed, (distance - desired_max_range) / delta)
 			velocity += direction * approach_speed
+			if _plan_tactic() == "hunt":
+				_strike_blocker(delta)
 		else:
 			attack_cooldown -= delta
 			if attack_cooldown <= 0.0:
@@ -879,6 +889,10 @@ func _process(delta: float) -> void:
 		# Defense also invalidates a target that has left its reachable hold area.
 		target=plan_executor.choose_target(target)
 		velocity=plan_executor.constrain_velocity(velocity,delta)
+	if _hunt_strike_pause > 0.0:
+		# Plant the feet for a passing blow instead of sliding through it.
+		_hunt_strike_pause = maxf(0.0, _hunt_strike_pause - delta)
+		velocity = Vector2.ZERO
 	var prior_position := position
 	position += velocity.limit_length(movement_speed * 1.35) * delta
 	_clamp_to_combat_bounds()
@@ -1665,6 +1679,41 @@ func is_support_role() -> bool:
 	return support_heal_interval > 0.0 or visual_role == "road_banner"
 
 
+# Healers and true ranged enemies: the targets a hunting hero is sent after.
+func is_quarry() -> bool:
+	return is_support_role() or (minimum_range > 0.0 and attack_range >= QUARRY_MIN_RANGE)
+
+
+# Active individual order, or empty for enemies, Jack and classic orders.
+func _plan_tactic() -> String:
+	if team != 0 or plan_executor == null or not plan_executor.active or plan_executor.index < 0:
+		return ""
+	return str(plan_executor.orders[plan_executor.index].tactic)
+
+
+# A hunter keeps its quarry, but strikes whoever is already in reach on the way.
+func _strike_blocker(delta: float) -> void:
+	attack_cooldown = maxf(0.0, attack_cooldown - delta)
+	if attack_cooldown > 0.0:
+		return
+	var blocker := _find_nearest_enemy()
+	if blocker == null or blocker == target:
+		return
+	var distance := global_position.distance_to(blocker.global_position)
+	if distance > attack_range + blocker.body_radius:
+		return
+	if minimum_range > 0.0 and distance < minimum_range + blocker.body_radius:
+		return
+	var quarry := target
+	var order_index: int = plan_executor.index
+	target = blocker
+	_attack_target()
+	# A real hit may complete this order; the next one has already picked a target.
+	if plan_executor != null and plan_executor.index == order_index:
+		target = quarry
+	_hunt_strike_pause = PLAN_HUNT_STRIKE_PAUSE
+
+
 func _find_hunt_enemy() -> BattleUnit:
 	# All hunters evaluate support from the same party center, rather than
 	# separately choosing the closest of two bellkeepers and splitting damage.
@@ -1802,6 +1851,8 @@ func _get_current_move_speed() -> float:
 		var spurs := relic_effects.get("assault_speed") as ArtifactData
 		if spurs != null:
 			effective_speed *= spurs.effect_value
+	elif _plan_tactic() == "hunt":
+		effective_speed *= PLAN_HUNT_MOVE_MULTIPLIER
 	return effective_speed * wave_move_speed_multiplier
 
 # SpriteFrames provide the five painted states without changing the
@@ -2355,6 +2406,8 @@ func take_damage(amount: float, source_role: String = "", source_position: Vecto
 
 	var before_hp := hp
 	var applied_amount := maxf(0.0, amount * damage_taken_multiplier)
+	if _plan_tactic() == "defense":
+		applied_amount *= PLAN_DEFENSE_DAMAGE_TAKEN
 	if team == 0 and combat_started and visual_role != "jack" and applied_amount > 0.0:
 		applied_amount = _apply_relic_guard(applied_amount)
 	var strong_hit := applied_amount >= maxf(18.0, max_hp * 0.18)
@@ -2395,6 +2448,8 @@ func take_damage(amount: float, source_role: String = "", source_position: Vecto
 
 func _get_relic_strike_damage(victim: BattleUnit, strike_radius: float = -1.0) -> float:
 	var result := damage
+	if _plan_tactic() == "hunt" and victim.is_quarry():
+		result *= PLAN_HUNT_QUARRY_DAMAGE
 	var whetstone := relic_effects.get("wounded_damage") as ArtifactData
 	if whetstone != null and hp <= max_hp * whetstone.effect_threshold:
 		result *= whetstone.effect_value
