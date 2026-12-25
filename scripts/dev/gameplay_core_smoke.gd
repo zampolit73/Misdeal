@@ -141,6 +141,8 @@ func _run() -> void:
 	var hint: String = current_scene._get_hint_text(state.get_card("bone_patrol"))
 	if not _check(hint.contains("РИСК") and hint.contains("РАЗВИТИЕ"), "First combat estimate"): return
 	await _capture("ux30_table.png")
+	state.claimed_upgrade_tiers.append(state.get_card("bone_patrol").tier)
+	if not _check(current_scene._get_hint_text(state.get_card("bone_patrol")).contains("ЗОЛОТО"), "Claimed tier fallback"): return
 	state.active_card_id = "whispering_well"
 	state.gold = 35
 	await _swap("res://scenes/event/whispering_well.tscn")

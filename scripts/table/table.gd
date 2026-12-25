@@ -738,10 +738,9 @@ func _on_offer_inspect_requested(button: Button) -> void:
 	button.grab_focus()
 	card_lore_inspect = CARD_LORE_INSPECT_SCENE.instantiate() as Control
 	mount_table_modal(card_lore_inspect, button)
-	var lore := card.card_text
 	if card.resolution_type == "combat":
-		lore += "\nОценка риска %d из 3 · %s" % [_risk(card), _prize(card)]
-	card_lore_inspect.call("present", card.title, _get_card_type_line(card), lore, art, annotation)
+		annotation += "\nОценка риска %d из 3 · %s" % [_risk(card), _prize(card)]
+	card_lore_inspect.call("present", card.title, _get_card_type_line(card), card.card_text, art, annotation)
 	card_lore_inspect.tree_exited.connect(_on_card_lore_closed)
 
 

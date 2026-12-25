@@ -42,6 +42,9 @@ def classify(paths, request="auto"):
         request = "release"
     if request == "auto" and any(p in ("scripts/memory/memory_viewer.gd", "scripts/core/run_save_service.gd", "scripts/dev/run_save_capture.gd", "scripts/dev/a1v2_capture.gd", "scripts/memory/memory_profile.gd", "scripts/dev/visual_polish_matrix.gd", "scripts/event/final_five_events.gd", "scripts/dev/final_five_capture.gd", "resources/cards/jack.tres", "scripts/dev/jack_event_capture.gd") for p in paths):
         request = "release"
+    # The gameplay core fixture itself runs only in the release lane.
+    if request == "auto" and "scripts/dev/gameplay_core_smoke.gd" in paths:
+        request = "release"
     if request == "release":
         return dict(mode="release", tests=list(ALL_TESTS),
                     scenes=list(SCREENS), reason="critical scope or requested release")
