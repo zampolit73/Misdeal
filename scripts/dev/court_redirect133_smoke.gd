@@ -73,8 +73,7 @@ func _verify_fixture(b: Control, key: String, session: Node) -> bool:
 	ok=_check(mo.size()==2 and mo[0].tactic=="defense" and mo[0].limit==12 and mo[1].tactic=="assault","actual Mage plan") and ok
 	ok=_check(ko.size()==1 and ko[0].tactic==FIXTURE.CASES[key].tactic,"actual Knight plan") and ok
 	if key=="negative":
-		var target: BattleUnit=ko[0].target.get_ref()
-		ok=_check(is_instance_valid(target) and target.visual_role=="ash_scrivener","real Hunt target") and ok
+		ok=_check(ko[0].target==null,"Knight holds without a nominated target") and ok
 	return ok
 
 func _fight(b: Control, key: String) -> void:
