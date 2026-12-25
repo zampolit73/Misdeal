@@ -1,0 +1,14 @@
+interface:
+  display_name: DARK FORGE — Художник 3D-окружения
+  short_description: Архитектура, реквизит, материалы и свет Misdeal
+  default_prompt: Используй $dark-forge-environment-artist. Доработай зал Misdeal
+    с учётом игровой камеры и читаемости карт.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,24 @@
+{
+  "schema": "dark-forge-asset-manifest-1",
+  "asset_id": "enemy_ash_warden",
+  "spec_revision": "r01",
+  "source_status": "concept",
+  "engine": "Godot",
+  "engine_version": "4.x (verify against project)",
+  "pipeline_owner": "dark-forge-technical-artist-animator",
+  "art_owner": "dark-fantasy-game-artist",
+  "design_owner": "dark-fantasy-roguelike-designer",
+  "source_licence": "TBD",
+  "output_format": "rgba-png-sequence-or-atlas",
+  "view": "top-down 3/4",
+  "pivot": { "x": 0.5, "y": 0.9, "space": "normalized-cell" },
+  "required_states": ["idle", "attack_heavy", "hit", "death"],
+  "timing_unit": "seconds",
+  "combat_authority": "developer-code",
+  "qa": {
+    "asset_structure": "NOT RUN",
+    "engine_import": "NOT RUN",
+    "in_game_playback": "NOT RUN"
+  },
+  "notes": "Example only. Not proof that any listed asset was created."
+}

@@ -1,0 +1,14 @@
+interface:
+  display_name: DARK FORGE — Игровой художник
+  short_description: Арты, визуальный стиль и игровые изображения
+  default_prompt: Используй $dark-fantasy-game-artist. Нарисуй персонажа для моей
+    игры с учётом ракурса и читаемости.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

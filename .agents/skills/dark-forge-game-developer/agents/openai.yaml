@@ -1,0 +1,14 @@
+interface:
+  display_name: DARK FORGE — Разработчик
+  short_description: Игры, механики и сборки на Godot, Unity, Unreal
+  default_prompt: Используй $dark-forge-game-developer. Создай небольшой игровой прототип
+    и проверь доступный способ запуска.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

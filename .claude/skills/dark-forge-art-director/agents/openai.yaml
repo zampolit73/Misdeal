@@ -1,0 +1,14 @@
+interface:
+  display_name: DARK FORGE — Арт-директор
+  short_description: Художественное направление и эталоны Misdeal
+  default_prompt: Используй $dark-forge-art-director. Сопоставь новую сцену Misdeal
+    с эталоном и определи правки.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

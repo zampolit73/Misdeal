@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**DARK FORGE 6.0 · 25 декабря 2026.** [Первый запуск Claude Code](forge/CLAUDE_START.md). Для нового сеанса сверить main и выполнить `python3 tools/dark_forge/shared.py check` и `brief`. Резервировать пути в board.json при совместной работе. Следующая игровая задача определяется владельцем.
+
 **Материалы города · 25 декабря 2026.** Сравнить gallery_west/east, watch_0–2 и castle_0–4 с [51759995869](https://github.com/zampolit73/Misdeal/actions/runs/51759995869). В table_3d_vigil.gd теги 24–26 используют общую проекцию и свет стен. Проверять блики на скатах при затмении и видимость стражника на фоне домов.
 
 **Масштаб города · 25 декабря 2026.** Сравнить gallery_west/east и castle_0–4 с [51756590900](https://github.com/zampolit73/Misdeal/actions/runs/51756590900). В table_3d_vigil.gd сохранить рисунок D416, видимость колокола, зазор под луной и малую яркость подвесных огней. Локальная геометрия двора 36 851 треугольник.

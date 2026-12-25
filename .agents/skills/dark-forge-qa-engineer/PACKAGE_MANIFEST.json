@@ -1,0 +1,136 @@
+{
+  "skill_name": "dark-forge-qa-engineer",
+  "version": "2.0.0",
+  "description": "Integrity inventory of the QA skill package; not game test evidence",
+  "excluded_managed_paths": [
+    "agents/openai.yaml",
+    "assets/icon.svg"
+  ],
+  "included_files": [
+    {
+      "path": "PROJECT_SETUP.md",
+      "size_bytes": 4010,
+      "sha256": "d12c7226592f9e14c385b7d4437b7c6c29cfe2c350413656844bc64cb77e41f2"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 4436,
+      "sha256": "aba0fa10cc9430f4a77b488eb0100d8d73473f7e41b8b48bcfc9732fcae37451"
+    },
+    {
+      "path": "SKILL.md",
+      "size_bytes": 13506,
+      "sha256": "16d30cae2727ddd27734a8e88b219d47073dbcfdec1e8676278a1f30a669eacc"
+    },
+    {
+      "path": "examples/VERTICAL_SLICE_QA.md",
+      "size_bytes": 1959,
+      "sha256": "e928853f55f0ff3bb1b1fdbb7e49a6d2fcce5f56707bac86e560b135eea5be00"
+    },
+    {
+      "path": "examples/sample_runs.jsonl",
+      "size_bytes": 491,
+      "sha256": "e9415691cf56fda7fa80395062721a844a43136baa8e5cc9bf4fd980bb19e42e"
+    },
+    {
+      "path": "references/ANIMATION_UI_ACCESSIBILITY.md",
+      "size_bytes": 2401,
+      "sha256": "1831c734afc65d2a75745899248acdec07aa63c4fb26d7f3619f4a5da47b2cff"
+    },
+    {
+      "path": "references/BUG_TRIAGE.md",
+      "size_bytes": 2374,
+      "sha256": "9270861c74233a569406007845e6f929b32bd90e90a3039309fa2732531dbb26"
+    },
+    {
+      "path": "references/DECKBUILDER_BALANCE.md",
+      "size_bytes": 4772,
+      "sha256": "45303407c69bf8cd2116d0890680b0abcb1152c36db49be1a9069b281e30da9e"
+    },
+    {
+      "path": "references/ENGINE_TESTING.md",
+      "size_bytes": 3096,
+      "sha256": "fd4c8a71f9d41d2bb323ecc2fb1051c3727f7c8f63fce717f9358e1dd7c53844"
+    },
+    {
+      "path": "references/EVIDENCE_AND_TELEMETRY.md",
+      "size_bytes": 4400,
+      "sha256": "e266c8e26152c446e4ea50e7321871403dc70e515d73bc3ecf987c861260403a"
+    },
+    {
+      "path": "references/PERFORMANCE_COMPATIBILITY.md",
+      "size_bytes": 1605,
+      "sha256": "49601500ba7f3ad5690f156917f7262ff61a31e14def9e70749824a3ba3bd2fa"
+    },
+    {
+      "path": "references/QA_STRATEGY_AND_GATES.md",
+      "size_bytes": 4636,
+      "sha256": "edc18df81fd38d2f861d3dcd4ed2b27a9db5264c58e8581f65edd7760f367809"
+    },
+    {
+      "path": "references/RELEASE_CI.md",
+      "size_bytes": 1705,
+      "sha256": "4f36081c2942d2d42863d0b29bb5f23ca5635e1bcc9f84acae5b64e2ffac758b"
+    },
+    {
+      "path": "references/ROGUELIKE_PROCGEN.md",
+      "size_bytes": 2755,
+      "sha256": "ccadbb8e5cdfe0284c7a29235378315c1fa55977f2c9628aa19265aac41bc5d4"
+    },
+    {
+      "path": "references/TEAM_HANDOFF.md",
+      "size_bytes": 5280,
+      "sha256": "841d229b74ea679458b26d01fb7af744c86c3d84ad7f1b6c45a3114198514a62"
+    },
+    {
+      "path": "scripts/qa_probe.py",
+      "size_bytes": 11900,
+      "sha256": "f7cf41c6ea5310872910e6971b20d23537313e88aa935d5a09bb7b5685d1cee5"
+    },
+    {
+      "path": "scripts/verify_skill.py",
+      "size_bytes": 3516,
+      "sha256": "416e4feff2f38efd68eec034cdb3bea7e26970e978308d930c608068dd96e396"
+    },
+    {
+      "path": "templates/BUG_REPORT.md",
+      "size_bytes": 913,
+      "sha256": "f91e1f957829b2f12fbbde664f35c36d0be0d2caa5b63b8bcf053b9b2fc9646b"
+    },
+    {
+      "path": "templates/QA_HANDOFF.md",
+      "size_bytes": 670,
+      "sha256": "0cb6176c6a621948b2fc510353e509afa6fadbc7856f08111b4f32b5b41928e1"
+    },
+    {
+      "path": "templates/QA_REPORT.md",
+      "size_bytes": 719,
+      "sha256": "e2fddeeb8a8bf78f5efc9f523818447ba5757ed04e59bd430d38cf649ba2f2c7"
+    },
+    {
+      "path": "templates/RELEASE_CHECKLIST.md",
+      "size_bytes": 1016,
+      "sha256": "e57921d82515dc8f3397d7dd23f71664fa4441fe99e60fd754e234dca72878ed"
+    },
+    {
+      "path": "templates/TEST_CASE.md",
+      "size_bytes": 682,
+      "sha256": "47eba5ff9615dfbeaf0b1d64d52df15b76a48c29a6c7cc9f31e971e8153ba49b"
+    },
+    {
+      "path": "templates/TEST_PLAN.md",
+      "size_bytes": 1220,
+      "sha256": "414c72900ef83fae7242ae31f4187f9b076e885c8a5f8d7aaca76295cc091d6d"
+    },
+    {
+      "path": "templates/qa_policy.example.json",
+      "size_bytes": 120,
+      "sha256": "07696828e35df90ce6725d0ccd891a2e534a9ec2f621753fe991f54dc96176cb"
+    },
+    {
+      "path": "tests/test_qa_probe.py",
+      "size_bytes": 8356,
+      "sha256": "4f2d10826719e9f22936955bebaa05a139543cd2fd48774854cd5eda708e1861"
+    }
+  ]
+}

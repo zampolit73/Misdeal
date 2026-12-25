@@ -1,0 +1,14 @@
+interface:
+  display_name: DARK FORGE — Оркестратор
+  short_description: Очередь и передача задач Misdeal между сессиями
+  default_prompt: Используй $dark-forge-orchestrator. Продолжи текущую задачу Misdeal
+    с последнего проверенного шага.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

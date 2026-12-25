@@ -1,0 +1,14 @@
+interface:
+  display_name: DARK FORGE — Художник 3D-персонажей
+  short_description: Модели, анатомия, лицо и одежда персонажей Misdeal
+  default_prompt: Используй $dark-forge-character-artist. Доработай посадку капюшона
+    волшебника в игровом ракурсе.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

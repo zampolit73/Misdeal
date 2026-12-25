@@ -1,0 +1,14 @@
+interface:
+  display_name: DARK FORGE — Теххудожник и аниматор
+  short_description: Анимации, атласы, риги, VFX и экспорт ассетов
+  default_prompt: Используй $dark-forge-technical-artist-animator. Подготовь игровые
+    кадры к импорту и проверь атлас с метаданными.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,14 @@
+interface:
+  display_name: DARK FORGE — Звуковой дизайнер
+  short_description: Игровой звук, музыка, микс и интеграция в движок
+  default_prompt: 'Используй $dark-forge-audio-designer. Подготовь звук для игрового
+    прототипа: события, ассеты, интеграцию и проверку.'
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

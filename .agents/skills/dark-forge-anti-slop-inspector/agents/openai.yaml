@@ -1,0 +1,14 @@
+interface:
+  display_name: DARK FORGE — Anti-Slop Inspector
+  short_description: Визуальный аудит игр, артов, UI, VFX и анимаций
+  default_prompt: Используй $dark-forge-anti-slop-inspector, чтобы проверить визуальное
+    качество игры и составить доказательный отчёт без изменений проекта.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

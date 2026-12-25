@@ -1,0 +1,14 @@
+interface:
+  display_name: DARK FORGE — Продюсер
+  short_description: DARK FORGE 3.0, управление сериями и приёмка игр
+  default_prompt: Используй $dark-forge-studio-producer. Определи критический путь
+    разработки и проверки для релиза игры.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

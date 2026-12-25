@@ -1,0 +1,14 @@
+interface:
+  display_name: DARK FORGE — UI/UX-дизайнер
+  short_description: Игровые экраны, управление и доступность UI
+  default_prompt: Используй $dark-forge-game-ui-ux-designer. Спроектируй экран награды
+    с состояниями, фокусом и контрактом данных.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

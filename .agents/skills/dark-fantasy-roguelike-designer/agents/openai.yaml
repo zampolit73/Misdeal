@@ -1,0 +1,14 @@
+interface:
+  display_name: DARK FORGE — Геймдизайнер
+  short_description: Механики, карточные системы, баланс и GDD
+  default_prompt: Используй $dark-fantasy-roguelike-designer. Разработай проверяемую
+    механику для небольшого карточного roguelike.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

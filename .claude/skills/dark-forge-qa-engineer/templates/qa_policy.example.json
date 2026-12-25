@@ -1,0 +1,7 @@
+{
+  "min_runs_for_rate": 30,
+  "max_softlocks": 0,
+  "max_crashes": 0,
+  "min_win_rate": 0.15,
+  "max_win_rate": 0.85
+}

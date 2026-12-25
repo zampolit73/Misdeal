@@ -1,0 +1,22 @@
+# TASK / HANDOFF — DF-[STREAM]-[NNN]
+
+- Название: [конкретный результат]
+- Версия: v1
+- Владелец: [Producer / Designer / Artist / Developer / UI-UX / Technical Artist / Audio Designer / QA / Visual Inspector / Art Director / Character Artist / Environment Artist / Orchestrator]
+- Статус: todo
+- Приоритет: [P0 / P1 / P2 / P3]
+- Зависимости: [ID или none]
+- Входные данные: [файлы, версии, решения пользователя]
+- Цель и игровой контекст: [зачем игроку/проекту]
+- In scope: [что входит]
+- Out of scope: [что не входит]
+- Ожидаемый deliverable: [тип файла/спецификации/кода, путь]
+- Технические требования: [форматы, параметры, API, ограничения, TBD]
+- Acceptance criteria:
+  - [ ] [конкретная проверка 1]
+  - [ ] [конкретная проверка 2]
+- Artifact stage: [spec / concept / source / export / engine_integrated / build]
+- Checks: [scope, PASS/FAIL/NOT RUN/BLOCKED, evidence, input revision, environment]
+- Принимающая роль: [владелец критерия; self-review или отдельный проверяющий]
+- Риски / вопросы: [...]
+- Передача следующей роли: [кому, что именно]
