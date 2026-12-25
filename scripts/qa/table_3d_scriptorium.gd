@@ -541,10 +541,16 @@ func _pennant(s: float) -> void:
 				rip-=0.068+0.043*sin(i*2.3)
 			rip-=0.217*exp(-pow((u-(0.838 if s>0 else 0.227))*24.0,2.0))
 			rip+=0.062*s*(u-0.5)
-			# Keep all vertices through row 21 unchanged. The patch ends at
+			# Keep all UVs through row 21 unchanged. The patch ends at
 			# v=0.747. Only the seven rows below it taper into torn strips.
 			var fall := 1.974*v+(crest+rip)*pow(v,6.0)
-			var drop := _warp_drop(i,s)*(row_v-v)*4.0 if row_v>v else 0.0
+			var drop := 0.0
+			if row_v>v:
+				# Keep the deepest cuts, but group intact warp into wider tongues.
+				var strand := _warp_drop(i,s)
+				var nearby := 0.5*(_warp_drop(maxi(i-2,0),s)+_warp_drop(mini(i+2,COLS),s))
+				var intact := smoothstep(0.12,0.26,strand)*(1.0-smoothstep(0.60,0.76,strand))
+				drop=lerpf(strand,nearby,0.55*intact)*(row_v-v)*4.0
 			# Keep the stud spacing at the top. The body opens out just below
 			# the suspension and draws inward again towards the torn tips.
 			var release := smoothstep(0.078,0.42,v)
@@ -564,6 +570,11 @@ func _pennant(s: float) -> void:
 			z+=0.035*sin(9*u+3.1*v+s)*v
 			z+=0.046*sin(35.0*pinch-5.2*v)*exp(-5.1*v)-0.018*exp(-11.0*v)
 			z+=0.062*sin(10.0*u+4.5*v+1.3*s)*v*v
+			# Shallow diagonal creases run from the tabs into the outer folds.
+			var tension := smoothstep(0.07,0.18,v)*smoothstep(0.11,0.39,lateral)
+			var ridge := lateral-0.86+0.68*v+0.038*s*sin(7.0*v+u*4.2)
+			z+=tension*(0.035*exp(-81.0*ridge*ridge)-0.018*exp(-120.0*pow(ridge+0.12,2)))
+			z+=release*smoothstep(0.78,1.0,lateral)*0.037*sin(10.1*v+u*4.5+s)
 			# Ease the outer threads inward where the selvedge has worn away.
 			if i==0 or i==COLS:
 				x-=signf(x)*smoothstep(0.24,0.81,v)*(0.007+0.006*sin(mini(j,21)*5.37+x*11.0+s))
@@ -608,8 +619,8 @@ func _pennant(s: float) -> void:
 				var hem := Vector3(0,-0.009,0.007)
 				face(a,p,p+hem,a+hem,SILK,3*s,end_uv)
 				# Uneven bundles of fibre taper from two points on the cut.
-				var length := 0.024+0.048*absf(sin(i*2.31+s))+0.113*pow(absf(cos(i*1.81+s)),9)
-				var tip := a.lerp(p,0.61)+Vector3(0.012*sin(i),-length,0.012)
+				var length := 0.012+0.032*absf(sin(i*2.31+s))+0.096*pow(absf(cos(i*1.81+s)),9)
+				var tip := a.lerp(p,0.61)+Vector3(0.006*sin(i),-length,0.012)
 				var root := uv[i-1]
 				var thread_uv := PackedVector2Array([root.lerp(uv[i],0.16),root.lerp(uv[i],0.85),
 					root.lerp(uv[i],0.61),root.lerp(uv[i],0.61)])
@@ -728,6 +739,7 @@ uniform float overcast;
 uniform vec3 hovered;
 uniform float restored;
 varying vec3 p;
+varying float drape_rest;
 varying vec3 n;
 float hash(vec2 s){
 	vec3 v=fract(s.xyx*vec3(0.1031,0.1030,0.0973));
@@ -751,6 +763,7 @@ float cloth_sway(float side,float fall){
 		+0.034*sin(3.43*hours+side*1.51-5.0*h));
 }
 void vertex(){
+	drape_rest=VERTEX.z+0.29*VERTEX.y-0.615;
 	if(abs(UV2.x-10.0)<0.2){
 		float t=hours*(1.25+night*0.44)+UV2.y;
 		float edge=UV.y*UV.y;
@@ -768,7 +781,7 @@ void vertex(){
 			float fall=3.47-VERTEX.y;
 			float sway=cloth_sway(side,fall);
 			float force_scale=cloth_pressure(side);
-			vec2 yz=vec2(VERTEX.y,VERTEX.z+0.29*VERTEX.y-0.615);
+			vec2 yz=vec2(VERTEX.y,drape_rest);
 			for(int j=6;j>=0;j--){
 				float band=float(j)/6.0;
 				float hinge=0.283*float(j);
@@ -776,11 +789,16 @@ void vertex(){
 				float slow=sin(hours*1.85+side*1.31-5.23*band+0.33*u);
 				float fast=sin(3.43*hours-7.9*band+side*1.51+1.14*u);
 				float bend=force_scale*flex*((j==0?0.071:0.014)
-					+(0.078+0.049*band)*slow+(0.032+0.046*band)*fast);
+					+(0.078+0.049*band)*slow+(0.024+0.032*band)*fast);
 				vec2 pivot=vec2(3.47-hinge,-5.488+0.03*hinge);
 				vec2 delta_yz=yz-pivot;
 				yz=pivot+cos(bend)*delta_yz+sin(bend)*vec2(delta_yz.y,-delta_yz.x);
 			}
+			// A travelling twist crosses the cloth. The free ends respond last.
+			float delay=2.16*hours-2.74*fall+side*1.18;
+			float lift=force_scale*smoothstep(0.12,1.91,fall);
+			yz.y+=lift*(0.129*u*sin(delay+1.58*u)+0.028*smoothstep(0.75,1.02,UV.y)
+				*sin(1.84*delay+9.0*u));
 			yz.x+=0.65*sway*sway/max(fall,0.1);
 			VERTEX.x-=side*sway;
 			VERTEX.y=yz.x;
@@ -1375,25 +1393,35 @@ void fragment(){
 			// sill separate inward folds from edges lifted by the wind.
 			float facing_sky=max(0.0,dot(cloth_axis,normalize(vec3(0.88*side,0.48,0.18))));
 			float facing_lamp=max(0.0,dot(cloth_axis,normalize(vec3(0.66*side,-0.62,0.32))));
-			float fold_shade=smoothstep(-0.058,0.043,p.z+5.506-0.053*UV.y*UV.y);
+			float fold_shade=smoothstep(-0.058,0.043,drape_rest+5.506-0.053*UV.y*UV.y);
 			float facet=clamp(0.50+0.37*cloth_axis.z+0.46*slope+0.14*fold_shade,0.24,1.32);
 			float velvet=pow(1.0-abs(cloth_axis.z),1.7);
 			float glint=pow(max(0.0,dot(cloth_axis,normalize(vec3(0.46*sign(value),0.19,0.87)))),9.0);
 			float sill=smoothstep(-0.45,0.44,sign(value)*(UV.x-0.5));
 			vec3 sky_edge=mix(vec3(0.121,0.175,0.324),vec3(0.46,0.109,0.024),crisis);
 			vec3 cloth=mix(vec3(0.13,0.006,0.019),vec3(0.32,0.021,0.036),0.75*nap+0.25*fleck);
-			cloth=mix(cloth,ink*1.52,panel_mask);
+			// Sample the original dye along the light axis for a raised thread edge.
+			vec2 step_uv=vec2(0.0057*side,-0.0046);
+			float high=textureGrad(standard_map,stamp+step_uv,cloth_dx,cloth_dy).r;
+			float low=textureGrad(standard_map,stamp-step_uv,cloth_dx,cloth_dy).r;
+			float relief=clamp(4.5*(low-high),-1.0,1.0)*panel_mask;
+			float floss=smoothstep(0.065,0.32,ink.r)*panel_mask;
+			float satin=0.76+0.24*visible_yarn*sin(679.0*UV.x+912.0*UV.y+warp);
+			cloth=mix(cloth,ink*vec3(1.33,1.44,1.65),panel_mask);
+			cloth*=1.0+0.46*min(relief,0.0);
+			cloth+=vec3(0.37,0.116,0.046)*satin*(max(relief,0.0)+floss*(0.23+0.47*glint));
 			// The eastern hanging faces the chapel. Preserve the heraldry.
 			float exposed_edge=smoothstep(0.28,0.49,beam)*(1.0-panel_mask);
 			float worn_wool=exposed_edge*(0.36+0.28*side+0.36*fleck)*smoothstep(0.22,0.82,UV.y);
 			cloth=mix(cloth,vec3(0.33,0.084,0.058),bleach*0.34+worn_wool*0.47);
 			cloth*=1.0-0.18*exposed_edge*(1.0-fleck);
-			float gather=0.55+0.45*smoothstep(-0.037,0.061,p.z+5.525-0.049*UV.y);
+			float gather=0.55+0.45*smoothstep(-0.037,0.061,drape_rest+5.525-0.049*UV.y);
 			cloth*=facet*wear*(1.0+yarn)*gather;
 			float anchor_d=min(abs(beam-0.202),abs(beam-0.432));
 			float under_tab=1.0-smoothstep(0.038,0.082,anchor_d);
 			cloth*=1.0-0.58*under_tab*(1.0-smoothstep(0.051,0.084,UV.y));
-			cloth+=vec3(0.128,0.014,0.017)*glint+sky_edge*sill*(0.31*velvet+0.39*glint);
+			float pile=0.56+0.44*grain(vec2(34.0*UV.x+nap,8.0*UV.y));
+			cloth+=pile*(vec3(0.111,0.019,0.038)*glint+sky_edge*sill*(0.34*velvet+0.29*glint));
 			cloth+=sky_edge*facing_sky*facing_sky*sill*0.52;
 			float nap_light=pow(max(0.0,1.0-abs(cloth_axis.z)),2.7);
 			cloth+=vec3(0.269,0.051,0.044)*nap_light*(0.24+0.76*facing_lamp);
@@ -1430,6 +1458,14 @@ void fragment(){
 				wool+=sky_edge*velvet*(0.04+0.08*loose)*tuft;
 				col=mix(col,wool,bare);
 			}
+			// Worn couched cord along the existing welt. Filter the stitches
+			// down to their mean coverage before the gaps become subpixel.
+			float running=0.73+0.27*sin(368.0*UV.y+side)*(1.0-smoothstep(0.003,0.008,aa));
+			float rubbed_out=smoothstep(0.55,0.76,UV.y+0.08*(fleck-0.5));
+			float cord=(0.27+0.73*fleck)*running*(1.0-rubbed_out)*smoothstep(0.05,0.13,UV.y);
+			float seam=1.0-smoothstep(0.001,0.003+aa,abs(beam-0.445));
+			float trim=abs(value)>4.5?1.0:0.42*seam*min(1.0,0.003/aa);
+			col+=vec3(0.49,0.217,0.072)*trim*cord*gather*(0.55+0.68*facing_lamp+0.47*glint);
 		}else{
 			float worn=0.68+0.32*chip+0.12*fine;
 			// A faded six-pointed ornament woven into the near curtain.

@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Знамёна первого акта · 25 декабря 2026.** Сравнивать castle_0/2/4 в 960×540 и banner_west/east, banner_stitch в 1280×720 с [51670061231](https://github.com/zampolit73/Misdeal/actions/runs/51670061231). Проверять LIVE_STANDARD_PASS D416. Стол, камера и Хранитель без изменений.
+
 **Фонари на подоконниках · 25 декабря 2026.** Сравнивать castle_0/2/3 и masonry_west/east с [51658537066](https://github.com/zampolit73/Misdeal/actions/runs/51658537066). Новые дубли lantern_0/1 в 1280×720, 24 кадра при 12 Гц. Контроль LIVE_LANTERN_PASS. Геометрия _sill_lamp и расчёт теней согласованы на восьми прутьях радиуса 0.154.
 
 **Каменные проёмы · 25 декабря 2026.** Сверять castle_0/2/3 в 960×540 с [51655711965](https://github.com/zampolit73/Misdeal/actions/runs/51655711965). _arch_flowers и _bay_return в table_3d_scriptorium.gd. В table_3d_stage.gd параметр city_light получает то же значение, что и district_id.
