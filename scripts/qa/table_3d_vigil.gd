@@ -910,6 +910,21 @@ float noise_at(vec2 v){
 	return mix(mix(hash(q),hash(q+vec2(1,0)),f.x),mix(hash(q+vec2(0,1)),hash(q+vec2(1)),f.x),f.y);
 }
 float cloud(vec2 v){return noise_at(v)*0.58+noise_at(v*2.54)*0.28+noise_at(v*5.38)*0.14;}
+// Rotated octaves hide the noise lattice. Filter the smallest billows
+// against the pixel footprint before they start to shimmer in the hall.
+float billows(vec2 pos,float footprint){
+	mat2 spin=mat2(vec2(0.8,0.6),vec2(-0.6,0.8));
+	float total=0.0;
+	float weight=0.52;
+	for(int j=0;j<5;j++){
+		float fade=1.0-smoothstep(0.28,0.84,footprint);
+		total+=weight*fade*(noise_at(pos)-0.5);
+		pos=spin*pos*2.05+vec2(13.73,8.92);
+		footprint*=2.05;
+		weight*=0.49;
+	}
+	return 0.5+total;
+}
 // Profile in pane coordinates. The chin recedes below a projecting brow.
 float passer(float x,float y,float beat){
 	float jaw=abs(x-0.041-0.37*(y-0.36))-0.114+0.44*max(y-0.424,0.0);
@@ -1124,8 +1139,13 @@ vec3 ward_light(vec3 base,vec3 surface,float time_s,float dawn_mix,float siege_m
 	for(int tap=0;tap<4;tap++){
 		vec3 q=eye+ray*(25.30+(float(tap)+0.5)*step_len);
 		float drift_air=noise_at(vec2(q.x*0.59+q.z*0.34-time_s*0.116,q.y*1.47+q.z*0.21));
-		float stratum=1.0-smoothstep(0.76,3.63,q.y-0.44*drift_air);
-		float extinction=(0.013+0.025*drift_air)*stratum;
+		// Low fog collects in the lanes and thins above the roof ridge.
+		// Advect in world space so adjacent facades share the same bank.
+		float strata=noise_at(vec2(q.x*0.92+q.z*0.21-time_s*0.21,q.y*3.83+drift_air*1.9));
+		float height=q.y-0.84*drift_air-0.28*strata;
+		float stratum=1.0-smoothstep(0.19,2.54,height);
+		float hollow=exp(-1.74*abs(height-0.16))*smoothstep(0.23,0.74,strata);
+		float extinction=0.005+(0.014+0.018*drift_air)*stratum+0.086*hollow;
 		float trans=exp(-extinction*step_len);
 		// Broad shafts through cloud breaks, narrow towards the lunar side.
 		float slope=mix(0.53,-0.45,west);
@@ -1134,7 +1154,7 @@ vec3 ward_light(vec3 base,vec3 surface,float time_s,float dawn_mix,float siege_m
 		float beam=smoothstep(0.32,0.78,opening)*(1.0-0.53*cover_mix);
 		float lift=exp(-0.82*abs(q.y-1.61))*west;
 		float flare=siege_mix*(1.0-smoothstep(0.42,2.56,q.y))*(0.44+0.18*sin(2.3*time_s+q.x));
-		vec3 source=air_tint+light_tint*(0.105+0.52*beam+0.42*lift+flare);
+		vec3 source=air_tint*0.87+light_tint*(0.083+0.38*beam+0.32*lift+flare+0.26*hollow);
 		scatter+=through*(1.0-trans)*source;
 		through*=trans;
 	}
@@ -1208,7 +1228,7 @@ void fragment(){
 			float slates=noise_at(vec2(p.x*8.0+p.z*3.4,p.y*19.0));
 			col+=rim_sky*(0.037+0.097*slates)*slope;
 		}
-		float aerial=0.036+0.31*far_bank+0.09*hill_fog+0.10*hollow;
+		float aerial=0.029+0.25*far_bank+0.07*hill_fog+0.086*hollow;
 		col=mix(col,mix(rim_sky,haze,0.31+0.48*hollow),aerial);
 		col+=rim_sky*0.19*siege*hill_fog*glow;
 		// Reflected light in the gap between the gate and the upper town.
@@ -1259,81 +1279,67 @@ void fragment(){
 		float flicker=0.89+0.11*sin(seed*1.37+t*5.1)+0.07*cos(seed+t*7.4);
 		col=mix(vec3(0.42,0.115,0.027),vec3(1.09,0.74,0.32),wick)*flicker*(0.56+0.44*frame_edge);
 	}else if(mat<0.5){
-		// A waning disc, veiled by the same cloud bank that crosses the west keep.
+		// Shared view through both windows. A fixed moon behind two moving
+		// decks keeps the direction of the terminator independent of wind.
 		vec2 lunar=p.xy-vec2(-17.24,2.93);
 		float d=length(lunar);
-		float corona=exp(-d*d*0.36);
-		float vapor=cloud(p.xy*vec2(0.347,0.785)-vec2(drift*0.87,0));
-		float sky=1.0-smoothstep(-4.51,6.73,p.y);
-		float spread=0.64+0.48*vapor+0.21*fog;
-		col=vec3(0.014,0.028,0.062)+vec3(0.141,0.266,0.438)*spread*sky;
-		col+=vec3(0.032,0.061,0.136)*vapor;
-		float disk=1.0-smoothstep(0.478,0.529,d);
-		float umbra=smoothstep(0.46,0.523,length(lunar-vec2(0.211,0.148)));
-		float cover=cloud(p.xy*vec2(0.94,2.67)-vec2(0.132*t,0.007*t));
-		float bank_edge=smoothstep(-1.28,0.84,lunar.x-0.46*lunar.y+3.6*overcast-1.31+0.65*vapor);
-		float shadow_bank=bank_edge*overcast;
-		float veil=(1.0-smoothstep(0.37,0.75,cover)*0.88)*(1.0-0.87*shadow_bank);
-		col*=1.0-0.37*shadow_bank;
-		col+=vec3(0.249,0.361,0.471)*corona*(0.31+0.35*vapor+0.12*veil);
-		col+=vec3(0.59,0.618,0.651)*disk*(0.06+0.85*umbra)*veil;
-		col+=vec3(0.031,0.055,0.085)*smoothstep(0.34,0.73,cover)*corona;
-		vec3 inferno=vec3(0.075,0.026,0.063)+vec3(0.68,0.169,0.043)*spread*sky*(0.56+0.44*glow);
-		inferno+=vec3(0.24,0.072,0.04)*fog*ground;
-		inferno+=vec3(0.52,0.129,0.052)*disk*umbra*veil*(1.0-red);
-		// Cloud wisps travel at a different velocity to the low fog.
-		float wisp=cloud(p.xy*vec2(0.49,2.03)+vec2(-0.62*drift,0.41*vapor));
-		float underlight=smoothstep(0.41,0.71,wisp)*(1.0-smoothstep(0.66,0.89,wisp));
-		vec2 delta=vec2(abs(p.x)-17.63,p.y-1.42);
-		float vault=exp(-dot(delta*vec2(0.34,0.5),delta*vec2(0.34,0.5)));
-		col+=vec3(0.068,0.107,0.154)*underlight*(0.24+0.55*vault);
-		col+=vec3(0.078,0.119,0.179)*vault*(0.44+vapor);
-		col+=vec3(0.15,0.195,0.23)*corona*underlight;
-		col*=1.0-0.31*shadow_bank*corona;
-		inferno+=vec3(0.22,0.061,0.008)*underlight*vault;
-		col=mix(col,inferno,red);
-		// The same cloud noise catches the characteristic light of each sky.
-		float folds=cloud(p.xy*vec2(0.48,1.56)-vec2(t*0.208,0.013*t));
-		float horizon=1.0-smoothstep(0.64,4.81,p.y+1.83*(folds-0.51));
-		vec3 sky_mix=vec3(0.0);
-		if(dawn>0.0){
-			vec3 dusk=mix(vec3(0.049,0.091,0.16),vec3(0.68,0.361,0.173),horizon);
-			float cloudline=smoothstep(0.28,0.72,folds);
-			col=mix(dusk,vec3(0.103,0.124,0.166),0.67*cloudline);
-			col+=vec3(0.18,0.101,0.068)*exp(-abs(folds-0.397)*16.0)*horizon;
-			col+=vec3(0.31,0.25,0.17)*corona+vec3(0.92,0.94,0.67)*disk*umbra*veil;
-			sky_mix+=col*dawn;
-		}
-		if(siege>0.0){
-			float streak=cloud(vec2(p.x*0.97-t*0.24,p.y*2.19));
-			float rift=smoothstep(0.27,0.78,horizon+0.35*streak-0.56*folds);
-			col=mix(vec3(0.029,0.045,0.101),vec3(0.47,0.142,0.061),rift);
-			col+=vec3(0.44,0.096,0.012)*horizon*streak+vec3(0.125,0.106,0.155)*folds;
-			col+=vec3(0.66,0.14,0.024)*corona*(1.0-folds);
-			col+=vec3(0.88,0.56,0.21)*(1.0-smoothstep(0.69,0.72,d))*(1.0-0.83*folds);
-			sky_mix+=col*siege;
-		}
-		if(eclipse>0.0){
-			float wave=0.5+0.5*sin(4.6*p.x+2.4*folds+1.1*t+sin(p.y*2.0+t)*1.3);
-			vec3 aurora=vec3(0.032,0.73,0.61)*pow(wave,3.0)*smoothstep(0.37,0.72,folds);
-			col=vec3(0.037,0.026,0.104)+vec3(0.044,0.217,0.237)*horizon+aurora*0.18;
-			col+=vec3(0.22,0.116,0.355)*vapor*(1.0-horizon);
-			float theta=atan(lunar.y,lunar.x+0.00001);
-			float edge=d-0.74-0.014*sin(13.0*theta+t*2.5);
-			float ray=0.54+0.23*sin(17.0*theta+t*1.5)+0.19*cos(27.0*theta-t);
-			col+=vec3(0.245,0.58,0.52)*exp(-abs(edge)*(4.7-3.18*ray));
-			col=mix(vec3(0.018,0.008,0.052),col,smoothstep(-0.045,0.004,edge));
-			col+=vec3(0.81,1.0,0.92)*exp(-abs(edge)*32.0);
-			float etching=exp(-abs(d-1.24)*47.0)*smoothstep(-0.55,0.04,cos(13.0*theta-0.56*t));
-			col+=vec3(0.12,0.24,0.23)*etching;
-			sky_mix+=col*eclipse;
-		}
-		// Break the smooth gradient with thin, wind-sheared cloud below the disc.
-		vec2 scud=vec2(p.x*1.21-drift*1.38,p.y*4.5+0.72*vapor+0.28*p.x);
-		float streaks=cloud(scud+1.8*folds);
-		float edge_light=smoothstep(0.43,0.62,streaks);
-		col=sky_mix*(1.0-0.41*edge_light*(1.0-0.75*disk));
-		col+=vec3(0.075,0.064,0.053)*horizon*edge_light*(1.0-edge_light)*3.0;
+		float px=clamp(max(fwidth(p.x),fwidth(p.y)),0.003,0.18);
+		float horizon=1.0-smoothstep(1.09,4.68,p.y);
+		vec3 zenith=dawn*vec3(0.055,0.095,0.173)+siege*vec3(0.062,0.051,0.102)+eclipse*vec3(0.032,0.047,0.095);
+		vec3 sunset=dawn*vec3(0.76,0.403,0.196)+siege*vec3(0.78,0.206,0.063)+eclipse*vec3(0.057,0.283,0.312);
+		vec3 sky=mix(zenith,sunset,horizon);
+		vec3 light_dye=dawn*vec3(1.0,0.897,0.701)+siege*vec3(1.0,0.484,0.188)+eclipse*vec3(0.53,0.86,0.92);
+		float radius=0.51+0.19*siege+0.23*eclipse;
+		float edge=d-radius;
+		float disc=1.0-smoothstep(-0.59*px,0.59*px,edge);
+		float halo=exp(-max(0.0,edge)*1.53);
+		float diffuse=exp(-d*d*0.31);
+		sky+=light_dye*(0.131*diffuse+0.128*halo);
+		vec2 unit_xy=lunar/radius;
+		vec3 sphere=vec3(unit_xy,sqrt(max(0.0,1.0-dot(unit_xy,unit_xy))));
+		vec3 solar=normalize(mix(vec3(-0.73,-0.49,-0.57),vec3(-0.25,0.38,0.92),siege));
+		float incidence=dot(sphere,solar);
+		float day=smoothstep(-0.056-px,0.083+px,incidence);
+		float maria=billows(unit_xy*3.26+vec2(5.1,3.4),px*3.26/radius);
+		float basin=smoothstep(0.43,0.66,maria);
+		float grain=noise_at(unit_xy*17.6)*(1.0-smoothstep(0.014,0.041,px));
+		float albedo=0.99-0.27*basin+0.067*grain;
+		vec3 earthshine=sky*0.51+vec3(0.027,0.032,0.046);
+		vec3 moon=light_dye*albedo*(0.94+0.44*sqrt(max(0.0,incidence)));
+		moon=mix(earthshine,moon,day);
+		moon=mix(moon,vec3(0.013,0.017,0.033),eclipse);
+		col=mix(sky,moon,disc);
+		// Preserve a clean occulting limb. Irregular radial streamers are
+		// tied to the disc, while thin foreground cloud veils the rim.
+		vec2 ray=lunar/max(d,0.01);
+		float streamer=noise_at(ray*4.32+vec2(8.71,1.35));
+		float corona=exp(-max(0.0,edge)*(3.1+4.6*streamer));
+		float rim=exp(-abs(edge)/max(0.026,px*0.49));
+		col+=light_dye*eclipse*(0.93*rim+(1.0-disc)*corona*(0.39+0.55*streamer));
+
+		// Sheared high clouds catch dusk on the underside. A second
+		// sample toward the light separates ridges from shaded interiors.
+		vec2 upper=p.xy*vec2(0.63,1.41)-vec2(0.073*t,0.009*t);
+		float curl=cloud(upper*0.62+vec2(0.023*t,4.7));
+		upper+=vec2(0.51,0.84)*(curl-0.5);
+		float high=billows(upper,px*1.4);
+		vec2 toward=-lunar/max(0.1,d);
+		float neighbour=billows(upper+vec2(0.0,-0.17)+toward*0.102,px*1.4);
+		float deck=smoothstep(0.34,0.71,high+0.067*overcast);
+		float gilded=clamp(0.14+3.7*(high-neighbour),0.0,1.0);
+		vec3 shade=zenith*0.71+vec3(0.052,0.049,0.059);
+		vec3 cloud_light=shade+sunset*(0.09+0.44*gilded)*horizon;
+		cloud_light+=light_dye*(0.057+0.34*gilded)*diffuse;
+		col=mix(col,cloud_light,deck*(0.68+0.13*overcast)*(1.0-0.39*disc));
+		vec2 front=p.xy*vec2(0.95,2.68)-vec2(t*(0.226+0.044*siege),0.017*t);
+		front.y+=0.42*noise_at(front*0.57)+0.16*p.x;
+		float veil=billows(front,px*2.68);
+		float density=smoothstep(0.48,0.75,veil+0.082*overcast);
+		float silver=4.0*density*(1.0-density);
+		vec3 lower=shade*0.78+sunset*horizon*(0.095+0.16*silver);
+		lower+=light_dye*halo*(0.14+0.27*silver);
+		col=mix(col,lower,density*(0.68+0.18*overcast)*(1.0-0.28*disc));
+		col+=light_dye*(0.105*halo*silver+0.058*diffuse*deck);
 	}else if(mat<4.5){
 		float light_side=abs(dot(normalize(n),vec3(-0.87,0.13,0.47)));
 		float stone=0.72+0.21*noise_at(p.xy*6.0)+0.14*hash(floor(p.xy*14.0));
@@ -1483,15 +1489,19 @@ void fragment(){
 		float density=low*(0.32+fog_amount*0.77)*(0.15+fog*0.69);
 		density+=0.19*mist*ground;
 		if(mat>2.5&&mat<3.5)density*=0.27;
-		float wraith=cloud(vec2(p.x*0.97-drift*1.23,p.y*3.3+0.31*fog));
-		density+=0.26*smoothstep(0.33,0.71,wraith)*low*(1.0-smoothstep(1.41,2.72,p.y));
+		float wraith=cloud(vec2(p.x*0.97-drift*1.23,p.y*3.3+0.72*fog+p.z*0.14));
+		float bank_height=p.y+0.42-0.67*vapour-0.34*fog;
+		float ribbon=exp(-abs(bank_height)*1.72)*smoothstep(0.27,0.73,wraith);
+		density+=0.47*ribbon*(0.63+0.37*overcast);
 		density*=0.23+0.36*smoothstep(14.8,22.0,-p.z);
 		// The smoke catches the first small fires, well before the whole sky turns red.
 		float onset=step(1.5,town_phase)*(1.0-smoothstep(2.0,3.0,town_phase));
 		vec2 ember=vec2((abs(p.x)-0.49*(7.85-p.z))*0.79,(p.y+0.86)*1.14);
 		col+=onset*vec3(0.41,0.088,0.008)*exp(-dot(ember,ember))*glow;
 		if(mat>3.5) density*=0.19;
-		col=mix(col,haze*1.15,clamp(density,0.0,0.86));
+		vec3 fog_light=haze*1.07+ribbon*(dawn*vec3(0.156,0.147,0.145)
+			+siege*vec3(0.32,0.106,0.063)+eclipse*vec3(0.066,0.206,0.237));
+		col=mix(col,fog_light,clamp(density,0.0,0.74));
 		col+=vec3(0.11,0.052,0.019)*cinder*ground*mist;
 		if(mat>3.5){
 			float wear=noise_at(p.xy*vec2(29.0,18.0));
