@@ -1,3 +1,5 @@
+**Город в окнах зала · 25 декабря 2026.** Original procedural shutters, sills, iron lanterns, rose tracery, sky, masonry and slate shading in scripts/qa/table_3d_vigil.gd. No external textures.
+
 **Знамёна первого акта · 25 декабря 2026.** Original procedural velvet, stitching and hem detail in scripts/qa/table_3d_scriptorium.gd. Unmodified shared D416 artwork.
 
 **Город за окнами · CITYARC24 · 24 декабря 2026.** Original procedural Act I skyline, geometry, movement and lighting from the [approved study](https://github.com/zampolit73/Misdeal/commit/882498e1a7392af0bd8018c15ccdd1ba71c2ef97) in scripts/qa/table_3d_vigil.gd. Existing banner and stonework, no external inputs or new imports.

@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Город в окнах зала · 25 декабря 2026.** Сверять gallery_west/east, watch_0–2 в 1280×720 и castle_0–4 в 960×540 с [51745988049](https://github.com/zampolit73/Misdeal/actions/runs/51745988049). Изменения ограничены table_3d_vigil.gd. Проверять границы IV/V и IX/X, читаемость фигур на мосту и свет затмения.
+
 **Знамёна первого акта · 25 декабря 2026.** Сравнивать castle_0/2/4 в 960×540 и banner_west/east, banner_stitch в 1280×720 с [51670061231](https://github.com/zampolit73/Misdeal/actions/runs/51670061231). Проверять LIVE_STANDARD_PASS D416. Стол, камера и Хранитель без изменений.
 
 **Фонари на подоконниках · 25 декабря 2026.** Сравнивать castle_0/2/3 и masonry_west/east с [51658537066](https://github.com/zampolit73/Misdeal/actions/runs/51658537066). Новые дубли lantern_0/1 в 1280×720, 24 кадра при 12 Гц. Контроль LIVE_LANTERN_PASS. Геометрия _sill_lamp и расчёт теней согласованы на восьми прутьях радиуса 0.154.
