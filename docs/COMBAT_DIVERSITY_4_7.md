@@ -136,3 +136,8 @@ python3 scripts/ci/verify_armory_slot_pressure.py /tmp/armory-cases.json /tmp/ar
 
 Independent workflow `.github/workflows/armory-slot-pressure.yml` replays
 and checks exact committed rows, and uploads both actual ledgers/logs.
+
+Orders 1.0 (25 December 2026) changed Hunt, so all 60 spread_hunt cases and
+8 spread_hunt controls were re-recorded on bd7225e7. The packed and
+spread_assault rows stayed identical. Conclusions above describe the
+original run.

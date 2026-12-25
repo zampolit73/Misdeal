@@ -225,6 +225,11 @@ func _opening(b: Control, policy: String) -> void:
 			desired = Vector2(500.0-42.0*i,edge+23.0*i if upper else edge-23.0*i)
 			var order := PRESETS.step("hunt","farthest")
 			order.target = weakref(other)
+			if heroes.size() == 1 and actor.visual_role == "knight":
+				# Hunt strikes hounds on the way. Assault runs past them to the
+				# handler and leaves the committed lunge path.
+				order = PRESETS.step("assault")
+				order.target = weakref(b.kennels_tactics.handler)
 			controller.plans[actor.visual_role].orders.assign([order])
 		actor.position = actor._clamp_to_placement_regions(desired)
 		_check(actor.placement_enabled and actor.position == desired,"legal actual opening "+actor.visual_role)

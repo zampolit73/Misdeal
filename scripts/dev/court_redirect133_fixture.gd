@@ -4,8 +4,8 @@ extends Node
 const CASES := {
 	"positive": {"tactic":"assault","y":0.0,"title":"Суд Безмолвных · смена цели",
 		"desc":"Маг впереди, Рыцарь сзади. Оба пристава сначала преследуют Мага, затем по приговору меняют цель на Рыцаря."},
-	"negative": {"tactic":"hunt","y":1.0,"title":"Суд Безмолвных · без смены цели",
-		"desc":"Контрольный бой: обратная высота расстановки и охота Рыцаря на Писаря. Метка Мага не должна менять цель приставов."}
+	"negative": {"tactic":"defense","y":1.0,"title":"Суд Безмолвных · без смены цели",
+		"desc":"Контрольный бой: обратная высота расстановки, Рыцарь держит позицию. Метка Мага не должна менять цель приставов."}
 }
 var case_id := ""
 
@@ -44,10 +44,7 @@ func setup(b: Control, key: String) -> bool:
 	var front_y: float = CASES[key].y
 	var heroes: Array[BattleUnit] = []
 	var points: Dictionary = {}
-	var scribe: BattleUnit
 	for u: BattleUnit in b.units:
-		if u.team == 1 and u.visual_role == "ash_scrivener":
-			scribe = u
 		if u.team != 0 or not u.alive:
 			continue
 		if not u.placement_enabled or u.combat_started or u.placement_regions.size()!=1 or u.visual_role not in [front,"knight"]:
@@ -64,7 +61,7 @@ func setup(b: Control, key: String) -> bool:
 				return false
 		heroes.append(u)
 		points[u.visual_role]=p
-	if heroes.size()!=2 or not is_instance_valid(scribe):
+	if heroes.size()!=2:
 		return false
 	var plan: Node=b.combat_plan_controller
 	if not is_instance_valid(plan) or not plan.editable() or plan.plans.size()!=2:
@@ -74,13 +71,7 @@ func setup(b: Control, key: String) -> bool:
 	var hold: Array[Dictionary]=[{"tactic":"defense","priority":"nearest","condition":"time","limit":12,"target":null},
 		{"tactic":"assault","priority":"nearest","condition":"time","limit":4,"target":null}]
 	var move: Array[Dictionary]=[]
-	if tactic=="hunt":
-		var slot: int=plan.first_wave_enemies.find(scribe)
-		if slot<0:
-			return false
-		move.append({"tactic":"hunt","priority":"support","condition":"time","limit":4,"target":weakref(scribe),"spawn_slot":slot})
-	else:
-		move.append({"tactic":"assault","priority":"nearest","condition":"time","limit":4,"target":null})
+	move.append({"tactic":tactic,"priority":"nearest","condition":"time","limit":4,"target":null})
 	for u in heroes:
 		u.position=points[u.visual_role]
 		u.z_index=int(u.position.y)

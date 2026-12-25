@@ -91,7 +91,13 @@ func _opening(b: Control, policy: String) -> void:
 			var region: Rect2 = actor.placement_regions[0]
 			var edge := region.position.y+actor.body_radius if upper else region.end.y-actor.body_radius
 			desired = Vector2(500.0-42.0*i,edge+23.0*i if upper else edge-23.0*i)
-			var order := PRESETS.step("hunt","farthest")
+			if b.enemy_formation_variant == 0:
+				# From the rear the party is still moving when the second lunge
+				# commits, so that lunge lands on empty ground.
+				desired = Vector2(290.0-42.0*i,region.position.y+actor.body_radius+23.0*i)
+			# Hunt strikes hounds on the way and ends the fight before a second
+			# lunge. Assault runs past them, which these paths need.
+			var order := PRESETS.step("assault","farthest")
 			order.target = weakref(other)
 			controller.plans[actor.visual_role].orders.assign([order])
 		actor.position = actor._clamp_to_placement_regions(desired)
