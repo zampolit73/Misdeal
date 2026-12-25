@@ -322,6 +322,9 @@ func ux_sample(action: String, detail: String = "") -> void:
 		print("UX22_EVENT ", JSON.stringify({"ms":Time.get_ticks_msec(),"action":action,"detail":detail,"resolved":cards_resolved}))
 
 func _ready() -> void:
+	var preferences := preload("res://scripts/ui/player_settings.gd").new()
+	preferences.name = "PlayerSettings"
+	add_child(preferences)
 	if OS.is_debug_build() and "--ux22-observe" in OS.get_cmdline_user_args():
 		# Fail closed if a launcher requested isolation but the OS ignored it.
 		var root := OS.get_environment("MISDEAL_UX22_PROFILE").replace("\\","/")
@@ -709,7 +712,10 @@ func has_blood_ledger_knowledge() -> bool:
 	return not outcome.is_empty() and outcome != "closed"
 
 func get_party_hp_multiplier() -> float:
-	match get_party_size():
+	return _hp_for_size(get_party_size())
+
+func _hp_for_size(count: int) -> float:
+	match count:
 		1:
 			return SOLO_PARTY_HP_MULTIPLIER
 		2:
@@ -720,7 +726,10 @@ func get_party_hp_multiplier() -> float:
 			return 1.0
 
 func get_party_damage_multiplier() -> float:
-	match get_party_size():
+	return _damage_for_size(get_party_size())
+
+func _damage_for_size(count: int) -> float:
+	match count:
 		1:
 			return SOLO_PARTY_DAMAGE_MULTIPLIER
 		2:
@@ -731,15 +740,21 @@ func get_party_damage_multiplier() -> float:
 			return 1.0
 
 func get_party_attack_interval_multiplier() -> float:
-	match get_party_size():
+	return _attack_interval_for_size(get_party_size())
+
+func _attack_interval_for_size(count: int) -> float:
+	match count:
 		1:
 			return SOLO_PARTY_ATTACK_INTERVAL_MULTIPLIER
 		_:
 			return 1.0
 
 func get_party_move_speed_multiplier() -> float:
+	return _move_speed_for_size(get_party_size())
+
+func _move_speed_for_size(count: int) -> float:
 	var footwear := preload("res://scripts/event/final_five_events.gd").movement_multiplier(self)
-	return footwear * (SOLO_PARTY_MOVE_SPEED_MULTIPLIER if get_party_size() == 1 else 1.0)
+	return footwear * (SOLO_PARTY_MOVE_SPEED_MULTIPLIER if count == 1 else 1.0)
 
 func get_enemy_hp_multiplier() -> float:
 	match get_party_size():
@@ -953,8 +968,10 @@ func get_hero_unit_data(role: String) -> UnitData:
 	push_warning("Could not load hero UnitData: %s" % path)
 	return null
 
-func get_effective_hero_stats(role: String, raw_hp_delta: float = 0.0, preview_artifact: ArtifactData = null, preview_upgrade: HeroUpgradeData = null) -> Dictionary:
-	if not is_role_in_party(role):
+func get_effective_hero_stats(role: String, raw_hp_delta: float = 0.0, preview_artifact: ArtifactData = null, preview_upgrade: HeroUpgradeData = null, joining: String = "", scar: bool = false) -> Dictionary:
+	var count := get_party_size() + int(not joining.is_empty())
+	var new_scar := scar and RESCUE_SCAR_DATA.has(joining) and not has_rescue_scar(joining)
+	if not is_role_in_party(role) and (joining.is_empty() or role != joining):
 		return {}
 
 	var data := get_hero_unit_data(role)
@@ -1008,16 +1025,18 @@ func get_effective_hero_stats(role: String, raw_hp_delta: float = 0.0, preview_a
 		splash_damage += artifact.splash_damage_bonus
 		move_speed *= artifact.move_speed_multiplier
 		if artifact.effect == "scar_strength" and role == protagonist_role:
-			damage *= 1.0 + artifact.effect_value * minf(rescue_scar_roles.size(), artifact.effect_threshold)
-		if artifact.effect == "solo_damage" and get_party_size() == 1:
+			damage *= 1.0 + artifact.effect_value * minf(rescue_scar_roles.size() + int(new_scar), artifact.effect_threshold)
+		if artifact.effect == "solo_damage" and count == 1:
 			damage *= artifact.effect_value
 
-	hp *= get_party_hp_multiplier()
-	damage *= get_party_damage_multiplier()
-	attack_interval = maxf(0.2, attack_interval * get_party_attack_interval_multiplier())
-	move_speed *= get_party_move_speed_multiplier()
+	hp *= _hp_for_size(count)
+	damage *= _damage_for_size(count)
+	attack_interval = maxf(0.2, attack_interval * _attack_interval_for_size(count))
+	move_speed *= _move_speed_for_size(count)
 	if role == protagonist_role:
 		hp -= get_total_protagonist_hp_penalty()
+		if new_scar:
+			hp -= get_rescue_scar_hp_penalty(joining)
 		match starting_style:
 			"blood_oath": move_speed *= 0.92
 			"shadow_hunter": attack_range -= 10.0
@@ -1051,6 +1070,19 @@ func get_effective_hero_stats(role: String, raw_hp_delta: float = 0.0, preview_a
 		"base_dps": base_damage / maxf(0.01, base_attack_interval),
 		"dps": damage / maxf(0.01, attack_interval)
 	}
+
+func recruitment_preview(joining: String, scar: bool) -> String:
+	if not can_recruit_companion(joining):
+		return ""
+	var hero := protagonist_role
+	var before := get_hero_max_hp(hero)
+	var after := float(get_effective_hero_stats(hero, 0.0, null, null, joining, scar).hp)
+	var total := 0
+	for member in Array(party_roles) + [joining]:
+		total += ceili(get_effective_hero_stats(member, 0.0, null, null, joining, scar).hp)
+	return "%s в отряде · %d героя\n%s, макс. HP %d → %d\nВсего макс. HP %d" % [
+		_get_memory_role_name(joining), get_party_size() + 1, _get_memory_role_name(hero), ceili(before), ceili(after), total]
+
 
 func get_hero_max_hp(role: String) -> float:
 	return float(get_effective_hero_stats(role).get("hp", 0.0))
@@ -1210,7 +1242,9 @@ func clear_wizard_debt() -> void:
 	wizard_debt_active = false
 
 func is_major_upgrade_due_for_active_card() -> bool:
-	var card := get_active_card()
+	return major_upgrade_due(get_active_card())
+
+func major_upgrade_due(card: RunCardData) -> bool:
 	if card == null or card.resolution_type != "combat" or card.card_id == BOSS_CARD_ID:
 		return false
 	if card.tier < 0 or card.tier > 2:

@@ -123,6 +123,7 @@ func open_menu() -> void:
 		message = SAVE.instance().error_message
 	var callbacks: Array[Callable] = [close_menu, save_now, load_now, save_exit, main_menu]
 	status = PAUSE_VISUAL.build(menu, callbacks, can_save, message)
+	RunState.get_node("PlayerSettings").mount(menu, Vector2(558, 655))
 	get_tree().paused=true
 
 func close_menu() -> void:

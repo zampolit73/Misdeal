@@ -23,6 +23,7 @@ var return_button: Button
 var review_button: Button
 var review_dialog: CanvasLayer
 var completed := false
+var enemy_tip: Label
 
 func is_production_mode() -> bool:
 	return true
@@ -203,6 +204,8 @@ func start_planned_battle() -> void:
 	battle._on_fight_pressed()
 
 func _on_combat_beginning() -> void:
+	if is_instance_valid(enemy_tip):
+		enemy_tip.hide()
 	# BattleUnit starts its own executor after the intro; do not advance clocks here.
 	return_button.visible = false
 	if using_classic:
@@ -251,7 +254,50 @@ func _pick_enemy(point: Vector2) -> BattleUnit:
 			distance = gap
 	return nearest
 
+func _inspect_enemy(point: Vector2) -> void:
+	if is_instance_valid(enemy_tip):
+		enemy_tip.hide()
+	if not editable() or picking_target or not (ui.field.visible or ui.overview.visible):
+		return
+	var enemy := _pick_enemy(point)
+	if enemy == null:
+		return
+	if enemy_tip == null:
+		enemy_tip = Label.new()
+		enemy_tip.name = "EnemyReadout"
+		enemy_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		enemy_tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		enemy_tip.add_theme_font_size_override("font_size", 17)
+		enemy_tip.add_theme_color_override("font_color", Color("f4d5a3"))
+		var plate := StyleBoxFlat.new()
+		plate.bg_color = Color("170f0af5")
+		plate.border_color = Color("91683c")
+		plate.set_border_width_all(1)
+		plate.set_content_margin_all(9)
+		enemy_tip.add_theme_stylebox_override("normal", plate)
+		ui.add_child(enemy_tip)
+	var kind := "Дальний бой" if enemy.attack_range > 110.0 else "Ближний бой"
+	if enemy.support_heal_amount > 0:
+		kind = "Лекарь"
+	elif enemy.splash_radius > 0:
+		kind = "Удар по площади"
+	if enemy.is_boss:
+		kind = "Босс · " + kind
+	enemy_tip.text = "%s · %s\nHP %d/%d   ·   Урон %s" % [enemy.display_name, kind,
+		ceili(enemy.hp), ceili(enemy.max_hp), String.num(enemy.damage, 1)]
+	enemy_tip.reset_size()
+	var bounds := get_viewport().get_visible_rect().size
+	var x := point.x + 54.0
+	if x + enemy_tip.size.x > bounds.x - 8:
+		x = point.x - enemy_tip.size.x - 54.0
+	enemy_tip.position = Vector2(maxf(8, x), clampf(point.y - 48, 8, bounds.y - enemy_tip.size.y - 8))
+	enemy_tip.show()
+
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and is_instance_valid(ui) and is_instance_valid(ui.field):
+		_inspect_enemy(event.position)
+	elif is_instance_valid(enemy_tip) and (event is InputEventMouseButton or event is InputEventKey):
+		enemy_tip.hide()
 	if not picking_target:
 		return
 	if event.is_action_pressed("ui_cancel") or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT):

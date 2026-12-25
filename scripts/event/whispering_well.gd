@@ -68,6 +68,9 @@ func _ready() -> void:
 	CHOICE_COPY.gold(pay_button, COIN_PRICE)
 	for button in [accept_button, pay_button, leave_button]:
 		CHOICE_COPY.prepare(button)
+	if RunState.can_recruit_companion("mage"):
+		CHOICE_COPY.recruitment(accept_button, "mage", true)
+		CHOICE_COPY.recruitment(pay_button, "mage", false)
 	choice_view.build(self, choices, $Title, wizard_line, description_label, result_label,
 		[gold_label], [accept_button, pay_button, leave_button])
 

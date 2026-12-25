@@ -137,6 +137,12 @@ func _build_choice_view() -> void:
 	for button in cards:
 		if button.visible:
 			CHOICE_COPY.prepare(button)
+	var role := String({"ash_rest":"ranger", "rattling_bridge":"ranger", "black_altar":"mage",
+		"chained_prisoner":"knight", "last_camp":"knight"}.get(active_card.card_id, ""))
+	if not role.is_empty() and RunState.can_recruit_companion(role):
+		CHOICE_COPY.recruitment(choice_a, role, true)
+		if active_card.card_id in ["black_altar", "last_camp"]:
+			CHOICE_COPY.recruitment(choice_b, role, false)
 	choice_view.build(panel, row, title_label, wizard_line, description_label, result_label,
 		[gold_label, artifacts_label], cards)
 

@@ -40,6 +40,7 @@ func _ready() -> void:
 	status_label.add_theme_font_override("font", TYPOGRAPHY.face())
 	_style_wizard_greeting()
 	preload("res://scripts/table/table_presentation.gd").new().install(self, true)
+	RunState.get_node("PlayerSettings").mount(self, Vector2(912, 22))
 
 func _style_wizard_greeting() -> void:
 	# One legible point size for all four live menu responses and both greetings.

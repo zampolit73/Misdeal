@@ -9,6 +9,17 @@ static func reward_gold(button: Button, amount: int) -> void:
 	button.text += "\n\n" + reward
 
 
+static func recruitment(button: Button, role: String, scar: bool) -> void:
+	var preview := RunState.recruitment_preview(role, scar)
+	if preview.is_empty():
+		return
+	button.set_meta("event_body", preview)
+	button.set_meta("event_outcome", preview)
+	if scar:
+		button.set_meta("event_cost", "%s −%d HP" % [RunState.get_rescue_scar_title(role), RunState.get_rescue_scar_hp_penalty(role)])
+		button.set_meta("event_kind", "КРОВЬ")
+
+
 static func gold(button: Button, price: int) -> void:
 	button.set_meta("event_cost", "−%d золота" % price)
 	button.set_meta("event_kind", "МОНЕТА")

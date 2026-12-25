@@ -738,7 +738,10 @@ func _on_offer_inspect_requested(button: Button) -> void:
 	button.grab_focus()
 	card_lore_inspect = CARD_LORE_INSPECT_SCENE.instantiate() as Control
 	mount_table_modal(card_lore_inspect, button)
-	card_lore_inspect.call("present", card.title, _get_card_type_line(card), card.card_text, art, annotation)
+	var lore := card.card_text
+	if card.resolution_type == "combat":
+		lore += "\nОценка риска %d из 3 · %s" % [_risk(card), _prize(card)]
+	card_lore_inspect.call("present", card.title, _get_card_type_line(card), lore, art, annotation)
 	card_lore_inspect.tree_exited.connect(_on_card_lore_closed)
 
 
@@ -1066,11 +1069,41 @@ func _get_card_type_line(card: RunCardData) -> String:
 		_:
 			return card.type_label
 
+# Ordinal estimate, never a win probability. No reward generation or RNG.
+func _risk(card: RunCardData) -> int:
+	if card.card_id in [RunState.BOSS_CARD_ID, "crypt_guard", "death_wager"]:
+		return 3
+	var level := clampi(card.tier + 1, 1, 3)
+	var hp := 0.0
+	var maximum := 0.0
+	for role in RunState.party_roles:
+		hp += RunState.get_hero_current_hp(role)
+		maximum += RunState.get_hero_max_hp(role)
+	if hp < maximum * 0.6:
+		level += 1
+	if RunState.is_wizard_marked_card(card.card_id):
+		level += 1
+	return mini(level, 3)
+
+
+func _prize(card: RunCardData) -> String:
+	match card.card_id:
+		RunState.BOSS_CARD_ID:
+			return "ФИНАЛ"
+		"death_wager":
+			return "ВЫБОР"
+		"crypt_guard":
+			return "ЗОЛОТО" if RunState.get_available_artifact_ids().is_empty() else "РЕЛИКВИЯ"
+	return "РАЗВИТИЕ" if RunState.major_upgrade_due(card) else "ЗОЛОТО"
+
+
 func _get_hint_text(card: RunCardData) -> String:
 	if RunState.has_active_card():
 		return "ПОВТОРИТЬ"
 	if card.card_id == RunState.BOSS_CARD_ID:
 		return "ПРИНЯТЬ ВЫЗОВ"
+	if card.resolution_type == "combat":
+		return "РИСК %d/3 · %s" % [_risk(card), _prize(card)]
 	return "ВЫБРАТЬ"
 
 

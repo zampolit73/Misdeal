@@ -20,11 +20,20 @@ func _run() -> void:
 	seed(31017)
 	state.reset_run()
 	state.choose_protagonist("knight")
+	var paid: String = state.recruitment_preview("mage", false)
+	var blood: String = state.recruitment_preview("mage", true)
+	if not _check(paid.contains("330 → 225") and blood.contains("330 → 213"), "Recruitment includes compensation and scar"): return
+	if not _check(state.get_party_size() == 1 and state.rescue_scar_roles.is_empty(), "Preview mutated party"): return
 	state.change_hero_hp("knight", -35.0)
 	state.cards_resolved = 3
 	var battle := await _open_battle("grave_bell")
 	var hero: Node = battle.units[0]
 	var starting_hp: float = hero.hp
+	var planner: Node = battle.combat_plan_controller
+	var enemy: Node2D = planner.first_wave_enemies[0]
+	planner._inspect_enemy(enemy.get_global_transform_with_canvas().origin - Vector2(0, 35))
+	if not _check(is_instance_valid(planner.enemy_tip) and planner.enemy_tip.visible and planner.enemy_tip.text.contains("Урон"), "Enemy hover in preparation"): return
+	await _capture("ux30_enemy_hover.png")
 	battle.combat_plan_controller.start_planned_battle()
 	if not await _wait_for_result(battle): return
 	if not _check(state.last_battle_won and hero.hp < starting_hp and hero.hp > 0, "Grave Bell must be a wounded victory"): return
@@ -124,6 +133,25 @@ func _run() -> void:
 	await _capture("battle_result_v2_defeat.png")
 	battle.last_deal_refuse_button.pressed.emit()
 	if not await _at_scene("/run_end/run_end.tscn"): return
+	state.reset_run()
+	state.choose_protagonist("knight")
+	state.current_offer_ids.assign(["bone_patrol", "lost_purse"])
+	await _swap("res://scenes/table/table.tscn")
+	await create_timer(1.0).timeout
+	var hint: String = current_scene._get_hint_text(state.get_card("bone_patrol"))
+	if not _check(hint.contains("РИСК") and hint.contains("РАЗВИТИЕ"), "First combat estimate"): return
+	await _capture("ux30_table.png")
+	state.active_card_id = "whispering_well"
+	state.gold = 35
+	await _swap("res://scenes/event/whispering_well.tscn")
+	if not _check(current_scene.accept_button.accessibility_description.contains("213") and current_scene.pay_button.accessibility_description.contains("225"), "Well projections"): return
+	await _capture("ux30_recruit.png")
+	await _swap("res://scenes/main/main.tscn")
+	current_scene.get_node("SettingsButton").pressed.emit()
+	await _capture("ux30_settings.png")
+	var options: Node = state.get_node("PlayerSettings")
+	if not _check(options.dialog.visible, "Settings opened"): return
+	options.dialog.hide()
 	print("GAMEPLAY_CORE_NATIVE_PASS")
 	await create_timer(1.0).timeout
 	quit()
