@@ -69,11 +69,11 @@ func _town(district: int) -> void:
 				var a := anchor+Vector3(3.52*(u-0.5),-1.67*u*(1.0-u)+side*u*0.26,0)
 				var b := anchor+Vector3(3.52*(v-0.5),-1.67*v*(1.0-v)+side*v*0.26,0)
 				rod(a,b,0.008,BRIDGE,0.47)
-				if i%3==1:
+				if i in [1,5,12,17]:
 					rod(a,a-Vector3.UP*0.114,0.008,BRIDGE,0.66)
-					shaft(a-Vector3.UP*0.125,0.064,0.017,0.049,BRIDGE,1.61,6)
-					shaft(a-Vector3.UP*0.233,0.041,0.049,0.111,16,float(i),6)
-					shaft(a-Vector3.UP*0.249,0.046,0.055,0.023,BRIDGE,1.16,6)
+					shaft(a-Vector3.UP*0.125,0.043,0.015,0.049,BRIDGE,1.61,6)
+					shaft(a-Vector3.UP*0.233,0.026,0.033,0.111,16,float(i),6)
+					shaft(a-Vector3.UP*0.249,0.031,0.037,0.023,BRIDGE,1.16,6)
 	elif district==1:
 		for p: Vector3 in [Vector3(-9.30,0.31,-14.64),Vector3(-11.47,0.57,-15.12),Vector3(10.01,0.42,-17.33),Vector3(12.47,0.86,-17.29)]:
 			if p.x<0:
@@ -98,12 +98,23 @@ func _town(district: int) -> void:
 	else:
 		# Shattered north towers lift away from their foundations.
 		for side: float in [-1,1]:
-			for i in range(31):
-				var x := side*(9.7+_seed(i+121)*4.56)
-				var p := Vector3(x,0.45+3.29*_seed(i+155),-18.37)
-				var r := 0.023+0.068*_seed(i+312)
-				shaft(p,r*0.3,r,2.4*r,17,float(i),5)
-				shaft(p+Vector3.UP*2.4*r,r,0.001,0.92*r,17,float(i),5)
+			for i in range(23):
+				# Broken masonry loses mass as it rises. Keep each shard rigid.
+				var key := i+(63 if side>0 else 0)
+				var y := 0.45+3.29*_seed(key+155)
+				var x := side*(9.7+_seed(key+121)*4.56)
+				var p := Vector3(x,y,-18.37-2.1*_seed(key+51))
+				var r := (0.023+0.075*_seed(key+312))*(1.0-0.17*y)
+				var a := p+Vector3(-1.0,0.12,0.22)*r
+				var b := p+Vector3(0.54,0.78,0.18)*r
+				var c := p+Vector3(0.76,-0.47,-0.35)*r
+				var d := p+Vector3(-0.13,-0.66-_seed(key),0.48)*r
+				var e := p+Vector3(-0.37,0.16,-0.96)*r
+				face(a,b,c,d,17,float(key))
+				face(b,a,e,e,17,float(key))
+				face(c,b,e,e,17,float(key))
+				face(d,c,e,e,17,float(key))
+				face(a,d,e,e,17,float(key))
 		# Hooded pilgrims in single file with irregular gaps, below the rose.
 		for i in range(5):
 			var mid := Vector3(0,0,-16.45-0.08*(i%2))
@@ -211,9 +222,26 @@ func _keep(p: Vector3,r: float,spire: bool, gallery := false) -> void:
 		var front := Vector3(-signf(p.x)*0.40,0,0.9165)
 		_dormer(p+front*r*0.88+Vector3.UP*height*0.18,front,r*0.26)
 	else:
-		for j: int in range(11):
-			var b := p+Vector3.BACK.rotated(Vector3.UP,TAU*j/11.0)*r
-			block(b+Vector3.UP*r*0.146,Vector3(r*0.345,r*0.31,r*0.32),WALL)
+		# Course the parapet around its radius, with chipped coping stones.
+		var count := 15 if p.x<0 else 12
+		for j: int in range(count):
+			var out := Vector3.BACK.rotated(Vector3.UP,TAU*j/count)
+			var run := Vector3.UP.cross(out)*r*0.124
+			var b := p+out*r*1.013
+			var wear := _seed(j+27)
+			var height := Vector3.UP*r*(0.215+0.064*wear)
+			for layer in range(2):
+				var foot := b+height*0.5*layer
+				var edge := run*(1.0-0.063*layer)
+				var rise := height*0.485
+				var front := foot+out*r*0.132
+				var back := foot-out*r*0.132
+				var cut := rise*(0.56+0.44*wear) if layer==1 else rise
+				face(front-edge,front+edge,front+edge+cut,front-edge+rise,WALL,0.82+wear*0.48)
+				face(front+edge,back+edge,back+edge+cut,front+edge+cut,WALL,0.74)
+				face(back-edge,front-edge,front-edge+rise,back-edge+rise,WALL,0.69)
+				face(front-edge+rise,front+edge+cut,back+edge+cut,back-edge+rise,WALL,1.5)
+				face(back+edge,back-edge,back-edge+rise,back+edge+cut,WALL,0.82)
 
 # A projecting sill, narrow jambs and two sloping stones around each
 # west light. Each opening sits tangent to the round wall, below the corbels.
@@ -312,15 +340,17 @@ func _gatehouse(p: Vector3) -> void:
 	shaft(staff,0.021,0.015,0.879,WALL)
 	shaft(staff+Vector3.UP*0.874,0.045,0.001,0.103,SLATE)
 	# Two tapered tongues on the watch standard. UV.y runs down the fly.
-	for j: int in range(2):
-		for i: int in range(12):
+	for j: int in range(8):
+		for i: int in range(24):
 			var coords := PackedVector2Array()
 			var verts := PackedVector3Array()
 			for corner: Vector2 in [Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.DOWN]:
-				var u := (i+corner.x)/12.0
-				var v := (j+corner.y)*0.5
+				var u := (i+corner.x)/24.0
+				var v := (j+corner.y)/8.0
 				coords.append(Vector2(u,v))
-				verts.append(staff+Vector3((0.91-0.22*v)*u,0.83-0.39*v+u*(0.127*v-0.235)-0.085*u*u*absf(2.0*v-1.0),0.012))
+				var tear := pow(u,7.0)*(0.112*(1.0-absf(2.0*v-1.0))+0.046*_seed(roundi(8*v)))
+				var sag := 0.073*sin(PI*u)*(0.73+0.27*v)
+				verts.append(staff+Vector3((0.91-0.22*v)*u-tear,0.83-0.355*v+u*(0.104*v-0.211)-sag,0.012))
 			face(verts[0],verts[1],verts[2],verts[3],STANDARD,1.0,coords)
 
 # Recessed attic with two slate returns seated in the parent roof.
@@ -362,12 +392,19 @@ func _belfry(p: Vector3) -> void:
 		shaft(pinn,0.103,0.074,0.62,WALL,1.38,6)
 		shaft(pinn+Vector3.UP*0.58,0.114,0.009,0.51,SLATE,1.45,6)
 	_arcade(floor_at+outward*0.264+Vector3.UP*0.535,across*0.34,0.23,0.06)
+	# Timber braces and the beam bear the weight of the bell above the bay.
+	var beam := floor_at+Vector3.UP*0.646
+	rod(beam-across*0.36,beam+across*0.36,0.049,WALL,0.47)
+	for s: float in [-1,1]:
+		var joint := beam+across*0.328*s
+		rod(joint+outward*0.245,joint-outward*0.245,0.037,WALL,0.66)
+		rod(joint-Vector3.UP*0.231+outward*0.217,beam+across*0.153*s+outward*0.217,0.024,WALL,0.53)
 	var back := floor_at-outward*0.31+Vector3.UP*0.1
 	var rise := Vector3.UP*0.636
 	face(back-across*0.38,back+across*0.38,back+across*0.38+rise,back-across*0.38+rise,20)
 	# The bell uses local coordinates. Its yoke is the origin for both swings.
 	_profile(Vector3.ZERO,[Vector4(0,-372,0,0),Vector4(0,-372,184,184),
-		Vector4(0,-349,191,191),Vector4(0,-325,164,164),Vector4(0,-265,138,138),
+		Vector4(0,-349,191,191),Vector4(0,-332,182,182),Vector4(0,-325,164,164),Vector4(0,-314,172,172),Vector4(0,-305,155,155),Vector4(0,-265,138,138),
 		Vector4(0,-118,112,112),Vector4(0,-75,91,91),Vector4(0,-52,27,27),
 		Vector4(0,0,24,24)],19,1.0,16)
 	shaft(Vector3(0,-0.43,0),0.017,0.012,0.39,19,3.0,7)
@@ -410,7 +447,7 @@ func _belfry(p: Vector3) -> void:
 # onto its own depth. This preserves the clear notch beneath the west moon.
 func _high_ward(side: float) -> void:
 	for tier in range(3):
-		var count: int = [26,19,14][tier]
+		var count: int = [35,24,17][tier]
 		var lane: float = [16.12,16.55,17.01][tier] if side>0 else [15.67,15.41,15.03][tier]
 		for j in range(count):
 			var key := 103*tier+j+(53 if side>0 else 0)
@@ -423,9 +460,11 @@ func _high_ward(side: float) -> void:
 			var skyline := 1.43-0.69*tier+0.24*sin(x*2.64+side)+0.48*_seed(key+1)
 			skyline-=0.53*exp(-channel*channel*2.3)
 			var roof := floori(5.99*_seed(key+213))
-			var rise := width*(0.57+_seed(key+321)*0.71)
+			if roof>=3 and roof<=4 and key%4!=0:
+				roof=5 if key%2==0 else 0
+			var rise := width*(0.41+_seed(key+321)*0.57)
 			if roof==3:
-				rise*=1.52
+				rise*=1.46
 			if side<0 and absf(x-17.24)<1.41:
 				skyline=minf(skyline,1.51-rise)
 			var z := -29.89+3.15*tier+0.47*_seed(key+29)
@@ -449,8 +488,8 @@ func _ridge_house(x: float, y: float, z: float, width: float, rise: float, roof:
 	var b := eave+span
 	var tint := float(key+1)
 	# A projected course stays level as the eye looks down the hill.
-	var floors := 6.0+floorf(2.99*_seed(key+420))
-	var bays := clampf(roundf(width*4.5),1.0,5.0)
+	var floors := 7.0+floorf(2.99*_seed(key+420))
+	var bays := clampf(roundf(width*5.6),2.0,6.0)
 	face(a+bottom,b+bottom,b,a,21,tint,PackedVector2Array([
 		Vector2(0,floors),Vector2(bays,floors),Vector2(bays,0),Vector2.ZERO]))
 	var near := a if x>0 else b
@@ -470,9 +509,13 @@ func _ridge_house(x: float, y: float, z: float, width: float, rise: float, roof:
 		var ridge := eave+up+span*0.22*(_seed(key+47)-0.5)
 		face(a,b,ridge,ridge,22,tint)
 		face(near,ridge,ridge+depth,near+depth,23,tint)
-		if roof==5:
-			var chimney := eave+span*0.56+up*0.32
-			var cap := chimney+Vector3.UP*(0.14+up.y*0.62)
+		var end := ridge+lip
+		for side: Vector3 in [a,b]:
+			var drip := side+lip
+			face(drip,end,end-Vector3.UP*0.035,drip-Vector3.UP*0.035,23,tint)
+		if roof==5 or key%3==0:
+			var chimney := eave+span*0.46+up*0.16+lip
+			var cap := chimney+Vector3.UP*(0.13+up.y*(0.67+0.36*_seed(key+128)))
 			var width_vec := span*0.25
 			face(chimney,chimney+width_vec,cap+width_vec,cap,22,tint)
 			face(cap-width_vec*0.16,cap+width_vec*1.16,cap+width_vec*1.16+Vector3.UP*0.052,cap-width_vec*0.16+Vector3.UP*0.052,23,tint)
@@ -965,8 +1008,8 @@ void vertex(){
 		VERTEX.x+=x;
 		VERTEX.y+=-0.56+0.16*(x-9.0)+0.045*sin((2.1+0.16*seed)*t+seed*3.2);
 	}else if(mat>16.5){
-		VERTEX.x+=0.069*sin(VERTEX.y*6.4+seed);
-		VERTEX.y+=0.27*cos(t*1.29+seed*5.13);
+		VERTEX.x+=0.044*sin(t*0.53+seed);
+		VERTEX.y+=0.19*cos(t*0.91+seed*5.13);
 		VERTEX.x+=0.11*sin(t*0.81+seed*4.3);
 	}else if(mat>15.5){
 		VERTEX.x+=0.012*sin(2.1*t+0.086*seed);
@@ -1113,7 +1156,7 @@ void vertex(){
 		float gust=sin(t*1.77+1.17*town_phase-UV.x*5.1);
 		float flex=UV.x*(0.62+0.25*town_phase+0.21*overcast);
 		VERTEX.y+=flex*(0.089*gust+0.041*cos(t*4.18-UV.x*8.6));
-		VERTEX.z+=flex*0.21*sin(6.4*UV.x-2.36*t);
+		VERTEX.z+=flex*(0.15*sin(6.4*UV.x-2.36*t)+0.065*sin(13.9*UV.x+1.43*UV.y-2.37*t));
 		VERTEX.x+=0.103*VERTEX.y;
 	}
 	if((mat>0.5&&mat<3.5)||(mat>13.5&&mat<15.5)) VERTEX.x-=sign(VERTEX.x)*0.103*VERTEX.y;
@@ -1198,7 +1241,7 @@ void fragment(){
 		float hollow=1.0-smoothstep(0.29,2.39,p.y+0.56*hill_fog);
 		vec3 rim_sky=dawn*vec3(0.59,0.282,0.186)+siege*vec3(0.52,0.092,0.068)+eclipse*vec3(0.067,0.46,0.51);
 		vec3 rock=dawn*vec3(0.061,0.042,0.11)+siege*vec3(0.074,0.027,0.064)+eclipse*vec3(0.017,0.054,0.10);
-		float grade=0.67+0.49*fract(seed*0.618);
+		float grade=0.48+0.78*fract(seed*0.618);
 		col=rock*grade*(mat>22.5?0.72:(mat>21.5?0.55:1.0));
 		if(mat<21.5){
 			vec2 plot=UV;
@@ -1209,28 +1252,40 @@ void fragment(){
 			float detail=1.0-smoothstep(0.12,0.46,fwidth(plot.x));
 			float sill=fract(plot.y);
 			float head=abs(fract(plot.x)-0.5);
-			float arch=0.24*head+0.14;
+			float arch=0.26*head+0.21+0.063*home;
+			float plaster=noise_at(vec2(p.x*19.2+seed,p.y*10.4));
+			float sill_beam=smoothstep(0.406,0.498,max(pane.x,pane.y));
+			float brace=1.0-smoothstep(0.03,0.095,abs(pane.x-0.91*pane.y));
+			float timber=step(0.52,fract(seed*0.312));
+			col+=vec3(0.121,0.111,0.094)*plaster*(0.29+0.51*grade);
+			col*=1.0-detail*(0.33*sill_beam+0.21*brace*timber);
 			float lamp=(1.0-smoothstep(0.128,0.235,pane.x))*smoothstep(arch,arch+0.12,sill)
-				*(1.0-smoothstep(0.57,0.67,sill));
+				*(1.0-smoothstep(0.51,0.59,sill));
 			float mullion=smoothstep(0.01,0.067,pane.x);
 			lamp*=1.0-0.63*detail*(1.0-mullion);
 			col*=1.0-0.66*lamp-0.26*exp(-12.0*sill);
 			col+=rim_sky*0.067*detail*(1.0-smoothstep(0.01,0.079,abs(sill-0.68)))*(1.0-1.73*head);
-			float lit=step(0.73+0.08*siege+0.11*eclipse,home)*(silent?0.0:1.0);
+			float lit=step(0.67+0.11*siege+0.19*eclipse,home)*(silent?0.0:1.0);
 			float hearth=hash(cell+seed*0.43);
-			lit*=0.29+0.54*hearth;
+			lit*=0.24+0.49*hearth;
 			col*=0.72+0.26*noise_at(vec2(p.x*8.3,p.y*1.9))+0.13*home;
 			vec3 glass=dawn*vec3(1.0,0.61,0.24)+siege*vec3(1.0,0.26,0.047)+eclipse*vec3(0.46,0.64,0.61);
 			col+=glass*lamp*lit*(0.82+0.16*sin(t*1.91+home*193.0));
-			col+=rim_sky*0.14*(1.0-smoothstep(0.0,0.19,UV.x));
+			col+=rim_sky*0.165*(1.0-smoothstep(0.0,0.19,UV.x));
 		}else{
 			float slope=abs(dot(n,vec3(0.76,0.52,-0.38)));
 			float slates=noise_at(vec2(p.x*8.0+p.z*3.4,p.y*19.0));
-			col+=rim_sky*(0.037+0.097*slates)*slope;
+			col+=rim_sky*(0.049+0.168*slates)*slope;
 		}
-		float aerial=0.029+0.25*far_bank+0.07*hill_fog+0.086*hollow;
+		float aerial=0.028+0.206*far_bank+0.073*hill_fog+0.096*hollow;
 		col=mix(col,mix(rim_sky,haze,0.31+0.48*hollow),aerial);
-		col+=rim_sky*0.19*siege*hill_fog*glow;
+		// A low drifting veil unifies adjacent houses without flattening
+		// the upper silhouettes. Catch light in the gaps between terraces.
+		float passage_y=p.y+0.19*(-p.z-24.0);
+		float smoke=cloud(vec2(p.x*0.74-0.083*t,p.z*0.41+passage_y*2.3+hill_fog));
+		float drift_band=exp(-abs(passage_y-1.3*smoke)*2.25);
+		col=mix(col,rim_sky*0.42+0.42*haze,drift_band*0.36*(0.34+smoke));
+		col+=rim_sky*0.16*siege*hill_fog*glow;
 		// Reflected light in the gap between the gate and the upper town.
 		if(p.x<0.0){
 			vec2 portal=vec2(p.x*38.85/(7.85-p.z)+17.48,3.99+(p.y-3.99)*38.85/(7.85-p.z)-1.27);
@@ -1238,13 +1293,20 @@ void fragment(){
 			col+=gleam*(0.29+0.13*hill_fog)*mix(rim_sky,vec3(0.64,0.48,0.39),0.22*dawn);
 		}
 	}else if(mat>19.5){
-		float bay=0.48+0.42*sin(3.14159*UV.x)+0.10*cos(t*1.9);
+		// Light rising from the stairwell dies beneath the wooden yoke.
+		float bay=exp(-4.1*abs(UV.x-0.38)-2.03*(1.0-UV.y));
+		bay+=0.096*noise_at(UV*vec2(5.0,11.0));
+		bay*=0.83+0.07*glow+0.12*siege;
 		col=mix(vec3(0.99,0.52,0.155),vec3(1.0,0.175,0.032),siege);
-		col=mix(col,vec3(0.14,0.86,0.83),eclipse)*bay*(silent?0.12:1.0);
+		col=mix(col,vec3(0.14,0.86,0.83),eclipse)*bay*(silent?0.12:1.0)+0.38*haze;
 	}else if(mat>18.5){
 		float bronze=0.14+0.44*max(0.0,dot(n,vec3(-0.71,0.37,0.57)));
 		col=vec3(0.32,0.176,0.067)*bronze+0.09*haze;
-		col+=vec3(0.36,0.23,0.11)*smoothstep(0.88,0.99,abs(n.y));
+		float patina=cloud(weave_pos.xy*vec2(19.0,32.0));
+		float catch_light=pow(abs(dot(n,normalize(vec3(-0.81,0.18,0.56)))),9.0);
+		col*=0.57+0.73*patina;
+		col+=vec3(0.22,0.149,0.063)*smoothstep(0.57,0.94,abs(n.y));
+		col+=mix(vec3(0.31,0.176,0.078),vec3(0.069,0.22,0.21),eclipse)*catch_light*(0.52+patina);
 	}else if(mat>17.5){
 		// Tapered ragged shroud, shaded hood and a light behind its opening.
 		vec2 q=vec2(UV.x-0.5,UV.y);
@@ -1272,7 +1334,7 @@ void fragment(){
 		if(recess<0.047) col=vec3(0.018,0.016,0.043);
 		col+=vec3(0.95,0.82,0.34)*exp(-119.0*length(vec2(side+0.019,q.y-0.303)));
 	}else if(mat>16.5){
-		col=vec3(0.029,0.052,0.094)+vec3(0.19,0.74,0.68)*max(0.0,-n.y)*glow;
+		col=vec3(0.029,0.052,0.094)+vec3(0.084,0.21,0.213)*abs(n.y)*glow;
 	}else if(mat>15.5){
 		float wick=exp(-12.0*(UV.y-0.56)*(UV.y-0.56));
 		float frame_edge=smoothstep(0.01,0.16,min(UV.x,1.0-UV.x));
@@ -1286,25 +1348,25 @@ void fragment(){
 		float px=clamp(max(fwidth(p.x),fwidth(p.y)),0.003,0.18);
 		float horizon=1.0-smoothstep(1.09,4.68,p.y);
 		vec3 zenith=dawn*vec3(0.055,0.095,0.173)+siege*vec3(0.062,0.051,0.102)+eclipse*vec3(0.032,0.047,0.095);
-		vec3 sunset=dawn*vec3(0.76,0.403,0.196)+siege*vec3(0.78,0.206,0.063)+eclipse*vec3(0.057,0.283,0.312);
+		vec3 sunset=dawn*vec3(0.622,0.379,0.241)+siege*vec3(0.78,0.206,0.063)+eclipse*vec3(0.057,0.283,0.312);
 		vec3 sky=mix(zenith,sunset,horizon);
 		vec3 light_dye=dawn*vec3(1.0,0.897,0.701)+siege*vec3(1.0,0.484,0.188)+eclipse*vec3(0.53,0.86,0.92);
-		float radius=0.51+0.19*siege+0.23*eclipse;
+		float radius=0.354+0.083*siege+0.139*eclipse;
 		float edge=d-radius;
 		float disc=1.0-smoothstep(-0.59*px,0.59*px,edge);
 		float halo=exp(-max(0.0,edge)*1.53);
 		float diffuse=exp(-d*d*0.31);
-		sky+=light_dye*(0.131*diffuse+0.128*halo);
+		sky+=light_dye*(0.091*diffuse+0.11*halo);
 		vec2 unit_xy=lunar/radius;
 		vec3 sphere=vec3(unit_xy,sqrt(max(0.0,1.0-dot(unit_xy,unit_xy))));
 		vec3 solar=normalize(mix(vec3(-0.73,-0.49,-0.57),vec3(-0.25,0.38,0.92),siege));
 		float incidence=dot(sphere,solar);
-		float day=smoothstep(-0.056-px,0.083+px,incidence);
+		float day=mix(smoothstep(-0.056-px,0.083+px,incidence),1.0,siege);
 		float maria=billows(unit_xy*3.26+vec2(5.1,3.4),px*3.26/radius);
 		float basin=smoothstep(0.43,0.66,maria);
 		float grain=noise_at(unit_xy*17.6)*(1.0-smoothstep(0.014,0.041,px));
-		float albedo=0.99-0.27*basin+0.067*grain;
-		vec3 earthshine=sky*0.51+vec3(0.027,0.032,0.046);
+		float albedo=0.99-0.19*basin+0.067*grain;
+		vec3 earthshine=sky*(0.93-0.18*siege)+vec3(0.009,0.012,0.015);
 		vec3 moon=light_dye*albedo*(0.94+0.44*sqrt(max(0.0,incidence)));
 		moon=mix(earthshine,moon,day);
 		moon=mix(moon,vec3(0.013,0.017,0.033),eclipse);
@@ -1315,7 +1377,7 @@ void fragment(){
 		float streamer=noise_at(ray*4.32+vec2(8.71,1.35));
 		float corona=exp(-max(0.0,edge)*(3.1+4.6*streamer));
 		float rim=exp(-abs(edge)/max(0.026,px*0.49));
-		col+=light_dye*eclipse*(0.93*rim+(1.0-disc)*corona*(0.39+0.55*streamer));
+		col+=light_dye*eclipse*(0.74*rim+(1.0-disc)*corona*(0.31+0.4*streamer));
 
 		// Sheared high clouds catch dusk on the underside. A second
 		// sample toward the light separates ridges from shaded interiors.
@@ -1340,6 +1402,10 @@ void fragment(){
 		lower+=light_dye*halo*(0.14+0.27*silver);
 		col=mix(col,lower,density*(0.68+0.18*overcast)*(1.0-0.28*disc));
 		col+=light_dye*(0.105*halo*silver+0.058*diffuse*deck);
+		// A distant broken ridgeline beyond the roofs, lost in evening haze.
+		float ridge=1.27+1.04*noise_at(vec2(p.x*0.43,12.8))+0.22*noise_at(vec2(1.7*p.x,9.3));
+		float hills=1.0-smoothstep(-0.055-px,0.073+px,p.y-ridge);
+		col=mix(col,0.21*sunset+0.63*shade,hills*0.54);
 	}else if(mat<4.5){
 		float light_side=abs(dot(normalize(n),vec3(-0.87,0.13,0.47)));
 		float stone=0.72+0.21*noise_at(p.xy*6.0)+0.14*hash(floor(p.xy*14.0));
@@ -1402,6 +1468,16 @@ void fragment(){
 		float cloud_edge=0.7+0.3*fog;
 		vec3 outline=mix(vec3(0.115,0.19,0.283),vec3(0.41,0.122,0.033),red);
 		col+=outline*(0.32*side_light+0.49*rim)*cloud_edge;
+		if(mat>1.5&&mat<2.5){
+			// The wet lip catches sky rather than an even line of colour.
+			vec2 slate=vec2(p.x+p.z*0.69,p.y)*vec2(18.4,17.9);
+			float detail=1.0-smoothstep(0.53,1.4,fwidth(slate.y));
+			slate.x+=0.47*floor(slate.y);
+			float stone_id=hash(floor(slate));
+			float seam=smoothstep(0.84,0.996,fract(slate.y));
+			col*=1.0+detail*(0.46*(stone_id-0.49)-0.36*seam);
+			col+=vec3(0.056,0.068,0.084)*detail*seam*stone_id;
+		}
 		// Cold rim on the crenels. Only the two near towers receive
 		// reflected light from the gallery and the east rose.
 		if(mat<1.5){
@@ -1436,8 +1512,11 @@ void fragment(){
 			// Reflected fire rolls up the lower courses. Keep the sky clear.
 			float bounce=exp(-abs(p.y-0.26)*1.8)*siege*(0.42+0.58*cloud(p.xy*1.2-vec2(0.0,t*0.42)));
 			col+=vec3(0.24,0.048,0.006)*bounce*(0.4+light_side);
-			float trim=step(0.96,fract(p.y*1.94));
-			col+=vec3(0.017,0.021,0.029)*trim*light_side;
+			// Rain tracks cross mortar courses, darkening sheltered stone.
+			float runoff=noise_at(vec2(masonry.x*3.61,masonry.y*0.24));
+			float soot=smoothstep(0.38,0.73,runoff+0.28*(damp-0.5));
+			col*=1.0-0.28*soot*detail;
+			col+=vec3(0.056,0.065,0.076)*max(n.y,0.0)*(0.24+grit);
 		}
 		if(mat>2.5&&mat<3.5){
 			float phase=t*(0.043+0.024*seed)+seed*119.4;
@@ -1688,12 +1767,14 @@ void fragment(){
 			float border=min(UV.y,1.0-UV.y);
 			float thread=1.0-smoothstep(0.012,0.039,abs(border-0.076));
 			col=mix(col,vec3(0.66,0.341,0.1),0.71*thread);
-			col*=0.73+0.27*cos(6.4*UV.x-2.36*t);
+			float pull=sin(13.9*UV.x+1.43*UV.y-2.37*t);
+			float fold_shadow=0.69+0.17*pull+0.12*cos(6.4*UV.x-2.36*t);
+			col*=fold_shadow*(0.78+0.36*noise_at(UV*vec2(27.0,20.0)));
 			col=mix(col,haze,0.056+0.064*mist);
 			float trim_width=clamp(fwidth(UV.y),0.016,0.16);
 			float selvedge=1.0-smoothstep(0.012,0.046+trim_width,border);
 			vec3 sunlit=dawn*vec3(1.0,0.65,0.29)+siege*vec3(1.0,0.39,0.116)+eclipse*vec3(0.23,0.76,0.83);
-			col+=sunlit*selvedge*(0.19+0.42*(1.0-UV.y))*(0.86+0.14*cos(UV.x*6.4-t*2.36));
+			col+=sunlit*selvedge*(0.11+0.24*(1.0-UV.y))*(0.86+0.14*cos(UV.x*6.4-t*2.36));
 		}else col=vec3(0.93,0.49,0.123)*glow*(0.62+0.38*sin(3.14*UV.y));
 	}
 	if(mat>0.5&&mat<15.5){
