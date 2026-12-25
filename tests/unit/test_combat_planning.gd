@@ -281,3 +281,104 @@ func test_defense_does_not_extend_reach_or_disable_retreat() -> void:
 	enemy.position = Vector2(77, 0)
 	enemy._process(1.0 / 60.0)
 	assert_gt(enemy.position.x, 77.0, "Inside the minimum range the enemy still retreats")
+
+func test_defense_plan_reduces_incoming_damage_only_while_active() -> void:
+	var hero := spawn(0)
+	var policy := executor(hero,[order("defense"),order("assault")])
+	var hp := hero.hp
+	hero.take_damage(20)
+	assert_almost_eq(hp-hero.hp,14.0,0.001)
+	policy.tick(2)
+	hp=hero.hp
+	hero.take_damage(20)
+	assert_almost_eq(hp-hero.hp,20.0,0.001,"Next order drops the protection")
+	var foe := spawn(1,Vector2(100,0))
+	foe.set_tactical_order("formation")
+	foe.take_damage(20)
+	assert_almost_eq(foe.max_hp-foe.hp,20.0,0.001)
+	var classic := spawn(0,Vector2(0,100))
+	classic.set_tactical_order("formation")
+	classic.take_damage(20)
+	assert_almost_eq(classic.max_hp-classic.hp,20.0,0.001,"Classic order keeps its own rules")
+
+func test_hunt_plan_bonus_is_limited_to_healers_and_ranged() -> void:
+	var hero := spawn(0)
+	var melee := spawn(1,Vector2(300,0))
+	var polearm := spawn(1,Vector2(320,0))
+	polearm.minimum_range=55
+	polearm.attack_range=96
+	var archer := spawn(1,Vector2(340,0))
+	archer.minimum_range=125
+	archer.attack_range=230
+	var healer := spawn(1,Vector2(360,0))
+	healer.support_heal_interval=4
+	var policy := executor(hero,[order("hunt","support"),order("assault")])
+	assert_eq(hero._get_relic_strike_damage(melee),hero.damage)
+	assert_eq(hero._get_relic_strike_damage(polearm),hero.damage)
+	assert_almost_eq(hero._get_relic_strike_damage(archer),hero.damage*1.25,0.001)
+	assert_almost_eq(hero._get_relic_strike_damage(healer),hero.damage*1.25,0.001)
+	assert_almost_eq(hero._get_current_move_speed(),hero.move_speed*1.15,0.001)
+	policy.tick(2)
+	assert_eq(hero._get_relic_strike_damage(healer),hero.damage)
+
+func test_hunter_strikes_a_blocker_and_keeps_its_quarry() -> void:
+	var hero := spawn(0)
+	var blocker := spawn(1,Vector2(50,0))
+	var healer := spawn(1,Vector2(400,0))
+	healer.support_heal_interval=4
+	executor(hero,[order("hunt","support")])
+	assert_same(hero.target,healer)
+	hero.attack_cooldown=0.0
+	hero._process(1.0/60.0)
+	assert_almost_eq(blocker.max_hp-blocker.hp,hero.damage,0.001)
+	assert_same(hero.target,healer)
+	assert_eq(hero.position,Vector2.ZERO,"Feet are planted for the blow")
+	hero._process(1.0/60.0)
+	assert_almost_eq(blocker.max_hp-blocker.hp,hero.damage,0.001,"Normal attack cadence applies")
+	blocker.position=Vector2(0,300)
+	hero.hit_stop_time=0.0
+	hero._hunt_strike_pause=0.0
+	hero._process(1.0/60.0)
+	assert_gt(hero.position.x,0.0,"The hunt resumes")
+
+func test_blocker_hit_that_ends_the_order_keeps_the_next_target() -> void:
+	var hero := spawn(0)
+	var blocker := spawn(1,Vector2(50,0))
+	var healer := spawn(1,Vector2(400,0))
+	healer.support_heal_interval=4
+	var policy := executor(hero,[order("hunt","support","damage_dealt"),order("assault")])
+	hero.attack_cooldown=0.0
+	hero._process(1.0/60.0)
+	assert_eq(policy.index,1)
+	assert_same(hero.target,blocker)
+
+func test_defense_leaves_position_only_when_shot_from_outside_reach() -> void:
+	var hero := spawn(0)
+	var archer := spawn(1,Vector2(300,0))
+	archer.minimum_range=125
+	archer.attack_range=280
+	var policy := executor(hero,[order("defense")])
+	policy.tick(10)
+	assert_false(policy.pressing,"Waiting without enemy fire keeps the position")
+	assert_null(policy.choose_target(null))
+	hero.take_damage(1)
+	policy.tick(0.1)
+	assert_true(policy.pressing)
+	assert_same(policy.choose_target(null),archer)
+	hero.position=Vector2(230,0)
+	policy._on_dealt(hero,archer,5.0)
+	assert_false(policy.pressing)
+	assert_eq(policy.anchor,hero.global_position,"Holds the ground it reached")
+
+func test_defense_keeps_position_while_an_ally_lands_blows() -> void:
+	var hero := spawn(0)
+	var ally := spawn(0,Vector2(0,100))
+	var foe := spawn(1,Vector2(300,0))
+	var policy := executor(hero,[order("defense")])
+	var other := executor(ally,[order("assault")])
+	policy.tick(10)
+	other.tick(10)
+	other._on_dealt(ally,foe,5.0)
+	hero.take_damage(1)
+	policy.tick(1)
+	assert_false(policy.pressing)

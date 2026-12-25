@@ -2,6 +2,8 @@ extends RefCounted
 ## Optional BattleUnit policy; it uses the existing movement/attack pipeline.
 const PLAN := preload("res://scripts/battle/planning/hero_battle_plan.gd")
 const HOLD_RADIUS := 90.0
+# Nobody in the party lands a blow while enemies shoot from outside reach.
+const STALEMATE_SECONDS := 6.0
 var owner_ref: WeakRef
 var orders: Array[Dictionary]=[]
 var index := -1
@@ -17,6 +19,9 @@ var waypoint := Vector2.INF
 var kills := 0
 var wave := 1
 var hp_condition_met := false
+var since_hit := 0.0
+var under_fire := false
+var pressing := false
 
 func _init(hero: BattleUnit, plan: Resource, wave_number: int=1) -> void:
 	owner_ref=weakref(hero)
@@ -46,6 +51,7 @@ func _enter(next: int) -> void:
 	waypoint=Vector2.INF
 	selected_ref=null
 	target_observed=false
+	pressing=false
 	var tactic: String=orders[index].tactic
 	# Latch the entry predicate even if a heal lands before the next frame.
 	# Frame guarding still prevents a single hit/timeout from cascading stages.
@@ -59,6 +65,8 @@ func tick(delta: float) -> void:
 	if not active or hero==null or not hero.alive or not hero.combat_started or hero.get_tree().paused: return
 	clock+=delta
 	elapsed+=delta
+	since_hit+=delta
+	if not pressing and orders[index].tactic=="defense" and _stalemate(): pressing=true
 	if check_hp(): return
 	if index<orders.size()-1 and elapsed>=float(orders[index].limit):
 		advance("time" if orders[index].condition=="time" else "timeout")
@@ -81,6 +89,12 @@ func event(kind: String) -> void:
 
 func _on_dealt(attacker: BattleUnit, victim: BattleUnit, amount: float) -> void:
 	if not active or amount<=0 or attacker!=unit(): return
+	since_hit=0.0
+	under_fire=false
+	if pressing:
+		# Contact made: hold the new ground.
+		pressing=false
+		anchor=unit().global_position
 	var killed := not victim.alive
 	if killed:
 		kills+=1
@@ -90,6 +104,7 @@ func _on_dealt(attacker: BattleUnit, victim: BattleUnit, amount: float) -> void:
 
 func _on_received(_victim: BattleUnit, amount: float) -> void:
 	if not active or amount<=0: return
+	under_fire=true
 	if orders[index].condition=="hp_below_50" and unit().hp<=unit().max_hp*0.5:
 		hp_condition_met=true
 		event("hp_below_50")
@@ -119,8 +134,23 @@ static func _accepts(hero: BattleUnit, candidate: BattleUnit, order: Dictionary,
 	if candidate.get_parent()!=hero.get_parent() or not candidate.is_in_group("combat_units"): return false
 	return order.tactic!="defense" or origin.distance_to(candidate.global_position)<=HOLD_RADIUS+hero.attack_range+candidate.body_radius
 
+func _stalemate() -> bool:
+	var hurt := false
+	for node in unit().get_tree().get_nodes_in_group("combat_units"):
+		var ally := node as BattleUnit
+		if ally==null or ally.team!=unit().team or not ally.alive or ally.plan_executor==null: continue
+		if ally.plan_executor.since_hit<STALEMATE_SECONDS: return false
+		hurt=hurt or ally.plan_executor.under_fire
+	return hurt
+
+func _current_order() -> Dictionary:
+	if not pressing: return orders[index]
+	var order: Dictionary=orders[index].duplicate()
+	order.tactic="assault"
+	return order
+
 func eligible(candidate: BattleUnit) -> bool:
-	return _accepts(unit(), candidate, orders[index], anchor)
+	return _accepts(unit(), candidate, _current_order(), anchor)
 
 static func initial_target(hero: BattleUnit, order: Dictionary, origin: Vector2) -> BattleUnit:
 	var choice: BattleUnit=PLAN.target_of(order)
@@ -144,7 +174,7 @@ static func initial_target(hero: BattleUnit, order: Dictionary, origin: Vector2)
 
 func choose_target(current: BattleUnit) -> BattleUnit:
 	if eligible(current): return current
-	var choice := initial_target(unit(), orders[index], anchor)
+	var choice := initial_target(unit(), _current_order(), anchor)
 	var previous: Variant=selected_ref.get_ref() if selected_ref!=null else null
 	if choice!=previous or not target_observed:
 		waypoint=Vector2.INF
@@ -155,7 +185,7 @@ func choose_target(current: BattleUnit) -> BattleUnit:
 
 func constrain_velocity(velocity: Vector2, delta: float) -> Vector2:
 	var hero := unit()
-	if orders[index].tactic=="defense":
+	if orders[index].tactic=="defense" and not pressing:
 		if hero.target==null and hero.global_position.distance_to(anchor)>4.0:
 			velocity=hero.global_position.direction_to(anchor)*minf(hero._get_current_move_speed(),hero.global_position.distance_to(anchor)/maxf(delta,0.001))+hero._get_separation_velocity()
 		var next := hero.global_position+velocity*delta
