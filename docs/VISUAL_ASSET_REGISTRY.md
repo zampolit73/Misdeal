@@ -1,3 +1,5 @@
+**Башни и караул · 25 декабря 2026.** Original procedural distant facades, tiered spires, dormers and three-lobed torch flame in scripts/qa/table_3d_vigil.gd. No external textures.
+
 **Город в окнах зала · 25 декабря 2026.** Original procedural shutters, sills, iron lanterns, rose tracery, sky, masonry and slate shading in scripts/qa/table_3d_vigil.gd. No external textures.
 
 **Знамёна первого акта · 25 декабря 2026.** Original procedural velvet, stitching and hem detail in scripts/qa/table_3d_scriptorium.gd. Unmodified shared D416 artwork.

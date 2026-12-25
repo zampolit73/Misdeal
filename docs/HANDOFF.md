@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Башни и караул · 25 декабря 2026.** Сравнивать gallery_west/east и watch_0–2 в 1280×720, castle_0–4 в 960×540 с [51750959557](https://github.com/zampolit73/Misdeal/actions/runs/51750959557). Материал 21 в table_3d_vigil.gd получает UV в единицах пролётов и этажей. Проверять просвет под луной, крепление огня к чаше и силуэт колокольни.
+
 **Город в окнах зала · 25 декабря 2026.** Сверять gallery_west/east, watch_0–2 в 1280×720 и castle_0–4 в 960×540 с [51745988049](https://github.com/zampolit73/Misdeal/actions/runs/51745988049). Изменения ограничены table_3d_vigil.gd. Проверять границы IV/V и IX/X, читаемость фигур на мосту и свет затмения.
 
 **Знамёна первого акта · 25 декабря 2026.** Сравнивать castle_0/2/4 в 960×540 и banner_west/east, banner_stitch в 1280×720 с [51670061231](https://github.com/zampolit73/Misdeal/actions/runs/51670061231). Проверять LIVE_STANDARD_PASS D416. Стол, камера и Хранитель без изменений.

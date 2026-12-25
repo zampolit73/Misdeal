@@ -202,10 +202,14 @@ func _keep(p: Vector3,r: float,spire: bool, gallery := false) -> void:
 		var brace := Vector3.BACK.rotated(Vector3.UP,TAU*k/9)
 		shaft(p+brace*r*1.035-Vector3.UP*0.36,r*0.08,r*0.158,0.24,WALL,1.3,5)
 	if spire:
-		shaft(p,r*1.27,0.006,r*2.93,SLATE,1.0,12)
-		shaft(p+Vector3.UP*0.037,r*1.29,r*1.104,r*0.21,SLATE,1.8,12)
-		shaft(p+Vector3.UP*r*1.58,r*0.641,r*0.53,r*0.094,SLATE,1.741,12)
-		shaft(p+Vector3.UP*r*2.46,0.029,0.01,0.53,WALL)
+		# Flared skirt, steep slate courses and a capped timber finial.
+		var height := r*(2.56+0.72*_seed(roundi(p.x*31.0)))
+		shaft(p,r*1.29,r*0.92,height*0.19,SLATE,1.26,10)
+		shaft(p+Vector3.UP*height*0.19,r*0.93,r*0.37,height*0.44,SLATE,0.96,10)
+		shaft(p+Vector3.UP*height*0.62,r*0.43,0.016,height*0.38,SLATE,1.24,10)
+		shaft(p+Vector3.UP*height,0.034,0.012,r*0.54,WALL,1.41,6)
+		var front := Vector3(-signf(p.x)*0.40,0,0.9165)
+		_dormer(p+front*r*0.88+Vector3.UP*height*0.18,front,r*0.26)
 	else:
 		for j: int in range(11):
 			var b := p+Vector3.BACK.rotated(Vector3.UP,TAU*j/11.0)*r
@@ -319,6 +323,25 @@ func _gatehouse(p: Vector3) -> void:
 				verts.append(staff+Vector3((0.91-0.22*v)*u,0.83-0.39*v+u*(0.127*v-0.235)-0.085*u*u*absf(2.0*v-1.0),0.012))
 			face(verts[0],verts[1],verts[2],verts[3],STANDARD,1.0,coords)
 
+# Recessed attic with two slate returns seated in the parent roof.
+func _dormer(base: Vector3, outward: Vector3, w: float) -> void:
+	var across := Vector3.UP.cross(outward)*w
+	var sill := base+outward*w*0.63
+	var head := sill+Vector3.UP*w*1.21
+	var peak := head+Vector3.UP*w*1.08
+	var back := outward*w*2.17
+	face(sill-across,sill+across,head+across,head-across,WALL,1.38)
+	face(head-across,head+across,peak,peak,WALL,1.07)
+	for sign_x: float in [-1,1]:
+		var side := across*sign_x
+		face(sill+side,sill+side-back,head+side-back,head+side,WALL,0.63)
+		var drip := head+1.18*side+outward*0.018
+		face(drip,peak,peak-back,drip-back,SLATE,1.43)
+	var jamb := across*0.42
+	var low := sill+outward*0.008+Vector3.UP*0.014
+	face(low-jamb,low+jamb,low+jamb+Vector3.UP*w,low-jamb+Vector3.UP*w,PANE,0.66)
+	rod(sill-across,sill+across,0.014,WALL,1.66)
+
 func _belfry(p: Vector3) -> void:
 	# A roof lantern and an open tier of paired piers break up the
 	# conical roofs on the distant ridge without moving the bridge.
@@ -352,12 +375,26 @@ func _belfry(p: Vector3) -> void:
 	var roof := floor_at+Vector3.UP*0.753
 	shaft(roof,0.539,0.569,0.067,WALL,1.22,8)
 	shaft(roof+Vector3.UP*0.065,0.607,0.298,0.442,SLATE,1.42,8)
-	shaft(roof+Vector3.UP*0.49,0.307,0.019,1.093,SLATE,1.07,8)
+	# A recessed octagonal stage separates the spire from the lower skirt.
+	var collar := roof+Vector3.UP*0.516
+	shaft(collar,0.237,0.226,0.274,WALL,0.59,8)
+	shaft(collar+Vector3.UP*0.25,0.251,0.321,0.064,WALL,1.86,8)
+	shaft(collar+Vector3.UP*0.308,0.347,0.214,0.175,SLATE,1.39,8)
+	shaft(collar+Vector3.UP*0.483,0.214,0.018,0.588,SLATE,1.12,8)
+	for s: float in [-1,1]:
+		var facing := (outward+across*s*0.96).normalized()
+		_dormer(roof+Vector3.UP*0.136+facing*0.50,facing,0.105)
 	for i: int in range(8):
 		var radial := Vector3.BACK.rotated(Vector3.UP,i*TAU/8.0)
 		var shoulder := roof+radial*0.307+Vector3.UP*0.498
 		rod(roof+radial*0.612+Vector3.UP*0.069,shoulder,0.018,WALL,2.01)
-		rod(shoulder,roof+Vector3.UP*1.568,0.011,WALL,1.85)
+		var pillar := collar+radial*0.249
+		shaft(pillar,0.034,0.026,0.26,WALL,1.79,5)
+		var axis := radial.rotated(Vector3.UP,PI/8.0)
+		var lip := collar+axis*0.239+Vector3.UP*0.032
+		var jamb := Vector3.UP.cross(axis)*0.048
+		face(lip-jamb,lip+jamb,lip+jamb+Vector3.UP*0.195,lip-jamb+Vector3.UP*0.195,PANE,0.89)
+		rod(collar+radial*0.215+Vector3.UP*0.48,roof+Vector3.UP*1.568,0.011,WALL,1.62)
 	shaft(roof+Vector3.UP*0.481,0.337,0.332,0.043,WALL,2.13,8)
 	shaft(roof+Vector3.UP*1.556,0.034,0.008,0.363,WALL,1.3)
 	for s: float in [-1,1]:
@@ -385,10 +422,10 @@ func _high_ward(side: float) -> void:
 				continue
 			var skyline := 1.43-0.69*tier+0.24*sin(x*2.64+side)+0.48*_seed(key+1)
 			skyline-=0.53*exp(-channel*channel*2.3)
-			var roof := (j+2*tier+(3 if side<0 else 0))%6
+			var roof := floori(5.99*_seed(key+213))
 			var rise := width*(0.57+_seed(key+321)*0.71)
 			if roof==3:
-				rise*=1.61
+				rise*=1.52
 			if side<0 and absf(x-17.24)<1.41:
 				skyline=minf(skyline,1.51-rise)
 			var z := -29.89+3.15*tier+0.47*_seed(key+29)
@@ -411,24 +448,49 @@ func _ridge_house(x: float, y: float, z: float, width: float, rise: float, roof:
 	var a := eave-span
 	var b := eave+span
 	var tint := float(key+1)
-	face(a+bottom,b+bottom,b,a,21,tint)
+	# A projected course stays level as the eye looks down the hill.
+	var floors := 6.0+floorf(2.99*_seed(key+420))
+	var bays := clampf(roundf(width*4.5),1.0,5.0)
+	face(a+bottom,b+bottom,b,a,21,tint,PackedVector2Array([
+		Vector2(0,floors),Vector2(bays,floors),Vector2(bays,0),Vector2.ZERO]))
 	var near := a if x>0 else b
 	face(near+bottom,near+depth+bottom,near+depth,near,22,tint)
 	var lip := Vector3.BACK*0.013
 	face(a+lip-Vector3.UP*0.047,b+lip-Vector3.UP*0.047,b+lip,a+lip,23,tint)
+	# Projecting storeys cast narrow shadows across the upper facades.
+	if key%3!=0:
+		var course := bottom/floors
+		for level in [1,2]:
+			var at := eave+course*float(level)+lip*1.61
+			var edge := span*1.055
+			var drop := Vector3.DOWN*0.052
+			face(at-edge+drop,at+edge+drop,at+edge,at-edge,23,tint)
+			face(at-edge,at+edge,at+edge-lip*2.0,at-edge-lip*2.0,22,tint)
 	if roof==0 or roof==5:
-		var ridge := eave+up
+		var ridge := eave+up+span*0.22*(_seed(key+47)-0.5)
 		face(a,b,ridge,ridge,22,tint)
 		face(near,ridge,ridge+depth,near+depth,23,tint)
 		if roof==5:
 			var chimney := eave+span*0.56+up*0.32
-			face(chimney,chimney+span*0.26,chimney+span*0.26+up*0.74,chimney+up*0.74,22,tint)
+			var cap := chimney+Vector3.UP*(0.14+up.y*0.62)
+			var width_vec := span*0.25
+			face(chimney,chimney+width_vec,cap+width_vec,cap,22,tint)
+			face(cap-width_vec*0.16,cap+width_vec*1.16,cap+width_vec*1.16+Vector3.UP*0.052,cap-width_vec*0.16+Vector3.UP*0.052,23,tint)
 	elif roof==2:
 		for k in range(3):
 			var merlon := a+span*0.76*k
 			face(merlon,merlon+span*0.47,merlon+span*0.47+up*0.29,merlon+up*0.29,22,tint)
 	else:
 		var tip := eave+up+depth*0.5
+		if roof==3:
+			# Two stone shoulders and a timber needle above the steep roof.
+			shaft(tip-Vector3.UP*0.034,0.025,0.005,0.19,22,tint,4)
+			for s: float in [-1,1]:
+				var buttress := eave+span*0.92*s+lip
+				var foot := buttress-Vector3.UP*0.55
+				var rib := span*0.134
+				face(foot-rib,foot+rib,buttress+rib,buttress-rib,23,tint)
+				face(buttress-rib,buttress+rib,buttress+up*0.33,buttress+up*0.33,22,tint)
 		var top := span*(0.58 if roof==1 else 0.06)
 		if roof==4:
 			# Copper lantern, two chamfers and a short needle.
@@ -732,8 +794,15 @@ func _patrol(runner := false) -> void:
 		var cup := hand+Vector3(0.038,0.167,0)
 		rod(hand-(cup-hand)*0.64,cup,0.014,COAT,9.0)
 		_profile(cup,[Vector4(0,0,23,23),Vector4(0,54,49,49),Vector4(0,55,0,0)],COAT,9.0,8)
-		shaft(cup+Vector3.UP*0.051,0.032,0.048,0.061,TORCH,1.0,7)
-		shaft(cup+Vector3.UP*0.112,0.048,0.001,0.115,TORCH,2.0,7)
+		# Three lobes share the wick. Their roots stay fixed to the basket.
+		_profile(cup,[Vector4(0,50,30,28),Vector4(2,81,43,36),
+			Vector4(-6,113,32,26),Vector4(5,154,23,18),Vector4(2,185,13,11),
+			Vector4(-5,235,0,0)],TORCH,1.0,8)
+		for s: float in [-1,1]:
+			var root := cup+Vector3(s*0.018,0,0.014)
+			_profile(root,[Vector4(0,51,13,14),Vector4(18*s,79,17,11),
+				Vector4(24*s,106,12,9),Vector4(17*s,150+14*s,0,0)],TORCH,2.5+0.5*s,6)
+			rod(cup+Vector3(0,0.005,0.023),cup+Vector3(s*0.031,0.064,0.039),0.006,COAT,9.0)
 	# Near arm and convex heater shield.
 	var near_arm := tag+20.0
 	var fist := Vector3(0.087,0.392 if runner else 0.365,0.141)
@@ -978,9 +1047,14 @@ void vertex(){
 			}
 			if(runner&&!held&&piece<17.5) VERTEX.x+=lean*max(0.0,VERTEX.y-0.22);
 			if(mat>6.5&&!runner){
-				float height_factor=smoothstep(0.681,0.858,VERTEX.y-wrist.y);
-				VERTEX.x+=height_factor*(0.043*sin(t*11.8)+0.022*sin(t*17.7)-0.056-0.04*overcast);
-				VERTEX.y+=height_factor*0.036*sin(t*8.6);
+				// Hot gas rises out of the cup before the crosswind catches it.
+				float h=clamp((rest_y-0.682)/0.184,0.0,1.0);
+				float tongue=piece-1.0;
+				float roll=t*13.2-6.3*h+2.12*tongue;
+				float draft=0.034+0.043*overcast+0.023*sin(t*5.1);
+				VERTEX.x+=h*(0.035*sin(roll)+0.014*sin(1.43*roll)-draft*h);
+				VERTEX.z+=h*0.017*cos(roll*0.84);
+				VERTEX.y+=h*(0.031*sin(t*8.6+tongue)+0.012*cos(roll));
 			}
 			VERTEX.y+=bounce;
 		}
@@ -1107,18 +1181,32 @@ void fragment(){
 		float grade=0.67+0.49*fract(seed*0.618);
 		col=rock*grade*(mat>22.5?0.72:(mat>21.5?0.55:1.0));
 		if(mat<21.5){
-			vec2 plot=vec2(UV.x*(seed>137.0?2.0:3.0),(1.0-UV.y)*15.0);
+			vec2 plot=UV;
 			vec2 cell=floor(plot);
 			float home=hash(cell+seed*0.71);
 			vec2 pane=abs(fract(plot)-0.5);
-			float lamp=(1.0-smoothstep(0.067,0.236,pane.x))*(1.0-smoothstep(0.13,0.36,pane.y));
+			// Deep openings and narrow stone dividers read even in silhouette.
+			float detail=1.0-smoothstep(0.12,0.46,fwidth(plot.x));
+			float sill=fract(plot.y);
+			float head=abs(fract(plot.x)-0.5);
+			float arch=0.24*head+0.14;
+			float lamp=(1.0-smoothstep(0.128,0.235,pane.x))*smoothstep(arch,arch+0.12,sill)
+				*(1.0-smoothstep(0.57,0.67,sill));
+			float mullion=smoothstep(0.01,0.067,pane.x);
+			lamp*=1.0-0.63*detail*(1.0-mullion);
+			col*=1.0-0.66*lamp-0.26*exp(-12.0*sill);
+			col+=rim_sky*0.067*detail*(1.0-smoothstep(0.01,0.079,abs(sill-0.68)))*(1.0-1.73*head);
 			float lit=step(0.73+0.08*siege+0.11*eclipse,home)*(silent?0.0:1.0);
 			float hearth=hash(cell+seed*0.43);
 			lit*=0.29+0.54*hearth;
 			col*=0.72+0.26*noise_at(vec2(p.x*8.3,p.y*1.9))+0.13*home;
 			vec3 glass=dawn*vec3(1.0,0.61,0.24)+siege*vec3(1.0,0.26,0.047)+eclipse*vec3(0.46,0.64,0.61);
 			col+=glass*lamp*lit*(0.82+0.16*sin(t*1.91+home*193.0));
-			col+=rim_sky*0.26*smoothstep(0.84,0.99,UV.x);
+			col+=rim_sky*0.14*(1.0-smoothstep(0.0,0.19,UV.x));
+		}else{
+			float slope=abs(dot(n,vec3(0.76,0.52,-0.38)));
+			float slates=noise_at(vec2(p.x*8.0+p.z*3.4,p.y*19.0));
+			col+=rim_sky*(0.037+0.097*slates)*slope;
 		}
 		float aerial=0.036+0.31*far_bank+0.09*hill_fog+0.10*hollow;
 		col=mix(col,mix(rim_sky,haze,0.31+0.48*hollow),aerial);
@@ -1166,7 +1254,10 @@ void fragment(){
 	}else if(mat>16.5){
 		col=vec3(0.029,0.052,0.094)+vec3(0.19,0.74,0.68)*max(0.0,-n.y)*glow;
 	}else if(mat>15.5){
-		col=vec3(1.0,0.61,0.19)*glow*(1.17+0.23*cos(p.x*5.0+t*2.1));
+		float wick=exp(-12.0*(UV.y-0.56)*(UV.y-0.56));
+		float frame_edge=smoothstep(0.01,0.16,min(UV.x,1.0-UV.x));
+		float flicker=0.89+0.11*sin(seed*1.37+t*5.1)+0.07*cos(seed+t*7.4);
+		col=mix(vec3(0.42,0.115,0.027),vec3(1.09,0.74,0.32),wick)*flicker*(0.56+0.44*frame_edge);
 	}else if(mat<0.5){
 		// A waning disc, veiled by the same cloud bank that crosses the west keep.
 		vec2 lunar=p.xy-vec2(-17.24,2.93);
@@ -1471,9 +1562,17 @@ void fragment(){
 		col+=steel*vec3(0.38,0.41,0.43)*pow(sheen,27.0)*(0.33+wear);
 		col+=vec3(0.029,0.035,0.049)*mist;
 	}else if(mat<7.5){
-		float flame_line=costume.y-carried.y;
-		float core=1.0-smoothstep(0.007,0.115,flame_line);
-		col=mix(vec3(1.0,0.207,0.018),vec3(1.0,0.918,0.49),core*glow);
+		if(seed>24.0){
+			float wick=1.0-smoothstep(0.005,0.056,abs(rest_y-0.286));
+			col=mix(vec3(0.69,0.213,0.031),vec3(1.0,0.84,0.42),wick*glow);
+		}else{
+			float h=clamp((rest_y-0.682)/0.184,0.0,1.0);
+			float rim=1.0-abs(n.z);
+			float convection=0.09*sin(32.0*h-13.0*t+seed);
+			float heat=clamp(1.19-h-0.48*rim-0.13*(seed-1.0)+convection,0.0,1.0);
+			col=mix(vec3(0.89,0.088,0.008),vec3(1.0,0.54,0.035),smoothstep(0.02,0.53,heat));
+			col+=vec3(0.21,0.46,0.68)*smoothstep(0.58,0.91,heat);
+		}
 	}else if(mat<8.5){
 		col=vec3(0.014,0.019,0.032);
 	}else if(mat<9.5){
