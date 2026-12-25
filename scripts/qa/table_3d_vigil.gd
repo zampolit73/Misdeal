@@ -1,7 +1,7 @@
 extends "res://scripts/qa/table_3d_stonework.gd"
 ## The courtyard has its own time, independent of the dealer's gesture clock.
 ## Sky, skyline, viaduct, patrol and particles share one draw surface.
-enum { SKY, WALL, SLATE, PANE, BRIDGE, COAT, STRIDE, TORCH, CROW, BLAZE, ASH, DUST, BEACON, STANDARD, ROSE, LANCET }
+enum { SKY, WALL, SLATE, PANE, BRIDGE, COAT, STRIDE, TORCH, CROW, BLAZE, ASH, DUST, BEACON, STANDARD, ROSE, LANCET, LIMEWASH = 24, OAK, OAK_RAIL }
 
 static func phase_for(resolved: int,boss: bool) -> int:
 	return 4 if boss else clampi(floori(resolved/3.0),0,3)
@@ -57,8 +57,8 @@ func _town(district: int) -> void:
 			var base := Vector3(x,eave,-12.88-0.28*(k%2))
 			_tenement(base,0.405,k+31)
 			for s: float in [-1,1]:
-				rod(base+Vector3(0.326*s,0,0.37),base+Vector3(0,0.49,0.37),0.025,WALL,0.92)
-				rod(base+Vector3(0.337*s,-0.05,0.37),base+Vector3(0,-0.37,0.37),0.021,WALL,0.62)
+				rod(base+Vector3(0.326*s,0,0.37),base+Vector3(0,0.49,0.37),0.025,OAK,0.92)
+				rod(base+Vector3(0.337*s,-0.05,0.37),base+Vector3(0,-0.37,0.37),0.021,OAK,0.62)
 			_window(base+Vector3(0,0.082,0.38),0.146,0.204,1.76)
 		# Lanterns strung between the outer gables.
 		for side: float in [-1,1]:
@@ -394,11 +394,11 @@ func _belfry(p: Vector3) -> void:
 	_arcade(floor_at+outward*0.264+Vector3.UP*0.535,across*0.34,0.23,0.06)
 	# Timber braces and the beam bear the weight of the bell above the bay.
 	var beam := floor_at+Vector3.UP*0.646
-	rod(beam-across*0.36,beam+across*0.36,0.049,WALL,0.47)
+	rod(beam-across*0.36,beam+across*0.36,0.049,OAK,0.47)
 	for s: float in [-1,1]:
 		var joint := beam+across*0.328*s
-		rod(joint+outward*0.245,joint-outward*0.245,0.037,WALL,0.66)
-		rod(joint-Vector3.UP*0.231+outward*0.217,beam+across*0.153*s+outward*0.217,0.024,WALL,0.53)
+		rod(joint+outward*0.245,joint-outward*0.245,0.037,OAK,0.66)
+		rod(joint-Vector3.UP*0.231+outward*0.217,beam+across*0.153*s+outward*0.217,0.024,OAK,0.53)
 	var back := floor_at-outward*0.31+Vector3.UP*0.1
 	var rise := Vector3.UP*0.636
 	face(back-across*0.38,back+across*0.38,back+across*0.38+rise,back-across*0.38+rise,20)
@@ -555,29 +555,29 @@ func _tenement(p: Vector3,r: float,k: int) -> void:
 	var slope := Vector3.RIGHT*r
 	var peak := Vector3.UP*rise+Vector3.RIGHT*r*0.14*(_seed(k+51)-0.5)
 	var tone := 0.86+0.44*_seed(k+31)
-	block(p-Vector3.UP*1.08,Vector3(r*2,2.16,0.62),WALL,tone)
-	face(end-slope,end+slope,end+peak,end+peak,WALL,tone)
+	block(p-Vector3.UP*1.08,Vector3(r*2,2.16,0.62),LIMEWASH,tone)
+	face(end-slope,end+slope,end+peak,end+peak,LIMEWASH,tone)
 	var ridge := end+peak+Vector3.BACK*0.048
 	for s: float in [-1,1]:
 		var drip := end+slope*s*1.10+Vector3(0,-0.055,0.048)
 		face(drip,ridge,ridge-Vector3.BACK*0.77,drip-Vector3.BACK*0.77,SLATE,1.46 if s<0 else 0.71)
 		rod(drip,ridge,0.021,SLATE,1.32)
-		rod(drip,drip-Vector3.BACK*0.77,0.024,WALL,0.54)
-		block(end+Vector3(0.86*r*s,-0.56,0.009),Vector3(0.035,1.12,0.035),WALL,0.46)
+		rod(drip,drip-Vector3.BACK*0.77,0.024,OAK,0.54)
+		block(end+Vector3(0.86*r*s,-0.56,0.009),Vector3(0.035,1.12,0.035),OAK,0.46)
 		if k>=30 or k%3!=1:
-			rod(end+Vector3(s*r*0.83,0.018,0.038),end+Vector3(0,rise*0.65,0.038),0.021,WALL,0.53)
-			rod(end+Vector3(s*r*0.82,-0.035,0.041),end+Vector3(s*r*0.14,-0.456,0.041),0.018,WALL,0.47)
+			rod(end+Vector3(s*r*0.83,0.018,0.038),end+Vector3(0,rise*0.65,0.038),0.021,OAK,0.53)
+			rod(end+Vector3(s*r*0.82,-0.035,0.041),end+Vector3(s*r*0.14,-0.456,0.041),0.018,OAK,0.47)
 		for level: int in range(2):
 			var jamb := end+Vector3(0.444*r*s,-0.38-0.53*level,0.027)
 			var occupied := _seed(k*13+level*3+(1 if s>0 else 0))
 			_window(jamb,0.089,0.18,0.31+0.59*occupied)
-			block(jamb-Vector3.UP*0.014,Vector3(0.162,0.024,0.065),WALL,1.32)
+			block(jamb-Vector3.UP*0.014,Vector3(0.162,0.024,0.065),OAK_RAIL,1.32)
 			# A single weathered shutter lies back against the plaster.
 			if occupied<0.57:
-				block(jamb+Vector3(-s*0.097,0.111,0.003),Vector3(0.067,0.224,0.021),WALL,0.38)
+				block(jamb+Vector3(-s*0.097,0.111,0.003),Vector3(0.067,0.224,0.021),OAK,0.38)
 	_window(end+Vector3(0,0.094,0.021),0.087,0.115,0.41)
 	for line: float in [0.0,-0.49,-1.03]:
-		block(end+Vector3(0,line,0.021),Vector3(2.06*r,0.047,0.076),WALL,1.73)
+		block(end+Vector3(0,line,0.021),Vector3(2.06*r,0.047,0.076),OAK_RAIL,1.73)
 	if k%3!=1:
 		var flue := p+Vector3(0.51*r,rise+0.16,-0.11)
 		block(flue-Vector3.UP*0.34,Vector3(0.136,0.68,0.136),WALL,1.16)
@@ -1204,7 +1204,9 @@ vec3 ward_light(vec3 base,vec3 surface,float time_s,float dawn_mix,float siege_m
 	return base*through+scatter;
 }
 void fragment(){
-	float mat=mod(floor(UV2.x+0.5),32.0);
+	// 24..26 use the wall lighting and projection in all three districts.
+	float finish_id=mod(floor(UV2.x+0.5),32.0);
+	float mat=finish_id>=23.5?1.0:finish_id;
 	float seed=UV2.y;
 	float t=hours;
 	float town_phase=(2.90+0.05*min(night,2.0))*(1.0-abs(district_id-1.0));
@@ -1253,12 +1255,15 @@ void fragment(){
 			float sill=fract(plot.y);
 			float head=abs(fract(plot.x)-0.5);
 			float arch=0.26*head+0.21+0.063*home;
-			float plaster=noise_at(vec2(p.x*19.2+seed,p.y*10.4));
+			float plaster=noise_at(vec2(p.x*12.7+seed,p.y*6.4));
+			float wash=smoothstep(0.23,0.73,plaster+0.29*noise_at(vec2(p.x*37.0,p.y*3.1)));
+			float district_dye=hash(vec2(seed,18.34));
+			vec3 lime=mix(vec3(0.116,0.084,0.067),vec3(0.252,0.209,0.159),district_dye);
 			float sill_beam=smoothstep(0.406,0.498,max(pane.x,pane.y));
 			float brace=1.0-smoothstep(0.03,0.095,abs(pane.x-0.91*pane.y));
 			float timber=step(0.52,fract(seed*0.312));
-			col+=vec3(0.121,0.111,0.094)*plaster*(0.29+0.51*grade);
-			col*=1.0-detail*(0.33*sill_beam+0.21*brace*timber);
+			col+=lime*(0.22+0.67*wash)*(0.31+0.61*grade);
+			col*=1.0-detail*(0.43*sill_beam+0.21*brace*timber);
 			float lamp=(1.0-smoothstep(0.128,0.235,pane.x))*smoothstep(arch,arch+0.12,sill)
 				*(1.0-smoothstep(0.51,0.59,sill));
 			float mullion=smoothstep(0.01,0.067,pane.x);
@@ -1274,8 +1279,13 @@ void fragment(){
 			col+=rim_sky*0.165*(1.0-smoothstep(0.0,0.19,UV.x));
 		}else{
 			float slope=abs(dot(n,vec3(0.76,0.52,-0.38)));
+			float lap=p.y*13.7+0.81*fract(seed*0.452);
+			float resolve=1.0-smoothstep(0.36,0.98,fwidth(lap));
 			float slates=noise_at(vec2(p.x*8.0+p.z*3.4,p.y*19.0));
-			col+=rim_sky*(0.049+0.168*slates)*slope;
+			float rain=noise_at(vec2(p.x*5.0+seed,p.y*2.61));
+			vec3 sheen=mix(vec3(0.106,0.143,0.19),rim_sky,0.42);
+			col+=sheen*(0.086+0.41*slates)*(0.29+rain)*slope;
+			col+=sheen*resolve*(0.017+0.119*slates)*smoothstep(0.68,0.96,fract(lap+0.14*slates));
 		}
 		float aerial=0.028+0.206*far_bank+0.073*hill_fog+0.096*hollow;
 		col=mix(col,mix(rim_sky,haze,0.31+0.48*hollow),aerial);
@@ -1449,34 +1459,30 @@ void fragment(){
 			if(flight<=1.0&&town_phase>2.5) shade=max(shade,exp(-38.0*runner_gap*runner_gap));
 			col*=1.0-0.82*shade*exp(-95.0*deck*deck);
 		}
-		if(mat>1.5&&mat<2.5) {
-			// Staggered split slates. Follow the roof return along Z on the
-			// gables and suppress individual laps on subpixel courses.
-			vec2 tiles=vec2(abs(n.x)>abs(n.z)?p.z:p.x,p.y)*vec2(9.7,10.3);
-			float resolve=1.0-smoothstep(0.37,1.17,max(fwidth(tiles.x),fwidth(tiles.y)));
-			tiles.x+=0.5*mod(floor(tiles.y),2.0);
-			float chip=hash(floor(tiles));
-			vec2 bed=fract(tiles);
-			float lip=smoothstep(0.77,0.98,bed.y+0.09*(chip-0.5));
-			float gap=1.0-smoothstep(0.01,0.12,min(bed.x,1.0-bed.x));
-			float runoff=noise_at(vec2(tiles.x*0.51,tiles.y*0.15));
-			col*=0.58+0.32*runoff+resolve*(0.29*(chip-0.5)-0.22*gap-0.14*(1.0-bed.y));
-			col+=vec3(0.077,0.092,0.106)*lip*resolve*chip*(0.29+light_side);
-		}
 		col+=vec3(0.083,0.034,0.021)*red*light_side;
 		float side_light=max(0.0,dot(normalize(n),normalize(vec3(-0.93,0.22,0.27))));
 		float cloud_edge=0.7+0.3*fog;
 		vec3 outline=mix(vec3(0.115,0.19,0.283),vec3(0.41,0.122,0.033),red);
 		col+=outline*(0.32*side_light+0.49*rim)*cloud_edge;
 		if(mat>1.5&&mat<2.5){
-			// The wet lip catches sky rather than an even line of colour.
-			vec2 slate=vec2(p.x+p.z*0.69,p.y)*vec2(18.4,17.9);
-			float detail=1.0-smoothstep(0.53,1.4,fwidth(slate.y));
-			slate.x+=0.47*floor(slate.y);
-			float stone_id=hash(floor(slate));
-			float seam=smoothstep(0.84,0.996,fract(slate.y));
-			col*=1.0+detail*(0.46*(stone_id-0.49)-0.36*seam);
-			col+=vec3(0.056,0.068,0.084)*detail*seam*stone_id;
+			// One staggered course pattern on the dominant roof plane.
+			// Separate the large wet patches from the subpixel slate joints.
+			vec2 roof=vec2(abs(n.x)>abs(n.z)?weave_pos.z:weave_pos.x,weave_pos.y);
+			vec2 tiles=roof*vec2(13.6,14.2);
+			float footprint=max(fwidth(tiles.x),fwidth(tiles.y));
+			float resolve=1.0-smoothstep(0.39,1.01,footprint);
+			float runoff=noise_at(roof*vec2(6.7,2.1));
+			float wet=smoothstep(0.33,0.78,runoff+0.12*noise_at(roof*15.3));
+			tiles.x+=0.5*mod(floor(tiles.y),2.0);
+			float chip=hash(floor(tiles));
+			vec2 bed=fract(tiles);
+			float joint=1.0-smoothstep(0.014,0.113,min(bed.x,1.0-bed.x));
+			float split=bed.y+0.12*(chip-0.5)+0.058*(bed.x-0.5);
+			float lip=smoothstep(0.74,0.93,split)*(1.0-joint);
+			float seam=1.0-smoothstep(0.043,0.23,split);
+			vec3 reflected=mix(vec3(0.139,0.175,0.226),vec3(0.251,0.123,0.067),siege);
+			col*=0.78+0.13*runoff+resolve*(0.43*(chip-0.5)-0.23*joint-0.32*seam);
+			col+=reflected*(0.27+0.69*light_side)*(0.27*wet+0.055+resolve*lip*(0.17+0.39*chip));
 		}
 		// Cold rim on the crenels. Only the two near towers receive
 		// reflected light from the gallery and the east rose.
@@ -1494,28 +1500,57 @@ void fragment(){
 		float ward=1.0-smoothstep(18.9,21.8,-p.z);
 		float breakwater=ward*(1.0-smoothstep(0.0,1.4,p.y));
 		col=mix(col,haze,distant*(0.21+0.21*mist+0.49*pale)*(1.0-0.34*breakwater));
-		if(mat<1.5){
-			vec2 masonry=vec2((p.x+0.61*p.z)*3.92,p.y*8.2);
+		if(finish_id>24.5){
+			// Local UVs run lengthwise on the braces. Swap axes for rails.
+			vec2 wood=finish_id>25.5?UV.yx:UV;
+			float grain_width=fwidth(wood.x);
+			float visible=1.0-smoothstep(0.062,0.48,grain_width);
+			float knot=noise_at(wood*vec2(3.2,4.1)+seed*12.8);
+			float grain=noise_at(vec2(wood.x*12.0+1.7*knot,wood.y*2.3));
+			float bevel=smoothstep(0.33,0.49,abs(wood.x-0.5));
+			vec3 oak=mix(vec3(0.049,0.029,0.023),vec3(0.167,0.101,0.058),knot);
+			col=col*0.38+oak*(0.48+0.32*seed+visible*(0.52*grain-0.31));
+			col+=vec3(0.078,0.057,0.034)*visible*bevel*(0.44+light_side);
+		}else if(finish_id>23.5){
+			// Rain exposes the rough brown coat through chalky limewash.
+			vec2 wall=vec2(abs(n.x)>0.7?weave_pos.z:weave_pos.x,weave_pos.y);
+			float patchy=cloud(wall*vec2(3.8,2.9)+seed*15.0);
+			float streak=noise_at(wall*vec2(28.0,2.1));
+			float lime=smoothstep(0.32,0.59,patchy+0.28*(streak-0.5));
+			vec3 render=mix(vec3(0.089,0.058,0.036),vec3(0.251,0.202,0.145),lime);
+			float eave=1.0-0.48*exp(-14.0*UV.y);
+			col=col*0.81+render*(0.45+0.39*light_side)*eave;
+		}else if(mat<1.5){
+			// Project from the unsheared masonry so rain stains remain vertical.
+			vec2 wall=vec2(abs(n.x)>0.71?weave_pos.z:weave_pos.x,weave_pos.y);
+			vec2 masonry=wall*vec2(5.74,10.9);
+			float course=floor(masonry.y);
+			masonry.x*=0.81+0.34*hash(vec2(course,0.8));
+			masonry.x+=0.37*hash(vec2(course,3.0));
 			masonry.x+=0.5*mod(floor(masonry.y),2.0);
 			vec2 bed=fract(masonry);
 			float variation=hash(floor(masonry));
-			float damp=noise_at(vec2(masonry.x*1.27,masonry.y*0.17));
+			float damp=noise_at(wall*vec2(7.3,1.84));
 			float grit=noise_at(masonry*3.91);
-			bed=fract(masonry+0.084*(grit-0.5));
+			bed=fract(masonry+0.131*(grit-0.5));
 			col*=0.57+0.46*damp+0.19*grit;
 			col+=vec3(0.042,0.032,0.018)*smoothstep(0.45,0.84,damp)*light_side;
 			float mortar=min(min(bed.x,1.0-bed.x)*1.9,min(bed.y,1.0-bed.y));
-			float detail=1.0-smoothstep(0.38,0.97,fwidth(masonry.y));
+			float detail=1.0-smoothstep(0.38,1.08,max(fwidth(wall.x)*5.74,fwidth(wall.y)*10.9));
 			float joint_shadow=1.0-smoothstep(0.03,0.136,mortar);
-			col*=1.0+detail*(0.33*(variation-0.5)-0.29*joint_shadow);
-			col+=vec3(0.035,0.032,0.028)*detail*light_side*smoothstep(0.78,0.95,bed.y);
+			float chalk=smoothstep(0.34,0.74,noise_at(wall*3.26)+0.29*(variation-0.5));
+			float ledge=smoothstep(0.71,0.934,bed.y)*(1.0-joint_shadow);
+			col*=1.0+detail*(0.38*(variation-0.5)-0.33*joint_shadow);
+			col+=vec3(0.129,0.113,0.089)*(0.23+0.77*chalk)*(0.39+light_side)*(0.68+0.32*grit);
+			col+=vec3(0.078,0.085,0.094)*detail*ledge*(0.16+variation)*(0.68+0.32*grit);
+			col+=vec3(0.048,0.037,0.021)*detail*light_side*smoothstep(0.59,0.85,grit);
 			// Reflected fire rolls up the lower courses. Keep the sky clear.
 			float bounce=exp(-abs(p.y-0.26)*1.8)*siege*(0.42+0.58*cloud(p.xy*1.2-vec2(0.0,t*0.42)));
 			col+=vec3(0.24,0.048,0.006)*bounce*(0.4+light_side);
 			// Rain tracks cross mortar courses, darkening sheltered stone.
-			float runoff=noise_at(vec2(masonry.x*3.61,masonry.y*0.24));
+			float runoff=noise_at(wall*vec2(19.3,2.61));
 			float soot=smoothstep(0.38,0.73,runoff+0.28*(damp-0.5));
-			col*=1.0-0.28*soot*detail;
+			col*=1.0-0.25*soot*(0.66+0.34*detail);
 			col+=vec3(0.056,0.065,0.076)*max(n.y,0.0)*(0.24+grit);
 		}
 		if(mat>2.5&&mat<3.5){

@@ -1,3 +1,5 @@
+**Материалы города · 25 декабря 2026.** Original procedural oak, limewash, split slate and weathered stone surfaces in scripts/qa/table_3d_vigil.gd. No third-party textures.
+
 **Масштаб города · 25 декабря 2026.** Original procedural parapet, bell supports, distant masonry, timber, eclipse rubble and lunar adjustments in scripts/qa/table_3d_vigil.gd. Existing D416 texture retained.
 
 **Небо и туман · 25 декабря 2026.** Original procedural lunar shading, atmospheric scattering and layered cloud motion in scripts/qa/table_3d_vigil.gd. No external textures.
