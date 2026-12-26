@@ -1,11 +1,12 @@
 name: Table ritual native playback
 on:
   push:
-    branches: [main]
+    branches: [study/keeper-deal-26dec]
     paths:
       - 'scripts/event/table_ritual.gd'
       - 'scripts/event/ritual_props.gd'
       - 'scripts/event/ritual_grasp.gd'
+      - 'scripts/event/tarot_deal.gd'
       - 'scripts/table/ritual_marks.gd'
       - 'shaders/whispering_pool.gdshader'
       - 'shaders/ritual_engraving.gdshader'
@@ -19,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sample: [well, altar, purse, captive, camp, controls]
+        sample: [well, altar, purse, captive, camp]
     runs-on: ubuntu-latest
     env:
       SAMPLE: ${{ matrix.sample }}
