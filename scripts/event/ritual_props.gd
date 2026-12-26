@@ -1,125 +1,335 @@
-extends Node2D
-## Native foreground accents. No input, timing or changes to the run.
+extends Node3D
+## Cosmetic world-space feedback. No run mutations, input or scene timers.
+const GRASP := preload("res://scripts/event/ritual_grasp.gd")
 const INK := preload("res://shaders/ritual_engraving.gdshader")
+const WATER := preload("res://shaders/whispering_pool.gdshader")
 const ART := preload("res://scripts/ui/card_art_catalog.gd")
+# Earliest visible response per story. A fast click still resolves at once.
+const READY := [1.32,1.57,1.04,1.35,1.84]
+const SURFACE := 1.132
+const JET := Vector3(1.03,SURFACE,-1.47)
 
+var grip: GRASP
 var ink: ShaderMaterial
 var story: int
 var rescue: bool
 var age := 0.0
 var after := -1.0
 var choice := -1
+var light: OmniLight3D
+var brass := _metal("c88939",0.26)
+var iron := _metal("918276",0.13)
+var coal := _metal("3d2920",0.04)
+var ruby := _metal("df3416",0.67)
+var parts: Array[Node3D] = []
+var sparks: Array[Node3D] = []
+var speeds: Array[Vector3] = []
+var release := Vector3.ZERO
+var impact := -1.0
+var travel := 0.0
+var velocity := 0.0
+var contact := 0.0
 
-func install(id: String, kind: int, knight_available: bool) -> void:
+
+func install(id: String, kind: int, available: bool, portrait: Texture2D) -> void:
 	story = kind
-	rescue = knight_available
-	var print_view := TextureRect.new()
-	print_view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	print_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	print_view.texture = ART.get_run_card_texture(id)
-	print_view.position = Vector2(-254,-83)
-	print_view.size = Vector2(508,166)
-	print_view.show_behind_parent = true
+	rescue = available
+	grip = GRASP.new(get_parent().body_study)
 	ink = ShaderMaterial.new()
-	ink.shader = INK
-	ink.set_shader_parameter("story",story)
-	ink.set_shader_parameter("captive",rescue)
-	print_view.material = ink
-	add_child(print_view)
+	ink.shader = WATER if story==0 else INK
+	var art: Texture2D = ART.get_run_card_texture(id)
+	ink.set_shader_parameter("painting",_cell(art))
+	if story==0:
+		ink.set_shader_parameter("rescue",rescue)
+		if rescue:
+			ink.set_shader_parameter("portrait",_cell(portrait))
+	else:
+		ink.set_shader_parameter("story",story)
+		ink.set_shader_parameter("captive",rescue)
+	var page := PlaneMesh.new()
+	page.size = Vector2(6.08 if story==0 else 5.76,3.60)
+	page.subdivide_depth = 19
+	var print_view := _piece(self,page,ink,Vector3(0,SURFACE,-1.94))
+	print_view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	light = OmniLight3D.new()
+	light.omni_range = 1.7
+	light.light_energy = 0.0
+	light.light_color = Color(["68d4ee","ffbd64","ff3812","edc292","ff8228"][story])
+	add_child(light)
+	match story:
+		0:
+			parts.append(_coin())
+			parts.append(_bead(self,0.071,ruby))
+			for part in parts: part.hide()
+		1:
+			for i in 12:
+				var coin := _coin()
+				coin.position = Vector3((1.0 if i%2 else -1.0)*(0.47+0.29*(i/2)),1.16,-1.46+sin(i*1.7)*0.18)
+				coin.rotation.y = i*1.17
+				parts.append(coin)
+				speeds.append(Vector3.ZERO)
+		2:
+			_disc(self,0.4,0.08,coal,JET,8)
+			_rim(self,0.34,0.029,brass,JET+Vector3.UP*0.049)
+			var key := _disc(self,0.25,0.092,brass,JET,8)
+			_disc(key,0.207,0.068,ruby,Vector3.UP*0.051,8)
+			parts.append(key)
+		3:
+			for i in 24:
+				parts.append(_rim(self,0.081,0.023,iron,Vector3.ZERO))
+		4:
+			var poker := _disc(self,0.031,1.58,iron,Vector3.ZERO)
+			_disc(poker,0.056,0.46,coal,Vector3.DOWN*0.56)
+			for y: float in [-0.76,-0.36,0.65]:
+				_disc(poker,0.065,0.048,brass,Vector3.UP*y)
+			_disc(poker,0.047,0.14,ruby,Vector3.UP*0.73)
+			parts.append(poker)
+			for i in 9:
+				var ember := _bead(self,0.08+0.028*sin(i*7.0),ruby if i%3 else coal)
+				ember.position = Vector3(0.13+0.25*sin(i*2.35),1.161,-1.48+0.17*cos(i*2.35))
+				ember.scale.y = 0.68
+	if story>=2:
+		var heat := _metal("ffac42",2.4)
+		for i in 18:
+			sparks.append(_bead(self,0.013,heat))
 
 
-func advance(t: float, elapsed: float, selected: int) -> void:
+func _cell(tex: Texture2D) -> Texture2D:
+	return ImageTexture.create_from_image(tex.get_image()) if tex is AtlasTexture else tex
+
+
+func _metal(hex: String, glow: float) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(hex)
+	m.metallic = 0.53
+	m.roughness = 0.37
+	m.emission_enabled = true
+	m.emission = m.albedo_color
+	m.emission_energy_multiplier = glow
+	return m
+
+
+func _piece(root: Node3D, mesh: Mesh, mat: Material, point: Vector3) -> MeshInstance3D:
+	var node := MeshInstance3D.new()
+	node.mesh = mesh
+	node.material_override = mat
+	node.position = point
+	root.add_child(node)
+	return node
+
+
+func _disc(root: Node3D, radius: float, height: float, mat: Material, point: Vector3, n:=24) -> MeshInstance3D:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = height
+	mesh.radial_segments = n
+	mesh.rings = 0
+	return _piece(root,mesh,mat,point)
+
+
+func _rim(root: Node3D, radius: float, wire: float, mat: Material, point: Vector3) -> MeshInstance3D:
+	var mesh := TorusMesh.new()
+	mesh.inner_radius = radius-wire
+	mesh.outer_radius = radius+wire
+	mesh.rings = 24
+	mesh.ring_segments = 8
+	return _piece(root,mesh,mat,point)
+
+
+func _bead(root: Node3D, radius: float, mat: Material) -> MeshInstance3D:
+	var mesh := SphereMesh.new()
+	mesh.radius = radius
+	mesh.height = radius*2
+	mesh.radial_segments = 10
+	mesh.rings = 5
+	return _piece(root,mesh,mat,Vector3.ZERO)
+
+
+func _coin() -> Node3D:
+	var disk := _disc(self,0.137,0.045,brass,Vector3.ZERO)
+	_rim(disk,0.115,0.012,brass,Vector3.UP*0.024)
+	for i in 3:
+		var die := BoxMesh.new()
+		die.size = Vector3(0.014,0.012,0.105)
+		_piece(disk,die,coal,Vector3((i-1)*0.043,0.024,0))
+	return disk
+
+
+func advance(t: float, elapsed: float, selected: int, payment: int, dt: float) -> void:
 	age = t
-	after = elapsed
-	choice = selected
+	after = minf(elapsed,age-READY[story]) if selected>=0 else -1.0
+	choice = selected if after>=0.0 else -1
+	if choice<0:
+		payment = 0
 	ink.set_shader_parameter("age",age)
 	ink.set_shader_parameter("after",after)
-	ink.set_shader_parameter("choice",choice)
-	queue_redraw()
-
-
-func _draw() -> void:
-	modulate.a = smoothstep(0.0,0.32,age)
 	match story:
-		1: _coins()
-		2: _altar()
+		0: _well(payment)
+		1: _coins(dt)
+		2: _altar(dt)
 		3: _chains()
 		4: _coals()
+	if story!=0:
+		ink.set_shader_parameter("choice",choice)
+	get_parent().call("_update_contact")
 
 
-func _coins() -> void:
-	for i in 12:
-		var t := clampf((age-i*0.042)/0.67,0.0,1.0)
-		var dist := 1.0-pow(1.0-t,3.0)
-		var far := 1.0 if i%2 else -1.0
-		var point := Vector2(far*(83+i*13)*dist,31.0+sin(i*4.8)*14)
-		var collect := 0.0
-		if choice in [0,1,2] and i < [3,7,12][choice]:
-			collect = smoothstep(0.08+i*0.027,0.64+i*0.027,after)
-			point += Vector2(far*86.0,-23.0)*collect
-		var shadow := point+Vector2(1,4)
-		draw_set_transform(shadow,0,Vector2(1,0.39))
-		draw_circle(Vector2.ZERO,14,Color(0,0,0,0.6*(1-collect)))
-		var lift := absf(sin(2.6*t*PI))*61*(1.0-t)+sin(PI*collect)*52
-		draw_set_transform(point-Vector2(0,lift),0.17*sin(i*0.9),Vector2(1,0.48+0.46*absf(sin(t*PI*3.0)))*maxf(0.001,1.0-collect))
-		if collect >= 0.995: continue
-		draw_circle(Vector2(0,3),13,Color("683319"),true,-1,true)
-		draw_circle(Vector2.ZERO,13,Color("b67b36"),true,-1,true)
-		draw_arc(Vector2.ZERO,12,PI,TAU,22,Color("ffdc86"),1.5,true)
-		draw_arc(Vector2.ZERO,9,0,TAU,24,Color("6f3713"),1.2,true)
-		for j in 3:
-			draw_line(Vector2(-4+j*4,-5),Vector2(-4+j*4,5),Color("ffe08c"),1.5,true)
+func _glow(at: Vector3, power: float) -> void:
+	light.position = at+Vector3.UP*0.22
+	light.light_energy = power
+	for i in sparks.size():
+		var u := fposmod(age*(0.66+0.19*cos(i*3.0))+i*0.237,1.0)
+		var p := at+Vector3(sin(i*7.0)*u*0.57+0.06*sin(age*3+i),u*0.91,cos(i)*0.25*u)
+		sparks[i].position = p
+		sparks[i].scale = Vector3(0.85,1.95,0.85)*maxf(0.001,power*sin(u*PI))
 
 
-func _altar() -> void:
-	for side: int in [-1,1]:
-		var last := Vector2(side*53,27)
-		for j in 17:
-			var u := clampf((age-0.31)*1.6-j*0.052,0,1)
-			var n := cos(j*32.49+side*6.8)*sin(j*3.93+side*0.9)
-			var next := Vector2(side*(60+j*8+n*4),26+n*8-j*0.56+sin(j*0.76)*6)
-			if u>0:
-				var tip := last.lerp(next,u)
-				var hot := Color(0.84,0.13,0.042,(0.48+0.21*sin(age*4-j*0.25))*(1.0-float(j)/19.0))
-				draw_line(last,tip,Color(0.22,0.05,0.02,0.47),3.7,true)
-				draw_line(last,tip,hot,1.3,true)
-				if j%4 == 1: draw_line(last,tip+Vector2(side*14,n*16),Color(hot,hot.a*0.7),1.0,true)
-			last = next
-	_sparks(Vector2(0,-8),Color("ff6139"),110)
+func _well(payment: int) -> void:
+	var trace := smoothstep(0.58,1.53,age)
+	var enter := smoothstep(0.04,0.92,age)
+	var paid := payment in [1,2]
+	var drop := smoothstep(0.0,0.64,after) if paid else 0.0
+	var retreat := smoothstep(0.69,1.51,after) if paid else smoothstep(0.0,0.88,after)
+	var at := Vector3(1.92-trace*0.66,1.15+0.32*sin(PI*enter),-1.69+0.54*trace)
+	at = at.lerp(Vector3(0.02,1.58,-1.46),drop)
+	at.y += 0.27*sin(PI*retreat)
+	var hold := smoothstep(0.0,0.27,after)*(1.0-smoothstep(0.63,0.91,after))
+	grip.reach(1,enter*(1.0-retreat),at,0.11+0.86*hold,0.75+0.31*drop)
+	var tip := grip.pad(1)
+	contact = maxf(contact,enter*(1.0-smoothstep(0.025,0.085,absf(tip.y-SURFACE))))
+	_glow(tip,0.46*enter*(1.0-retreat))
+	ink.set_shader_parameter("payment",payment)
+	ink.set_shader_parameter("touch",Vector3(tip.x*2.72/6.08,(tip.z+1.94)*2.77/3.60,enter*(1.0-smoothstep(1.16,1.31,tip.y))))
+	if not paid: return
+	var token := parts[0 if payment==2 else 1]
+	var point := grip.pinch(1) if payment==2 else tip
+	if release == Vector3.ZERO:
+		token.position = point+Vector3.DOWN*(0.09 if payment==2 else 0.055)
+		if after>=0.65: release = token.position
+	var fall := maxf(0.0,after-0.65)
+	if release != Vector3.ZERO:
+		token.position = release+Vector3(-0.49*fall,-4.905*fall*fall,0.07*fall)
+	token.rotation.x = 1.04+fall*8.0
+	token.scale = Vector3.ONE*maxf(0.001,smoothstep(0.02,0.21,after))
+	token.visible = token.position.y>SURFACE
+	if not token.visible and impact<0.0 and after>=0.65:
+		impact = after
+		ink.set_shader_parameter("strike",Vector2(token.position.x*2.72/6.08,(token.position.z+1.94)*2.77/3.60))
+	ink.set_shader_parameter("after",after-impact if impact>=0.0 else -1.0)
+
+
+func _coins(dt: float) -> void:
+	var pads: Array[Vector3] = []
+	var take := choice in [0,1,2]
+	var count: int = [3,7,12][choice] if take else 0
+	for h in 2:
+		var enter := smoothstep(0.06+0.19*h,0.84+0.19*h,age)
+		var rake := smoothstep(0.76+h*0.18,1.66+h*0.2,age)
+		var move := smoothstep(0.0,0.81,after) if take else 0.0
+		var lift := smoothstep(0.65,1.55,after)
+		var at := Vector3((h*2-1)*(2.06-0.98*rake-0.76*move),1.147+0.32*sin(PI*enter)+0.34*sin(PI*lift),-1.42+move*0.33)
+		grip.reach(h,enter*(1.0-lift),at,0.21+move*0.51,0.92)
+		for finger in 3:
+			pads.append(grip.pad(h,finger))
+	# Sweep collisions in the table plane. Drag damps the impulse after
+	# contact ends. Only the chosen portion leaves the table.
+	for i in parts.size():
+		var coin := parts[i]
+		var u := smoothstep(0.41+i*0.022,1.12+i*0.022,after) if i<count else 0.0
+		var p := coin.position
+		p.y = 1.16
+		p += speeds[i]*minf(dt,0.05)
+		speeds[i] *= exp(-8.0*dt)
+		for f in 3:
+			var pad := pads[3*(i%2)+f]
+			var separation := (p-pad).slide(Vector3.UP)
+			if pad.y<1.235 and separation.length()<0.216 and u==0.0:
+				contact = 1.0
+				var normal := separation.normalized()
+				p += normal*(0.216-separation.length())
+				speeds[i] = normal*0.78
+		for j in i:
+			var gap := (p-parts[j].position).slide(Vector3.UP)
+			if gap.length()<0.27 and parts[j].visible and u==0.0:
+				p += gap.normalized()*(0.27-gap.length())
+		p.z = clampf(p.z,-2.14,-0.83)
+		coin.position = p
+		coin.position.y += 0.34*sin(PI*u)
+		coin.rotation.x = u*PI
+		coin.scale = Vector3.ONE*maxf(0.001,(1.0-u)*smoothstep(0.0,0.34,age))
+		coin.visible = u<1.0
+	_glow(Vector3(0,1.36,-1.47),0.48)
+
+
+func _altar(dt: float) -> void:
+	var enter := smoothstep(0.02,1.08,age)
+	var offering := choice in [0,1] or (choice==2 and not rescue)
+	var push := smoothstep(0.0,0.43,after) if offering else 0.0
+	var lift := smoothstep(0.58,1.43,after) if offering else smoothstep(0.0,0.94,after)
+	var at := JET+Vector3(0,0.235-push*0.115+0.33*sin(PI*enter)+0.28*sin(PI*lift),0)
+	grip.reach(1,enter*(1.0-lift),at,0.09+0.25*push,0.89)
+	var pad := grip.pad(1)
+	var limit := clampf(JET.y+0.235-pad.y,0.0,0.115) if absf(pad.x-JET.x)<0.23 else 0.0
+	# Compression follows the actual finger. Spring back only when unloaded.
+	for i in 4:
+		var step := minf(0.05,dt)*0.25
+		velocity += (-236.0*travel-21.0*velocity)*step
+		travel = maxf(limit,travel+velocity*step)
+		if travel<=limit: velocity = 0.0
+	parts[0].position = JET+Vector3.UP*(0.15-travel)
+	contact = maxf(contact,travel)
+	ruby.emission_energy_multiplier = 0.55+travel*21.0
+	_glow(JET,0.24+travel*9.0)
+	ink.set_shader_parameter("after",after-0.34)
 
 
 func _chains() -> void:
-	var freed := choice == 0 or (not rescue and choice == 1)
-	var burst := smoothstep(0.12,0.8,after) if freed else 0.0
-	for side: int in [-1,1]:
-		for i in 16:
-			var u := float(i)/15.0
-			var x := side*(6+i*13+127*burst*(1-u))
-			var y := 36.0-39*u*u+sin(u*PI)*4 + 39*burst*(1-u) + sin(age*5.7+i*0.4)*(1.0-u)
-			y -= sin(burst*PI)*33*(1-u)
-			draw_set_transform(Vector2(x,y),-side*0.36*u+sin(burst*PI)*i*0.09,Vector2(1.0,0.67 if i%2 else 0.28))
-			draw_arc(Vector2(0,2),10,0,TAU,24,Color("100e11"),6,true)
-			draw_arc(Vector2.ZERO,10,0,TAU,24,Color("554f49"),3.4,true)
-			draw_arc(Vector2.ZERO,10,3.6,5.7,14,Color("d4ae7c"),1.55,true)
-			draw_arc(Vector2.ZERO,10,0.3,1.8,14,Color("969a98"),1,true)
-	draw_set_transform(Vector2.ZERO)
-	if burst>0 and burst<1:
-		_sparks(Vector2(0,31),Color("ffd986"),142)
+	var free := choice==0 or (not rescue and choice==1)
+	var pull := smoothstep(0.0,0.52,after) if free else 0.0
+	var snap := smoothstep(0.52,1.03,after) if free else 0.0
+	var let_go := smoothstep(0.98,1.63,after)
+	for h in 2:
+		var side := 2.0*h-1.0
+		var enter := smoothstep(0.07+0.09*h,0.94+0.09*h,age)
+		var hold := smoothstep(0.83,1.35,age)*(1.0-let_go)
+		var at := Vector3(side*(1.21+0.42*pull+0.19*snap),1.21+0.22*hold+0.15*pull+0.30*sin(PI*enter)-0.30*snap,-1.22)
+		grip.reach(h,enter*(1.0-let_go),at,0.18+0.82*hold,0.67)
+		var rest := Vector3(side*1.35,1.21,-1.23)
+		if free:
+			rest = rest.lerp(Vector3(2.46*side,1.21,-1.44),snap)
+		var end := rest.lerp(grip.pinch(h),hold)
+		contact = maxf(contact,hold*(1.0-smoothstep(0.03,0.12,end.distance_to(grip.pinch(h)))))
+		var start := Vector3(side*(0.058+snap*1.06),1.22+0.20*hold+0.15*pull+0.22*sin(PI*snap)-0.27*snap,-1.11)
+		if free:
+			start.y = maxf(1.21,start.y)
+		for i in 12:
+			var u := i/11.0
+			var link := parts[h*12+i]
+			link.position = start.lerp(end,u)
+			link.position.y = maxf(1.209,link.position.y-sin(PI*u)*(0.18-0.14*pull))
+			link.position.z += sin(PI*u)*(0.28-0.24*pull+0.33*snap)
+			link.rotation = Vector3(0.19+(i%2)*1.21+sin(snap*PI)*i*0.39,side*(2.0*u-1.0)*0.50,0)
+			link.scale = Vector3(1.29,1,0.86)
+	_glow(Vector3(0,1.48,-1.12),sin(PI*snap)*1.28)
+	ink.set_shader_parameter("after",after-0.35)
 
 
 func _coals() -> void:
-	var decay := 1.0-smoothstep(0,0.9,after)*0.75 if choice > 1 else 1.0
-	for i in 10:
-		var fire := Vector2(21+sin(i*8.4)*14,28)
-		var tip := fire + Vector2(6*sin(6.7*age+i),(-21-12*sin(i+age*7))*decay)
-		draw_colored_polygon(PackedVector2Array([fire+Vector2(-5,0),tip,fire+Vector2(5,0)]),Color(1.0,0.41+i*0.04,0.12,0.20*decay))
-	_sparks(Vector2(21,27),Color("ffbe63"),94)
-
-
-func _sparks(from: Vector2, color: Color, width: float) -> void:
-	for i in 24:
-		var u := fposmod(age*(0.28+0.11*cos(i*3.0))+i*0.237,1.0)
-		var p := from+Vector2(width*sin(i*7.0)*u+7*sin(age*3+i),-u*72)
-		var hue := Color(color,sin(u*PI))
-		draw_circle(p,3.0,Color(hue,hue.a*0.12))
-		draw_line(p,p+Vector2(0.9,-1.7),hue,1.3,true)
+	var enter := smoothstep(0.03,0.93,age)
+	var close := smoothstep(0.8,1.21,age)
+	var stir := smoothstep(1.09,1.98,age)
+	var push := smoothstep(0.0,0.56,after)
+	var leave := smoothstep(0.76,1.62,after)
+	var at := Vector3(-1.68+0.58*stir+0.24*push,1.23+0.33*sin(PI*enter)+0.31*close-0.19*push,-1.28+0.2*sin(PI*stir))
+	grip.reach(0,enter*(1.0-leave),at,0.15+0.85*close*(1.0-leave),0.93)
+	var handle := Vector3(-1.74,1.21,-1.27).lerp(grip.pinch(0),close*(1.0-leave))
+	var dir := Vector3(1.0,-(handle.y-1.20)/1.32,-0.17+0.31*sin(PI*stir)-0.18*push).normalized()
+	var tip := handle+dir*1.34
+	parts[0].position = handle+dir*0.55
+	parts[0].quaternion = Quaternion(Vector3.UP,dir)
+	var heat := 1.0-smoothstep(0.15,0.65,tip.distance_to(Vector3(0.12,1.21,-1.48)))
+	contact = maxf(contact,heat*close)
+	var decay := 1.0-0.89*push if choice==(2 if rescue else 3) else 1.0
+	ruby.emission_energy_multiplier = (0.62+heat*1.76)*decay
+	_glow(tip,(0.28+heat*0.85+0.09*sin(11*age))*decay)

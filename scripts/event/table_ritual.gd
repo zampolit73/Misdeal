@@ -3,13 +3,12 @@ extends Control
 ## prices, input, recruitment, persistence, the receipt and travel.
 const STOCK := preload("res://scripts/ui/tarot_printed_face.gd")
 const SKIN := preload("res://scripts/ui/event_choice_skin.gd")
-const ART := preload("res://scripts/ui/card_art_catalog.gd")
-const WATER := preload("res://shaders/whispering_pool.gdshader")
+const BACK := preload("res://scripts/ui/tarot_card_stock.gd")
 const PROPS := preload("res://scripts/event/ritual_props.gd")
 const EVENTS := ["whispering_well", "lost_purse", "black_altar", "chained_prisoner", "last_camp"]
 var prop: PROPS
-const CARD_H := 247.0
-const TOP := 412.0
+const CARD_H := 298.0
+const TOP := 387.0
 
 var id: String
 var age := 0.0
@@ -18,13 +17,10 @@ var selected := -1
 var faces: Array[Control] = []
 var cards: Array[Button] = []
 var lifts: Array[float] = []
-var pool: TextureRect
-var water: ShaderMaterial
 var stage: Node
-var can_rescue := false
-var coin: Label
 var reaction := 0
-var origin := Vector2.ZERO
+var reverse: Texture2D
+var paper: Texture2D
 
 
 static func present(table: Control, card_id: String, path: String) -> bool:
@@ -64,6 +60,9 @@ static func present(table: Control, card_id: String, path: String) -> bool:
 
 
 func _mount(event: Control) -> void:
+	process_priority = 1
+	reverse = BACK.back_texture()
+	paper = STOCK.unruled_face()
 	var surface: Control = event.get_node("Panel") if event.has_node("Panel") else event
 	for key in ["Background","BackdropArt","BackdropShade","Visual","WizardBackdrop","FeatureSceneArt","EventDecor","FeatureHeader"]:
 		var old := event.get_node_or_null(key) as CanvasItem
@@ -97,21 +96,20 @@ func _mount(event: Control) -> void:
 		if label != null:
 			label.position.y = 7
 	var footer := surface.get_node("EventContext") as Panel
-	footer.position.y = 667
-	footer.size.y = 48
+	footer.position.y = 686
+	footer.size.y = 31
 	var hint := footer.get_node("Hint") as Label
-	hint.position.y = 1
+	hint.position.y = 0
+	hint.size.y = 31
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	for i in cards.size():
 		_print_card(cards[i],i)
 		cards[i].pressed.connect(_resolve.bind(i, event, footer))
-	if id == "whispering_well":
-		_well()
-	else:
-		prop = PROPS.new()
-		prop.position = Vector2(640,354)
-		add_child(prop)
-		prop.install(id, EVENTS.find(id), RunState.can_recruit_companion("knight"))
+	var available: bool = RunState.can_recruit_companion("mage" if id in ["whispering_well","black_altar"] else "knight")
+	prop = PROPS.new()
+	prop.name = "RitualProps"
+	stage.add_child(prop)
+	prop.install(id, EVENTS.find(id), available, cards[0].get_node("ChoiceArt").texture)
 	stage.body_study.say(quote.text)
 
 
@@ -127,7 +125,7 @@ func _place(label: Label, rect: Rect2, point: int) -> void:
 func _print_card(b: Button, index: int) -> void:
 	# Leave the canonical accessible text, locks, details reader and focus
 	# links on the original buttons. Only restyle the printed face.
-	var w := 300.0 if cards.size() <= 3 else 257.0
+	var w := 202.0
 	b.custom_minimum_size = Vector2(w,CARD_H)
 	b.size = b.custom_minimum_size
 	for child in b.get_children():
@@ -136,7 +134,7 @@ func _print_card(b: Button, index: int) -> void:
 	var page := TextureRect.new()
 	page.name = "TablePrint"
 	page.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	page.texture = STOCK.unruled_face()
+	page.texture = paper
 	page.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	page.size = b.size
@@ -149,9 +147,23 @@ func _print_card(b: Button, index: int) -> void:
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	art.position = Vector2(13,13)
-	art.size = Vector2(w-26,60)
+	art.position = Vector2(11,11)
+	art.size = Vector2(w-22,97)
 	page.add_child(art)
+	var arch := art.duplicate() as TextureRect
+	arch.name = "Arch"
+	arch.texture = STOCK.aperture()
+	arch.stretch_mode = TextureRect.STRETCH_SCALE
+	page.add_child(arch)
+	var rank := _type(page,"Rank",["I","II","III","IV"][index],12,23,17,SKIN.EVENT_TITLE,Color("ffe2a1"))
+	rank.add_theme_color_override("font_outline_color",Color("22100b"))
+	rank.add_theme_constant_override("outline_size",6)
+	var rule := arch.duplicate() as TextureRect
+	rule.name = "Rule"
+	rule.texture = STOCK.offer_rule()
+	rule.position = Vector2(26,257)
+	rule.size = Vector2(w-52,9)
+	page.add_child(rule)
 	var action := str(b.get_meta("event_action",""))
 	var cost := str(b.get_node("Copy/Cost").text)
 	var outcome := str(b.get_node("Copy/Outcome").text)
@@ -159,14 +171,26 @@ func _print_card(b: Button, index: int) -> void:
 	var reward := str(b.get_meta("event_reward",""))
 	if not reward.is_empty():
 		outcome = reward + ("\n" + outcome if not outcome.is_empty() else "")
-	var heading := _type(page,"Action",action,74,34,18,SKIN.EVENT_TITLE,Color("2a160c"))
-	var price_y := 108 if heading.get_line_count() > 1 else 103
-	var price_h := 38 if cost.contains("\n") else 26
+	var heading := _type(page,"Action",action,109,38,17,SKIN.EVENT_TITLE,Color("2a160c"))
+	var price_y := 147 if heading.get_line_count() > 1 else 141
+	var price_h := 36 if cost.contains("\n") else 23
 	_type(page,"Price",cost,price_y,price_h,17,SKIN.EVENT_TITLE,Color("762217"))
-	var seal_y := 201 if b.disabled else 214
+	var seal_y := 250 if b.disabled else 265
+	rule.visible = not b.disabled
 	var effect_y := price_y + price_h
-	_type(page,"Effect",outcome,effect_y,seal_y-effect_y,17,SKIN.EVENT_STORY,Color("2e180c"))
-	var end := _type(page,"Seal",restriction if b.disabled else "ВЫБРАТЬ",seal_y,34 if b.disabled else 20,14,SKIN.EVENT_TITLE,Color("672015"))
+	var effect := _type(page,"Effect",outcome,effect_y,(seal_y if b.disabled else 256)-effect_y,16,SKIN.EVENT_STORY,Color("2e180c"))
+	# Some party upgrades include a long rule. Reclaim illustration height
+	# before allowing a consequence to cross the selection mark.
+	var overflow := effect.get_line_count()*effect.get_line_height()-int(effect.size.y)
+	if overflow>0:
+		var reclaim := mini(overflow+4,52)
+		for plate in [art,arch]:
+			plate.size.y -= reclaim
+		heading.position.y -= reclaim
+		page.get_node("Price").position.y -= reclaim
+		effect.position.y -= reclaim
+		effect.size.y += reclaim
+	var end := _type(page,"Seal",restriction if b.disabled else "ВЫБРАТЬ",seal_y,36 if b.disabled else 21,14,SKIN.EVENT_TITLE,Color("672015"))
 	if b.disabled:
 		end.add_theme_color_override("font_color",Color("7d170d"))
 	_pose(index,0.0)
@@ -194,38 +218,6 @@ func _type(page: Control, key: String, value: String, top: float, height: float,
 	return label
 
 
-func _well() -> void:
-	can_rescue = RunState.can_recruit_companion("mage")
-	pool = TextureRect.new()
-	pool.name = "Pool"
-	pool.texture = ART.get_run_card_texture(id)
-	pool.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	pool.position = Vector2(337,270)
-	pool.size = Vector2(606,170)
-	pool.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	water = ShaderMaterial.new()
-	water.shader = WATER
-	# Shader uniforms sample the whole backing atlas. Isolate the approved cell.
-	if can_rescue:
-		var art: Texture2D = cards[0].get_node("ChoiceArt").texture
-		if art != null:
-			water.set_shader_parameter("portrait",ImageTexture.create_from_image(art.get_image()))
-	water.set_shader_parameter("rescue",can_rescue)
-	pool.material = water
-	add_child(pool)
-	coin = Label.new()
-	coin.text = "XIII"
-	coin.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	coin.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	coin.add_theme_font_override("font",SKIN.EVENT_TITLE)
-	coin.add_theme_font_size_override("font_size",11)
-	coin.add_theme_color_override("font_color",Color("673614"))
-	coin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	coin.size = Vector2(36,36)
-	coin.hide()
-	add_child(coin)
-
-
 func _resolve(index: int, event: Control, footer: Panel) -> void:
 	if selected >= 0 or RunState.has_active_card():
 		return
@@ -238,7 +230,6 @@ func _resolve(index: int, event: Control, footer: Panel) -> void:
 	elif kind not in ["ОТКАЗ","МОНЕТА","КРОВЬ"]:
 		reaction = 2
 	stage.body_study.react_to(["","smirk","respect","disappointment"][reaction])
-	origin = cards[index].get_global_rect().get_center()
 	# Leave room for the achievement toast when it arrives.
 	var voice := footer.get_parent().get_node("WizardLine") as Label
 	voice.create_tween().tween_property(voice,"modulate:a",0.0,0.22)
@@ -252,7 +243,7 @@ func _resolve(index: int, event: Control, footer: Panel) -> void:
 
 
 func _pose(i: int, delta: float) -> void:
-	var face := faces[i]
+	var face := faces[i] as TextureRect
 	var card := cards[i]
 	var dist := float(i)-(cards.size()-1)*0.5
 	var focus := not card.disabled and (card.is_hovered() or card.has_focus())
@@ -262,9 +253,16 @@ func _pose(i: int, delta: float) -> void:
 	lifts[i] = lerpf(lifts[i],1.0 if focus else 0.0,1.0-exp(-16.0*delta))
 	var lift := lifts[i]
 	var center := card.get_global_rect().get_center()
-	face.position = (Vector2(268,497)-center)*fly+Vector2(0,-sin(u*PI)*58.0-lift*9.0-down*37.0)
-	face.scale = Vector2.ONE*(1.0-0.58*fly+0.025*lift-0.085*down)
-	face.rotation = -0.31*fly + 0.016*dist
+	face.position = (Vector2(268,497)-center)*fly+Vector2(0,-sin(u*PI)*58.0-lift*9.0-down*31.0)
+	face.scale = Vector2.ONE*(1.0-0.58*fly+0.025*lift-0.174*down)
+	var flip := cos(PI*smoothstep(0.08,0.83,u))
+	face.scale.x *= maxf(0.025,absf(flip))
+	var front := flip<=0.0
+	if (face.texture==paper)!=front:
+		face.texture = paper if front else reverse
+		for layer in face.get_children():
+			layer.visible = front and (layer.name!="Rule" or not card.disabled)
+	face.rotation = -0.31*fly + 0.013*dist
 	var light := (0.67 if i != selected else 1.10) if selected >= 0 else (0.84 if card.disabled else 1.0+lift*0.12)
 	face.modulate = Color(light,light,light,smoothstep(0.0,0.25,u))
 
@@ -276,12 +274,7 @@ func _process(delta: float) -> void:
 	for i in faces.size():
 		_pose(i,delta)
 	if prop != null:
-		prop.advance(age,after,selected)
-	if water != null:
-		coin.hide()
-		water.set_shader_parameter("age",age)
-		water.set_shader_parameter("after",after)
-		water.set_shader_parameter("payment",reaction)
+		prop.advance(age,after,selected,reaction,delta)
 	queue_redraw()
 
 
@@ -289,17 +282,3 @@ func _draw() -> void:
 	# Feather the type over the cloak without obscuring the dealer's face.
 	for j in 28:
 		draw_rect(Rect2(119+j*6,172+j*1.35,1042-j*12,155-j*2.7), Color(0.04,0.02,0.018,0.040))
-	if water == null or reaction not in [1,2] or after > 0.51:
-		return
-	var u := clampf(after/0.51,0,1)
-	var p := origin.lerp(Vector2(640,354),u)+Vector2(0,-143*sin(u*PI))
-	if reaction == 2:
-		draw_set_transform(p,0,Vector2(0.14+0.86*absf(cos(3.0*PI*u)),1))
-		draw_circle(Vector2.ZERO,17,Color("7d431c"),true,-1,true)
-		draw_circle(Vector2(0,-2),16,Color("e8b866"),true,-1,true)
-		draw_arc(Vector2(0,-2),13,0,TAU,32,Color("975326"),1.3,true)
-		coin.visible = absf(cos(3*PI*u))>0.72
-		coin.position = p-Vector2(18,19)
-	else:
-		draw_circle(p,7,Color("941312"),true,-1,true)
-		draw_circle(p+Vector2(-2,-3),2,Color("f49e86"))

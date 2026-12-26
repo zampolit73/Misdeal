@@ -1430,6 +1430,35 @@
         }
       },
       "accepted_by": "ritual9add"
+    },
+    {
+      "id": "RITUAL-GRIP",
+      "stream": "table",
+      "role": "technical-artist",
+      "priority": 1,
+      "goal": "Пять жестов Хранителя с опорой на пальцы и выбором на картах Таро.",
+      "next": "Проверить захваты, выбор, оплату, неподвижную камеру и Travel на main.",
+      "source": "docs/forge/ART_BIBLE.md",
+      "source_revision": "111d4d8c3ecfe8418d375ed2daf74e078ad0a770",
+      "owner": "grasp9add",
+      "status": "in_progress",
+      "needs": [],
+      "paths": [
+        "scripts/event/ritual_props.gd",
+        "scripts/event/table_ritual.gd",
+        "scripts/event/ritual_grasp.gd",
+        "scripts/event/ritual_grasp.gd.uid",
+        "shaders/whispering_pool.gdshader",
+        "shaders/ritual_engraving.gdshader",
+        "scripts/qa/ritual_film.gd",
+        ".github/workflows/ritual-film.yml"
+      ],
+      "gates": [
+        "native",
+        "motion",
+        "visual",
+        "regression"
+      ]
     }
   ]
 }

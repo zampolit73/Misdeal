@@ -5,6 +5,7 @@ on:
     paths:
       - 'scripts/event/table_ritual.gd'
       - 'scripts/event/ritual_props.gd'
+      - 'scripts/event/ritual_grasp.gd'
       - 'scripts/table/ritual_marks.gd'
       - 'shaders/whispering_pool.gdshader'
       - 'shaders/ritual_engraving.gdshader'
@@ -41,7 +42,7 @@ jobs:
           grep -E "SCRIPT ERROR|Parse Error|Failed to load script" /tmp/import.log | head -40 || :
           resolution=1280x720
           if [ "$SAMPLE" = controls ]; then resolution=960x540; fi
-          LIBGL_ALWAYS_SOFTWARE=1 timeout 890s xvfb-run -a "$godot" --path . --fixed-fps 16 --audio-driver Dummy --resolution "$resolution" 2>&1 | tee "$RITUAL/record.log"
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 890s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution "$resolution" 2>&1 | tee "$RITUAL/record.log"
           if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$RITUAL/record.log"; then exit 1; fi
           grep RITUAL_PASS "$RITUAL/record.log"
       - uses: actions/upload-artifact@v4
