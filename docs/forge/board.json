@@ -1488,19 +1488,11 @@
       "role": "technical-artist",
       "priority": 1,
       "goal": "Ручная раздача Таро и сбор невыбранных карт в пяти событиях.",
-      "next": "Подтвердить результаты на опубликованной ревизии.",
+      "next": "Техническая проверка завершена. Видео Misdeal_Tarot_Deal_AB.mp4 собрано из записей до и после.",
       "source": "docs/forge/ART_BIBLE.md",
       "source_revision": "7ce9cf5471e5b992da51d4804058ec17f0950fff",
-      "owner": "dealer9add",
-      "status": "review",
+      "status": "accepted",
       "needs": [],
-      "paths": [
-        "scripts/event/tarot_deal.gd",
-        "scripts/event/tarot_deal.gd.uid",
-        "scripts/event/table_ritual.gd",
-        "scripts/qa/ritual_film.gd",
-        ".github/workflows/ritual-film.yml"
-      ],
       "gates": [
         "native",
         "motion",
@@ -1538,7 +1530,8 @@
           "environment": "Godot 4.7.2 · GitHub Actions Linux",
           "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51952010502 Проверки Godot для игры в целом. После изменений суммы и состав группы совпали с контрольными записями пяти событий."
         }
-      }
+      },
+      "accepted_by": "dealer9add"
     }
   ]
 }
