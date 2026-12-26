@@ -348,6 +348,10 @@ func _draw_card(i: int, anchor: Vector3, side: float, turn: float, read: float, 
 				# Zero offset at physical contact, no change to projected size.
 				if _outer(i):
 					var clearance := smoothstep(0.0,0.29,v) if peeling else 1.0
+					# Only the fourth slot overlaps the taper tray. Keep its
+					# upper rim in front of the wax until it clears the tray.
+					if i==3:
+						clearance = maxf(clearance,0.62)
 					pos = pos.lerp(camera.global_position,0.23*clearance*smoothstep(0.0,0.37,read))
 			if hand>=0 and not peeling and step==PAD_ROW and j==1-hand:
 				var gap := pos.distance_to(grip.pad(hand))
