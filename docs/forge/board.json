@@ -1685,6 +1685,32 @@
         }
       },
       "accepted_by": "act1keeper"
+    },
+    {
+      "id": "ACT1-RELIC-FINISH",
+      "stream": "table",
+      "role": "technical-artist",
+      "priority": 1,
+      "goal": "Доработать материалы, силуэты, контакт рук и инерцию во всех 24 сценах Акта I без изменения стола, камеры и правил.",
+      "next": "Кости, корона, книга на checkpoint/relic-93e31074. Сверить с 51974554702 и 51974554910.",
+      "source": "docs/forge/ART_BIBLE.md",
+      "source_revision": "93e31074096c2737ca3dee327d7206c66ff047ef",
+      "owner": "relicfinish",
+      "status": "in_progress",
+      "needs": [],
+      "paths": [
+        "scripts/event/act_one_props.gd",
+        "scripts/event/ritual_props.gd",
+        "scripts/event/ritual_grasp.gd",
+        "scripts/event/tarot_deal.gd",
+        "scripts/event/relic_craft.gd"
+      ],
+      "gates": [
+        "native",
+        "motion",
+        "visual",
+        "regression"
+      ]
     }
   ]
 }
