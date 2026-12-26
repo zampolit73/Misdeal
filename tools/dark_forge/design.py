@@ -1,4 +1,4 @@
-"""DARK FORGE 7.0. Select a design experiment locally, without changing scope or QA."""
+"""DARK FORGE 7.1. Select a design experiment locally, without changing scope or QA."""
 import argparse
 import json
 from pathlib import Path
@@ -6,7 +6,6 @@ import re
 import sys
 from urllib.parse import urlsplit
 
-import knowledge
 
 ROOT = Path(__file__).resolve().parents[2]
 DOC = ROOT / "docs/forge"
@@ -38,7 +37,7 @@ def load(directory=DOC):
     used = set()
     for card in cards:
         key = card["key"]
-        for field in ("title", "terms", "question", "method", "trial", "edge", "check"):
+        for field in ("title", "terms", "question", "method", "trial", "edge", "check", "signal", "detail"):
             require(card[field].strip(), "Missing " + field + " for " + key)
         require(re.fullmatch(r"DF-\d{6}", card["df"]), "Invalid DF reference " + key)
         refs = card["refs"]
@@ -47,6 +46,16 @@ def load(directory=DOC):
                 for r in refs), "Unverified or duplicate source " + key)
         require(card["paths"] and all(p.startswith(("scripts/", "tests/", "docs/"))
                 and ".." not in p.split("/") for p in card["paths"]), "Invalid path " + key)
+        evidence = card["evidence"]
+        require(len(evidence) == len(set(evidence)) == 3 and set(evidence) <= set(refs)
+                and not {"B12", "B24"}.intersection(evidence), "Invalid evidence " + key)
+        if key in ("learning", "clarity"):
+            variant = card["tarot"]
+            require({"question", "trial", "edge", "check", "paths"} <= variant.keys()
+                    <= {"question", "trial", "edge", "check", "paths", "detail"}
+                    and all(v.strip() for k, v in variant.items() if k != "paths")
+                    and variant["paths"] and all(p.startswith(("scripts/", "tests/"))
+                    and ".." not in p.split("/") for p in variant["paths"]), "Invalid Tarot case")
         used.update(refs)
     require(used == {s for s in sources if not s.startswith("P")}, "Unrouted source")
     return cards, sources
@@ -60,6 +69,8 @@ def match(term, words):
     # A leading underscore requests a whole token. Other terms are word prefixes.
     if term.startswith("_"):
         return int(term[1:] in words)
+    if "_" not in term:
+        return int(any(word.startswith(term) for word in words))
     parts = term.split("_")
     for start in range(len(words) - len(parts) + 1):
         if all(words[start+i].startswith(p) for i, p in enumerate(parts)):
@@ -69,9 +80,10 @@ def match(term, words):
 
 def choose(cards, query):
     words = tokens(query)
+    exact = query.strip().casefold()
     ranks = []
     for index, card in enumerate(cards, 1):
-        if query.strip().casefold() in (str(index), card["key"], card["df"].casefold()):
+        if exact in (str(index), card["key"], card["df"].casefold()):
             return [card]
         score = sum(match(t, words) for t in card["terms"].split())
         if score:
@@ -79,7 +91,11 @@ def choose(cards, query):
     if not ranks:
         return []
     best = max(n for n, _ in ranks)
-    return [card for n, card in ranks if n == best]
+    matches = [card for n, card in ranks if n == best]
+    if len(matches) == 1 and "tarot" in matches[0] and {"таро", "tarot"}.intersection(words):
+        card = matches[0]
+        return [dict(card, **card["tarot"], case="tarot")]
+    return matches
 
 
 def render(card, sources, full=False):
@@ -90,8 +106,10 @@ def render(card, sources, full=False):
     print("Проба —", card["trial"])
     print("Граница —", card["edge"])
     print("Проверка —", card["check"])
+    print("Разбор —", card["signal"], "[" + " ".join(card["evidence"]) + "]")
     print(" · ".join(card["paths"]))
     if full:
+        print(card["detail"])
         for code in card["refs"]:
             title, url, status, note = sources[code]
             print(f"{code} [{status}] {title} — {note}\n  {url}")
@@ -102,26 +120,40 @@ def render(card, sources, full=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query", nargs="*", help="Topic in Russian/English, key, DF-ID or number")
+    parser.add_argument("--also", action="append", default=[], metavar="TOPIC",
+                        help="Resolve another related question in this invocation (repeatable)")
     parser.add_argument("--full", action="store_true", help="Include case and linked reading")
     parser.add_argument("--refs", action="store_true", help="Verify private snapshot and read all three DF rows")
-    parser.add_argument("--root", type=Path, default=knowledge.ROOT, help="Private snapshot with --refs")
+    parser.add_argument("--root", type=Path, help="Private snapshot with --refs")
     parser.add_argument("--list", action="store_true", help="List the ten disciplines")
     args = parser.parse_args()
     cards, sources = load()
     if args.list:
+        if args.also:
+            parser.error("--also requires a query, not --list")
         for n, c in enumerate(cards, 1):
             print(n, c["key"], "·", c["title"])
         return
-    selected = choose(cards, " ".join(args.query))
-    if not selected:
-        parser.error("No match. Use --list and an explicit key for a design task.")
-    if len(selected) > 1:
-        parser.error("Multiple matches. Select one key: " + ", ".join(c["key"] for c in selected))
-    card = selected[0]
-    render(card, sources, args.full)
+    # Resolve the entire request before printing any scenario. No cross-run cache.
+    unique = {}
+    for topic in [" ".join(args.query), *args.also]:
+        selected = choose(cards, topic)
+        if not selected:
+            parser.error(f"No match for {topic!r}. Use --list and an explicit key.")
+        if len(selected) > 1:
+            parser.error(f"Multiple matches for {topic!r}. Select one key: " +
+                         ", ".join(c["key"] for c in selected))
+        card = selected[0]
+        unique[card["key"], card.get("case")] = card
+    for card in unique.values():
+        render(card, sources, args.full)
     if args.refs:
-        knowledge.configure(args.root)
-        knowledge.find(args.root, card["df"], 3)
+        import knowledge
+
+        root = args.root or knowledge.ROOT
+        knowledge.configure(root)
+        first, *rest = dict.fromkeys(c["df"] for c in unique.values())
+        knowledge.find(root, first, 3, also=rest)
 
 
 if __name__ == "__main__":

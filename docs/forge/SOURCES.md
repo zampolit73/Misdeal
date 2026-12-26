@@ -1,4 +1,4 @@
-# DARK FORGE 7.0 · Источники для Misdeal
+# DARK FORGE 7.1 · Источники для Misdeal
 
 [Выбрать задачу](DESIGN.md) · Сверка 26 декабря 2026 года. Одна строка соответствует одной работе. Связанные издания, выдержки и слайды не увеличивают счётчик. Идентификаторы принадлежат этому списку и не занимают номера DF.
 
@@ -6,30 +6,44 @@
 
 Ссылки предназначены для чтения и анализа. Права остаются у правообладателей. Тексты, иллюстрации и ассеты не переносятся в игру. Сверяйте нужную главу, страницу или таймкод перед точной атрибуцией. Переводы разных лет могут отличаться. Несколько материалов об одной игре могут опираться на одно выступление.
 
-## Книги · 20
+В 7.1 сверены 25 файлов подборки Misdeal_Book_Samples. Из них 21 с содержательными фрагментами, B13 и B26 с введениями, B12 и B24 без основных глав. B01 и B11 содержат ссылки на разные издания. Страницы издателей с разворотами помечены RU. B31 и B32 идут сверх подборки. В конспектах M08–M14 возможны ошибки авторов пересказа. Статус «Слайды» означает просмотр материала презентации, «Беседа» включает фрагменты интервью. См. также [пределы применения](DESIGN.md#пределы-применения).
+
+## Книги · 32
 
 | ID | Источник | Доступ | Что исследовать |
 |---|---|---|---|
-| B01 | [Celia Hodent · The Gamer’s Brain, 2e](https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9781032058573) · [рус.](https://eksmo.ru/book/mozg-igroka-kak-neyronauki-i-ux-vliyayut-na-dizayn-videoigr-ITD1087011/) | Индекс | Внимание, память, первое знакомство и доступность |
+| B01 | [Celia Hodent · The Gamer’s Brain, 2e](https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9781032058573) · [рус.](https://eksmo.ru/book/mozg-igroka-kak-neyronauki-i-ux-vliyayut-na-dizayn-videoigr-ITD1087011/) · [1-е изд., начало глав 1–2](https://api.pageplace.de/preview/DT0400.9781498775526_A30634109/preview-9781498775526_A30634109.pdf) | Фрагмент | Внимание, память, первое знакомство и доступность |
 | B02 | [Steve Bromley · How to Be a Games User Researcher](https://gamesuserresearch.com/book/) | Карточка | Постановка вопроса и наблюдение за плейтестом |
-| B03 | [Katherine Isbister, Celia Hodent (ред.) · Game Usability, 2e](https://www.routledge.com/Game-Usability-Advice-from-the-Experts-for-Advancing-UX-Strategy-and-P/Hodent-Isbister/p/book/9780367624248) | Индекс | Различия между игроками, проверка удобства в ходе производства |
-| B04 | [A. Drachen, P. Mirza-Babaei, L. Nacke (ред.) · Games User Research](https://academic.oup.com/book/26677) | Карточка | Сопоставление поведения, высказываний и измерений |
+| B03 | [Katherine Isbister, Celia Hodent (ред.) · Game Usability, 2e](https://www.routledge.com/Game-Usability-Advice-from-the-Experts-for-Advancing-UX-Strategy-and-P/Hodent-Isbister/p/book/9780367624248) · [2-е изд., UX](https://api.pageplace.de/preview/DT0400.9781000523485_A42293728/preview-9781000523485_A42293728.pdf) | Фрагмент | Различия между игроками, проверка удобства в ходе производства |
+| B04 | [A. Drachen, P. Mirza-Babaei, L. Nacke (ред.) · Games User Research](https://academic.oup.com/book/26677) · [гл. 1–2](https://api.pageplace.de/preview/DT0400.9780192513915_A35502530/preview-9780192513915_A35502530.pdf) | Фрагмент | Сопоставление поведения, высказываний и измерений |
 | B05 | [はなさくの, たかゆ · ゲームUI 作り方講座 (яп.)](https://gihyo.jp/book/2025/978-4-297-14818-8) | Карточка | Компоненты, шкалы, диалоги и анимация состояний |
-| B06 | [Steve Swink · Game Feel](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780429178566) | Индекс | Время между вводом, видимым откликом и возвратом управления |
-| B07 | [Ian Schreiber, Brenda Romero · Game Balance](https://www.routledge.com/Game-Balance/Schreiber-Romero/p/book/9781315156422) · [рус.](https://www.piter.com/collection/kompyutery-i-internet/product/igrovoy-balans-tochnaya-nauka-geymdizayna-elektronnaya) | Индекс | Сложность, стоимость и сравнение стратегий |
-| B08 | [Tynan Sylvester · Designing Games](https://tynansylvester.com/book/) | Карточка | Как механическое событие становится личной историей |
-| B09 | [Ernest Adams, Joris Dormans · Game Mechanics](https://www.informit.com/store/game-mechanics-advanced-game-design-9780132946728) · [глава](https://www.informit.com/content/images/9780321820273/samplepages/0321820274.pdf#page=35) | Карточка | Источники ресурсов, расходы и обратные связи |
-| B10 | [Jesse Schell · Геймдизайн. Как создать игру, в которую будут играть все](https://rusneb.ru/catalog/000200_000018_RU_NLR_BIBL_A_012628758/) | Карточка | Карточка русского издания НЭБ. Рассмотреть один эпизод с разных позиций |
-| B11 | [Tracy Fullerton · Game Design Workshop, 5e](https://www.routledge.com/Game-Design-Workshop/Fullerton/p/book/9781032607016) | Индекс | Быстрый прототип и изменение одной переменной |
-| B12 | [Joshua Bycer · Game Design Deep Dive. Roguelikes](https://www.routledge.com/Game-Design-Deep-Dive-Roguelikes/Bycer/p/book/9780367713713) | Индекс | Вариативность повторных попыток и процедурные системы |
-| B13 | [Hannah Nicklin · Writing for Games](https://www.routledge.com/Writing-for-Games-Theory-and-Practice/Nicklin/p/book/9781003182832) | Индекс | Реплика как часть действия игрока |
+| B06 | [Steve Swink · Game Feel](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780429178566) · [гл. 1](https://api.pageplace.de/preview/DT0400.9781482267334_A36189297/preview-9781482267334_A36189297.pdf) | Фрагмент | Время между вводом, видимым откликом и возвратом управления |
+| B07 | [Ian Schreiber, Brenda Romero · Game Balance](https://www.routledge.com/Game-Balance/Schreiber-Romero/p/book/9781315156422) · [рус.](https://www.piter.com/collection/kompyutery-i-internet/product/igrovoy-balans-tochnaya-nauka-geymdizayna-elektronnaya) · [гл. 3, RU](https://www.piter.com/product/igrovoy-balans-tochnaya-nauka-geymdizayna) | Фрагмент | Сложность, стоимость и сравнение стратегий |
+| B08 | [Tynan Sylvester · Designing Games](https://tynansylvester.com/book/) · [гл. 13, RU](https://www.piter.com/product/geymdizayn-retsepty-uspeha-luchshih-kompyuternyh-igr-ot-super-mario-i-doom-do-assassins-creed-i-dalshe) | Фрагмент | Как механическое событие становится личной историей |
+| B09 | [Ernest Adams, Joris Dormans · Game Mechanics](https://www.informit.com/store/game-mechanics-advanced-game-design-9780132946728) · [гл. 4](https://www.informit.com/content/images/9780321820273/samplepages/0321820274.pdf#page=16) | Фрагмент | Источники ресурсов, расходы и обратные связи |
+| B10 | [Jesse Schell · Геймдизайн. Как создать игру, в которую будут играть все](https://rusneb.ru/catalog/000200_000018_RU_NLR_BIBL_A_012628758/) · [3-е изд., начало, EN](https://api.pageplace.de/preview/DT0400.9781351803649_A38251642/preview-9781351803649_A38251642.pdf) | Фрагмент | Карточка русского издания НЭБ. Рассмотреть один эпизод с разных позиций |
+| B11 | [Tracy Fullerton · Game Design Workshop, 5e](https://www.routledge.com/Game-Design-Workshop/Fullerton/p/book/9781032607016) · [4-е изд., гл. 1](https://api.pageplace.de/preview/DT0400.9781351597708_A35121472/preview-9781351597708_A35121472.pdf) | Фрагмент | Быстрый прототип и изменение одной переменной |
+| B12 | [Joshua Bycer · Game Design Deep Dive. Roguelikes](https://www.routledge.com/Game-Design-Deep-Dive-Roguelikes/Bycer/p/book/9780367713713) · [оглавление и предисловие](https://api.pageplace.de/preview/DT0400.9781000361988_A40491216/preview-9781000361988_A40491216.pdf) | Предисловие | Вариативность повторных попыток и процедурные системы |
+| B13 | [Hannah Nicklin · Writing for Games](https://www.routledge.com/Writing-for-Games-Theory-and-Practice/Nicklin/p/book/9781003182832) · [введение](https://api.pageplace.de/preview/DT0400.9781000582680_A42786629/preview-9781000582680_A42786629.pdf) | Введение | Реплика как часть действия игрока |
 | B14 | [Katie Salen Tekinbaş, Eric Zimmerman · Rules of Play](https://mitpress.mit.edu/9780262240451/rules-of-play/) | Карточка | Связь правил, действия и различимого результата |
 | B15 | [Katherine Isbister · How Games Move Us](https://mitpress.mit.edu/9780262534451/how-games-move-us/) | Карточка | Эмоциональная привязанность и последствия утраты |
 | B16 | [Greg Costikyan · Uncertainty in Games](https://mitpress.mit.edu/9780262527538/uncertainty-in-games/) | Карточка | Разные источники неопределённости и ожидания игрока |
-| B17 | [Heussner, Finley, Brandes Hepler, Lemay · The Game Narrative Toolbox, 2e](https://www.routledge.com/The-Game-Narrative-Toolbox/Heussner-Finley-Brandes-Hepler/p/book/9781003369332) | Индекс | Инструменты нарративного дизайна и работа с ветвлением |
-| B18 | [Michael Sellers · Advanced Game Design](https://www.informit.com/store/advanced-game-design-a-systems-approach-9780134668246) · [глава](https://www.pearson.com/en-au/media/vqmnym1i/9780134667607.pdf#page=8) | Карточка | Связь отдельного параметра с поведением всей системы |
-| B19 | [Raph Koster · A Theory of Fun for Game Design](https://theoryoffun.com/) | Карточка | Освоение закономерностей и повторение |
+| B17 | [Heussner, Finley, Brandes Hepler, Lemay · The Game Narrative Toolbox, 2e](https://www.routledge.com/The-Game-Narrative-Toolbox/Heussner-Finley-Brandes-Hepler/p/book/9781003369332) · [2-е изд., гл. 1](https://api.pageplace.de/preview/DT0400.9781000921731_A46537053/preview-9781000921731_A46537053.pdf) | Фрагмент | Инструменты нарративного дизайна и работа с ветвлением |
+| B18 | [Michael Sellers · Advanced Game Design](https://www.informit.com/store/advanced-game-design-a-systems-approach-9780134668246) · [глава](https://www.pearson.com/en-au/media/vqmnym1i/9780134667607.pdf#page=8) · [гл. 5](https://www.informit.com/content/images/9780134667607/samplepages/9780134667607_Sample.pdf) | Фрагмент | Связь отдельного параметра с поведением всей системы |
+| B19 | [Raph Koster · A Theory of Fun for Game Design](https://theoryoffun.com/) · [2-е изд., начало](https://api.pageplace.de/preview/DT0400.9781449363192_A24028109/preview-9781449363192_A24028109.pdf) | Фрагмент | Освоение закономерностей и повторение |
 | B20 | [The Level Design Book · Combat](https://book.leveldesignbook.com/process/combat) | Текст | Открытая глава. Группы противников, пространство и темп встречи |
+| B21 | [Don Norman · Дизайн привычных вещей](https://www.mann-ivanov-ferber.ru/assets/files/bookparts-new2/dizajn-privyichnyix-veshhej/Dizayn-privychnykh-veshchey_read_stamped.pdf) | Фрагмент | Отличить доступное действие от видимого приглашения к нему |
+| B22 | [Steve Krug · Don’t Make Me Think, Revisited](https://www.peachpit.com/content/images/9780321965516/samplepages/0321965515.pdf) | Фрагмент | Гл. 4. Требует ли очевидный переход повторного решения |
+| B23 | [Lidwell, Holden, Butler · Универсальные принципы дизайна](https://azbooka.ru/books/universalnye-printsipy-dizayna-125-sposobov-uluchshit-yuzabiliti-produkta-povliyat-na-ego-vospriyati) | Развороты RU | Сопоставить две итерации одной сцены с одинаковой задачей |
+| B24 | [Celia Hodent · The Psychology of Video Games](https://api.pageplace.de/preview/DT0400.9781000194746_A40480837/preview-9781000194746_A40480837.pdf) | Оглавление | Только указатель тем. Не использовать как результат эксперимента |
+| B25 | [Susan Weinschenk · 100 Things Every Designer Needs to Know About People](https://www.peachpit.com/content/images/9780136746911/samplepages/9780136746911_Sample.pdf) | Фрагмент | Сравнить распознавание символов при смене контекста |
+| B26 | [Richard Rouse III · Game Design Theory and Practice](https://paranoidproductions.com/gamedesign/pdfs/GDTP2Introductions.pdf) | Введения | Отделить замысел дизайнера от опыта конкретного игрока |
+| B27 | [John Truby · Анатомия истории](https://alpinabook.ru/upload/iblock/7b7/7b7fc951a9b8a00103d7b7fd467f96ef.pdf) | Фрагмент RU | Проверить, какое следствие действительно вытекает из замысла |
+| B28 | [Robert McKee · История на миллион долларов](https://alpinabook.ru/upload/iblock/4ff/4ff1744b53061a66d07ca117147ea4dd.pdf) | Фрагмент RU | Разделить форму подачи и конфликт, который переживает игрок |
+| B29 | [Bruce Block · The Visual Story](https://www.routledge.com/rsc/downloads/Chapter_9_from_The_Visual_Story_3e_9781315794839.pdf) | Глава 9 | Сопоставить график визуальных акцентов с изменением ставки |
+| B30 | [Marcos Mateu-Mestre · Framed Ink](https://www.piter.com/collection/top-100/product/framed-ink-risunok-i-kompozitsiya-dlya-vizualnogo-storitellinga) | Фрагмент RU | Гл. 5. Проверить ориентацию зрителя до первого крупного жеста |
+| B31 | [Shaker, Togelius, Nelson · Procedural Content Generation in Games](https://www.pcgbook.com/) | Авторская версия | Гл. 6–8, 12. Проверить ограничения, достижимость и покрытие исходов |
+| B32 | [Robert Nystrom · Game Programming Patterns](https://github.com/munificent/game-programming-patterns/blob/master/book/command.markdown) · [Event Queue](https://github.com/munificent/game-programming-patterns/blob/master/book/event-queue.markdown) | Две главы | Разделить намерение, действие и отложенное уведомление. Проверить устаревшие события |
 
 ## Анонсы вне рабочих рекомендаций · 1
 
@@ -37,11 +51,11 @@
 |---|---|---|---|
 | P01 | [Edd Coates · The Game UI Bible](https://www.lostincult.co.uk/shop/p/gameui) | Карточка | Анонс издателя. Интервью об интерфейсах Inscryption и Dead Space. Не использовать как прочитанную главу |
 
-## Лекции GDC · 19
+## Лекции GDC · 25
 
 | ID | Источник | Доступ | Что исследовать |
 |---|---|---|---|
-| G01 | [Sid Meier · Interesting Decisions](https://www.gdcvault.com/play/1015756/Do-Say-The-Right-Thing) | GDC | Какая информация нужна до решения и как часто оно повторяется |
+| G01 | [Sid Meier · Interesting Decisions](https://www.gdcvault.com/play/1015756/) | GDC | Какая информация нужна до решения и как часто оно повторяется |
 | G02 | [Tynan Sylvester · RimWorld. Contrarian, Ridiculous, and Impossible Game Design Methods](https://www.gdcvault.com/play/1024686/-RimWorld-Contrarian-Ridiculous-and) · [слайды](https://media.gdcvault.com/gdc2017/Presentations/Sylvester_Tynan_RimWorld_Contrarian_Ridiculous.pdf#page=5) | GDC | Ценность персонажа и угроза потери в генераторе историй |
 | G03 | [Matthew Davis · Into the Breach Design Postmortem](https://www.gdcvault.com/play/1025772/) · [слайды](https://media.gdcvault.com/gdc2019/presentations/Into%20the%20Breach%20Postmortem%20Final.pdf#page=10) | GDC | Ограничения механики ради понятного прогноза атаки |
 | G04 | [George Fan · How I Got My Mom to Play Through Plants vs. Zombies](https://www.gdcvault.com/play/1015541/How-I-Got-My-Mom) | GDC | Постепенное обучение в ходе партии |
@@ -60,8 +74,14 @@
 | G17 | [Will Wright · Dynamics for Designers](https://gdcvault.com/play/1019938/Dynamics-for) | GDC | Переход от системной идеи к взаимодействию правил |
 | G18 | [John Hopson · User Research on Destiny](https://gdcvault.com/play/1022355/User-Research-on) | GDC | Какие вопросы требуют отдельного теста на игроках |
 | G19 | [Itay Keren · Boss Up](https://gdcvault.com/play/1024921/Boss-Up-Boss-Battle-Design) · [слайды](https://media.gdcvault.com/gdc2018/presentations/Keren_Itay_BossUp.pdf#page=116) | GDC | Что проверяет босс, как чередуются напряжение и передышка |
+| G20 | [Mark Rosewater · Twenty Years, Twenty Lessons](https://www.gdcvault.com/play/1023186/Twenty-Years-Twenty) | GDC | Сравнить знакомое игроку правило и цену его исключения |
+| G21 | [Celia Hodent · The Gamer’s Brain, Part 2](https://gdcvault.com/play/1023231/The-Gamer-s-Brain-Part) · [слайды](https://media.gdcvault.com/gdc2016/Presentations/Hodent_Celia_TheGamersBrain.pdf) | Слайды | Связать первое объяснение с моментом самостоятельного применения |
+| G22 | [VFX as a Game Design Language](https://gdcvault.com/play/1027698/) · [слайды](https://media.gdcvault.com/GDC%2B2022/Speaker%2BSlides/VFXasagamedesignlanguage_Nguyen_An-Tim.pdf) | Слайды | Проверить сигнал на атакующем и получателе по отдельности |
+| G23 | [Dots That Go for Walks · How to Maximize Minimal UI](https://www.gdcvault.com/play/1024288/Dots-That-Go-for-Walks) | GDC | После удаления элемента проверить, осталось ли видно следующее действие |
+| G24 | [Grace Bruxner · Building Games Around Humor](https://www.gdcvault.com/play/1025651/Building-Games-Around-Humor-Lessons) | GDC | Вывести шутку из поведения персонажа в обычной ситуации |
+| G25 | [David Pittman · Procedural Level Design in Eldritch](https://media.gdcvault.com/gdc2015/presentations/Pittman_David_Procedural%20Level%20Design.pdf) | Слайды | Для малой серии сопоставить ручной контроль и стоимость генератора |
 
-## Интервью, беседы и публикации с участием разработчиков · 24
+## Интервью, беседы и публикации с участием разработчиков · 28
 
 | ID | Источник | Доступ | Что исследовать |
 |---|---|---|---|
@@ -89,8 +109,12 @@
 | I22 | [Tim Schafer · Game Informer, Day of the Tentacle](https://gameinformer.com/2021/08/20/inside-the-mind-of-tim-schafer) | Текст | Работа над приключением и персонажами |
 | I23 | [Arvi Teikari · The Indie Game Website, Baba Is You](https://www.indiegamewebsite.com/2019/07/19/baba-is-you-developer-arvi-teikari-talks-indie-innovation-influences-and-puzzle-design/) | Текст | Правило как объект взаимодействия |
 | I24 | [Nintendo · Ask the Developer, Tears of the Kingdom, часть 4](https://www.nintendo.com/us/whatsnew/ask-the-developer-vol-9-the-legend-of-zelda-tears-of-the-kingdom-part-4/) | Текст | Как изменять знакомое пространство через взаимодействие систем |
+| I25 | [Subset Games · Into the Breach, Road to the IGF](https://www.gamedeveloper.com/game-platforms/road-to-the-igf-subset-games-i-into-the-breach-i-) | Беседа | Предсказуемая цель оставляет вопрос, кого защищать |
+| I26 | [Greg Kasavin · Hades, Origin Story](https://www.originstory.show/episodes/greg-kasavin) | Беседа | Как повторное возвращение меняет смысл разговора |
+| I27 | [Tanya X. Short · Moon Hunters](https://www.gamedeveloper.com/design/the-importance-of-conversation-and-player-stories-in-i-moon-hunters-i-) | Беседа | Как сохранить понятность цели при фрагментарной истории |
+| I28 | [Lucas Pope · Return of the Obra Dinn](https://www.gamedeveloper.com/design/for-lucas-pope-i-return-of-the-obra-dinn-i-was-a-bunch-of-appealing-design-problems) | Беседа | Проверить, помогает ли ограничение представления понять улику |
 
-## Разборы игр и практики команд · 22
+## Разборы игр и практики команд · 25
 
 | ID | Источник | Доступ | Что исследовать |
 |---|---|---|---|
@@ -116,8 +140,11 @@
 | A20 | [Game Developer · Jake Solomon о случайности в XCOM 2](https://www.gamedeveloper.com/design/jake-solomon-explains-the-careful-use-of-randomness-in-i-xcom-2-i-) | Текст | Сопоставить субъективное ожидание игрока с тем, что действительно показывает число |
 | A21 | [Ron Gilbert · Why Adventure Games Suck](https://grumpygamer.com/why_adventure_games_suck/) | Текст | Какая информация позволяет догадаться о связи событий |
 | A22 | [GamesRadar · Gabe Newell о Half-Life](https://www.gamesradar.com/games/gabe-newell-says-he-ditched-microsoft-and-made-valve-and-half-life-to-prove-a-better-approach-to-game-design-at-a-time-where-there-were-more-people-using-doom-than-using-windows/) | Текст | Вопрос к первому прототипу и цели команды |
+| A23 | [Factorio · Friday Facts 412](https://factorio.com/blog/post/fff-412) | Текст | Сравнить историю действия и повторного ввода после отмены |
+| A24 | [Mark Rosewater · Designing for the Uninformed](https://magic.wizards.com/en/news/making-magic/designing-for-the-uninformed) | Текст | Сопоставить прямую пользу карты для новичка и комбинацию для эксперта |
+| A25 | [FTL · Designing without a pitch](https://www.gamedeveloper.com/design/designing-without-a-pitch---an-em-ftl-em-postmortem) | Разбор доклада | Какую гипотезу о решении проверяет минимальный прототип |
 
-## Методические материалы · 5
+## Методические материалы · 14
 
 | ID | Источник | Доступ | Что исследовать |
 |---|---|---|---|
@@ -126,3 +153,12 @@
 | M03 | [Microsoft · XAG 101, Text Display](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101) | Текст | Проверить масштаб текста, обрезку и дистанцию чтения |
 | M04 | [Game Accessibility Guidelines · Basic](https://gameaccessibilityguidelines.com/basic/) | Текст | Дублировать смысл, зависящий от цвета, проверить ввод |
 | M05 | [Steve Bromley · Playtest Plus](https://gamesuserresearch.com/get-a-free-copy-of-playtest-plus/) | Карточка | Страница короткого руководства по выбору теста для этапа разработки |
+| M06 | [Ian Schreiber · Cost Curves](https://gamebalanceconcepts.wordpress.com/2010/07/21/level-3-transitive-mechanics-and-cost-curves/) | Текст | Сравнить стоимость двух эффектов на общей шкале |
+| M07 | [Ian Schreiber · Situational Balance](https://gamebalanceconcepts.wordpress.com/2010/08/11/level-6-situational-balance/) | Текст | Повторить сравнение при другой численности отряда |
+| M08 | [yhaaan · The Art of Game Design](https://github.com/yhaaan/The-Art-of-Game-Design-Notes) | Конспект KO | Указатель по главам, включая 13 об интерфейсе и 25 о плейтесте |
+| M09 | [Daily Applied Wisdom · The Art of Game Design](https://djorchard.github.io/daily-applied-wisdom/lessons/the-art-of-game-design.html) | Конспект | Задать второй вопрос к тому же решению, если первая гипотеза не объясняет сбой |
+| M10 | [Peter Brinson · Engines of Experience](https://peterbrinson.github.io/teach/389/Concepts/Engines-of-Experience) | Конспект | Гл. 1 Сильвестра. Какое событие вызывает ожидаемую эмоцию |
+| M11 | [Daily Applied Wisdom · Game Feel](https://djorchard.github.io/daily-applied-wisdom/lessons/game-feel.html) | Конспект | Различить движение объекта, отклик системы и оформление |
+| M12 | [mgp · Don’t Make Me Think](https://github.com/mgp/book-notes/blob/master/dont-make-me-think.markdown) | Конспект | Спросить, что сработает при первом нажатии |
+| M13 | [Warren Shea · The Design of Everyday Things](https://warrenshea.github.io/notes/book.design-of-everyday-things.html) | Конспект | Развести ожидание игрока и наблюдаемое изменение |
+| M14 | [Raphaël Proust · A Theory of Fun](https://raphael-proust.github.io/games/a-theory-of-fun-for-game-design.html) | Разбор | На повторе проверить освоение нового правила вместо механического повторения |
