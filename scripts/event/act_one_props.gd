@@ -3,6 +3,7 @@ extends "res://scripts/event/ritual_props.gd"
 ## the actual resolution. No economy calls, RNG draws or travel timers.
 const IDS := [
 	"moon_seal","echo_crypt","faceless_card","blood_ledger","broken_crown",
+	"ash_rest","jack","rattling_bridge","banner_seamstress","borrowed_boots",
 ]
 const SETTLE := 1.12
 var encounter: Node
@@ -229,6 +230,72 @@ func _build() -> void:
 						_stone(joint,Vector3(0,0.235,0.041),0.067,ruby)
 						_stone(joint,Vector3.UP*0.42,0.041,ivory)
 			handle = Vector3(0.65,0.27,0.13)
+		"ash_rest", "last_signal":
+			_brazier(key=="last_signal")
+			light.light_color = Color("ff7538")
+		"jack":
+			# Stitched leather collar with a removable brass paw tag.
+			for i in 28:
+				var a := i*TAU/28.0
+				var stud := _pivot(assembly,Vector3(0.74*sin(a),0.143,0.55*cos(a)))
+				stud.rotation.y = a
+				_block(stud,Vector3(0.18,0.24,0.044),Vector3.ZERO,leather)
+				for k: int in [-1,1]:
+					_block(stud,Vector3(0.126,0.009,0.015),Vector3(0,k*0.085,0.026),ivory)
+				if i%2==0: _stone(stud,Vector3(0,0,0.031),0.031,gold)
+			_rim(assembly,0.14,0.031,brass,Vector3(-0.74,0.164,0)).rotation.z = PI*0.5
+			mechanism.position = Vector3(0,0.25,0.54)
+			var tag := _medal(mechanism,Vector3.ZERO,0.243,brass)
+			tag.rotation.x = 0.79
+			_stone(tag,Vector3(0,0.058,0.038),0.064,coal).scale = Vector3(1.13,0.28,1)
+			for k in 3:
+				_stone(tag,Vector3(0.077*(k-1),0.057,-0.068+0.026*absf(k-1)),0.028,coal)
+			handle = Vector3(-0.74,0.28,0)
+		"rattling_bridge":
+			for s: int in [-1,1]:
+				for d: int in [-1,1]:
+					var post := Vector3(1.02*s,0.283,0.345*d)
+					_disc(assembly,0.048,0.56,leather,post,8)
+					_rim(assembly,0.054,0.02,brass,post+Vector3.UP*0.226)
+			for i in 11:
+				var board := _pivot(assembly,Vector3((i-5)*0.196,0.211,0))
+				pieces.append(board)
+				_block(board,Vector3(0.178,0.072,0.78+0.036*sin(i*3)),Vector3.ZERO,leather if i%2 else coal)
+				for d: int in [-1,1]:
+					_stone(board,Vector3(0,0.036,d*0.295),0.019,brass)
+					if i%2==0: _bar(board,Vector3(0,0,d*0.32),Vector3(0,0.272,d*0.32),0.012,ivory)
+					if i<10: _bar(board,Vector3(0,0.272,d*0.32),Vector3(0.213,0.272+0.03*(i-4.5)/5.0,d*0.32),0.018,ivory)
+			handle = Vector3(1.021,0.563,-0.345)
+		"banner_seamstress":
+			_bar(assembly,Vector3(-1.07,0.145,-0.39),Vector3(1.07,0.145,-0.39),0.058,leather)
+			for k: int in [-1,1]: _stone(assembly,Vector3(k*1.07,0.145,-0.39),0.092,brass)
+			for i in 13:
+				var fold := _pivot(mechanism,Vector3((i-6)*0.136,0.137,-0.4))
+				pieces.append(fold)
+				var length := 1.01-absf(i-6)*0.04+0.053*sin(i*2.7)
+				_block(fold,Vector3(0.142,0.034,length),Vector3(0,0,length*0.5),oxblood if i%2 else leather)
+				_block(fold,Vector3(0.14,0.012,0.05),Vector3(0,0.024,length-0.108),gold)
+				if i>=2 and i<=10:
+					_block(fold,Vector3(0.14,0.012,0.087),Vector3(0,0.027,0.27+absf(i-6)*0.08),ivory)
+			_bar(detail,Vector3(-0.39,0.03,0),Vector3(0.39,0.03,0),0.019,iron)
+			_rim(detail,0.05,0.011,brass,Vector3(0.39,0.03,0))
+			handle = Vector3(-1.07,0.237,-0.39)
+		"borrowed_boots":
+			for side: int in [-1,1]:
+				var boot := _pivot(assembly,Vector3(side*0.39,0,-0.17))
+				pieces.append(boot)
+				boot.rotation.y = side*0.29
+				var hide_mat := leather if side<0 else coal
+				_disc(boot,0.24,0.12,black,Vector3(0,0.078,0.24),16).scale.z = 1.92
+				_stone(boot,Vector3(0,0.166,0.29),0.23,hide_mat).scale = Vector3(0.99,0.71,1.73)
+				_disc(boot,0.216,0.51,hide_mat,Vector3.UP*0.372,16)
+				_disc(boot,0.243,0.13,hide_mat,Vector3.UP*0.585,16)
+				_disc(boot,0.2,0.013,black,Vector3.UP*0.652,16)
+				for j in 3:
+					var band := _rim(boot,0.221,0.027,brass if j==2 else black,Vector3.UP*(0.30+0.11*j))
+					_block(band,Vector3(0.103,0.069,0.024),Vector3(0,0,0.236),gold)
+				for j in 5: _stone(boot,Vector3(sin(j*0.57-1.14)*0.235,0.086,0.24+cos(j*0.57-1.14)*0.45),0.021,iron)
+			handle = Vector3(0.57,0.65,-0.17)
 
 
 func _respond(x: float, pulse: float) -> void:
@@ -272,6 +339,46 @@ func _respond(x: float, pulse: float) -> void:
 				if choice==2: pieces[i].scale.y = maxf(0.025,1.0-x)
 				if choice==0: pieces[i].rotation.y = x*1.1
 			handle = pieces[1].transform*Vector3(0.65,0.27,0.13)
+		"ash_rest", "last_signal":
+			var fade := (1.0-x) if choice==2 or refused else 1.0+1.48*pulse
+			for i in pieces.size():
+				var h := (1.63+0.65*sin(age*12+i*1.6)+0.4*cos(age*21+i))*fade
+				pieces[i].scale = Vector3(0.9,maxf(0.01,h),0.86)
+				pieces[i].rotation.z = 0.19*sin(age*6.4+i)
+			ruby.emission_energy_multiplier = 0.12+fade
+			if key=="last_signal" and choice==1:
+				mechanism.position.y = 0.32+0.17*pulse
+				mechanism.position.x = -0.5*x
+				handle = mechanism.position+Vector3(-0.76,0.20,0)
+			elif choice==0: mechanism.rotation.y = 0.17*pulse
+		"jack":
+			mechanism.rotation.z = 0.14*sin(age*3.1)*(1.0-x)
+			mechanism.position = Vector3(0.61*x if choice==2 else 0.0,0.25+0.235*pulse,0.54+0.22*x)
+			if choice==0: assembly.rotation.x = -0.23*pulse
+			if choice==1: mechanism.rotation.x = -0.74*x
+		"rattling_bridge":
+			for i in pieces.size():
+				var sag := sin(PI*i/10.0)
+				var wave := sin(PI*clampf(x*2.1-i*0.11,0,1))
+				var shock := 0.0 if choice==2 else wave*0.104
+				pieces[i].position.y = 0.21-sag*(0.087+shock)+0.011*sin(age*5.0+i)
+				pieces[i].rotation.z = 0.06*(i-5)/5.0+shock*2.1
+				if encounter!=null and encounter.presentation_roll_success==false:
+					pieces[i].rotation.x = x*sag*0.59
+		"banner_seamstress":
+			for i in pieces.size():
+				pieces[i].rotation.x = -0.09-0.046*sin(i*1.7+age*2)-0.25*pulse
+				if choice==0: pieces[i].position.x = (i-6)*(0.136+0.035*x)
+			detail.position = Vector3(-0.41+0.91*x,0.29+0.14*pulse,0.12)
+			detail.rotation.y = 0.5+0.35*sin(x*PI*4.0)
+			if choice==1: mechanism.rotation.x = -0.22*x
+		"borrowed_boots":
+			if choice in [0,1]:
+				var boot := pieces[choice]
+				boot.position.z = -0.17+0.57*x
+				boot.position.y = 0.16*pulse
+				boot.rotation.x = -0.28*pulse
+				if choice==1: handle = boot.transform*Vector3(0.18,0.65,0)
 
 
 func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float) -> void:
