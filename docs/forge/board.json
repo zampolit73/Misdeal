@@ -1437,11 +1437,11 @@
       "role": "technical-artist",
       "priority": 1,
       "goal": "Пять жестов Хранителя с опорой на пальцы и выбором на картах Таро.",
-      "next": "Проверить захваты, выбор, оплату, неподвижную камеру и Travel на main.",
+      "next": "Подтвердить результаты на опубликованной ревизии.",
       "source": "docs/forge/ART_BIBLE.md",
       "source_revision": "111d4d8c3ecfe8418d375ed2daf74e078ad0a770",
       "owner": "grasp9add",
-      "status": "in_progress",
+      "status": "review",
       "needs": [],
       "paths": [
         "scripts/event/ritual_props.gd",
@@ -1458,7 +1458,39 @@
         "motion",
         "visual",
         "regression"
-      ]
+      ],
+      "stage": "engine_integrated",
+      "revision": "924be6b2499536badeb27859c5a48610c082b3d6",
+      "checks": {
+        "native": {
+          "result": "PASS",
+          "revision": "924be6b2499536badeb27859c5a48610c082b3d6",
+          "by": "grasp9add",
+          "environment": "Godot 4.7.2 · Linux Mesa llvmpipe · 1280×720 и 960×540",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51949025552 Пять нативных проходов с предложением, фокусом, выбором, проверкой единственного результата и возвратом после Travel. Ещё шесть развилок на компактном экране."
+        },
+        "visual": {
+          "result": "PASS",
+          "revision": "924be6b2499536badeb27859c5a48610c082b3d6",
+          "by": "grasp9add",
+          "environment": "Godot 4.7.2 · Linux Mesa llvmpipe · 1280×720 и 960×540",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51949025552 Проверены пять жестов, положение рук на предметах, вытянутые карты, доступность и цены. Проверка выхода за границы и высоты текста, включая длинный навык при освобождении пленника."
+        },
+        "motion": {
+          "result": "PASS",
+          "revision": "924be6b2499536badeb27859c5a48610c082b3d6",
+          "by": "grasp9add",
+          "environment": "Godot 4.7.2 · Linux Mesa llvmpipe · 1280×720 и 960×540",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51949025552 По 129 кадров в каждом событии, 24 кадра в секунду. Опорная запись 51946977941. Камера и FOV сверены со штатной позой после кадра завершения выбора предложения."
+        },
+        "regression": {
+          "result": "PASS",
+          "revision": "924be6b2499536badeb27859c5a48610c082b3d6",
+          "by": "grasp9add",
+          "environment": "Godot 4.7.2 · GitHub Actions Linux",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51949025575 Проверки Godot для игры в целом. После изменений суммы и состав группы совпали с контрольными записями пяти событий."
+        }
+      }
     }
   ]
 }
