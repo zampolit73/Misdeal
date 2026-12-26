@@ -1692,10 +1692,10 @@
       "role": "technical-artist",
       "priority": 1,
       "goal": "Доработать материалы, силуэты, контакт рук и инерцию во всех 24 сценах Акта I без изменения стола, камеры и правил.",
-      "next": "Сверить опубликованную карточку с итоговыми проверками.",
+      "next": "Техническая проверка завершена. На плейтесте оценить детали с игровой дистанции, захват предметов и читаемость разных исходов. Эталон владельца не менялся.",
       "source": "docs/forge/ART_BIBLE.md",
       "source_revision": "827218d7f73e6f6c89188ba4000f6ec71269f216",
-      "status": "review",
+      "status": "accepted",
       "needs": [],
       "gates": [
         "native",
@@ -1704,15 +1704,6 @@
         "regression"
       ],
       "reason": "51995665282: расширение набора путей на активной задаче отклонено. Освобождаем и регистрируем полный набор отдельно, без изменения игровой ревизии.",
-      "paths": [
-        "scripts/event/act_one_props.gd",
-        "scripts/event/ritual_props.gd",
-        "scripts/event/ritual_grasp.gd",
-        "scripts/event/tarot_deal.gd",
-        "scripts/event/relic_craft.gd",
-        ".github/workflows/act-one-table.yml"
-      ],
-      "owner": "relicfinish",
       "revision": "d114e78e5c75a64b279488525c761f2377cdcba2",
       "stage": "engine_integrated",
       "checks": {
@@ -1744,7 +1735,8 @@
           "environment": "Godot 4.7.2 Linux · GitHub Actions · игровой кадр 1280×720",
           "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51995665313 Запуск проекта, GUT, Travel. https://github.com/zampolit73/Misdeal/actions/runs/51995665307 Проверки кампании. Отклонённое расширение резерва в 51995665282 исправлено отдельным освобождением и занятием путей. Проверки 51995846527 и 51996263338. Сопоставлены варианты, результат и возврат всех событий. Для PRESS маска точная, отдельная сверка расстояний в пределах 0,005 пикселя."
         }
-      }
+      },
+      "accepted_by": "relicfinish"
     }
   ]
 }
