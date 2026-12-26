@@ -4,6 +4,10 @@ on:
     branches: [main]
     paths:
       - 'scripts/event/act_one_props.gd'
+      - 'scripts/event/ritual_props.gd'
+      - 'scripts/event/relic_craft.gd'
+      - 'scripts/event/tarot_deal.gd'
+      - 'scripts/event/ritual_grasp.gd'
       - 'scripts/qa/act_one_film.gd'
       - '.github/workflows/act-one-table.yml'
   workflow_dispatch:

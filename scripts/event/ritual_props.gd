@@ -379,28 +379,36 @@ func _dress_table() -> void:
 	CRAFT.finish(saddle,1.7,0.58,1.0,Vector3(0.5,1.8,1.5))
 	match story:
 		0:
-			# Leave the near edge open to the payment path and the portrait.
-			for j in 2:
-				for k in 20:
-					var a := TAU*(k+0.5*j)/20.0
-					if cos(a)>0.5 or (sin(a)>0.85 and cos(a)>-0.51): continue
-					var p := Vector3(sin(a)*1.43,0.077+j*0.151,cos(a)*0.68)
-					var stone := _cut(scenery,p,Vector3(0.43-0.231*absf(sin(a)),0.155+0.02*cos(k),0.251),slate if k%4 else iron)
-					stone.rotation.y = atan2(0.68*sin(a),1.43*cos(a))
-					stone.rotation.x = 0.036*sin(k*6.87)
+			# The water curls upwards at the rear. Seat the windlass on the
+			# near bank, away from both the portrait and the paying hand.
+			for row in 2:
+				for k in 9:
+					var angle := 0.35+0.308*(k+0.5*row)
+					var point := Vector3(-1.295+0.636*cos(angle),0.065+0.125*row,0.042+0.46*sin(angle))
+					var size := Vector3(0.141+0.053*sin(angle),0.13+0.009*sin(k*3.1),0.228)
+					var block := _cut(scenery,point,size,slate if (k+row)%3 else iron)
+					block.rotation.y = atan2(0.46*cos(angle),0.636*sin(angle))
+					block.rotation.x = 0.053*sin(k*4.1)
 			for side: int in [-1,1]:
-				var pillar := Vector3(-1.05+side*0.319,0.39,-0.422)
-				_cut(scenery,pillar,Vector3(0.093,0.78,0.117),saddle)
-				for y: float in [0.31,0.71]:
-					_disc(scenery,0.094,0.062,brass,Vector3(pillar.x,y,pillar.z),8)
-			axle.position = Vector3(-1.05,0.71,-0.422)
-			_disc(axle,0.064,0.99,iron,Vector3.ZERO).rotation.z = PI/2
-			for n in 12:
-				_rim(axle,0.102,0.023,gilding if n%4==0 else saddle,Vector3.RIGHT*(n-5.5)*0.044).rotation.z = PI/2
-			_cut(axle,Vector3(-0.498,0.093,0),Vector3(0.044,0.204,0.04),brass)
-			_disc(axle,0.04,0.18,saddle,Vector3(-0.59,0.18,0)).rotation.z = PI/2
-			_disc(clasp,0.012,0.54,gilding,Vector3.UP*0.27)
-			_rim(clasp,0.067,0.016,iron,Vector3.ZERO).rotation.x = PI/2
+				var pillar := Vector3(-1.294+side*0.417,0.331,0.294)
+				_cut(scenery,pillar,Vector3(0.12,0.662,0.133),saddle)
+				_cut(scenery,pillar-Vector3.UP*0.191,Vector3(0.255,0.28,0.312),slate)
+				for y: float in [0.29,0.582]:
+					_disc(scenery,0.107,0.059,brass,Vector3(pillar.x,y,pillar.z),8)
+				_disc(scenery,0.033,0.026,gilding,pillar+Vector3(0,0.126,0.066),10).rotation.x = PI/2
+			axle.position = Vector3(-1.294,0.589,0.294)
+			_disc(axle,0.064,1.068,iron,Vector3.ZERO).rotation.z = PI/2
+			for n in 13:
+				_rim(axle,0.093,0.024,gilding if n%5==0 else saddle,Vector3.RIGHT*(n-6)*0.044).rotation.z = PI/2
+			_cut(axle,Vector3(-0.543,0.085,0),Vector3(0.044,0.199,0.043),brass)
+			_disc(axle,0.041,0.158,saddle,Vector3(-0.633,0.173,0)).rotation.z = PI/2
+			_disc(clasp,0.014,1.0,gilding,Vector3.UP*0.5)
+			var hook := _rim(clasp,0.048,0.013,iron,Vector3.ZERO)
+			hook.rotation.x = PI/2
+			var bucket := PackedVector2Array([Vector2(0.075,-0.158),Vector2(0.093,-0.154),Vector2(0.113,-0.032),Vector2(0.094,-0.025),Vector2(0.08,-0.137)])
+			_piece(clasp,CRAFT.turn(bucket),saddle,Vector3.ZERO)
+			_rim(clasp,0.106,0.013,brass,Vector3.DOWN*0.042)
+			_rim(clasp,0.091,0.01,brass,Vector3.DOWN*0.134)
 		1:
 			# Slumped leather pouch, mouth facing the scatter.
 			clasp.position = Vector3(-0.67,0.179,-0.38)
@@ -461,8 +469,13 @@ func _follow_through() -> void:
 		0:
 			var turn := smoothstep(0.21,1.28,after)
 			axle.rotation.x = -TAU*turn+0.037*sin(age*2.4)
-			clasp.position = Vector3(-1.13,0.176-0.31*turn,-0.312)
-			clasp.rotation.z = 0.13*sin(age*4.2)*(1.0-turn)
+			var swing := 0.051*sin(age*4.2)*(1.0-turn)
+			clasp.position = Vector3(-1.294+swing,0.404-0.265*turn,0.20)
+			var line := clasp.get_child(0) as MeshInstance3D
+			var end := Vector3(-swing,0.589-clasp.position.y,0.0)
+			line.position = end*0.5
+			line.scale.y = end.length()
+			line.rotation.z = atan2(swing,end.y)
 		1:
 			clasp.rotation.x = 0.23*sin(PI*enter)+sin(respond*PI)*0.29
 			clasp.position.x = -0.67-0.34*respond

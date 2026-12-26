@@ -1692,7 +1692,7 @@
       "role": "technical-artist",
       "priority": 1,
       "goal": "Доработать материалы, силуэты, контакт рук и инерцию во всех 24 сценах Акта I без изменения стола, камеры и правил.",
-      "next": "Пилот 51993238699. После просмотра снижены контраст кости и бумаги, уточнён бросок. Полный чекпоинт faaf0e1c1ae8. Проверить в 24 сценах, сопоставить с 51974554702 и 51974554910.",
+      "next": "В записи 51994400079 вода скрывала основание ворота. Опоры перенесены на ближний берег. Повторить проверку на итоговой ревизии.",
       "source": "docs/forge/ART_BIBLE.md",
       "source_revision": "93e31074096c2737ca3dee327d7206c66ff047ef",
       "owner": "relicfinish",
@@ -1703,7 +1703,8 @@
         "scripts/event/ritual_props.gd",
         "scripts/event/ritual_grasp.gd",
         "scripts/event/tarot_deal.gd",
-        "scripts/event/relic_craft.gd"
+        "scripts/event/relic_craft.gd",
+        ".github/workflows/act-one-table.yml"
       ],
       "gates": [
         "native",
