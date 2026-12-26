@@ -1539,17 +1539,11 @@
       "role": "technical-artist",
       "priority": 1,
       "goal": "Удерживать край карты при перевороте и вести руку сразу к следующей карте.",
-      "next": "Подтвердить результаты на опубликованной ревизии.",
+      "next": "Техническая проверка завершена. Видео Misdeal_Tarot_Turn_AB.mp4 собрано из записей до и после.",
       "source": "docs/forge/ART_BIBLE.md",
       "source_revision": "79221306070cfe81c786e94e7f70270a58999fca",
-      "owner": "turn9add",
-      "status": "review",
+      "status": "accepted",
       "needs": [],
-      "paths": [
-        "scripts/event/tarot_deal.gd",
-        "scripts/event/ritual_grasp.gd",
-        "scripts/qa/ritual_film.gd"
-      ],
       "gates": [
         "native",
         "motion",
@@ -1587,7 +1581,8 @@
           "environment": "Godot 4.7.2 · GitHub Actions Linux",
           "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51961328426 Общие проверки Godot. Суммы, состав группы и решения совпали с контрольной записью для пяти сцен и шести дополнительных случаев."
         }
-      }
+      },
+      "accepted_by": "turn9add"
     }
   ]
 }
