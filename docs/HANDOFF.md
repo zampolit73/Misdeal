@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Реликвии Хранителя · 26 декабря 2026.** Материалы и скругления в scripts/event/relic_craft.gd. Первая пятёрка в ritual_props.gd, остальные постановки в act_one_props.gd. Ритм кистей в ritual_grasp.gd и изгиб листа в tarot_deal.gd. Ветка checkpoint/relic-93e31074, пробная запись 51993238699. Для сверки брать 51974554702 и 51974554910.
+
 **События первого акта · 26 декабря 2026.** В scripts/event/act_one_props.gd размещены 19 новых постановок. Подключение в table_ritual.gd. Контрольная запись прежнего интерфейса [№51971900448](https://github.com/zampolit73/Misdeal/actions/runs/51971900448). Для проверки повторить Act I table playback и Table ritual native playback. Сравнить OPTION, RESULT, RECEIPT, TRAVEL, RETURN и движение при выборе. Четыре этапа [в отдельной ветке](https://github.com/zampolit73/Misdeal/tree/checkpoint/act1-keeper-9245280a).
 
 **Подхват Таро · 26 декабря 2026.** Контрольная запись до изменения [№51961328350](https://github.com/zampolit73/Misdeal/actions/runs/51961328350). В Table ritual native playback строка PRESS содержит маску карт с касанием до ухода лицевой стороны и максимальное отклонение пальца от верхнего края в пикселях. Сверить с RETURNED и проверить правую руку при повторном захвате в «Кошеле мертвеца».

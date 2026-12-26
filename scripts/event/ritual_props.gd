@@ -1,5 +1,6 @@
 extends Node3D
 ## Cosmetic world-space feedback. No run mutations, input or scene timers.
+const CRAFT := preload("res://scripts/event/relic_craft.gd")
 const GRASP := preload("res://scripts/event/ritual_grasp.gd")
 const INK := preload("res://shaders/ritual_engraving.gdshader")
 const WATER := preload("res://shaders/whispering_pool.gdshader")
@@ -17,10 +18,10 @@ var age := 0.0
 var after := -1.0
 var choice := -1
 var light: OmniLight3D
-var brass := _metal("c88939",0.26)
+var brass := _metal("dca058",0.24)
 var iron := _metal("918276",0.13)
 var coal := _metal("3d2920",0.04)
-var ruby := _metal("df3416",0.67)
+var ruby := _metal("a31a18",0.33)
 var parts: Array[Node3D] = []
 var sparks: Array[Node3D] = []
 var speeds: Array[Vector3] = []
@@ -29,6 +30,14 @@ var impact := -1.0
 var travel := 0.0
 var velocity := 0.0
 var contact := 0.0
+var scenery : Node3D
+var axle : Node3D
+var clasp : Node3D
+var cinders: Array[Node3D] = []
+var slate := _metal("645c53",0.12)
+var saddle := _metal("763d2c",0.14)
+var gilding := _metal("e4b967",0.31)
+var flame := _metal("ff982c",2.3)
 
 
 func install(id: String, kind: int, available: bool, portrait: Texture2D) -> void:
@@ -88,6 +97,7 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 				var ember := _bead(self,0.08+0.028*sin(i*7.0),ruby if i%3 else coal)
 				ember.position = Vector3(0.13+0.25*sin(i*2.35),1.161,-1.48+0.17*cos(i*2.35))
 				ember.scale.y = 0.68
+	_dress_table()
 	if story>=2:
 		var heat := _metal("ffac42",2.4)
 		for i in 18:
@@ -106,6 +116,14 @@ func _metal(hex: String, glow: float) -> StandardMaterial3D:
 	m.emission_enabled = true
 	m.emission = m.albedo_color
 	m.emission_energy_multiplier = glow
+	if glow<0.6:
+		CRAFT.finish(m,1.24,0.46,0.95)
+		m.emission_energy_multiplier = glow*0.51
+		m.metallic = 0.65
+	if hex in ["df3416","882b25"]:
+		m.clearcoat_enabled = true
+		m.clearcoat = 0.76
+		m.clearcoat_roughness = 0.18
 	return m
 
 
@@ -132,8 +150,8 @@ func _rim(root: Node3D, radius: float, wire: float, mat: Material, point: Vector
 	var mesh := TorusMesh.new()
 	mesh.inner_radius = radius-wire
 	mesh.outer_radius = radius+wire
-	mesh.rings = 24
-	mesh.ring_segments = 8
+	mesh.rings = 36
+	mesh.ring_segments = 10
 	return _piece(root,mesh,mat,point)
 
 
@@ -149,6 +167,9 @@ func _bead(root: Node3D, radius: float, mat: Material) -> MeshInstance3D:
 func _coin() -> Node3D:
 	var disk := _disc(self,0.137,0.045,brass,Vector3.ZERO)
 	_rim(disk,0.115,0.012,brass,Vector3.UP*0.024)
+	for k in 9:
+		var angle := k*TAU/9
+		_disc(disk,0.008,0.006,gilding,Vector3(0.092*cos(angle),0.028,0.092*sin(angle)),6)
 	for i in 3:
 		var die := BoxMesh.new()
 		die.size = Vector3(0.014,0.012,0.105)
@@ -170,6 +191,7 @@ func advance(t: float, elapsed: float, selected: int, payment: int, dt: float) -
 		2: _altar(dt)
 		3: _chains()
 		4: _coals()
+	_follow_through()
 	if story!=0:
 		ink.set_shader_parameter("choice",choice)
 	get_parent().call("_update_contact")
@@ -256,7 +278,8 @@ func _coins(dt: float) -> void:
 		p.z = clampf(p.z,-2.14,-0.83)
 		coin.position = p
 		coin.position.y += 0.34*sin(PI*u)
-		coin.rotation.x = u*PI
+		coin.rotation.x = u*PI+0.27*sin(u*TAU)*sin(i*4.7)
+		coin.rotation.y += minf(dt,0.05)*(speeds[i].length()*7.2+sin(PI*u)*(4.2+i*0.32))
 		coin.scale = Vector3.ONE*maxf(0.001,(1.0-u)*smoothstep(0.0,0.34,age))
 		coin.visible = u<1.0
 	_glow(Vector3(0,1.36,-1.47),0.48)
@@ -309,7 +332,10 @@ func _chains() -> void:
 			link.position = start.lerp(end,u)
 			link.position.y = maxf(1.209,link.position.y-sin(PI*u)*(0.18-0.14*pull))
 			link.position.z += sin(PI*u)*(0.28-0.24*pull+0.33*snap)
-			link.rotation = Vector3(0.19+(i%2)*1.21+sin(snap*PI)*i*0.39,side*(2.0*u-1.0)*0.50,0)
+			var whip := sin(PI*snap)*sin(12.0*u-10.0*snap)
+			link.position.y += 0.063*absf(whip)
+			link.position.z += side*0.055*whip
+			link.rotation = Vector3(0.19+0.4*whip+(i%2)*1.21+sin(snap*PI)*i*0.39,side*(2.0*u-1.0)*0.50,0)
 			link.scale = Vector3(1.29,1,0.86)
 	_glow(Vector3(0,1.48,-1.12),sin(PI*snap)*1.28)
 	ink.set_shader_parameter("after",after-0.35)
@@ -333,3 +359,124 @@ func _coals() -> void:
 	var decay := 1.0-0.89*push if choice==(2 if rescue else 3) else 1.0
 	ruby.emission_energy_multiplier = (0.62+heat*1.76)*decay
 	_glow(tip,(0.28+heat*0.85+0.09*sin(11*age))*decay)
+
+
+func _cut(target: Node3D, p: Vector3, size: Vector3, material: Material) -> Node3D:
+	return _piece(target,CRAFT.block(size,minf(0.026,size[size.min_axis_index()]*0.26)),material,p)
+
+
+func _dress_table() -> void:
+	scenery = Node3D.new()
+	axle = Node3D.new()
+	clasp = Node3D.new()
+	add_child(scenery)
+	scenery.position = Vector3(0,SURFACE+0.006,-1.48)
+	scenery.add_child(axle)
+	scenery.add_child(clasp)
+	slate.metallic = 0.08
+	saddle.metallic = 0.03
+	CRAFT.finish(slate,1.5,1.1,1.0)
+	CRAFT.finish(saddle,1.7,0.58,1.0,Vector3(0.5,1.8,1.5))
+	match story:
+		0:
+			# Leave the near edge open to the payment path and the portrait.
+			for j in 2:
+				for k in 20:
+					var a := TAU*(k+0.5*j)/20.0
+					if cos(a)>0.5 or (sin(a)>0.85 and cos(a)>-0.51): continue
+					var p := Vector3(sin(a)*1.43,0.077+j*0.151,cos(a)*0.68)
+					var stone := _cut(scenery,p,Vector3(0.43-0.231*absf(sin(a)),0.155+0.02*cos(k),0.251),slate if k%4 else iron)
+					stone.rotation.y = atan2(0.68*sin(a),1.43*cos(a))
+					stone.rotation.x = 0.036*sin(k*6.87)
+			for side: int in [-1,1]:
+				var pillar := Vector3(-1.05+side*0.319,0.39,-0.422)
+				_cut(scenery,pillar,Vector3(0.093,0.78,0.117),saddle)
+				for y: float in [0.31,0.71]:
+					_disc(scenery,0.094,0.062,brass,Vector3(pillar.x,y,pillar.z),8)
+			axle.position = Vector3(-1.05,0.71,-0.422)
+			_disc(axle,0.064,0.99,iron,Vector3.ZERO).rotation.z = PI/2
+			for n in 12:
+				_rim(axle,0.102,0.023,gilding if n%4==0 else saddle,Vector3.RIGHT*(n-5.5)*0.044).rotation.z = PI/2
+			_cut(axle,Vector3(-0.498,0.093,0),Vector3(0.044,0.204,0.04),brass)
+			_disc(axle,0.04,0.18,saddle,Vector3(-0.59,0.18,0)).rotation.z = PI/2
+			_disc(clasp,0.012,0.54,gilding,Vector3.UP*0.27)
+			_rim(clasp,0.067,0.016,iron,Vector3.ZERO).rotation.x = PI/2
+		1:
+			# Slumped leather pouch, mouth facing the scatter.
+			clasp.position = Vector3(-0.67,0.179,-0.38)
+			clasp.rotation.z = -1.28
+			var profile := PackedVector2Array([Vector2(0.01,-0.39),Vector2(0.19,-0.37),Vector2(0.282,-0.27),Vector2(0.301,-0.07),Vector2(0.25,0.13),Vector2(0.152,0.249),Vector2(0.214,0.36),Vector2(0.176,0.38),Vector2(0.14,0.27)])
+			_piece(clasp,CRAFT.turn(profile,9,0.076),saddle,Vector3.ZERO)
+			_rim(clasp,0.17,0.026,brass,Vector3.UP*0.247)
+			_disc(clasp,0.14,0.02,coal,Vector3.UP*0.268)
+			for k in 9: _disc(clasp,0.018,0.026,gilding,Vector3(0.181*sin(k),0.305,0.181*cos(k)),8)
+			CRAFT.pool(scenery,Vector3(-0.72,0.003,-0.36),Vector2(1.48,0.8))
+		2:
+			# A carved retable framing the existing spring-mounted seal.
+			for s: int in [-1,1]:
+				var base := Vector3(-0.68+s*0.52,0,-0.12)
+				_disc(scenery,0.172,0.132,slate,base+Vector3.UP*0.066,8)
+				_disc(scenery,0.083,0.306,coal,base+Vector3.UP*0.269,8)
+				for h: float in [0.14,0.35,0.421]:
+					_rim(scenery,0.093,0.022,brass,base+Vector3.UP*h)
+				var fire := _bead(scenery,0.046,flame)
+				fire.position = base+Vector3.UP*0.508
+				cinders.append(fire)
+			_cut(scenery,Vector3(-0.68,0.09,-0.12),Vector3(0.932,0.18,0.46),slate)
+			_cut(scenery,Vector3(-0.68,0.207,-0.12),Vector3(1.061,0.07,0.518),coal)
+			for k in 7:
+				var boss := _cut(scenery,Vector3(-0.68+(k-3)*0.115,0.09,0.114),Vector3(0.074,0.074,0.018),brass)
+				boss.rotation.z = PI/4
+			_rim(parts[0],0.18,0.015,gilding,Vector3.UP*0.089)
+			for i in 3: _cut(parts[0],Vector3(0.058*(i-1),0.088,0),Vector3(0.027,0.019,0.172),coal)
+		3:
+			_rim(clasp,0.124,0.032,iron,Vector3.UP*0.08).rotation.x = PI/2
+			_cut(clasp,Vector3.ZERO,Vector3(0.33,0.26,0.137),brass)
+			_cut(clasp,Vector3(0,0,0.071),Vector3(0.256,0.187,0.021),saddle)
+			_disc(clasp,0.046,0.018,coal,Vector3(0,0.02,0.091)).rotation.x = PI/2
+			_cut(clasp,Vector3(0,-0.039,0.09),Vector3(0.038,0.069,0.029),coal)
+			for h in 2:
+				_rim(parts[h*12+10],0.156,0.04,brass,Vector3.ZERO).rotation.z = PI/2
+		4:
+			CRAFT.pool(scenery,Vector3.ZERO,Vector2(1.9,1.1))
+			for k in 15:
+				var a := TAU*k/15
+				var rock := _cut(scenery,Vector3(cos(a)*0.55,0.053,sin(a)*0.348),Vector3(0.18,0.113,0.124),slate)
+				rock.rotation = Vector3(0.16*sin(k),-a+PI/2,k*0.033)
+			for j in 5:
+				var log_piece := _disc(scenery,0.057,0.61,saddle,Vector3(0.12,0.084+j*0.021,0.015),9)
+				log_piece.rotation = Vector3(0.1,j*2.05,PI/2)
+				var spark := _bead(scenery,0.057,flame)
+				spark.position = Vector3(0.12+sin(j*7)*0.21,0.21,cos(j*5)*0.119)
+				cinders.append(spark)
+			for k in 8: _rim(parts[0],0.058,0.011,saddle,Vector3.UP*(-0.72+0.043*k))
+
+
+func _follow_through() -> void:
+	var enter := smoothstep(0.0,0.68,age)
+	var respond := smoothstep(0.0,0.83,after)
+	scenery.position.z = -1.48-0.53*(1.0-enter)
+	scenery.position.y = SURFACE+0.006-0.81*(1.0-enter)
+	match story:
+		0:
+			var turn := smoothstep(0.21,1.28,after)
+			axle.rotation.x = -TAU*turn+0.037*sin(age*2.4)
+			clasp.position = Vector3(-1.13,0.176-0.31*turn,-0.312)
+			clasp.rotation.z = 0.13*sin(age*4.2)*(1.0-turn)
+		1:
+			clasp.rotation.x = 0.23*sin(PI*enter)+sin(respond*PI)*0.29
+			clasp.position.x = -0.67-0.34*respond
+		3:
+			var snap := smoothstep(0.46,0.86,after) if choice==0 or (not rescue and choice==1) else 0.0
+			clasp.position = to_local(parts[0].global_position.lerp(parts[12].global_position,0.5))-scenery.position
+			clasp.position.y = maxf(0.132,clasp.position.y-0.12+sin(PI*snap)*0.21)
+			clasp.position.z += 0.09+0.26*snap
+			clasp.rotation = Vector3(-PI*0.48*snap,0.56*snap,0.106*sin(age*4.4)+snap*PI)
+	for k in cinders.size():
+		var ember := cinders[k]
+		var gust := sin(age*13.1+k*7.1)*0.21+0.43*sin(respond*PI)
+		ember.rotation.z = gust
+		ember.scale = Vector3(0.77,1.86+0.51*cos(k*5.1+age*10.0),0.62)
+		if story==4:
+			ember.scale *= maxf(0.012,ruby.emission_energy_multiplier*0.61)
+			ember.position.x = 0.12+sin(k*7)*0.21+0.18*sin(PI*respond)
