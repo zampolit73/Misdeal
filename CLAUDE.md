@@ -1,4 +1,4 @@
-# Misdeal · Claude Code · DARK FORGE 6.1
+# Misdeal · Claude Code · DARK FORGE 7.0
 
 @AGENTS.md
 @docs/forge/SHARED.md

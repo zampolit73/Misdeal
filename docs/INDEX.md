@@ -2,7 +2,7 @@
 
 ## Start here
 
-[DARK FORGE 6.0](forge/README.md) · [Общий контекст](forge/SHARED.md) · [Claude Code](forge/CLAUDE_START.md) · [Live queue](forge/board.json) · [Previous state](PROJECT_STATE_pre_DF2.md) · [Previous handoff](HANDOFF_pre_DF2.md) · [Previous roadmap](ROADMAP_pre_DF2.md)
+[DARK FORGE 7.0](forge/README.md) · [Геймдизайн и UX](forge/DESIGN.md) · [Источники](forge/SOURCES.md) · [Общий контекст](forge/SHARED.md) · [Claude Code](forge/CLAUDE_START.md) · [Live queue](forge/board.json) · [Previous state](PROJECT_STATE_pre_DF2.md) · [Previous handoff](HANDOFF_pre_DF2.md) · [Previous roadmap](ROADMAP_pre_DF2.md)
 
 [Agent instructions](../AGENTS.md) · [Concept](CONCEPT.md) · [Project state](PROJECT_STATE.md) · [Roadmap](ROADMAP.md) · [Decisions](DECISIONS.md) · [Next session](HANDOFF.md). [README](../README.md) has the local launch instructions.
 

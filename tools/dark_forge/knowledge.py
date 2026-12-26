@@ -1,4 +1,4 @@
-"""DARK FORGE 6.1. Read-only Drive import and offline reference lookup."""
+"""DARK FORGE 7.0. Read-only Drive import and offline reference lookup."""
 import argparse
 import hashlib
 import json
@@ -150,7 +150,7 @@ def index(m):
     return "\n".join(lines)+"\n"
 
 
-def check(root):
+def check(root, *, snapshot=None):
     m = json.loads(read(root/"manifest.json"))
     require(m["version"]==1, "Unknown format")
     require(m["folder"] == FOLDER and not SECRET.search(dump(m)), "Inspect manifest")
@@ -165,6 +165,8 @@ def check(root):
         body = read(p)
         require(hashlib.sha256(body.encode()).hexdigest()==e["sha256"], "Checksum "+name)
         require(not SECRET.search(body), "Inspect sensitive content in "+name)
+        if snapshot is not None:
+            snapshot[name] = body
         if "tab" not in e:
             require(body.strip(), "Empty "+name)
             count += 1
@@ -182,13 +184,20 @@ def check(root):
     return m
 
 
-def find(root, term, limit):
-    m = check(root)
+def find(root, term, limit, also=()):
+    """Validate once per request. Search the exact bytes that passed validation."""
+    snapshot = {}
+    manifest = check(root, snapshot=snapshot)
+    for query in dict.fromkeys((term, *also)):
+        search(manifest, snapshot, query, limit)
+
+
+def search(m, snapshot, term, limit):
     needle = term.casefold()
     exact = re.fullmatch(r"df-\d{6}", needle)
     hits = 0
     for e in sorted(m["files"], key=lambda e: (e.get("tab") not in ("Каталог","Реестр DF","R2 Trace"),e["path"])):
-        lines = read(root/e["path"]).split("\n")
+        lines = snapshot[e["path"]].split("\n")
         for n,line in enumerate(lines,1):
             pos = line.casefold().find(needle)
             if pos < 0:
@@ -206,7 +215,7 @@ def find(root, term, limit):
             hits += 1
             if hits >= limit:
                 return
-    require(hits, "No results")
+    require(hits, "No results for " + term)
 
 
 if __name__ == "__main__":
@@ -215,15 +224,18 @@ if __name__ == "__main__":
     parser.add_argument("term", nargs="?")
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--limit", type=int, default=12)
+    parser.add_argument("--also", action="append", default=[], help="Additional find term, same checked snapshot")
     args = parser.parse_args()
+    if args.also and args.command != "find":
+        parser.error("--also requires find")
     if args.command=="stage":
         require(os.getenv("DF_DRIVE_TOKEN"), "Set a temporary read-only DF_DRIVE_TOKEN outside the repository")
     configure(args.root if args.command in ("check","find") else ROOT)
     if args.command=="check":
         check(args.root)
     elif args.command=="find":
-        require(args.term and args.limit>0, "Specify query and positive limit")
-        find(args.root, args.term, args.limit)
+        require(args.term and all(t.strip() for t in (args.term, *args.also)) and args.limit>0, "Specify query and positive limit")
+        find(args.root, args.term, args.limit, args.also)
     else:
         require(args.root.resolve()!=ROOT.resolve() and not args.root.exists(), "Use --root NEW_DIRECTORY")
         old = check(ROOT) if (ROOT/"manifest.json").exists() else None
