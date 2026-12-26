@@ -1692,26 +1692,18 @@
       "role": "technical-artist",
       "priority": 1,
       "goal": "Доработать материалы, силуэты, контакт рук и инерцию во всех 24 сценах Акта I без изменения стола, камеры и правил.",
-      "next": "В записи 51994400079 вода скрывала основание ворота. Опоры перенесены на ближний берег. Повторить проверку на итоговой ревизии.",
+      "next": "Повторно занять пути с учётом зависимости реплея от общего кода и проверить d114e78e5c75.",
       "source": "docs/forge/ART_BIBLE.md",
       "source_revision": "93e31074096c2737ca3dee327d7206c66ff047ef",
-      "owner": "relicfinish",
-      "status": "in_progress",
+      "status": "todo",
       "needs": [],
-      "paths": [
-        "scripts/event/act_one_props.gd",
-        "scripts/event/ritual_props.gd",
-        "scripts/event/ritual_grasp.gd",
-        "scripts/event/tarot_deal.gd",
-        "scripts/event/relic_craft.gd",
-        ".github/workflows/act-one-table.yml"
-      ],
       "gates": [
         "native",
         "motion",
         "visual",
         "regression"
-      ]
+      ],
+      "reason": "51995665282: расширение набора путей на активной задаче отклонено. Освобождаем и регистрируем полный набор отдельно, без изменения игровой ревизии."
     }
   ]
 }
