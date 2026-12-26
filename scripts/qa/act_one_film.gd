@@ -23,6 +23,7 @@ func start() -> void:
 	await tree.process_frame
 	var id := OS.get_environment("STORY")
 	var live := id in LIVE.EVENTS
+	if not live or LIVE.EVENTS.size()!=24: return fail("incomplete Act I inventory")
 	var slot := int(SLOTS.get(id,0))
 	print("STORY ",id," live=",live)
 	RunState.reset_run()
@@ -48,10 +49,7 @@ func start() -> void:
 	var event: Node
 	for i in 100:
 		await RenderingServer.frame_post_draw
-		if live:
-			event = table.get_node_or_null("TableEncounter")
-		elif tree.current_scene != null and tree.current_scene.scene_file_path.ends_with("act_choice.tscn"):
-			event = tree.current_scene
+		event = table.get_node_or_null("TableEncounter")
 		if event!=null: break
 	if event==null: return fail("no event "+id)
 	var cards: Array = event.choice_view._cards
@@ -65,7 +63,7 @@ func start() -> void:
 		await RenderingServer.frame_post_draw
 		if live and (not camera.global_transform.is_equal_approx(pose) or not is_equal_approx(camera.fov,lens)):
 			return fail("camera drift")
-		get_viewport().get_texture().get_image().save_webp(out.path_join("%03d.webp"%i),false,0.94)
+		get_viewport().get_texture().get_image().save_webp(out.path_join("%03d.webp"%i),true,0.97)
 		if i==46: cards[slot].grab_focus()
 		if i==57 and live:
 			for b: Button in cards:

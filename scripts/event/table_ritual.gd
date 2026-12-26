@@ -5,7 +5,9 @@ const STOCK := preload("res://scripts/ui/tarot_printed_face.gd")
 const SKIN := preload("res://scripts/ui/event_choice_skin.gd")
 const BACK := preload("res://scripts/ui/tarot_card_stock.gd")
 const PROPS := preload("res://scripts/event/ritual_props.gd")
-const EVENTS := ["whispering_well", "lost_purse", "black_altar", "chained_prisoner", "last_camp"]
+const ACT_ONE := preload("res://scripts/event/act_one_props.gd")
+const ORIGINAL := ["whispering_well", "lost_purse", "black_altar", "chained_prisoner", "last_camp"]
+const EVENTS := ORIGINAL + ACT_ONE.IDS
 const DEAL := preload("res://scripts/event/tarot_deal.gd")
 var deal: DEAL
 var prop_age := 0.0
@@ -109,10 +111,12 @@ func _mount(event: Control) -> void:
 		_print_card(cards[i],i)
 		cards[i].pressed.connect(_resolve.bind(i, event, footer))
 	var available: bool = RunState.can_recruit_companion("mage" if id in ["whispering_well","black_altar"] else "knight")
-	prop = PROPS.new()
+	prop = ACT_ONE.new() if id in ACT_ONE.IDS else PROPS.new()
 	prop.name = "RitualProps"
 	stage.add_child(prop)
 	prop.install(id, EVENTS.find(id), available, cards[0].get_node("ChoiceArt").texture)
+	if prop is ACT_ONE:
+		prop.encounter = event
 	prop.hide()
 	deal = DEAL.new()
 	deal.name = "KeeperDeal"
@@ -152,6 +156,8 @@ func _print_card(b: Button, index: int) -> void:
 	lifts.append(0.0)
 	var art := TextureRect.new()
 	art.texture = b.get_node("ChoiceArt").texture
+	if art.texture==null:
+		art.texture = preload("res://scripts/ui/card_art_catalog.gd").get_run_card_texture(id)
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -182,6 +188,8 @@ func _print_card(b: Button, index: int) -> void:
 	var heading := _type(page,"Action",action,109,38,17,SKIN.EVENT_TITLE,Color("2a160c"))
 	var price_y := 147 if heading.get_line_count() > 1 else 141
 	var price_h := 36 if cost.contains("\n") else 23
+	if id=="blood_ledger" and b.has_meta("event_hp_projection"):
+		price_h = 58
 	_type(page,"Price",cost,price_y,price_h,17,SKIN.EVENT_TITLE,Color("762217"))
 	var seal_y := 250 if b.disabled else 265
 	rule.visible = not b.disabled
@@ -199,6 +207,23 @@ func _print_card(b: Button, index: int) -> void:
 		effect.position.y -= reclaim
 		effect.size.y += reclaim
 	var end := _type(page,"Seal",restriction if b.disabled else "ВЫБРАТЬ",seal_y,36 if b.disabled else 21,14,SKIN.EVENT_TITLE,Color("672015"))
+	# Some upgrade and party previews require a taller field than a short
+	# price. Reflow the paper instead of truncating the last condition.
+	if id in ACT_ONE.IDS:
+		var price := page.get_node("Price") as Label
+		var extra := 0.0
+		for field: Label in [heading,price,effect,end]:
+			var needed := field.get_line_count()*field.get_line_height()
+			var grow := maxf(0.0,needed-field.size.y)
+			field.position.y += extra
+			field.size.y += grow
+			extra += grow
+		if extra>0.0:
+			for field: Label in [heading,price,effect,end]:
+				field.position.y -= extra
+			for plate: TextureRect in [art,arch]:
+				plate.size.y = maxf(2.0,plate.size.y-extra)
+			rule.position.y = end.position.y-8.0
 	if b.disabled:
 		end.add_theme_color_override("font_color",Color("7d170d"))
 	_pose(index,0.0)
@@ -232,6 +257,8 @@ func _resolve(index: int, event: Control, footer: Panel) -> void:
 	selected = index
 	after = 0.0
 	deal.commit(index)
+	if prop is ACT_ONE:
+		prop.refused = str(cards[index].get_meta("event_kind",""))=="ОТКАЗ"
 	var kind := str(cards[index].get_meta("event_kind",""))
 	reaction = 2 if kind == "МОНЕТА" else (1 if kind == "КРОВЬ" else 3)
 	if id == "whispering_well":
@@ -288,7 +315,7 @@ func _process(delta: float) -> void:
 		prop.show()
 		prop_age += delta
 		if after>=0.0:
-			prop_age = maxf(prop_age,minf(PROPS.READY[prop.story],after*4.6))
+			prop_age = maxf(prop_age,minf(ACT_ONE.SETTLE if prop is ACT_ONE else PROPS.READY[prop.story],after*4.6))
 		prop.advance(prop_age,after,selected,reaction,delta)
 	deal.advance(age,after)
 	queue_redraw()

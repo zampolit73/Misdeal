@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**События первого акта · 26 декабря 2026.** В scripts/event/act_one_props.gd размещены 19 новых постановок. Подключение в table_ritual.gd. Контрольная запись прежнего интерфейса [№51971900448](https://github.com/zampolit73/Misdeal/actions/runs/51971900448). Для проверки повторить Act I table playback и Table ritual native playback. Сравнить OPTION, RESULT, RECEIPT, TRAVEL, RETURN и движение при выборе. Четыре этапа [в отдельной ветке](https://github.com/zampolit73/Misdeal/tree/checkpoint/act1-keeper-9245280a).
+
 **Подхват Таро · 26 декабря 2026.** Контрольная запись до изменения [№51961328350](https://github.com/zampolit73/Misdeal/actions/runs/51961328350). В Table ritual native playback строка PRESS содержит маску карт с касанием до ухода лицевой стороны и максимальное отклонение пальца от верхнего края в пикселях. Сверить с RETURNED и проверить правую руку при повторном захвате в «Кошеле мертвеца».
 
 **Переворот Таро · 26 декабря 2026.** Траектории и геометрия листа находятся в scripts/event/tarot_deal.gd. В ritual_grasp.gd дополнительный изгиб включается только при работе с картой. Контрольная запись [№51952010520](https://github.com/zampolit73/Misdeal/actions/runs/51952010520). Для сравнения повторить Table ritual native playback и сверить CONTACT, KEPT, RESULT и RETURN. Проверить подхват средней карты и повторный проход за четвёртой картой.
