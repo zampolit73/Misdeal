@@ -74,6 +74,12 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			start_index = frame
 		index = frame-start_index
 		var view = root.choice_view
+		if not camera.global_transform.is_equal_approx(pose) or not is_equal_approx(camera.fov,lens):
+			return fail("camera drift")
+		var props := stage.get_node("RitualProps")
+		if movie and index in [18,32,55,78,82,87,92,98,110]:
+			print("GRIP ",index," ",props.grip.pad(0)," ",props.grip.pad(1)," ",props.contact," ",props.parts[0].position)
+
 		if index == (39 if movie else 18):
 			if id == "whispering_well" and coins<25 and not view._cards[1].disabled: return fail("poor")
 			if slot == 1 and view._cards[slot].disabled: return fail("invalid gate")
@@ -84,6 +90,11 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			if stage != table.get_node("DealerHall"): return fail("replaced hall")
 			for card in view._cards:
 				var face := card.get_node("TablePrint") as Control
+				if face.size.y<face.size.x*1.45 or not face.get_node("Rank").is_visible_in_tree():
+					return fail("tarot")
+				for label in face.get_children():
+					if label is Label and label.get_line_count()*label.get_line_height()>label.size.y:
+						print("OVERFLOW ",tag," ",label.name," ",label.text)
 				if not face.is_visible_in_tree() or not Rect2(0,0,1280,720).encloses(face.get_global_rect()):
 					return fail("face bounds")
 			shot(tag+"_open")
@@ -102,6 +113,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			get_viewport().push_input(lift,true)
 			paid = true
 		if index == (120 if movie else 67):
+			if movie and props.contact<0.015: return fail("contact")
 			if not paid or RunState.has_active_card() or RunState.cards_resolved != 1: return fail("resolve")
 			print("RESULT ",tag," ", RunState.gold," ",RunState.party_roles," ",RunState.get_event_outcome(id)," travel ",not root.travel_context.is_empty())
 			shot(tag+"_result")

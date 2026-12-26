@@ -1,5 +1,6 @@
-shader_type canvas_item;
-render_mode unshaded;
+shader_type spatial;
+render_mode unshaded, cull_disabled, depth_draw_never;
+uniform sampler2D painting : source_color, filter_linear;
 
 uniform sampler2D portrait : source_color, filter_linear;
 uniform bool rescue = false;
@@ -22,7 +23,7 @@ void fragment() {
 	float seed = hash(vec2(floor(sector),8.0));
 	float grit = hash(floor(p*vec2(177.0,56.0)));
 	float wet = smoothstep(0.1,0.96,d);
-	float delay = payment == 3 ? 0.0 : 0.48;
+	float delay = 0.0;
 	float impact = max(0.0,after-delay);
 	float vanish = smoothstep(0.0,0.86,impact);
 	float ripples = sin(39.0*d-4.1*age+0.77*sin(a*4.0+age));
@@ -30,7 +31,7 @@ void fragment() {
 	float shift = 0.007*ripples + 0.004*sin(age*3.1+p.y*26.0)+0.05*rings;
 	vec2 face_uv = vec2(p.x*0.53+0.534+shift,p.y*0.60+0.516+shift*0.85);
 	vec3 face = texture(portrait,clamp(face_uv,vec2(0.0),vec2(1.0))).rgb;
-	vec3 fleck = texture(TEXTURE,vec2(0.5)+p*0.38+shift).rgb;
+	vec3 fleck = texture(painting,vec2(0.5)+p*0.38+shift).rgb;
 	vec3 water = vec3(0.013,0.068,0.094)+fleck*0.3+vec3(0.03,0.095,0.12)*(1.0-wet);
 	float reveal = smoothstep(0.28,1.05,age)*(1.0-vanish)*(1.0-smoothstep(0.43,0.81,d));
 	if(rescue) {
@@ -54,5 +55,7 @@ void fragment() {
 	vec3 col = mix(water,stone,smoothstep(0.81,0.84,rim));
 	float wall = 1.0-smoothstep(0.98,1.01,rim);
 	vec3 outside = mix(vec3(0.008,0.011,0.015),vec3(0.14,0.33,0.38),max(0.0,-p.y)*0.6);
-	COLOR = vec4(mix(outside,col,wall),rise*mix(0.59*(1.0-smoothstep(0.97,1.35,d)),1.0,wall));
+	vec4 result = vec4(mix(outside,col,wall),rise*mix(0.59*(1.0-smoothstep(0.97,1.35,d)),1.0,wall));
+	ALBEDO = result.rgb;
+	ALPHA = result.a;
 }

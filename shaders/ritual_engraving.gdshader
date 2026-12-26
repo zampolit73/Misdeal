@@ -1,5 +1,6 @@
-shader_type canvas_item;
-render_mode unshaded;
+shader_type spatial;
+render_mode unshaded, cull_disabled, depth_draw_never;
+uniform sampler2D painting : source_color, filter_linear;
 uniform float age;
 uniform float after;
 uniform int story;
@@ -43,7 +44,7 @@ void fragment() {
 		st+=vec2(-0.01,0.13);
 	}
 	float edge=dist+0.21*(fleck-0.51)+0.048*(plume-0.5);
-	vec3 print_color=texture(TEXTURE,clamp(st,vec2(0.0),vec2(1.0))).rgb;
+	vec3 print_color=texture(painting,clamp(st,vec2(0.0),vec2(1.0))).rgb;
 	float paper=(1.0-smoothstep(0.59,0.99,edge))*smoothstep(0.0,0.08,min(st.x,1.0-st.x));
 	vec3 col=print_color;
 	if (story==2) {
@@ -68,5 +69,7 @@ void fragment() {
 	col*=1.0-darken*done;
 	float haze=(1.0-smoothstep(0.68,1.14,dist))*0.67;
 	float alpha=max(haze,paper)*wash*entrance*(1.0-smoothstep(0.81,1.0,abs(p.y)));
-	COLOR=vec4(mix(tint*0.16,col,paper),alpha);
+	vec4 result = vec4(mix(tint*0.16,col,paper),alpha);
+	ALBEDO = result.rgb;
+	ALPHA = result.a;
 }
