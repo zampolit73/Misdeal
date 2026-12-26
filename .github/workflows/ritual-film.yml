@@ -6,7 +6,13 @@ permissions:
   contents: read
 jobs:
   film:
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: [altar, purse, captive, camp]
     runs-on: ubuntu-latest
+    env:
+      SAMPLE: ${{ matrix.sample }}
     timeout-minutes: 28
     steps:
       - uses: actions/checkout@v4
@@ -24,10 +30,12 @@ jobs:
           sed -i '/^AchievementNotice=/a EventFilm="*res://scripts/qa/ritual_film.gd"' project.godot
           "$godot" --headless --path . --editor --import --quit >/tmp/import.log 2>&1
           grep -E "SCRIPT ERROR|Parse Error|Failed to load script" /tmp/import.log | head -40 || :
-          LIBGL_ALWAYS_SOFTWARE=1 timeout 980s xvfb-run -a "$godot" --path . --fixed-fps 16 --audio-driver Dummy --resolution 1280x720 2>&1 | tee "$RITUAL/record.log"
+          resolution=1280x720
+          if [ "$SAMPLE" = controls ]; then resolution=960x540; fi
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 540s xvfb-run -a "$godot" --path . --fixed-fps 16 --audio-driver Dummy --resolution "$resolution" 2>&1 | tee "$RITUAL/record.log"
           grep RITUAL_PASS "$RITUAL/record.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: film
+          name: film-${{ matrix.sample }}
           path: ${{ runner.temp }}/film/

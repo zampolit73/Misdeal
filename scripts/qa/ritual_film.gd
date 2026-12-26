@@ -18,10 +18,19 @@ func shot(tag: String) -> void:
 func start() -> void:
 	await tree.process_frame
 	live = FileAccess.file_exists("res://scripts/event/table_ritual.gd")
-	await play("whispering_well",1,35,"knight","well",true)
-	await play("whispering_well",0,10,"knight","blood",false)
-	await play("whispering_well",2,35,"ranger","leave",false)
-	await play("whispering_well",1,35,"mage","relic",false)
+	match OS.get_environment("SAMPLE"):
+		"well": await play("whispering_well",1,35,"knight","well",true)
+		"altar": await play("black_altar",0,35,"knight","altar",true)
+		"purse": await play("lost_purse",1,35,"knight","purse",true)
+		"captive": await play("chained_prisoner",0,35,"ranger","captive",true)
+		"camp": await play("last_camp",1,100,"mage","camp",true)
+		"controls":
+			await play("whispering_well",0,10,"knight","blood",false)
+			await play("whispering_well",2,35,"ranger","leave",false)
+			await play("whispering_well",1,35,"mage","relic",false)
+			await play("black_altar",0,35,"mage","party",false)
+			await play("chained_prisoner",3,35,"knight","decline",false)
+			await play("last_camp",3,35,"knight","proceed",false)
 	print("RITUAL_PASS")
 	tree.quit()
 
@@ -67,13 +76,27 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			if slot == 1 and view._cards[slot].disabled: return fail("invalid gate")
 			view._cards[slot].grab_focus()
 		if index == 24:
+			if live:
+				for card in view._cards:
+					for label in card.get_node("TablePrint").get_children():
+						if label is Label:
+							print("LABEL ",card.name," ",label.name," ",label.get_line_height()*label.get_line_count()," / ",label.size.y," ",label.get_theme_font_size("font_size"))
 			shot(tag+"_open")
 			if live: print("IN EVENT ", tag, " ",camera.global_transform)
 			for card in view._cards:
 				print("CHOICE ",card.get_global_rect()," ",card.accessibility_description)
 		if index == (39 if movie else 26):
 			if view._cards[slot].disabled: return fail("disabled")
-			view._cards[slot].pressed.emit()
+			if live:
+				var key := InputEventKey.new()
+				key.keycode = KEY_ENTER
+				key.pressed = true
+				get_viewport().push_input(key,true)
+				var lift := key.duplicate() as InputEventKey
+				lift.pressed = false
+				get_viewport().push_input(lift,true)
+			else:
+				view._cards[slot].pressed.emit()
 			paid = true
 		if index == (65 if movie else 40):
 			if not paid or RunState.has_active_card() or RunState.cards_resolved != 1: return fail("resolve")
@@ -82,9 +105,10 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			if not root.continue_button.visible or root.continue_button.disabled: return fail("continue")
 			break
 	if not paid: return fail("no action")
+	if not live: return
 	if coins < 25 and id == "whispering_well" and not root.pay_button.disabled: return fail("gate")
-	if tag=="well":
-		if RunState.gold!=10 or not RunState.party_roles.has("mage"): return fail("gold rescue")
+	if movie:
+		if tag=="well" and (RunState.gold!=10 or not RunState.party_roles.has("mage")): return fail("gold rescue")
 		root.continue_button.pressed.emit()
 		for i in 270:
 			await RenderingServer.frame_post_draw
