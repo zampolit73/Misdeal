@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           sudo apt-get update -qq
-          sudo apt-get install -y xvfb xdotool libgl1-mesa-dri
+          sudo apt-get install -y xvfb xdotool scrot libgl1-mesa-dri
           bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
       - run: |
           set -euo pipefail
@@ -23,7 +23,7 @@ jobs:
           sed -i '/^AchievementNotice=/a F5Smoke="*res://scripts/qa/table_view_smoke.gd"' project.godot
           "$GODOT" --headless --path . --editor --import --quit > /tmp/import.log 2>&1
           xvfb-run -a -s "-screen 0 1600x1000x24" bash -eu <<'RUN'
-          "$GODOT" --editor --path . --audio-driver Dummy > "$MISDEAL_F5_EVIDENCE/editor.log" 2>&1 &
+          "$GODOT" --editor --verbose --rendering-method gl_compatibility --rendering-driver opengl3 --path . --audio-driver Dummy > "$MISDEAL_F5_EVIDENCE/editor.log" 2>&1 &
           pid=$!
           trap 'kill "$pid" || true' EXIT
           for i in {1..90}; do
@@ -31,10 +31,24 @@ jobs:
             if [ -n "$window" ]; then break; fi
             sleep 2
           done
-          sleep 12
+          sleep 25
           xdotool search --onlyvisible --name ".*" getwindowname %@ || true
-          xdotool windowfocus "$window" key F5
-          for i in {1..180}; do
+          shot() { scrot -o "$MISDEAL_F5_EVIDENCE/$1.png"; }
+          shot initial
+          xdotool windowfocus --sync "$window"
+          sleep 1
+          xdotool key Escape
+          sleep 2
+          xdotool key --delay 140 F5
+          sleep 5
+          shot first
+          if ! pgrep -P "$pid" -f 'Godot.*--path' >/dev/null; then
+            xdotool key Return
+            sleep 4
+            shot followup
+          fi
+          for i in {1..75}; do
+            if [ "$i" = 25 ]; then shot later; fi
             if test -f "$MISDEAL_F5_EVIDENCE/Misdeal_Recruit.png"; then sleep 3; exit 0; fi
             sleep 2
           done

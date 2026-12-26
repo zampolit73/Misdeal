@@ -287,10 +287,27 @@ func _inspect_enemy(point: Vector2) -> void:
 		ceili(enemy.hp), ceili(enemy.max_hp), String.num(enemy.damage, 1)]
 	enemy_tip.reset_size()
 	var bounds := get_viewport().get_visible_rect().size
-	var x := point.x + 54.0
-	if x + enemy_tip.size.x > bounds.x - 8:
-		x = point.x - enemy_tip.size.x - 54.0
-	enemy_tip.position = Vector2(maxf(8, x), clampf(point.y - 48, 8, bounds.y - enemy_tip.size.y - 8))
+	# Prefer the gap between formations. Check both flanks and vertical
+	# alternatives against living bodies before placing the passive readout.
+	var gap := 72.0
+	var left := Vector2(point.x - enemy_tip.size.x - gap, point.y - 48)
+	var right := Vector2(point.x + gap, point.y - 48)
+	var above := Vector2(point.x - enemy_tip.size.x * 0.5, point.y - enemy_tip.size.y - 105)
+	var below := Vector2(above.x, point.y + 98)
+	var best := INF
+	for candidate: Vector2 in [left, right, above, below]:
+		var pos := candidate.clamp(Vector2(8, 8), bounds - enemy_tip.size - Vector2(8, 85))
+		var area := Rect2(pos, enemy_tip.size)
+		var score := 100000.0 if area.has_point(point) else 0.0
+		for unit in battle.units:
+			if unit.alive:
+				var feet: Vector2 = unit.get_global_transform_with_canvas().origin
+				score += area.intersection(Rect2(feet - Vector2(52, 125), Vector2(104, 151))).get_area()
+		if score < best:
+			best = score
+			enemy_tip.position = pos
+		if best == 0.0:
+			break
 	enemy_tip.show()
 
 func _input(event: InputEvent) -> void:
