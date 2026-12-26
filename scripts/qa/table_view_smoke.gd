@@ -74,6 +74,7 @@ func _check() -> void:
 	var menu := get_tree().current_scene
 	assert(menu.has_node("DealerHall") and not menu.get_node("ApprovedSplash").visible)
 	await _shot("Misdeal_Menu_3D")
+	await _settings(menu, "Menu")
 	menu.get_node("TableViewButton").pressed.emit()
 	assert(not menu.has_node("DealerHall") and menu.get_node("ApprovedSplash").visible)
 	assert(get_tree().reload_current_scene() == OK)
@@ -100,6 +101,14 @@ func _check() -> void:
 	_check_counters(table)
 	_check_hall(table)
 	await _shot("Misdeal_Table_3D")
+	var footer := table.offer_buttons[1].get_node("Hint") as Label
+	assert(footer.is_visible_in_tree() and footer.text.contains("РИСК") and footer.text.contains("РАЗВИТИЕ"))
+	var pause := get_tree().root.get_node("RunMenu")
+	pause.open_menu()
+	await get_tree().process_frame
+	await _settings(pause.menu, "Pause")
+	pause.close_menu()
+	await get_tree().process_frame
 	await _check_hall_sizes(table)
 	await _key()
 	assert(not table.has_node("DealerHall") and table.get_node("Background").visible)
@@ -107,11 +116,13 @@ func _check() -> void:
 	assert(not table.has_node("HudPanel/HallDecor") and table.get_node("HudPanel/MetricName4").visible)
 	assert(table.get_node("HudPanel/MetricName0").size.y == table.get_node("HudPanel/MetricName1").size.y)
 	await _shot("Misdeal_Table_2D")
+	assert(footer.is_visible_in_tree() and footer.text.contains("РИСК"))
 	await _key()
 	assert(table.has_node("DealerHall") and table.has_node("DeckCountMask/HallCaption"))
 	assert(ids == RunState.current_offer_ids and table.can_open_table_modal())
 	_check_counters(table)
 	_check_hall(table)
+	await _ux_encounters()
 	await _road()
 	print("F5_TABLE_PASS")
 	get_tree().quit()
@@ -411,3 +422,56 @@ func _road_portrait(deck: Control) -> void:
 		var img := get_viewport().get_texture().get_image()
 		assert(img.save_webp(target.path_join("road_face_%03d.webp" % i),true,0.96) == OK)
 	print("ROAD_PORTRAIT_PASS frames=72 fps=24")
+
+
+func _point(at: Vector2) -> void:
+	var motion := InputEventMouseMotion.new()
+	motion.position = at
+	motion.global_position = at
+	get_viewport().push_input(motion, true)
+	await get_tree().process_frame
+
+
+func _settings(host: Control, source: String) -> void:
+	var button := host.get_node("SettingsButton") as Button
+	assert(button.is_visible_in_tree())
+	var at := button.get_global_rect().get_center()
+	await _point(at)
+	for down in [true, false]:
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.position = at
+		click.global_position = at
+		click.pressed = down
+		get_viewport().push_input(click, true)
+		await get_tree().process_frame
+	var dialog := button.get_node("PlayerOptions") as AcceptDialog
+	assert(dialog.visible)
+	await _shot("Misdeal_Options_" + source)
+	dialog.hide()
+	await get_tree().process_frame
+
+
+func _ux_encounters() -> void:
+	# Pin the encounter, never draw a replacement UI or invoke the hover handler.
+	RunState.reset_run()
+	assert(RunState.choose_protagonist("knight"))
+	RunState.active_card_id = "grave_bell"
+	RunState.select_encounter(RunState.get_card("grave_bell").target_path)
+	assert(get_tree().change_scene_to_file("res://scenes/battle/battle.tscn") == OK)
+	await get_tree().scene_changed
+	await get_tree().create_timer(0.6).timeout
+	var planner: Node = get_tree().current_scene.combat_plan_controller
+	var enemy: Node2D = planner.first_wave_enemies[0]
+	await _point(enemy.get_global_transform_with_canvas().origin - Vector2(0, 35))
+	await _shot("Misdeal_Enemy")
+	assert(is_instance_valid(planner.enemy_tip) and planner.enemy_tip.visible and planner.enemy_tip.text.contains("Урон"))
+	RunState.active_card_id = "whispering_well"
+	RunState.gold = 35
+	assert(get_tree().change_scene_to_file("res://scenes/event/whispering_well.tscn") == OK)
+	await get_tree().scene_changed
+	await get_tree().create_timer(0.6).timeout
+	var well := get_tree().current_scene
+	await _shot("Misdeal_Recruit")
+	assert(well.accept_button.accessibility_description.contains("213") and well.pay_button.accessibility_description.contains("225"))
+	print("F5_UX30_PASS")
