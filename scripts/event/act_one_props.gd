@@ -5,6 +5,7 @@ const IDS := [
 	"moon_seal","echo_crypt","faceless_card","blood_ledger","broken_crown",
 	"ash_rest","jack","rattling_bridge","banner_seamstress","borrowed_boots",
 	"gravedigger_shop","candle_seller","curse_forge","bone_tax","false_weights",
+	"debtor_bones","wizard_tithe","unsent_letters","last_signal",
 ]
 const SETTLE := 1.12
 var encounter: Node
@@ -330,6 +331,51 @@ func _build() -> void:
 			light.light_color = Color("ff5128")
 		"bone_tax","false_weights":
 			_balance(key=="bone_tax")
+		"debtor_bones":
+			_disc(assembly,0.84,0.084,coal,Vector3.UP*0.044,12)
+			_rim(assembly,0.78,0.027,gold,Vector3.UP*0.092)
+			for i in 2:
+				var die := _pivot(assembly,Vector3.ZERO)
+				pieces.append(die)
+				_block(die,Vector3(0.384,0.384,0.384),Vector3.ZERO,ivory)
+				for face in 6:
+					var plate := _pivot(die,Vector3.ZERO)
+					if face<4: plate.rotation.y = PI*face*0.5
+					else: plate.rotation.x = PI*(0.5 if face==4 else -0.5)
+					var count: int = [1,2,6,5,4,3][face]
+					for pip in count:
+						var u := 0.0
+						var v := 0.0
+						if pip<2 or count%2==0 or pip<count-1:
+							u = 0.094 if pip%2 else -0.094
+							v = u if pip<2 else (-u if pip<4 else 0.0)
+						if count==1: u=0.0
+						if count==1: v=0.0
+						_stone(plate,Vector3(u,v,0.191),0.033,oxblood if count==1 else black).scale.z = 0.35
+			handle = Vector3(0.766,0.119,0)
+		"wizard_tithe":
+			_disc(assembly,0.395,0.056,brass,Vector3.UP*0.039)
+			_disc(assembly,0.082,0.39,gold,Vector3.UP*0.225,10)
+			_stone(assembly,Vector3.UP*0.26,0.118,ruby)
+			for i in 5:
+				_disc(assembly,0.22+0.048*i,0.061,brass if i%2 else leather,Vector3.UP*(0.396+0.05*i),16)
+			_disc(assembly,0.40,0.014,black,Vector3.UP*0.635)
+			_rim(assembly,0.411,0.033,gold,Vector3.UP*0.626)
+			_rim(assembly,0.153,0.036,brass,Vector3(0.435,0.464,0)).rotation.x = PI*0.5
+			_disc(detail,0.373,0.011,ruby,Vector3.UP*0.645)
+			var coin := _coin()
+			coin.reparent(mechanism,false)
+			handle = Vector3(0.445,0.62,0)
+		"unsent_letters":
+			for i in 4:
+				var letter := _page(assembly,Vector3(-0.15+0.09*i,0.045+i*0.042,0),1.32,0.81)
+				letter.rotation.y = 0.24*sin(4*i)
+			_block(mechanism,Vector3(1.38,0.039,0.848),Vector3.ZERO,ivory)
+			for d: int in [-1,1]:
+				_bar(mechanism,Vector3(0,0.028,0.095),Vector3(d*0.67,0.028,-0.41),0.009,leather)
+			_block(mechanism,Vector3(0.085,0.012,0.83),Vector3(0,0.03,0),oxblood)
+			_medal(mechanism,Vector3(0,0.053,0.095),0.162,oxblood)
+			handle = Vector3(-0.59,0.246,-0.17)
 
 
 func _respond(x: float, pulse: float) -> void:
@@ -437,6 +483,37 @@ func _respond(x: float, pulse: float) -> void:
 			mechanism.rotation.z = lerpf(0.098,tilt,x)+0.026*sin(age*4.9)+0.069*pulse*sin(x*11.0)
 			for pan in pieces: pan.rotation.z = -mechanism.rotation.z
 			handle.x = 0.004
+		"debtor_bones":
+			var luck: bool = encounter!=null and encounter.presentation_roll_success==true
+			for i in 2:
+				var die := pieces[i]
+				var side := 2.0*i-1.0
+				var roll := smoothstep(0.024*i,0.79+0.024*i,after) if choice==0 else 0.0
+				var bounce := 0.39*absf(sin(roll*PI*2.7))*(1.0-roll)
+				die.position = Vector3(side*(0.316+0.18*pulse),0.289+bounce,side*0.185*cos(PI*roll))
+				die.rotation = Vector3(roll*PI*(2.5 if luck else -1.5),side*(0.22+roll*PI*2.0),side*PI*roll)
+				if choice==2:
+					die.position.x += side*x*0.41
+					die.scale.y = maxf(0.1,1.0-x)
+				if choice==1: die.position.z -= x*0.27
+		"wizard_tithe":
+			mechanism.visible = choice==0
+			mechanism.position = Vector3(0.37*(1.0-x),0.76+0.18*pulse-0.31*x,0)
+			mechanism.rotation.z = PI*1.5*x
+			detail.visible = choice==1 and x>0.0
+			detail.scale.x = maxf(0.01,x)
+			detail.scale.z = detail.scale.x
+			if choice==2:
+				assembly.rotation.z = -0.48*pulse
+				assembly.position.y += 0.165*pulse
+				light.light_color = Color("b153e9")
+		"unsent_letters":
+			mechanism.position = Vector3(-0.29*x,0.219+0.28*pulse,0.31*x)
+			mechanism.rotation.y = -0.29*x
+			if choice==0: mechanism.scale = Vector3.ONE*maxf(0.01,1.0-x*x)
+			if choice==1: mechanism.rotation.z = PI*x
+			if choice==2: mechanism.position = Vector3(0,0.219,0)
+			handle = mechanism.transform*Vector3(-0.59,0.023,-0.17)
 
 
 func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float) -> void:
@@ -448,7 +525,7 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	var release_weight := smoothstep(1.08,1.32,after)
 	var x := smoothstep(0.0,0.73,after)
 	var pulse := sin(PI*x)
-	var hand := 0 if handle.x<0.0 else 1
+	var hand := 0 if key in ["echo_crypt","faceless_card","ash_rest","jack","banner_seamstress","gravedigger_shop","unsent_letters","last_signal"] else 1
 	var side := 2.0*hand-1.0
 	var intent := -1.0 if refused else (0.65 if choice==1 else 1.0)
 	var pos := center+Vector3(side*(0.82*(1.0-enter)+0.76*lift),0.065*sin(PI*enter)+0.055*pulse,-0.48*(1.0-enter)-0.58*lift+0.21*pulse*intent)
