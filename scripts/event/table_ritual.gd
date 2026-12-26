@@ -6,6 +6,9 @@ const SKIN := preload("res://scripts/ui/event_choice_skin.gd")
 const BACK := preload("res://scripts/ui/tarot_card_stock.gd")
 const PROPS := preload("res://scripts/event/ritual_props.gd")
 const EVENTS := ["whispering_well", "lost_purse", "black_altar", "chained_prisoner", "last_camp"]
+const DEAL := preload("res://scripts/event/tarot_deal.gd")
+var deal: DEAL
+var prop_age := 0.0
 var prop: PROPS
 const CARD_H := 298.0
 const TOP := 387.0
@@ -110,6 +113,11 @@ func _mount(event: Control) -> void:
 	prop.name = "RitualProps"
 	stage.add_child(prop)
 	prop.install(id, EVENTS.find(id), available, cards[0].get_node("ChoiceArt").texture)
+	prop.hide()
+	deal = DEAL.new()
+	deal.name = "KeeperDeal"
+	stage.add_child(deal)
+	deal.mount(prop.grip,stage.camera,cards,faces,reverse)
 	stage.body_study.say(quote.text)
 
 
@@ -223,6 +231,7 @@ func _resolve(index: int, event: Control, footer: Panel) -> void:
 		return
 	selected = index
 	after = 0.0
+	deal.commit(index)
 	var kind := str(cards[index].get_meta("event_kind",""))
 	reaction = 2 if kind == "МОНЕТА" else (1 if kind == "КРОВЬ" else 3)
 	if id == "whispering_well":
@@ -247,24 +256,24 @@ func _pose(i: int, delta: float) -> void:
 	var card := cards[i]
 	var dist := float(i)-(cards.size()-1)*0.5
 	var focus := not card.disabled and (card.is_hovered() or card.has_focus())
-	var u := clampf((age-0.18-i*0.095)/0.42,0.0,1.0) if after < 0 else 1.0
-	var fly := pow(1.0-u,3.0)
 	var down := smoothstep(0.0,0.30,after)
 	lifts[i] = lerpf(lifts[i],1.0 if focus else 0.0,1.0-exp(-16.0*delta))
 	var lift := lifts[i]
-	var center := card.get_global_rect().get_center()
-	face.position = (Vector2(268,497)-center)*fly+Vector2(0,-sin(u*PI)*58.0-lift*9.0-down*31.0)
-	face.scale = Vector2.ONE*(1.0-0.58*fly+0.025*lift-0.174*down)
-	var flip := cos(PI*smoothstep(0.08,0.83,u))
-	face.scale.x *= maxf(0.025,absf(flip))
-	var front := flip<=0.0
-	if (face.texture==paper)!=front:
-		face.texture = paper if front else reverse
-		for layer in face.get_children():
-			layer.visible = front and (layer.name!="Rule" or not card.disabled)
-	face.rotation = -0.31*fly + 0.013*dist
+	var keep := smoothstep(2.46,2.95,after) if selected==i else 0.0
+	var offset := 640.0-card.get_global_rect().get_center().x
+	face.position = Vector2(offset*keep,-lift*9.0-down*31.0)
+	face.scale = Vector2.ONE*(1.0+0.025*lift-0.174*down)
+	face.rotation = 0.013*dist*(1.0-keep)
 	var light := (0.67 if i != selected else 1.10) if selected >= 0 else (0.84 if card.disabled else 1.0+lift*0.12)
-	face.modulate = Color(light,light,light,smoothstep(0.0,0.25,u))
+	face.modulate = Color(light,light,light,1.0)
+
+
+func _input(event: InputEvent) -> void:
+	if deal!=null and deal.opening and event.is_pressed():
+		for action in ["ui_left","ui_right","ui_focus_next","ui_focus_prev"]:
+			if event.is_action(action):
+				deal.reveal()
+				break
 
 
 func _process(delta: float) -> void:
@@ -273,8 +282,15 @@ func _process(delta: float) -> void:
 		after += delta
 	for i in faces.size():
 		_pose(i,delta)
-	if prop != null:
-		prop.advance(age,after,selected,reaction,delta)
+	# Input and receipts never wait for the presentation. Fast keyboard
+	# choices can finish the deal early, leaving the full reaction intact.
+	if not deal.opening or age>=DEAL.DEAL_END-0.12:
+		prop.show()
+		prop_age += delta
+		if after>=0.0:
+			prop_age = maxf(prop_age,minf(PROPS.READY[prop.story],after*4.6))
+		prop.advance(prop_age,after,selected,reaction,delta)
+	deal.advance(age,after)
 	queue_redraw()
 
 
