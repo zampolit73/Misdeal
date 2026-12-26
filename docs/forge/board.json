@@ -1481,6 +1481,32 @@
         }
       },
       "accepted_by": "grasp9add"
+    },
+    {
+      "id": "TAROT-DEAL",
+      "stream": "table",
+      "role": "technical-artist",
+      "priority": 1,
+      "goal": "Ручная раздача Таро и сбор невыбранных карт в пяти событиях.",
+      "next": "Проверить контакт с каждой картой, возврат остальных, фокус, исходы и камеру на main.",
+      "source": "docs/forge/ART_BIBLE.md",
+      "source_revision": "7ce9cf5471e5b992da51d4804058ec17f0950fff",
+      "owner": "dealer9add",
+      "status": "in_progress",
+      "needs": [],
+      "paths": [
+        "scripts/event/tarot_deal.gd",
+        "scripts/event/tarot_deal.gd.uid",
+        "scripts/event/table_ritual.gd",
+        "scripts/qa/ritual_film.gd",
+        ".github/workflows/ritual-film.yml"
+      ],
+      "gates": [
+        "native",
+        "motion",
+        "visual",
+        "regression"
+      ]
     }
   ]
 }

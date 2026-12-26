@@ -63,7 +63,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 	var start_index := -1
 	var paid := false
 	button.pressed.emit()
-	for frame in 160:
+	for frame in 205:
 		await RenderingServer.frame_post_draw
 		if movie: shot("%s_%03d" % [tag,frame])
 		if not is_instance_valid(root):
@@ -84,11 +84,23 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 		if movie and index in [18,32,55,78,82,87,92,98,110]:
 			print("GRIP ",index," ",props.grip.pad(0)," ",props.grip.pad(1)," ",props.contact," ",props.parts[0].position)
 
-		if index == (39 if movie else 18):
+		var deal := stage.get_node("KeeperDeal")
+		var all_cards: int = (1<<view._cards.size())-1
+		if not movie and index==14:
+			var jump := InputEventAction.new()
+			jump.action = &"ui_right"
+			jump.pressed = true
+			get_viewport().push_input(jump,true)
+			jump.pressed = false
+			get_viewport().push_input(jump,true)
+		if movie and index in [9,14,18,23,29,34,41,116,121,126,133,141,148]:
+			print("DEAL ",index," ",deal.dealt_touch," ",deal.delivered," ",deal.taken_touch," ",deal.collected)
+		if index == (58 if movie else 18):
 			if id == "whispering_well" and coins<25 and not view._cards[1].disabled: return fail("poor")
 			if slot == 1 and view._cards[slot].disabled: return fail("invalid gate")
 			view._cards[slot].grab_focus()
-		if index == (55 if movie else 24):
+		if index == (69 if movie else 24):
+			if deal.delivered!=all_cards or (movie and deal.dealt_touch!=all_cards): return fail("incomplete deal")
 			if not camera.global_transform.is_equal_approx(pose) or not is_equal_approx(camera.fov,lens):
 				return fail("camera changed")
 			if stage != table.get_node("DealerHall"): return fail("replaced hall")
@@ -105,7 +117,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			print("IN EVENT ", tag, " ",camera.global_transform)
 			for card in view._cards:
 				print("CHOICE ",card.get_global_rect()," ",card.accessibility_description)
-		if index == (70 if movie else 26):
+		if index == (80 if movie else 26):
 			if view._cards[slot].disabled: return fail("disabled")
 			if not view._cards[slot].has_focus(): return fail("focus")
 			var key := InputEventKey.new()
@@ -116,7 +128,14 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			lift.pressed = false
 			get_viewport().push_input(lift,true)
 			paid = true
-		if index == (120 if movie else 67):
+		if index == (158 if movie else 99):
+			var rest: int = all_cards ^ (1<<slot)
+			if deal.collected!=rest or deal.taken_touch!=rest: return fail("wrong pickup")
+			for i in view._cards.size():
+				var page := view._cards[i].get_node("TablePrint") as Control
+				if page.is_visible_in_tree()!=(slot==i) or deal.leaves[i].visible==(slot==i):
+					return fail("wrong face")
+			print("KEPT ",tag," ",slot," RETURNED ",deal.collected)
 			if movie and props.contact<0.015: return fail("contact")
 			if not paid or RunState.has_active_card() or RunState.cards_resolved != 1: return fail("resolve")
 			print("RESULT ",tag," ", RunState.gold," ",RunState.party_roles," ",RunState.get_event_outcome(id)," travel ",not root.travel_context.is_empty())

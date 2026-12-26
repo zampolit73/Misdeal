@@ -6,6 +6,7 @@ on:
       - 'scripts/event/table_ritual.gd'
       - 'scripts/event/ritual_props.gd'
       - 'scripts/event/ritual_grasp.gd'
+      - 'scripts/event/tarot_deal.gd'
       - 'scripts/table/ritual_marks.gd'
       - 'shaders/whispering_pool.gdshader'
       - 'shaders/ritual_engraving.gdshader'
