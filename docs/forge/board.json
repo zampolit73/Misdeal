@@ -1590,16 +1590,11 @@
       "role": "technical-artist",
       "priority": 1,
       "goal": "Прижать верхний край карты перед сбором и убрать со сбрасываемых отпечатков повторное приглашение к выбору.",
-      "next": "Подтвердить результаты на опубликованной ревизии.",
+      "next": "Техническая проверка завершена. Видео Misdeal_Tarot_Pickup_AB.mp4 собрано из записей до и после.",
       "source": "docs/forge/ART_BIBLE.md",
       "source_revision": "c908047e23622ef044606207e76ee24824155862",
-      "owner": "press9add",
-      "status": "review",
+      "status": "accepted",
       "needs": [],
-      "paths": [
-        "scripts/event/tarot_deal.gd",
-        "scripts/qa/ritual_film.gd"
-      ],
       "gates": [
         "native",
         "motion",
@@ -1637,7 +1632,8 @@
           "environment": "Godot 4.7.2 · GitHub Actions Linux",
           "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51969212161 Общие проверки Godot. Суммы, состав группы и решения совпали с контрольной записью для пяти сцен и шести дополнительных случаев."
         }
-      }
+      },
+      "accepted_by": "press9add"
     }
   ]
 }
