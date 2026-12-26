@@ -1,5 +1,6 @@
 extends Node3D
 ## Cosmetic world-space feedback. No run mutations, input or scene timers.
+const CRAFT := preload("res://scripts/event/relic_craft.gd")
 const GRASP := preload("res://scripts/event/ritual_grasp.gd")
 const INK := preload("res://shaders/ritual_engraving.gdshader")
 const WATER := preload("res://shaders/whispering_pool.gdshader")
@@ -17,10 +18,10 @@ var age := 0.0
 var after := -1.0
 var choice := -1
 var light: OmniLight3D
-var brass := _metal("c88939",0.26)
+var brass := _metal("dca058",0.24)
 var iron := _metal("918276",0.13)
 var coal := _metal("3d2920",0.04)
-var ruby := _metal("df3416",0.67)
+var ruby := _metal("a31a18",0.33)
 var parts: Array[Node3D] = []
 var sparks: Array[Node3D] = []
 var speeds: Array[Vector3] = []
@@ -106,6 +107,14 @@ func _metal(hex: String, glow: float) -> StandardMaterial3D:
 	m.emission_enabled = true
 	m.emission = m.albedo_color
 	m.emission_energy_multiplier = glow
+	if glow<0.6:
+		CRAFT.finish(m,1.24,0.46,0.95)
+		m.emission_energy_multiplier = glow*0.51
+		m.metallic = 0.65
+	if hex in ["df3416","882b25"]:
+		m.clearcoat_enabled = true
+		m.clearcoat = 0.76
+		m.clearcoat_roughness = 0.18
 	return m
 
 
@@ -132,8 +141,8 @@ func _rim(root: Node3D, radius: float, wire: float, mat: Material, point: Vector
 	var mesh := TorusMesh.new()
 	mesh.inner_radius = radius-wire
 	mesh.outer_radius = radius+wire
-	mesh.rings = 24
-	mesh.ring_segments = 8
+	mesh.rings = 36
+	mesh.ring_segments = 10
 	return _piece(root,mesh,mat,point)
 
 

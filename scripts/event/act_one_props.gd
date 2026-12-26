@@ -24,6 +24,14 @@ var black := _metal("191015",0.04)
 var moon := _metal("8bcded",0.85)
 var fire := _metal("ff923a",2.0)
 var gold := _metal("e9ab55",0.48)
+var flint := _metal("615851",0.08)
+var oak := _metal("976340",0.14)
+var trim := _metal("d4aa66",0.27)
+var wine := _metal("751327",0.13)
+var loose: Array[Node3D] = []
+var _surfaces: Array[StandardMaterial3D] = []
+var _last_fade := -1.0
+var foot: MeshInstance3D
 var center := Vector3(0,1.14,-1.34)
 
 
@@ -49,20 +57,40 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 	for material in [black,ivory,leather,oxblood]:
 		material.metallic = 0.06
 		material.roughness = 0.79
+	CRAFT.finish(ivory,1.45,0.23,1.0)
+	CRAFT.finish(leather,1.7,0.59,1.0,Vector3(1.4,0.8,0.9))
+	CRAFT.finish(oak,1.1,0.7,1.0,Vector3(0.34,2.5,2.2))
+	oak.metallic = 0.03
+	CRAFT.finish(oxblood,1.9,0.55,1.0)
+	CRAFT.finish(flint,1.38,0.95,1.0)
+	flint.metallic = 0.09
+	ivory.emission_energy_multiplier = 0.052
+	gold.emission_energy_multiplier = 0.17
+	ruby.emission_energy_multiplier = 0.062
+	foot = CRAFT.pool(self,center,Vector2(2.43,1.68))
 	light = OmniLight3D.new()
 	light.omni_range = 1.85
 	light.light_energy = 0
 	light.light_color = Color("ffc071")
 	add_child(light)
 	_build()
+	for child in assembly.find_children("*","MeshInstance3D",true,false):
+		var mat := (child as MeshInstance3D).material_override as StandardMaterial3D
+		if mat!=null and not _surfaces.has(mat):
+			mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_HASH
+			_surfaces.append(mat)
 	for i in 12:
 		sparks.append(_bead(self,0.012,fire))
 
 
 func _block(parent: Node3D, size: Vector3, pos: Vector3, mat: Material) -> MeshInstance3D:
-	var mesh := BoxMesh.new()
-	mesh.size = size
-	return _piece(parent,mesh,mat,pos)
+	var small := minf(size.x,minf(size.y,size.z))
+	if small>=0.036:
+		var bevel := minf(0.043,small*0.24)
+		return _piece(parent,CRAFT.block(size,bevel),mat,pos)
+	var thin := BoxMesh.new()
+	thin.size = size
+	return _piece(parent,thin,mat,pos)
 
 
 func _bar(parent: Node3D, a: Vector3, b: Vector3, r: float, mat: Material) -> Node3D:
@@ -206,14 +234,30 @@ func _build() -> void:
 		"blood_ledger":
 			_block(assembly,Vector3(1.98,0.12,1.14),Vector3.UP*0.063,oxblood)
 			for side: int in [-1,1]:
-				_page(assembly,Vector3(side*0.46,0.16,0),0.88,1.025).rotation.z = 0.047*side
+				for layer in 4:
+					var leaf := _block(assembly,Vector3(0.89+0.018*sin(layer),0.012,1.052),Vector3(side*0.46,0.124+layer*0.011,0),ivory if layer%2 else trim)
+					leaf.rotation.z = side*0.037
+					leaf.rotation.y = 0.009*sin(layer*4.0)
+				for d: int in [-1,1]:
+					_block(assembly,Vector3(0.18,0.033,0.124),Vector3(0.898*side,0.127,0.503*d),brass)
+					_stone(assembly,Vector3(side*0.954,0.146,0.532*d),0.022,gold)
+				for k in 10:
+					_block(assembly,Vector3(0.013,0.01,0.062),Vector3(side*0.939,0.121,(k-4.5)*0.086),trim)
+				_page(assembly,Vector3(side*0.46,0.179,0),0.88,1.025).rotation.z = 0.047*side
 			_bar(assembly,Vector3(0,0.15,-0.56),Vector3(0,0.15,0.56),0.041,brass)
-			_medal(assembly,Vector3(-0.48,0.22,0.17),0.18,oxblood)
+			_medal(assembly,Vector3(-0.48,0.236,0.17),0.18,oxblood)
 			_bar(mechanism,Vector3.ZERO,Vector3(0.55,0.56,-0.25),0.022,brass)
-			for k in 9:
-				var p := Vector3(0.16,0.17,-0.08)+Vector3(0.047,0.047,-0.021)*k
-				_bar(mechanism,p,p+Vector3(-0.084,0.123,0),0.032,iron)
-			_block(detail,Vector3(0.57,0.018,0.055),Vector3.ZERO,ruby)
+			for k in 17:
+				var t := k/16.0
+				var p := Vector3(0.21,0.214,-0.096)+Vector3(0.34,0.346,-0.154)*t
+				var width := 0.113*pow(sin(t*3.10)+0.03,0.65)
+				_bar(mechanism,p,p+Vector3(-0.7,1.0,0.25)*width,0.015,ivory if k%5 else trim)
+				_bar(mechanism,p,p+Vector3(1.0,-0.29,-0.07)*width*0.77,0.013,iron)
+			for k in 12:
+				var bit := _stone(detail,Vector3(k*0.042,0.0,sin(k*2.2)*0.033),0.027,wine)
+				bit.scale = Vector3(1.16,0.26,1.24+sin(k))
+			for k in 6:
+				_rim(assembly,0.051,0.012,trim,Vector3(0,0.16,0.16*(k-2.5))).rotation.x = PI/2
 			handle = Vector3(0.51,0.54,-0.23)
 		"broken_crown":
 			for side: int in [-1,1]:
@@ -226,11 +270,25 @@ func _build() -> void:
 					_block(joint,Vector3(0.27,0.247,0.044),Vector3.UP*0.135,brass)
 					for h: float in [0.048,0.232]:
 						_block(joint,Vector3(0.272,0.029,0.064),Vector3.UP*h,gold)
+					_block(joint,Vector3(0.256,0.117,0.015),Vector3(0,0.137,0.023),coal)
+					for d: int in [-1,1]:
+						_bar(joint,Vector3(0,0.1,0.043),Vector3(d*0.123,0.181,0.043),0.012,trim)
+						_stone(joint,Vector3(d*0.112,0.075,0.037),0.016,ivory)
+					_stone(joint,Vector3(0,0.14,0.037),0.031,trim)
 					if k%2==0:
 						var tooth := _block(joint,Vector3(0.196,0.196,0.055),Vector3.UP*0.249,gold)
 						tooth.rotation.z = PI*0.25
-						_stone(joint,Vector3(0,0.235,0.041),0.067,ruby)
+						_rim(joint,0.075,0.015,brass,Vector3(0,0.235,0.052)).rotation.x = PI/2.0
+						_stone(joint,Vector3(0,0.235,0.064),0.064,ruby).scale.z = 0.63
+						for d: int in [-1,1]:
+							_bar(joint,Vector3(d*0.112,0.245,0),Vector3(0,0.413,0),0.019,trim)
+					else:
+						_stone(joint,Vector3.UP*0.268,0.036,trim)
+					if k%2==0:
 						_stone(joint,Vector3.UP*0.42,0.041,ivory)
+			for k in 12:
+				var fleck := _stone(assembly,Vector3.ZERO,0.014+0.005*(k%4),ruby if k%4==0 else trim)
+				loose.append(fleck)
 			handle = Vector3(0.65,0.27,0.13)
 		"ash_rest", "last_signal":
 			_brazier(key=="last_signal")
@@ -339,6 +397,11 @@ func _build() -> void:
 		"debtor_bones":
 			_disc(assembly,0.84,0.084,coal,Vector3.UP*0.044,12)
 			_rim(assembly,0.78,0.027,gold,Vector3.UP*0.092)
+			_satchel(mechanism)
+			_rim(assembly,0.711,0.012,trim,Vector3.UP*0.091)
+			for j in 24:
+				var angle := TAU*j/24
+				_stone(assembly,Vector3(cos(angle)*0.745,0.096,sin(angle)*0.745),0.016,gold)
 			for i in 2:
 				var die := _pivot(assembly,Vector3.ZERO)
 				pieces.append(die)
@@ -347,6 +410,9 @@ func _build() -> void:
 					var plate := _pivot(die,Vector3.ZERO)
 					if face<4: plate.rotation.y = PI*face*0.5
 					else: plate.rotation.x = PI*(0.5 if face==4 else -0.5)
+					for d: int in [-1,1]:
+						_block(plate,Vector3(0.282,0.007,0.003),Vector3(0,d*0.14,0.192),trim)
+						_block(plate,Vector3(0.007,0.282,0.003),Vector3(d*0.14,0,0.192),trim)
 					var count: int = [1,2,6,5,4,3][face]
 					for pip in count:
 						var u := 0.0
@@ -356,7 +422,8 @@ func _build() -> void:
 							v = u if pip<2 else (-u if pip<4 else 0.0)
 						if count==1: u=0.0
 						if count==1: v=0.0
-						_stone(plate,Vector3(u,v,0.191),0.033,oxblood if count==1 else black).scale.z = 0.35
+						_disc(plate,0.041,0.005,brass,Vector3(u,v,0.193),14).rotation.x = PI/2
+						_stone(plate,Vector3(u,v,0.195),0.034,oxblood if count==1 else black).scale.z = 0.19
 			handle = Vector3(0.766,0.119,0)
 		"wizard_tithe":
 			_disc(assembly,0.395,0.056,brass,Vector3.UP*0.039)
@@ -412,22 +479,28 @@ func _respond(x: float, pulse: float) -> void:
 				mechanism.scale = Vector3.ONE*maxf(0.01,1.0-x)
 			if choice==1: mechanism.rotation.y = 0.67*x
 		"blood_ledger":
-			var pen := Vector3(0.19+0.51*x,0.207+0.025*cos(x*31.4),0.27 if choice!=2 else -0.07)
+			var pen := Vector3(0.19+0.51*x,0.212+0.094*(1.0-smoothstep(0.0,0.13,after))+0.095*smoothstep(0.61,0.76,after)+0.012*cos(x*31.4),(0.27 if choice!=2 else -0.07)+0.044*sin(31.4*x))
 			mechanism.position = pen
 			mechanism.rotation.z = 0.16*sin(x*24.0)
 			handle = mechanism.transform*Vector3(0.31,0.32,-0.14)
 			detail.visible = not refused and x>0.0
-			detail.scale.x = maxf(0.001,x)
-			detail.position = Vector3(0.19+0.26*x,0.217,pen.z)
-			if choice==0: ruby.albedo_color = gold.albedo_color
+			detail.position = Vector3(0.19,0.229,0.27 if choice!=2 else -0.07)
+			for mark in detail.get_children(): mark.visible = mark.position.x<=0.51*x
+			if choice==0: wine.albedo_color = gold.albedo_color
 		"broken_crown":
 			for i in 2:
 				var side := 2.0*i-1.0
-				var split := smoothstep(0.22,0.63,after) if choice==1 else 0.0
-				pieces[i].position = Vector3(side*split*0.49,0.1*split+0.25*pulse,0)
-				pieces[i].rotation.z = -side*split*0.31
+				var split := smoothstep(0.235,0.52,after) if choice==1 else 0.0
+				var settle := sin(PI*smoothstep(0.47,0.69,after))
+				if choice==1: split += settle*0.08
+				pieces[i].position = Vector3(side*split*0.49,0.04*split+0.19*pulse+0.052*settle*split,0)
+				pieces[i].rotation.z = -side*split*(0.24*pulse+0.03)
 				if choice==2: pieces[i].scale.y = maxf(0.025,1.0-x)
 				if choice==0: pieces[i].rotation.y = x*1.1
+			for k in loose.size():
+				var u := smoothstep(0.26,0.78+0.09*sin(k),after)
+				loose[k].visible = choice==1 and u>0
+				loose[k].position = Vector3(sin(k*10.9)*u*0.79,0.037+0.23*(1.0-u)+0.38*absf(sin(u*PI*1.88))*(1.0-u),0.65+0.31*cos(k*1.5)*u)
 			handle = pieces[1].transform*Vector3(0.65,0.27,0.13)
 		"ash_rest", "last_signal":
 			var fade := (1.0-x) if choice==2 or refused else 1.0+1.48*pulse
@@ -494,14 +567,26 @@ func _respond(x: float, pulse: float) -> void:
 			for pan in pieces: pan.rotation.z = -mechanism.rotation.z
 			handle.x = 0.004
 		"debtor_bones":
+			var tip := smoothstep(0.29,0.67,age)
+			var stow := smoothstep(0.57,1.07,age)
+			mechanism.position = Vector3(0.27+0.57*stow,0.35+0.221*sin(tip*PI)-0.09*stow,-0.37-0.1*stow)
+			mechanism.rotation.z = 1.93*tip-1.66*stow+0.032*sin(8*age)
+			mechanism.rotation.x = 0.69*(tip-stow)
+			handle = mechanism.transform*Vector3(0.164,0.34,0)
 			var luck: bool = encounter!=null and encounter.presentation_roll_success==true
 			for i in 2:
 				var die := pieces[i]
 				var side := 2.0*i-1.0
 				var roll := smoothstep(0.024*i,0.79+0.024*i,after) if choice==0 else 0.0
-				var bounce := 0.39*absf(sin(roll*PI*2.7))*(1.0-roll)
-				die.position = Vector3(side*(0.316+0.18*pulse),0.289+bounce,side*0.185*cos(PI*roll))
-				die.rotation = Vector3(roll*PI*(2.5 if luck else -2.5),side*(0.22+roll*PI*2.0),side*PI*roll)
+				var fall := clampf((age-0.43-i*0.072)/0.49,0,1)
+				var cast := clampf((after-0.024*i)/0.79,0,1) if choice==0 else 0.0
+				var bounce := _skip(cast,0.35+0.06*i)+_skip(fall,0.14)
+				var spread := smoothstep(0,0.93,fall)
+				die.visible = fall>0.0
+				die.rotation = Vector3(roll*PI*(2.5 if luck else -2.5)+side*PI*1.37*(1.0-spread),side*(0.22+roll*PI*2.0),side*PI*roll)
+				var n := die.basis.inverse()*Vector3.UP
+				var support := 0.149*(absf(n.x)+absf(n.y)+absf(n.z))+0.043
+				die.position = Vector3(side*(0.24+0.19*pulse),0.087+support+bounce+0.21*(1.0-spread),side*0.195*cos(PI*roll)-0.32*(1.0-spread))
 				if choice==2:
 					die.position.x += side*x*0.41
 					die.scale.y = maxf(0.1,1.0-x)
@@ -538,15 +623,25 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	var hand := 0 if key in ["echo_crypt","faceless_card","ash_rest","jack","banner_seamstress","gravedigger_shop","unsent_letters","last_signal"] else 1
 	var side := 2.0*hand-1.0
 	var intent := -1.0 if refused else (0.65 if choice==1 else 1.0)
-	var pos := center+Vector3(side*(0.82*(1.0-enter)+0.76*lift),0.065*sin(PI*enter)+0.055*pulse,-0.48*(1.0-enter)-0.58*lift+0.21*pulse*intent)
+	var carry := 1.0-enter+lift
+	var mass := 0.56 if key in ["echo_crypt","gravedigger_shop","curse_forge","broken_crown","blood_ledger"] else 1.0
+	var pos := center+Vector3(side*(0.71*carry+0.09*sin(PI*lift)),0.15*carry+mass*0.095*sin(PI*carry),-1.06*carry+0.09*pulse*intent)
+	foot.position = Vector3(pos.x,SURFACE+0.006,pos.z)
+	foot.scale = Vector3.ONE*maxf(0.001,(1.0-carry*0.77)*smoothstep(0.0,0.18,t)*(1.0-smoothstep(1.02,1.26,after)))
 	assembly.position = pos
 	assembly.rotation.y = side*(0.18*(1.0-enter)-0.24*lift+0.065*pulse*intent)
-	assembly.scale = Vector3.ONE*maxf(0.001,smoothstep(0.0,0.28,t)*(1.0-smoothstep(0.93,1.26,after)))
+	assembly.scale = Vector3.ONE
+	# Dither behind the hand at the edge of the throw. Never shrink the prop.
+	var fade := maxf(1.0-smoothstep(0.0,0.16,t),smoothstep(1.09,1.26,after))
+	if fade!=_last_fade:
+		for surface in _surfaces: surface.albedo_color.a = 1.0-fade
+		_last_fade = fade
 	assembly.visible = after<1.26
 	_respond(x,pulse)
 	var goal := assembly.to_global(handle)+Vector3.UP*0.011
 	var reach := smoothstep(0.0,0.29,t)*(1.0-release_weight)
-	grip.reach(hand,reach,goal,0.23+0.22*pulse+0.18*lift,0.71+0.13*side*pulse)
+	var tension := 0.20+0.22*pulse+0.16*carry+0.025*sin(t*3.2)
+	grip.reach(hand,reach,goal,tension,0.71+0.13*side*pulse,0.13*carry)
 	var diff := grip.pad(hand)-goal
 	# Correct for the actual wrist limit, not a second animated hand.
 	if t>=0.29 and after<1.08:
@@ -554,6 +649,7 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 		var gap := grip.pad(hand).distance_to(assembly.to_global(handle))
 		if gap<0.036 and after>=0.0:
 			contact = maxf(contact,1.0-gap)
+	_support(hand,reach,pulse,carry)
 	ink.set_shader_parameter("age",age)
 	ink.set_shader_parameter("after",after)
 	ink.set_shader_parameter("choice",choice)
@@ -563,3 +659,38 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	if not refused: intensity += pulse*0.81
 	_glow(pos+Vector3(0,0.27,0.19),intensity*enter*(1.0-lift))
 	get_parent().call("_update_contact")
+
+
+func _support(hand: int, reach: float, pulse: float, carry: float) -> void:
+	var hold := Vector3.ZERO
+	match key:
+		"broken_crown": hold = pieces[0].transform*Vector3(-0.65,0.27,0.13)
+		"blood_ledger": hold = Vector3(-0.83,0.208,-0.14+0.24*pulse)
+		"debtor_bones": hold = Vector3(-0.77,0.137,-0.16)
+		_: return
+	grip.reach(1-hand,reach*smoothstep(0.05,0.34,age),assembly.to_global(hold)+Vector3.UP*0.012,0.28+0.22*carry+0.19*pulse,0.58+0.09*carry,0.09*pulse)
+
+
+func _skip(clock: float, height: float) -> float:
+	for duration: float in [0.58,0.26,0.16]:
+		if clock<duration:
+			var u := clock/duration
+			return 4.0*height*u*(1.0-u)
+		clock -= duration
+		height *= 0.22
+	return 0.0
+
+
+func _satchel(parent: Node3D) -> void:
+	_stone(parent,Vector3.ZERO,0.248,leather).scale = Vector3(1.1,1.07,0.87)
+	_disc(parent,0.123,0.14,leather,Vector3.UP*0.245)
+	_disc(parent,0.156,0.01,black,Vector3.UP*0.327)
+	for k in 16:
+		var a := k*TAU/16
+		var v := Vector3(cos(a),0,sin(a))
+		var end := v*0.158+Vector3.UP*(0.321+0.021*sin(k*3.2))
+		_bar(parent,v*0.09+Vector3.UP*0.208,end,0.037,leather)
+		_bar(parent,v*0.105+Vector3.UP*0.206,v*Vector3(0.226,0,0.18)+Vector3.UP*0.113,0.023,leather)
+	for k in 2:
+		_rim(parent,0.142,0.016,trim,Vector3.UP*(0.225+k*0.03))
+		_bar(parent,Vector3(0,0.228,0.143),Vector3(0.117*(k*2-1),0.01,0.239),0.012,trim)
