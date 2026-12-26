@@ -27,22 +27,25 @@ func _turn(bone: int, rotation: Quaternion, weight: float) -> void:
 	rig.set_bone_pose_rotation(bone,from.slerp(rotation,weight).normalized())
 
 
-func reach(hand: int, weight: float, aim: Vector3, close: float, yaw: float) -> void:
+func reach(hand: int, weight: float, aim: Vector3, close: float, yaw: float, roll := 0.0) -> void:
 	if weight <= 0.0:
 		return
 	var side := hand*2.0-1.0
 	for k in 4:
 		var i := hand*4+k
 		var curl := 0.08+close*0.69 if k==0 else 0.35+0.055*k+0.51*close
-		var lift := curl*0.52+(0.055 if k>0 else 0.0)
+		# Give the trailing fingers clearance over the rolling stock.
+		if k>0:
+			curl += roll*(0.14-0.045*k)
+		var lift := roll*0.084*k+curl*0.52+(0.055 if k>0 else 0.0)
 		var fan := side*((0.038-close*0.13) if k==0 else (k-2.0)*0.043)
 		_turn(body.digits[i],Quaternion(Vector3.UP,fan)*Quaternion(Vector3.RIGHT,-lift),weight)
 		_turn(fingers.middle[i],Quaternion(Vector3.RIGHT,curl),weight)
 		_turn(fingers.tips[i],Quaternion(Vector3.RIGHT,curl*0.57),weight)
-	_turn(fingers.thumbs[hand],Quaternion(Vector3.UP,side*0.68*close)*Quaternion(Vector3.RIGHT,-0.23*close),weight)
+	_turn(fingers.thumbs[hand],Quaternion(Vector3.UP,side*(0.68*close+0.12*roll))*Quaternion(Vector3.RIGHT,-0.23*close-0.17*roll),weight)
 	var wrist: int = body.wrists[hand]
 	var prior := rig.get_bone_global_pose(wrist)
-	var angle := Quaternion(Vector3.UP,-side*yaw)*Quaternion(Vector3.BACK,-side*0.09*close)
+	var angle := Quaternion(Vector3.UP,-side*yaw)*Quaternion(Vector3.BACK,-side*(0.09*close+0.095*roll))
 	var turn := prior.basis.get_rotation_quaternion().slerp(angle,weight).normalized()
 	var relative := prior.affine_inverse()*rig.global_transform.affine_inverse()
 	var goal := prior.origin.lerp(rig.to_local(aim)-angle*(relative*pad(hand)),weight)

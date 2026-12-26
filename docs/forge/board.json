@@ -1532,6 +1532,30 @@
         }
       },
       "accepted_by": "dealer9add"
+    },
+    {
+      "id": "TAROT-TURN",
+      "stream": "table",
+      "role": "technical-artist",
+      "priority": 1,
+      "goal": "Удерживать край карты при перевороте и вести руку сразу к следующей карте.",
+      "next": "Проверить контакт с ребром при повороте, сбор и возврат в пяти сценах.",
+      "source": "docs/forge/ART_BIBLE.md",
+      "source_revision": "79221306070cfe81c786e94e7f70270a58999fca",
+      "owner": "turn9add",
+      "status": "in_progress",
+      "needs": [],
+      "paths": [
+        "scripts/event/tarot_deal.gd",
+        "scripts/event/ritual_grasp.gd",
+        "scripts/qa/ritual_film.gd"
+      ],
+      "gates": [
+        "native",
+        "motion",
+        "visual",
+        "regression"
+      ]
     }
   ]
 }
