@@ -4,6 +4,7 @@ extends "res://scripts/event/ritual_props.gd"
 const IDS := [
 	"moon_seal","echo_crypt","faceless_card","blood_ledger","broken_crown",
 	"ash_rest","jack","rattling_bridge","banner_seamstress","borrowed_boots",
+	"gravedigger_shop","candle_seller","curse_forge","bone_tax","false_weights",
 ]
 const SETTLE := 1.12
 var encounter: Node
@@ -296,6 +297,39 @@ func _build() -> void:
 					_block(band,Vector3(0.103,0.069,0.024),Vector3(0,0,0.236),gold)
 				for j in 5: _stone(boot,Vector3(sin(j*0.57-1.14)*0.235,0.086,0.24+cos(j*0.57-1.14)*0.45),0.021,iron)
 			handle = Vector3(0.57,0.65,-0.17)
+		"gravedigger_shop":
+			_coffer(false)
+		"candle_seller":
+			_disc(assembly,0.84,0.092,brass,Vector3.UP*0.05,16).scale.z = 0.62
+			_disc(assembly,0.79,0.033,coal,Vector3.UP*0.104,16).scale.z = 0.61
+			for i in 3:
+				var stick := _pivot(assembly,Vector3((i-1)*0.46,0.123,0.09 if i!=1 else -0.07))
+				pieces.append(stick)
+				var height := 0.56 if i==1 else 0.39
+				var tint := _metal(["3e7ec9","6a9c62","9561bd"][i],0.49)
+				tint.metallic = 0.0
+				_disc(stick,0.153,height,tint,Vector3.UP*height*0.5)
+				_rim(stick,0.166,0.031,gold,Vector3.UP*0.045)
+				for k in 6:
+					var taper := _stone(stick,Vector3(0.137*cos(k),height-0.08,0.137*sin(k)),0.028,tint)
+					taper.scale.y = 3.0+1.67*sin(k*3.1+i)
+				_disc(stick,0.011,0.096,black,Vector3.UP*(height+0.026))
+				var wick := _stone(stick,Vector3.UP*(height+0.118),0.042,fire)
+				wick.name = "Flame"
+			handle = Vector3(0.74,0.103,0)
+		"curse_forge":
+			_disc(assembly,0.555,0.16,coal,Vector3.UP*0.08,8)
+			_block(assembly,Vector3(0.59,0.29,0.42),Vector3.UP*0.25,iron)
+			_block(assembly,Vector3(1.09,0.19,0.54),Vector3.UP*0.409,iron)
+			for k in 6:
+				_block(assembly,Vector3(0.078,0.163-0.022*k,0.511-0.077*k),Vector3(-0.57-0.067*k,0.423+0.011*k,0),iron)
+			_block(assembly,Vector3(0.73,0.051,0.141),Vector3(0.013,0.53,0),ruby)
+			_bar(mechanism,Vector3(0,0,0),Vector3(1.24,0,-0.08),0.052,leather)
+			_block(mechanism,Vector3(0.32,0.38,0.31),Vector3.ZERO,iron)
+			_block(mechanism,Vector3(0.34,0.087,0.33),Vector3.ZERO,brass)
+			light.light_color = Color("ff5128")
+		"bone_tax","false_weights":
+			_balance(key=="bone_tax")
 
 
 func _respond(x: float, pulse: float) -> void:
@@ -379,6 +413,30 @@ func _respond(x: float, pulse: float) -> void:
 				boot.position.y = 0.16*pulse
 				boot.rotation.x = -0.28*pulse
 				if choice==1: handle = boot.transform*Vector3(0.18,0.65,0)
+		"candle_seller":
+			for i in 3:
+				var flame := pieces[i].get_node("Flame") as Node3D
+				flame.scale.y = 2.26+0.38*sin(age*14.1+i*3)
+				flame.rotation.z = 0.25*cos(age*7.9+i)
+				pieces[i].scale.y = 1.0-x*(0.94 if choice==i else 0.0)
+				flame.visible = not (choice==i and x>0.85)
+			if choice in [0,1,2]: light.light_color = [Color("549bff"),Color("7ee79a"),Color("ce88ff")][choice]
+		"curse_forge":
+			var strike := smoothstep(0.2,0.38,after)
+			var kick := sin(PI*smoothstep(0.38,0.74,after))
+			var swing := sin(PI*smoothstep(-0.01,0.38,after))
+			if refused: swing = 0.0
+			mechanism.position = Vector3(-0.08,0.75+0.24*swing+0.12*kick-0.01*strike,0.0)
+			mechanism.rotation.z = -0.34-0.23*swing
+			handle = mechanism.transform*Vector3(1.04,0.052,-0.067)
+			if not refused:
+				ruby.emission_energy_multiplier = 0.74+kick*4.0
+				if choice in [0,1,2]: ruby.albedo_color = [Color("f9792f"),Color("68d895"),Color("bf85ff")][choice]
+		"bone_tax","false_weights":
+			var tilt: float = [-0.16,0.17,0.0][choice] if choice in [0,1,2] else 0.0
+			mechanism.rotation.z = lerpf(0.098,tilt,x)+0.026*sin(age*4.9)+0.069*pulse*sin(x*11.0)
+			for pan in pieces: pan.rotation.z = -mechanism.rotation.z
+			handle.x = 0.004
 
 
 func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float) -> void:
