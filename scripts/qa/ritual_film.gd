@@ -19,6 +19,9 @@ func start() -> void:
 	await tree.process_frame
 	live = FileAccess.file_exists("res://scripts/event/table_ritual.gd")
 	await play("whispering_well",1,35,"knight","well",true)
+	await play("whispering_well",0,10,"knight","blood",false)
+	await play("whispering_well",2,35,"ranger","leave",false)
+	await play("whispering_well",1,35,"mage","relic",false)
 	print("RITUAL_PASS")
 	tree.quit()
 
@@ -60,6 +63,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 		index = frame-start_index
 		var view = root.choice_view
 		if index == 18:
+			if id == "whispering_well" and coins<25 and not view._cards[1].disabled: return fail("poor")
 			if slot == 1 and view._cards[slot].disabled: return fail("invalid gate")
 			view._cards[slot].grab_focus()
 		if index == 24:
@@ -78,3 +82,18 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			if not root.continue_button.visible or root.continue_button.disabled: return fail("continue")
 			break
 	if not paid: return fail("no action")
+	if coins < 25 and id == "whispering_well" and not root.pay_button.disabled: return fail("gate")
+	if tag=="well":
+		if RunState.gold!=10 or not RunState.party_roles.has("mage"): return fail("gold rescue")
+		root.continue_button.pressed.emit()
+		for i in 270:
+			await RenderingServer.frame_post_draw
+			if i==15: shot("travel")
+			if not is_instance_valid(root):
+				await tree.create_timer(0.9).timeout
+				shot("returned")
+				print("RETURN ",tree.current_scene.scene_file_path)
+				break
+		if is_instance_valid(root): return fail("travel still open")
+	if tag=="blood" and RunState.get_event_outcome(id)!="rescue_blood": return fail("scar")
+	if tag=="leave" and RunState.get_event_outcome(id)!="leave_lost": return fail("lost")

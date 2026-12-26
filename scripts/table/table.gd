@@ -1389,7 +1389,8 @@ func _choose_card(card: RunCardData) -> void:
 		"combat":
 			SCENE_ROUTER.change_to(self, "res://scenes/battle/battle.tscn")
 		"event", "prototype":
-			SCENE_ROUTER.change_to(self, card.target_path)
+			if not preload("res://scripts/event/table_ritual.gd").present(self, card.card_id, card.target_path):
+				SCENE_ROUTER.change_to(self, card.target_path)
 		_:
 			push_warning("Unknown run card resolution type: %s" % card.resolution_type)
 			selection_locked = false
