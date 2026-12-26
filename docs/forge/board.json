@@ -1641,11 +1641,11 @@
       "role": "technical-artist",
       "priority": 1,
       "goal": "Поставить оставшиеся 19 событий первого акта за столом Хранителя, сохранить ракурс, раздачу, правила и Travel.",
-      "next": "В записи 51973084957 баннер достижения перекрывал слова Хранителя. Проверить перенос показа, грани костей и выбор свитка, переснять сравнения.",
+      "next": "Подтвердить результаты на опубликованной ревизии.",
       "source": "docs/forge/ART_BIBLE.md",
       "source_revision": "9245280a79869735cfe759169cfc4aa4a6cc8f13",
       "owner": "act1keeper",
-      "status": "in_progress",
+      "status": "review",
       "needs": [],
       "paths": [
         "scripts/event/act_one_props.gd",
@@ -1660,7 +1660,39 @@
         "motion",
         "visual",
         "regression"
-      ]
+      ],
+      "stage": "engine_integrated",
+      "revision": "5bcb1adc2e2bb80ba79271970a24b3fb41c670ca",
+      "checks": {
+        "native": {
+          "result": "PASS",
+          "revision": "5bcb1adc2e2bb80ba79271970a24b3fb41c670ca",
+          "by": "act1keeper",
+          "environment": "Godot 4.7.2 · Linux Mesa llvmpipe · 1280×720",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51974554702 19 событий через предложение, клавиатуру, результат и возврат. Контроль прежней пятёрки и шести дополнительных условий https://github.com/zampolit73/Misdeal/actions/runs/51974554910"
+        },
+        "visual": {
+          "result": "PASS",
+          "revision": "5bcb1adc2e2bb80ba79271970a24b3fb41c670ca",
+          "by": "act1keeper",
+          "environment": "Godot 4.7.2 · Linux Mesa llvmpipe · 1280×720",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51974554702 В контрольном проходе 51973084957 сообщение о достижении перекрывало реплику. После переноса баннера проверены четыре группы по новым записям. Исходные сцены https://github.com/zampolit73/Misdeal/actions/runs/51971900448 . Четыре этапа — 08003da777, a17c6c2541, 1580b3e9bd, 3414914622."
+        },
+        "motion": {
+          "result": "PASS",
+          "revision": "5bcb1adc2e2bb80ba79271970a24b3fb41c670ca",
+          "by": "act1keeper",
+          "environment": "Godot 4.7.2 · Linux Mesa llvmpipe · 1280×720",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51974554702 Проверены 130 кадров на каждое из 19 событий, сохранение камеры и FOV, перенос реквизита, касание и возврат карт. Видеосравнения по группам и полная запись 24 событий."
+        },
+        "regression": {
+          "result": "PASS",
+          "revision": "5bcb1adc2e2bb80ba79271970a24b3fb41c670ca",
+          "by": "act1keeper",
+          "environment": "Godot 4.7.2 · GitHub Actions Linux",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51974554779 Проверки кампании, F5 и GUT. Сверены строки выбора, результат, Travel и возврат с прежними маршрутами. Локально на упрощённом риге отдельно проверены ранний ввод, повтор, полный сбор, грани при двух исходах и выдача одного свитка из трёх."
+        }
+      }
     }
   ]
 }
