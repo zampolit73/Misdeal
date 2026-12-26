@@ -1692,10 +1692,10 @@
       "role": "technical-artist",
       "priority": 1,
       "goal": "Доработать материалы, силуэты, контакт рук и инерцию во всех 24 сценах Акта I без изменения стола, камеры и правил.",
-      "next": "Повторно занять пути с учётом зависимости реплея от общего кода и проверить d114e78e5c75.",
+      "next": "Полный набор путей закреплён после 51995665282. Для игровой ревизии d114e78e5c75 проверить записи 51995665284 и 51995665257 и остальные тесты.",
       "source": "docs/forge/ART_BIBLE.md",
-      "source_revision": "93e31074096c2737ca3dee327d7206c66ff047ef",
-      "status": "todo",
+      "source_revision": "827218d7f73e6f6c89188ba4000f6ec71269f216",
+      "status": "in_progress",
       "needs": [],
       "gates": [
         "native",
@@ -1703,7 +1703,16 @@
         "visual",
         "regression"
       ],
-      "reason": "51995665282: расширение набора путей на активной задаче отклонено. Освобождаем и регистрируем полный набор отдельно, без изменения игровой ревизии."
+      "reason": "51995665282: расширение набора путей на активной задаче отклонено. Освобождаем и регистрируем полный набор отдельно, без изменения игровой ревизии.",
+      "paths": [
+        "scripts/event/act_one_props.gd",
+        "scripts/event/ritual_props.gd",
+        "scripts/event/ritual_grasp.gd",
+        "scripts/event/tarot_deal.gd",
+        "scripts/event/relic_craft.gd",
+        ".github/workflows/act-one-table.yml"
+      ],
+      "owner": "relicfinish"
     }
   ]
 }
