@@ -48,6 +48,7 @@ func _apply() -> void:
 	if not menu_view:
 		if enabled and DisplayServer.get_name() != "headless" and not stage.has_node("FateCircle"):
 			_install_fate(stage,null,table.offer_buttons)
+			stage.add_child(preload("res://scripts/table/ritual_marks.gd").new())
 		TABLE_HUD.set_table_hall(table, enabled)
 		_place_counter("DeckCount", "Колода", 286)
 		_place_counter("DiscardCount", "Сброс", 994)

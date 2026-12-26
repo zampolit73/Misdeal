@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sample: [altar, purse, captive, camp]
+        sample: [well, altar, purse, captive, camp, controls]
     runs-on: ubuntu-latest
     env:
       SAMPLE: ${{ matrix.sample }}

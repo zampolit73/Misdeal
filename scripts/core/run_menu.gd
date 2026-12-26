@@ -21,6 +21,9 @@ func safe_scene() -> String:
 	if path==SAVE.CAMPAIGN:
 		return path if scene.campaign_checkpoint_available() else ""
 	if path==SAVE.TABLE:
+		var encounter := scene.get_node_or_null("TableEncounter")
+		if encounter != null:
+			return SAVE.TABLE if encounter.scene_file_path == "res://scenes/event/act_choice.tscn" and encounter.get("resolved") else ""
 		if not RunState.camp_stop.is_empty(): return path
 		if scene.get("selection_locked") or scene.get("deal_in_progress"): return ""
 		return path

@@ -28,7 +28,7 @@ func start() -> void:
 			await play("whispering_well",0,10,"knight","blood",false)
 			await play("whispering_well",2,35,"ranger","leave",false)
 			await play("whispering_well",1,35,"mage","relic",false)
-			await play("black_altar",0,35,"mage","party",false)
+			await play("black_altar",2,35,"mage","party",false)
 			await play("chained_prisoner",3,35,"knight","decline",false)
 			await play("last_camp",3,35,"knight","proceed",false)
 	print("RITUAL_PASS")
@@ -88,6 +88,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 		if index == (39 if movie else 26):
 			if view._cards[slot].disabled: return fail("disabled")
 			if live:
+				if not view._cards[slot].has_focus(): return fail("focus")
 				var key := InputEventKey.new()
 				key.keycode = KEY_ENTER
 				key.pressed = true
