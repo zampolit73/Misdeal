@@ -4,6 +4,8 @@ uniform sampler2D painting : source_color, filter_linear;
 
 uniform sampler2D portrait : source_color, filter_linear;
 uniform bool rescue = false;
+uniform vec3 touch;
+uniform vec2 strike;
 uniform float age = 0.0;
 uniform float after = -1.0;
 uniform int payment = 0;
@@ -27,7 +29,10 @@ void fragment() {
 	float impact = max(0.0,after-delay);
 	float vanish = smoothstep(0.0,0.86,impact);
 	float ripples = sin(39.0*d-4.1*age+0.77*sin(a*4.0+age));
-	float rings = sin(48.0*(d-impact*1.95))*exp(-9.0*abs(d-impact*1.95))*step(0.0001,impact);
+	float pulse = distance(p,strike)-impact*1.95;
+	float rings = sin(48.0*pulse)*exp(-9.0*abs(pulse))*step(0.0001,impact);
+	float radius = distance(p,touch.xy);
+	rings += touch.z * sin(43.0*radius-9.0*age)*exp(-4.2*radius);
 	float shift = 0.007*ripples + 0.004*sin(age*3.1+p.y*26.0)+0.05*rings;
 	vec2 face_uv = vec2(p.x*0.53+0.534+shift,p.y*0.60+0.516+shift*0.85);
 	vec3 face = texture(portrait,clamp(face_uv,vec2(0.0),vec2(1.0))).rgb;

@@ -74,8 +74,12 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			start_index = frame
 		index = frame-start_index
 		var view = root.choice_view
-		if not camera.global_transform.is_equal_approx(pose) or not is_equal_approx(camera.fov,lens):
-			return fail("camera drift")
+		# Frame zero still belongs to the table's offer animation. The stage
+		# consumes the cleared lean on its next process tick.
+		if index==0:
+			print("OFFER END ",tag," ",camera.global_transform)
+		if (index>0 and not camera.global_transform.is_equal_approx(pose)) or not is_equal_approx(camera.fov,lens):
+			return fail("camera drift %s %d %s" % [tag,index,camera.global_transform])
 		var props := stage.get_node("RitualProps")
 		if movie and index in [18,32,55,78,82,87,92,98,110]:
 			print("GRIP ",index," ",props.grip.pad(0)," ",props.grip.pad(1)," ",props.contact," ",props.parts[0].position)

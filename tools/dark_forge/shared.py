@@ -1,4 +1,4 @@
-"""DARK FORGE 6.0. Offline context and skill parity for a Misdeal checkout."""
+"""DARK FORGE 7.0. Offline context and skill parity for a Misdeal checkout."""
 import argparse
 import ast
 import json
@@ -106,7 +106,7 @@ def local(sync=False):
 
 def brief():
     board = json.loads((ROOT / "docs/forge/board.json").read_text(encoding="utf-8"))
-    print("DARK FORGE 6.0 | HEAD", git("rev-parse", "HEAD").decode().strip())
+    print("DARK FORGE 7.0 | HEAD", git("rev-parse", "HEAD").decode().strip())
     print("Local checkout only. Compare with current origin/main before editing.")
     print("Skills:", ", ".join(ROLES))
     for name in ["PROJECT_STATE", "HANDOFF"]:
@@ -130,6 +130,6 @@ if __name__ == "__main__":
             brief()
         else:
             count = tracked() if action == "tracked" else local(action == "sync")
-            print(f"DARK FORGE 6.0 | {len(ROLES)} roles | {count} files per tree | PASS")
+            print(f"DARK FORGE 7.0 | {len(ROLES)} roles | {count} files per tree | PASS")
     except (ValueError, OSError, SyntaxError, subprocess.CalledProcessError) as exc:
         sys.exit(str(exc))

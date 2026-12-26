@@ -1,4 +1,6 @@
-# DARK FORGE 6.0 · Misdeal
+# DARK FORGE 7.0 · Misdeal
+
+[Десять направлений](DESIGN.md) · [Книги, лекции и разборы](SOURCES.md) · [Проверка базы](../knowledge/README.md). Для задачи по дизайну используйте `python3 tools/dark_forge/design.py "тема"`.
 
 [Контекст для совместной работы и 14 ролей](SHARED.md) · [Старт Claude Code](CLAUDE_START.md)
 

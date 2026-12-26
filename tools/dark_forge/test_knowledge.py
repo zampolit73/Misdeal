@@ -1,4 +1,6 @@
 """Run with python3 tools/dark_forge/test_knowledge.py."""
+from contextlib import redirect_stdout
+import io
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -41,6 +43,39 @@ class Knowledge(unittest.TestCase):
         (out/"ART_STANDARD.md").write_text("changed")
         with self.assertRaisesRegex(ValueError,"Checksum"):
             k.check(out)
+
+    def test_batch_uses_one_validated_snapshot(self):
+        with patch.object(k, "api", self.api):
+            k.fetch(self.p)
+        out = self.p/"out"
+        k.build(self.p, out)
+        with patch.object(k, "check", wraps=k.check) as checked, \
+                redirect_stdout(io.StringIO()) as result:
+            k.find(out, "DF-000002", 3, ["DF-000412", "DF-000002"])
+        self.assertEqual(checked.call_count, 1)
+        for key in ["DF-000002", "DF-000412"]:
+            self.assertEqual(result.getvalue().count(key), 3)
+        with self.assertRaisesRegex(ValueError, "No results"):
+            k.find(out, "DF-000002", 1, ["absent-term"])
+
+    def test_batch_revalidates_and_does_not_read_after_check(self):
+        with patch.object(k, "api", self.api):
+            k.fetch(self.p)
+        out = self.p/"out"
+        k.build(self.p, out)
+        original = k.check
+
+        def change_after_check(*args, **kwargs):
+            result = original(*args, **kwargs)
+            (out/"tables/catalog-0.jsonl").write_text("unverified", encoding="utf-8")
+            return result
+
+        with patch.object(k, "check", change_after_check), redirect_stdout(io.StringIO()) as result:
+            k.find(out, "DF-000412", 3)
+        self.assertEqual(result.getvalue().count("DF-000412"), 3)
+        with self.assertRaisesRegex(ValueError, "Checksum"), redirect_stdout(io.StringIO()) as result:
+            k.find(out, "DF-000002", 3, ["DF-000412"])
+        self.assertEqual(result.getvalue(), "")
 
     def test_inconsistent_registry(self):
         with patch.object(k, "api", self.api):

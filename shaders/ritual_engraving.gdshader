@@ -57,14 +57,14 @@ void fragment() {
 		col+=gold*0.09*plume*max(0.0,-p.y);
 	} else if(story==3) {
 		col+=gold*max(0.0,print_color.r-0.38)*flicker;
-		if (choice==0) { col+=gold*exp(-abs(after-0.25)*8.0)*0.62; }
+		if (choice==0 || (!captive && choice==1)) { col+=gold*exp(-abs(after-0.25)*8.0)*0.62; }
 	} else {
 		col+=gold*pow(max(0.0,print_color.r-0.17),3.0)*max(0.0,sin(age*3.0-st.x*8.0));
 	}
 	float wash = 1.0 - smoothstep(entrance*1.34-0.25,entrance*1.34,edge);
 	float border = max(0.0,1.0-abs(entrance*1.32-edge)*15.0);
 	col+=border*tint;
-	float darken = (story==3 && captive && choice!=0) || (story==4 && choice>1) || (story==1 && choice==3) ? 0.68 : 0.05;
+	float darken = (story==3 && captive && choice!=0) || (story==4 && ((captive && choice==2) || (!captive && choice==3))) || (story==1 && choice==3) ? 0.68 : 0.05;
 	if(story==2) { darken=0.78; }
 	col*=1.0-darken*done;
 	float haze=(1.0-smoothstep(0.68,1.14,dist))*0.67;

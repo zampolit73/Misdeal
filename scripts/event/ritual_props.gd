@@ -192,9 +192,10 @@ func _well(payment: int) -> void:
 	var hold := smoothstep(0.0,0.27,after)*(1.0-smoothstep(0.63,0.91,after))
 	grip.reach(1,enter*(1.0-retreat),at,0.11+0.86*hold,0.75+0.31*drop)
 	var tip := grip.pad(1)
-	contact = maxf(contact,enter*(1.0-retreat))
+	contact = maxf(contact,enter*(1.0-smoothstep(0.025,0.085,absf(tip.y-SURFACE))))
 	_glow(tip,0.46*enter*(1.0-retreat))
 	ink.set_shader_parameter("payment",payment)
+	ink.set_shader_parameter("touch",Vector3(tip.x*2.72/6.08,(tip.z+1.97)*2.77/4.52,enter*(1.0-smoothstep(1.16,1.31,tip.y))))
 	if not paid: return
 	var token := parts[0 if payment==2 else 1]
 	var point := grip.pinch(1) if payment==2 else tip
@@ -209,6 +210,7 @@ func _well(payment: int) -> void:
 	token.visible = token.position.y>SURFACE
 	if not token.visible and impact<0.0 and after>=0.65:
 		impact = after
+		ink.set_shader_parameter("strike",Vector2(token.position.x*2.72/6.08,(token.position.z+1.97)*2.77/4.52))
 	ink.set_shader_parameter("after",after-impact if impact>=0.0 else -1.0)
 
 
@@ -254,8 +256,9 @@ func _coins(dt: float) -> void:
 
 func _altar(dt: float) -> void:
 	var enter := smoothstep(0.02,1.08,age)
-	var push := smoothstep(0.0,0.43,after) if choice!=2 else 0.0
-	var lift := smoothstep(0.58,1.43,after)
+	var offering := choice in [0,1] or (choice==2 and not rescue)
+	var push := smoothstep(0.0,0.43,after) if offering else 0.0
+	var lift := smoothstep(0.58,1.43,after) if offering else smoothstep(0.0,0.94,after)
 	var at := JET+Vector3(0,0.235-push*0.115+0.33*sin(PI*enter)+0.28*sin(PI*lift),0)
 	grip.reach(1,enter*(1.0-lift),at,0.09+0.25*push,0.89)
 	var pad := grip.pad(1)
@@ -318,6 +321,6 @@ func _coals() -> void:
 	parts[0].quaternion = Quaternion(Vector3.UP,dir)
 	var heat := 1.0-smoothstep(0.15,0.65,tip.distance_to(Vector3(0.12,1.21,-1.48)))
 	contact = maxf(contact,heat*close)
-	var decay := 1.0-0.89*push if choice>1 else 1.0
+	var decay := 1.0-0.89*push if choice==(2 if rescue else 3) else 1.0
 	ruby.emission_energy_multiplier = (0.62+heat*1.76)*decay
 	_glow(tip,(0.28+heat*0.85+0.09*sin(11*age))*decay)

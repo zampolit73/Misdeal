@@ -105,7 +105,7 @@ func _mount(event: Control) -> void:
 	for i in cards.size():
 		_print_card(cards[i],i)
 		cards[i].pressed.connect(_resolve.bind(i, event, footer))
-	var available: bool = RunState.can_recruit_companion("mage" if id=="whispering_well" else "knight")
+	var available: bool = RunState.can_recruit_companion("mage" if id in ["whispering_well","black_altar"] else "knight")
 	prop = PROPS.new()
 	prop.name = "RitualProps"
 	stage.add_child(prop)
