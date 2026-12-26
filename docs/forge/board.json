@@ -1634,6 +1634,33 @@
         }
       },
       "accepted_by": "press9add"
+    },
+    {
+      "id": "ACT1-TABLE-ALL",
+      "stream": "table",
+      "role": "technical-artist",
+      "priority": 1,
+      "goal": "Поставить оставшиеся 19 событий первого акта за столом Хранителя, сохранить ракурс, раздачу, правила и Travel.",
+      "next": "Контрольные записи прежних сцен. Проверка четырёх групп и пяти существующих событий.",
+      "source": "docs/forge/ART_BIBLE.md",
+      "source_revision": "9245280a79869735cfe759169cfc4aa4a6cc8f13",
+      "owner": "act1keeper",
+      "status": "in_progress",
+      "needs": [],
+      "paths": [
+        "scripts/event/act_one_props.gd",
+        "scripts/event/act_one_props.gd.uid",
+        "scripts/event/table_ritual.gd",
+        "scripts/qa/act_one_film.gd",
+        "scripts/qa/act_one_film.gd.uid",
+        ".github/workflows/act-one-table.yml"
+      ],
+      "gates": [
+        "native",
+        "motion",
+        "visual",
+        "regression"
+      ]
     }
   ]
 }
