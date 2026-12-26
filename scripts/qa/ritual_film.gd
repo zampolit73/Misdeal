@@ -135,6 +135,10 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 				var page := view._cards[i].get_node("TablePrint") as Control
 				if page.is_visible_in_tree()!=(slot==i) or deal.leaves[i].visible==(slot==i):
 					return fail("wrong face")
+				var seal := deal.presses[i].get_child(0).get_node("Seal") as Label
+				if i!=slot and seal.visible: return fail("returned print still prompts choice")
+			print("PRESS ",tag," ",deal.pressed_mask," ",deal.press_error)
+			if deal.pressed_mask!=rest or deal.press_error>9.0: return fail("pickup before contact")
 			print("KEPT ",tag," ",slot," RETURNED ",deal.collected)
 			print("CONTACT ",tag," ",deal.rolled_out," ",deal.rolled_in," ",deal.contact_error)
 			if deal.contact_error>0.012 or deal.rolled_in!=rest or (movie and deal.rolled_out!=all_cards):

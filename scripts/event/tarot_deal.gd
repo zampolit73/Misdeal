@@ -15,6 +15,7 @@ var buttons: Array[Button]
 var leaves: Array[MeshInstance3D] = []
 var prints: Array[StandardMaterial3D] = []
 var backs: Array[StandardMaterial3D] = []
+var presses: Array[SubViewport] = []
 var filters: Array[int] = []
 var delivered := 0
 var collected := 0
@@ -47,7 +48,7 @@ func mount(hands: GRASP, view: Camera3D, row: Array[Button], art: Array[Control]
 	faces = art
 	buttons = row
 	for i in row.size():
-		# Print once from the same labels, restrictions and atlas cell as
+		# Print the offer from the same labels, restrictions and atlas cell as
 		# the live card. Never call get_image() on the GPU during a throw.
 		var press := SubViewport.new()
 		press.size = Vector2i(art[i].size)
@@ -62,6 +63,7 @@ func mount(hands: GRASP, view: Camera3D, row: Array[Button], art: Array[Control]
 		proof.scale = Vector2.ONE
 		proof.modulate = Color.WHITE
 		press.add_child(proof)
+		presses.append(press)
 		prints.append(_paper(press.get_texture()))
 		backs.append(_paper(reverse))
 		var leaf := MeshInstance3D.new()
@@ -80,6 +82,13 @@ func mount(hands: GRASP, view: Camera3D, row: Array[Button], art: Array[Control]
 func commit(slot: int) -> void:
 	if chosen>=0: return
 	chosen = slot
+	# The return print must not invite another choice after the receipt.
+	for i in presses.size():
+		if i==slot: continue
+		var seal := presses[i].get_child(0).get_node_or_null("Seal") as Label
+		if seal!=null:
+			seal.hide()
+			presses[i].render_target_update_mode = SubViewport.UPDATE_ONCE
 	var count := [0,0]
 	# With three cards, give the middle one to the free arm. With four
 	# cards one arm makes a second trip, without crossing the kept card.
@@ -135,7 +144,7 @@ func advance(age: float, after: float) -> void:
 			var t := after-RETURN_AT-0.075*h-STEP*take_order[i]
 			if t>=0.0:
 				_take(i,h,t)
-			elif take_order[i]>0 and t>LIFT-STEP:
+			elif take_order[i]>0 and t>STACKED-STEP:
 				_stroke(i,h,t,true)
 	else:
 		return
@@ -147,9 +156,16 @@ func advance(age: float, after: float) -> void:
 const TOUCH := 0.255
 const LIFT := 0.595
 const END := 0.91
+const PRESS := 0.17
+const PULL := 0.24
+const PEEL_END := 0.40
+const STACKED := 0.69
+const RELEASE := 0.81
 const PAD_ROW := 1
 const GAP := 0.008
 var contact_error := 0.0
+var pressed_mask := 0
+var press_error := 0.0
 var rolled_out := 0
 var rolled_in := 0
 
@@ -184,24 +200,38 @@ func _deal(i: int, h: int, t: float) -> void:
 
 
 func _take(i: int, h: int, t: float) -> void:
-	faces[i].hide()
-	buttons[i].mouse_filter = Control.MOUSE_FILTER_IGNORE
-	leaves[i].show()
+	# Keep the real face still under the approaching finger.
+	if t>=PULL:
+		faces[i].hide()
+		buttons[i].mouse_filter = Control.MOUSE_FILTER_IGNORE
+		leaves[i].show()
 	_stroke(i,h,t,true)
-	if t>=0.76:
+	if t>=RELEASE:
 		collected |= 1<<i
+
+
+# Start on the reachable part of the upper margin, then slide out to
+# the corner. Use the actual scaled and rotated print, including focus.
+func _margin(i: int, h: int) -> Vector2:
+	var fraction := 0.82
+	if _outer(i): fraction = 0.46 if faces.size()==3 else 0.16
+	var page := faces[i]
+	return page.get_global_transform()*Vector2(page.size.x*(fraction if h==1 else 1.0-fraction),1.0)
 
 
 func _stroke(i: int, h: int, t: float, taking: bool) -> void:
 	var side := 2.0*h-1.0
 	var pile := _stack(i,side,taking)
 	var edge := _edge(i,h)
-	var lead := smoothstep(0.0,TOUCH,t)
-	var travel := smoothstep(TOUCH,LIFT,t)
+	var start := PEEL_END if taking else TOUCH
+	var finish := STACKED if taking else LIFT
+	var arrive := PRESS if taking else TOUCH
+	var lead := smoothstep(0.0,arrive,t)
+	var travel := smoothstep(start,finish,t)
 	var open := 1.0-travel if taking else travel
-	var flip := smoothstep(0.035,0.965,open)
-	var read := 1.0-smoothstep(0.035,TOUCH,t) if taking else smoothstep(LIFT,END,t)
-	var held := t>=TOUCH and t<=LIFT
+	var flip := open if taking else smoothstep(0.035,0.965,open)
+	var read := 1.0-smoothstep(PULL,PEEL_END,t) if taking else smoothstep(LIFT,END,t)
+	var held := t>=start and t<=finish
 	var anchor := pile.lerp(edge,open)
 	var first := take_order[i]==0 if taking else _outer(i)
 	var partner := _partner(i,h,taking)
@@ -216,32 +246,44 @@ func _stroke(i: int, h: int, t: float, taking: bool) -> void:
 	var yaw := lerpf(0.75,0.18 if _outer(i) else 0.54,open)
 	var pressure := 0.25+0.52*arch
 	var weight := 1.0
-	if t<TOUCH:
+	if taking and t<start:
+		aim = to.lerp(_surface(_margin(i,h),1.136),read)
+		aim.y += 0.038*sin(PI*read)
+		yaw = lerpf(yaw,-0.16 if _outer(i) else 0.46,read)
+		pressure += 0.17*smoothstep(PRESS-0.04,PULL,t)*read
+	if t<arrive:
 		if first or partner<0:
 			weight = lead
 			aim.y += 0.26*sin(PI*lead)
 			pressure *= lead
 		else:
-			var bridge := smoothstep(LIFT-STEP,TOUCH,t)
+			var bridge := smoothstep(finish-STEP,arrive,t)
 			var last := _stack(partner,side,true)+_hinge(side,0.0,0.0) if taking else _edge(partner,h)+_hinge(side,1.0,1.0)
 			aim = last.lerp(aim,bridge)
 			aim.y += 0.32*sin(PI*bridge)
 			aim.z -= 0.15*sin(PI*bridge)
 			yaw = lerpf(0.75 if taking else 0.18,yaw,bridge)
 			pressure -= 0.19*sin(PI*bridge)
-			if t<=LIFT-STEP: weight = 0.0
-	elif t>LIFT:
-		var let_go := smoothstep(LIFT,0.76 if taking else END,t)
+			if t<=finish-STEP: weight = 0.0
+	elif t>finish:
+		var let_go := smoothstep(finish,RELEASE if taking else END,t)
 		weight = 0.0 if first and partner>=0 else 1.0-let_go
 		aim.y += 0.19*sin(PI*let_go)
 		pressure *= weight
 	if weight>0.0:
 		grip.reach(h,weight,aim,pressure,yaw,arch)
+	if taking and t<PULL:
+		if t>=PRESS and faces[i].visible and not leaves[i].visible:
+			var error := camera.unproject_position(grip.pad(h)).distance_to(_margin(i,h))
+			press_error = maxf(press_error,error)
+			pressed_mask |= 1<<i
+		return
 	if held:
 		anchor = grip.pad(h)-_hinge(side,open,flip)
 		if taking: taken_touch |= 1<<i
 		else: dealt_touch |= 1<<i
-	_draw_card(i,anchor,side,flip,read,open,h if held else -1,taking)
+	var peel := taking and t<start
+	_draw_card(i,anchor,side,flip,read,open,h if held or peel else -1,taking)
 
 
 # Match the projected corners of the actual button at the hand-off. The
@@ -270,6 +312,15 @@ func _draw_card(i: int, anchor: Vector3, side: float, turn: float, read: float, 
 	ink.albedo_color = Color(lit,lit,lit)
 	var page := faces[i]
 	var placement := page.get_global_transform()
+	# The point pinched on the upper edge slides towards the outer
+	# corner as the flat print becomes a sheet. Carry the upper edge
+	# with the pad and let the loose end follow, without moving the UI.
+	var peeling := taking and read>0.0 and hand>=0
+	var drag := Vector3.ZERO
+	if peeling:
+		var margin := _surface(_margin(i,hand),1.136)-Vector3.UP*GAP
+		var corner := anchor+_hinge(side,1.0,1.0)-Vector3.UP*GAP
+		drag = grip.pad(hand)-Vector3.UP*GAP-corner.lerp(margin,read)
 	var outline := PackedVector3Array()
 	outline.resize(2*(ROWS+1))
 	mesh.clear_surfaces()
@@ -288,20 +339,26 @@ func _draw_card(i: int, anchor: Vector3, side: float, turn: float, read: float, 
 			var uv := Vector2(1.0-u if front else u,v)
 			if read>0.0:
 				var pixel := placement*(page.size*uv)
-				pos = pos.lerp(_surface(pixel,lerpf(1.22,1.16,v)),read)
+				var level := lerpf(1.136-GAP,1.16,v) if peeling else lerpf(1.22,1.16,v)
+				pos = pos.lerp(_surface(pixel,level),read)
+				if peeling:
+					pos += drag*(1.0-bend)
+					pos.y += sin(PI*bend)*sin(PI*read)*0.115
 				# Clear the book and side decks along the original view ray.
 				# Zero offset at physical contact, no change to projected size.
 				if _outer(i):
-					pos = pos.lerp(camera.global_position,0.23*smoothstep(0.0,0.37,read))
-			if hand>=0 and step==PAD_ROW and j==1-hand:
+					var clearance := smoothstep(0.0,0.29,v) if peeling else 1.0
+					pos = pos.lerp(camera.global_position,0.23*clearance*smoothstep(0.0,0.37,read))
+			if hand>=0 and not peeling and step==PAD_ROW and j==1-hand:
 				var gap := pos.distance_to(grip.pad(hand))
 				contact_error = maxf(contact_error,gap)
 				if tilt>0.70 and gap<=0.012:
 					if taking: rolled_in |= 1<<i
 					else: rolled_out |= 1<<i
 			var light := 1.0
-			if hand>=0 and j==1-hand:
-				light -= 0.30*exp(-10.0*bend)
+			if hand>=0:
+				var shade := read*0.5 if peeling else 0.0
+				light -= 0.30*exp(-10.0*bend)*((1.0-shade) if j==1-hand else shade)
 			var warm := (1.0-read)*tilt*(0.05+0.12*u)
 			mesh.surface_set_color(Color(light+warm,light+0.3*warm,light-0.12*warm))
 			outline[step if j==0 else outline.size()-1-step] = pos
