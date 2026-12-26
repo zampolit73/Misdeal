@@ -1,0 +1,80 @@
+extends Node
+
+var out := OS.get_environment("RITUAL")
+var tree: SceneTree
+var live := false
+func _ready() -> void:
+	if not out.is_empty():
+		tree = get_tree()
+		start.call_deferred()
+
+func fail(reason: String) -> void:
+	print("BAD ", reason)
+	tree.quit(1)
+
+func shot(tag: String) -> void:
+	get_viewport().get_texture().get_image().save_webp(out.path_join(tag+".webp"),true,0.92)
+
+func start() -> void:
+	await tree.process_frame
+	live = FileAccess.file_exists("res://scripts/event/table_ritual.gd")
+	await play("whispering_well",1,35,"knight","well",true)
+	print("RITUAL_PASS")
+	tree.quit()
+
+func play(id: String, slot: int, coins: int, role: String, tag: String, movie: bool) -> void:
+	RunState.reset_run()
+	RunState.choose_protagonist(role)
+	RunState.gold = coins
+	RunState.current_offer_ids.assign([id,"ash_rest"])
+	tree.change_scene_to_file("res://scenes/table/table.tscn")
+	await tree.scene_changed
+	var table := tree.current_scene
+	get_viewport().warp_mouse(Vector2(24,407))
+	for i in 45:
+		await tree.process_frame
+		if i>15 and table.can_open_table_modal(): break
+	if not table.can_open_table_modal(): return fail("table locked")
+	var stage := table.get_node("DealerHall")
+	var camera: Camera3D = stage.camera
+	print("BEFORE ", tag," ",camera.global_transform)
+	var button: Button = table.offer_buttons[0]
+	if button.get_meta("card_id","") != id: return fail("missing offer")
+	var index := 0
+	var root: Node
+	var start_index := -1
+	var paid := false
+	button.pressed.emit()
+	for frame in 130:
+		await RenderingServer.frame_post_draw
+		if movie: shot("%s_%03d" % [tag,frame])
+		if not is_instance_valid(root):
+			if live:
+				root = table.get_node_or_null("TableEncounter") if is_instance_valid(table) else null
+			elif tree.current_scene.scene_file_path.contains("/event/") and not SceneTransition._busy:
+				root = tree.current_scene
+			if root == null:
+				if frame > 40: return fail("event missing")
+				continue
+			start_index = frame
+		index = frame-start_index
+		var view = root.choice_view
+		if index == 18:
+			if slot == 1 and view._cards[slot].disabled: return fail("invalid gate")
+			view._cards[slot].grab_focus()
+		if index == 24:
+			shot(tag+"_open")
+			if live: print("IN EVENT ", tag, " ",camera.global_transform)
+			for card in view._cards:
+				print("CHOICE ",card.get_global_rect()," ",card.accessibility_description)
+		if index == (39 if movie else 26):
+			if view._cards[slot].disabled: return fail("disabled")
+			view._cards[slot].pressed.emit()
+			paid = true
+		if index == (65 if movie else 40):
+			if not paid or RunState.has_active_card() or RunState.cards_resolved != 1: return fail("resolve")
+			print("RESULT ",tag," ", RunState.gold," ",RunState.party_roles," ",RunState.get_event_outcome(id)," travel ",not root.travel_context.is_empty())
+			shot(tag+"_result")
+			if not root.continue_button.visible or root.continue_button.disabled: return fail("continue")
+			break
+	if not paid: return fail("no action")
