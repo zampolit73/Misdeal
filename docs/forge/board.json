@@ -1539,11 +1539,11 @@
       "role": "technical-artist",
       "priority": 1,
       "goal": "Удерживать край карты при перевороте и вести руку сразу к следующей карте.",
-      "next": "Проверить контакт с ребром при повороте, сбор и возврат в пяти сценах.",
+      "next": "Подтвердить результаты на опубликованной ревизии.",
       "source": "docs/forge/ART_BIBLE.md",
       "source_revision": "79221306070cfe81c786e94e7f70270a58999fca",
       "owner": "turn9add",
-      "status": "in_progress",
+      "status": "review",
       "needs": [],
       "paths": [
         "scripts/event/tarot_deal.gd",
@@ -1555,7 +1555,39 @@
         "motion",
         "visual",
         "regression"
-      ]
+      ],
+      "stage": "engine_integrated",
+      "revision": "ed0cd64f5d5e93b70e3f9f6d2ce56f30916372a8",
+      "checks": {
+        "native": {
+          "result": "PASS",
+          "revision": "ed0cd64f5d5e93b70e3f9f6d2ce56f30916372a8",
+          "by": "turn9add",
+          "environment": "Godot 4.7.2 · Linux Mesa llvmpipe · 1280×720 и 960×540",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51961328350 Пять нативных проходов с предложением, фокусом, выбором, проверкой единственного результата и возвратом после Travel. Ещё шесть развилок на компактном экране."
+        },
+        "visual": {
+          "result": "PASS",
+          "revision": "ed0cd64f5d5e93b70e3f9f6d2ce56f30916372a8",
+          "by": "turn9add",
+          "environment": "Godot 4.7.2 · Linux Mesa llvmpipe · 1280×720 и 960×540",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51961328350 Проверены руки и кромка в момент разворота, раздача из стопок и возврат. Выбранная карта остаётся в центре над итогом."
+        },
+        "motion": {
+          "result": "PASS",
+          "revision": "ed0cd64f5d5e93b70e3f9f6d2ce56f30916372a8",
+          "by": "turn9add",
+          "environment": "Godot 4.7.2 · Linux Mesa llvmpipe · 1280×720 и 960×540",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51961328350 По 167 кадров в каждом событии при 24 кадрах/с. Контрольная запись 51952010520. Проверены контакт с ребром в повороте, камера и FOV после кадра завершения выбора предложения."
+        },
+        "regression": {
+          "result": "PASS",
+          "revision": "ed0cd64f5d5e93b70e3f9f6d2ce56f30916372a8",
+          "by": "turn9add",
+          "environment": "Godot 4.7.2 · GitHub Actions Linux",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51961328426 Общие проверки Godot. Суммы, состав группы и решения совпали с контрольной записью для пяти сцен и шести дополнительных случаев."
+        }
+      }
     }
   ]
 }
