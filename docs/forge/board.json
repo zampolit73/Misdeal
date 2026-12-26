@@ -1692,10 +1692,10 @@
       "role": "technical-artist",
       "priority": 1,
       "goal": "Доработать материалы, силуэты, контакт рук и инерцию во всех 24 сценах Акта I без изменения стола, камеры и правил.",
-      "next": "Полный набор путей закреплён после 51995665282. Для игровой ревизии d114e78e5c75 проверить записи 51995665284 и 51995665257 и остальные тесты.",
+      "next": "Сверить опубликованную карточку с итоговыми проверками.",
       "source": "docs/forge/ART_BIBLE.md",
       "source_revision": "827218d7f73e6f6c89188ba4000f6ec71269f216",
-      "status": "in_progress",
+      "status": "review",
       "needs": [],
       "gates": [
         "native",
@@ -1712,7 +1712,39 @@
         "scripts/event/relic_craft.gd",
         ".github/workflows/act-one-table.yml"
       ],
-      "owner": "relicfinish"
+      "owner": "relicfinish",
+      "revision": "d114e78e5c75a64b279488525c761f2377cdcba2",
+      "stage": "engine_integrated",
+      "checks": {
+        "native": {
+          "result": "PASS",
+          "revision": "d114e78e5c75a64b279488525c761f2377cdcba2",
+          "by": "relicfinish",
+          "environment": "Godot 4.7.2 Linux · GitHub Actions · игровой кадр 1280×720",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51995665257 19 сюжетов. https://github.com/zampolit73/Misdeal/actions/runs/51995665284 Ещё 5 событий и 6 дополнительных сценариев. Сверены выбор, выдача результата, продолжение и возврат."
+        },
+        "visual": {
+          "result": "PASS",
+          "revision": "d114e78e5c75a64b279488525c761f2377cdcba2",
+          "by": "relicfinish",
+          "environment": "Godot 4.7.2 Linux · GitHub Actions · игровой кадр 1280×720",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51995665257 В 51994400079 плоскость воды скрывала опоры, на итоговой записи проверено положение ворота на ближнем берегу. Эталоны до правок 51974554702 и 51974554910. Черновик 51993238699. Уменьшены пятна на кости и бумаге. Итоговые 24 сцены просмотрены парами в исходном кадре и с увеличением. Художественная оценка у владельца."
+        },
+        "motion": {
+          "result": "PASS",
+          "revision": "d114e78e5c75a64b279488525c761f2377cdcba2",
+          "by": "relicfinish",
+          "environment": "Godot 4.7.2 Linux · GitHub Actions · игровой кадр 1280×720",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51995665284 и https://github.com/zampolit73/Misdeal/actions/runs/51995665257 Контакт пальцев, возврат Таро, положение камеры. Вне игры отдельно проверены 192 сочетания поз и моментов выбора на упрощённой установке в Godot 4.8. Видеосравнения Misdeal_Relics_01_AB … 04_AB, полный показ Misdeal_Relics_24."
+        },
+        "regression": {
+          "result": "PASS",
+          "revision": "d114e78e5c75a64b279488525c761f2377cdcba2",
+          "by": "relicfinish",
+          "environment": "Godot 4.7.2 Linux · GitHub Actions · игровой кадр 1280×720",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51995665313 Запуск проекта, GUT, Travel. https://github.com/zampolit73/Misdeal/actions/runs/51995665307 Проверки кампании. Отклонённое расширение резерва в 51995665282 исправлено отдельным освобождением и занятием путей. Проверки 51995846527 и 51996263338. Сопоставлены варианты, результат и возврат всех событий. Для PRESS маска точная, отдельная сверка расстояний в пределах 0,005 пикселя."
+        }
+      }
     }
   ]
 }
