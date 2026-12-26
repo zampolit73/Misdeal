@@ -446,11 +446,31 @@ func _settings(host: Control, source: String) -> void:
 		click.pressed = down
 		get_viewport().push_input(click, true)
 		await get_tree().process_frame
-	var dialog := button.get_node("PlayerOptions") as AcceptDialog
+	var dialog := button.get_node("PlayerOptions") as Window
 	assert(dialog.visible)
+	var panel := dialog.get_node("SettingsPlate")
+	var master := panel.get_node("Master") as HSlider
+	if source == "Menu":
+		master.value = 75
+		assert(is_equal_approx(AudioServer.get_bus_volume_db(0), linear_to_db(0.75)))
+		panel.get_node("Scale110").button_pressed = true
+		panel.get_node("Scale110").pressed.emit()
+		assert(RunState.get_node("PlayerSettings").percent == 110)
+	else:
+		assert(master.value == 75 and panel.get_node("Scale110").button_pressed)
 	await _shot("Misdeal_Options_" + source)
-	dialog.hide()
+	if source == "Pause":
+		master.value = 100
+		panel.get_node("Scale100").pressed.emit()
+		var escape := InputEventKey.new()
+		escape.keycode = KEY_ESCAPE
+		escape.pressed = true
+		dialog.window_input.emit(escape)
+	else:
+		panel.get_node("Done").pressed.emit()
+	assert(not dialog.visible)
 	await get_tree().process_frame
+	assert(get_tree().paused == (source == "Pause"))
 
 
 func _ux_encounters() -> void:
