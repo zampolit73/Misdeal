@@ -103,6 +103,7 @@ func _check() -> void:
 	await _shot("Misdeal_Table_3D")
 	var footer := table.offer_buttons[1].get_node("Hint") as Label
 	assert(footer.is_visible_in_tree() and footer.text.contains("РИСК") and footer.text.contains("РАЗВИТИЕ"))
+	assert(footer.has_theme_stylebox_override("normal"))
 	var pause := get_tree().root.get_node("RunMenu")
 	pause.open_menu()
 	await get_tree().process_frame

@@ -316,6 +316,24 @@ static func update_printed_footer(button: Button) -> void:
     var hint := button.get_node("Hint") as Label
     seal.visible = hint.text == "ВЫБРАТЬ"
     hint.visible = not seal.visible
+    # Printed cards are smaller in the hall. Keep the expected stakes legible
+    # through swaps and restore parchment when the button is reused.
+    if hint.text.begins_with("РИСК "):
+        var band := StyleBoxFlat.new()
+        band.bg_color = Color("382017")
+        band.border_color = Color("966737")
+        band.set_border_width_all(1)
+        band.set_corner_radius_all(3)
+        hint.add_theme_stylebox_override("normal", band)
+        hint.add_theme_color_override("font_color", Color("ffe3a7"))
+        var point := 16
+        while point > 12 and hint.get_theme_font("font").get_string_size(hint.text, HORIZONTAL_ALIGNMENT_LEFT, -1, point).x > hint.size.x - 6:
+            point -= 1
+        hint.add_theme_font_size_override("font_size", point)
+    else:
+        hint.remove_theme_stylebox_override("normal")
+        hint.add_theme_color_override("font_color", PRINTED.INK)
+        hint.add_theme_font_size_override("font_size", 14)
 
 static func update_table_roman(button: Button, number: int) -> void:
     var mark := button.get_node_or_null("DS3Roman") as Label
