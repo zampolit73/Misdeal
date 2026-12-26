@@ -51,6 +51,9 @@ static func present(table: Control, card_id: String, path: String) -> bool:
 	hall.set("selected", -1)
 	hall.set("hovered", -1)
 	hall.set("lean", 0.0)
+	# A live encounter keeps table.tscn as current_scene. Defer archive
+	# banners exactly as the standalone decision screen does.
+	event.add_to_group("achievement_notice_blocker")
 	event.name = "TableEncounter"
 	table.add_child(event)
 	SoundDirector.set_location("castle")

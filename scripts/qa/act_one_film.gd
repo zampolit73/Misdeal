@@ -52,6 +52,7 @@ func start() -> void:
 		event = table.get_node_or_null("TableEncounter")
 		if event!=null: break
 	if event==null: return fail("no event "+id)
+	var notice := tree.root.get_node_or_null("AchievementNotice")
 	var cards: Array = event.choice_view._cards
 	var warnings := 0
 	if cards.size() not in [3,4]: return fail("unexpected choice count")
@@ -64,6 +65,8 @@ func start() -> void:
 		if live and (not camera.global_transform.is_equal_approx(pose) or not is_equal_approx(camera.fov,lens)):
 			return fail("camera drift")
 		get_viewport().get_texture().get_image().save_webp(out.path_join("%03d.webp"%i),true,0.97)
+		if notice!=null and i>=2 and notice._panel.is_visible_in_tree():
+			return fail("achievement obscures the event")
 		if i==46: cards[slot].grab_focus()
 		if i==57 and live:
 			for b: Button in cards:

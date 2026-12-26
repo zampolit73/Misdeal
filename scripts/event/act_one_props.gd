@@ -324,6 +324,11 @@ func _build() -> void:
 			_block(assembly,Vector3(1.09,0.19,0.54),Vector3.UP*0.409,iron)
 			for k in 6:
 				_block(assembly,Vector3(0.078,0.163-0.022*k,0.511-0.077*k),Vector3(-0.57-0.067*k,0.423+0.011*k,0),iron)
+			_rim(assembly,0.50,0.027,brass,Vector3.UP*0.12)
+			_block(assembly,Vector3(0.66,0.046,0.447),Vector3.UP*0.207,brass)
+			_block(assembly,Vector3(1.09,0.026,0.55),Vector3.UP*0.455,coal)
+			for k in 5:
+				_stone(assembly,Vector3((k-2)*0.224,0.376,0.271),0.023,brass)
 			_block(assembly,Vector3(0.73,0.051,0.141),Vector3(0.013,0.53,0),ruby)
 			_bar(mechanism,Vector3(0,0,0),Vector3(1.24,0,-0.08),0.052,leather)
 			_block(mechanism,Vector3(0.32,0.38,0.31),Vector3.ZERO,iron)
@@ -391,7 +396,12 @@ func _respond(x: float, pulse: float) -> void:
 			if not refused: open += x*(1.07 if choice!=2 else 0.52)
 			else: open *= 1.0-x
 			mechanism.rotation.x = -open
-			if not refused:
+			if key=="gravedigger_shop" and choice in [0,1,2] and not refused:
+				var chosen_scroll := detail.get_child(choice) as Node3D
+				chosen_scroll.position.y = 0.38+0.19*x
+				chosen_scroll.position.z = 0.49*x
+				chosen_scroll.rotation.x = PI*0.5+0.32*pulse
+			elif not refused:
 				detail.position = Vector3(0,0.105*x,0.36*x)
 				if key=="echo_crypt" and choice==2: detail.position.z = 0.0
 		"faceless_card":
@@ -491,7 +501,7 @@ func _respond(x: float, pulse: float) -> void:
 				var roll := smoothstep(0.024*i,0.79+0.024*i,after) if choice==0 else 0.0
 				var bounce := 0.39*absf(sin(roll*PI*2.7))*(1.0-roll)
 				die.position = Vector3(side*(0.316+0.18*pulse),0.289+bounce,side*0.185*cos(PI*roll))
-				die.rotation = Vector3(roll*PI*(2.5 if luck else -1.5),side*(0.22+roll*PI*2.0),side*PI*roll)
+				die.rotation = Vector3(roll*PI*(2.5 if luck else -2.5),side*(0.22+roll*PI*2.0),side*PI*roll)
 				if choice==2:
 					die.position.x += side*x*0.41
 					die.scale.y = maxf(0.1,1.0-x)
