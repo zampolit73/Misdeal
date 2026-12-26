@@ -1,0 +1,48 @@
+name: Misdeal editor F5 capture
+on:
+  push:
+    branches: [qa/ux30-editor-launch]
+permissions:
+  contents: read
+jobs:
+  editor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xdotool libgl1-mesa-dri
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - run: |
+          set -euo pipefail
+          export GODOT=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          export XDG_DATA_HOME="$RUNNER_TEMP/playerdata" MISDEAL_F5_EVIDENCE="$RUNNER_TEMP/shots"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          mkdir -p "$MISDEAL_F5_EVIDENCE"
+          sed -i '/^AchievementNotice=/a F5Smoke="*res://scripts/qa/table_view_smoke.gd"' project.godot
+          "$GODOT" --headless --path . --editor --import --quit > /tmp/import.log 2>&1
+          xvfb-run -a -s "-screen 0 1600x1000x24" bash -eu <<'RUN'
+          "$GODOT" --editor --path . --audio-driver Dummy > "$MISDEAL_F5_EVIDENCE/editor.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in {1..90}; do
+            window=$(xdotool search --onlyvisible --name "Misdeal.*Godot Engine" | head -1)
+            if [ -n "$window" ]; then break; fi
+            sleep 2
+          done
+          sleep 12
+          xdotool search --onlyvisible --name ".*" getwindowname %@ || true
+          xdotool windowfocus "$window" key F5
+          for i in {1..180}; do
+            if test -f "$MISDEAL_F5_EVIDENCE/Misdeal_Recruit.png"; then sleep 3; exit 0; fi
+            sleep 2
+          done
+          tail -40 "$MISDEAL_F5_EVIDENCE/editor.log"
+          exit 1
+          RUN
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: table-f5
+          path: ${{ runner.temp }}/shots/
