@@ -1386,30 +1386,11 @@
       "role": "technical-artist",
       "priority": 1,
       "goal": "Пять событий I акта на живом столе с исходными решениями, итогом и Travel.",
-      "next": "Проверено в основной ветке. Закрыть техническую проверку пяти событий.",
+      "next": "Техническая проверка завершена. Продолжение художественной серии — отдельно.",
       "source": "docs/forge/ART_BIBLE.md",
       "source_revision": "0dffa8872d0f67f9268e88bf94959245acc6a1b4",
-      "owner": "ritual9add",
-      "status": "review",
+      "status": "accepted",
       "needs": [],
-      "paths": [
-        "scripts/table/table.gd",
-        "scripts/event/table_ritual.gd",
-        "scripts/event/table_ritual.gd.uid",
-        "shaders/whispering_pool.gdshader",
-        "shaders/whispering_pool.gdshader.uid",
-        "scripts/event/ritual_props.gd",
-        "shaders/ritual_engraving.gdshader",
-        "scripts/event/ritual_props.gd.uid",
-        "shaders/ritual_engraving.gdshader.uid",
-        "scripts/table/ritual_marks.gd",
-        "scripts/table/ritual_marks.gd.uid",
-        "scripts/table/table_scenery.gd",
-        "scripts/core/run_menu.gd",
-        "scripts/qa/ritual_film.gd",
-        "scripts/qa/ritual_film.gd.uid",
-        ".github/workflows/ritual-film.yml"
-      ],
       "gates": [
         "native",
         "motion",
@@ -1447,7 +1428,8 @@
           "environment": "Godot 4.7.2 · Linux Mesa llvmpipe · 1280×720 и 960×540",
           "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51942041055 Общие проверки Godot. Сопутствующие проверки стола и запуска F5 в запуске 51942041077. Другие события и 2D сохраняют исходную маршрутизацию."
         }
-      }
+      },
+      "accepted_by": "ritual9add"
     }
   ]
 }
