@@ -1,6 +1,8 @@
-# Misdeal · Claude Code · DARK FORGE 7.1
+# Misdeal · Claude Code · DARK FORGE 7.2
 
 @AGENTS.md
+
+Use the active role’s short brief. Add `--role ALIAS` to the same design query when useful. Open [book exercises](docs/forge/BOOKS.md) only for deeper work.
 @docs/forge/SHARED.md
 @docs/PROJECT_STATE.md
 @docs/HANDOFF.md

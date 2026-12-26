@@ -3,6 +3,8 @@ name: misdeal-vfx
 description: Use when working on pixel-art VFX, hit impacts, spell effects, status auras, combat feedback, rewards, environment particles, or reusable effect sprite sheets in Misdeal (Godot 4.7/GDScript). Inspect existing game feedback first, optionally adapt patch-gg/pixelfx, preserve approved art and gameplay, and validate visually in Godot. Not for replacing character animation packs or changing combat rules.
 ---
 
+**Misdeal · 7.2** · Сравни пик вспышки с кадром без неё. Сверь здоровье и цель, при промахе исключи ложный сигнал урона. Для подходящей задачи добавь `--role vfx` к тому же вызову design.py.
+
 # Misdeal VFX — project skill
 
 This is a **workflow skill**, not an installed Godot plugin or a runtime dependency. Read `AGENTS.md` and `docs/PIXELFX_WORKFLOW.md` before using it. Do not execute this skill just because a task mentions "art": invoke it when the requested change involves effects, transient visual feedback, particles, sprite sheets, or animation timing. For card illustrations and character animation packs, obey their separate approval contracts.

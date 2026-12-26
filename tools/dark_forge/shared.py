@@ -1,10 +1,7 @@
-"""DARK FORGE 7.1. Offline context and skill parity for a Misdeal checkout."""
-import argparse
-import ast
+"""DARK FORGE 7.2. Offline context and skill parity for a Misdeal checkout."""
 import json
 from pathlib import Path
 import re
-import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -33,10 +30,12 @@ CONTEXT = ("CLAUDE.md", "AGENTS.md", "docs/CONCEPT.md", "docs/ROADMAP.md",
 
 
 def git(*args):
+    import subprocess
     return subprocess.check_output(["git", *args], cwd=ROOT)
 
 
 def validate(files, read):
+    import ast
     if {p.split("/")[0] for p in files} != set(ROLES):
         raise ValueError("Unexpected skill folders or missing role")
     for name in ROLES:
@@ -106,7 +105,7 @@ def local(sync=False):
 
 def brief():
     board = json.loads((ROOT / "docs/forge/board.json").read_text(encoding="utf-8"))
-    print("DARK FORGE 7.1 | HEAD", git("rev-parse", "HEAD").decode().strip())
+    print("DARK FORGE 7.2 | HEAD", git("rev-parse", "HEAD").decode().strip())
     print("Local checkout only. Compare with current origin/main before editing.")
     print("Skills:", ", ".join(ROLES))
     for name in ["PROJECT_STATE", "HANDOFF"]:
@@ -122,6 +121,8 @@ def brief():
 
 
 if __name__ == "__main__":
+    import argparse
+    import subprocess
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("action", choices=["check", "sync", "brief", "tracked"])
     action = cli.parse_args().action
@@ -130,6 +131,6 @@ if __name__ == "__main__":
             brief()
         else:
             count = tracked() if action == "tracked" else local(action == "sync")
-            print(f"DARK FORGE 7.1 | {len(ROLES)} roles | {count} files per tree | PASS")
+            print(f"DARK FORGE 7.2 | {len(ROLES)} roles | {count} files per tree | PASS")
     except (ValueError, OSError, SyntaxError, subprocess.CalledProcessError) as exc:
         sys.exit(str(exc))

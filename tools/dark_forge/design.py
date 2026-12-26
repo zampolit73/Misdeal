@@ -1,5 +1,4 @@
-"""DARK FORGE 7.1. Select a design experiment locally, without changing scope or QA."""
-import argparse
+"""DARK FORGE 7.2. Select a design experiment locally, without changing scope or QA."""
 import json
 from pathlib import Path
 import re
@@ -79,13 +78,16 @@ def match(term, words):
 
 
 def choose(cards, query):
-    words = tokens(query)
     exact = query.strip().casefold()
-    ranks = []
     for index, card in enumerate(cards, 1):
         if exact in (str(index), card["key"], card["df"].casefold()):
             return [card]
-        score = sum(match(t, words) for t in card["terms"].split())
+    words = tokens(query)
+    initials = {word[0] for word in words}
+    initials.add("_")
+    ranks = []
+    for card in cards:
+        score = sum(match(t, words) for t in card["terms"].split() if t[0] in initials)
         if score:
             ranks.append((score, card))
     if not ranks:
@@ -117,7 +119,8 @@ def render(card, sources, full=False):
         print("docs/forge/SOURCES.md ·", " ".join(card["refs"][:4]))
 
 
-def main():
+def argument_parser():
+    import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query", nargs="*", help="Topic in Russian/English, key, DF-ID or number")
     parser.add_argument("--also", action="append", default=[], metavar="TOPIC",
@@ -126,11 +129,42 @@ def main():
     parser.add_argument("--refs", action="store_true", help="Verify private snapshot and read all three DF rows")
     parser.add_argument("--root", type=Path, help="Private snapshot with --refs")
     parser.add_argument("--list", action="store_true", help="List the ten disciplines")
-    args = parser.parse_args()
+    parser.add_argument("--role", help="Add the matching book exercise or show a role brief")
+    return parser
+
+
+def arguments(argv):
+    # Skip argparse startup for the common quoted topic and option pairs.
+    # Leave all other syntax and every usage error to the normal parser.
+    if (len(argv) % 2 and all(not v.startswith("-") for v in argv[::2])
+            and all(k in ("--also", "--role") for k in argv[1::2])):
+        from types import SimpleNamespace
+        args = SimpleNamespace(query=argv[:1], also=[], role=None, full=False,
+                               list=False, refs=False, root=None)
+        for option, value in zip(argv[1::2], argv[2::2]):
+            if option == "--also":
+                args.also.append(value)
+            else:
+                args.role = value
+        return args
+    return argument_parser().parse_args(argv)
+
+
+def main():
+    args = arguments(sys.argv[1:])
+    if args.role is not None:
+        import reading
+        if args.list:
+            argument_parser().error("--role cannot be used with --list")
+        if not args.query:
+            if args.refs or args.also or args.root:
+                argument_parser().error("A role brief cannot use --refs, --root or --also without a topic")
+            reading.select(DOC / "BOOKS.md", KEYS, args.role, [], args.full)
+            return
     cards, sources = load()
     if args.list:
         if args.also:
-            parser.error("--also requires a query, not --list")
+            argument_parser().error("--also requires a query, not --list")
         for n, c in enumerate(cards, 1):
             print(n, c["key"], "·", c["title"])
         return
@@ -139,12 +173,15 @@ def main():
     for topic in [" ".join(args.query), *args.also]:
         selected = choose(cards, topic)
         if not selected:
-            parser.error(f"No match for {topic!r}. Use --list and an explicit key.")
+            argument_parser().error(f"No match for {topic!r}. Use --list and an explicit key.")
         if len(selected) > 1:
-            parser.error(f"Multiple matches for {topic!r}. Select one key: " +
+            argument_parser().error(f"Multiple matches for {topic!r}. Select one key: " +
                          ", ".join(c["key"] for c in selected))
         card = selected[0]
         unique[card["key"], card.get("case")] = card
+    if args.role is not None:
+        reading.select(DOC / "BOOKS.md", KEYS, args.role,
+                       [c["key"] for c in unique.values()], args.full)
     for card in unique.values():
         render(card, sources, args.full)
     if args.refs:
