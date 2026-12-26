@@ -1386,11 +1386,11 @@
       "role": "technical-artist",
       "priority": 1,
       "goal": "Пять событий I акта на живом столе с исходными решениями, итогом и Travel.",
-      "next": "Проверить нативную серию, ввод, возврат, общий стол, F5 и регрессии на main. Сравнение первой серии в запуске 51941328222.",
+      "next": "Проверено в основной ветке. Закрыть техническую проверку пяти событий.",
       "source": "docs/forge/ART_BIBLE.md",
       "source_revision": "0dffa8872d0f67f9268e88bf94959245acc6a1b4",
       "owner": "ritual9add",
-      "status": "in_progress",
+      "status": "review",
       "needs": [],
       "paths": [
         "scripts/table/table.gd",
@@ -1415,7 +1415,39 @@
         "motion",
         "visual",
         "regression"
-      ]
+      ],
+      "stage": "engine_integrated",
+      "revision": "d2bf56f4404931f43c2db84c8420436839cbfa1b",
+      "checks": {
+        "native": {
+          "result": "PASS",
+          "revision": "d2bf56f4404931f43c2db84c8420436839cbfa1b",
+          "by": "ritual9add",
+          "environment": "Godot 4.7.2 · Linux Mesa llvmpipe · 1280×720 и 960×540",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51942041047 Пять проходов от стола до Travel и обратно плюс шесть проверок развилок. Фокус и ввод через Enter. Сравнение трансформации камеры и FOV."
+        },
+        "visual": {
+          "result": "PASS",
+          "revision": "d2bf56f4404931f43c2db84c8420436839cbfa1b",
+          "by": "ritual9add",
+          "environment": "Godot 4.7.2 · Linux Mesa llvmpipe · 1280×720 и 960×540",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51942041047 Проверены колодец, кошель, алтарь, пленник, привал и компактные варианты с ценами, шрамом и недоступными действиями. Прошлый дефект со срезом атласа и высотой текста устранён."
+        },
+        "motion": {
+          "result": "PASS",
+          "revision": "d2bf56f4404931f43c2db84c8420436839cbfa1b",
+          "by": "ritual9add",
+          "environment": "Godot 4.7.2 · Linux Mesa llvmpipe · 1280×720 и 960×540",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51942041047 По 71 кадру на событие при 16 кадрах/с. Контрольные записи до изменения в запусках 51940406019 и 51941136037. Отдельно проверены сцены путешествия и раздачи."
+        },
+        "regression": {
+          "result": "PASS",
+          "revision": "d2bf56f4404931f43c2db84c8420436839cbfa1b",
+          "by": "ritual9add",
+          "environment": "Godot 4.7.2 · Linux Mesa llvmpipe · 1280×720 и 960×540",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51942041055 Общие проверки Godot. Сопутствующие проверки стола и запуска F5 в запуске 51942041077. Другие события и 2D сохраняют исходную маршрутизацию."
+        }
+      }
     }
   ]
 }
