@@ -1,0 +1,52 @@
+name: Table ritual native playback
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/event/table_ritual.gd'
+      - 'scripts/event/ritual_props.gd'
+      - 'scripts/table/ritual_marks.gd'
+      - 'shaders/whispering_pool.gdshader'
+      - 'shaders/ritual_engraving.gdshader'
+      - 'scripts/qa/ritual_film.gd'
+      - '.github/workflows/ritual-film.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  film:
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: [well, altar, purse, captive, camp, controls]
+    runs-on: ubuntu-latest
+    env:
+      SAMPLE: ${{ matrix.sample }}
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          if ! command -v xvfb-run >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y xvfb libgl1-mesa-dri
+          fi
+      - run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/player" RITUAL="$RUNNER_TEMP/film"
+          mkdir -p "$RITUAL"
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          sed -i '/^AchievementNotice=/a EventFilm="*res://scripts/qa/ritual_film.gd"' project.godot
+          "$godot" --headless --path . --editor --import --quit >/tmp/import.log 2>&1
+          grep -E "SCRIPT ERROR|Parse Error|Failed to load script" /tmp/import.log | head -40 || :
+          resolution=1280x720
+          if [ "$SAMPLE" = controls ]; then resolution=960x540; fi
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 890s xvfb-run -a "$godot" --path . --fixed-fps 16 --audio-driver Dummy --resolution "$resolution" 2>&1 | tee "$RITUAL/record.log"
+          if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$RITUAL/record.log"; then exit 1; fi
+          grep RITUAL_PASS "$RITUAL/record.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          retention-days: 7
+          name: film-${{ matrix.sample }}
+          path: ${{ runner.temp }}/film/

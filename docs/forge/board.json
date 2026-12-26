@@ -1379,6 +1379,43 @@
         }
       },
       "accepted_by": "arc9add"
+    },
+    {
+      "id": "RITUAL-I-5",
+      "stream": "table",
+      "role": "technical-artist",
+      "priority": 1,
+      "goal": "Пять событий I акта на живом столе с исходными решениями, итогом и Travel.",
+      "next": "Проверить нативную серию, ввод, возврат, общий стол, F5 и регрессии на main. Сравнение первой серии в запуске 51941328222.",
+      "source": "docs/forge/ART_BIBLE.md",
+      "source_revision": "0dffa8872d0f67f9268e88bf94959245acc6a1b4",
+      "owner": "ritual9add",
+      "status": "in_progress",
+      "needs": [],
+      "paths": [
+        "scripts/table/table.gd",
+        "scripts/event/table_ritual.gd",
+        "scripts/event/table_ritual.gd.uid",
+        "shaders/whispering_pool.gdshader",
+        "shaders/whispering_pool.gdshader.uid",
+        "scripts/event/ritual_props.gd",
+        "shaders/ritual_engraving.gdshader",
+        "scripts/event/ritual_props.gd.uid",
+        "shaders/ritual_engraving.gdshader.uid",
+        "scripts/table/ritual_marks.gd",
+        "scripts/table/ritual_marks.gd.uid",
+        "scripts/table/table_scenery.gd",
+        "scripts/core/run_menu.gd",
+        "scripts/qa/ritual_film.gd",
+        "scripts/qa/ritual_film.gd.uid",
+        ".github/workflows/ritual-film.yml"
+      ],
+      "gates": [
+        "native",
+        "motion",
+        "visual",
+        "regression"
+      ]
     }
   ]
 }
