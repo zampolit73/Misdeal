@@ -1488,11 +1488,11 @@
       "role": "technical-artist",
       "priority": 1,
       "goal": "Ручная раздача Таро и сбор невыбранных карт в пяти событиях.",
-      "next": "Проверить контакт с каждой картой, возврат остальных, фокус, исходы и камеру на main.",
+      "next": "Подтвердить результаты на опубликованной ревизии.",
       "source": "docs/forge/ART_BIBLE.md",
       "source_revision": "7ce9cf5471e5b992da51d4804058ec17f0950fff",
       "owner": "dealer9add",
-      "status": "in_progress",
+      "status": "review",
       "needs": [],
       "paths": [
         "scripts/event/tarot_deal.gd",
@@ -1506,7 +1506,39 @@
         "motion",
         "visual",
         "regression"
-      ]
+      ],
+      "stage": "engine_integrated",
+      "revision": "41602f60927050c0598f09ad43f3b86407533d7b",
+      "checks": {
+        "native": {
+          "result": "PASS",
+          "revision": "41602f60927050c0598f09ad43f3b86407533d7b",
+          "by": "dealer9add",
+          "environment": "Godot 4.7.2 · Linux Mesa llvmpipe · 1280×720 и 960×540",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51952010520 Пять нативных проходов с предложением, фокусом, выбором, проверкой единственного результата и возвратом после Travel. Ещё шесть развилок на компактном экране."
+        },
+        "visual": {
+          "result": "PASS",
+          "revision": "41602f60927050c0598f09ad43f3b86407533d7b",
+          "by": "dealer9add",
+          "environment": "Godot 4.7.2 · Linux Mesa llvmpipe · 1280×720 и 960×540",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51952010520 Проверены раздача из двух стопок, открытие, фокус, сбор рубашкой вверх и сохранение выбранной карты. На 960×540 дополнительно проверены ранняя навигация, блокировки и длинные надписи."
+        },
+        "motion": {
+          "result": "PASS",
+          "revision": "41602f60927050c0598f09ad43f3b86407533d7b",
+          "by": "dealer9add",
+          "environment": "Godot 4.7.2 · Linux Mesa llvmpipe · 1280×720 и 960×540",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51952010520 По 167 кадров в каждом событии при 24 кадрах/с. Сверены маски выданных, собранных и оставленных карт. Опорная запись 51950722624. Камера и FOV сверены со штатной позой после кадра завершения выбора предложения."
+        },
+        "regression": {
+          "result": "PASS",
+          "revision": "41602f60927050c0598f09ad43f3b86407533d7b",
+          "by": "dealer9add",
+          "environment": "Godot 4.7.2 · GitHub Actions Linux",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51952010502 Проверки Godot для игры в целом. После изменений суммы и состав группы совпали с контрольными записями пяти событий."
+        }
+      }
     }
   ]
 }
