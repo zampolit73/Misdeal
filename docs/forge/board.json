@@ -1437,22 +1437,11 @@
       "role": "technical-artist",
       "priority": 1,
       "goal": "Пять жестов Хранителя с опорой на пальцы и выбором на картах Таро.",
-      "next": "Подтвердить результаты на опубликованной ревизии.",
+      "next": "Техническая проверка завершена. Видео Misdeal_Keeper_Tarot_AB.mp4 собрано из записей до и после.",
       "source": "docs/forge/ART_BIBLE.md",
       "source_revision": "111d4d8c3ecfe8418d375ed2daf74e078ad0a770",
-      "owner": "grasp9add",
-      "status": "review",
+      "status": "accepted",
       "needs": [],
-      "paths": [
-        "scripts/event/ritual_props.gd",
-        "scripts/event/table_ritual.gd",
-        "scripts/event/ritual_grasp.gd",
-        "scripts/event/ritual_grasp.gd.uid",
-        "shaders/whispering_pool.gdshader",
-        "shaders/ritual_engraving.gdshader",
-        "scripts/qa/ritual_film.gd",
-        ".github/workflows/ritual-film.yml"
-      ],
       "gates": [
         "native",
         "motion",
@@ -1490,7 +1479,8 @@
           "environment": "Godot 4.7.2 · GitHub Actions Linux",
           "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/51949025575 Проверки Godot для игры в целом. После изменений суммы и состав группы совпали с контрольными записями пяти событий."
         }
-      }
+      },
+      "accepted_by": "grasp9add"
     }
   ]
 }
