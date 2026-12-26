@@ -23,7 +23,7 @@ jobs:
           sed -i '/^AchievementNotice=/a F5Smoke="*res://scripts/qa/table_view_smoke.gd"' project.godot
           "$GODOT" --headless --path . --editor --import --quit > /tmp/import.log 2>&1
           xvfb-run -a -s "-screen 0 1600x1000x24" bash -eu <<'RUN'
-          "$GODOT" --editor --verbose --rendering-method gl_compatibility --rendering-driver opengl3 --path . --audio-driver Dummy > "$MISDEAL_F5_EVIDENCE/editor.log" 2>&1 &
+          "$GODOT" --editor --single-window --verbose --rendering-method gl_compatibility --rendering-driver opengl3 --path . --audio-driver Dummy > "$MISDEAL_F5_EVIDENCE/editor.log" 2>&1 &
           pid=$!
           trap 'kill "$pid" || true' EXIT
           for i in {1..90}; do
@@ -31,7 +31,11 @@ jobs:
             if [ -n "$window" ]; then break; fi
             sleep 2
           done
-          sleep 25
+          for i in {1..120}; do
+            if grep -q "THIRD_PARTY_NOTICES.md.*preview" "$MISDEAL_F5_EVIDENCE/editor.log"; then break; fi
+            sleep 2
+          done
+          sleep 10
           xdotool search --onlyvisible --name ".*" getwindowname %@ || true
           shot() { scrot -o "$MISDEAL_F5_EVIDENCE/$1.png"; }
           shot initial
@@ -47,7 +51,8 @@ jobs:
             sleep 4
             shot followup
           fi
-          for i in {1..75}; do
+          for i in {1..100}; do
+            if [ "$i" = 22 ] && [ ! -e "$MISDEAL_F5_EVIDENCE/Misdeal_Menu_3D.png" ]; then xdotool windowfocus "$window"; sleep 1; xdotool key F5; fi
             if [ "$i" = 25 ]; then shot later; fi
             if test -f "$MISDEAL_F5_EVIDENCE/Misdeal_Recruit.png"; then sleep 3; exit 0; fi
             sleep 2
