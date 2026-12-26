@@ -241,10 +241,12 @@ func _stroke(i: int, h: int, t: float, taking: bool) -> void:
 	var to := edge+_hinge(side,1.0,1.0)
 	var aim := from.lerp(to,open)
 	var arch := sin(PI*travel)
-	aim.y += 0.126*arch
+	var follow := sin(TAU*travel)*arch
+	aim.y += (0.106+0.012*(i%2))*arch+0.017*follow
+	aim.x += side*(0.047*arch+0.016*follow)
 	aim.z += (0.13 if taking else -0.07)*arch
 	var yaw := lerpf(0.75,0.18 if _outer(i) else 0.54,open)
-	var pressure := 0.25+0.52*arch
+	var pressure := 0.25+0.49*arch+0.085*follow
 	var weight := 1.0
 	if taking and t<start:
 		aim = to.lerp(_surface(_margin(i,h),1.136),read)
@@ -269,7 +271,7 @@ func _stroke(i: int, h: int, t: float, taking: bool) -> void:
 		var let_go := smoothstep(finish,RELEASE if taking else END,t)
 		weight = 0.0 if first and partner>=0 else 1.0-let_go
 		aim.y += 0.19*sin(PI*let_go)
-		pressure *= weight
+		pressure *= weight*weight
 	if weight>0.0:
 		grip.reach(h,weight,aim,pressure,yaw,arch)
 	if taking and t<PULL:
@@ -336,6 +338,10 @@ func _draw_card(i: int, anchor: Vector3, side: float, turn: float, read: float, 
 			var u := float(j)
 			var pos := point+across*((u-0.5)*WIDTH*span)
 			pos.y += WIDTH*tilt*(0.5+side*(u-0.5))
+			var trail := bend*bend*sin(PI*slide)
+			pos.y += trail*(0.024+0.064*absf(u-float(1-hand))*sin(PI*slide)) if hand>=0 else 0.0
+			pos.z -= 0.048*trail
+			pos.x += 0.027*side*trail*sin(TAU*slide)
 			var uv := Vector2(1.0-u if front else u,v)
 			if read>0.0:
 				var pixel := placement*(page.size*uv)
@@ -363,6 +369,7 @@ func _draw_card(i: int, anchor: Vector3, side: float, turn: float, read: float, 
 			if hand>=0:
 				var shade := read*0.5 if peeling else 0.0
 				light -= 0.30*exp(-10.0*bend)*((1.0-shade) if j==1-hand else shade)
+			# The far corner flexes behind the pinched row as the wrist rolls.
 			var warm := (1.0-read)*tilt*(0.05+0.12*u)
 			mesh.surface_set_color(Color(light+warm,light+0.3*warm,light-0.12*warm))
 			outline[step if j==0 else outline.size()-1-step] = pos
@@ -374,12 +381,12 @@ func _draw_card(i: int, anchor: Vector3, side: float, turn: float, read: float, 
 	# Retire the strip as the print becomes the live, flat button.
 	if read>0.99: return
 	var normal := Vector3.UP*span-across*(side*tilt)
-	var thickness := normal*(0.009*(1.0-read))
-	var gold := Color("bd8743").lerp(Color("ffdb88"),tilt*0.68)
+	var thickness := normal*(0.0105*(1.0-read))
+	var gold := Color("a97542").lerp(Color("ffe1a0"),tilt*0.62)
 	mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP,edge_ink)
 	for k in outline.size()+1:
 		var point := outline[k%outline.size()]
-		mesh.surface_set_color(gold)
+		mesh.surface_set_color(gold.darkened(0.085*(1.0+sin(14.1*k+i*3.7))))
 		mesh.surface_add_vertex(point+thickness)
 		mesh.surface_set_color(Color("61422a"))
 		mesh.surface_add_vertex(point-thickness)

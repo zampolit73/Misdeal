@@ -37,12 +37,15 @@ func reach(hand: int, weight: float, aim: Vector3, close: float, yaw: float, rol
 		# Give the trailing fingers clearance over the rolling stock.
 		if k>0:
 			curl += roll*(0.14-0.045*k)
+			# Stagger closure on approach and release without moving the index anchor.
+			curl *= 0.79+0.21*smoothstep(k*0.064,0.83,weight)
+			curl += 0.062*sin(PI*weight)*k/3.0
 		var lift := roll*0.084*k+curl*0.52+(0.055 if k>0 else 0.0)
 		var fan := side*((0.038-close*0.13) if k==0 else (k-2.0)*0.043)
 		_turn(body.digits[i],Quaternion(Vector3.UP,fan)*Quaternion(Vector3.RIGHT,-lift),weight)
 		_turn(fingers.middle[i],Quaternion(Vector3.RIGHT,curl),weight)
-		_turn(fingers.tips[i],Quaternion(Vector3.RIGHT,curl*0.57),weight)
-	_turn(fingers.thumbs[hand],Quaternion(Vector3.UP,side*(0.68*close+0.12*roll))*Quaternion(Vector3.RIGHT,-0.23*close-0.17*roll),weight)
+		_turn(fingers.tips[i],Quaternion(Vector3.RIGHT,curl*(0.55+0.024*k)),weight)
+	_turn(fingers.thumbs[hand],Quaternion(Vector3.UP,side*(0.68*close+0.12*roll+0.064*roll*sin(PI*weight)))*Quaternion(Vector3.RIGHT,-0.23*close-0.17*roll),weight)
 	var wrist: int = body.wrists[hand]
 	var prior := rig.get_bone_global_pose(wrist)
 	var angle := Quaternion(Vector3.UP,-side*yaw)*Quaternion(Vector3.BACK,-side*(0.09*close+0.095*roll))

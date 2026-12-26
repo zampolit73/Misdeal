@@ -1,7 +1,7 @@
 name: Act I table playback
 on:
   push:
-    branches: [checkpoint/relic-93e31074]
+    branches: [main]
     paths:
       - 'scripts/event/act_one_props.gd'
       - 'scripts/qa/act_one_film.gd'
@@ -15,12 +15,26 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - pair: 1
+            sample: "moon_seal echo_crypt"
           - pair: 2
-            sample: "blood_ledger"
+            sample: "faceless_card blood_ledger"
           - pair: 3
-            sample: "broken_crown"
+            sample: "broken_crown ash_rest"
+          - pair: 4
+            sample: "jack rattling_bridge"
+          - pair: 5
+            sample: "banner_seamstress borrowed_boots"
+          - pair: 6
+            sample: "gravedigger_shop candle_seller"
+          - pair: 7
+            sample: "curse_forge bone_tax"
           - pair: 8
-            sample: "debtor_bones"
+            sample: "false_weights debtor_bones"
+          - pair: 9
+            sample: "wizard_tithe unsent_letters"
+          - pair: 10
+            sample: "last_signal"
     runs-on: ubuntu-latest
     env:
       SAMPLE: ${{ matrix.sample }}

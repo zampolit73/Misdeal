@@ -2,6 +2,7 @@ extends RefCounted
 ## Shared, deterministic foundry for tabletop miniatures. All textures stay
 ## attached to local coordinates even while a piece spins or changes hands.
 static var grain: Texture2D
+static var vellum: Texture2D
 static var relief: Texture2D
 static var tarnish: Texture2D
 static var shadow: Texture2D
@@ -17,8 +18,9 @@ static func _maps() -> void:
 	var pits := noise.get_seamless_image(128,128)
 	var ramp := Gradient.new()
 	ramp.offsets = PackedFloat32Array([0.0,0.28,0.44,0.56,0.74,1.0])
-	ramp.colors = PackedColorArray([Color("302627"),Color("746154"),Color("b7a48b"),Color("dfd0b8"),Color("fff9ea"),Color.WHITE])
+	ramp.colors = PackedColorArray([Color("5c5044"),Color("99816a"),Color("c1af97"),Color("e2d4c0"),Color("fff9ea"),Color.WHITE])
 	var image := Image.create(128,128,false,Image.FORMAT_RGB8)
+	var pale := Image.create(128,128,false,Image.FORMAT_RGB8)
 	var shade := Image.create(128,128,false,Image.FORMAT_RGBA8)
 	var palette := PackedColorArray()
 	for i in 256: palette.append(ramp.sample(i/255.0))
@@ -27,13 +29,16 @@ static func _maps() -> void:
 		for x in 128:
 			var v := data[y*128+x]
 			image.set_pixel(x,y,palette[v])
+			pale.set_pixel(x,y,palette[v].lerp(Color.WHITE,0.56))
 			var d := Vector2(x-63.5,y-63.5).length()/64.0
 			shade.set_pixel(x,y,Color(0.038,0.012,0.006,0.83*(1.0-smoothstep(0.38,0.99,d))))
 	image.generate_mipmaps()
+	pale.generate_mipmaps()
+	vellum = ImageTexture.create_from_image(pale)
 	grain = ImageTexture.create_from_image(image)
 	shadow = ImageTexture.create_from_image(shade)
 	var normal := pits.duplicate() as Image
-	normal.bump_map_to_normal_map(2.4)
+	normal.bump_map_to_normal_map(1.71)
 	normal.generate_mipmaps()
 	relief = ImageTexture.create_from_image(normal)
 	pits.generate_mipmaps()
@@ -103,3 +108,26 @@ static func block(size: Vector3, radius: float) -> Mesh:
 	var shape := st.commit()
 	if boxes.size()<128: boxes[key] = shape
 	return shape
+
+
+# Turn a profile (radius, height) around Y, with optional gathered folds.
+static func turn(points: PackedVector2Array, folds:=0, pleat:=0.0) -> ArrayMesh:
+	var mesh := SurfaceTool.new()
+	mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
+	const N := 48
+	for row in points.size():
+		var tangent := points[mini(points.size()-1,row+1)]-points[maxi(row-1,0)]
+		for j in N+1:
+			var a := TAU*j/N
+			var dir := Vector3(sin(a),0,cos(a))
+			var fold := 1.0+pleat*sin(folds*a+points[row].y*4.0)
+			var normal := dir*tangent.y-Vector3.UP*tangent.x
+			normal -= Vector3(cos(a),0,-sin(a))*pleat*folds*cos(folds*a+points[row].y*4.0)*tangent.y
+			mesh.set_normal(normal.normalized())
+			mesh.set_uv(Vector2(float(j)/N,float(row)/(points.size()-1)))
+			mesh.add_vertex(dir*points[row].x*fold+Vector3.UP*points[row].y)
+			if j<N and row<points.size()-1:
+				for offset: int in [0,N+1,1,1,N+1,N+2]:
+					mesh.add_index(row*(N+1)+j+offset)
+	mesh.generate_tangents()
+	return mesh.commit()
