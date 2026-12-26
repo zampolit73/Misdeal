@@ -21,6 +21,30 @@ jobs:
           export LIBGL_ALWAYS_SOFTWARE=1
           mkdir -p "$MISDEAL_F5_EVIDENCE"
           sed -i '/^AchievementNotice=/a F5Smoke="*res://scripts/qa/table_view_smoke.gd"' project.godot
+          mkdir -p addons/ux_launch
+          printf '[plugin]\nname="UX launch"\ndescription="Isolated F5 check"\nauthor="Misdeal"\nversion="1"\nscript="launch.gd"\n' > addons/ux_launch/plugin.cfg
+          cat > addons/ux_launch/launch.gd <<'GD'
+          @tool
+          extends EditorPlugin
+          func _enter_tree():
+              if DisplayServer.get_name() == "headless": return
+              print("Waiting for editor readiness")
+              await get_tree().create_timer(15.0).timeout
+              if EditorInterface.is_playing_scene(): return
+              print("Sending F5 to Godot editor")
+              for down in [true, false]:
+                  var key = InputEventKey.new()
+                  key.keycode = KEY_F5
+                  key.physical_keycode = KEY_F5
+                  key.pressed = down
+                  Input.parse_input_event(key)
+                  await get_tree().process_frame
+              await get_tree().create_timer(10.0).timeout
+              if not EditorInterface.is_playing_scene():
+                  print("Using editor Play Main Scene")
+                  EditorInterface.play_main_scene()
+          GD
+          sed -i '/^enabled=PackedStringArray/s|PackedStringArray(|PackedStringArray("res://addons/ux_launch/plugin.cfg", |' project.godot
           "$GODOT" --headless --path . --editor --import --quit > /tmp/import.log 2>&1
           xvfb-run -a -s "-screen 0 1600x1000x24" bash -eu <<'RUN'
           openbox >/tmp/wm.log 2>&1 &
@@ -41,12 +65,18 @@ jobs:
           xdotool search --onlyvisible --name ".*" getwindowname %@ || true
           shot() { scrot -o "$MISDEAL_F5_EVIDENCE/$1.png"; }
           shot initial
+          if test -f "$MISDEAL_F5_EVIDENCE/Misdeal_Recruit.png"; then exit 0; fi
           xdotool windowactivate "$window"
           xdotool mousemove 800 450 click 1
           sleep 1
           xdotool key Escape
           sleep 2
-          xdotool key --delay 140 F5
+          xdotool mousemove 1410 40
+          sleep 3
+          shot hover
+          xdotool keydown F5
+          sleep 0.35
+          xdotool keyup F5
           sleep 5
           shot first
           if ! pgrep -P "$pid" -f 'Godot.*--path' >/dev/null; then
@@ -55,7 +85,7 @@ jobs:
             shot followup
           fi
           for i in {1..100}; do
-            if [ "$i" = 22 ] && [ ! -e "$MISDEAL_F5_EVIDENCE/Misdeal_Menu_3D.png" ]; then xdotool windowfocus "$window"; sleep 1; xdotool key F5; fi
+            if [ "$i" = 22 ] && [ ! -e "$MISDEAL_F5_EVIDENCE/Misdeal_Menu_3D.png" ]; then xdotool mousemove 1410 40 click 1; fi
             if [ "$i" = 25 ]; then shot later; ps -C Godot_v4.7.2-stable_linux.x86_64 -o pid,stat,pcpu,rss,args || true; fi
             if test -f "$MISDEAL_F5_EVIDENCE/Misdeal_Recruit.png"; then sleep 3; exit 0; fi
             sleep 2
