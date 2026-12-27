@@ -83,6 +83,10 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 		if (index>0 and not camera.global_transform.is_equal_approx(pose)) or not is_equal_approx(camera.fov,lens):
 			return fail("camera drift %s %d %s" % [tag,index,camera.global_transform])
 		var props := stage.get_node("RitualProps")
+		if tag=="well" and props.choice==1 and props.after>=0.34 and props.after<=1.03:
+			var held := props.parts[0] as Node3D
+			if not held.visible or held.position.distance_to(props.grip.pinch(1))>0.1:
+				return fail("coin separated from grasp")
 		if movie and index in [18,32,55,78,82,87,92,98,110]:
 			print("GRIP ",index," ",props.grip.pad(0)," ",props.grip.pad(1)," ",props.contact," ",props.parts[0].position)
 

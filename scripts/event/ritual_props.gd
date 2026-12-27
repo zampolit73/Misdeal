@@ -11,6 +11,7 @@ const SURFACE := 1.132
 const JET := Vector3(1.03,SURFACE,-1.47)
 
 const BASIN := Vector3(0,1.448,-1.48)
+var bounce: OmniLight3D
 var grip: GRASP
 var ink: ShaderMaterial
 var story: int
@@ -71,6 +72,11 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 	add_child(light)
 	match story:
 		0:
+			bounce = OmniLight3D.new()
+			bounce.light_color = Color("ffbe77")
+			bounce.omni_range = 1.18
+			bounce.light_energy = 0.0
+			add_child(bounce)
 			parts.append(_coin())
 			parts.append(_bead(self,0.071,ruby))
 			for part in parts: part.hide()
@@ -215,18 +221,21 @@ func _well(payment: int) -> void:
 	var gold := payment==2
 	var paid := payment in [1,2]
 	var enter := smoothstep(0.16,1.12,age)
-	var lift := smoothstep(0.12,0.63,after)
-	var cast := smoothstep(0.47,0.94,after)
-	var retreat := smoothstep(1.03,1.84,after) if paid else smoothstep(0.0,0.89,after)
+	var lift := smoothstep(0.15,0.61,after)
+	var cast := smoothstep(0.64,1.09,after)
+	var retreat := smoothstep(1.21,1.94,after) if paid else smoothstep(0.0,0.89,after)
 	var seat := Vector3(1.84,SURFACE+0.026,-1.18)
 	var at := seat+Vector3.UP*(0.012+0.33*sin(PI*enter))
 	if paid:
-		at = at.lerp(Vector3(1.37 if gold else 0.84,2.02,-1.24),lift)
-		at = at.lerp(Vector3(0.28,1.92,-1.41),cast)
+		at = at.lerp(Vector3(1.49 if gold else 0.84,2.13,-1.14),lift)
+		at = at.lerp(Vector3(0.28,2.01,-1.41),cast)
 	at.y += 0.28*sin(PI*retreat)
-	var hold := smoothstep(0.0,0.14,after)*(1.0-smoothstep(0.91,1.08,after)) if gold else 0.0
-	grip.reach(1,enter*(1.0-retreat),at,0.11+0.87*hold,0.72+0.37*cast,0.51*lift)
+	var hold := smoothstep(0.0,0.14,after)*(1.0-smoothstep(1.06,1.22,after)) if gold else 0.0
+	grip.reach(1,enter*(1.0-retreat),at,0.11+0.87*hold,0.72+0.37*cast-0.18*sin(PI*lift),0.74*lift+0.24*sin(PI*cast))
 	var tip := grip.pad(1)
+	# Warm candle bounce on the hand, independently of the cold water.
+	bounce.position = tip+Vector3(0.21,0.23,0.51)
+	bounce.light_energy = enter*(1.0-retreat)*(0.21+0.36*lift+0.13*sin(PI*cast))
 	contact = maxf(contact,enter*(1.0-smoothstep(0.04,0.15,tip.distance_to(seat))))
 	var pulse := maxf(0.0,after-impact) if impact>=0.0 else 0.0
 	light.light_color = Color("cf2530") if payment==1 else (Color("ffc173") if gold else Color("68d4ee"))
@@ -240,15 +249,20 @@ func _well(payment: int) -> void:
 	var token := coin if gold else parts[1]
 	var point := grip.pinch(1) if gold else tip
 	if release == Vector3.ZERO:
-		token.position = seat.lerp(point+Vector3.DOWN*0.074,smoothstep(0.07,0.26,after)) if gold else point+Vector3.DOWN*0.055
-		if after>=0.94: release = token.position
-	var fall := maxf(0.0,after-0.94)
+		token.position = seat.lerp(point+Vector3.DOWN*0.081,smoothstep(0.13,0.25,after)) if gold else point+Vector3.DOWN*0.055
+		if after>=1.09: release = token.position
+	var fall := maxf(0.0,after-1.09)
 	if release != Vector3.ZERO:
 		token.position = release+Vector3(-0.63*fall,-4.905*fall*fall,0.07*fall)
-	token.rotation.x = 1.24*lift+fall*8.0
-	token.rotation.z = 0.5*sin(PI*cast)
+	token.rotation.x = 1.21*lift+0.26*sin(PI*cast)+fall*6.3
+	token.rotation.z = 0.37*sin(PI*cast)-0.17*lift
 	if not gold:
 		token.scale = Vector3.ONE*maxf(0.001,smoothstep(0.46,0.91,after))
+	if gold and release==Vector3.ZERO:
+		# Project the tilted coin onto the felt until the hand clears it.
+		var vertical := absf(token.transform.basis.y.y)
+		var height := 0.137*sqrt(maxf(0.0,1.0-vertical*vertical))+0.023*vertical
+		token.position.y = maxf(token.position.y,SURFACE+height)
 	token.visible = release==Vector3.ZERO or token.position.y>BASIN.y
 	if not token.visible and impact<0.0:
 		impact = after
@@ -395,29 +409,16 @@ func _dress_table() -> void:
 	match story:
 		0:
 			CRAFT.pool(scenery,Vector3.ZERO,Vector2(4.65,3.1))
-			var moss := _metal("526044",0.12)
-			var limestone := _metal("b69b77",0.21)
-			var shale := _metal("897e71",0.19)
-			for stone in [moss,limestone,shale]:
-				stone.metallic = 0.02
-				CRAFT.finish(stone,2.4,1.45,1.0)
-			# Tangential courses, broken joints and projecting capstones.
-			for row in 3:
-				for k in 26:
-					var a := TAU*(k+0.5*(row%2))/26.0
-					var n := Vector3(cos(a),0,sin(a))
-					var center := Vector3(1.375*n.x,0.074+0.145*row,0.968*n.z)
-					var wide := Vector2(1.375*n.z,0.968*n.x).length()*0.246
-					var cap := row==2
-					var mat: StandardMaterial3D = limestone if cap and k%4!=0 else (shale if (k+row)%3 else slate)
-					var block := _cut(scenery,center+n*0.012*sin(k*7.1),Vector3(0.365 if cap else 0.315,0.152+0.013*sin(17*k+row),wide),mat)
-					block.rotation.y = atan2(-1.375*n.z,0.968*n.x)
-					block.rotation.x = 0.041*sin(k*8.4)
-					if k%7 in [1,2,5] and row!=1:
-						for j in 3:
-							var tuft := _bead(block,0.045,moss)
-							tuft.position = Vector3(0.164,0.068-0.028*j,0.06*sin(k+j))
-							tuft.scale = Vector3(0.59,0.74,1.6-0.39*j)
+			var limestone := _metal("c4ac8e",0.16)
+			limestone.metallic = 0.02
+			limestone.vertex_color_use_as_albedo = true
+			CRAFT.finish(limestone,1.48,1.12,1.0)
+			_piece(scenery,preload("res://scripts/event/well_masonry.gd").build(),limestone,Vector3.ZERO)
+			# Recessed mortar closes hairline gaps without filling the shaft.
+			var mortar := _metal("302923",0.025)
+			mortar.metallic = 0.0
+			var core := CRAFT.turn(PackedVector2Array([Vector2(1.27,0),Vector2(1.48,0),Vector2(1.48,0.38),Vector2(1.27,0.38),Vector2(1.27,0)]))
+			_piece(scenery,core,mortar,Vector3.ZERO).scale.z = 0.704
 			# Offset timber gantry keeps the drop and the mage in sight.
 			for x: float in [-1.24,1.24]:
 				var p := Vector3(x,0.76,-0.44)
