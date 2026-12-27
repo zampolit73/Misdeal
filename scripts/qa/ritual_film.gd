@@ -145,6 +145,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			print("CONTACT ",tag," ",deal.rolled_out," ",deal.rolled_in," ",deal.contact_error)
 			if deal.contact_error>0.012 or deal.rolled_in!=rest or (movie and deal.rolled_out!=all_cards):
 				return fail("card edge lost contact")
+			if tag=="well" and (props.impact<0.0 or props.parts[0].visible): return fail("coin did not enter water")
 			if movie and props.contact<0.015: return fail("contact")
 			if not paid or RunState.has_active_card() or RunState.cards_resolved != 1: return fail("resolve")
 			print("RESULT ",tag," ", RunState.gold," ",RunState.party_roles," ",RunState.get_event_outcome(id)," travel ",not root.travel_context.is_empty())
