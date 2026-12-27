@@ -12,6 +12,8 @@ const JET := Vector3(1.03,SURFACE,-1.47)
 
 const BASIN := Vector3(0,1.448,-1.48)
 var bounce: OmniLight3D
+var spray: Array[MeshInstance3D] = []
+var hit := Vector3.ZERO
 var grip: GRASP
 var ink: ShaderMaterial
 var story: int
@@ -64,6 +66,16 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 	if story==0:
 		print_view.position = BASIN
 		page.size = Vector2(3.12,2.12)
+		page.subdivide_width = 91
+		page.subdivide_depth = 63
+		var water := _metal("76b1bb",0.42)
+		water.albedo_texture = null
+		water.metallic = 0.19
+		water.roughness = 0.12
+		for i in 11:
+			var drop := _bead(self,0.012+0.005*cos(i*3.7),water)
+			drop.hide()
+			spray.append(drop)
 	print_view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	light = OmniLight3D.new()
 	light.omni_range = 1.7
@@ -175,8 +187,14 @@ func _bead(root: Node3D, radius: float, mat: Material) -> MeshInstance3D:
 
 
 func _coin() -> Node3D:
-	var disk := _disc(self,0.137,0.045,brass,Vector3.ZERO)
-	_rim(disk,0.115,0.012,brass,Vector3.UP*0.024)
+	var finish := brass
+	if story==0:
+		finish = _metal("c18c47",0.15)
+		finish.metallic_specular = 0.27
+		finish.roughness_texture = null
+		finish.roughness = 0.62
+	var disk := _disc(self,0.137,0.045,finish,Vector3.ZERO)
+	_rim(disk,0.115,0.012,finish,Vector3.UP*0.024)
 	for k in 9:
 		var angle := k*TAU/9
 		_disc(disk,0.008,0.006,gilding,Vector3(0.092*cos(angle),0.028,0.092*sin(angle)),6)
@@ -235,7 +253,7 @@ func _well(payment: int) -> void:
 	var tip := grip.pad(1)
 	# Warm candle bounce on the hand, independently of the cold water.
 	bounce.position = tip+Vector3(0.21,0.23,0.51)
-	bounce.light_energy = enter*(1.0-retreat)*(0.21+0.36*lift+0.13*sin(PI*cast))
+	bounce.light_energy = enter*(1.0-retreat)*(0.18+0.21*lift+0.08*sin(PI*cast))
 	contact = maxf(contact,enter*(1.0-smoothstep(0.04,0.15,tip.distance_to(seat))))
 	var pulse := maxf(0.0,after-impact) if impact>=0.0 else 0.0
 	light.light_color = Color("cf2530") if payment==1 else (Color("ffc173") if gold else Color("68d4ee"))
@@ -266,8 +284,21 @@ func _well(payment: int) -> void:
 	token.visible = release==Vector3.ZERO or token.position.y>BASIN.y
 	if not token.visible and impact<0.0:
 		impact = after
+		hit = Vector3(token.position.x,BASIN.y,token.position.z)
 		ink.set_shader_parameter("strike",Vector2((token.position.x-BASIN.x)/1.23,(token.position.z-BASIN.z)/0.82))
 	ink.set_shader_parameter("after",after-impact if impact>=0.0 else -1.0)
+	if gold and impact>=0.0:
+		for i in spray.size():
+			var t := after-impact-0.009*(i%4)
+			var speed := 1.82+0.50*sin(i*4.68)
+			var height := t*(speed-4.905*t)
+			var drop := spray[i]
+			drop.visible = height>0.0
+			if not drop.visible: continue
+			var angle := 2.39996*i
+			var spread := 0.07+(0.55+0.29*cos(i*7.4))*t
+			drop.position = hit+Vector3(cos(angle)*spread,height,sin(angle)*spread)
+			drop.scale.y = 1.0+0.53*absf(speed-9.81*t)
 
 
 func _coins(dt: float) -> void:
@@ -420,25 +451,40 @@ func _dress_table() -> void:
 			var core := CRAFT.turn(PackedVector2Array([Vector2(1.27,0),Vector2(1.48,0),Vector2(1.48,0.38),Vector2(1.27,0.38),Vector2(1.27,0)]))
 			_piece(scenery,core,mortar,Vector3.ZERO).scale.z = 0.704
 			# Offset timber gantry keeps the drop and the mage in sight.
+			var oak := _metal("976040",0.18)
+			oak.metallic = 0.035
+			CRAFT.finish(oak,2.6,0.94,1.0,Vector3(1.45,0.12,1.45))
+			var hemp := _metal("b09368",0.18)
+			hemp.metallic = 0.0
+			var bands := _metal("55443b",0.08)
 			for x: float in [-1.24,1.24]:
 				var p := Vector3(x,0.76,-0.44)
-				_cut(scenery,p,Vector3(0.16,0.94,0.172),saddle)
+				_cut(scenery,p,Vector3(0.16,0.94,0.172),oak)
 				for y: float in [0.51,1.067,1.204]:
 					_cut(scenery,Vector3(x,y,p.z),Vector3(0.194,0.068,0.194),iron)
 					_disc(scenery,0.026,0.026,brass,Vector3(x,y,p.z+0.102),8).rotation.x = PI/2
-				_cut(scenery,Vector3(x,0.63,-0.22),Vector3(0.102,0.62,0.11),saddle).rotation.x = -0.79
+				_cut(scenery,Vector3(x,0.63,-0.22),Vector3(0.102,0.62,0.11),oak).rotation.x = -0.79
 			axle.position = Vector3(0,1.067,-0.44)
-			_disc(axle,0.079,2.97,saddle,Vector3.ZERO).rotation.z = PI/2
+			_disc(axle,0.079,2.97,oak,Vector3.ZERO).rotation.z = PI/2
 			for x: float in [-1.39,-0.93,-0.42,1.39]:
 				_disc(axle,0.11,0.065,brass,Vector3.RIGHT*x,14).rotation.z = PI/2
-			for n in 12:
-				_rim(axle,0.093,0.019,limestone,Vector3.RIGHT*(-0.88+0.037*n)).rotation.z = PI/2
+			for x: float in [-1.09,0.98,1.09]:
+				_disc(axle,0.092,0.062,bands,Vector3.RIGHT*x,16).rotation.z = PI/2
+				for k in 4:
+					_bead(axle,0.016,brass).position = Vector3(x,0.093*cos(k*PI/2),0.093*sin(k*PI/2))
+			# One continuous coil around the rotating drum.
+			var coil := Curve3D.new()
+			for j in 241:
+				var a := TAU*j/20.0
+				coil.add_point(Vector3(-0.88+0.41*j/240.0,0.093*sin(a),0.093*cos(a)))
+			coil.bake_interval = 0.014
+			_wind(axle,coil,hemp)
 			_cut(axle,Vector3(-1.49,0.137,0),Vector3(0.064,0.315,0.068),brass)
 			_disc(axle,0.058,0.235,saddle,Vector3(-1.61,0.275,0)).rotation.z = PI/2
-			_disc(clasp,0.019,1.0,limestone,Vector3.UP*0.5)
+			_disc(clasp,0.019,1.0,hemp,Vector3.UP*0.5)
 			_rim(clasp,0.079,0.014,iron,Vector3.DOWN*0.066).rotation.x = PI/2
 			var profile := PackedVector2Array([Vector2(0.11,-0.32),Vector2(0.138,-0.31),Vector2(0.166,-0.113),Vector2(0.14,-0.11),Vector2(0.114,-0.29)])
-			_piece(clasp,CRAFT.turn(profile),saddle,Vector3.ZERO)
+			_piece(clasp,CRAFT.turn(profile),oak,Vector3.ZERO)
 			_rim(clasp,0.166,0.014,brass,Vector3.DOWN*0.13)
 			_rim(clasp,0.141,0.014,iron,Vector3.DOWN*0.282)
 		1:
@@ -499,6 +545,7 @@ func _follow_through() -> void:
 	scenery.position.y = SURFACE+0.006-0.81*(1.0-enter)
 	match story:
 		0:
+			ink.set_shader_parameter("bucket",after-0.43)
 			var lower := smoothstep(0.04,0.87,after)
 			var lift := smoothstep(0.94,1.93,after) if choice in [0,1] else 0.0
 			var depth := 0.32*lower-0.39*lift
@@ -528,3 +575,20 @@ func _follow_through() -> void:
 		if story==4:
 			ember.scale *= maxf(0.012,ruby.emission_energy_multiplier*0.61)
 			ember.position.x = 0.12+sin(k*7)*0.21+0.18*sin(PI*respond)
+
+
+func _wind(parent: Node3D, path: Curve3D, fiber: Material) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for j in path.point_count-1:
+		for k in 7:
+			for c: int in [0,1,2,2,1,3]:
+				var i := j+(c&1)
+				var a := TAU*(k+(c>>1))/7.0
+				var p := path.get_point_position(i)
+				var normal := Vector3.RIGHT*cos(a)+Vector3(0,p.y,p.z).normalized()*sin(a)
+				st.set_normal(normal)
+				st.add_vertex(p+normal*0.016)
+	st.index()
+	fiber.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_piece(parent,st.commit(),fiber,Vector3.ZERO)

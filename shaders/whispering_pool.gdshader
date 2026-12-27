@@ -1,59 +1,63 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never;
 uniform sampler2D painting : source_color, filter_linear;
-
 uniform sampler2D portrait : source_color, filter_linear;
 uniform bool rescue = false;
-uniform vec3 touch;
 uniform vec2 strike;
 uniform float age = 0.0;
 uniform float after = -1.0;
 uniform int payment = 0;
+uniform float bucket = -1.0;
 
-float hash(vec2 p) {
-	return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.546);
+vec2 basin(vec2 uv) { return (uv-0.5)*vec2(3.12/1.23,2.12/0.82); }
+float wave(float r, float t) {
+	float x = r-1.68*t;
+	return cos(36.0*x)*exp(-8.0*abs(x)-1.65*t)*smoothstep(0.0,0.046,t);
 }
-
-void fragment() {
-	vec2 p = (UV-0.5)*vec2(1.2683,1.2927)*2.0;
-	float rise = smoothstep(0.0,0.6,age);
-	p /= mix(vec2(0.55,0.14),vec2(1.0),rise);
+void vertex(){
+	vec2 p = basin(UV);
+	float t = payment==3 ? 0.0 : max(after,0.0);
+	float r = length((p-strike)*vec2(1.23,0.82));
+	float mask = 1.0-smoothstep(0.74,1.01,length(p));
+	float crest = exp(-44.0*abs(r-0.076-0.49*t))*sin(3.14159*clamp(t/0.25,0.0,1.0));
+	// The rear swell lifts the ghost's face into the shallow viewing angle.
+	float swell = (1.0-smoothstep(-0.64,0.44,p.y))*0.13*smoothstep(0.3,1.15,age);
+	VERTEX.y += mask*(swell*(1.0-smoothstep(0.0,0.54,t)) + (payment==2 ? 0.154 : 0.035)*crest + 0.052*wave(r,t) + 0.009*sin(11.0*p.x+age*2.4+p.y*6.0));
+}
+void fragment(){
+	vec2 p = basin(UV);
+	float rise = smoothstep(0.0,0.66,age);
 	float d = length(p);
-	float a = atan(p.y,p.x+0.00001);
-	float wet = smoothstep(0.1,0.96,d);
-	float delay = 0.0;
-	float impact = max(0.0,after-delay);
-	float vanish = smoothstep(0.0,0.86,impact);
-	float ripples = sin(39.0*d-4.1*age+0.77*sin(a*4.0+age));
-	float pulse = distance(p,strike)-impact*1.95;
-	float rings = sin(48.0*pulse)*exp(-9.0*abs(pulse))*step(0.0001,impact);
-	float radius = distance(p,touch.xy);
-	rings += touch.z * sin(43.0*radius-9.0*age)*exp(-4.2*radius);
-	float shift = 0.007*ripples + 0.004*sin(age*3.1+p.y*26.0)+0.05*rings;
-	vec2 face_uv = vec2(p.x*0.53+0.534+shift,p.y*0.60+0.516+shift*0.85);
-	vec3 face = texture(portrait,clamp(face_uv,vec2(0.0),vec2(1.0))).rgb;
-	vec3 fleck = texture(painting,vec2(0.5)+p*0.38+shift).rgb;
-	vec3 water = vec3(0.013,0.068,0.094)+fleck*0.3+vec3(0.03,0.095,0.12)*(1.0-wet);
-	float reveal = smoothstep(0.28,1.05,age)*(1.0-vanish)*(1.0-smoothstep(0.43,0.81,d));
-	if(rescue) {
-		water = mix(water,face*vec3(0.71,1.03,1.06)+vec3(0.014,0.085,0.105),reveal*0.94);
+	float t = max(0.0,after);
+	float r = length((p-strike)*vec2(1.23,0.82));
+	float rings = wave(r,t)+0.36*wave(r,max(0.0,t-0.16));
+	if(payment==3) rings = 0.0;
+	float b = length((p+vec2(0.53,0.42))*vec2(1.23,0.82));
+	rings += 0.44*wave(b,max(0.0,bucket))+0.28*wave(b,max(0.0,bucket-0.62));
+	float flow = sin(p.x*11.0+age*1.8+p.y*3.3)+0.65*sin(23.0*p.y-age*2.1+2.8*p.x);
+	float fine = sin(p.y*63.0+flow*2.1+age*1.6);
+	vec2 shift = vec2(flow*0.009+fine*0.004,0.018*flow)+rings*0.087*(p-strike)/max(r,0.08);
+	vec3 bed = texture(painting,vec2(0.5)+p*0.37+shift).rgb;
+	vec3 water = vec3(0.014,0.057,0.072)+bed*0.2+vec3(0.016,0.061,0.082)*(1.0-d);
+	if(rescue){
+		vec2 q = p-vec2(0.045,-0.12);
+		vec2 uv = q*vec2(0.56,0.39)+vec2(0.51,0.5)+shift;
+		vec3 face = texture(portrait,clamp(uv,vec2(0.0),vec2(1.0))).rgb;
+		float mask = 1.0-smoothstep(0.35,0.84,length(q*vec2(1.35,0.99)));
+		float reveal = smoothstep(0.38,1.32,age)*(1.0-smoothstep(0.0,0.61,t));
+		water = mix(water,face*vec3(1.03,1.39,1.48)+vec3(0.018,0.067,0.083),mask*reveal);
 	}
-	water += vec3(0.10,0.25,0.30)*(0.09*ripples+0.37*rings+0.28*wet);
-	water += vec3(0.21,0.50,0.55)*pow(max(0.0,sin(d*26.0+age*2.7+sin(a*5.0+age))),12.0)*wet*0.29;
-	if(payment == 1) {
-		water = mix(water,vec3(0.32,0.009,0.018)*(1.0-0.36*wet),smoothstep(d-0.17,d+0.12,impact*1.7+0.08*sin(a*7.0+age))*step(0.01,impact));
+	float flicker = abs(abs(p.x+shift.x*2.8)-0.74+0.12*p.y);
+	water += vec3(0.85,0.51,0.21)*exp(-29.0*flicker)*smoothstep(-0.52,1.0,fine+0.32*flow);
+	water += vec3(0.06,0.17,0.21)*(0.15*fine+0.12*flow+0.76*rings);
+	water += vec3(0.54,0.8,0.86)*pow(max(0.0,rings),2.0);
+	if(payment==1){
+		float stain = smoothstep(r-0.06,r+0.09,t*1.42+0.063*flow)*smoothstep(0.0,0.1,t);
+		water = mix(water,vec3(0.31,0.013,0.023)*(0.84+0.16*flow),stain);
 	}
-	if(payment == 2) {
-		water += vec3(0.95,0.66,0.33)*exp(-6.0*d-3.5*impact)*step(0.01,impact);
-	}
-	water *= 1.0-(payment == 3 ? 0.87 : 0.34)*vanish;
-	// Broken warm reflections along the two candle-facing banks.
-	float slope = shift*3.0+0.027*sin(p.y*48.0+p.x*13.0+age*1.4);
-	float path = abs(abs(p.x+slope)-0.74+0.16*p.y);
-	float glint = exp(-37.0*path)*smoothstep(-0.3,0.85,ripples+0.6*rings);
-	water *= 1.0-0.74*smoothstep(0.72,1.01,d);
-	water += vec3(0.72,0.40,0.13)*glint;
-	water += vec3(0.24,0.42,0.47)*pow(abs(rings),2.0);
-	ALBEDO = water;
+	if(payment==2) water += vec3(0.75,0.46,0.17)*exp(-7.0*r-3.7*t)*smoothstep(0.0,0.08,t);
+	water *= 1.0-0.71*smoothstep(0.74,1.04,d);
+	water *= 1.0-(payment==3 ? 0.9 : 0.26)*smoothstep(0.0,0.92,t);
+	ALBEDO = max(water,vec3(0.0));
 	ALPHA = rise*(1.0-smoothstep(1.0,1.06,d));
 }

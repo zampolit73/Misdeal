@@ -255,7 +255,7 @@ func _on_pay_coin() -> void:
 		_disable_choices()
 		RunState.gold -= COIN_PRICE
 		RunState.recruit_companion("mage", "Вы выкупили его у Шепчущего колодца за двадцать пять монет.")
-		result_label.text = "Монеты исчезают без всплеска. Колодец отпускает молодого мага.\nТеперь он идёт с вами."
+		result_label.text = "Монеты исчезают в глубине. Колодец отпускает молодого мага.\nТеперь он идёт с вами."
 		_show_result("rescue_gold")
 		return
 
@@ -279,7 +279,7 @@ func _on_pay_coin() -> void:
 			]
 	else:
 		var artifact := RunState.get_artifact(artifact_id)
-		result_label.text = "Монета исчезает без всплеска. Со дна всплывает реликвия: %s." % artifact.title
+		result_label.text = "Монета исчезает в глубине. Со дна всплывает реликвия: %s." % artifact.title
 
 	_show_result(action)
 

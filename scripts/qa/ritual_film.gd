@@ -59,6 +59,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 	var button: Button = table.offer_buttons[0]
 	if button.get_meta("card_id","") != id: return fail("missing offer")
 	var index := 0
+	var spray_frames := 0
 	var root: Node
 	var start_index := -1
 	var paid := false
@@ -83,6 +84,12 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 		if (index>0 and not camera.global_transform.is_equal_approx(pose)) or not is_equal_approx(camera.fov,lens):
 			return fail("camera drift %s %d %s" % [tag,index,camera.global_transform])
 		var props := stage.get_node("RitualProps")
+		if tag=="well":
+			for drop in props.spray:
+				if drop.visible:
+					if props.impact<0.0: return fail("early splash")
+					spray_frames += 1
+					break
 		if tag=="well" and props.choice==1 and props.after>=0.34 and props.after<=1.03:
 			var held := props.parts[0] as Node3D
 			if not held.visible or held.position.distance_to(props.grip.pinch(1))>0.1:
@@ -149,6 +156,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			print("CONTACT ",tag," ",deal.rolled_out," ",deal.rolled_in," ",deal.contact_error)
 			if deal.contact_error>0.012 or deal.rolled_in!=rest or (movie and deal.rolled_out!=all_cards):
 				return fail("card edge lost contact")
+			if tag=="well" and spray_frames<4: return fail("missing splash")
 			if tag=="well" and (props.impact<0.0 or props.parts[0].visible): return fail("coin did not enter water")
 			if movie and props.contact<0.015: return fail("contact")
 			if not paid or RunState.has_active_card() or RunState.cards_resolved != 1: return fail("resolve")
