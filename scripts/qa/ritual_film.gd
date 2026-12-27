@@ -63,7 +63,9 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 	var start_index := -1
 	var paid := false
 	button.pressed.emit()
+	var next_frame := 0
 	for frame in 205:
+		next_frame = frame+1
 		await RenderingServer.frame_post_draw
 		if movie: shot("%s_%03d" % [tag,frame])
 		if not is_instance_valid(root):
@@ -156,9 +158,15 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 		root.continue_button.pressed.emit()
 		for i in 400:
 			await RenderingServer.frame_post_draw
-			if i==23: shot("travel")
+			if tag=="well": shot("well_%03d" % (next_frame+i))
+			if i==23:
+				if tree.root.find_children("*","Node",true,false).all(func(n: Node) -> bool: return n.scene_file_path!="res://scenes/travel/travel_transition.tscn"):
+					return fail("missing live travel overlay")
+				shot("travel")
 			if not is_instance_valid(root):
-				await tree.create_timer(0.9).timeout
+				for tail in 22:
+					await RenderingServer.frame_post_draw
+					if tag=="well": shot("well_%03d" % (next_frame+i+1+tail))
 				shot("returned")
 				if tree.current_scene.scene_file_path != "res://scenes/table/table.tscn": return fail("route")
 				print("RETURN ",tree.current_scene.scene_file_path)
