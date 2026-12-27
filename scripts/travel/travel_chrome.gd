@@ -14,7 +14,9 @@ static var full_capture := false
 static func all_scenes() -> bool:
 	if full_capture: return true
 	var preferences := ConfigFile.new()
-	return preferences.load(SETTINGS) == OK and preferences.get_value("journey", "all", false) == true
+	# Respect explicit opt-outs, including files containing only repeat history.
+	if preferences.load(SETTINGS) != OK: return true
+	return preferences.get_value("journey", "all", true) == true
 
 static func should_show(id: String, action: String) -> bool:
 	if all_scenes(): return true

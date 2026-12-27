@@ -14,24 +14,12 @@ float hash(vec2 p) {
 	return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.546);
 }
 
-// The front lies on the felt. Roll the far part of the apparition up
-// behind the prop, in front of the robe, retaining ordinary depth tests.
-void vertex() {
-	float back = max(0.0,0.60-UV.y);
-	VERTEX.y += 1.40*back;
-	VERTEX.z += 2.64*back;
-}
-
 void fragment() {
-	vec2 p = (UV-0.5)*vec2(2.72,2.77);
+	vec2 p = (UV-0.5)*vec2(1.2683,1.2927)*2.0;
 	float rise = smoothstep(0.0,0.6,age);
 	p /= mix(vec2(0.55,0.14),vec2(1.0),rise);
 	float d = length(p);
 	float a = atan(p.y,p.x+0.00001);
-	float sector = (a+3.141593)*4.4563384;
-	float edge = min(fract(sector),1.0-fract(sector));
-	float seed = hash(vec2(floor(sector),8.0));
-	float grit = hash(floor(p*vec2(177.0,56.0)));
 	float wet = smoothstep(0.1,0.96,d);
 	float delay = 0.0;
 	float impact = max(0.0,after-delay);
@@ -59,16 +47,13 @@ void fragment() {
 		water += vec3(0.95,0.66,0.33)*exp(-6.0*d-3.5*impact)*step(0.01,impact);
 	}
 	water *= 1.0-(payment == 3 ? 0.87 : 0.34)*vanish;
-	float rim = d + (grit-0.5)*0.012+0.014*(seed-0.5);
-	vec3 stone = vec3(0.32,0.265,0.209)*(0.60+seed*0.5+grit*0.3-p.y*0.30)+fleck*0.33;
-	stone *= 0.24+0.76*smoothstep(0.017,0.055,edge);
-	stone *= 1.0-0.66*smoothstep(0.946,0.978,rim);
-	stone += vec3(0.73,0.49,0.24)*(1.0-smoothstep(0.001,0.018,abs(rim-0.938)))*0.77;
-	stone += vec3(0.16,0.36,0.37)*(1.0-smoothstep(0.001,0.024,abs(rim-0.842)));
-	vec3 col = mix(water,stone,smoothstep(0.81,0.84,rim));
-	float wall = 1.0-smoothstep(0.98,1.01,rim);
-	vec3 outside = mix(vec3(0.008,0.011,0.015),vec3(0.14,0.33,0.38),max(0.0,-p.y)*0.6);
-	vec4 result = vec4(mix(outside,col,wall),rise*mix(0.59*(1.0-smoothstep(0.97,1.35,d)),1.0,wall));
-	ALBEDO = result.rgb;
-	ALPHA = result.a;
+	// Broken warm reflections along the two candle-facing banks.
+	float slope = shift*3.0+0.027*sin(p.y*48.0+p.x*13.0+age*1.4);
+	float path = abs(abs(p.x+slope)-0.74+0.16*p.y);
+	float glint = exp(-37.0*path)*smoothstep(-0.3,0.85,ripples+0.6*rings);
+	water *= 1.0-0.74*smoothstep(0.72,1.01,d);
+	water += vec3(0.72,0.40,0.13)*glint;
+	water += vec3(0.24,0.42,0.47)*pow(abs(rings),2.0);
+	ALBEDO = water;
+	ALPHA = rise*(1.0-smoothstep(1.0,1.06,d));
 }

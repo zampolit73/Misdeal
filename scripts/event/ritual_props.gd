@@ -10,6 +10,7 @@ const READY := [1.32,1.57,1.04,1.35,1.84]
 const SURFACE := 1.132
 const JET := Vector3(1.03,SURFACE,-1.47)
 
+const BASIN := Vector3(0,1.448,-1.48)
 var grip: GRASP
 var ink: ShaderMaterial
 var story: int
@@ -59,6 +60,9 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 	page.size = Vector2(6.08 if story==0 else 5.76,3.60)
 	page.subdivide_depth = 19
 	var print_view := _piece(self,page,ink,Vector3(0,SURFACE,-1.94))
+	if story==0:
+		print_view.position = BASIN
+		page.size = Vector2(3.12,2.12)
 	print_view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	light = OmniLight3D.new()
 	light.omni_range = 1.7
@@ -208,36 +212,47 @@ func _glow(at: Vector3, power: float) -> void:
 
 
 func _well(payment: int) -> void:
-	var trace := smoothstep(0.58,1.53,age)
-	var enter := smoothstep(0.04,0.92,age)
+	var gold := payment==2
 	var paid := payment in [1,2]
-	var drop := smoothstep(0.0,0.64,after) if paid else 0.0
-	var retreat := smoothstep(0.69,1.51,after) if paid else smoothstep(0.0,0.88,after)
-	var at := Vector3(1.92-trace*0.66,1.15+0.32*sin(PI*enter),-1.69+0.54*trace)
-	at = at.lerp(Vector3(0.02,1.58,-1.46),drop)
-	at.y += 0.27*sin(PI*retreat)
-	var hold := smoothstep(0.0,0.27,after)*(1.0-smoothstep(0.63,0.91,after))
-	grip.reach(1,enter*(1.0-retreat),at,0.11+0.86*hold,0.75+0.31*drop)
+	var enter := smoothstep(0.16,1.12,age)
+	var lift := smoothstep(0.12,0.63,after)
+	var cast := smoothstep(0.47,0.94,after)
+	var retreat := smoothstep(1.03,1.84,after) if paid else smoothstep(0.0,0.89,after)
+	var seat := Vector3(1.84,SURFACE+0.026,-1.18)
+	var at := seat+Vector3.UP*(0.012+0.33*sin(PI*enter))
+	if paid:
+		at = at.lerp(Vector3(1.37 if gold else 0.84,2.02,-1.24),lift)
+		at = at.lerp(Vector3(0.28,1.92,-1.41),cast)
+	at.y += 0.28*sin(PI*retreat)
+	var hold := smoothstep(0.0,0.14,after)*(1.0-smoothstep(0.91,1.08,after)) if gold else 0.0
+	grip.reach(1,enter*(1.0-retreat),at,0.11+0.87*hold,0.72+0.37*cast,0.51*lift)
 	var tip := grip.pad(1)
-	contact = maxf(contact,enter*(1.0-smoothstep(0.025,0.085,absf(tip.y-SURFACE))))
-	_glow(tip,0.46*enter*(1.0-retreat))
+	contact = maxf(contact,enter*(1.0-smoothstep(0.04,0.15,tip.distance_to(seat))))
+	var pulse := maxf(0.0,after-impact) if impact>=0.0 else 0.0
+	light.light_color = Color("cf2530") if payment==1 else (Color("ffc173") if gold else Color("68d4ee"))
+	_glow(BASIN,enter*(0.39+sin(PI*cast)*0.36+1.05*exp(-pulse*4.0)*minf(1.0,pulse*21.0))*(1.0-retreat*0.8))
 	ink.set_shader_parameter("payment",payment)
-	ink.set_shader_parameter("touch",Vector3(tip.x*2.72/6.08,(tip.z+1.94)*2.77/3.60,enter*(1.0-smoothstep(1.16,1.31,tip.y))))
+	var coin := parts[0]
+	coin.visible = age>0.45
+	coin.scale = Vector3.ONE*maxf(0.001,smoothstep(0.45,0.71,age))
+	coin.position = seat
 	if not paid: return
-	var token := parts[0 if payment==2 else 1]
-	var point := grip.pinch(1) if payment==2 else tip
+	var token := coin if gold else parts[1]
+	var point := grip.pinch(1) if gold else tip
 	if release == Vector3.ZERO:
-		token.position = point+Vector3.DOWN*(0.09 if payment==2 else 0.055)
-		if after>=0.65: release = token.position
-	var fall := maxf(0.0,after-0.65)
+		token.position = seat.lerp(point+Vector3.DOWN*0.074,smoothstep(0.07,0.26,after)) if gold else point+Vector3.DOWN*0.055
+		if after>=0.94: release = token.position
+	var fall := maxf(0.0,after-0.94)
 	if release != Vector3.ZERO:
-		token.position = release+Vector3(-0.49*fall,-4.905*fall*fall,0.07*fall)
-	token.rotation.x = 1.04+fall*8.0
-	token.scale = Vector3.ONE*maxf(0.001,smoothstep(0.02,0.21,after))
-	token.visible = token.position.y>SURFACE
-	if not token.visible and impact<0.0 and after>=0.65:
+		token.position = release+Vector3(-0.63*fall,-4.905*fall*fall,0.07*fall)
+	token.rotation.x = 1.24*lift+fall*8.0
+	token.rotation.z = 0.5*sin(PI*cast)
+	if not gold:
+		token.scale = Vector3.ONE*maxf(0.001,smoothstep(0.46,0.91,after))
+	token.visible = release==Vector3.ZERO or token.position.y>BASIN.y
+	if not token.visible and impact<0.0:
 		impact = after
-		ink.set_shader_parameter("strike",Vector2(token.position.x*2.72/6.08,(token.position.z+1.94)*2.77/3.60))
+		ink.set_shader_parameter("strike",Vector2((token.position.x-BASIN.x)/1.23,(token.position.z-BASIN.z)/0.82))
 	ink.set_shader_parameter("after",after-impact if impact>=0.0 else -1.0)
 
 
@@ -379,36 +394,52 @@ func _dress_table() -> void:
 	CRAFT.finish(saddle,1.7,0.58,1.0,Vector3(0.5,1.8,1.5))
 	match story:
 		0:
-			# The water curls upwards at the rear. Seat the windlass on the
-			# near bank, away from both the portrait and the paying hand.
-			for row in 2:
-				for k in 9:
-					var angle := 0.35+0.308*(k+0.5*row)
-					var point := Vector3(-1.295+0.636*cos(angle),0.065+0.125*row,0.042+0.46*sin(angle))
-					var size := Vector3(0.141+0.053*sin(angle),0.13+0.009*sin(k*3.1),0.228)
-					var block := _cut(scenery,point,size,slate if (k+row)%3 else iron)
-					block.rotation.y = atan2(0.46*cos(angle),0.636*sin(angle))
-					block.rotation.x = 0.053*sin(k*4.1)
-			for side: int in [-1,1]:
-				var pillar := Vector3(-1.294+side*0.417,0.331,0.294)
-				_cut(scenery,pillar,Vector3(0.12,0.662,0.133),saddle)
-				_cut(scenery,pillar-Vector3.UP*0.191,Vector3(0.255,0.28,0.312),slate)
-				for y: float in [0.29,0.582]:
-					_disc(scenery,0.107,0.059,brass,Vector3(pillar.x,y,pillar.z),8)
-				_disc(scenery,0.033,0.026,gilding,pillar+Vector3(0,0.126,0.066),10).rotation.x = PI/2
-			axle.position = Vector3(-1.294,0.589,0.294)
-			_disc(axle,0.064,1.068,iron,Vector3.ZERO).rotation.z = PI/2
-			for n in 13:
-				_rim(axle,0.093,0.024,gilding if n%5==0 else saddle,Vector3.RIGHT*(n-6)*0.044).rotation.z = PI/2
-			_cut(axle,Vector3(-0.543,0.085,0),Vector3(0.044,0.199,0.043),brass)
-			_disc(axle,0.041,0.158,saddle,Vector3(-0.633,0.173,0)).rotation.z = PI/2
-			_disc(clasp,0.014,1.0,gilding,Vector3.UP*0.5)
-			var hook := _rim(clasp,0.048,0.013,iron,Vector3.ZERO)
-			hook.rotation.x = PI/2
-			var bucket := PackedVector2Array([Vector2(0.075,-0.158),Vector2(0.093,-0.154),Vector2(0.113,-0.032),Vector2(0.094,-0.025),Vector2(0.08,-0.137)])
-			_piece(clasp,CRAFT.turn(bucket),saddle,Vector3.ZERO)
-			_rim(clasp,0.106,0.013,brass,Vector3.DOWN*0.042)
-			_rim(clasp,0.091,0.01,brass,Vector3.DOWN*0.134)
+			CRAFT.pool(scenery,Vector3.ZERO,Vector2(4.65,3.1))
+			var moss := _metal("526044",0.12)
+			var limestone := _metal("b69b77",0.21)
+			var shale := _metal("897e71",0.19)
+			for stone in [moss,limestone,shale]:
+				stone.metallic = 0.02
+				CRAFT.finish(stone,2.4,1.45,1.0)
+			# Tangential courses, broken joints and projecting capstones.
+			for row in 3:
+				for k in 26:
+					var a := TAU*(k+0.5*(row%2))/26.0
+					var n := Vector3(cos(a),0,sin(a))
+					var center := Vector3(1.375*n.x,0.074+0.145*row,0.968*n.z)
+					var wide := Vector2(1.375*n.z,0.968*n.x).length()*0.246
+					var cap := row==2
+					var mat: StandardMaterial3D = limestone if cap and k%4!=0 else (shale if (k+row)%3 else slate)
+					var block := _cut(scenery,center+n*0.012*sin(k*7.1),Vector3(0.365 if cap else 0.315,0.152+0.013*sin(17*k+row),wide),mat)
+					block.rotation.y = atan2(-1.375*n.z,0.968*n.x)
+					block.rotation.x = 0.041*sin(k*8.4)
+					if k%7 in [1,2,5] and row!=1:
+						for j in 3:
+							var tuft := _bead(block,0.045,moss)
+							tuft.position = Vector3(0.164,0.068-0.028*j,0.06*sin(k+j))
+							tuft.scale = Vector3(0.59,0.74,1.6-0.39*j)
+			# Offset timber gantry keeps the drop and the mage in sight.
+			for x: float in [-1.24,1.24]:
+				var p := Vector3(x,0.76,-0.44)
+				_cut(scenery,p,Vector3(0.16,0.94,0.172),saddle)
+				for y: float in [0.51,1.067,1.204]:
+					_cut(scenery,Vector3(x,y,p.z),Vector3(0.194,0.068,0.194),iron)
+					_disc(scenery,0.026,0.026,brass,Vector3(x,y,p.z+0.102),8).rotation.x = PI/2
+				_cut(scenery,Vector3(x,0.63,-0.22),Vector3(0.102,0.62,0.11),saddle).rotation.x = -0.79
+			axle.position = Vector3(0,1.067,-0.44)
+			_disc(axle,0.079,2.97,saddle,Vector3.ZERO).rotation.z = PI/2
+			for x: float in [-1.39,-0.93,-0.42,1.39]:
+				_disc(axle,0.11,0.065,brass,Vector3.RIGHT*x,14).rotation.z = PI/2
+			for n in 12:
+				_rim(axle,0.093,0.019,limestone,Vector3.RIGHT*(-0.88+0.037*n)).rotation.z = PI/2
+			_cut(axle,Vector3(-1.49,0.137,0),Vector3(0.064,0.315,0.068),brass)
+			_disc(axle,0.058,0.235,saddle,Vector3(-1.61,0.275,0)).rotation.z = PI/2
+			_disc(clasp,0.019,1.0,limestone,Vector3.UP*0.5)
+			_rim(clasp,0.079,0.014,iron,Vector3.DOWN*0.066).rotation.x = PI/2
+			var profile := PackedVector2Array([Vector2(0.11,-0.32),Vector2(0.138,-0.31),Vector2(0.166,-0.113),Vector2(0.14,-0.11),Vector2(0.114,-0.29)])
+			_piece(clasp,CRAFT.turn(profile),saddle,Vector3.ZERO)
+			_rim(clasp,0.166,0.014,brass,Vector3.DOWN*0.13)
+			_rim(clasp,0.141,0.014,iron,Vector3.DOWN*0.282)
 		1:
 			# Slumped leather pouch, mouth facing the scatter.
 			clasp.position = Vector3(-0.67,0.179,-0.38)
@@ -467,14 +498,17 @@ func _follow_through() -> void:
 	scenery.position.y = SURFACE+0.006-0.81*(1.0-enter)
 	match story:
 		0:
-			var turn := smoothstep(0.21,1.28,after)
-			axle.rotation.x = -TAU*turn+0.037*sin(age*2.4)
-			var swing := 0.051*sin(age*4.2)*(1.0-turn)
-			clasp.position = Vector3(-1.294+swing,0.404-0.265*turn,0.20)
+			var lower := smoothstep(0.04,0.87,after)
+			var lift := smoothstep(0.94,1.93,after) if choice in [0,1] else 0.0
+			var depth := 0.32*lower-0.39*lift
+			axle.rotation.x = -depth/0.093
+			var swing := 0.024*sin(age*3.2)+0.106*sin(10.0*maxf(after,0.0))*lower*exp(-1.6*maxf(0.0,after-0.86))
+			var length := 0.307+depth
+			clasp.position = axle.position+Vector3(-0.65+swing,-sqrt(length*length-swing*swing),0.093)
 			var line := clasp.get_child(0) as MeshInstance3D
-			var end := Vector3(-swing,0.589-clasp.position.y,0.0)
+			var end := axle.position+Vector3(-0.65,0,0.093)-clasp.position
 			line.position = end*0.5
-			line.scale.y = end.length()
+			line.scale.y = length
 			line.rotation.z = atan2(swing,end.y)
 		1:
 			clasp.rotation.x = 0.23*sin(PI*enter)+sin(respond*PI)*0.29
