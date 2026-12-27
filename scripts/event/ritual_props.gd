@@ -14,6 +14,14 @@ const BASIN := Vector3(0,1.448,-1.48)
 var bounce: OmniLight3D
 var spray: Array[MeshInstance3D] = []
 var hit := Vector3.ZERO
+var surface: MeshInstance3D
+var ground: MeshInstance3D
+var crank: MeshInstance3D
+var ritual_complete := false
+var crank_samples := 0
+var crank_error := 0.0
+var carry_samples := 0
+var carry_error := 0.0
 var grip: GRASP
 var ink: ShaderMaterial
 var story: int
@@ -64,6 +72,7 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 	page.subdivide_depth = 19
 	var print_view := _piece(self,page,ink,Vector3(0,SURFACE,-1.94))
 	if story==0:
+		surface = print_view
 		print_view.position = BASIN
 		page.size = Vector2(3.12,2.12)
 		page.subdivide_width = 91
@@ -214,13 +223,15 @@ func advance(t: float, elapsed: float, selected: int, payment: int, dt: float) -
 	ink.set_shader_parameter("age",age)
 	ink.set_shader_parameter("after",after)
 	match story:
-		0: _well(payment)
+		0:
+			_follow_through()
+			_well(payment)
 		1: _coins(dt)
 		2: _altar(dt)
 		3: _chains()
 		4: _coals()
-	_follow_through()
 	if story!=0:
+		_follow_through()
 		ink.set_shader_parameter("choice",choice)
 	get_parent().call("_update_contact")
 
@@ -238,10 +249,18 @@ func _glow(at: Vector3, power: float) -> void:
 func _well(payment: int) -> void:
 	var gold := payment==2
 	var paid := payment in [1,2]
-	var enter := smoothstep(0.16,1.12,age)
+	var enter := smoothstep(0.72,1.21,age)
 	var lift := smoothstep(0.15,0.61,after)
 	var cast := smoothstep(0.64,1.09,after)
 	var retreat := smoothstep(1.21,1.94,after) if paid else smoothstep(0.0,0.89,after)
+	_direct_well()
+	if age<0.72 or after>=2.17:
+		bounce.light_energy = 0.0
+		light.light_energy = 0.0
+		parts[0].hide()
+		parts[1].hide()
+		for drop in spray: drop.hide()
+		return
 	var seat := Vector3(1.84,SURFACE+0.026,-1.18)
 	var at := seat+Vector3.UP*(0.012+0.33*sin(PI*enter))
 	if paid:
@@ -261,7 +280,7 @@ func _well(payment: int) -> void:
 	ink.set_shader_parameter("payment",payment)
 	var coin := parts[0]
 	coin.visible = age>0.45
-	coin.scale = Vector3.ONE*maxf(0.001,smoothstep(0.45,0.71,age))
+	coin.scale = Vector3.ONE*maxf(0.001,smoothstep(0.72,0.94,age))
 	coin.position = seat
 	if not paid: return
 	var token := coin if gold else parts[1]
@@ -439,7 +458,12 @@ func _dress_table() -> void:
 	CRAFT.finish(saddle,1.7,0.58,1.0,Vector3(0.5,1.8,1.5))
 	match story:
 		0:
-			CRAFT.pool(scenery,Vector3.ZERO,Vector2(4.65,3.1))
+			ground = CRAFT.pool(self,Vector3(0,SURFACE+0.006,-1.48),Vector2(4.65,3.1))
+			for side: float in [-1.0,1.0]:
+				# Bronze lifting handles set into opposite stones.
+				var handle := _rim(scenery,0.119,0.032,brass,Vector3(side*1.53,0.253,0.0))
+				handle.rotation.x = PI*0.5
+				_disc(scenery,0.066,0.08,iron,Vector3(side*1.51,0.252,0)).rotation.z = PI/2
 			var limestone := _metal("c4ac8e",0.16)
 			limestone.metallic = 0.02
 			limestone.vertex_color_use_as_albedo = true
@@ -480,7 +504,9 @@ func _dress_table() -> void:
 			coil.bake_interval = 0.014
 			_wind(axle,coil,hemp)
 			_cut(axle,Vector3(-1.49,0.137,0),Vector3(0.064,0.315,0.068),brass)
-			_disc(axle,0.058,0.235,saddle,Vector3(-1.61,0.275,0)).rotation.z = PI/2
+			crank = _disc(axle,0.065,0.302,saddle,Vector3(-1.64,0.275,0))
+			crank.rotation.z = PI/2
+			_disc(crank,0.078,0.048,brass,Vector3.UP*0.146)
 			_disc(clasp,0.019,1.0,hemp,Vector3.UP*0.5)
 			_rim(clasp,0.079,0.014,iron,Vector3.DOWN*0.066).rotation.x = PI/2
 			var profile := PackedVector2Array([Vector2(0.11,-0.32),Vector2(0.138,-0.31),Vector2(0.166,-0.113),Vector2(0.14,-0.11),Vector2(0.114,-0.29)])
@@ -545,9 +571,9 @@ func _follow_through() -> void:
 	scenery.position.y = SURFACE+0.006-0.81*(1.0-enter)
 	match story:
 		0:
-			ink.set_shader_parameter("bucket",after-0.43)
-			var lower := smoothstep(0.04,0.87,after)
-			var lift := smoothstep(0.94,1.93,after) if choice in [0,1] else 0.0
+			ink.set_shader_parameter("bucket",after-0.32)
+			var lower := smoothstep(0.02,0.59,after)
+			var lift := smoothstep(0.66,1.20,after) if choice in [0,1] else 0.0
 			var depth := 0.32*lower-0.39*lift
 			axle.rotation.x = -depth/0.093
 			var swing := 0.024*sin(age*3.2)+0.106*sin(10.0*maxf(after,0.0))*lower*exp(-1.6*maxf(0.0,after-0.86))
@@ -592,3 +618,47 @@ func _wind(parent: Node3D, path: Curve3D, fiber: Material) -> void:
 	st.index()
 	fiber.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_piece(parent,st.commit(),fiber,Vector3.ZERO)
+
+
+# The prop is a summoned miniature. Hands close on the handles before
+# it takes weight, and the retreat reverses that path after the cards clear.
+func _direct_well() -> void:
+	var arrive := smoothstep(0.19,0.72,age)
+	var remove := smoothstep(2.46,3.11,after)
+	var appear := smoothstep(0.11,0.35,age)*(1.0-smoothstep(2.83,3.11,after))
+	var travel_weight := 1.0-arrive+remove
+	var rise := 0.44*travel_weight+0.115*sin(PI*travel_weight)
+	var offset := Vector3(-0.39*travel_weight,rise,-0.41*travel_weight)
+	scenery.position = Vector3(0,SURFACE+0.006,-1.48)+offset
+	scenery.scale = Vector3.ONE*maxf(0.001,appear)
+	scenery.visible = appear>0.01
+	surface.visible = scenery.visible
+	surface.position = scenery.position+Vector3.UP*0.31*appear
+	surface.scale = scenery.scale
+	ground.visible = scenery.visible
+	ground.position.x = scenery.position.x
+	ground.position.z = scenery.position.z
+	ground.scale = scenery.scale*(1.0-0.48*travel_weight)
+	var collect := smoothstep(2.17,2.45,after)*(1.0-smoothstep(3.04,3.25,after))
+	var place := smoothstep(0.12,0.33,age)*(1.0-smoothstep(0.72,1.02,age))
+	var carry := maxf(collect,place)
+	if carry>0.0:
+		for hand in 2:
+			var side := hand*2.0-1.0
+			var handle := scenery.position+Vector3(side*1.64,0.29,0.0)*maxf(0.32,appear)
+			grip.reach(hand,carry,handle,0.82,0.62,0.62)
+			if carry>=0.999 and appear>=0.999:
+				carry_samples += 1
+				carry_error = maxf(carry_error,grip.pad(hand).distance_to(handle))
+	# Follow the actual rotating wood in world space, including the return
+	# stroke. Release before the dealer takes back the unchosen Tarot.
+	var wind := smoothstep(0.92,1.30,age)*(1.0-smoothstep(1.20,1.32,after))
+	if wind>0.0:
+		var aim := crank.global_position+Vector3(0.0,0.041,0.04)
+		grip.reach(0,wind,aim,0.88,0.54+0.12*sin(axle.rotation.x),0.76+0.2*cos(axle.rotation.x))
+		if after>=0.0 and after<=1.20 and wind>=0.999:
+			crank_samples += 1
+			crank_error = maxf(crank_error,grip.pad(0).distance_to(aim))
+	if not ritual_complete and choice>=0 and ((choice==2 and after>=0.88) or impact>=0.0):
+		ritual_complete = true
+		grip.body.react_to(["satisfaction","curiosity","contempt"][choice])

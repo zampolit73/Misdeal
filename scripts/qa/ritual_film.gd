@@ -156,6 +156,10 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			print("CONTACT ",tag," ",deal.rolled_out," ",deal.rolled_in," ",deal.contact_error)
 			if deal.contact_error>0.012 or deal.rolled_in!=rest or (movie and deal.rolled_out!=all_cards):
 				return fail("card edge lost contact")
+			if tag=="well":
+				print("WELL_BLOCKING ",props.carry_samples," ",props.carry_error," ",props.crank_samples," ",props.crank_error)
+				if props.carry_samples<12 or props.crank_samples<20 or props.carry_error>0.055 or props.crank_error>0.055: return fail("lost well grip")
+				if props.scenery.visible or props.surface.visible or props.ground.visible or not props.ritual_complete: return fail("well not cleared")
 			if tag=="well" and spray_frames<4: return fail("missing splash")
 			if tag=="well" and (props.impact<0.0 or props.parts[0].visible): return fail("coin did not enter water")
 			if movie and props.contact<0.015: return fail("contact")
