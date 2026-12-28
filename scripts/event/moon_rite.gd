@@ -5,7 +5,10 @@ const GRASP := preload("res://scripts/event/ritual_grasp.gd")
 const CRAFT := preload("res://scripts/event/relic_craft.gd")
 const ASH := preload("res://scripts/event/well_ash.gd")
 const DIE := preload("res://shaders/moon_dial.gdshader")
-const BASE := Vector3(0,1.138,-1.425)
+# Leave room behind the hinged upper arc for the fitted cowl and beard.
+# This is a constant object scale, independent of input or zoom.
+const BASE := Vector3(0,1.138,-0.791)
+const SIZE := 0.823
 const STUD := [Vector3(-0.981,0.163,0),Vector3(0.698,0.206,0)]
 enum Act { KEEP, SELL, BURN, LEAVE }
 
@@ -59,12 +62,13 @@ func _init(parent: Node3D, grip: GRASP, assembly: Node3D, mechanism: Node3D, car
 	lift = carriage
 	host.add_child(body)
 	body.position = BASE
+	body.scale = Vector3.ONE*SIZE
 	body.add_child(lift)
 	lift.add_child(frame)
 	frame.add_child(outer)
 	frame.add_child(inner)
 	body.add_child(token)
-	shadow = CRAFT.pool(host,BASE,Vector2(5.92,2.68))
+	shadow = CRAFT.pool(host,BASE,Vector2(5.92,2.68)*SIZE)
 	brass = _finish("c6904d",0.74,0.57,0.21)
 	iron = _finish("46575a",0.63,0.74,0.13)
 	silver = _finish("bdc9cb",0.83,0.36,0.19)
@@ -155,7 +159,7 @@ func _dial() -> void:
 
 func _cinders() -> void:
 	var quad := BoxMesh.new()
-	quad.size = Vector3(0.021,0.037,0.012)
+	quad.size = Vector3(0.028,0.043,0.016)
 	var soot := StandardMaterial3D.new()
 	soot.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	soot.vertex_color_use_as_albedo = true
@@ -200,7 +204,7 @@ func _hands(t: float, stroke: float) -> void:
 		var weight := reach*(1.-smoothstep(release,release+0.166,t))
 		if weight<=0.0: continue
 		var change := smoothstep(0.575,0.746,t) if takes else 0.0
-		var lip := token.to_global(Vector3(0.369*(2*h-1),0.045,0.046))
+		var lip := token.to_global(Vector3(0.369*(2*h-1),0.045,-0.164))
 		var goal := knob.lerp(lip,change)+Vector3.UP*(0.173*sin(change*PI)+0.164*sin(PI*weight))
 		hands.reach(h,weight,goal,0.31+0.21*stroke+0.22*change,0.79+0.18*change,0.31)
 		if weight>0.999 and change==0.0:
@@ -220,16 +224,16 @@ func _resolve(t: float, socket: Transform3D) -> void:
 	if branch==Act.KEEP or branch==Act.SELL:
 		var sell := branch==Act.SELL
 		var u := smoothstep(0.746,1.059,t)
-		var end := Vector3(-1.729,0.527,-0.059) if sell else Vector3(1.947,0.071,0.277)
-		var p := socket.origin.lerp(end,u)+Vector3(0,0.461,0.428)*sin(PI*u)
-		token.transform = Transform3D(socket.basis.slerp(Basis(Vector3.RIGHT,1.58 if sell else 0.04),u),p)
+		var end := Vector3(-1.946,0.533,-0.227) if sell else Vector3(2.083,0.071,-0.142)
+		var p := socket.origin.lerp(end,u)+Vector3(0,0.49,0.411)*sin(PI*u)
+		token.transform = Transform3D(socket.basis.slerp(Basis(Vector3.RIGHT,2.78 if sell else 0.04),u),p)
 		token.visible = not sell or u<1.0
 		for i in (6 if sell else 2):
 			var v := clampf((t-0.877-i*0.047)/0.391,0,1)
 			var coin := coins[i]
 			coin.visible = v>0
 			if not coin.visible: continue
-			var land := Vector3((-1.0 if not sell else 1.0)*(1.68+0.147*(i%3)),0.035+0.051*(i/3),0.413-0.251*(i%3))
+			var land := Vector3((-1.0 if not sell else 1.0)*(1.68+0.147*(i%3)),0.035+0.051*(i/3),0.154-0.258*(i%3))
 			coin.position = (socket.origin+Vector3.BACK*0.21).lerp(land,v)+Vector3.UP*0.954*v*(1.-v)
 			coin.rotation = Vector3(v*TAU,2.399*i,sin(v*PI)*0.52)
 			if v>=1.: paid = i+1
@@ -258,11 +262,11 @@ func advance(age: float, t: float, selected: int) -> void:
 	var up := smoothstep(0.17,0.56,t)-smoothstep(1.515,2.185,t)
 	if branch==Act.LEAVE: up -= reverse-smoothstep(1.515,2.185,t)
 	var weight := smoothstep(0.27,0.76,age)
-	lift.position.y = 0.462+0.536*up
+	lift.position.y = 0.774+0.409*up-0.369*reverse
 	for stem in stems:
 		stem.position.y = (0.343+lift.position.y)*0.5
 		stem.scale.y = lift.position.y-0.343
-	frame.rotation.x = 0.227+0.593*up-0.221*reverse
+	frame.rotation.x = 0.346+0.701*up-0.34*reverse
 	outer.rotation.y = 0.225-0.734*drive
 	inner.rotation.y = -0.27+0.961*drive
 	var socket := frame.transform
