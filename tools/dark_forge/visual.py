@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+import os
 import statistics
 from pathlib import Path
 
@@ -86,19 +87,29 @@ def motion(samples, times):
                 max_capture_interval_ms=max(b-a for a,b in zip(times,times[1:])))
 
 
+def verify_set(names, expected):
+    if not names or len(names) != len(set(names)):
+        raise ValueError("empty or duplicated scene captures")
+    if expected is not None and sorted(names) != sorted(expected):
+        raise ValueError(f"Capture set mismatch: expected {expected}, received {names}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
     parser.add_argument("--reference", type=Path)
     parser.add_argument("--tracks", type=Path)
     parser.add_argument("--revision", required=True)
+    parser.add_argument("--expected", nargs="+")
     args = parser.parse_args()
     folder = args.folder
     def read(p):
         return json.loads(p.read_text(encoding="utf-8"))
     ref = read(args.reference) if args.reference else {}
     report = dict(revision=args.revision, reference=ref.get("revision"), scenes={}, comparison={})
-    for image in sorted(folder.glob("[0-9][0-9]-*.png")):
+    images = sorted(folder.glob("[0-9][0-9]-*.png"))
+    verify_set([image.stem[3:] for image in images], args.expected)
+    for image in images:
         name = image.stem[3:]
         actual = measure(image)
         report["scenes"][name] = actual
@@ -109,8 +120,6 @@ def main():
         print("FORGE_DELTA", name, json.dumps(result))
         if result["review"]:
             print("::warning::Visual review required for", name, result["review"])
-    if not report["scenes"]:
-        raise ValueError("no numbered scene captures")
     report["motion"] = motion(read(folder/"d417/modal-samples.json"), read(folder/"d417/timings.json"))
     if "motion" in ref and report["motion"]["max_y_step"] > ref["motion"]["max_y_step"] * 1.25 + 1:
         report["comparison"]["modal"] = dict(review=["motion"])
@@ -118,6 +127,12 @@ def main():
     print("FORGE_MOTION", json.dumps(report["motion"]))
     report["tracks"] = tracks(read(args.tracks)) if args.tracks else None
     (folder/"forge-visual.json").write_text(json.dumps(report, indent=2))
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            print("### Visual review ·", args.revision, file=f)
+            print("Technical comparison only. Inspect the original frames before acceptance.\n", file=f)
+            for scene, row in report["comparison"].items():
+                print("-", scene, "—", ", ".join(row["review"]) or "within thresholds", file=f)
     if report["tracks"]:
         raise SystemExit("Actor track limits exceeded")
 

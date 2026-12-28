@@ -28,15 +28,9 @@
 
 **Закованный пленник · 28 декабря 2026.** Ключ лежит на двух опорах, короткий стержень подводится к замочной скважине по дуге внутри досягаемости Хранителя. После освобождения рыцарь прижимает кулак к нагруднику. На общем столе Хранитель натягивает цепь, отпирает замок ключом, забирает деньги или оставляет рыцаря в оковах. Сцена читает подтверждённый выбор, найм и награды остаются в act_choice. Оригинальная 3D-фигура и звенья строятся в scripts/event/captive_*.gd. Для повтора в Table ritual native playback есть captive, key, search, forsake, irons и controls. Сравнивать с af24de4a. На плейтесте проверить, понятна ли разница между освобождением за золото и разрывом оков с игровой камеры.
 
-## 2026-12-28 — [DARK FORGE 8 hybrid](forge/MOBILE.md)
+## 2026-12-29 — [DARK FORGE via GitHub](forge/SESSION.md)
 
-Phone sessions can use GitHub main without a desktop or tunnel. The coordination workflow produces a revision-specific task summary and JSON. Windows sign-in is opt-in via desktop.py install. File updates are explicit and fast-forward only. The hosted tunnel limitation below is independent of this workflow.
-
-## 2026-12-28 — DARK FORGE Studio 8 on demand
-
-Verified the isolated VPS snapshot `569f3bc` over a local Unix socket. Four tools, dashboard and 40 tasks passed. No public port or automatic Git sync. The tunnel service passed local health checks and is enabled at boot. A ChatGPT workspace is linked. ChatGPT and Work loaded the instructions. Remote MCP is blocked. Local readiness passed but control-plane polling returned HTTP 403 (unsupported region). Confirm a supported hosting location and successful polling before testing both clients. See [UNIFIED](forge/UNIFIED.md).
-
-**DARK FORGE 8 · хост · 28 декабря 2026.** Облачный пакет Studio прошёл проверку инструкции в новых сеансах ChatGPT и Work. Отдельный личный туннель зарегистрирован. Запуск на постоянном хосте и чтение реального dashboard из облака ещё не подтверждены. [Локальный запуск](forge/UNIFIED.md).
+Use GitHub main and the same revision's coordination summary for Work, Claude and Codex. The former VPS service was removed. No MCP is needed. Internal Windows checks discard the game after validation. Distribution remains blocked pending the rights review and owner approval. Visual warnings still require human review.
 
 **Studio 8.0 RC1 · Подключение · 28 декабря 2026.** [Проверка транспорта](forge/UNIFIED.md) проходит через локальный прокси tunnel-client 0.0.23. Реальные вызовы в частном плагине ChatGPT и Work остаются открытыми до авторизации и запуска постоянного клиента. Встроенный интерфейс принимает оба формата ответа MCP.
 
