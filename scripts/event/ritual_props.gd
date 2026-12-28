@@ -17,6 +17,10 @@ var hit := Vector3.ZERO
 var surface: MeshInstance3D
 const WELL_TRACE := preload("res://scripts/event/well_trace.gd")
 var ground: WELL_TRACE
+const FRONT := preload("res://scripts/event/well_ash.gd")
+const FOLEY := preload("res://scripts/event/well_foley.gd")
+var ash_front: FRONT
+var foley: FOLEY
 var crank: MeshInstance3D
 var ritual_complete := false
 var crank_samples := 0
@@ -130,6 +134,9 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 				ember.position = Vector3(0.13+0.25*sin(i*2.35),1.161,-1.48+0.17*cos(i*2.35))
 				ember.scale.y = 0.68
 	_dress_table()
+	if story==0:
+		ash_front = FRONT.new(self,scenery)
+		foley = FOLEY.new()
 	if story>=2:
 		var heat := _metal("ffac42",2.4)
 		for i in 18:
@@ -227,6 +234,7 @@ func advance(t: float, elapsed: float, selected: int, payment: int, dt: float) -
 		0:
 			_follow_through()
 			_well(payment)
+			foley.advance(self,age,after,choice,impact)
 		1: _coins(dt)
 		2: _altar(dt)
 		3: _chains()
@@ -632,14 +640,15 @@ func _direct_well() -> void:
 	var up := clampf((after-2.51)/0.59,0.0,1.0)
 	var remove := up*up*(2.0-up)
 	var travel_weight := 1.0-smoothstep(0.0,1.0,down)+remove
-	var appear := smoothstep(0.12,0.35,age)*(1.0-smoothstep(2.84,3.12,after))
+	var appear := smoothstep(0.07,0.65,age)*(1.0-smoothstep(2.55,3.14,after))
 	var rise := 0.42*(1.0-down*down)+0.49*remove
 	var load_angle := 0.043*travel_weight*sin(PI*appear*0.5)
 	scenery.rotation.z = load_angle
 	scenery.position = Vector3(-0.39*travel_weight,SURFACE+0.006+rise+1.7*load_angle,-1.48-0.41*travel_weight)
-	scenery.scale = Vector3.ONE*maxf(0.001,appear)
+	ash_front.draw(scenery,appear,after>=2.55)
 	scenery.visible = appear>0.01
-	surface.visible = scenery.visible
+	surface.visible = appear>0.4
+	ink.set_shader_parameter("presence",smoothstep(0.4,0.62,appear))
 	surface.transform = scenery.transform*Transform3D(Basis.IDENTITY,Vector3.UP*0.31)
 	ink.set_shader_parameter("settle",age-0.71)
 	var collect := smoothstep(2.17,2.45,after)*(1.0-smoothstep(3.04,3.25,after))
@@ -648,11 +657,11 @@ func _direct_well() -> void:
 	if carry>0.0:
 		for hand in 2:
 			var side := hand*2.0-1.0
-			var handle := scenery.position+scenery.basis.orthonormalized()*Vector3(side*1.64,0.29,0.0)*maxf(0.32,appear)
+			var handle := scenery.position+scenery.basis.orthonormalized()*Vector3(side*1.64,0.29,0.0)
 			var weight := smoothstep(0.36,0.64,age)*(1.0-smoothstep(0.73,0.98,age))
 			var brace := smoothstep(2.22,2.49,after)*(1.0-smoothstep(2.83,3.12,after))
 			grip.reach(hand,carry,handle,0.74+0.22*(weight+brace),0.62,0.52+0.32*(weight+brace))
-			if carry>=0.999 and appear>=0.999:
+			if carry>=0.999 and appear>=0.42:
 				carry_samples += 1
 				carry_error = maxf(carry_error,grip.pad(hand).distance_to(handle))
 	# Follow the actual rotating wood in world space, including the return

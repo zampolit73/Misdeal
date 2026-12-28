@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never;
 uniform sampler2D painting : source_color, filter_linear;
 uniform sampler2D portrait : source_color, filter_linear;
+uniform float presence = 1.0;
 uniform bool rescue = false;
 uniform vec2 strike;
 uniform float age = 0.0;
@@ -57,11 +58,21 @@ void fragment(){
 	water += vec3(0.54,0.8,0.86)*pow(max(0.0,rings),2.0);
 	if(payment==1){
 		float stain = smoothstep(r-0.06,r+0.09,t*1.42+0.063*flow)*smoothstep(0.0,0.1,t);
-		water = mix(water,vec3(0.31,0.013,0.023)*(0.84+0.16*flow),stain);
+		float vein = pow(max(0.0,cos(atan(p.y,p.x+0.00001)*11.0+flow+3.0*r-2.0*t)),6.0);
+		float heart = exp(-12.0*abs(t-0.08))+0.7*exp(-12.0*abs(t-0.32));
+		water = mix(water,vec3(0.41,0.012,0.022)*(0.65+0.16*flow+vein*(0.59+heart)),stain);
 	}
-	if(payment==2) water += vec3(0.75,0.46,0.17)*exp(-7.0*r-3.7*t)*smoothstep(0.0,0.08,t);
+	if(payment==2) {
+		float halo = exp(-31.0*abs(r-1.48*t))*(1.0-smoothstep(0.45,0.82,t));
+		water += vec3(1.0,0.59,0.17)*(exp(-7.0*r-3.7*t)+halo)*smoothstep(0.0,0.08,t);
+	}
+	if(payment==3){
+		float iris = 1.08-1.31*smoothstep(0.15,1.08,t)+0.044*flow;
+		water *= 1.0-smoothstep(iris-0.1,iris+0.02,d);
+		water += vec3(0.22,0.51,0.73)*exp(-34.0*abs(iris-d))*smoothstep(0.0,0.24,t);
+	}
 	water *= 1.0-0.71*smoothstep(0.74,1.04,d);
 	water *= 1.0-(payment==3 ? 0.9 : 0.26)*smoothstep(0.0,0.92,t);
 	ALBEDO = max(water,vec3(0.0));
-	ALPHA = rise*(1.0-smoothstep(1.0,1.06,d));
+	ALPHA = presence*rise*(1.0-smoothstep(1.0,1.06,d));
 }

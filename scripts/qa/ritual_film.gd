@@ -60,6 +60,8 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 	if button.get_meta("card_id","") != id: return fail("missing offer")
 	var index := 0
 	var spray_frames := 0
+	var variant := tag in ["blood","leave"]
+	var heard := {}
 	var traces := Vector2i.ZERO
 	var root: Node
 	var start_index := -1
@@ -69,7 +71,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 	for frame in 205:
 		next_frame = frame+1
 		await RenderingServer.frame_post_draw
-		if movie: shot("%s_%03d" % [tag,frame])
+		if movie or variant: shot("%s_%03d" % [tag,frame])
 		if not is_instance_valid(root):
 			root = table.get_node_or_null("TableEncounter") if is_instance_valid(table) else null
 			if root == null:
@@ -85,6 +87,20 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 		if (index>0 and not camera.global_transform.is_equal_approx(pose)) or not is_equal_approx(camera.fov,lens):
 			return fail("camera drift %s %d %s" % [tag,index,camera.global_transform])
 		var props := stage.get_node("RitualProps")
+		if tag=="well" or variant:
+			if not props.scenery.scale.is_equal_approx(Vector3.ONE): return fail("well resized")
+			for key in props.foley.played:
+				if heard.has(key): continue
+				heard[key] = true
+				var entry: Array = props.foley.played[key]
+				var sample := str(entry[0])
+				print("WELL_SFX ",tag," ",frame," ",sample," ",entry[1]," ",entry[2])
+				if sample=="water":
+					preload("res://scripts/event/well_foley.gd")._water().save_to_wav(out.path_join("water.wav"))
+				else:
+					var file := FileAccess.open(out.path_join(sample+".ogg"),FileAccess.WRITE)
+					file.store_buffer(FileAccess.get_file_as_bytes("res://assets/audio/act1/"+sample+".ogg"))
+					file.close()
 		if tag=="well":
 			if props.ground.visible and props.ground.strength>0.45:
 				if props.after<0.0: traces.x += 1
@@ -134,7 +150,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			print("IN EVENT ", tag, " ",camera.global_transform)
 			for card in view._cards:
 				print("CHOICE ",card.get_global_rect()," ",card.accessibility_description)
-		if index == (80 if movie else 26):
+		if index == (80 if movie else (53 if variant else 26)):
 			if view._cards[slot].disabled: return fail("disabled")
 			if not view._cards[slot].has_focus(): return fail("focus")
 			var key := InputEventKey.new()
@@ -145,7 +161,8 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			lift.pressed = false
 			get_viewport().push_input(lift,true)
 			paid = true
-		if index == (158 if movie else 99):
+		if index == (158 if movie else (131 if variant else 99)):
+			if (tag=="well" or variant) and (not heard.has(["pulse","drop","empty"][slot]) or not heard.has("withdraw")): return fail("missed well sound")
 			var rest: int = all_cards ^ (1<<slot)
 			if deal.collected!=rest or deal.taken_touch!=rest: return fail("wrong pickup")
 			for i in view._cards.size():
