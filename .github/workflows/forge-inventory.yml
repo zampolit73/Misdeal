@@ -9,14 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            .github/workflows
-            tools/dark_forge
-      - run: |
-          echo tools-start
-          git ls-files | grep -Ei '(windows|export|win64|build.*exe|handoff|conflict|session|brief|visual.qa)' | grep -Ei '\.(py|yml|cfg|gd|ps1|sh)$' | tail -80
-          echo tools-end
-          curl -fsSL --retry 2 https://api.github.com/repos/godotengine/godot/releases/tags/4.7.2-stable | jq -r '.assets[]|select(.name|test("export_templates.tpz$|win64.exe.zip$"))|[.name,.digest,.size]|@tsv'
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/godotengine/godot/releases/tags/4.7.2-stable --jq '.assets[]|select(.name|test("export_templates.tpz$|win64.exe.zip$"))|[.name,.digest,.size]|@tsv' || :
+          curl -fsSL --retry 2 https://github.com/godotengine/godot/releases/download/4.7.2-stable/SHA512-SUMS.txt | grep -E '(templates.tpz|win64.exe.zip)$'
