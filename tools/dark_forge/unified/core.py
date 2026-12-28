@@ -144,3 +144,57 @@ class Studio:
             plan=forge.dispatch(board,list(paths),risks)
         return dict(role=lead, skill=roles.get(lead),plan=plan,
                     brief=self.legacy('design',['--role',lead]).decode()[:600] if self.native else None)
+
+    def handoff(self, key):
+        t=next((t for t in self.board() if t['id']==key),None)
+        if not t:
+            raise ValueError('Unknown task')
+        data=json.loads(self.legacy('forge',['next','--id',key])) if self.native else t
+        return dict(project=self.p['id'],task=key,revision=self.revision(),goal=t['goal'],
+            constraints=self.p['constraints'],decisions=self.p['sources']['decision'],
+            references=[t.get('source'),t.get('source_revision')],acceptance=t.get('gates',[]),
+            status=t['status'],results=t.get('checks',{}),risks=t.get('failures',[]),
+            next=t.get('next'),role=t['role'],owner=t.get('owner'),cycle=data.get('cycle'),
+            dependencies=data.get('waiting_for'),plan=data.get('plan'),evidence_revision=t.get('revision'))
+
+    def execute(self, action, q=''):
+        if not isinstance(q,str) or len(q)>400 or any(ord(c)<32 for c in q) or q.strip().startswith('-'):
+            raise ValueError('Invalid input')
+        q=q.strip()
+        start=time.perf_counter()
+        self.metrics['requests']+=1
+        try:
+            if action=='dashboard': return self.dashboard()
+            if action=='tasks':
+                return [{k:t.get(k) for k in ('id','role','status','goal','next')} for t in self.board()
+                        if q.casefold() in (t['id']+' '+t['goal']+' '+t['status']).casefold()]
+            if action=='handoff': return self.handoff(q)
+            if action=='search': return self.search(q)
+            if action=='decisions': return self.search(q,'decision')
+            if action=='knowledge': return self.library(q)
+            if action=='route':
+                goal,*paths=q.split('|')
+                return self.route(goal,[s.strip() for s in paths])
+            if action in ('design','ux','art'):
+                role={'design':'designer','ux':'ui','art':'director'}[action]
+                return self.legacy('design',[q,'--role',role]).decode() if self.native else self.search(q)
+            if action=='quality':
+                return dict(board=self.legacy('forge',['validate']).decode(),scope=self.route(q),
+                            acceptance='Not granted. Verify evidence on the target revision.')
+            if action=='references':
+                from opengame import search
+                return search(q)
+            if action=='settings':
+                return dict(profile=self.p,external_filters=os.getenv('DF_OPENGAME')=='1',access='read only')
+            if action=='metrics': return dict(self.metrics)
+            if action=='history': return self.git('log','-8','--format=%h %cs %s')
+            if action=='files': return [f for f in self.git('ls-files').splitlines() if q.casefold() in f.casefold()][:40]
+            if action=='compare':
+                from frames import compare
+                return compare(self,q)
+            raise ValueError('Unknown action')
+        except Exception:
+            self.metrics['errors']+=1
+            raise
+        finally:
+            self.metrics['ms']+=round((time.perf_counter()-start)*1000,2)
