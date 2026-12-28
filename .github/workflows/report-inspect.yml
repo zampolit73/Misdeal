@@ -17,6 +17,8 @@ jobs:
           if ! command -v xvfb-run >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y xvfb libgl1-mesa-dri; fi
           export LIBGL_ALWAYS_SOFTWARE=1
           mkdir -p /tmp/pics
+          timeout 80s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . -s res://addons/gut/gut_cmdln.gd -gtest=res://tests/unit/test_combat_report_visual_v1.gd -gconfig= -gexit -glog=1 2>&1 | tee /tmp/pics/report-unit.log
+          grep 'All tests passed' /tmp/pics/report-unit.log
           python3 - <<'PY'
           from pathlib import Path
           path = Path("scripts/dev/combat_planning_capture.gd")
@@ -53,5 +55,5 @@ jobs:
             /tmp/pics/campaign_combat_report*.png
             /tmp/pics/visual_v4_edit_order.png
             /tmp/pics/editor*.png
-            /tmp/pics/out.log
+            /tmp/pics/*.log
           retention-days: 7

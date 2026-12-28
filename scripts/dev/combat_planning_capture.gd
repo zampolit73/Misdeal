@@ -502,39 +502,4 @@ func capture_campaign_report() -> void:
 	assert(driver.report_health == snapshot and state.hero_current_hp == saved)
 	assert(driver.review_button.has_focus())
 	assert(not is_instance_valid(driver.review_dialog))
-	await verify_report_examples()
 	print("COMBAT_REPORT_NATIVE_PASS: production outcome, grouped executor history, scroll and close")
-
-
-func verify_report_examples() -> void:
-	var report = load("res://scripts/battle/planning/battle_report_visual.gd").new()
-	current_scene.add_child(report)
-	var events := {
-		"mage": [{"kind":"death", "time":7.3, "wave":1}],
-		"knight": [
-			{"kind":"start", "time":5.1, "wave":1, "order":"Охота / Целитель → стрелок"},
-			{"kind":"end", "time":13.1, "wave":1, "reason":"timeout", "elapsed":8.0},
-			{"kind":"start", "time":13.1, "wave":1, "order":"Натиск / Ближайший"},
-			{"kind":"target", "time":13.1, "wave":1, "actual":"Скелет [#6]"},
-			{"kind":"target", "time":17.4, "wave":1, "actual":"Скелет [#5]"},
-		],
-	}
-	var before := events.duplicate(true)
-	var hp := {"mage":{"hp":43.2, "cap":96.0}, "knight":{"hp":52.0, "cap":180.0}}
-	report.present("Проверка", events, true, hp)
-	assert(report.summary.get_node("Detail_mage").text.contains("45%"))
-	assert(report.summary.get_node("HP_mage").text == "44 / 96 HP")
-	assert(report.summary.get_node("Event_knight").text.contains("8 с"))
-	assert(report.summary.get_node("Detail_knight").text.contains("Скелет [#6]"))
-	assert(events == before)
-	report.present("Проверка", events, false, {})
-	assert(not report.summary.has_node("HP_mage") and not report.summary.has_node("Party"))
-	assert(not report.summary.get_node("Detail_mage").text.contains("Вернулся"))
-	events.knight.append({"kind":"start", "time":0.0, "wave":2, "order":"Оборона / Ближайший"})
-	report.present("Проверка", events, true, hp)
-	assert(report.summary.get_node("Event_knight").text.begins_with("Волна 2"))
-	assert(not report.summary.get_node("Detail_knight").text.contains("Скелет"))
-	report.present("Проверка", {}, false, {})
-	assert(report.summary.has_node("Empty"))
-	report.close()
-	await frame()

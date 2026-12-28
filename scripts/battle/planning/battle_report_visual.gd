@@ -2,7 +2,6 @@ extends CanvasLayer
 ## Read-only campaign report. Only the campaign adapter owns combat history.
 const SKIN := preload("res://scripts/battle/planning/battle_plan_skin.gd")
 const SUMMARY := preload("res://scripts/battle/planning/battle_report_summary.gd")
-const PLAN := preload("res://scripts/battle/planning/hero_battle_plan.gd")
 const PLATE := "res://assets/pixel/ui/combat_report_v1/report_plate.webp"
 const PANEL_SIZE := Vector2(1000, 588)
 const INK := Color("382317")
@@ -278,10 +277,10 @@ func _add_section(role: String, log: Array) -> void:
 		divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		divider.custom_minimum_size.x = 1
 		row.add_child(divider)
-		var category := _label("Action", event_text.get_slice(": ", 0), 19, Color("742918") if raw.kind in ["end", "death"] else INK, _bold)
+		var category := _label("Action", event_text[0], 19, Color("742918") if raw.kind in ["end", "death"] else INK, _bold)
 		category.custom_minimum_size.x = 191
 		row.add_child(category)
-		var event_label := _label("Event", event_text.trim_prefix(category.text).trim_prefix(": "), 19, INK, _font)
+		var event_label := _label("Event", event_text[1], 19, INK, _font)
 		event_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		event_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		row.add_child(event_label)
@@ -293,19 +292,15 @@ func _add_section(role: String, log: Array) -> void:
 	if count == 0:
 		section.add_child(_label("Empty", "Боевых событий нет.", 19, INK, _font))
 
-static func describe_event(item: Dictionary) -> String:
+static func describe_event(item: Dictionary) -> Array[String]:
 	match str(item.get("kind", "")):
-		"start": return "Приказ: " + str(item.order)
-		"end":
-			var reason := str(item.reason)
-			var localized := "Лимит истёк" if reason == "timeout" else reason
-			if reason in PLAN.CONDITIONS:
-				localized = PLAN.CONDITION_NAMES[PLAN.CONDITIONS.find(reason)]
-			return "Смена приказа: %s · %s" % [localized, SUMMARY.seconds(item.elapsed)]
-		"kill": return "Личное убийство: " + str(item.target)
-		"death": return "Выбыл из боя"
-		"target": return "Выбор цели: " + str(item.actual)
-	return ""
+		"start": return ["Приказ", str(item.order)]
+		"end": return ["Смена приказа", "%s · %s" % [SUMMARY.reason(item), SUMMARY.seconds(item.elapsed)]]
+		"kill": return ["Личное убийство", str(item.target)]
+		"death": return ["Выбыл из боя", ""]
+		"target": return ["Выбор цели", str(item.actual)]
+	return []
+
 
 func close() -> void:
 	if _closing:
