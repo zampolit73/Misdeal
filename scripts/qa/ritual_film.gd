@@ -252,6 +252,13 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 				if hearth.cooled!=(wanted in [2,6]): return fail("wrong embers")
 				if not hearth.sound.played.has("stoke") or hearth.sound.played.has("price")!=(wanted<3): return fail("camp sound")
 				if movie and (hearth.scene.visible or hearth.shadow.visible or hearth.fire.flare.light_energy>0.0 or hearth.sound.voice.playing): return fail("camp cleanup")
+			if id=="lost_purse":
+				var cash = props.purse
+				print("PURSE_CHECK ",tag," ",cash.landed," ",cash.counted," ",cash.samples," ",cash.error," ",cash.played.keys())
+				if cash.branch!=slot or cash.landed!=[3,7,11,0][slot] or cash.counted!=[1,2,3,0][slot]: return fail("purse count")
+				if cash.samples.x<14 or cash.samples.y<4 or cash.error.x>0.06 or cash.error.y>0.06: return fail("purse grip")
+				if cash.played.has("cinch")!=(slot==3) or cash.played.has("tap0")!=(slot<3): return fail("purse cues")
+				if cash.scene.visible or cash.shadow.visible or cash.shine.light_energy>0.0: return fail("purse cleanup")
 			if movie and props.contact<0.015: return fail("contact")
 			if not paid or RunState.has_active_card() or RunState.cards_resolved != 1: return fail("resolve")
 			print("RESULT ",tag," ", RunState.gold," ",RunState.party_roles," ",RunState.get_event_outcome(id)," travel ",not root.travel_context.is_empty())

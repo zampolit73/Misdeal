@@ -6,7 +6,7 @@ const INK := preload("res://shaders/ritual_engraving.gdshader")
 const WATER := preload("res://shaders/whispering_pool.gdshader")
 const ART := preload("res://scripts/ui/card_art_catalog.gd")
 # Earliest visible response per story. A fast click still resolves at once.
-const READY := [1.32,1.57,1.04,0.88,0.96]
+const READY := [1.32,0.86,1.04,0.88,0.96]
 const SURFACE := 1.132
 const ALTAR := preload("res://scripts/event/altar_rite.gd")
 var rite: ALTAR
@@ -14,6 +14,8 @@ const CAPTIVE := preload("res://scripts/event/captive_rite.gd")
 var irons: CAPTIVE
 const CAMP := preload("res://scripts/event/camp_rite.gd")
 var hearth: CAMP
+const PURSE := preload("res://scripts/event/purse_rite.gd")
+var purse: PURSE
 
 const BASIN := Vector3(0,1.448,-1.48)
 var bounce: OmniLight3D
@@ -46,7 +48,6 @@ var coal := _metal("3d2920",0.04)
 var ruby := _metal("a31a18",0.33)
 var parts: Array[Node3D] = []
 var sparks: Array[Node3D] = []
-var speeds: Array[Vector3] = []
 var release := Vector3.ZERO
 var impact := -1.0
 var contact := 0.0
@@ -73,6 +74,10 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 	if story==4:
 		hearth = CAMP.new(self,grip,rescue)
 		parts.append(hearth.poker)
+		return
+	if story==1:
+		purse = PURSE.new(self,grip)
+		parts.append(purse.pouch)
 		return
 	ink = ShaderMaterial.new()
 	ink.shader = WATER if story==0 else INK
@@ -119,13 +124,6 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 			parts.append(_coin())
 			parts.append(_bead(self,0.071,ruby))
 			for part in parts: part.hide()
-		1:
-			for i in 12:
-				var coin := _coin()
-				coin.position = Vector3((1.0 if i%2 else -1.0)*(0.47+0.29*(i/2)),1.16,-1.46+sin(i*1.7)*0.18)
-				coin.rotation.y = i*1.17
-				parts.append(coin)
-				speeds.append(Vector3.ZERO)
 	_dress_table()
 	if story==0:
 		ash_front = FRONT.new(self,scenery)
@@ -236,6 +234,11 @@ func advance(t: float, elapsed: float, selected: int, payment: int, dt: float) -
 		contact = hearth.contact
 		get_parent().call("_update_contact")
 		return
+	if story==1:
+		purse.advance(age,after,choice)
+		contact = purse.contact
+		get_parent().call("_update_contact")
+		return
 	ink.set_shader_parameter("age",age)
 	ink.set_shader_parameter("after",after)
 	match story:
@@ -243,10 +246,6 @@ func advance(t: float, elapsed: float, selected: int, payment: int, dt: float) -
 			_follow_through()
 			_well(payment)
 			foley.advance(self,age,after,choice,impact)
-		1: _coins(dt)
-	if story!=0:
-		_follow_through()
-		ink.set_shader_parameter("choice",choice)
 	get_parent().call("_update_contact")
 
 
@@ -334,50 +333,6 @@ func _well(payment: int) -> void:
 			drop.scale.y = 1.0+0.53*absf(speed-9.81*t)
 
 
-func _coins(dt: float) -> void:
-	var pads: Array[Vector3] = []
-	var take := choice in [0,1,2]
-	var count: int = [3,7,12][choice] if take else 0
-	for h in 2:
-		var enter := smoothstep(0.06+0.19*h,0.84+0.19*h,age)
-		var rake := smoothstep(0.76+h*0.18,1.66+h*0.2,age)
-		var move := smoothstep(0.0,0.81,after) if take else 0.0
-		var lift := smoothstep(0.65,1.55,after)
-		var at := Vector3((h*2-1)*(2.06-0.98*rake-0.76*move),1.147+0.32*sin(PI*enter)+0.34*sin(PI*lift),-1.42+move*0.33)
-		grip.reach(h,enter*(1.0-lift),at,0.21+move*0.51,0.92)
-		for finger in 3:
-			pads.append(grip.pad(h,finger))
-	# Sweep collisions in the table plane. Drag damps the impulse after
-	# contact ends. Only the chosen portion leaves the table.
-	for i in parts.size():
-		var coin := parts[i]
-		var u := smoothstep(0.41+i*0.022,1.12+i*0.022,after) if i<count else 0.0
-		var p := coin.position
-		p.y = 1.16
-		p += speeds[i]*minf(dt,0.05)
-		speeds[i] *= exp(-8.0*dt)
-		for f in 3:
-			var pad := pads[3*(i%2)+f]
-			var separation := (p-pad).slide(Vector3.UP)
-			if pad.y<1.235 and separation.length()<0.216 and u==0.0:
-				contact = 1.0
-				var normal := separation.normalized()
-				p += normal*(0.216-separation.length())
-				speeds[i] = normal*0.78
-		for j in i:
-			var gap := (p-parts[j].position).slide(Vector3.UP)
-			if gap.length()<0.27 and parts[j].visible and u==0.0:
-				p += gap.normalized()*(0.27-gap.length())
-		p.z = clampf(p.z,-2.14,-0.83)
-		coin.position = p
-		coin.position.y += 0.34*sin(PI*u)
-		coin.rotation.x = u*PI+0.27*sin(u*TAU)*sin(i*4.7)
-		coin.rotation.y += minf(dt,0.05)*(speeds[i].length()*7.2+sin(PI*u)*(4.2+i*0.32))
-		coin.scale = Vector3.ONE*maxf(0.001,(1.0-u)*smoothstep(0.0,0.34,age))
-		coin.visible = u<1.0
-	_glow(Vector3(0,1.36,-1.47),0.48)
-
-
 func _cut(target: Node3D, p: Vector3, size: Vector3, material: Material) -> Node3D:
 	return _piece(target,CRAFT.block(size,minf(0.026,size[size.min_axis_index()]*0.26)),material,p)
 
@@ -452,20 +407,9 @@ func _dress_table() -> void:
 			_piece(clasp,CRAFT.turn(profile),oak,Vector3.ZERO)
 			_rim(clasp,0.166,0.014,brass,Vector3.DOWN*0.13)
 			_rim(clasp,0.141,0.014,iron,Vector3.DOWN*0.282)
-		1:
-			# Slumped leather pouch, mouth facing the scatter.
-			clasp.position = Vector3(-0.67,0.179,-0.38)
-			clasp.rotation.z = -1.28
-			var profile := PackedVector2Array([Vector2(0.01,-0.39),Vector2(0.19,-0.37),Vector2(0.282,-0.27),Vector2(0.301,-0.07),Vector2(0.25,0.13),Vector2(0.152,0.249),Vector2(0.214,0.36),Vector2(0.176,0.38),Vector2(0.14,0.27)])
-			_piece(clasp,CRAFT.turn(profile,9,0.076),saddle,Vector3.ZERO)
-			_rim(clasp,0.17,0.026,brass,Vector3.UP*0.247)
-			_disc(clasp,0.14,0.02,coal,Vector3.UP*0.268)
-			for k in 9: _disc(clasp,0.018,0.026,gilding,Vector3(0.181*sin(k),0.305,0.181*cos(k)),8)
-			CRAFT.pool(scenery,Vector3(-0.72,0.003,-0.36),Vector2(1.48,0.8))
 
 func _follow_through() -> void:
 	var enter := smoothstep(0.0,0.68,age)
-	var respond := smoothstep(0.0,0.83,after)
 	scenery.position.z = -1.48-0.53*(1.0-enter)
 	scenery.position.y = SURFACE+0.006-0.81*(1.0-enter)
 	match story:
@@ -485,9 +429,6 @@ func _follow_through() -> void:
 			line.position = end*0.5
 			line.scale.y = length
 			line.rotation.z = atan2(swing,end.y)
-		1:
-			clasp.rotation.x = 0.23*sin(PI*enter)+sin(respond*PI)*0.29
-			clasp.position.x = -0.67-0.34*respond
 
 func _wind(parent: Node3D, path: Curve3D, fiber: Material) -> void:
 	var st := SurfaceTool.new()
