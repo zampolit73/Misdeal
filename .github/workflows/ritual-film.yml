@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'scripts/event/altar_*.gd'
+      - 'shaders/altar_*.gdshader'
       - 'scripts/event/table_ritual.gd'
       - 'scripts/event/ritual_props.gd'
       - 'scripts/event/ritual_grasp.gd'
@@ -20,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sample: [well, altar, purse, captive, camp, controls]
+        sample: [well, altar, tithe, plunder, purse, captive, camp, controls]
     runs-on: ubuntu-latest
     env:
       SAMPLE: ${{ matrix.sample }}

@@ -23,6 +23,8 @@ func start() -> void:
 	match OS.get_environment("SAMPLE"):
 		"well": await play("whispering_well",1,35,"knight","well",true)
 		"altar": await play("black_altar",0,35,"knight","altar",true)
+		"tithe": await play("black_altar",1,35,"knight","tithe",true)
+		"plunder": await play("black_altar",2,35,"knight","plunder",true)
 		"purse": await play("lost_purse",1,35,"knight","purse",true)
 		"captive": await play("chained_prisoner",0,35,"ranger","captive",true)
 		"camp": await play("last_camp",1,100,"mage","camp",true)
@@ -185,7 +187,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 				if props.scenery.visible or props.surface.visible or props.ground.visible or not props.ritual_complete: return fail("well not cleared")
 			if tag=="well" and spray_frames<4: return fail("missing splash")
 			if tag=="well" and (props.impact<0.0 or props.parts[0].visible): return fail("coin did not enter water")
-			if movie and props.contact<0.015: return fail("contact")
+			if movie and tag!="plunder" and props.contact<0.015: return fail("contact")
 			if not paid or RunState.has_active_card() or RunState.cards_resolved != 1: return fail("resolve")
 			print("RESULT ",tag," ", RunState.gold," ",RunState.party_roles," ",RunState.get_event_outcome(id)," travel ",not root.travel_context.is_empty())
 			shot(tag+"_result")
@@ -194,11 +196,15 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 	if not paid: return fail("no action")
 	if movie and root.travel_context.is_empty(): return fail("missing travel")
 	if movie:
+		if id=="black_altar":
+			var result := str(RunState.get_event_outcome(id))
+			if result!=["rescue_blood","rescue_gold","abandon_loot"][slot]: return fail("altar outcome")
+			if RunState.gold!=[35,0,75][slot] or RunState.party_roles.has("mage")!=(slot!=2): return fail("altar cost or party")
 		if tag=="well" and (RunState.gold!=10 or not RunState.party_roles.has("mage")): return fail("gold rescue")
 		root.continue_button.pressed.emit()
 		for i in 400:
 			await RenderingServer.frame_post_draw
-			if tag=="well": shot("well_%03d" % (next_frame+i))
+			if tag=="well" or id=="black_altar": shot("%s_%03d" % [tag,next_frame+i])
 			if i==23:
 				if tree.root.find_children("*","Node",true,false).all(func(n: Node) -> bool: return n.scene_file_path!="res://scenes/travel/travel_transition.tscn"):
 					return fail("missing live travel overlay")
@@ -206,7 +212,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			if not is_instance_valid(root):
 				for tail in 22:
 					await RenderingServer.frame_post_draw
-					if tag=="well": shot("well_%03d" % (next_frame+i+1+tail))
+					if tag=="well" or id=="black_altar": shot("%s_%03d" % [tag,next_frame+i+1+tail])
 				shot("returned")
 				if tree.current_scene.scene_file_path != "res://scenes/table/table.tscn": return fail("route")
 				print("RETURN ",tree.current_scene.scene_file_path)
