@@ -25,6 +25,10 @@ func start() -> void:
 		"altar": await play("black_altar",0,35,"knight","altar",true)
 		"tithe": await play("black_altar",1,35,"knight","tithe",true)
 		"plunder": await play("black_altar",2,35,"knight","plunder",true)
+		"keep": await play("moon_seal",0,35,"knight","keep",true)
+		"sell": await play("moon_seal",1,35,"knight","sell",true)
+		"burn": await play("moon_seal",2,35,"knight","burn",true)
+		"bowl": await play("moon_seal",3,35,"knight","bowl",true)
 		"skim": await play("lost_purse",0,35,"knight","skim",true)
 		"snatch": await play("lost_purse",2,35,"knight","snatch",true)
 		"mercy": await play("lost_purse",3,35,"knight","mercy",true)
@@ -62,6 +66,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 	RunState.choose_protagonist(role)
 	if tag in ["archer","spell"]: RunState.recruit_companion("knight","Camp fixture")
 	RunState.gold = coins
+	var damage_before: float = RunState.party_damage_bonus
 	var health_before: float = RunState.party_hp_bonus
 	var healer_cost := RunState.get_last_camp_healer_price() if id=="last_camp" else 0
 	RunState.current_offer_ids.assign([id,"ash_rest"])
@@ -266,6 +271,11 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			if not root.continue_button.visible or root.continue_button.disabled: return fail("continue")
 			break
 	if not paid: return fail("no action")
+	if id=="moon_seal":
+		if RunState.gold!=coins+[10,30,0,0][slot]: return fail("seal gold")
+		if RunState.get_event_outcome(id)!=["kept","sold","burned","left"][slot]: return fail("seal outcome")
+		if not is_equal_approx(RunState.party_damage_bonus,damage_before+(1.0 if slot==2 else 0.0)): return fail("seal damage")
+		if not is_equal_approx(RunState.party_hp_bonus,health_before-(10.0 if slot==2 else 0.0)): return fail("seal health")
 	if id=="last_camp":
 		var expected := coins
 		if tag=="camp": expected -= healer_cost
@@ -288,7 +298,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 		root.continue_button.pressed.emit()
 		for i in 400:
 			await RenderingServer.frame_post_draw
-			if tag=="well" or id in ["black_altar","chained_prisoner","last_camp","lost_purse"]: shot("%s_%03d" % [tag,next_frame+i])
+			if tag=="well" or id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal"]: shot("%s_%03d" % [tag,next_frame+i])
 			if i==23:
 				if tree.root.find_children("*","Node",true,false).all(func(n: Node) -> bool: return n.scene_file_path!="res://scenes/travel/travel_transition.tscn"):
 					return fail("missing live travel overlay")
@@ -296,7 +306,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			if not is_instance_valid(root):
 				for tail in 22:
 					await RenderingServer.frame_post_draw
-					if tag=="well" or id in ["black_altar","chained_prisoner","last_camp","lost_purse"]: shot("%s_%03d" % [tag,next_frame+i+1+tail])
+					if tag=="well" or id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal"]: shot("%s_%03d" % [tag,next_frame+i+1+tail])
 				shot("returned")
 				if tree.current_scene.scene_file_path != "res://scenes/table/table.tscn": return fail("route")
 				print("RETURN ",tree.current_scene.scene_file_path)
