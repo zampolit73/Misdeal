@@ -1,0 +1,19 @@
+name: Replay Kennels before report
+on:
+  push:
+    branches: ['qa/kennels-before-review-bff015ec']
+permissions:
+  contents: read
+jobs:
+  original:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bff015ece1c826bbdf7b2922ef03d4b5d3060c3f
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: visual
+      - run: |
+          git rev-parse HEAD
+          XDG_DATA_HOME=$(mktemp -d) timeout 600s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --fixed-fps 60 --script res://scripts/dev/combat_diversity_kennels_audit.gd
