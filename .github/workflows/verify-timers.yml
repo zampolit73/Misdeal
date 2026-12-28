@@ -1,0 +1,36 @@
+name: Verify live timer text
+on:
+  push:
+    branches: ['qa/timer-b-0b66a210']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: visual
+      - run: |
+          set -euo pipefail
+          git grep -nE 'remaining|до конца|Remaining' -- 'tests/unit/*combat*gd' 'tests/unit/*hud*gd' || true
+          if ! command -v xvfb-run >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y xvfb libgl1-mesa-dri; fi
+          export LIBGL_ALWAYS_SOFTWARE=1
+          mkdir -p /tmp/pics
+          timeout 185s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/combat_planning_capture.gd -- /tmp/pics 2>&1 | tee /tmp/pics/out.log
+          timeout 55s xvfb-run -a /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/settings_probe.gd 2>&1 | tee /tmp/pics/settings.log
+          grep SETTINGS_OK /tmp/pics/settings.log
+          grep 'COMBAT_REPORT_NATIVE_PASS' /tmp/pics/out.log
+          ! grep -E 'SCRIPT ERROR|Assertion failed|Parse Error' /tmp/pics/out.log || exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: order-evidence
+          path: |
+            /tmp/pics/settings*.png
+            /tmp/pics/timer*.png
+            /tmp/pics/visual_v4_edit_order.png
+            /tmp/pics/visual_v4_combat.png
+            /tmp/pics/*.log
+          retention-days: 7

@@ -779,6 +779,15 @@ func reset_live_orders() -> void:
 	hud.present_transition("", false)
 	hud.hide()
 
+# The executor owns time. Conditional orders can end before their deadline.
+static func timer_text(order: Dictionary, elapsed: float, last: bool) -> String:
+	if last:
+		return "до конца"
+	var prefix := "" if order.condition == "time" else "до "
+	var seconds := maxf(0.0, float(order.limit) - elapsed)
+	return prefix + ("%.1f с" % seconds).replace(".", ",")
+
+
 func update_live(delta: float) -> void:
 	if hover_source != null:
 		_update_plan_marker()
@@ -794,7 +803,7 @@ func update_live(delta: float) -> void:
 		var order: Dictionary = executor.orders[executor.index]
 		var stage: String = STAGES[executor.index]
 		var active_tactic: String = DATA.TACTIC_NAMES[DATA.TACTICS.find(order.tactic)]
-		var remaining := "до конца" if executor.index == executor.orders.size() - 1 else "%.1f с" % maxf(0, float(order.limit) - executor.elapsed)
+		var remaining := timer_text(order, executor.elapsed, executor.index == executor.orders.size() - 1)
 		rows.append({"role": role, "hero": pilot.role_name(role), "stage": stage,
 			"tactic": active_tactic, "remaining": remaining})
 		if hud_stages.has(role) and hud_stages[role] != executor.index:

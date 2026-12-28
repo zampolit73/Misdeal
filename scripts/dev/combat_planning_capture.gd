@@ -363,6 +363,20 @@ func simulate(pilot: Control, party_index: int, preset: String, planned: bool) -
 				await click_control(pilot.ui.tiles.ranger[1])
 				verify_preparation(pilot, "detail")
 	return result
+func verify_timer_text(hud: Panel) -> void:
+	const VIEW = preload("res://scripts/battle/planning/battle_plan_ui.gd")
+	var timer: Label = hud.get_node("OrderRow1/Remaining")
+	var font := timer.get_theme_font("font")
+	for condition in DATA.CONDITIONS:
+		var order := {"condition":condition, "limit":12}
+		var prefix := "" if condition == "time" else "до "
+		assert(VIEW.timer_text(order, 6.2, false) == prefix + "5,8 с")
+		assert(VIEW.timer_text(order, 12.1, false) == prefix + "0,0 с")
+		assert(VIEW.timer_text(order, 1.0, true) == "до конца")
+		var longest := VIEW.timer_text(order, 0.0, false)
+		assert(font.get_string_size(longest, HORIZONTAL_ALIGNMENT_LEFT, -1, timer.get_theme_font_size("font_size")).x <= timer.size.x)
+
+
 func run() -> void:
 	output=OS.get_cmdline_user_args()[0]
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
@@ -396,12 +410,18 @@ func run() -> void:
 	assert(pilot.executors.knight.clock==0,"Real intro does not run plan timers")
 	while not pilot.battle.combat_live: await process_frame
 	await create_timer(0.20).timeout
+	verify_timer_text(pilot.ui.hud)
+	var clock_label: Label = pilot.ui.hud.get_node("OrderRow1/Remaining")
+	var frozen_text := clock_label.text
+	assert(frozen_text.ends_with(" с") and not frozen_text.begins_with("до "))
 	var frozen_clock: float=pilot.executors.knight.clock
 	var positions: Array=[]
 	for unit in pilot.battle.units: positions.append(unit.position)
 	paused=true
 	await create_timer(0.12,true).timeout
 	assert(pilot.executors.knight.clock==frozen_clock)
+	assert(clock_label.text == frozen_text)
+	await capture("timer_in_battle")
 	for i in range(pilot.battle.units.size()): assert(pilot.battle.units[i].position==positions[i])
 	paused=false
 	var frozen_order: String=pilot.executors.knight.orders[0].tactic
