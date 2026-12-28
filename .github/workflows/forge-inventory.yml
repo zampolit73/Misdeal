@@ -1,0 +1,22 @@
+name: Studio automation inventory
+on:
+  push:
+    branches: [ops/forge-audit-f687ff61]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            tools/dark_forge
+      - run: |
+          echo inventory-start
+          git ls-files .github/workflows tools/dark_forge/*.py
+          git ls-files | grep -Ei '(export|win64|windows|visual.check|screenshot|build.*exe|handoff|conflict|session|brief|visual.qa)' | grep -Ei '\.(md|py|yml|cfg|gd|ps1|sh)$' | head -100
+          echo inventory-end
