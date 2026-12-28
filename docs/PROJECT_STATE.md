@@ -1,5 +1,9 @@
 # Misdeal — project state
 
+## 2026-12-28 — DARK FORGE Studio 8 on demand
+
+Verified the isolated VPS snapshot `569f3bc` over a local Unix socket. Four tools, dashboard and 40 tasks passed. No public port or automatic Git sync. The private tunnel is registered but inactive. ChatGPT and Work loaded the instructions. Remote MCP calls still need a dedicated runtime credential, workspace connection and a fresh dashboard check. See [UNIFIED](forge/UNIFIED.md).
+
 **DARK FORGE 8 · хост · 28 декабря 2026.** Облачный пакет Studio прошёл проверку инструкции в новых сеансах ChatGPT и Work. Отдельный личный туннель зарегистрирован. Запуск на постоянном хосте и чтение реального dashboard из облака ещё не подтверждены. [Локальный запуск](forge/UNIFIED.md).
 
 **Studio 8.0 RC1 · Подключение · 28 декабря 2026.** [Проверка транспорта](forge/UNIFIED.md) проходит через локальный прокси tunnel-client 0.0.23. Реальные вызовы в частном плагине ChatGPT и Work остаются открытыми до авторизации и запуска постоянного клиента. Встроенный интерфейс принимает оба формата ответа MCP.

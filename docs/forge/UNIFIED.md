@@ -62,7 +62,13 @@ claude mcp add --transport stdio --scope local darkforge -- $python $studio mcp
 
 В Claude Code проверьте /mcp и попросите вызвать forge_read dashboard. В Codex проверьте /mcp и результат вызова. В Work можно вызвать те же команды CLI в рабочей копии. Без терминала используйте GitHub, AGENTS.md, SHARED.md и запись board.json нужного ID в текущем main. Так доступны контекст и передача, локальные кэши не переносятся.
 
-В [ChatGPT Plugins](https://chatgpt.com/plugins) при наличии прав выберите + → Add custom MCP server → Tunnel, укажите свой Secure MCP Tunnel к stdio-команде выше, проверьте доступ и выберите Create as a plugin. Сначала проверьте forge_open и forge_read dashboard. Для публичного HTTPS нужны отдельная авторизация и развёртывание. Сервер на 8718 обслуживает только локальный UI. [Подключение и тест](https://developers.openai.com/plugins/deploy/connect-chatgpt). Туннель и облачный сервер не созданы. Изолированный локальный процесс исключает необходимость общей инфраструктуры VPS или Cloudflare.
+В [ChatGPT Plugins](https://chatgpt.com/plugins) при наличии прав выберите + → Add custom MCP server → Tunnel, укажите свой Secure MCP Tunnel к stdio-команде выше, проверьте доступ и выберите Create as a plugin. Сначала проверьте forge_open и forge_read dashboard. Для публичного HTTPS нужны отдельная авторизация и развёртывание. Сервер на 8718 обслуживает только локальный UI. [Подключение и тест](https://developers.openai.com/plugins/deploy/connect-chatgpt). 
+
+### Серверная проверка 28 декабря 2026
+
+На VPS установлен отдельный снимок Misdeal `569f3bc` без автоматического обновления. Локальный Unix-сокет запускает Studio по запросу. Проверены 40 задач, четыре инструмента и чтение dashboard с верной ревизией. При итоговой проверке все ранее запущенные службы присутствовали. Публичный порт не открыт.
+
+В ChatGPT и Work проверена загрузка инструкций. Туннель зарегистрирован, клиент выключен до ввода отдельного ключа на сервере. После активации проверьте доступ рабочего пространства, подключите частный MCP и повторите проверку в обеих средах. Сравнивайте ответ с установленной ревизией, отдельно сверяйте актуальность main. Остановка внешнего подключения — `sudo systemctl disable --now darkforge-studio.service`. Локальный сокет работает независимо.
 
 ## Инструменты и границы
 
@@ -90,7 +96,7 @@ DF_PROFILE задаёт абсолютный путь к доверенному 
 
 [Сырые измерения](UNIFIED_BENCH.json) получены bench.py и bench.py --new на частичной копии 11731929 и проверенной базе 7247a4a3. По пять последовательных вызовов девяти команд. Хеши вывода совпали. Сумма 11578,403 и 9229,931 мс. Сумма первых вызовов 2327,553 и 2218,125 мс. Время запуска самой Studio, работа модели, сети и движка не входят. Проверялось планирование небольшой правки. Изменений игровой логики не было. Сравнение медиан не доказывает ускорение разработки целиком.
 
-Проверки test_studio.py, check_mcp.py, shared.py check, forge.py validate. Временный профиль Codex подтвердил installed и enabled. В отдельном тестовом проекте mcpServerStatus/list вернул все четыре инструмента, Claude Code 2.1.358 показал Connected. Песочница заблокировала запуск сессии Codex. Вызовы модели в Codex и Claude Code и установку в авторизованном ChatGPT не проверяли. Локальный клиент Work проверил вызовы stdio и чтение UI. Chromium прошёл 12 разделов, сравнение двух архивных кадров 960 × 540 и передачу TYPO-FIT.
+Проверки test_studio.py, check_mcp.py, shared.py check, forge.py validate. Временный профиль Codex подтвердил installed и enabled. В отдельном тестовом проекте mcpServerStatus/list вернул все четыре инструмента, Claude Code 2.1.358 показал Connected. Песочница заблокировала запуск сессии Codex. Вызовы модели в Codex и Claude Code не проверяли. Локальный клиент Work проверил вызовы stdio и чтение UI. Chromium прошёл 12 разделов, сравнение двух архивных кадров 960 × 540 и передачу TYPO-FIT.
 
 Для отката остановите процесс, отключите подключение в ChatGPT, выполните codex plugin remove dark-forge-studio@dark-forge-local либо codex mcp remove darkforge и claude mcp remove darkforge -s local для прямой установки. Продолжайте через forge.py, design.py и knowledge.py. Для отката серверной интеграции через Git используйте git revert -m 1 MERGE_SHA с обычной проверкой diff и CI. Не сбрасывайте main. База и доска остаются на месте.
 

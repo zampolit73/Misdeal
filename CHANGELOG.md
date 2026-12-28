@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## 2026-12-28 — DARK FORGE Studio 8
+
+Verified the isolated on-demand MCP installation at `569f3bc`. Documented the remaining cloud activation checks. No game runtime changes.
+
 **DARK FORGE 8 · хост · 28 декабря 2026.** Добавлен host.py с проверкой SHA-256 клиента, установкой в отдельное окружение и тестом stdio и локального прокси. Успешно проверено на Linux x64 с предварительно скачанным архивом OpenAI. Windows не проверена.
 
 **Studio 8.0 RC1 · 28 декабря 2026.** Добавлен connect.py для проверки и запуска частного туннеля. Объявлены структурированные результаты четырёх MCP-инструментов, сохранена поддержка текстового JSON в панели.
