@@ -468,12 +468,73 @@ func capture_campaign_report() -> void:
 	var report: CanvasLayer = driver.review_dialog
 	assert(report.journal.get_child_count() == 3)
 	await move_pointer(Vector2(30, 700))
+	assert(report.summary.visible and not report.scroll.visible)
+	var saved: Dictionary = state.hero_current_hp.duplicate()
+	var snapshot: Dictionary = driver.report_health.duplicate(true)
+	if state.last_battle_won:
+		for role in driver.plans:
+			assert(is_equal_approx(snapshot[role].hp, state.get_hero_current_hp(role)))
+			assert(report.summary.has_node("HP_" + role))
+	else:
+		assert(snapshot.is_empty())
+	await capture("campaign_combat_report_summary")
+	await click_control(report.journal_button)
+	assert(report.scroll.visible and not report.summary.visible)
+	await move_pointer(Vector2(30, 700))
 	await capture("campaign_combat_report_v1")
 	var captured := root.get_texture().get_image()
 	assert(captured.get_size() == Vector2i(1280, 720))
 	assert(FileAccess.file_exists(output + "/campaign_combat_report_v1.png"))
 	report.scroll.scroll_vertical = int(report.scroll.get_v_scroll_bar().max_value)
 	await capture("campaign_combat_report_v1_scrolled")
+	assert(report.scroll.scroll_vertical > 0)
+	await click_control(report.summary_button)
+	assert(report.summary.visible and not report.scroll.visible)
 	await click_control(report.close_button)
 	assert(not is_instance_valid(driver.review_dialog))
+	await click_control(driver.review_button)
+	assert(driver.review_dialog.summary.visible)
+	var esc := InputEventKey.new()
+	esc.keycode = KEY_ESCAPE
+	esc.pressed = true
+	root.push_input(esc, true)
+	await frame()
+	assert(driver.report_health == snapshot and state.hero_current_hp == saved)
+	assert(driver.review_button.has_focus())
+	assert(not is_instance_valid(driver.review_dialog))
+	await verify_report_examples()
 	print("COMBAT_REPORT_NATIVE_PASS: production outcome, grouped executor history, scroll and close")
+
+
+func verify_report_examples() -> void:
+	var report = load("res://scripts/battle/planning/battle_report_visual.gd").new()
+	current_scene.add_child(report)
+	var events := {
+		"mage": [{"kind":"death", "time":7.3, "wave":1}],
+		"knight": [
+			{"kind":"start", "time":5.1, "wave":1, "order":"Охота / Целитель → стрелок"},
+			{"kind":"end", "time":13.1, "wave":1, "reason":"timeout", "elapsed":8.0},
+			{"kind":"start", "time":13.1, "wave":1, "order":"Натиск / Ближайший"},
+			{"kind":"target", "time":13.1, "wave":1, "actual":"Скелет [#6]"},
+			{"kind":"target", "time":17.4, "wave":1, "actual":"Скелет [#5]"},
+		],
+	}
+	var before := events.duplicate(true)
+	var hp := {"mage":{"hp":43.2, "cap":96.0}, "knight":{"hp":52.0, "cap":180.0}}
+	report.present("Проверка", events, true, hp)
+	assert(report.summary.get_node("Detail_mage").text.contains("45%"))
+	assert(report.summary.get_node("HP_mage").text == "44 / 96 HP")
+	assert(report.summary.get_node("Event_knight").text.contains("8 с"))
+	assert(report.summary.get_node("Detail_knight").text.contains("Скелет [#6]"))
+	assert(events == before)
+	report.present("Проверка", events, false, {})
+	assert(not report.summary.has_node("HP_mage") and not report.summary.has_node("Party"))
+	assert(not report.summary.get_node("Detail_mage").text.contains("Вернулся"))
+	events.knight.append({"kind":"start", "time":0.0, "wave":2, "order":"Оборона / Ближайший"})
+	report.present("Проверка", events, true, hp)
+	assert(report.summary.get_node("Event_knight").text.begins_with("Волна 2"))
+	assert(not report.summary.get_node("Detail_knight").text.contains("Скелет"))
+	report.present("Проверка", {}, false, {})
+	assert(report.summary.has_node("Empty"))
+	report.close()
+	await frame()

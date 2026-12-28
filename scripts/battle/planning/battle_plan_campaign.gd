@@ -23,6 +23,8 @@ var return_button: Button
 var review_button: Button
 var review_dialog: CanvasLayer
 var completed := false
+var report_won := false
+var report_health: Dictionary = {}
 var enemy_tip: Label
 
 func is_production_mode() -> bool:
@@ -55,7 +57,7 @@ func configure(owner_battle: Control) -> void:
 	return_button.visible = false
 	return_button.tooltip_text = "Вернуться к индивидуальным приказам, не меняя расстановку."
 	review_button = Button.new()
-	review_button.text = "РАЗБОР ПРИКАЗОВ"
+	review_button.text = "РАЗБОР БОЯ"
 	review_button.position = Vector2(390, 634)
 	review_button.size = Vector2(250, 48)
 	DS3_BATTLE.style_secondary(review_button, Color("#a66636"))
@@ -368,6 +370,16 @@ func on_battle_finished(won: bool) -> void:
 	ui.hud.hide()
 	return_button.visible = false
 	if not using_classic:
+		report_won = won
+		# Act I has already applied recovery here. Preview and Act II
+		# encounters must never show HP taken from another campaign.
+		if won and not battle.isolated_encounter_review and not battle.campaign_result_callback.is_valid():
+			for role in plans:
+				if RunState.is_role_in_party(role):
+					report_health[role] = {
+						"hp": RunState.get_hero_current_hp(role),
+						"cap": RunState.get_hero_max_hp(role),
+					}
 		review_button.visible = true
 
 func _show_review() -> void:
@@ -383,7 +395,7 @@ func _show_review() -> void:
 	review_dialog.name = "CombatReportVisualV1"
 	review_dialog.closed.connect(_on_review_closed)
 	battle.add_child(review_dialog)
-	review_dialog.present(battle.encounter.title, logs)
+	review_dialog.present(battle.encounter.title, logs, report_won, report_health)
 
 func _on_review_closed() -> void:
 	review_dialog = null
