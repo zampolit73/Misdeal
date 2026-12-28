@@ -73,6 +73,12 @@ class Studio:
     def legacy(self, tool, args):
         if not self.native or tool not in ('design','forge','knowledge'):
             raise ValueError('Adapter unavailable')
+        if tool=='forge' and args[:2]==['plan','--paths']:
+            import forge
+            board=json.loads(read(self.file(self.p['board'])))
+            forge.validate(board,sources=False)
+            forge.studio.memory.cache_clear()
+            return (json.dumps(forge.dispatch(board,args[2:]),indent=2)+chr(10)).encode()
         def invoke():
             self.metrics['processes']+=1
             p=subprocess.run([sys.executable,str(BASE/(tool+'.py')),*args],cwd=self.root,
@@ -141,6 +147,7 @@ class Studio:
         if self.native:
             board=json.loads(read(self.file(self.p['board'])))
             forge.validate(board,sources=False)
+            forge.studio.memory.cache_clear()
             plan=forge.dispatch(board,list(paths),risks)
         return dict(role=lead, skill=roles.get(lead),plan=plan,
                     brief=self.legacy('design',['--role',lead]).decode()[:600] if self.native else None)
@@ -187,6 +194,16 @@ class Studio:
             if action=='settings':
                 return dict(profile=self.p,external_filters=os.getenv('DF_OPENGAME')=='1',access='read only')
             if action=='metrics': return dict(self.metrics)
+            if action=='ci':
+                repo=self.p['repository']
+                sha=self.revision()
+                if not re.fullmatch('[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+',repo) or not re.fullmatch('[0-9a-f]{40}',sha):
+                    raise ValueError('Missing repository or revision')
+                if os.getenv('DF_GH_READ')!='1':
+                    return dict(disabled=True,revision=sha)
+                raw=subprocess.check_output(['gh','run','list','--repo',repo,'--commit',sha,
+                    '--json','name,status,conclusion,url,headSha'],timeout=10,stderr=subprocess.DEVNULL)
+                return dict(revision=sha,runs=json.loads(raw))
             if action=='history': return self.git('log','-8','--format=%h %cs %s')
             if action=='files': return [f for f in self.git('ls-files').splitlines() if q.casefold() in f.casefold()][:40]
             if action=='compare':

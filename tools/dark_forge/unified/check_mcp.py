@@ -10,7 +10,7 @@ async def test():
     async with stdio_client(server) as (r,w), ClientSession(r,w) as c:
         await c.initialize()
         names={t.name for t in (await c.list_tools()).tools}
-        assert names=={'forge_read','forge_references','forge_open'}
+        assert names=={'forge_read','forge_references','forge_open','forge_ci'}
         for action,query in [('dashboard',''),('handoff','TYPO-FIT'),('ux','clarity'),('route','UX')]:
             result=await c.call_tool('forge_read',dict(action=action,query=query))
             assert not result.isError, result.content

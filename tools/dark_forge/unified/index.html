@@ -16,10 +16,10 @@ aside{display:flex;gap:10px;flex-wrap:wrap}aside article{flex:1;font-size:26px}l
 <script>
 const $=s=>document.querySelector(s), input=$('input'),out=$('#out')
 const pages=[
-['Обзор','dashboard','','history','files'],['Задачи','tasks','todo'],['Референсы','references','screens hud * fantasy','compare'],
+['Обзор','dashboard','','history','files','ci'],['Задачи','tasks','todo'],['Референсы','references','screens hud * fantasy','compare'],
 ['База знаний','search','типографика','knowledge'],['Механики','design','strategy'],['Интерфейсы','ux','clarity'],['Арт','art','learning','compare'],
 ['Проверки','quality','UX|scripts/ui/hud_visual_v2.gd'],['Решения','decisions','стол'],['Передача','handoff','TYPO-FIT','route'],['Метрики','metrics',''],['Настройки','settings','']]
-const labels={dashboard:'Сводка',history:'История',files:'Поиск файлов',references:'OpenGame',compare:'Сравнить PNG',search:'Проект',knowledge:'Снимок Drive',handoff:'По ID',route:'Выбор роли'}
+const labels={ci:'GitHub CI',dashboard:'Сводка',history:'История',files:'Поиск файлов',references:'OpenGame',compare:'Сравнить PNG',search:'Проект',knowledge:'Снимок Drive',handoff:'По ID',route:'Выбор роли'}
 let action,serial=0,id=0,requests=new Map(),origin
 function rpc(method,params){
  return new Promise((ok,fail)=>{const key=++id;requests.set(key,{ok,fail})
@@ -65,7 +65,7 @@ function select(i,a=pages[i][1],value){
  document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-current',i===j))
  const o=$('#options');o.replaceChildren();if(extra.length)for(let key of [base,...extra])el('button',labels[key],o).onclick=()=>select(i,key)
  input.value=value??(a===base?q:({compare:'before.png after.png',route:'UX|scripts/ui/hud_visual_v2.gd',knowledge:'DF-000405',files:'hud'})[a]||'')
- input.hidden=['dashboard','metrics','settings','history'].includes(a)
+ input.hidden=['dashboard','metrics','settings','history','ci'].includes(a)
  if(['references','compare'].includes(a)){out.replaceChildren();$('#notice').textContent=a==='compare'?'Два файла в каталоге снимков. Можно добавить число действий до и после.':'Внешний поиск по фильтрам · screens / sets / video · тип, жанр, стиль';return}
  submit()
 }

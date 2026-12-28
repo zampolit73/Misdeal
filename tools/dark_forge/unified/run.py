@@ -22,6 +22,11 @@ def mcp_server():
         """Search generated concepts using only public filters, e.g. screens hud * fantasy or video hud * fantasy."""
         return {'data':studio.execute('references',filters)}
 
+    @server.tool(annotations=ToolAnnotations(readOnlyHint=True,destructiveHint=False,openWorldHint=True))
+    def forge_ci()->dict:
+        """Read workflow runs for the bound repository HEAD if explicitly enabled."""
+        return {'data':studio.execute('ci')}
+
     uri='ui://dark-forge/dashboard.html'
     @server.resource(uri,mime_type='text/html;profile=mcp-app')
     def panel()->str:
