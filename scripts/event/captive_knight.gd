@@ -98,14 +98,16 @@ func pose(age: float, free_time: float, pull: float, bow: float) -> void:
 	var inhale := sin(3.74*age)*0.007
 	var start := smoothstep(0.06,0.39,free_time)
 	var brace := smoothstep(0.22,0.68,free_time)
+	var salute := smoothstep(0.81,1.295,free_time)
+	var nod := sin(PI*smoothstep(1.21,1.97,free_time))
 	rise = smoothstep(0.39,1.22,free_time)
 	look = start-0.6*bow
-	var hip := Vector3(-0.056*brace*(1.0-rise),0.355+0.468*rise,-0.088+0.063*rise)
+	var hip := Vector3(-0.056*brace*(1.0-rise)+0.039*rise,0.355+0.468*rise,-0.088+0.063*rise)
 	chest.position = hip
 	chest.rotation.x = 0.25+inhale+0.12*pull+0.18*bow-0.29*rise+0.19*sin(PI*brace)
 	chest.rotation.y = -0.12+0.32*rise-0.07*pull
 	helm.position = Vector3(0,0.569+inhale,0.036)
-	helm.rotation.x = 0.30+0.15*pull-0.46*look+0.19*bow
+	helm.rotation.x = 0.30+0.15*pull-0.42*look+0.19*bow+0.213*nod
 	helm.rotation.y = 0.16+0.21*start-0.49*rise
 	mantle.rotation.x = 0.24+0.27*sin(PI*rise)+0.032*sin(age*3.72)
 	for i in 2:
@@ -123,10 +125,16 @@ func pose(age: float, free_time: float, pull: float, bow: float) -> void:
 		var reach := smoothstep(0.06+0.05*i,0.43+0.08*i,free_time)
 		var hand := Vector3(s*0.159,0.484+0.11*pull,0.36)
 		hand = hand.lerp(hip+Vector3(s*(0.34+0.11*sin(PI*rise)),-0.079-0.135*rise,0.265-0.171*rise),reach)
+		if i==0:
+			# Fist to breastplate once the supporting leg takes the weight.
+			hand = hand.lerp(chest.transform*Vector3(-0.036,0.3,0.25),salute)
+			hand.z += 0.129*sin(PI*salute)
+		else:
+			hand.z += 0.089*rise
 		var d := hand-shoulder
 		var bend := Vector3(s*0.56,-0.72,-0.65).slide(d.normalized()).normalized()
 		var joint := (shoulder+hand)*0.5+bend*sqrt(maxf(0.0,0.285*0.285-0.25*d.length_squared()))
 		_span(arms[i*2],shoulder,joint,0.285)
 		_span(arms[i*2+1],joint,hand,0.285)
 		fists[i].position = hand
-		fists[i].rotation.z = s*(1.31-1.0*reach)
+		fists[i].rotation.z = s*(1.31-1.0*reach)+(0.94*salute if i==0 else 0.0)

@@ -7,6 +7,7 @@ const FIGURE := preload("res://scripts/event/captive_knight.gd")
 const STRAND := preload("res://scripts/event/captive_chain.gd")
 const BASE := Vector3(0,1.138,-1.65)
 const HASP := Vector3(0,0.407,0.541)
+const REST := Vector3(0.925,0.329,-0.301)
 const BOW := Vector3(0,0,0.49)
 const WARD := Vector3(0,-0.007,0.116)
 const PURSE := Vector3(0.78,0.022,-0.16)
@@ -36,6 +37,7 @@ var branch := -1
 var contact := 0.0
 var grip_error := 0.0
 var grip_samples := 0
+var key_error := 0.0
 var inserted := false
 var opened := false
 var money_out := false
@@ -104,6 +106,18 @@ func _make_lock() -> void:
 		host._cut(lock,Vector3((i-1)*0.04,-0.136,0.096),Vector3(0.012,0.029,0.009),seal)
 
 func _make_key() -> void:
+	# Support the shaft above the knuckles' clearance plane, with the bow
+	# overhanging the two forks so the index can actually close on it.
+	var foot := Vector3(REST.x+0.232,0.036,REST.z+0.009)
+	host._cut(scene,foot,Vector3(0.565,0.066,0.271),iron)
+	host._cut(scene,foot+Vector3.UP*0.041,Vector3(0.519,0.021,0.204),bronze)
+	for offset: float in [0.149,0.307]:
+		var base := Vector3(REST.x+offset,0.182,REST.z+offset*0.041)
+		host._disc(scene,0.044,0.221,iron,base,10)
+		host._rim(scene,0.046,0.015,bronze,base+Vector3.UP*0.071)
+		host._cut(scene,base+Vector3.UP*0.099,Vector3(0.067,0.031,0.126),bronze)
+		for sign_z: float in [-1.0,1.0]:
+			host._cut(scene,base+Vector3(0,0.124,sign_z*0.056),Vector3(0.031,0.052,0.025),iron)
 	key = Node3D.new()
 	scene.add_child(key)
 	host._rim(key,0.116,0.026,bronze,BOW)
@@ -149,10 +163,10 @@ func _unlock(t: float) -> void:
 	var seat := smoothstep(0.53,0.666,t)
 	var twist := smoothstep(0.666,0.855,t)
 	var socket := lock.transform*WARD
-	var start := Vector3(0.89,0.052,-0.353)
+	var start := REST
 	var basis := Basis(Vector3.UP,1.53*(1.0-up))*Basis(Vector3.BACK,-twist*1.38)
 	var tip := start.lerp(socket+Vector3.BACK*0.255,up)
-	tip.y += 0.72*sin(PI*up)
+	tip.y += 0.59*sin(PI*up)
 	tip = tip.lerp(socket-Vector3.BACK*0.081,seat)
 	wards.rotation.z = -twist*1.38
 	if t>=0.666:
@@ -164,6 +178,8 @@ func _unlock(t: float) -> void:
 	if t>=0.0 and t<1.3:
 		var touch := key.transform*(BOW+Vector3(-0.101,0.026,0))
 		_switch(t,touch,0.86,0.87-0.34*twist,0.73+0.32*twist)
+		if t>=0.209 and t<=0.86:
+			key_error = maxf(key_error,grip.pad(1).distance_to(BASE+touch))
 
 # Leave the ring at the previous contact, not at the idle wrist position.
 func _switch(t: float, target: Vector3, leave: float, squeeze: float, yaw: float) -> void:
