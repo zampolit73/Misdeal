@@ -6,10 +6,12 @@ const INK := preload("res://shaders/ritual_engraving.gdshader")
 const WATER := preload("res://shaders/whispering_pool.gdshader")
 const ART := preload("res://scripts/ui/card_art_catalog.gd")
 # Earliest visible response per story. A fast click still resolves at once.
-const READY := [1.32,1.57,1.04,1.35,1.84]
+const READY := [1.32,1.57,1.04,0.88,1.84]
 const SURFACE := 1.132
 const ALTAR := preload("res://scripts/event/altar_rite.gd")
 var rite: ALTAR
+const CAPTIVE := preload("res://scripts/event/captive_rite.gd")
+var irons: CAPTIVE
 
 const BASIN := Vector3(0,1.448,-1.48)
 var bounce: OmniLight3D
@@ -64,6 +66,10 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 		rite = ALTAR.new(self,grip)
 		parts.append(rite.altar)
 		return
+	if story==3:
+		irons = CAPTIVE.new(self,grip,rescue)
+		parts.append(irons.scene)
+		return
 	ink = ShaderMaterial.new()
 	ink.shader = WATER if story==0 else INK
 	var art: Texture2D = ART.get_run_card_texture(id)
@@ -116,9 +122,6 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 				coin.rotation.y = i*1.17
 				parts.append(coin)
 				speeds.append(Vector3.ZERO)
-		3:
-			for i in 24:
-				parts.append(_rim(self,0.081,0.023,iron,Vector3.ZERO))
 		4:
 			var poker := _disc(self,0.031,1.58,iron,Vector3.ZERO)
 			_disc(poker,0.056,0.46,coal,Vector3.DOWN*0.56)
@@ -230,6 +233,11 @@ func advance(t: float, elapsed: float, selected: int, payment: int, dt: float) -
 		contact = rite.contact
 		get_parent().call("_update_contact")
 		return
+	if story==3:
+		irons.advance(age,after,choice,rescue,dt)
+		contact = irons.contact
+		get_parent().call("_update_contact")
+		return
 	ink.set_shader_parameter("age",age)
 	ink.set_shader_parameter("after",after)
 	match story:
@@ -238,7 +246,6 @@ func advance(t: float, elapsed: float, selected: int, payment: int, dt: float) -
 			_well(payment)
 			foley.advance(self,age,after,choice,impact)
 		1: _coins(dt)
-		3: _chains()
 		4: _coals()
 	if story!=0:
 		_follow_through()
@@ -374,40 +381,6 @@ func _coins(dt: float) -> void:
 	_glow(Vector3(0,1.36,-1.47),0.48)
 
 
-func _chains() -> void:
-	var free := choice==0 or (not rescue and choice==1)
-	var pull := smoothstep(0.0,0.52,after) if free else 0.0
-	var snap := smoothstep(0.52,1.03,after) if free else 0.0
-	var let_go := smoothstep(0.98,1.63,after)
-	for h in 2:
-		var side := 2.0*h-1.0
-		var enter := smoothstep(0.07+0.09*h,0.94+0.09*h,age)
-		var hold := smoothstep(0.83,1.35,age)*(1.0-let_go)
-		var at := Vector3(side*(1.21+0.42*pull+0.19*snap),1.21+0.22*hold+0.15*pull+0.30*sin(PI*enter)-0.30*snap,-1.22)
-		grip.reach(h,enter*(1.0-let_go),at,0.18+0.82*hold,0.67)
-		var rest := Vector3(side*1.35,1.21,-1.23)
-		if free:
-			rest = rest.lerp(Vector3(2.46*side,1.21,-1.44),snap)
-		var end := rest.lerp(grip.pinch(h),hold)
-		contact = maxf(contact,hold*(1.0-smoothstep(0.03,0.12,end.distance_to(grip.pinch(h)))))
-		var start := Vector3(side*(0.058+snap*1.06),1.22+0.20*hold+0.15*pull+0.22*sin(PI*snap)-0.27*snap,-1.11)
-		if free:
-			start.y = maxf(1.21,start.y)
-		for i in 12:
-			var u := i/11.0
-			var link := parts[h*12+i]
-			link.position = start.lerp(end,u)
-			link.position.y = maxf(1.209,link.position.y-sin(PI*u)*(0.18-0.14*pull))
-			link.position.z += sin(PI*u)*(0.28-0.24*pull+0.33*snap)
-			var whip := sin(PI*snap)*sin(12.0*u-10.0*snap)
-			link.position.y += 0.063*absf(whip)
-			link.position.z += side*0.055*whip
-			link.rotation = Vector3(0.19+0.4*whip+(i%2)*1.21+sin(snap*PI)*i*0.39,side*(2.0*u-1.0)*0.50,0)
-			link.scale = Vector3(1.29,1,0.86)
-	_glow(Vector3(0,1.48,-1.12),sin(PI*snap)*1.28)
-	ink.set_shader_parameter("after",after-0.35)
-
-
 func _coals() -> void:
 	var enter := smoothstep(0.03,0.93,age)
 	var close := smoothstep(0.8,1.21,age)
@@ -512,14 +485,6 @@ func _dress_table() -> void:
 			_disc(clasp,0.14,0.02,coal,Vector3.UP*0.268)
 			for k in 9: _disc(clasp,0.018,0.026,gilding,Vector3(0.181*sin(k),0.305,0.181*cos(k)),8)
 			CRAFT.pool(scenery,Vector3(-0.72,0.003,-0.36),Vector2(1.48,0.8))
-		3:
-			_rim(clasp,0.124,0.032,iron,Vector3.UP*0.08).rotation.x = PI/2
-			_cut(clasp,Vector3.ZERO,Vector3(0.33,0.26,0.137),brass)
-			_cut(clasp,Vector3(0,0,0.071),Vector3(0.256,0.187,0.021),saddle)
-			_disc(clasp,0.046,0.018,coal,Vector3(0,0.02,0.091)).rotation.x = PI/2
-			_cut(clasp,Vector3(0,-0.039,0.09),Vector3(0.038,0.069,0.029),coal)
-			for h in 2:
-				_rim(parts[h*12+10],0.156,0.04,brass,Vector3.ZERO).rotation.z = PI/2
 		4:
 			CRAFT.pool(scenery,Vector3.ZERO,Vector2(1.9,1.1))
 			for k in 15:
@@ -560,12 +525,6 @@ func _follow_through() -> void:
 		1:
 			clasp.rotation.x = 0.23*sin(PI*enter)+sin(respond*PI)*0.29
 			clasp.position.x = -0.67-0.34*respond
-		3:
-			var snap := smoothstep(0.46,0.86,after) if choice==0 or (not rescue and choice==1) else 0.0
-			clasp.position = to_local(parts[0].global_position.lerp(parts[12].global_position,0.5))-scenery.position
-			clasp.position.y = maxf(0.132,clasp.position.y-0.12+sin(PI*snap)*0.21)
-			clasp.position.z += 0.09+0.26*snap
-			clasp.rotation = Vector3(-PI*0.48*snap,0.56*snap,0.106*sin(age*4.4)+snap*PI)
 	for k in cinders.size():
 		var ember := cinders[k]
 		var gust := sin(age*13.1+k*7.1)*0.21+0.43*sin(respond*PI)

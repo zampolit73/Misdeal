@@ -90,7 +90,7 @@ func _mount(event: Control) -> void:
 	var quote := surface.get_node("WizardLine") as Label
 	var body := surface.get_node("Description") as Label
 	# Clear the cup and both flames while the player reads the price.
-	var lift := 32 if id=="black_altar" else 0
+	var lift := 38 if id=="chained_prisoner" else (32 if id=="black_altar" else 0)
 	_place(title, Rect2(256,204-lift,768,34), 25)
 	_place(quote, Rect2(145,238-lift,990,24), 18)
 	_place(body, Rect2(123,262-lift,1034,44), 16)
@@ -268,6 +268,8 @@ func _resolve(index: int, event: Control, footer: Panel) -> void:
 	reaction = 2 if kind == "МОНЕТА" else (1 if kind == "КРОВЬ" else 3)
 	if id == "whispering_well":
 		reaction = index + 1
+	elif id=="chained_prisoner":
+		reaction = [2,1,3][index] if prop.rescue else [2,1,1,3][index]
 	elif id=="black_altar":
 		reaction = index+1 if prop.rescue else (3 if index==3 else 1)
 	elif kind not in ["ОТКАЗ","МОНЕТА","КРОВЬ"]:
@@ -275,10 +277,10 @@ func _resolve(index: int, event: Control, footer: Panel) -> void:
 	stage.body_study.react_to(["","smirk","respect","disappointment"][reaction])
 	# Leave room for the achievement toast when it arrives.
 	var voice := footer.get_parent().get_node("WizardLine") as Label
-	if id in ["whispering_well","black_altar"]:
+	if id in ["whispering_well","black_altar","chained_prisoner"]:
 		var description := footer.get_parent().get_node("Description") as Label
 		description.create_tween().tween_property(description,"modulate:a",0.0,0.21)
-	if id=="black_altar":
+	if id in ["black_altar","chained_prisoner"]:
 		var heading := footer.get_parent().get_node("Title") as Label
 		heading.create_tween().tween_property(heading,"modulate:a",0.0,0.19)
 	voice.create_tween().tween_property(voice,"modulate:a",0.0,0.22)
@@ -340,9 +342,9 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	# Feather the type over the cloak without obscuring the dealer's face.
 	var shade := 1.0
-	if id in ["whispering_well","black_altar"]:
+	if id in ["whispering_well","black_altar","chained_prisoner"]:
 		shade -= 0.87*smoothstep(0.0,0.25,after)
-	var top := 154 if id=="black_altar" else 172
-	var depth := 116 if id=="black_altar" else 155
+	var top := 154 if id in ["black_altar","chained_prisoner"] else 172
+	var depth := 116 if id in ["black_altar","chained_prisoner"] else 155
 	for j in 28:
 		draw_rect(Rect2(119+j*6,top+j*1.35,1042-j*12,depth-j*2.7), Color(0.04,0.02,0.018,0.040*shade))

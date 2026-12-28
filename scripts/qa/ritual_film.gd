@@ -210,6 +210,18 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 				if slot==0 and not props.rite.stream_seen: return fail("no blood stream")
 				if slot==2 and (props.rite.pile.visible or not heard.has("paid")): return fail("unfinished scatter")
 				if not heard.has("verdict"): return fail("altar sound")
+			if id=="chained_prisoner":
+				var item = props.irons
+				var unlock := tag=="key"
+				var free := tag in ["captive","key","relic_chain"]
+				var paid_out := tag in ["search","take_chain"]
+				print("CHAIN_TEST ",tag," ",item.grip_samples," ",item.grip_error," ",item.opened," ",item.knight.rise," ",item.played.keys())
+				if not item.reaction or item.opened!=free or item.inserted!=unlock or item.money_out!=paid_out: return fail("wrong restraint action")
+				if (item.knight.rise>0.99)!=free or item.played.has("open")!=free or item.played.has("gold")!=paid_out: return fail("prisoner release")
+				if movie and (item.scene.visible or item.grip_samples<8 or item.grip_error>0.085): return fail("chain grip or cleanup")
+				for strand in item.strands:
+					print("CHAIN_PITCH ",tag," ",strand.longest," ",strand.floor_gap)
+					if strand.longest>0.205 or strand.floor_gap< -0.002 or strand.detached!=free or not strand.dropped: return fail("lost chain constraint")
 			if movie and props.contact<0.015: return fail("contact")
 			if not paid or RunState.has_active_card() or RunState.cards_resolved != 1: return fail("resolve")
 			print("RESULT ",tag," ", RunState.gold," ",RunState.party_roles," ",RunState.get_event_outcome(id)," travel ",not root.travel_context.is_empty())

@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Закованный пленник · 28 декабря 2026.** На общем столе Хранитель натягивает цепь, отпирает замок ключом, забирает деньги или оставляет рыцаря в оковах. Сцена читает подтверждённый выбор, найм и награды остаются в act_choice. Оригинальная 3D-фигура и звенья строятся в scripts/event/captive_*.gd. Для повтора в Table ritual native playback есть captive, key, search, forsake, irons и controls. Сравнивать с af24de4a. На плейтесте проверить, понятна ли разница между освобождением за золото и разрывом оков с игровой камеры.
+
 ## 2026-12-28 — [DARK FORGE 8 hybrid](forge/MOBILE.md)
 
 Phone sessions can use GitHub main without a desktop or tunnel. The coordination workflow produces a revision-specific task summary and JSON. Windows sign-in is opt-in via desktop.py install. File updates are explicit and fast-forward only. The hosted tunnel limitation below is independent of this workflow.
