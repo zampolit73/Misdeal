@@ -15,7 +15,8 @@ var bounce: OmniLight3D
 var spray: Array[MeshInstance3D] = []
 var hit := Vector3.ZERO
 var surface: MeshInstance3D
-var ground: MeshInstance3D
+const WELL_TRACE := preload("res://scripts/event/well_trace.gd")
+var ground: WELL_TRACE
 var crank: MeshInstance3D
 var ritual_complete := false
 var crank_samples := 0
@@ -458,7 +459,8 @@ func _dress_table() -> void:
 	CRAFT.finish(saddle,1.7,0.58,1.0,Vector3(0.5,1.8,1.5))
 	match story:
 		0:
-			ground = CRAFT.pool(self,Vector3(0,SURFACE+0.006,-1.48),Vector2(4.65,3.1))
+			ground = WELL_TRACE.new()
+			add_child(ground)
 			for side: float in [-1.0,1.0]:
 				# Bronze lifting handles set into opposite stones.
 				var handle := _rim(scenery,0.119,0.032,brass,Vector3(side*1.53,0.253,0.0))
@@ -576,7 +578,9 @@ func _follow_through() -> void:
 			var lift := smoothstep(0.66,1.20,after) if choice in [0,1] else 0.0
 			var depth := 0.32*lower-0.39*lift
 			axle.rotation.x = -depth/0.093
-			var swing := 0.024*sin(age*3.2)+0.106*sin(10.0*maxf(after,0.0))*lower*exp(-1.6*maxf(0.0,after-0.86))
+			var settle := maxf(age-0.71,0.0)
+			var lag := 0.058*sin(14.0*settle)*exp(-3.9*settle)-0.045*sin(PI*smoothstep(2.51,3.08,after))
+			var swing := lag+0.024*sin(age*3.2)+0.106*sin(10.0*maxf(after,0.0))*lower*exp(-1.6*maxf(0.0,after-0.86))
 			var length := 0.307+depth
 			clasp.position = axle.position+Vector3(-0.65+swing,-sqrt(length*length-swing*swing),0.093)
 			var line := clasp.get_child(0) as MeshInstance3D
@@ -623,30 +627,31 @@ func _wind(parent: Node3D, path: Curve3D, fiber: Material) -> void:
 # The prop is a summoned miniature. Hands close on the handles before
 # it takes weight, and the retreat reverses that path after the cards clear.
 func _direct_well() -> void:
-	var arrive := smoothstep(0.19,0.72,age)
-	var remove := smoothstep(2.46,3.11,after)
-	var appear := smoothstep(0.11,0.35,age)*(1.0-smoothstep(2.83,3.11,after))
-	var travel_weight := 1.0-arrive+remove
-	var rise := 0.44*travel_weight+0.115*sin(PI*travel_weight)
-	var offset := Vector3(-0.39*travel_weight,rise,-0.41*travel_weight)
-	scenery.position = Vector3(0,SURFACE+0.006,-1.48)+offset
+	# Slow the lift under load, then arrest the descent at the felt.
+	var down := clampf((age-0.2)/0.51,0.0,1.0)
+	var up := clampf((after-2.51)/0.59,0.0,1.0)
+	var remove := up*up*(2.0-up)
+	var travel_weight := 1.0-smoothstep(0.0,1.0,down)+remove
+	var appear := smoothstep(0.12,0.35,age)*(1.0-smoothstep(2.84,3.12,after))
+	var rise := 0.42*(1.0-down*down)+0.49*remove
+	var load_angle := 0.043*travel_weight*sin(PI*appear*0.5)
+	scenery.rotation.z = load_angle
+	scenery.position = Vector3(-0.39*travel_weight,SURFACE+0.006+rise+1.7*load_angle,-1.48-0.41*travel_weight)
 	scenery.scale = Vector3.ONE*maxf(0.001,appear)
 	scenery.visible = appear>0.01
 	surface.visible = scenery.visible
-	surface.position = scenery.position+Vector3.UP*0.31*appear
-	surface.scale = scenery.scale
-	ground.visible = scenery.visible
-	ground.position.x = scenery.position.x
-	ground.position.z = scenery.position.z
-	ground.scale = scenery.scale*(1.0-0.48*travel_weight)
+	surface.transform = scenery.transform*Transform3D(Basis.IDENTITY,Vector3.UP*0.31)
+	ink.set_shader_parameter("settle",age-0.71)
 	var collect := smoothstep(2.17,2.45,after)*(1.0-smoothstep(3.04,3.25,after))
 	var place := smoothstep(0.12,0.33,age)*(1.0-smoothstep(0.72,1.02,age))
 	var carry := maxf(collect,place)
 	if carry>0.0:
 		for hand in 2:
 			var side := hand*2.0-1.0
-			var handle := scenery.position+Vector3(side*1.64,0.29,0.0)*maxf(0.32,appear)
-			grip.reach(hand,carry,handle,0.82,0.62,0.62)
+			var handle := scenery.position+scenery.basis.orthonormalized()*Vector3(side*1.64,0.29,0.0)*maxf(0.32,appear)
+			var weight := smoothstep(0.36,0.64,age)*(1.0-smoothstep(0.73,0.98,age))
+			var brace := smoothstep(2.22,2.49,after)*(1.0-smoothstep(2.83,3.12,after))
+			grip.reach(hand,carry,handle,0.74+0.22*(weight+brace),0.62,0.52+0.32*(weight+brace))
 			if carry>=0.999 and appear>=0.999:
 				carry_samples += 1
 				carry_error = maxf(carry_error,grip.pad(hand).distance_to(handle))

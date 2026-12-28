@@ -7,6 +7,7 @@ uniform vec2 strike;
 uniform float age = 0.0;
 uniform float after = -1.0;
 uniform int payment = 0;
+uniform float settle = -1.0;
 uniform float bucket = -1.0;
 
 vec2 basin(vec2 uv) { return (uv-0.5)*vec2(3.12/1.23,2.12/0.82); }
@@ -22,6 +23,8 @@ void vertex(){
 	float crest = exp(-44.0*abs(r-0.076-0.49*t))*sin(3.14159*clamp(t/0.25,0.0,1.0));
 	// The rear swell lifts the ghost's face into the shallow viewing angle.
 	float swell = (1.0-smoothstep(-0.64,0.44,p.y))*0.13*smoothstep(0.3,1.15,age);
+	float landing = wave(length(p*vec2(1.23,0.82)),max(0.0,settle));
+	VERTEX.y += 0.043*mask*landing;
 	VERTEX.y += mask*(swell*(1.0-smoothstep(0.0,0.54,t)) + (payment==2 ? 0.154 : 0.035)*crest + 0.052*wave(r,t) + 0.009*sin(11.0*p.x+age*2.4+p.y*6.0));
 }
 void fragment(){
@@ -32,6 +35,7 @@ void fragment(){
 	float r = length((p-strike)*vec2(1.23,0.82));
 	float rings = wave(r,t)+0.36*wave(r,max(0.0,t-0.16));
 	if(payment==3) rings = 0.0;
+	rings += 0.48*wave(length(p*vec2(1.23,0.82)),max(0.0,settle));
 	float b = length((p+vec2(0.53,0.42))*vec2(1.23,0.82));
 	rings += 0.44*wave(b,max(0.0,bucket))+0.28*wave(b,max(0.0,bucket-0.62));
 	float flow = sin(p.x*11.0+age*1.8+p.y*3.3)+0.65*sin(23.0*p.y-age*2.1+2.8*p.x);

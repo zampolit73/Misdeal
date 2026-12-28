@@ -324,6 +324,9 @@ func _process(delta: float) -> void:
 			prop_age = maxf(prop_age,minf(ACT_ONE.SETTLE if prop is ACT_ONE else PROPS.READY[prop.story],after*4.6))
 		prop.advance(prop_age,after,selected,reaction,delta)
 	deal.advance(age,after)
+	if id=="whispering_well" and prop.visible:
+		# Sample the final hand pose after both the prop and card solvers.
+		prop.ground.trace(prop.grip,prop.scenery,prop_age,prop.after)
 	queue_redraw()
 
 

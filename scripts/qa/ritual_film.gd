@@ -60,6 +60,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 	if button.get_meta("card_id","") != id: return fail("missing offer")
 	var index := 0
 	var spray_frames := 0
+	var traces := Vector2i.ZERO
 	var root: Node
 	var start_index := -1
 	var paid := false
@@ -85,6 +86,9 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			return fail("camera drift %s %d %s" % [tag,index,camera.global_transform])
 		var props := stage.get_node("RitualProps")
 		if tag=="well":
+			if props.ground.visible and props.ground.strength>0.45:
+				if props.after<0.0: traces.x += 1
+				if props.after>2.35: traces.y += 1
 			for drop in props.spray:
 				if drop.visible:
 					if props.impact<0.0: return fail("early splash")
@@ -157,6 +161,8 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			if deal.contact_error>0.012 or deal.rolled_in!=rest or (movie and deal.rolled_out!=all_cards):
 				return fail("card edge lost contact")
 			if tag=="well":
+				print("WELL_TRACE ",traces)
+				if traces.x<5 or traces.y<5: return fail("missing summon or retrieval")
 				print("WELL_BLOCKING ",props.carry_samples," ",props.carry_error," ",props.crank_samples," ",props.crank_error)
 				if props.carry_samples<12 or props.crank_samples<20 or props.carry_error>0.055 or props.crank_error>0.055: return fail("lost well grip")
 				if props.scenery.visible or props.surface.visible or props.ground.visible or not props.ritual_complete: return fail("well not cleared")
