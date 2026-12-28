@@ -118,3 +118,29 @@ class Studio:
         dates={s['id']:s['modified_time'] for s in manifest['sources']}
         return dict(historical_untrusted=result[:4000],
             modified={e['path']:dates[e['id']] for e in manifest['files'] if e['path']+':' in result})
+
+    def route(self, goal, paths=()):
+        roles = self.p.get('roles',{})
+        if self.native:
+            import reading, forge
+            roles = dict(zip(reading.ALIASES,reading.ROLES))
+        rules = self.p.get('patterns', {
+            'inspector':'anti.slop|артефакт.*изображ|дефект', 'vfx':'vfx|частиц|искр',
+            'audio':'звук|аудио|audio|sfx', 'animator':'анимац|ригг|шейдер|shader|motion',
+            'character':'лицо|руки|бород|анатом|character', 'environment':'город|окружен|environment|лес',
+            'director':'арт.дир|art direction|стил', 'qa':'регресс|тест|qa|проверить',
+            'ui':'интерфейс|ux|ui|типограф|hud|клик|читаб', 'artist':'спрайт|иллюстр|арт|sprite',
+            'producer':'релиз|приоритет|срок|план работ', 'orchestrator':'резерв|очеред|handoff|возобнов',
+            'designer':'баланс|механик|колод|эконом|design'})
+        lead=next((r for r,pat in rules.items() if r in roles and re.search(pat,goal,re.I)),'developer')
+        risks=[k for k,v in {'balance':'баланс|balance','architecture':'архитект|architecture',
+            'release':'релиз|release','save':'сохран|save','rules':'правил|rules',
+            'motion':'анимац|motion','layout':'интерфейс|hud|типограф|ux','performance':'fps|производит'}.items()
+               if re.search(v,goal,re.I)]
+        plan={'mode':'FULL' if risks else 'STANDARD','checks':self.p.get('checks',[])}
+        if self.native:
+            board=json.loads(read(self.file(self.p['board'])))
+            forge.validate(board,sources=False)
+            plan=forge.dispatch(board,list(paths),risks)
+        return dict(role=lead, skill=roles.get(lead),plan=plan,
+                    brief=self.legacy('design',['--role',lead]).decode()[:600] if self.native else None)
