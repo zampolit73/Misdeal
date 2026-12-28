@@ -6,12 +6,14 @@ const INK := preload("res://shaders/ritual_engraving.gdshader")
 const WATER := preload("res://shaders/whispering_pool.gdshader")
 const ART := preload("res://scripts/ui/card_art_catalog.gd")
 # Earliest visible response per story. A fast click still resolves at once.
-const READY := [1.32,1.57,1.04,0.88,1.84]
+const READY := [1.32,1.57,1.04,0.88,0.96]
 const SURFACE := 1.132
 const ALTAR := preload("res://scripts/event/altar_rite.gd")
 var rite: ALTAR
 const CAPTIVE := preload("res://scripts/event/captive_rite.gd")
 var irons: CAPTIVE
+const CAMP := preload("res://scripts/event/camp_rite.gd")
+var hearth: CAMP
 
 const BASIN := Vector3(0,1.448,-1.48)
 var bounce: OmniLight3D
@@ -51,11 +53,9 @@ var contact := 0.0
 var scenery : Node3D
 var axle : Node3D
 var clasp : Node3D
-var cinders: Array[Node3D] = []
 var slate := _metal("645c53",0.12)
 var saddle := _metal("763d2c",0.14)
 var gilding := _metal("e4b967",0.31)
-var flame := _metal("ff982c",2.3)
 
 
 func install(id: String, kind: int, available: bool, portrait: Texture2D) -> void:
@@ -69,6 +69,10 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 	if story==3:
 		irons = CAPTIVE.new(self,grip,rescue)
 		parts.append(irons.scene)
+		return
+	if story==4:
+		hearth = CAMP.new(self,grip,rescue)
+		parts.append(hearth.poker)
 		return
 	ink = ShaderMaterial.new()
 	ink.shader = WATER if story==0 else INK
@@ -122,17 +126,6 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 				coin.rotation.y = i*1.17
 				parts.append(coin)
 				speeds.append(Vector3.ZERO)
-		4:
-			var poker := _disc(self,0.031,1.58,iron,Vector3.ZERO)
-			_disc(poker,0.056,0.46,coal,Vector3.DOWN*0.56)
-			for y: float in [-0.76,-0.36,0.65]:
-				_disc(poker,0.065,0.048,brass,Vector3.UP*y)
-			_disc(poker,0.047,0.14,ruby,Vector3.UP*0.73)
-			parts.append(poker)
-			for i in 9:
-				var ember := _bead(self,0.08+0.028*sin(i*7.0),ruby if i%3 else coal)
-				ember.position = Vector3(0.13+0.25*sin(i*2.35),1.161,-1.48+0.17*cos(i*2.35))
-				ember.scale.y = 0.68
 	_dress_table()
 	if story==0:
 		ash_front = FRONT.new(self,scenery)
@@ -238,6 +231,11 @@ func advance(t: float, elapsed: float, selected: int, payment: int, dt: float) -
 		contact = irons.contact
 		get_parent().call("_update_contact")
 		return
+	if story==4:
+		hearth.advance(age,after,choice,rescue)
+		contact = hearth.contact
+		get_parent().call("_update_contact")
+		return
 	ink.set_shader_parameter("age",age)
 	ink.set_shader_parameter("after",after)
 	match story:
@@ -246,7 +244,6 @@ func advance(t: float, elapsed: float, selected: int, payment: int, dt: float) -
 			_well(payment)
 			foley.advance(self,age,after,choice,impact)
 		1: _coins(dt)
-		4: _coals()
 	if story!=0:
 		_follow_through()
 		ink.set_shader_parameter("choice",choice)
@@ -381,26 +378,6 @@ func _coins(dt: float) -> void:
 	_glow(Vector3(0,1.36,-1.47),0.48)
 
 
-func _coals() -> void:
-	var enter := smoothstep(0.03,0.93,age)
-	var close := smoothstep(0.8,1.21,age)
-	var stir := smoothstep(1.09,1.98,age)
-	var push := smoothstep(0.0,0.56,after)
-	var leave := smoothstep(0.76,1.62,after)
-	var at := Vector3(-1.68+0.58*stir+0.24*push,1.23+0.33*sin(PI*enter)+0.31*close-0.19*push,-1.28+0.2*sin(PI*stir))
-	grip.reach(0,enter*(1.0-leave),at,0.15+0.85*close*(1.0-leave),0.93)
-	var handle := Vector3(-1.74,1.21,-1.27).lerp(grip.pinch(0),close*(1.0-leave))
-	var dir := Vector3(1.0,-(handle.y-1.20)/1.32,-0.17+0.31*sin(PI*stir)-0.18*push).normalized()
-	var tip := handle+dir*1.34
-	parts[0].position = handle+dir*0.55
-	parts[0].quaternion = Quaternion(Vector3.UP,dir)
-	var heat := 1.0-smoothstep(0.15,0.65,tip.distance_to(Vector3(0.12,1.21,-1.48)))
-	contact = maxf(contact,heat*close)
-	var decay := 1.0-0.89*push if choice==(2 if rescue else 3) else 1.0
-	ruby.emission_energy_multiplier = (0.62+heat*1.76)*decay
-	_glow(tip,(0.28+heat*0.85+0.09*sin(11*age))*decay)
-
-
 func _cut(target: Node3D, p: Vector3, size: Vector3, material: Material) -> Node3D:
 	return _piece(target,CRAFT.block(size,minf(0.026,size[size.min_axis_index()]*0.26)),material,p)
 
@@ -485,20 +462,6 @@ func _dress_table() -> void:
 			_disc(clasp,0.14,0.02,coal,Vector3.UP*0.268)
 			for k in 9: _disc(clasp,0.018,0.026,gilding,Vector3(0.181*sin(k),0.305,0.181*cos(k)),8)
 			CRAFT.pool(scenery,Vector3(-0.72,0.003,-0.36),Vector2(1.48,0.8))
-		4:
-			CRAFT.pool(scenery,Vector3.ZERO,Vector2(1.9,1.1))
-			for k in 15:
-				var a := TAU*k/15
-				var rock := _cut(scenery,Vector3(cos(a)*0.55,0.053,sin(a)*0.348),Vector3(0.18,0.113,0.124),slate)
-				rock.rotation = Vector3(0.16*sin(k),-a+PI/2,k*0.033)
-			for j in 5:
-				var log_piece := _disc(scenery,0.057,0.61,saddle,Vector3(0.12,0.084+j*0.021,0.015),9)
-				log_piece.rotation = Vector3(0.1,j*2.05,PI/2)
-				var spark := _bead(scenery,0.057,flame)
-				spark.position = Vector3(0.12+sin(j*7)*0.21,0.21,cos(j*5)*0.119)
-				cinders.append(spark)
-			for k in 8: _rim(parts[0],0.058,0.011,saddle,Vector3.UP*(-0.72+0.043*k))
-
 
 func _follow_through() -> void:
 	var enter := smoothstep(0.0,0.68,age)
@@ -525,15 +488,6 @@ func _follow_through() -> void:
 		1:
 			clasp.rotation.x = 0.23*sin(PI*enter)+sin(respond*PI)*0.29
 			clasp.position.x = -0.67-0.34*respond
-	for k in cinders.size():
-		var ember := cinders[k]
-		var gust := sin(age*13.1+k*7.1)*0.21+0.43*sin(respond*PI)
-		ember.rotation.z = gust
-		ember.scale = Vector3(0.77,1.86+0.51*cos(k*5.1+age*10.0),0.62)
-		if story==4:
-			ember.scale *= maxf(0.012,ruby.emission_energy_multiplier*0.61)
-			ember.position.x = 0.12+sin(k*7)*0.21+0.18*sin(PI*respond)
-
 
 func _wind(parent: Node3D, path: Curve3D, fiber: Material) -> void:
 	var st := SurfaceTool.new()

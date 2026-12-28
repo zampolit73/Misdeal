@@ -238,6 +238,16 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 				for strand in item.strands:
 					print("CHAIN_PITCH ",tag," ",strand.longest," ",strand.floor_gap)
 					if strand.longest>0.205 or strand.floor_gap< -0.002 or strand.detached!=free or not strand.dropped: return fail("lost chain constraint")
+			if id=="last_camp":
+				var hearth = props.hearth
+				var wanted := slot if tag in ["raise","camp","gear","broke"] else slot+3
+				print("CAMP_TEST ",tag," ",hearth.branch," ",hearth.grip_samples," ",hearth.grip_error," ",hearth.tip_samples," ",hearth.tip_error," ",hearth.peak," ",hearth.cooled)
+				if hearth.branch!=wanted or not hearth.verdict: return fail("camp branch")
+				if hearth.tip_samples<4 or hearth.tip_error>0.005 or not hearth.fire.kicked or hearth.peak<0.83: return fail("poker strike")
+				if hearth.grip_samples.x<12 or (wanted!=6 and hearth.grip_samples.y<12) or hearth.grip_error.x>0.065 or hearth.grip_error.y>0.065: return fail("lost camp grip")
+				if hearth.cooled!=(wanted in [2,6]): return fail("wrong embers")
+				if not hearth.sound.played.has("stoke") or hearth.sound.played.has("price")!=(wanted<3): return fail("camp sound")
+				if movie and (hearth.scene.visible or hearth.shadow.visible or hearth.fire.flare.light_energy>0.0 or hearth.sound.voice.playing): return fail("camp cleanup")
 			if movie and props.contact<0.015: return fail("contact")
 			if not paid or RunState.has_active_card() or RunState.cards_resolved != 1: return fail("resolve")
 			print("RESULT ",tag," ", RunState.gold," ",RunState.party_roles," ",RunState.get_event_outcome(id)," travel ",not root.travel_context.is_empty())
