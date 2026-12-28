@@ -21,7 +21,8 @@ var patina := _metal("40635c",0.21)
 var oxblood := _metal("882b25",0.20)
 var leather := _metal("703921",0.14)
 var black := _metal("191015",0.04)
-var moon := _metal("8bcded",0.85)
+const LUNAR := preload("res://scripts/event/moon_rite.gd")
+var lunar: LUNAR
 var fire := _metal("ff923a",2.0)
 var gold := _metal("e9ab55",0.48)
 var flint := _metal("615851",0.08)
@@ -41,6 +42,10 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 	story = kind
 	rescue = available
 	grip = GRASP.new(get_parent().body_study)
+	if key=="moon_seal":
+		lunar = LUNAR.new(self,grip,assembly,mechanism,detail)
+		parts.append(assembly)
+		return
 	ink = ShaderMaterial.new()
 	ink.shader = INK
 	var original: Texture2D = ART.get_run_card_texture(id)
@@ -217,16 +222,6 @@ func _brazier(tall: bool) -> void:
 
 func _build() -> void:
 	match key:
-		"moon_seal":
-			_disc(assembly,0.84,0.074,patina,Vector3.UP*0.044,16)
-			_rim(assembly,0.79,0.03,brass,Vector3.UP*0.086)
-			var disk := _medal(mechanism,Vector3.ZERO,0.458,black)
-			mechanism.position.y = 0.39
-			_disc(disk,0.247,0.025,moon,Vector3.UP*0.059,32)
-			_disc(disk,0.215,0.026,black,Vector3(0.095,0.07,0.034),32)
-			_stone(disk,Vector3(0.108,0.093,-0.064),0.047,gold)
-			light.light_color = Color("7dc9f4")
-			handle = Vector3(0.74,0.105,0)
 		"echo_crypt":
 			_coffer(true)
 			light.light_color = Color("8fe2cd")
@@ -463,14 +458,6 @@ func _build() -> void:
 
 func _respond(x: float, pulse: float) -> void:
 	match key:
-		"moon_seal":
-			mechanism.rotation.x = 0.83+0.04*sin(age*2.7)-0.58*x
-			mechanism.rotation.y = (TAU if choice==1 else 0.63)*x
-			mechanism.position.y = 0.39+0.15*pulse-0.15*x
-			if choice==2: moon.emission_energy_multiplier = 0.85+4.0*pulse
-			if choice==0: mechanism.rotation.z = -0.34*x
-			if choice==1: mechanism.position.x = 0.35*x
-			if choice==2: mechanism.rotation.x += PI*x
 		"echo_crypt", "gravedigger_shop":
 			var open := 0.18+0.03*sin(age*2.0)
 			if not refused: open += x*(1.07 if choice!=2 or key=="gravedigger_shop" else 0.52)
@@ -636,6 +623,11 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	age = t
 	after = minf(elapsed,t-SETTLE) if selected>=0 else -1.0
 	choice = selected if after>=0.0 else -1
+	if lunar!=null:
+		lunar.advance(age,after,choice)
+		contact = lunar.contact
+		get_parent().call("_update_contact")
+		return
 	var enter := smoothstep(0.0,0.72,t)
 	var lift := smoothstep(0.86 if key=="debtor_bones" else 0.69,1.26,after)
 	var release_weight := smoothstep(1.08,1.32,after)
@@ -737,17 +729,6 @@ func _satchel(parent: Node3D) -> void:
 
 func _embellish() -> void:
 	match key:
-		"moon_seal":
-			for j in 32:
-				var angle := TAU*j/32
-				var mark := _block(assembly,Vector3(0.018,0.014,0.12 if j%4==0 else 0.051),Vector3(sin(angle)*0.681,0.087,cos(angle)*0.681),trim)
-				mark.rotation.y = angle
-			for radius: float in [0.526,0.613,0.742]:
-				_rim(assembly,radius,0.01,trim,Vector3.UP*0.089)
-			for side: int in [-1,1]:
-				var orbit := _rim(mechanism,0.523,0.018,iron if side<0 else trim,Vector3.ZERO)
-				hinges.append(orbit)
-				_stone(orbit,Vector3(side*0.523,0,0),0.047,moon)
 		"echo_crypt","gravedigger_shop":
 			for k in 4:
 				_block(assembly,Vector3(1.002,0.068,0.021),Vector3(0,0.059+k*0.076,0.391),flint if key=="echo_crypt" else oak)
@@ -884,8 +865,6 @@ func _secondary(x: float, pulse: float, carry: float) -> void:
 	var elapsed := maxf(0.0,after)
 	var recoil := sin(elapsed*19.0)*exp(-elapsed*3.6)
 	match key:
-		"moon_seal":
-			for i in 2: hinges[i].rotation.x = (i*2-1)*(0.18+0.08*sin(age*2.0)+PI*x)
 		"gravedigger_shop","echo_crypt":
 			hinges[0].rotation.x = -mechanism.rotation.x-0.27*recoil
 		"faceless_card":

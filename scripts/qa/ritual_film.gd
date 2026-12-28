@@ -264,6 +264,15 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 				if cash.samples.x<14 or cash.samples.y<4 or cash.error.x>0.06 or cash.error.y>0.06: return fail("purse grip")
 				if cash.played.has("cinch")!=(slot==3) or cash.played.has("tap0")!=(slot<3): return fail("purse cues")
 				if cash.scene.visible or cash.shadow.visible or cash.shine.light_energy>0.0: return fail("purse cleanup")
+			if id=="moon_seal":
+				var dial = props.lunar
+				print("MOON_CHECK ",tag," ",dial.samples," ",dial.grip_error," ",dial.transfer_samples," ",dial.transfer_error," ",dial.peak," ",dial.paid," ",dial.played.keys())
+				if dial.branch!=slot or dial.samples.x<6 or dial.samples.y<6: return fail("seal timing")
+				if dial.grip_error.x>0.055 or dial.grip_error.y>0.055: return fail("finger lost winding stud")
+				if slot<2 and (dial.transfer_samples<6 or dial.transfer_error>0.055): return fail("finger lost seal")
+				if dial.paid!=[2,6,0,0][slot] or dial.broken!=(slot==2) or dial.seated!=(slot==3): return fail("seal resolution")
+				if dial.token.visible!=(slot in [0,3]) or dial.peak<0.79 or not dial.played.has("lock"): return fail("seal illumination")
+				if dial.body.visible or dial.shadow.visible or dial.debris.visible or dial.light.light_energy>0.0: return fail("seal cleanup")
 			if movie and props.contact<0.015: return fail("contact")
 			if not paid or RunState.has_active_card() or RunState.cards_resolved != 1: return fail("resolve")
 			print("RESULT ",tag," ", RunState.gold," ",RunState.party_roles," ",RunState.get_event_outcome(id)," travel ",not root.travel_context.is_empty())
