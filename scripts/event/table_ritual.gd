@@ -14,6 +14,9 @@ var prop_age := 0.0
 var prop: PROPS
 var relic_count := 0
 var upgrade_count := 0
+var opening_gold := 0
+var opening_hp := 0.
+var previous_upgrade := ""
 const CARD_H := 298.0
 const TOP := 387.0
 
@@ -92,7 +95,7 @@ func _mount(event: Control) -> void:
 	var quote := surface.get_node("WizardLine") as Label
 	var body := surface.get_node("Description") as Label
 	# Clear the cup and both flames while the player reads the price.
-	var lift := 38 if id in ["chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card"] else (32 if id=="black_altar" else 0)
+	var lift := 38 if id in ["chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card","blood_ledger"] else (32 if id=="black_altar" else 0)
 	_place(title, Rect2(256,204-lift,768,34), 25)
 	_place(quote, Rect2(145,238-lift,990,24), 18)
 	_place(body, Rect2(123,262-lift,1034,44), 16)
@@ -122,7 +125,11 @@ func _mount(event: Control) -> void:
 	if id=="echo_crypt":
 		prop.prior_seal = RunState.get_event_outcome("moon_seal")
 		relic_count = RunState.artifact_ids.size()
-	elif id=="faceless_card":
+	elif id in ["faceless_card","blood_ledger"]:
+		if id=="blood_ledger":
+			opening_gold = RunState.gold
+			opening_hp = RunState.party_hp_bonus
+			previous_upgrade = RunState.get_last_hero_upgrade_id()
 		relic_count = RunState.artifact_ids.size()
 		upgrade_count = RunState.hero_upgrade_ids.size()
 	prop.name = "RitualProps"
@@ -276,6 +283,21 @@ func _resolve(index: int, event: Control, footer: Panel) -> void:
 	reaction = 2 if kind == "МОНЕТА" else (1 if kind == "КРОВЬ" else 3)
 	if id == "whispering_well":
 		reaction = index + 1
+	elif id=="blood_ledger":
+		# Bind the receipt to the actual item, including the fallback when the
+		# last available relic is gone. Erasure needs the pre-commit ID.
+		var mark := ""
+		var icon: Texture2D
+		var skill := false
+		if RunState.artifact_ids.size()>relic_count:
+			mark = RunState.artifact_ids.back()
+			icon = preload("res://scripts/ui/artifact_art_catalog.gd").get_texture(mark)
+		elif RunState.hero_upgrade_ids.size()!=upgrade_count:
+			skill = true
+			mark = previous_upgrade if index==2 else RunState.get_last_hero_upgrade_id()
+			icon = preload("res://scripts/ui/card_art_catalog.gd").get_upgrade_texture(mark)
+		prop.ledger.confirm(index,RunState.gold-opening_gold,opening_hp-RunState.party_hp_bonus,mark,icon,skill)
+		reaction = [2,1,2,3][index]
 	elif id=="faceless_card":
 		# The event has committed this exact outcome. Do not draw another
 		# reward, infer it from localized text, or reveal a card on hover.
@@ -314,10 +336,10 @@ func _resolve(index: int, event: Control, footer: Panel) -> void:
 	stage.body_study.react_to(["","smirk","respect","disappointment"][reaction])
 	# Leave room for the achievement toast when it arrives.
 	var voice := footer.get_parent().get_node("WizardLine") as Label
-	if id in ["whispering_well","black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card"]:
+	if id in ["whispering_well","black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card","blood_ledger"]:
 		var description := footer.get_parent().get_node("Description") as Label
 		description.create_tween().tween_property(description,"modulate:a",0.0,0.21)
-	if id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card"]:
+	if id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card","blood_ledger"]:
 		var heading := footer.get_parent().get_node("Title") as Label
 		heading.create_tween().tween_property(heading,"modulate:a",0.0,0.19)
 	voice.create_tween().tween_property(voice,"modulate:a",0.0,0.22)
@@ -379,9 +401,9 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	# Feather the type over the cloak without obscuring the dealer's face.
 	var shade := 1.0
-	if id in ["whispering_well","black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card"]:
+	if id in ["whispering_well","black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card","blood_ledger"]:
 		shade -= 0.87*smoothstep(0.0,0.25,after)
-	var top := 154 if id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card"] else 172
-	var depth := 116 if id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card"] else 155
+	var top := 154 if id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card","blood_ledger"] else 172
+	var depth := 116 if id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card","blood_ledger"] else 155
 	for j in 28:
 		draw_rect(Rect2(119+j*6,top+j*1.35,1042-j*12,depth-j*2.7), Color(0.04,0.02,0.018,0.040*shade))

@@ -82,6 +82,8 @@ func _record(tag: String, movie: bool) -> void:
 			if cards[0].disabled!=(tag=="poor") or cards[2].disabled!=(tag!="strike"): return fail("incorrect gate")
 			cards[slot].grab_focus()
 		if index==chosen:
+			var before = props.ledger
+			if before.slot!=-1 or before.has_art or before.closed>0. or before.signed_to>0. or not before.coins.is_empty(): return fail("early contract")
 			if not cards[slot].has_focus() or deal.delivered!=full or (movie and deal.dealt_touch!=full): return fail("deal or focus")
 			shot(tag+"_open")
 			for b in cards:
@@ -102,7 +104,20 @@ func _record(tag: String, movie: bool) -> void:
 			if deal.pressed_mask!=rest or deal.collected!=rest or deal.taken_touch!=rest or deal.chosen!=slot or deal.contact_error>0.012 or deal.press_error>9.0: return fail("pickup")
 			for n in 4:
 				if cards[n].get_node("TablePrint").visible!=(n==slot): return fail("wrong choice")
-			if props.contact<=0.: return fail("lost prop")
+			var ledger = props.ledger
+			var leave := slot==3
+			var expected := ""
+			if slot==0 or tag=="exhausted": expected = RunState.get_last_hero_upgrade_id()
+			elif slot==1 and RunState.artifact_ids.size()>items: expected = RunState.artifact_ids.back()
+			elif slot==2: expected = last
+			print("LEDGER_TOUCH ",tag," ",ledger.samples," ",ledger.grip_error," nib ",ledger.trace_samples," ",ledger.trace_error," ",ledger.entry," coins ",ledger.counted," ",ledger.played.keys())
+			if props.contact<=0. or ledger.samples.x<9 or ledger.samples.y<15 or ledger.grip_error.x>0.055 or ledger.grip_error.y>0.055: return fail("lost prop")
+			if ledger.slot!=slot or ledger.entry!=expected or ledger.seen==leave or ledger.has_art==leave: return fail("wrong entry")
+			if ledger.payment!=RunState.gold-cash or ledger.counted*5!=absi(ledger.payment) or not is_equal_approx(ledger.blood,hp-RunState.party_hp_bonus): return fail("incorrect price")
+			if leave:
+				if ledger.closed<0.999 or not ledger.played.has("lock") or ledger.signed_to>0. or ledger.trace_samples>0: return fail("not latched")
+			elif ledger.closed>0. or ledger.trace_samples<7 or ledger.trace_error>0.003 or ledger.signed_to<0.999 or not ledger.played.has("nib"): return fail("lost nib")
+			if ledger.body.visible or ledger.shadow.visible or ledger.ash.ash.visible or ledger.light.light_energy>0.: return fail("residue")
 			print("KEPT ",tag," ",slot," RETURNED ",deal.collected)
 			break
 	if event==null or not event.resolved or RunState.has_active_card() or RunState.cards_resolved!=1: return fail("resolution")

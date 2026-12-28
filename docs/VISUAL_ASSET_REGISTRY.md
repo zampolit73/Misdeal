@@ -1,3 +1,5 @@
+**Кровавая книга · 29 декабря 2026.** Original procedural ledger, hardware, quill, page relief, skull, lines, marginal tally marks and writing in `scripts/event/ledger_binding.gd`, `scripts/event/ledger_rite.gd` and `shaders/ledger_*.gdshader`. Layout study DF-000286 only. No manuscript, handwriting, text or external art imported. Existing Misdeal artifact and upgrade catalogs supply the committed entry. D331 untouched.
+
 **Материалы города · 25 декабря 2026.** Original procedural oak, limewash, split slate and weathered stone surfaces in scripts/qa/table_3d_vigil.gd. No third-party textures.
 
 **Масштаб города · 25 декабря 2026.** Original procedural parapet, bell supports, distant masonry, timber, eclipse rubble and lunar adjustments in scripts/qa/table_3d_vigil.gd. Existing D416 texture retained.

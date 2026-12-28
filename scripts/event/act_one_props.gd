@@ -28,6 +28,8 @@ var crypt: CRYPT
 var prior_seal := ""
 const FACELESS := preload("res://scripts/event/faceless_rite.gd")
 var faceless: FACELESS
+const LEDGER := preload("res://scripts/event/ledger_rite.gd")
+var ledger: LEDGER
 var fire := _metal("ff923a",2.0)
 var gold := _metal("e9ab55",0.48)
 var flint := _metal("615851",0.08)
@@ -47,6 +49,10 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 	story = kind
 	rescue = available
 	grip = GRASP.new(get_parent().body_study)
+	if key=="blood_ledger":
+		ledger = LEDGER.new(self,grip,assembly,mechanism,detail)
+		parts.append(assembly)
+		return
 	if key=="faceless_card":
 		faceless = FACELESS.new(self,grip,assembly,mechanism,detail)
 		parts.append(assembly)
@@ -231,34 +237,6 @@ func _brazier(tall: bool) -> void:
 
 func _build() -> void:
 	match key:
-		"blood_ledger":
-			_block(assembly,Vector3(1.98,0.12,1.14),Vector3.UP*0.063,oxblood)
-			for side: int in [-1,1]:
-				for layer in 4:
-					var leaf := _block(assembly,Vector3(0.89+0.018*sin(layer),0.012,1.052),Vector3(side*0.46,0.124+layer*0.011,0),ivory if layer%2 else trim)
-					leaf.rotation.z = side*0.037
-					leaf.rotation.y = 0.009*sin(layer*4.0)
-				for d: int in [-1,1]:
-					_block(assembly,Vector3(0.18,0.033,0.124),Vector3(0.898*side,0.127,0.503*d),brass)
-					_stone(assembly,Vector3(side*0.954,0.146,0.532*d),0.022,gold)
-				for k in 10:
-					_block(assembly,Vector3(0.013,0.01,0.062),Vector3(side*0.939,0.121,(k-4.5)*0.086),trim)
-				_page(assembly,Vector3(side*0.46,0.179,0),0.88,1.025).rotation.z = 0.047*side
-			_bar(assembly,Vector3(0,0.15,-0.56),Vector3(0,0.15,0.56),0.041,brass)
-			_medal(assembly,Vector3(-0.48,0.236,0.17),0.18,oxblood)
-			_bar(mechanism,Vector3.ZERO,Vector3(0.55,0.56,-0.25),0.022,brass)
-			for k in 17:
-				var t := k/16.0
-				var p := Vector3(0.21,0.214,-0.096)+Vector3(0.34,0.346,-0.154)*t
-				var width := 0.113*pow(sin(t*3.10)+0.03,0.65)
-				_bar(mechanism,p,p+Vector3(-0.7,1.0,0.25)*width,0.015,ivory if k%5 else trim)
-				_bar(mechanism,p,p+Vector3(1.0,-0.29,-0.07)*width*0.77,0.013,iron)
-			for k in 12:
-				var bit := _stone(detail,Vector3(k*0.042,0.0,sin(k*2.2)*0.033),0.026,wine)
-				bit.scale = Vector3(1.16,0.26,1.24+sin(k))
-			for k in 6:
-				_rim(assembly,0.051,0.012,trim,Vector3(0,0.16,0.16*(k-2.5))).rotation.x = PI/2
-			handle = Vector3(0.51,0.54,-0.23)
 		"broken_crown":
 			for side: int in [-1,1]:
 				var half := _pivot(assembly,Vector3.ZERO)
@@ -463,15 +441,6 @@ func _respond(x: float, pulse: float) -> void:
 				chosen_scroll.position.y = 0.38+0.19*x
 				chosen_scroll.position.z = 0.49*x
 				chosen_scroll.rotation.x = PI*0.5+0.32*pulse
-		"blood_ledger":
-			var pen := Vector3(0.19+0.51*x,0.212+0.094*(1.0-smoothstep(0.0,0.13,after))+0.095*smoothstep(0.65,0.76,after)+0.007*cos(x*31.4),(0.27 if choice!=2 else -0.07)+0.044*sin(31.4*x))
-			mechanism.position = pen
-			mechanism.rotation.z = 0.16*sin(x*24.0)
-			handle = mechanism.transform*Vector3(0.31,0.32,-0.14)
-			detail.visible = not refused and x>0.0
-			detail.position = Vector3(0.19,0.229,0.27 if choice!=2 else -0.07)
-			for mark in detail.get_children(): mark.visible = mark.position.x<=0.51*x
-			if choice==0: wine.albedo_color = gold.albedo_color
 		"broken_crown":
 			for i in 2:
 				var side := 2.0*i-1.0
@@ -607,6 +576,11 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	age = t
 	after = minf(elapsed,t-SETTLE) if selected>=0 else -1.0
 	choice = selected if after>=0.0 else -1
+	if ledger!=null:
+		ledger.advance(age,after)
+		contact = ledger.contact
+		get_parent().call("_update_contact")
+		return
 	if faceless!=null:
 		faceless.advance(age,after)
 		contact = faceless.contact
@@ -631,7 +605,7 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	var side := 2.0*hand-1.0
 	var intent := -1.0 if refused else (0.65 if choice==1 else 1.0)
 	var carry := 1.0-enter+lift
-	var mass := 0.56 if key in ["gravedigger_shop","curse_forge","broken_crown","blood_ledger"] else 1.0
+	var mass := 0.56 if key in ["gravedigger_shop","curse_forge","broken_crown"] else 1.0
 	var pos := center+Vector3(side*(0.71*carry+0.09*sin(PI*lift)),0.15*carry+mass*0.095*sin(PI*carry),-1.06*carry+0.09*pulse*intent)
 	foot.position = Vector3(pos.x,SURFACE+0.006,pos.z)
 	foot.scale = Vector3.ONE*maxf(0.001,(1.0-carry*0.77)*smoothstep(0.0,0.18,t)*(1.0-smoothstep(1.02,1.26,after)))
@@ -680,7 +654,6 @@ func _support(hand: int, reach: float, pulse: float, carry: float) -> void:
 	var hold := Vector3.ZERO
 	match key:
 		"broken_crown": hold = pieces[0].transform*Vector3(-0.65,0.27,0.13)
-		"blood_ledger": hold = Vector3(-0.83,0.208,-0.14+0.24*pulse)
 		"debtor_bones": hold = Vector3(-0.77,0.137,-0.052)
 		"gravedigger_shop":
 			hold = Vector3(0.79,0.35,0.11)
