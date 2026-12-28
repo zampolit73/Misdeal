@@ -1,0 +1,8 @@
+{
+ "id":"misdeal","repository":"zampolit73/Misdeal","root":"../../..",
+ "engine":"Godot 4.7.x","genre":"card roguelike + tactical autobattler",
+ "style":"dark fantasy","adapter":"forge72",
+ "sources":{"decision":"docs/DECISIONS.md","state":"docs/PROJECT_STATE.md","rules":"docs/forge/SHARED.md","experiment":"docs/forge/BOOKS.md","research":"docs/forge/SOURCES.md","art":"docs/forge/ART_BIBLE.md","concept":"docs/CONCEPT.md","roadmap":"docs/ROADMAP.md","handoff":"docs/HANDOFF.md"},
+ "board":"docs/forge/board.json",
+ "constraints":["Keep owner-approved table, camera, art, type, cards, characters, acts, combat, travel and mechanics unchanged without explicit direction.","Observe reservations. Never accept cached, synthetic or offline work as live QA."]
+}
