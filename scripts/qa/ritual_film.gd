@@ -27,6 +27,12 @@ func start() -> void:
 		"plunder": await play("black_altar",2,35,"knight","plunder",true)
 		"purse": await play("lost_purse",1,35,"knight","purse",true)
 		"captive": await play("chained_prisoner",0,35,"ranger","captive",true)
+		"key": await play("chained_prisoner",0,35,"knight","key",true)
+		"search": await play("chained_prisoner",1,35,"ranger","search",true)
+		"forsake": await play("chained_prisoner",2,35,"ranger","forsake",true)
+		"irons":
+			await play("chained_prisoner",1,10,"knight","relic_chain",false)
+			await play("chained_prisoner",2,35,"knight","take_chain",false)
 		"camp": await play("last_camp",1,100,"mage","camp",true)
 		"controls":
 			await play("whispering_well",0,10,"knight","blood",false)
@@ -141,6 +147,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 		if movie and index in [9,14,18,23,29,34,41,116,121,126,133,141,148]:
 			print("DEAL ",index," ",deal.dealt_touch," ",deal.delivered," ",deal.taken_touch," ",deal.collected)
 		if index == (58 if movie else 18):
+			if tag=="relic_chain" and not view._cards[0].disabled: return fail("unfunded key")
 			if id == "whispering_well" and coins<25 and not view._cards[1].disabled: return fail("poor")
 			if slot == 1 and view._cards[slot].disabled: return fail("invalid gate")
 			view._cards[slot].grab_focus()
@@ -210,6 +217,11 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			if not root.continue_button.visible or root.continue_button.disabled: return fail("continue")
 			break
 	if not paid: return fail("no action")
+	if id=="chained_prisoner":
+		var money := {"captive":35,"key":10,"search":60,"forsake":35,"take_chain":60,"decline":35}
+		if money.has(tag) and RunState.gold!=money[tag]: return fail("prisoner payment")
+		if RunState.party_roles.has("knight")!=(tag not in ["search","forsake"]): return fail("prisoner party")
+		print("CHAIN_OUTCOME ",tag," ",root.result_label.text.get_slice("\n",0))
 	if movie and root.travel_context.is_empty(): return fail("missing travel")
 	if movie:
 		if id=="black_altar":
@@ -220,7 +232,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 		root.continue_button.pressed.emit()
 		for i in 400:
 			await RenderingServer.frame_post_draw
-			if tag=="well" or id=="black_altar": shot("%s_%03d" % [tag,next_frame+i])
+			if tag=="well" or id in ["black_altar","chained_prisoner"]: shot("%s_%03d" % [tag,next_frame+i])
 			if i==23:
 				if tree.root.find_children("*","Node",true,false).all(func(n: Node) -> bool: return n.scene_file_path!="res://scenes/travel/travel_transition.tscn"):
 					return fail("missing live travel overlay")
@@ -228,7 +240,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			if not is_instance_valid(root):
 				for tail in 22:
 					await RenderingServer.frame_post_draw
-					if tag=="well" or id=="black_altar": shot("%s_%03d" % [tag,next_frame+i+1+tail])
+					if tag=="well" or id in ["black_altar","chained_prisoner"]: shot("%s_%03d" % [tag,next_frame+i+1+tail])
 				shot("returned")
 				if tree.current_scene.scene_file_path != "res://scenes/table/table.tscn": return fail("route")
 				print("RETURN ",tree.current_scene.scene_file_path)

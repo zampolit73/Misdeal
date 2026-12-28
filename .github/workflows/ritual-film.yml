@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'scripts/event/captive_*.gd'
       - 'scripts/event/altar_*.gd'
       - 'shaders/altar_*.gdshader'
       - 'scripts/event/table_ritual.gd'
@@ -22,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sample: [well, altar, tithe, plunder, purse, captive, camp, controls]
+        sample: [captive, key, search, forsake, irons, well, altar, tithe, plunder, purse, camp, controls]
     runs-on: ubuntu-latest
     env:
       SAMPLE: ${{ matrix.sample }}
@@ -47,7 +48,7 @@ jobs:
           if [ "$SAMPLE" = controls ]; then resolution=960x540; fi
           movie=()
           case "$SAMPLE" in
-            altar|tithe|plunder) movie=(--write-movie "$RITUAL/sound.avi") ;;
+            captive|key|search|forsake|altar|tithe|plunder) movie=(--write-movie "$RITUAL/sound.avi") ;;
           esac
           LIBGL_ALWAYS_SOFTWARE=1 timeout 890s xvfb-run -a "$godot" --path . "${movie[@]}" --fixed-fps 24 --audio-driver Dummy --resolution "$resolution" 2>&1 | tee "$RITUAL/record.log"
           if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$RITUAL/record.log"; then exit 1; fi
