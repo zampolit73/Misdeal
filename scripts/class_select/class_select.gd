@@ -5,6 +5,7 @@ const CARD_SKIN := preload("res://scripts/class_select/class_select_card_skin.gd
 const CHARTER := preload("res://scripts/core/run_charter.gd")
 const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
 const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
+const START := preload("res://scripts/class_select/starting_stats.gd")
 const HERO_ROLES: Array[String] = ["knight", "ranger", "mage"]
 const CLASS_SUMMARY := {
 	"knight": "Большой запас здоровья",
@@ -50,6 +51,9 @@ var card_buttons: Dictionary = {}
 var _style_picker: OptionButton
 var _oath_picker: OptionButton
 var _charter_description: Label
+var _inspect: Button
+var _sheet: Control
+var _preview: Dictionary = {}
 
 
 func _ready() -> void:
@@ -62,16 +66,7 @@ func _ready() -> void:
 	for role in HERO_ROLES:
 		var button: Button = card_buttons[role]
 		CARD_SKIN.prepare(button)
-		var unit: Resource = load(RunState.HERO_UNIT_PATHS[role]) as Resource
-		if unit != null:
-			(button.get_node("Stats") as Label).text = "База: %d HP · %d урона" % [
-				roundi(float(unit.get("max_hp"))),
-				roundi(float(unit.get("damage")))
-			]
-		else:
-			push_error("ClassSelect missing hero data for " + role)
 		(button.get_node("Description") as Label).text = CLASS_SUMMARY[role]
-		button.tooltip_text = "Базовые характеристики без эффектов отряда, стиля и реликвий."
 		button.pressed.connect(_select_role.bind(role))
 		button.mouse_entered.connect(_on_card_hover.bind(role, true))
 		button.mouse_exited.connect(_on_card_hover.bind(role, false))
@@ -98,10 +93,30 @@ func _select_role(role: String) -> void:
 func _setup_charter() -> void:
 	var archive := ARCHIVE.instance()
 	var highest: int = archive.highest_oath()
+	var keys := $Frame/ChoiceKeys as Label
+	keys.text = "← →   Выбор героя      ·      Enter   Принять"
+	keys.position = Vector2(200, 686)
+	keys.size = Vector2(550, 28)
+	_inspect = Button.new()
+	_inspect.name = "InspectStats"
+	_inspect.text = "Характеристики  ·  F"
+	_inspect.position = Vector2(780, 685)
+	_inspect.size = Vector2(271, 30)
+	$Frame.add_child(_inspect)
+	UI.apply_action_button(_inspect, UI.BRONZE)
+	_inspect.add_theme_font_override("font", CARD_SKIN.heading_font())
+	_inspect.add_theme_font_size_override("font_size", 17)
+	_inspect.pressed.connect(_show_stats)
+	for x in [180, 849]:
+		var caption := Label.new()
+		caption.text = "СТИЛЬ" if x == 180 else "КЛЯТВА"
+		caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		$Frame.add_child(caption)
+		CARD_SKIN._label(caption, Rect2(x, 581, 251, 21), 14, CARD_SKIN.BONE)
 	_charter_description = Label.new()
 	_charter_description.name = "CharterDescription"
-	_charter_description.position = Vector2(164, 646)
-	_charter_description.size = Vector2(952, 40)
+	_charter_description.position = Vector2(65, 645)
+	_charter_description.size = Vector2(1150, 39)
 	_charter_description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_charter_description.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_charter_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -155,13 +170,38 @@ func _refresh_style_picker() -> void:
 
 
 func _refresh_charter_description() -> void:
+	_inspect.disabled = selected_role.is_empty()
+	for role in HERO_ROLES:
+		var style := String(_style_picker.get_selected_metadata()) if role == selected_role else ""
+		var stats := START.preview(role, style)
+		_preview[role] = stats
+		var card: Button = card_buttons[role]
+		var readout := card.get_node("Stats") as Label
+		readout.text = "%d HP · %s урона" % [roundi(stats.hp), START.number(stats.damage)]
+		readout.add_theme_color_override("font_color", Color("ffdc9d"))
+		card.tooltip_text = "На старте в одиночку: " + readout.text + "\nБаза: %d HP · %d урона" % [roundi(stats.base_hp), roundi(stats.base_damage)]
+		card.accessibility_description = card.tooltip_text
 	var lines := PackedStringArray()
 	if _style_picker.selected > 0:
 		lines.append(String(CHARTER.STYLES[selected_role][2]))
 	if _oath_picker.get_selected_id() > 0:
 		lines.append(String(CHARTER.OATHS[_oath_picker.get_selected_id()][1]))
+	if lines.is_empty():
+		lines.append("На картах учтён бонус одиночки. Двоих других героев можно встретить в пути.")
 	_charter_description.text = "\n".join(lines)
-	$Frame/Rule.visible = lines.is_empty()
+	$Frame/Rule.hide()
+	# Refit after a scale change or long combinations of style and oath.
+	_charter_description.add_theme_font_size_override("font_size", 16)
+	_charter_description.size = Vector2(1150, 39)
+
+
+func _show_stats() -> void:
+	if selected_role.is_empty() or choosing or is_instance_valid(_sheet):
+		return
+	var sheet := START.new()
+	_sheet = sheet
+	add_child(sheet)
+	sheet.present(_preview[selected_role], _style_picker.text, _style_picker.selected > 0, _oath_picker.get_selected_id())
 
 
 func _on_card_hover(role: String, entered: bool) -> void:
@@ -201,6 +241,8 @@ func _animate_cards_in() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(_sheet):
+		return
 	if _style_picker != null:
 		var focus := get_viewport().gui_get_focus_owner()
 		if focus in [_style_picker, _oath_picker] or _style_picker.get_popup().visible or _oath_picker.get_popup().visible:
@@ -209,6 +251,10 @@ func _input(event: InputEvent) -> void:
 		return
 	var key := event as InputEventKey
 	if not key.pressed or key.echo:
+		return
+	if key.keycode == KEY_F and not selected_role.is_empty():
+		get_viewport().set_input_as_handled()
+		_show_stats()
 		return
 	if key.keycode == KEY_LEFT or key.keycode == KEY_RIGHT:
 		var index := HERO_ROLES.find(selected_role)
@@ -220,12 +266,14 @@ func _input(event: InputEvent) -> void:
 		_select_role(HERO_ROLES[index])
 		get_viewport().set_input_as_handled()
 	elif (key.keycode == KEY_ENTER or key.keycode == KEY_KP_ENTER) and not selected_role.is_empty():
+		if _inspect.has_focus():
+			return
 		get_viewport().set_input_as_handled()
 		_confirm_choice()
 
 
 func _confirm_choice() -> void:
-	if choosing or selected_role.is_empty():
+	if choosing or selected_role.is_empty() or is_instance_valid(_sheet):
 		return
 	# RunState is updated ONLY after explicit confirmation.
 	var style := String(_style_picker.get_selected_metadata()) if _style_picker != null else ""
@@ -233,6 +281,9 @@ func _confirm_choice() -> void:
 	if not RunState.choose_protagonist(selected_role, style, oath):
 		return
 	choosing = true
+	_inspect.disabled = true
+	_style_picker.disabled = true
+	_oath_picker.disabled = true
 	confirm_button.disabled = true
 	for role in HERO_ROLES:
 		(card_buttons[role] as Button).disabled = true
