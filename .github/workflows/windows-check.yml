@@ -1,0 +1,41 @@
+name: Internal Windows x64 export
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, ops/forge-audit-f687ff61]
+    paths:
+      - '.github/workflows/windows-check.yml'
+      - 'scripts/ci/windows_check.py'
+      - 'scripts/ci/raw_*'
+      - 'project.godot'
+      - 'addons/**'
+      - 'scripts/**.gd'
+      - 'scripts/**/*.gd'
+      - 'resources/**'
+      - 'assets/**'
+      - 'scenes/**'
+      - 'shaders/**'
+permissions:
+  contents: read
+concurrency:
+  group: win64-internal-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  export:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify Godot downloads, export and boot in a temporary folder
+        run: python scripts/ci/windows_check.py
