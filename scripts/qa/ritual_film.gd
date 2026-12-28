@@ -33,6 +33,14 @@ func start() -> void:
 		"irons":
 			await play("chained_prisoner",1,10,"knight","relic_chain",false)
 			await play("chained_prisoner",2,35,"knight","take_chain",false)
+		"raise": await play("last_camp",0,100,"mage","raise",true)
+		"gear": await play("last_camp",2,100,"mage","gear",true)
+		"train": await play("last_camp",0,35,"knight","train",true)
+		"moveon": await play("last_camp",3,35,"knight","moveon",true)
+		"drill":
+			await play("last_camp",1,35,"ranger","archer",false)
+			await play("last_camp",2,35,"mage","spell",false)
+			await play("last_camp",2,0,"ranger","broke",false)
 		"camp": await play("last_camp",1,100,"mage","camp",true)
 		"controls":
 			await play("whispering_well",0,10,"knight","blood",false)
@@ -49,7 +57,9 @@ func start() -> void:
 func play(id: String, slot: int, coins: int, role: String, tag: String, movie: bool) -> void:
 	RunState.reset_run()
 	RunState.choose_protagonist(role)
+	if tag in ["archer","spell"]: RunState.recruit_companion("knight","Camp fixture")
 	RunState.gold = coins
+	var healer_cost := RunState.get_last_camp_healer_price() if id=="last_camp" else 0
 	RunState.current_offer_ids.assign([id,"ash_rest"])
 	tree.change_scene_to_file("res://scenes/table/table.tscn")
 	await tree.scene_changed
@@ -149,6 +159,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 		if movie and index in [9,14,18,23,29,34,41,116,121,126,133,141,148]:
 			print("DEAL ",index," ",deal.dealt_touch," ",deal.delivered," ",deal.taken_touch," ",deal.collected)
 		if index == (58 if movie else 18):
+			if tag=="broke" and not view._cards[1].disabled: return fail("unfunded camp healer")
 			if tag=="relic_chain" and not view._cards[0].disabled: return fail("unfunded key")
 			if id == "whispering_well" and coins<25 and not view._cards[1].disabled: return fail("poor")
 			if slot == 1 and view._cards[slot].disabled: return fail("invalid gate")
@@ -234,6 +245,13 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			if not root.continue_button.visible or root.continue_button.disabled: return fail("continue")
 			break
 	if not paid: return fail("no action")
+	if id=="last_camp":
+		var expected := coins
+		if tag=="camp": expected -= healer_cost
+		if tag in ["gear","broke"]: expected += 40
+		if RunState.gold!=expected: return fail("camp price")
+		if RunState.party_roles.has("knight")!=(tag not in ["gear","broke"]): return fail("camp party")
+		print("CAMP_OUTCOME ",tag," ",root.result_label.text.get_slice("\n",0))
 	if id=="chained_prisoner":
 		var money := {"captive":35,"key":10,"search":60,"forsake":35,"take_chain":60,"decline":35}
 		if money.has(tag) and RunState.gold!=money[tag]: return fail("prisoner payment")
@@ -249,7 +267,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 		root.continue_button.pressed.emit()
 		for i in 400:
 			await RenderingServer.frame_post_draw
-			if tag=="well" or id in ["black_altar","chained_prisoner"]: shot("%s_%03d" % [tag,next_frame+i])
+			if tag=="well" or id in ["black_altar","chained_prisoner","last_camp"]: shot("%s_%03d" % [tag,next_frame+i])
 			if i==23:
 				if tree.root.find_children("*","Node",true,false).all(func(n: Node) -> bool: return n.scene_file_path!="res://scenes/travel/travel_transition.tscn"):
 					return fail("missing live travel overlay")
@@ -257,7 +275,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			if not is_instance_valid(root):
 				for tail in 22:
 					await RenderingServer.frame_post_draw
-					if tag=="well" or id in ["black_altar","chained_prisoner"]: shot("%s_%03d" % [tag,next_frame+i+1+tail])
+					if tag=="well" or id in ["black_altar","chained_prisoner","last_camp"]: shot("%s_%03d" % [tag,next_frame+i+1+tail])
 				shot("returned")
 				if tree.current_scene.scene_file_path != "res://scenes/table/table.tscn": return fail("route")
 				print("RETURN ",tree.current_scene.scene_file_path)
