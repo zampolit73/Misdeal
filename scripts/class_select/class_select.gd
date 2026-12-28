@@ -94,7 +94,7 @@ func _setup_charter() -> void:
 	var archive := ARCHIVE.instance()
 	var highest: int = archive.highest_oath()
 	var keys := $Frame/ChoiceKeys as Label
-	keys.text = "← →   Выбор героя      ·      Enter   Принять"
+	keys.text = "Стрелки   Выбор героя      ·      Enter   Принять"
 	keys.position = Vector2(200, 686)
 	keys.size = Vector2(550, 28)
 	_inspect = Button.new()
@@ -245,7 +245,9 @@ func _input(event: InputEvent) -> void:
 		return
 	if _style_picker != null:
 		var focus := get_viewport().gui_get_focus_owner()
-		if focus in [_style_picker, _oath_picker] or _style_picker.get_popup().visible or _oath_picker.get_popup().visible:
+		if _style_picker.get_popup().visible or _oath_picker.get_popup().visible:
+			return
+		if focus in [_style_picker, _oath_picker] and not (event is InputEventKey and event.keycode == KEY_F):
 			return
 	if choosing or not (event is InputEventKey):
 		return

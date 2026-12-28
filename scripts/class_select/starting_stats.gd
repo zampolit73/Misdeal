@@ -24,7 +24,7 @@ static func preview(role: String, style: String) -> Dictionary:
 
 
 static func number(value: float) -> String:
-	return String.num(value, 1).replace(".", ",")
+	return String.num(value, 1).trim_suffix(".0").replace(".", ",")
 
 
 func present(stats: Dictionary, style: String, alternate: bool, rank: int) -> void:
@@ -51,9 +51,10 @@ func present(stats: Dictionary, style: String, alternate: bool, rank: int) -> vo
 			notes.append(CHARTER.OATHS[i][1])
 	else:
 		notes.append(CHARTER.OATHS[rank][1])
-	var body := _label(panel, "Terms", "", Rect2(46, 355, 788, 178), 18, COPY)
+	var body := _label(panel, "Terms", "", Rect2(36, 348, 808, 174), 18, COPY)
+	body.add_theme_constant_override("line_spacing", -1)
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.text = "\n".join(notes)
-	_label(panel, "Solo", "Бонус одиночки изменится при найме спутника.", Rect2(36, 530, 808, 25), 17, BONE)
+	_label(panel, "Solo", "Бонус одиночки изменится при найме спутника.", Rect2(36, 536, 808, 25), 17, BONE)
 	var back := _button(panel, "Back", "К ВЫБОРУ  [ESC]", Rect2(267, 566, 346, 52), SECONDARY, Callable())
 	_link_focus([back])

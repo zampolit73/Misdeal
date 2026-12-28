@@ -18,16 +18,17 @@ jobs:
           mkdir -p /tmp/pics
           "$bin" --headless --editor --import --quit > /tmp/import.log 2>&1
           grep -Ei 'script error|parse error' /tmp/import.log | head -25 || :
-          for sample in knight ranger mage classic; do
+          export GODOT_AUDIO_DRIVER=Dummy
+          for sample in classic ranger mage knight; do
             export XDG_DATA_HOME="/tmp/game-$sample"
             mkdir -p "$XDG_DATA_HOME"
             if [[ "$sample" == classic ]]; then
-              xvfb-run -a timeout 65 "$bin" --script res://scripts/dev/d279_class_select_smoke.gd 2>&1 | tee /tmp/pics/test.log
+              xvfb-run -a timeout 65 "$bin" --audio-driver Dummy --script res://scripts/dev/d279_class_select_smoke.gd 2>&1 | tee /tmp/pics/test.log
               grep D282_CLASS_SELECT_PASS /tmp/pics/test.log
-              xvfb-run -a timeout 65 "$bin" --script res://scripts/dev/d415_capture_class_select.gd -- /tmp/pics 2>&1 | tee /tmp/pics/d415.log
+              xvfb-run -a timeout 65 "$bin" --audio-driver Dummy --script res://scripts/dev/d415_capture_class_select.gd -- /tmp/pics 2>&1 | tee /tmp/pics/d415.log
               grep D415_CLASS_SELECT_CAPTURE_PASS /tmp/pics/d415.log
             else
-              xvfb-run -a timeout 45 "$bin" --resolution 960x540 --script res://scripts/dev/hero_probe.gd -- /tmp/pics "$sample" 2>&1 | tee /tmp/pics/"$sample".log
+              xvfb-run -a timeout 45 "$bin" --audio-driver Dummy --resolution 960x540 --script res://scripts/dev/hero_probe.gd -- /tmp/pics "$sample" 2>&1 | tee /tmp/pics/"$sample".log
               grep STATS_OK /tmp/pics/"$sample".log
             fi
           done
