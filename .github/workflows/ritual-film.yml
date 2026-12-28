@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'scripts/event/purse_*.gd'
       - 'scripts/event/camp_*.gd'
       - 'shaders/camp_*.gdshader'
       - 'scripts/event/captive_*.gd'
@@ -25,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sample: [camp, raise, gear, train, moveon, drill, captive, key, search, forsake, irons, well, altar, tithe, plunder, purse, controls]
+        sample: [skim, snatch, mercy, camp, raise, gear, train, moveon, drill, captive, key, search, forsake, irons, well, altar, tithe, plunder, purse, controls]
     runs-on: ubuntu-latest
     env:
       SAMPLE: ${{ matrix.sample }}
@@ -50,7 +51,7 @@ jobs:
           if [ "$SAMPLE" = controls ]; then resolution=960x540; fi
           movie=()
           case "$SAMPLE" in
-            camp|raise|gear|train|moveon|captive|key|search|forsake|altar|tithe|plunder) movie=(--write-movie "$RITUAL/sound.avi") ;;
+            purse|skim|snatch|mercy|camp|raise|gear|train|moveon|captive|key|search|forsake|altar|tithe|plunder) movie=(--write-movie "$RITUAL/sound.avi") ;;
           esac
           LIBGL_ALWAYS_SOFTWARE=1 timeout 890s xvfb-run -a "$godot" --path . "${movie[@]}" --fixed-fps 24 --audio-driver Dummy --resolution "$resolution" 2>&1 | tee "$RITUAL/record.log"
           if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$RITUAL/record.log"; then exit 1; fi
