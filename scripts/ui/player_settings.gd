@@ -70,8 +70,16 @@ func _fit(ref: WeakRef) -> void:
 	var base := int(label.get_meta("comfort_base", current))
 	if base < 11 or base > 25 or label.text.is_empty():
 		return
+	var point := _fitted_size(label, base, percent)
+	label.set_meta("comfort_base", base)
+	label.set_meta("comfort_last", point)
+	if current != point:
+		label.add_theme_font_size_override("font_size", point)
+
+
+static func _fitted_size(label: Label, base: int, scale_percent: int) -> int:
 	var font := label.get_theme_font("font")
-	var point := roundi(base * percent / 100.0)
+	var point := roundi(base * scale_percent / 100.0)
 	var width := -1.0 if label.autowrap_mode == TextServer.AUTOWRAP_OFF else label.size.x
 	var copy := label.text.to_upper() if label.uppercase else label.text
 	while point > base:
@@ -79,10 +87,17 @@ func _fit(ref: WeakRef) -> void:
 		if extent.x <= label.size.x and extent.y <= label.size.y:
 			break
 		point -= 1
-	label.set_meta("comfort_base", base)
-	label.set_meta("comfort_last", point)
-	if current != point:
-		label.add_theme_font_size_override("font_size", point)
+	return point
+
+
+func _refresh_sample(sample: Label, note: Label, swap: Button) -> void:
+	sample.text = "Победите Звонаря до того, как погибнет первый скелет." if swap.button_pressed else "Звонарь должен пасть первым."
+	var actual := _fitted_size(sample, 18, percent)
+	sample.add_theme_font_size_override("font_size", actual)
+	note.text = "Текст карты  ·  %d пикс." % actual
+	if actual < roundi(18.0 * percent / 100.0):
+		note.text += "  ·  Ограничено шириной строки"
+	swap.text = "Короткий пример" if swap.button_pressed else "Длинный пример"
 
 
 func _scale_selected(index: int) -> void:
@@ -206,7 +221,7 @@ func _open(button: Button) -> void:
 	dialog.exclusive = true
 	dialog.process_mode = Node.PROCESS_MODE_ALWAYS
 	dialog.content_scale_size = Vector2i(600, 554)
-	dialog.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	dialog.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
 	var ratio := minf(1.0, minf(get_window().size.x / 624.0, get_window().size.y / 578.0))
 	dialog.size = Vector2i(Vector2(600, 554) * ratio)
 	button.add_child(dialog)
@@ -262,6 +277,25 @@ func _open(button: Button) -> void:
 		screen.text = "Включён" if enabled else "Выключен"
 		_fullscreen(enabled))
 	_label(panel, "Размер текста", Rect2(46, 374, 190, 42), 19, BONE)
+	var sample := _label(panel, "", Rect2(45, 426, 510, 27), 18, BONE, HORIZONTAL_ALIGNMENT_CENTER)
+	sample.name = "TextSample"
+	sample.clip_text = true
+	var note := _label(panel, "", Rect2(45, 452, 367, 20), 15, GOLD)
+	note.name = "SampleSize"
+	var swap := Button.new()
+	swap.name = "SwapSample"
+	swap.flat = true
+	swap.toggle_mode = true
+	swap.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	swap.position = Vector2(414, 450)
+	swap.size = Vector2(145, 23)
+	swap.add_theme_font_override("font", TYPE.face(true))
+	swap.add_theme_font_size_override("font_size", 15)
+	for state in ["normal", "hover", "pressed", "hover_pressed"]:
+		swap.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+		swap.add_theme_color_override("font_" + state + "_color", Color("fff3be") if "hover" in state else BONE)
+	var refresh := _refresh_sample.bind(sample, note, swap)
+	swap.pressed.connect(refresh)
 	var sizes := ButtonGroup.new()
 	for i in SCALES.size():
 		var option := _action(panel, "%d%%" % SCALES[i], Rect2(244 + i * 106, 374, 98, 42))
@@ -270,8 +304,10 @@ func _open(button: Button) -> void:
 		option.button_group = sizes
 		option.button_pressed = SCALES[i] == percent
 		option.pressed.connect(_scale_selected.bind(i))
-	_label(panel, "Текст увеличится там, где хватает места.", Rect2(30, 421, 540, 28), 16, Color("cdb496"), HORIZONTAL_ALIGNMENT_CENTER)
-	var done := _action(panel, "ГОТОВО", Rect2(188, 467, 224, 52), true)
+		option.pressed.connect(refresh)
+	panel.add_child(swap)
+	refresh.call()
+	var done := _action(panel, "ГОТОВО", Rect2(188, 474, 224, 52), true)
 	done.name = "Done"
 	done.pressed.connect(dialog.hide)
 	dialog.close_requested.connect(dialog.hide)
