@@ -89,12 +89,14 @@ func _mount(event: Control) -> void:
 	var title := surface.get_node("Title") as Label
 	var quote := surface.get_node("WizardLine") as Label
 	var body := surface.get_node("Description") as Label
-	_place(title, Rect2(256,204,768,34), 25)
-	_place(quote, Rect2(145,238,990,24), 18)
-	_place(body, Rect2(123,262,1034,44), 16)
+	# Clear the cup and both flames while the player reads the price.
+	var lift := 32 if id=="black_altar" else 0
+	_place(title, Rect2(256,204-lift,768,34), 25)
+	_place(quote, Rect2(145,238-lift,990,24), 18)
+	_place(body, Rect2(123,262-lift,1034,44), 16)
 	body.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	var reader := view.get("_reader_button") as Button
-	reader.position = Vector2(1096,230)
+	reader.position = Vector2(1096,230-lift)
 	if body.get_line_count() > 2:
 		reader.show()
 	var stats := surface.get_node("EventStats") as Control
@@ -276,6 +278,9 @@ func _resolve(index: int, event: Control, footer: Panel) -> void:
 	if id in ["whispering_well","black_altar"]:
 		var description := footer.get_parent().get_node("Description") as Label
 		description.create_tween().tween_property(description,"modulate:a",0.0,0.21)
+	if id=="black_altar":
+		var heading := footer.get_parent().get_node("Title") as Label
+		heading.create_tween().tween_property(heading,"modulate:a",0.0,0.19)
 	voice.create_tween().tween_property(voice,"modulate:a",0.0,0.22)
 	footer.position.y = 632
 	footer.size.y = 78
@@ -337,5 +342,7 @@ func _draw() -> void:
 	var shade := 1.0
 	if id in ["whispering_well","black_altar"]:
 		shade -= 0.87*smoothstep(0.0,0.25,after)
+	var top := 154 if id=="black_altar" else 172
+	var depth := 116 if id=="black_altar" else 155
 	for j in 28:
-		draw_rect(Rect2(119+j*6,172+j*1.35,1042-j*12,155-j*2.7), Color(0.04,0.02,0.018,0.040*shade))
+		draw_rect(Rect2(119+j*6,top+j*1.35,1042-j*12,depth-j*2.7), Color(0.04,0.02,0.018,0.040*shade))

@@ -201,6 +201,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 				print("ALTAR_CHECK ",props.rite.grips," ",props.rite.hand_error," ",props.rite.hit," ",props.rite.peak)
 				if props.rite.branch!=slot or props.rite.grips<10 or props.rite.hand_error>0.065 or not props.rite.handoff or props.rite.peak<0.8 or props.rite.altar.visible: return fail("altar blocking")
 				if slot==0 and not props.rite.stream_seen: return fail("no blood stream")
+				if slot==2 and (props.rite.pile.visible or not heard.has("paid")): return fail("unfinished scatter")
 				if not heard.has("verdict"): return fail("altar sound")
 			if movie and props.contact<0.015: return fail("contact")
 			if not paid or RunState.has_active_card() or RunState.cards_resolved != 1: return fail("resolve")

@@ -231,29 +231,41 @@ func _coins(t: float, taking: bool) -> void:
 	hands.reach(1,start*(1.0-away),aim,0.19+0.79*smoothstep(0.0,0.14,t)*(1.0-smoothstep(0.76,0.97,t)),0.72+0.24*swing,0.57)
 	var tip := hands.pad(1)
 	contact = maxf(contact,start*(1.0-smoothstep(0.03,0.11,tip.distance_to(seat))))
-	if t<0.18: return
+	if t<0.18 or released!=Vector3.ZERO: return
 	var center := seat.lerp(hands.pinch(1),smoothstep(0.18,0.29,t))
-	if released==Vector3.ZERO:
-		pile.position = center-altar.position-Vector3.UP*0.25
-		pile.rotation.z = 0.17*sin(PI*raise_hand)
-		if t>=0.75: released = pile.position
-	if t>=0.18: _cue("lift","coins",-20,1.13)
-	if released==Vector3.ZERO: return
-	var fall := maxf(0,t-0.75)
+	pile.position = center-altar.position-Vector3.UP*0.25
+	pile.rotation.z = 0.17*sin(PI*raise_hand)
+	_cue("lift","coins",-20,1.13)
+	if t>=0.75: released = pile.position
+
+func _fall(t: float, taking: bool) -> void:
+	# The fingers can be dealing cards again before the last coin lands.
+	# Sample each trajectory from release so skipping a frame cannot lose the impact.
+	var fall := maxf(0.0,t-0.75)
 	if taking:
-		pile.position = released+Vector3(0.24*fall,-4.905*fall*fall,2.15*fall)
+		if not pile.visible: return
 		for i in coins.size():
-			coins[i].position.x = 0.037*sin(i*2.0)+fall*(i-2)*0.48
-			coins[i].rotation.x = fall*(3.0+i)
-		pile.visible = pile.position.y>0.0
-		if not pile.visible and hit<0.0: hit = t
+			var coin := coins[i]
+			var y := released.y+0.049+i*0.044
+			var touch := sqrt(maxf(0.0,y-0.024)/4.905)
+			var slide := maxf(0.0,fall-touch)
+			var hop := maxf(0.0,0.95*slide-4.905*slide*slide)
+			var flight := minf(fall,touch)
+			var move := flight+slide*(0.92-0.23*minf(slide,0.8))
+			coin.position = Vector3(0.037*sin(i*2.0)+move*(0.17+(i-2)*0.62),
+				y-4.905*flight*flight+hop-released.y,0.026*cos(i*5.0)+move*(2.36+0.31*cos(3.4*i)))
+			coin.rotation.x = flight*(3.0+i)*(1.0-smoothstep(0.0,0.17,slide))
+			coin.rotation.y = i*2.6+1.15*move
+			if fall>=touch and hit<0.0: hit = 0.75+touch
+		pile.visible = fall<1.58
 	else:
 		for i in coins.size():
 			var u := maxf(0.0,fall-i*0.039)
 			var coin := coins[i]
-			coin.position.y = maxf(0.814+0.022*i-released.y,0.049+i*0.044-4.905*u*u)
-			coin.rotation.x = 0.57*sin(PI*minf(1.0,u/0.26))
-			if released.y+coin.position.y<=0.933 and hit<0.0: hit = t
+			var rest := 0.792+0.044*i
+			coin.position.y = maxf(rest-released.y,0.049+i*0.044-4.905*u*u)
+			coin.rotation.x = 0.41*sin(PI*minf(1.0,u/0.26))
+			if released.y+coin.position.y<=0.894 and hit<0.0: hit = t
 		if hit>=0.0:
 			var charred := smoothstep(0.0,0.32,t-hit)
 			gilt.albedo_color = Color("edb349").lerp(Color("211822"),charred)
@@ -270,6 +282,8 @@ func advance(age: float, t: float, choice: int, rescue: bool) -> void:
 			GOLD,TAKE: _coins(t,branch==TAKE)
 			PASS: pass
 			_: pass
+	if released!=Vector3.ZERO and (hit<0.0 or t-hit<1.2 or (branch==TAKE and pile.visible)):
+		_fall(t,branch==TAKE)
 	if branch==PASS and t>=0.15 and hit<0.0: hit = t
 	var since := t-hit if hit>=0.0 else -1.0
 	var flame := 1.0-smoothstep(0.15,0.68,since) if branch!=TAKE else 1.0
