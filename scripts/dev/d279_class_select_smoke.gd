@@ -56,9 +56,9 @@ func _verify() -> void:
 		valid = valid and b.custom_minimum_size == Vector2(282, 308)
 		valid = valid and b.has_node("SelectionRim") and not (b.get_node("SelectionRim") as Panel).visible
 		valid = valid and Rect2(Vector2.ZERO, b.custom_minimum_size).encloses(portrait.get_rect())
-		valid = valid and stats.text.contains(str(roundi(float(unit.get("max_hp")))))
-		valid = valid and stats.text.contains(str(roundi(float(unit.get("damage")))))
-		valid = valid and stats.visible and stats.text.begins_with("База:")
+		var base := "База: %d HP · %d урона" % [roundi(unit.max_hp), roundi(unit.damage)]
+		valid = valid and b.tooltip_text.contains(base)
+		valid = valid and stats.visible and stats.text == ["330 HP · 34,2 урона", "198 HP · 26,6 урона", "176 HP · 45,6 урона"][i]
 		var desc := b.get_node("Description") as Label
 		valid = valid and desc.text == ["Большой запас здоровья", "Частые дальние атаки", "Урон по площади"][i]
 		valid = valid and not desc.get_rect().intersects(stats.get_rect())
@@ -97,6 +97,15 @@ func _verify() -> void:
 	arrow.keycode = KEY_RIGHT
 	selection.call("_input", arrow)
 	valid = valid and selection.get("selected_role") == "mage" and buttons[2].get_node("ChosenSeal").visible
+	var sheet_button := selection.get_node("Frame/InspectStats") as Button
+	sheet_button.pressed.emit()
+	var sheet := selection.get("_sheet") as Control
+	valid = valid and is_instance_valid(sheet) and sheet.get_node("Panel/Start_hp").text == "176"
+	confirm.pressed.emit()
+	valid = valid and not game_state.call("has_chosen_protagonist")
+	sheet.call("cancel")
+	await process_frame
+	valid = valid and selection.get("selected_role") == "mage"
 	# ONLY explicit confirmation mutates the run and retains a SOLO hero.
 	confirm.pressed.emit()
 	valid = valid and bool(game_state.call("has_chosen_protagonist"))
