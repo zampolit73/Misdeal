@@ -247,6 +247,8 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 				if props.crypt.branch!=-1 or props.crypt.shown or props.crypt.clue or props.crypt.scar or props.crypt.payout!=0: return fail("crypt preview revealed choice")
 				seed(235171)
 			if id=="faceless_card":
+				var prop_face = props.faceless
+				if not prop_face.action.is_empty() or prop_face.turn!=0.0 or prop_face.peak!=0.0 or prop_face.counted!=0 or prop_face.mask.visible: return fail("faceless early reveal")
 				# Only in the isolated capture. Choose a reproducible draw without
 				# changing the offer, the resolver, or the game's random stream.
 				var wanted := 1 if tag.begins_with("reveal_relic") else (2 if tag.begins_with("reveal_upgrade") else 0)
@@ -325,6 +327,20 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 				if cash.samples.x<14 or cash.samples.y<4 or cash.error.x>0.06 or cash.error.y>0.06: return fail("purse grip")
 				if cash.played.has("cinch")!=(slot==3) or cash.played.has("tap0")!=(slot<3): return fail("purse cues")
 				if cash.scene.visible or cash.shadow.visible or cash.shine.light_energy>0.0: return fail("purse cleanup")
+			if id=="faceless_card":
+				var prop_face = props.faceless
+				var handoff := expected_mask.ends_with("_relic") or expected_mask.ends_with("_upgrade") or expected_mask.begins_with("bribe")
+				var refused := expected_mask=="leave"
+				var burned := expected_mask.begins_with("burn_")
+				print("MASK_GRIP ",tag," ",prop_face.samples," ",prop_face.grip_error," relief ",prop_face.peak," counted ",prop_face.counted," prize ",prop_face.reward," sounds ",prop_face.played.keys())
+				if prop_face.action!=expected_mask or prop_face.leaving!=refused: return fail("faceless staging")
+				if prop_face.samples.x<12 or prop_face.samples.y<12 or prop_face.grip_error.x>0.055 or prop_face.grip_error.y>0.055: return fail("faceless lost grip")
+				if (prop_face.peak>0.93)==refused or prop_face.erased==refused or (prop_face.turn>0.999)==refused: return fail("faceless turn")
+				if prop_face.fire_seen!=burned or prop_face.debt!=(tag=="debt") or prop_face.played.has("free")!=(tag=="debt"): return fail("faceless fire")
+				if prop_face.image_seen!=handoff or (handoff and prop_face.mats[0].get_shader_parameter("prize_art")==null): return fail("faceless image")
+				if handoff and prop_face.reward!=(RunState.artifact_ids.back() if expected_mask.ends_with("_relic") else RunState.get_last_hero_upgrade_id()): return fail("wrong portrait reward")
+				if prop_face.payment*5!=RunState.gold-coins or prop_face.counted!=absi(prop_face.payment): return fail("faceless coins")
+				if movie and (prop_face.body.visible or prop_face.shadow.visible or prop_face.ash.ash.visible or prop_face.fire.visible or prop_face.spark.visible or prop_face.light.light_energy>0.0): return fail("faceless cleanup")
 			if id=="echo_crypt":
 				var crypt = props.crypt
 				var held := previous=="kept"

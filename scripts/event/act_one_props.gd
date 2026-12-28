@@ -26,6 +26,8 @@ var lunar: LUNAR
 const CRYPT := preload("res://scripts/event/crypt_rite.gd")
 var crypt: CRYPT
 var prior_seal := ""
+const FACELESS := preload("res://scripts/event/faceless_rite.gd")
+var faceless: FACELESS
 var fire := _metal("ff923a",2.0)
 var gold := _metal("e9ab55",0.48)
 var flint := _metal("615851",0.08)
@@ -45,6 +47,10 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 	story = kind
 	rescue = available
 	grip = GRASP.new(get_parent().body_study)
+	if key=="faceless_card":
+		faceless = FACELESS.new(self,grip,assembly,mechanism,detail)
+		parts.append(assembly)
+		return
 	if key=="echo_crypt":
 		crypt = CRYPT.new(self,grip,assembly,prior_seal)
 		parts.append(assembly)
@@ -225,18 +231,6 @@ func _brazier(tall: bool) -> void:
 
 func _build() -> void:
 	match key:
-		"faceless_card":
-			_block(assembly,Vector3(1.59,0.093,0.9),Vector3.UP*0.05,coal)
-			_block(assembly,Vector3(1.53,0.026,0.855),Vector3.UP*0.105,gold)
-			mechanism.position.y = 0.14
-			_block(mechanism,Vector3(1.48,0.041,0.8),Vector3.ZERO,black)
-			for k: int in [-1,1]:
-				_block(mechanism,Vector3(1.37,0.01,0.016),Vector3(0,0.023,0.343*k),gold)
-				_block(mechanism,Vector3(0.016,0.01,0.68),Vector3(0.68*k,0.023,0),gold)
-			_medal(mechanism,Vector3.DOWN*0.056,0.27,ruby).rotation.x = PI
-			_stone(mechanism,Vector3.UP*0.048,0.235,ivory).scale = Vector3(0.73,0.35,1.22)
-			light.light_color = Color("b886e2")
-			handle = Vector3(-0.74,0.122,0)
 		"blood_ledger":
 			_block(assembly,Vector3(1.98,0.12,1.14),Vector3.UP*0.063,oxblood)
 			for side: int in [-1,1]:
@@ -469,13 +463,6 @@ func _respond(x: float, pulse: float) -> void:
 				chosen_scroll.position.y = 0.38+0.19*x
 				chosen_scroll.position.z = 0.49*x
 				chosen_scroll.rotation.x = PI*0.5+0.32*pulse
-		"faceless_card":
-			mechanism.rotation.x = PI*x if choice==0 else 0.48*pulse
-			mechanism.position.y = 0.14+0.46*pulse
-			if choice==2:
-				light.light_color = Color("f74213")
-				mechanism.rotation.z = 0.22*pulse
-			if choice==1: mechanism.rotation.y = 0.67*x
 		"blood_ledger":
 			var pen := Vector3(0.19+0.51*x,0.212+0.094*(1.0-smoothstep(0.0,0.13,after))+0.095*smoothstep(0.65,0.76,after)+0.007*cos(x*31.4),(0.27 if choice!=2 else -0.07)+0.044*sin(31.4*x))
 			mechanism.position = pen
@@ -620,6 +607,11 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	age = t
 	after = minf(elapsed,t-SETTLE) if selected>=0 else -1.0
 	choice = selected if after>=0.0 else -1
+	if faceless!=null:
+		faceless.advance(age,after)
+		contact = faceless.contact
+		get_parent().call("_update_contact")
+		return
 	if crypt!=null:
 		crypt.advance(age,after)
 		contact = crypt.contact
@@ -635,7 +627,7 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	var release_weight := smoothstep(1.08,1.32,after)
 	var x := smoothstep(0.0,0.73,after)
 	var pulse := sin(PI*x)
-	var hand := 0 if key in ["faceless_card","ash_rest","jack","banner_seamstress","gravedigger_shop","unsent_letters","last_signal"] else 1
+	var hand := 0 if key in ["ash_rest","jack","banner_seamstress","gravedigger_shop","unsent_letters","last_signal"] else 1
 	var side := 2.0*hand-1.0
 	var intent := -1.0 if refused else (0.65 if choice==1 else 1.0)
 	var carry := 1.0-enter+lift
@@ -696,7 +688,6 @@ func _support(hand: int, reach: float, pulse: float, carry: float) -> void:
 		"curse_forge": hold = Vector3(-0.52,0.419,0.18)
 		"banner_seamstress": hold = detail.transform*Vector3(0.34,0.04,0)
 		"bone_tax","false_weights": hold = mechanism.transform*(pieces[0].transform*Vector3(-0.284,-0.396,0.073))
-		"faceless_card": hold = mechanism.transform*Vector3(0.658,0.041,0.04)
 		"unsent_letters": hold = Vector3(0.59,0.197,-0.22)
 		"candle_seller": hold = Vector3(-0.79,0.11,0.08)
 		_: return
@@ -752,16 +743,6 @@ func _embellish() -> void:
 					_rim(scroll,0.058,0.009,leather,Vector3.UP*end*0.256)
 					_rim(scroll,0.027,0.009,oak,Vector3.UP*end*0.26)
 				_stone(scroll,Vector3(0,0,-0.098),0.046,wine)
-		"faceless_card":
-			for side: int in [-1,1]:
-				for j in 5:
-					var knot := _block(mechanism,Vector3(0.092,0.009,0.091),Vector3(side*(0.319+j*0.062),0.029,0),trim)
-					knot.rotation.y = PI/4
-				_stone(mechanism,Vector3(0.098*side,0.119,-0.028),0.047,coal).scale = Vector3(0.93,0.21,0.69)
-				for d: int in [-1,1]:
-					_rim(mechanism,0.058,0.009,brass,Vector3(0.607*side,0.028,0.267*d))
-			_stone(mechanism,Vector3(0,0.122,0.052),0.034,ivory).scale.z = 1.96
-			_bar(mechanism,Vector3(-0.062,0.112,0.138),Vector3(0.062,0.112,0.138),0.009,coal)
 		"ash_rest","last_signal":
 			for j in 12:
 				var a := TAU*j/12
@@ -868,9 +849,6 @@ func _secondary(x: float, pulse: float, carry: float) -> void:
 	match key:
 		"gravedigger_shop":
 			hinges[0].rotation.x = -mechanism.rotation.x-0.27*recoil
-		"faceless_card":
-			mechanism.rotation.y = (0.67*x if choice==1 else 0.0)+0.08*recoil
-			if choice==2: mechanism.position.y += 0.18*x
 		"jack":
 			mechanism.rotation.z += recoil*0.47+0.17*carry
 			mechanism.position.x += 0.043*recoil
