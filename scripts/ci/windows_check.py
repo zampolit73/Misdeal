@@ -41,18 +41,49 @@ def check_pe(path):
             raise ValueError('not a Windows x64 executable')
 
 
+# Preserve known Windows editor shutdown diagnostics as an open issue.
+# Never allow them during import, the packed media probe or the game itself.
+EDITOR_EXIT = re.compile(
+    r"ERROR: (?:[1-9]\d* RID allocations of type 'PN(?:13RendererDummy14TextureStorage12DummyTextureE|"
+    r"18TextServerAdvanced(?:22ShapedTextDataAdvancedE|12FontAdvancedE))' were leaked at exit\.|"
+    r"[1-9]\d* resources still in use at exit \(run with --verbose for details\)\.|"
+    r"Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE)")
+
+
+def diagnostics(output, export):
+    complete = False
+    errors, shutdown = [], []
+    for raw in output.splitlines():
+        line = re.sub(r'\x1b\[[0-9;]*m', '', raw).strip()
+        if re.fullmatch(r'RAW_EXPORT_COMPLETE [1-9]\d* [1-9]\d*', line):
+            complete = True
+        if export and complete and EDITOR_EXIT.fullmatch(line):
+            shutdown.append(line)
+        elif re.search('SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|^ERROR:', line):
+            errors.append(line)
+    return errors, shutdown
+
+
 def checked(argv, cwd, log, marker):
     print('Checking', log.name, flush=True)
     engine = log.with_suffix('.engine.log')
     argv[1:1] = ['--log-file', engine]
     with log.open('wb') as stream:
         p = subprocess.run(argv, cwd=cwd, timeout=600, stdout=stream, stderr=subprocess.STDOUT)
-    output = log.read_text(encoding='utf-8', errors='replace')
-    if engine.is_file():
-        output += chr(10) + engine.read_text(encoding="utf-8", errors="replace")
-    errors = [s for s in output.splitlines() if re.search('SCRIPT ERROR|Parse Error|Failed to load script|^ERROR:', s)]
+    errors = []
+    output = ''
+    for file in (log, engine):
+        if not file.is_file():
+            continue
+        chunk = file.read_text(encoding='utf-8', errors='replace')
+        output += chunk + chr(10)
+        failed, shutdown = diagnostics(chunk, log.name == 'export.log')
+        errors.extend(failed)
+        for issue in shutdown:
+            print('::warning::OPEN editor shutdown diagnostic — ' + issue)
+    print(log.name, 'exit', p.returncode, 'marker', marker in output, flush=True)
     if p.returncode or marker not in output or errors:
-        print('\n'.join((errors or output.splitlines())[-15:]))
+        print('\n'.join(errors[-10:] + output.splitlines()[-12:]))
         raise RuntimeError(f'{log.name} failed, exit {p.returncode}, expected {marker}')
 
 
