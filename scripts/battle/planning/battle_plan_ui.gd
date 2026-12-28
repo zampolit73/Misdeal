@@ -35,6 +35,8 @@ var target_button: Button
 var clear_button: Button
 var title: Label
 var explanation: Label
+var order_hint := ""
+var priority_hint := ""
 var transition_label: Label
 var limit_label: Label
 var board_hint: Label
@@ -186,7 +188,11 @@ func build(owner_pilot: Node) -> void:
 		SKIN.field(choice, panel_font)
 		choice.item_selected.connect(func(_n: int): _edited())
 	limit.value_changed.connect(func(_n: float): _edited())
-	explanation = _etched_label(detail, "", Vector2(43, 98), Vector2(1137, 23), 14)
+	explanation = _etched_label(detail, "", Vector2(43, 98), Vector2(1137, 23), 16)
+	priority.mouse_entered.connect(_show_priority.bind(true))
+	priority.mouse_exited.connect(_show_priority.bind(false))
+	priority.focus_entered.connect(_show_priority.bind(true))
+	priority.focus_exited.connect(_show_priority.bind(false))
 	for item in [tactic, priority, condition]:
 		item.fit_to_longest_item = false
 	hover_text = _etched_label(picker, "", Vector2(12, 6), Vector2(665, 30), 16)
@@ -681,12 +687,49 @@ func refresh() -> void:
 		target_button.tooltip_text = "На следующей волне действует приоритет цели."
 	target_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	clear_button.visible = assigned
-	var next := "Действует до конца боя."
-	if not last:
-		var seconds := "%d %s" % [order.limit, "секунды" if int(order.limit) in [2, 3, 4] else "секунд"]
-		next = "Через %s перейти к следующему приказу." % seconds if timed else "%s или через %s." % [CONDITIONS[condition.selected], seconds]
-	explanation.text = TACTIC_HINTS[tactic.selected] + "  " + next
+	tactic.tooltip_text = TACTIC_HINTS[tactic.selected]
+	var target := str(foe.display_name) if assigned and not target_button.disabled else ""
+	var hero: String = pilot.role_name(selected_role)
+	order_hint = describe_order(hero, order, target, last)
+	priority_hint = priority_text(order.priority, not target.is_empty())
+	priority.tooltip_text = priority_hint
+	_show_priority(false)
 	refreshing = false
+
+
+func _show_priority(active: bool) -> void:
+	explanation.text = priority_hint if active else order_hint
+	var point := 16
+	while point > 12 and panel_font.get_string_size(explanation.text, HORIZONTAL_ALIGNMENT_LEFT, -1, point).x > 1137:
+		point -= 1
+	explanation.add_theme_font_size_override("font_size", point)
+	explanation.accessibility_name = explanation.text
+
+
+static func priority_text(id: String, assigned: bool) -> String:
+	var prefix := "Если цель потеряна, " if assigned else ""
+	var rule := "выбрать ближайшего врага."
+	match id:
+		"weakest": rule = "выбрать врага с наименьшим запасом здоровья."
+		"farthest": rule = "выбрать самого дальнего врага."
+		"support": rule = "сначала искать целителя, затем стрелка. Если обоих нет, выбрать ближайшего врага."
+	var line := prefix + rule
+	return line.left(1).to_upper() + line.substr(1)
+
+
+static func describe_order(hero: String, order: Dictionary, target: String, last: bool) -> String:
+	var goal := "Цель — %s." % target if not target.is_empty() else priority_text(order.priority, false)
+	if target.is_empty() and order.priority == "support":
+		goal = "Сначала целитель, затем стрелок."
+	if last:
+		return goal + " Приказ действует до конца боя."
+	var trigger := ""
+	match order.condition:
+		"personal_kill": trigger = "после личного убийства или "
+		"damage_dealt": trigger = "после нанесения урона или "
+		"damage_taken": trigger = "после получения урона или "
+		"hp_below_50": trigger = "при HP ≤ 50% или "
+	return "%s %s сменит приказ %sчерез %d с." % [goal, hero, trigger, order.limit]
 
 func _edited() -> void:
 	if refreshing or not pilot.editable() or not detail.visible or selected_role.is_empty():
