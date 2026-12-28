@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-28",
+  "base": "11731929e9ff4e95371567d33ae8d07d68d9ae46",
+  "snapshot": "7247a4a34c829d37ed6aabce8705e54e2c9a39a2",
+  "unit": "ms",
+  "calls_per_version": 45,
+  "repeated_per_version": 36,
+  "errors": 0,
+  "manual_actions_inside_benchmark": 0,
+  "tokens": null,
+  "scope": "CLI output parity, local adapters, partial checkout. No engine, network or model time.",
+  "baseline": {
+    "references": {
+      "ms": [
+        942.17,
+        1426.069,
+        924.043,
+        767.162,
+        882.288
+      ],
+      "median": 924.043,
+      "sha256": "2c8c0d466370ef5cd9881625250bfd7e8b2849b90902d2db9618234701f3a299"
+    },
+    "interface": {
+      "ms": [
+        49.38,
+        59.793,
+        52.632,
+        50.099,
+        44.055
+      ],
+      "median": 50.099,
+      "sha256": "4f353dcb927503844e388104d22adcbd47113e060bcaddd1f7921c33cba39c6e"
+    },
+    "ux": {
+      "ms": [
+        50.31,
+        48.976,
+        53.737,
+        48.933,
+        55.161
+      ],
+      "median": 50.31,
+      "sha256": "6421affa76c3af48a24c16732f2ea81bc186e59e4467274cb0f8feb32a3225c0"
+    },
+    "mechanic": {
+      "ms": [
+        53.499,
+        55.512,
+        49.659,
+        128.197,
+        54.905
+      ],
+      "median": 54.905,
+      "sha256": "8d5accf4fac02bc749bee3bdc5e2f636ce4e4ec68b49e5809033adee636aed03"
+    },
+    "knowledge": {
+      "ms": [
+        870.753,
+        727.735,
+        812.154,
+        716.604,
+        705.379
+      ],
+      "median": 727.735,
+      "sha256": "67799d05b1749655bff71f717326b49df38aeb50a84b12e575850a62f4c73969"
+    },
+    "prepare": {
+      "ms": [
+        95.364,
+        115.822,
+        101.298,
+        106.547,
+        77.891
+      ],
+      "median": 101.298,
+      "sha256": "de5890dc5437bdc6cefd57424a903505695863fa8e27bd7fef2368a5edba8305"
+    },
+    "recover": {
+      "ms": [
+        86.04,
+        133.066,
+        116.38,
+        78.853,
+        70.548
+      ],
+      "median": 86.04,
+      "sha256": "8d350c2e489c6dada8d85597acae2ed3f7471188931b73a3fa0613925bb20ffb"
+    },
+    "qa": {
+      "ms": [
+        97.555,
+        108.711,
+        108.248,
+        74.3,
+        105.993
+      ],
+      "median": 105.993,
+      "sha256": "39ed3b1712e38c38907cfa324e20caee39b892a354dafe7be1b3425095fda7cd"
+    },
+    "small_scope": {
+      "ms": [
+        82.482,
+        144.695,
+        75.63,
+        79.689,
+        90.086
+      ],
+      "median": 82.482,
+      "sha256": "c169f1232119753cb9e097d3b8223588a84d4a0beb2f9f3efa249d5764463ea9"
+    }
+  },
+  "candidate": {
+    "references": {
+      "ms": [
+        946.032,
+        788.826,
+        808.761,
+        659.854,
+        806.436
+      ],
+      "median": 806.436,
+      "sha256": "2c8c0d466370ef5cd9881625250bfd7e8b2849b90902d2db9618234701f3a299"
+    },
+    "interface": {
+      "ms": [
+        64.298,
+        0.362,
+        0.242,
+        0.394,
+        0.24
+      ],
+      "median": 0.362,
+      "sha256": "4f353dcb927503844e388104d22adcbd47113e060bcaddd1f7921c33cba39c6e"
+    },
+    "ux": {
+      "ms": [
+        76.398,
+        0.868,
+        0.356,
+        0.611,
+        0.246
+      ],
+      "median": 0.611,
+      "sha256": "6421affa76c3af48a24c16732f2ea81bc186e59e4467274cb0f8feb32a3225c0"
+    },
+    "mechanic": {
+      "ms": [
+        61.743,
+        0.396,
+        0.286,
+        0.243,
+        0.471
+      ],
+      "median": 0.396,
+      "sha256": "8d5accf4fac02bc749bee3bdc5e2f636ce4e4ec68b49e5809033adee636aed03"
+    },
+    "knowledge": {
+      "ms": [
+        767.16,
+        745.954,
+        845.521,
+        700.737,
+        804.162
+      ],
+      "median": 767.16,
+      "sha256": "67799d05b1749655bff71f717326b49df38aeb50a84b12e575850a62f4c73969"
+    },
+    "prepare": {
+      "ms": [
+        50.868,
+        4.303,
+        1.508,
+        3.652,
+        2.477
+      ],
+      "median": 3.652,
+      "sha256": "de5890dc5437bdc6cefd57424a903505695863fa8e27bd7fef2368a5edba8305"
+    },
+    "recover": {
+      "ms": [
+        82.791,
+        167.976,
+        105.078,
+        93.039,
+        87.489
+      ],
+      "median": 93.039,
+      "sha256": "8d350c2e489c6dada8d85597acae2ed3f7471188931b73a3fa0613925bb20ffb"
+    },
+    "qa": {
+      "ms": [
+        166.228,
+        101.917,
+        90.491,
+        90.644,
+        89.942
+      ],
+      "median": 90.644,
+      "sha256": "39ed3b1712e38c38907cfa324e20caee39b892a354dafe7be1b3425095fda7cd"
+    },
+    "small_scope": {
+      "ms": [
+        2.607,
+        2.905,
+        1.539,
+        1.271,
+        2.609
+      ],
+      "median": 2.607,
+      "sha256": "c169f1232119753cb9e097d3b8223588a84d4a0beb2f9f3efa249d5764463ea9"
+    }
+  }
+}

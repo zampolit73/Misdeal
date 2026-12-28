@@ -1,14 +1,14 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DARK FORGE · Studio</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#111417;color:#ecebe6;font:15px/1.5 system-ui}
+*{box-sizing:border-box}body{margin:0;background:#111417;color:#ecebe6;font:15px/1.5 Arial,sans-serif}
 header{display:flex;align-items:center;gap:14px;border-bottom:1px solid #34383e;padding:18px 4%;letter-spacing:2px}
 b,small{color:#f2ba77}small{margin-left:auto}main{display:grid;grid-template-columns:210px 1fr;gap:4%;max-width:1250px;margin:auto;padding:3%}
 button,input{font:inherit;color:inherit;border:1px solid transparent;border-radius:7px;padding:10px;background:#252a30}
 button{cursor:pointer}nav button{display:block;width:100%;text-align:left;color:#b9c1c8;background:none;font-size:14px}
 button:hover,button[aria-current=true]{color:#ffcf94;background:#342c26}form{display:flex;gap:10px;margin:20px 0}input{width:100%;min-width:0;border-color:#454952}form button{background:#ffca8b;color:#231a10;font-weight:600}
 h1{font:normal 30px Georgia;margin:10px 0}section{min-width:0}article{border:1px solid #333a41;background:#191d22;padding:16px;margin:10px 0;border-radius:10px;overflow-wrap:anywhere;white-space:pre-wrap}
-aside{display:flex;gap:10px;flex-wrap:wrap}aside article{flex:1;font-size:26px}label{display:block;font:13px system-ui;color:#abb4be;margin:4px 0}a{color:#fdc183}img{width:100%}
+#options{display:flex;gap:6px;flex-wrap:wrap}article button{margin-right:10px;color:#ffcb90}aside{display:flex;gap:10px;flex-wrap:wrap}aside article{flex:1;font-size:26px}label{display:block;font:13px Arial,sans-serif;color:#abb4be;margin:4px 0}a{color:#fdc183}img{width:100%}
 @media(max-width:700px){main{display:block;padding:15px}nav{display:flex;overflow:auto}nav button{width:auto;white-space:nowrap}header{font-size:12px}small{letter-spacing:0}}
 </style>
 <header><b>◈ DARK FORGE</b> STUDIO <small>8.0 / RC 1</small></header>
@@ -33,7 +33,7 @@ addEventListener('message',e=>{
 })
 async function call(a,q){
  if(parent===window)return (await fetch('/read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify([a,q])})).json()
- const r=await rpc('tools/call',a==='references'?{name:'forge_references',arguments:{filters:q}}:{name:'forge_read',arguments:{action:a,query:q}})
+ const r=await rpc('tools/call',a==='ci'?{name:'forge_ci',arguments:{}}:a==='references'?{name:'forge_references',arguments:{filters:q}}:{name:'forge_read',arguments:{action:a,query:q}})
  if(r.isError)throw Error('Проверьте запрос и доступность источника')
  return r.structuredContent.data
 }
@@ -41,8 +41,11 @@ function el(tag,text,box=out){let n=document.createElement(tag);n.textContent=te
 function draw(v){
  out.replaceChildren()
  if(v?.counts){$('#project').textContent=v.project+' / '+v.engine+' / '+v.revision.slice(0,9)
- let row=el('aside','');for(let [k,n] of Object.entries(v.counts))el('label',k,el('article',n,row))
- el('article',v.genre+'  ·  '+v.style+'\nВ работе: '+(v.active.join(', ')||'нет активных задач'));return}
+ let row=el('aside','');for(let [k,n] of Object.entries(v.counts))el('label',({accepted:'Принято',todo:'В очереди',blocked:'Заблокировано',superseded:'Заменено'})[k]||k,el('article',n,row))
+ el('article',v.genre+'  ·  '+v.style+'\nВ работе: '+(v.active.join(', ')||'нет активных задач'))
+ if(v.queue?.length)el('label','Задачи без резерва')
+ for(const t of v.queue||[]){const card=el('article','');el('button',t.id+' ↗',card).onclick=()=>select(9,'handoff',t.id);el('span',t.goal,card)}
+ return}
  if(Array.isArray(v)&&!v.length)el('article','Нет совпадений')
  for(let item of Array.isArray(v)?v:[v]){
  const box=el('article','')
@@ -66,6 +69,7 @@ function select(i,a=pages[i][1],value){
  const o=$('#options');o.replaceChildren();if(extra.length)for(let key of [base,...extra])el('button',labels[key],o).onclick=()=>select(i,key)
  input.value=value??(a===base?q:({compare:'before.png after.png',route:'UX|scripts/ui/hud_visual_v2.gd',knowledge:'DF-000405',files:'hud'})[a]||'')
  input.hidden=['dashboard','metrics','settings','history','ci'].includes(a)
+ $('form button').textContent=input.hidden?'Обновить':'Открыть'
  if(['references','compare'].includes(a)){out.replaceChildren();$('#notice').textContent=a==='compare'?'Два файла в каталоге снимков. Можно добавить число действий до и после.':'Внешний поиск по фильтрам · screens / sets / video · тип, жанр, стиль';return}
  submit()
 }

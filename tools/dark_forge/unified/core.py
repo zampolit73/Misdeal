@@ -51,6 +51,7 @@ class Studio:
         return dict(project=self.p['id'], revision=self.revision(), engine=self.p['engine'],
                     genre=self.p['genre'], style=self.p['style'],
                     counts=dict(Counter(t['status'] for t in tasks)),
+                    queue=[{k:t.get(k) for k in ('id','role','goal')} for t in sorted(tasks,key=lambda v:v.get('priority',100)) if t['status']=='todo'][:3],
                     active=[t['id'] for t in tasks if t['status'] in ('in_progress','review')])
 
     def memo(self, key, files, fn):
@@ -193,7 +194,7 @@ class Studio:
                 return search(q)
             if action=='settings':
                 return dict(profile=self.p,external_filters=os.getenv('DF_OPENGAME')=='1',access='read only')
-            if action=='metrics': return dict(self.metrics)
+            if action=='metrics': return {k:round(v,2) for k,v in self.metrics.items()}
             if action=='ci':
                 repo=self.p['repository']
                 sha=self.revision()
