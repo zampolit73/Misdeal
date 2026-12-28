@@ -364,16 +364,16 @@ func simulate(pilot: Control, party_index: int, preset: String, planned: bool) -
 				verify_preparation(pilot, "detail")
 	return result
 func verify_timer_text(hud: Panel) -> void:
-	const VIEW = preload("res://scripts/battle/planning/battle_plan_ui.gd")
+	var view = load("res://scripts/battle/planning/battle_plan_ui.gd")
 	var timer: Label = hud.get_node("OrderRow1/Remaining")
 	var font := timer.get_theme_font("font")
 	for condition in DATA.CONDITIONS:
 		var order := {"condition":condition, "limit":12}
 		var prefix := "" if condition == "time" else "до "
-		assert(VIEW.timer_text(order, 6.2, false) == prefix + "5,8 с")
-		assert(VIEW.timer_text(order, 12.1, false) == prefix + "0,0 с")
-		assert(VIEW.timer_text(order, 1.0, true) == "до конца")
-		var longest := VIEW.timer_text(order, 0.0, false)
+		assert(view.timer_text(order, 6.2, false) == prefix + "5,8 с")
+		assert(view.timer_text(order, 12.1, false) == prefix + "0,0 с")
+		assert(view.timer_text(order, 1.0, true) == "до конца")
+		var longest: String = view.timer_text(order, 0.0, false)
 		assert(font.get_string_size(longest, HORIZONTAL_ALIGNMENT_LEFT, -1, timer.get_theme_font_size("font_size")).x <= timer.size.x)
 
 
