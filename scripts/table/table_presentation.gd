@@ -49,7 +49,7 @@ func _start() -> void:
 
 func _caption() -> void:
 	if _switch != null:
-		_switch.text = "Стол в %s  ·  F4" % ("2D" if enabled else "3D")
+		_switch.text = "Включить %s  ·  F4" % ("2D" if enabled else "3D")
 		_switch.tooltip_text = "Сменить вид в меню и за столом. Выбор сохранится."
 
 
