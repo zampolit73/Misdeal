@@ -25,6 +25,23 @@ func start() -> void:
 		"altar": await play("black_altar",0,35,"knight","altar",true)
 		"tithe": await play("black_altar",1,35,"knight","tithe",true)
 		"plunder": await play("black_altar",2,35,"knight","plunder",true)
+		"mask": await play("faceless_card",0,35,"knight","mask",true)
+		"bribe": await play("faceless_card",1,35,"knight","bribe",true)
+		"pyre": await play("faceless_card",2,35,"knight","pyre",true)
+		"debt": await play("faceless_card",2,35,"knight","debt",true)
+		"vacant": await play("faceless_card",3,35,"knight","vacant",true)
+		"untouched": await play("faceless_card",3,35,"knight","untouched",true)
+		"mask_fates":
+			await play("faceless_card",0,35,"knight","reveal_relic",false)
+			await play("faceless_card",0,35,"knight","reveal_upgrade",false)
+			await play("faceless_card",0,35,"knight","reveal_relic_empty",false)
+			await play("faceless_card",0,35,"knight","reveal_upgrade_empty",false)
+			await play("faceless_card",1,15,"knight","bribe_scar",false)
+		"mask_promises":
+			await play("faceless_card",3,35,"knight","scarred_relic",false)
+			await play("faceless_card",3,35,"knight","riskbound_upgrade",false)
+			await play("faceless_card",3,35,"knight","scarred_empty",false)
+			await play("faceless_card",3,35,"knight","riskbound_empty",false)
 		"vault": await play("echo_crypt",0,35,"knight","vault",true)
 		"breach": await play("echo_crypt",0,35,"knight","breach",true)
 		"tribute": await play("echo_crypt",1,35,"knight","tribute",true)
@@ -82,6 +99,20 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 		if exhausted:
 			for relic_id in RunState.get_available_artifact_ids(): RunState.add_artifact(relic_id)
 		if RunState.get_available_artifact_ids().is_empty()!=exhausted: return fail("crypt stock setup")
+	var expected_mask := str({"mask":"reveal_gold","debt":"burn_debt","pyre":"burn_gold","vacant":"witnessless","untouched":"leave"}.get(tag,tag))
+	if id=="faceless_card":
+		if tag=="debt": RunState.wizard_debt_active = true
+		if tag=="bribe_scar" or tag.begins_with("scarred"): RunState.add_rescue_scar("ranger")
+		if tag.begins_with("scarred"): RunState.add_rescue_scar("mage")
+		if tag.begins_with("riskbound"): RunState.wizard_wagers_accepted = 2
+		if tag=="vacant":
+			RunState.lose_companion("mage","Faceless fixture")
+			RunState.lose_companion("ranger","Faceless fixture")
+		if tag in ["reveal_relic_empty","scarred_empty"]:
+			for relic_id in RunState.get_available_artifact_ids(): RunState.add_artifact(relic_id)
+		if tag in ["reveal_upgrade_empty","riskbound_empty"]:
+			for i in RunState.MAX_EXTRA_HERO_UPGRADES: RunState.add_next_extra_hero_upgrade(role)
+	var initial_upgrades: int = RunState.hero_upgrade_ids.size()
 	var initial_relics: int = RunState.artifact_ids.size()
 	RunState.gold = coins
 	var damage_before: float = RunState.party_damage_bonus
@@ -215,6 +246,15 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			if id=="echo_crypt":
 				if props.crypt.branch!=-1 or props.crypt.shown or props.crypt.clue or props.crypt.scar or props.crypt.payout!=0: return fail("crypt preview revealed choice")
 				seed(235171)
+			if id=="faceless_card":
+				# Only in the isolated capture. Choose a reproducible draw without
+				# changing the offer, the resolver, or the game's random stream.
+				var wanted := 1 if tag.begins_with("reveal_relic") else (2 if tag.begins_with("reveal_upgrade") else 0)
+				for trial in range(330,400):
+					seed(trial)
+					if randi_range(0,2)==wanted:
+						seed(trial)
+						break
 			var key := InputEventKey.new()
 			key.keycode = KEY_ENTER
 			key.pressed = true
@@ -316,6 +356,15 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			if not root.continue_button.visible or root.continue_button.disabled: return fail("continue")
 			break
 	if not paid: return fail("no action")
+	if id=="faceless_card":
+		var action := str(root.travel_context.get("visual_action",""))
+		print("MASK_RESULT ",tag," ",action," ",RunState.gold-coins," ",RunState.artifact_ids.size()-initial_relics," ",RunState.hero_upgrade_ids.size()-initial_upgrades," ",RunState.wizard_debt_active)
+		if action!=expected_mask: return fail("faceless action "+action+" expected "+expected_mask)
+		var gain := int({"reveal_gold":60,"bribe":-30,"bribe_scar":-15,"burn_gold":20,"witnessless":50}.get(action,35 if action.ends_with("_empty") else 0))
+		if RunState.gold!=coins+gain or RunState.wizard_debt_active: return fail("faceless money or debt")
+		if RunState.artifact_ids.size()!=initial_relics+int(action.ends_with("_relic")): return fail("faceless relic")
+		if RunState.hero_upgrade_ids.size()!=initial_upgrades+int(action.ends_with("_upgrade") or action.begins_with("bribe")): return fail("faceless upgrade")
+		if slot==3 and action!="leave" and RunState.get_event_outcome(id)!=action.get_slice("_",0): return fail("faceless history")
 	if id=="echo_crypt":
 		var kept := previous=="kept"
 		var payment := (5.0 if kept else 15.0) if slot==2 else (15.0 if slot==0 and not kept and not exhausted else 0.0)
@@ -353,7 +402,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 		root.continue_button.pressed.emit()
 		for i in 400:
 			await RenderingServer.frame_post_draw
-			if tag=="well" or id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt"]: shot("%s_%03d" % [tag,next_frame+i])
+			if tag=="well" or id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card"]: shot("%s_%03d" % [tag,next_frame+i])
 			if i==23:
 				if tree.root.find_children("*","Node",true,false).all(func(n: Node) -> bool: return n.scene_file_path!="res://scenes/travel/travel_transition.tscn"):
 					return fail("missing live travel overlay")
@@ -361,7 +410,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			if not is_instance_valid(root):
 				for tail in 22:
 					await RenderingServer.frame_post_draw
-					if tag=="well" or id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt"]: shot("%s_%03d" % [tag,next_frame+i+1+tail])
+					if tag=="well" or id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card"]: shot("%s_%03d" % [tag,next_frame+i+1+tail])
 				shot("returned")
 				if tree.current_scene.scene_file_path != "res://scenes/table/table.tscn": return fail("route")
 				print("RETURN ",tree.current_scene.scene_file_path)

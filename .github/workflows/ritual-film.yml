@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'scripts/event/faceless_*.gd'
+      - 'shaders/faceless_*.gdshader'
       - 'scripts/event/crypt_*.gd'
       - 'shaders/crypt_*.gdshader'
       - 'scripts/event/moon_*.gd'
@@ -30,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sample: [vault, breach, tribute, voices, shut, echo_edges, keep, sell, burn, bowl, skim, snatch, mercy, camp, raise, gear, train, moveon, drill, captive, key, search, forsake, irons, well, altar, tithe, plunder, purse, controls]
+        sample: [mask, bribe, pyre, debt, vacant, untouched, mask_fates, mask_promises, vault, breach, tribute, voices, shut, echo_edges, keep, sell, burn, bowl, skim, snatch, mercy, camp, raise, gear, train, moveon, drill, captive, key, search, forsake, irons, well, altar, tithe, plunder, purse, controls]
     runs-on: ubuntu-latest
     env:
       SAMPLE: ${{ matrix.sample }}
@@ -55,7 +57,7 @@ jobs:
           if [ "$SAMPLE" = controls ]; then resolution=960x540; fi
           movie=()
           case "$SAMPLE" in
-            vault|breach|tribute|voices|shut|keep|sell|burn|bowl|purse|skim|snatch|mercy|camp|raise|gear|train|moveon|captive|key|search|forsake|altar|tithe|plunder) movie=(--write-movie "$RITUAL/sound.avi") ;;
+            mask|bribe|pyre|debt|vacant|untouched|vault|breach|tribute|voices|shut|keep|sell|burn|bowl|purse|skim|snatch|mercy|camp|raise|gear|train|moveon|captive|key|search|forsake|altar|tithe|plunder) movie=(--write-movie "$RITUAL/sound.avi") ;;
           esac
           LIBGL_ALWAYS_SOFTWARE=1 timeout 890s xvfb-run -a "$godot" --path . "${movie[@]}" --fixed-fps 24 --audio-driver Dummy --resolution "$resolution" 2>&1 | tee "$RITUAL/record.log"
           if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$RITUAL/record.log"; then exit 1; fi
