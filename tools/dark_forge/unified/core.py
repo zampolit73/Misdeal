@@ -1,5 +1,5 @@
 """Single trusted profile per process. No paths or shell commands supplied by MCP."""
-import json, os, re, subprocess, sys, time
+import hashlib, json, os, re, subprocess, sys, time
 from pathlib import Path
 from collections import Counter, OrderedDict
 from threading import RLock
@@ -7,6 +7,17 @@ from threading import RLock
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
 sys.path.insert(0, str(BASE))
+
+# Reuse Python modules only while their source matches this worker's startup.
+DESIGN_FILES = tuple(BASE / (name + '.py') for name in ('design', 'reading', 'shared'))
+
+
+def stamps(files):
+    return tuple(hashlib.sha256(p.read_bytes()).digest() for p in files)
+
+
+STARTUP = stamps(DESIGN_FILES) if all(p.is_file() for p in DESIGN_FILES) else None
+
 
 def read(p):
     return p.read_text(encoding='utf-8')
@@ -55,16 +66,13 @@ class Studio:
                     active=[t['id'] for t in tasks if t['status'] in ('in_progress','review')])
 
     def memo(self, key, files, fn):
-        import hashlib
-        def stamp():
-            return tuple(hashlib.sha256(p.read_bytes()).digest() for p in files)
         with self.lock:
-            sig = stamp()
+            sig = stamps(files)
             if key in self.cache and self.cache[key][0]==sig:
                 self.metrics['hits']+=1
                 return self.cache[key][1]
-            value = fn()
-            if sig != stamp():
+            value = fn(sig)
+            if sig != stamps(files):
                 raise ValueError('Inputs changed, retry')
             if len(self.cache)>=64:
                 self.cache.popitem(last=False)
@@ -80,7 +88,15 @@ class Studio:
             forge.validate(board,sources=False)
             forge.studio.memory.cache_clear()
             return (json.dumps(forge.dispatch(board,args[2:]),indent=2)+chr(10)).encode()
-        def invoke():
+        def invoke(sig=None):
+            if tool == 'design' and sig[:len(DESIGN_FILES)] == STARTUP:
+                if len(args) == 3 and args[1] == '--role' and not args[0].startswith('-'):
+                    import design
+                    return design.brief(args[0], args[2]).encode()
+                if len(args) == 2 and args[0] == '--role':
+                    import design
+                    return design.brief(None, args[1]).encode()
+            # A worker that has seen a code change must run the current CLI.
             self.metrics['processes']+=1
             p=subprocess.run([sys.executable,str(BASE/(tool+'.py')),*args],cwd=self.root,
                 capture_output=True,timeout=25,env=dict(os.environ,PYTHONIOENCODING='utf-8'))
@@ -88,7 +104,7 @@ class Studio:
                 raise ValueError('No validated result. Check topic, board, scope or knowledge snapshot.')
             return p.stdout
         if tool=='design':
-            files=[BASE/(s+'.py') for s in ('design','reading','shared')]
+            files=list(DESIGN_FILES)
             files += [self.file('docs/forge/'+s) for s in ('design.json','BOOKS.md','SOURCES.md')]
             return self.memo((tool,*args),files,invoke)
         return invoke()
@@ -103,7 +119,7 @@ class Studio:
             path=self.file(rel)
             if not path.exists() or only and only!=kind:
                 return []
-            rows=self.memo(rel,[path],lambda:read(path).splitlines())
+            rows=self.memo(rel,[path],lambda _:read(path).splitlines())
             hits=[]
             for n,line in enumerate(rows,1):
                 s=line.casefold()

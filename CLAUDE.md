@@ -1,4 +1,4 @@
-# Misdeal · Claude Code · DARK FORGE 7.3
+# Misdeal · Claude Code · DARK FORGE 7.4
 
 @AGENTS.md
 
