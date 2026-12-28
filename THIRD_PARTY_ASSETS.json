@@ -4226,6 +4226,23 @@
         "assets/pixel/table/fate_seal/relics.webp": "a4a5c9f8d702eb64f5825df1d273d452d79de99634804dde265f6727763734ba",
         "assets/pixel/table/fate_seal/velvet.webp": "6a53b4e96d5eb05340048e30b8ffb139a1b8a88be04405f07df0e72491dd55a4"
       }
+    },
+    {
+      "id": "chronicle-path-b",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ChatGPT ImageGen",
+      "revision": "2026-12-29 / Chronicle 4.0 B, 1280x554 map and 512x384 effects atlas",
+      "obtained_on": "2026-12-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original map and candle generated for Misdeal, composed with project-drawn effects. No external art, font or engine plugin added. Source hashes in registry. Commercial release review remains separate.",
+      "evidence": "docs/VISUAL_ASSET_REGISTRY.md",
+      "files": {
+        "assets/pixel/ui/chronicle_path/effects.webp": "dfa06109d2c73cfbadd49da64e4f5e9f7634784eae21b4dc916410a8fd4c40d0",
+        "assets/pixel/ui/chronicle_path/path.webp": "332c8006e3386ecd58d045eab690a6602677b8f93c475b139417b41a47d919be"
+      }
     }
   ],
   "release": {
