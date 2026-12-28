@@ -86,9 +86,9 @@ func test_live_campaign_reads_executors_and_transition_notice() -> void:
 	ranger.elapsed = 2.5
 	mage.elapsed = 3.0
 	ui.update_live(0.0)
-	assert_eq(hud.get_node("OrderRow1/Remaining").text, "3.8 с")
-	assert_eq(hud.get_node("OrderRow2/Remaining").text, "2.5 с")
-	assert_eq(hud.get_node("OrderRow3/Remaining").text, "2.0 с")
+	assert_eq(hud.get_node("OrderRow1/Remaining").text, "3,8 с")
+	assert_eq(hud.get_node("OrderRow2/Remaining").text, "2,5 с")
+	assert_eq(hud.get_node("OrderRow3/Remaining").text, "2,0 с")
 	assert_true(knight.advance("time"))
 	assert_true(ranger.advance("timeout"))
 	assert_true(mage.advance("damage_dealt"))
