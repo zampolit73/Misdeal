@@ -132,6 +132,8 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			var held := props.parts[0] as Node3D
 			if not held.visible or held.position.distance_to(props.grip.pinch(1))>0.1:
 				return fail("coin separated from grasp")
+		if tag=="key" and index>=85 and index<=101:
+			print("BOW ",index," ",props.grip.pad(1)," ",props.irons.key_error)
 		if movie and index in [18,32,55,78,82,87,92,98,110]:
 			print("GRIP ",index," ",props.grip.pad(0)," ",props.grip.pad(1)," ",props.contact," ",props.parts[0].position)
 

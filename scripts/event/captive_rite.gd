@@ -8,7 +8,7 @@ const STRAND := preload("res://scripts/event/captive_chain.gd")
 const BASE := Vector3(0,1.138,-1.65)
 const HASP := Vector3(0,0.407,0.541)
 const REST := Vector3(0.925,0.329,-0.301)
-const BOW := Vector3(0,0,0.49)
+const BOW := Vector3(0,0,0.395)
 const WARD := Vector3(0,-0.007,0.116)
 const PURSE := Vector3(0.78,0.022,-0.16)
 enum Act { BREAK, KEY, SEARCH, LEAVE, RELIC }
@@ -111,7 +111,7 @@ func _make_key() -> void:
 	var foot := Vector3(REST.x+0.232,0.036,REST.z+0.009)
 	host._cut(scene,foot,Vector3(0.565,0.066,0.271),iron)
 	host._cut(scene,foot+Vector3.UP*0.041,Vector3(0.519,0.021,0.204),bronze)
-	for offset: float in [0.149,0.307]:
+	for offset: float in [0.147,0.225]:
 		var base := Vector3(REST.x+offset,0.182,REST.z+offset*0.041)
 		host._disc(scene,0.044,0.221,iron,base,10)
 		host._rim(scene,0.046,0.015,bronze,base+Vector3.UP*0.071)
@@ -122,8 +122,8 @@ func _make_key() -> void:
 	scene.add_child(key)
 	host._rim(key,0.116,0.026,bronze,BOW)
 	host._rim(key,0.081,0.012,steel,BOW)
-	host._disc(key,0.032,0.385,bronze,Vector3.BACK*0.195,14).rotation.x = PI/2
-	for k: float in [0.094,0.122,0.332,0.364]:
+	host._disc(key,0.032,0.295,bronze,Vector3.BACK*0.148,14).rotation.x = PI/2
+	for k: float in [0.078,0.105,0.248,0.273]:
 		host._disc(key,0.047,0.022,steel,Vector3.BACK*k,12).rotation.x = PI/2
 	for j in 2:
 		host._cut(key,Vector3(0,-0.044,0.017+0.054*j),Vector3(0.031,0.091+0.03*j,0.034),bronze)
@@ -165,7 +165,7 @@ func _unlock(t: float) -> void:
 	var socket := lock.transform*WARD
 	var start := REST
 	var basis := Basis(Vector3.UP,1.53*(1.0-up))*Basis(Vector3.BACK,-twist*1.38)
-	var tip := start.lerp(socket+Vector3.BACK*0.255,up)
+	var tip := start.lerp(socket+Vector3.BACK*0.032,up)
 	tip.y += 0.59*sin(PI*up)
 	tip = tip.lerp(socket-Vector3.BACK*0.081,seat)
 	wards.rotation.z = -twist*1.38
@@ -176,7 +176,7 @@ func _unlock(t: float) -> void:
 		_cue("fit","metal",-19,1.26)
 	key.transform = Transform3D(basis,tip)
 	if t>=0.0 and t<1.3:
-		var touch := key.transform*(BOW+Vector3(-0.101,0.026,0))
+		var touch := key.transform*(BOW+Vector3(-0.089,0.024,-0.068))
 		_switch(t,touch,0.86,0.87-0.34*twist,0.73+0.32*twist)
 		if t>=0.209 and t<=0.86:
 			key_error = maxf(key_error,grip.pad(1).distance_to(BASE+touch))
