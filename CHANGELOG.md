@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## 2026-12-28 — DARK FORGE 8 hybrid
+
+Added a pinned GitHub handoff for mobile sessions, per-revision Actions summaries and JSON snapshots, optional Windows sign-in dashboard and guarded fast-forward sync. No game or VPS changes.
+
 ## 2026-12-28 — DARK FORGE Studio 8
 
 Verified the isolated on-demand MCP installation at `569f3bc`. Enabled the private tunnel service and linked the workspace. Read-only diagnostics confirmed a regional HTTP 403 during control-plane polling. Remote discovery remains blocked. No game runtime changes.

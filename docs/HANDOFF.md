@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**[С телефона и с ПК](forge/MOBILE.md)** · Сверь main и ID задачи. Если Studio недоступна или отстаёт, продолжай через GitHub на этом SHA. Показ локальной доски без связи не подтверждает актуальность резервов.
+
 **Реликвии Хранителя · 26 декабря 2026.** Материалы и скругления в scripts/event/relic_craft.gd. Первая пятёрка в ritual_props.gd, остальные постановки в act_one_props.gd. Ритм кистей в ritual_grasp.gd и изгиб листа в tarot_deal.gd. Ветка checkpoint/relic-93e31074, пробная запись 51993238699. Для сверки брать 51974554702 и 51974554910.
 
 **События первого акта · 26 декабря 2026.** В scripts/event/act_one_props.gd размещены 19 новых постановок. Подключение в table_ritual.gd. Контрольная запись прежнего интерфейса [№51971900448](https://github.com/zampolit73/Misdeal/actions/runs/51971900448). Для проверки повторить Act I table playback и Table ritual native playback. Сравнить OPTION, RESULT, RECEIPT, TRAVEL, RETURN и движение при выборе. Четыре этапа [в отдельной ветке](https://github.com/zampolit73/Misdeal/tree/checkpoint/act1-keeper-9245280a).

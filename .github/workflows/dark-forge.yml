@@ -5,6 +5,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      task:
+        description: 'Exact task ID, or leave empty for the whole board'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -33,6 +38,22 @@ jobs:
           fi
       - name: Run offline dispatch, conflict and atlas tests
         run: python3 -m unittest discover -s tools/dark_forge -p 'test_*.py'
+      - name: Check hybrid routing and publish mobile handoff
+        env:
+          TASK_ID: ${{ inputs.task }}
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tools/dark_forge/unified -p test_hybrid.py
+          args=()
+          if [[ -n "$TASK_ID" ]]; then args+=("--id=$TASK_ID"); fi
+          python3 tools/dark_forge/unified/hybrid.py ci "${args[@]}" > "$RUNNER_TEMP/studio-mobile.json"
+      - name: Save mobile snapshot for this exact revision
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-mobile-${{ github.sha }}
+          path: ${{ runner.temp }}/studio-mobile.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Report queue
         run: python3 tools/dark_forge/forge.py list >> "$GITHUB_STEP_SUMMARY"
       - name: Map Godot references and verify the main scene

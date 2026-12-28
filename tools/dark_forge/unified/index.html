@@ -12,7 +12,7 @@ h1{font:normal 30px Georgia;margin:10px 0}section{min-width:0}article{border:1px
 @media(max-width:700px){main{display:block;padding:15px}nav{display:flex;overflow:auto}nav button{width:auto;white-space:nowrap}header{font-size:12px}small{letter-spacing:0}}
 </style>
 <header><b>◈ DARK FORGE</b> STUDIO <small>8.0 / RC 1</small></header>
-<main><nav></nav><section><label id="project"></label><h1></h1><div id="options"></div><form><input aria-label="Запрос"><button>Открыть</button></form><label id="notice"></label><div id="out" aria-live="polite"></div></section></main>
+<div id="sync" style="padding:0 4%" hidden></div><main><nav></nav><section><label id="project"></label><h1></h1><div id="options"></div><form><input aria-label="Запрос"><button>Открыть</button></form><label id="notice"></label><div id="out" aria-live="polite"></div></section></main>
 <script>
 const $=s=>document.querySelector(s), input=$('input'),out=$('#out')
 const pages=[
@@ -43,6 +43,10 @@ function el(tag,text,box=out){let n=document.createElement(tag);n.textContent=te
 function draw(v){
  out.replaceChildren()
  if(v?.counts){$('#project').textContent=v.project+' / '+v.engine+' / '+v.revision.slice(0,9)
+ if(v.mode){
+ const info=$('#sync');info.hidden=false
+ info.textContent=({synced:'Доска совпадает с GitHub',github:'Доска из GitHub · локальная версия '+v.local_revision.slice(0,9),'local-unverified':'Только локальная доска · main не проверен'})[v.mode]+' · Поиск и файлы локальные. Обновить доску — Обзор.'
+ }
  let row=el('aside','');for(let [k,n] of Object.entries(v.counts))el('label',({accepted:'Принято',todo:'В очереди',blocked:'Заблокировано',superseded:'Заменено'})[k]||k,el('article',n,row))
  el('article',v.genre+'  ·  '+v.style+'\nВ работе: '+(v.active.join(', ')||'нет активных задач'))
  if(v.queue?.length)el('label','Задачи без резерва')
