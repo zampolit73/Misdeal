@@ -1,0 +1,15 @@
+name: Character selection inspection
+on:
+  push:
+    branches: ['qa/hero-b-a054d7c1']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git grep -n -E 'База:|Базовые характеристики без|StartingStyle|WizardOath|CharterDescription|D415|/Stats"' -- '*.gd' '*.py' | grep -Ei 'class|qa|test|forge|d415' | head -90 || true
+          ls .github/workflows
+          git ls-files | grep -Ei '(class_select|d415|run_charter|test_.*oath)' | grep -E 'gd$|py$'
