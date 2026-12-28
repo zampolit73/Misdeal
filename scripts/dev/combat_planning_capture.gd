@@ -468,12 +468,38 @@ func capture_campaign_report() -> void:
 	var report: CanvasLayer = driver.review_dialog
 	assert(report.journal.get_child_count() == 3)
 	await move_pointer(Vector2(30, 700))
+	assert(report.summary.visible and not report.scroll.visible)
+	var saved: Dictionary = state.hero_current_hp.duplicate()
+	var snapshot: Dictionary = driver.report_health.duplicate(true)
+	if state.last_battle_won:
+		for role in driver.plans:
+			assert(is_equal_approx(snapshot[role].hp, state.get_hero_current_hp(role)))
+			assert(report.summary.has_node("HP_" + role))
+	else:
+		assert(snapshot.is_empty())
+	await capture("campaign_combat_report_summary")
+	await click_control(report.journal_button)
+	assert(report.scroll.visible and not report.summary.visible)
+	await move_pointer(Vector2(30, 700))
 	await capture("campaign_combat_report_v1")
 	var captured := root.get_texture().get_image()
 	assert(captured.get_size() == Vector2i(1280, 720))
 	assert(FileAccess.file_exists(output + "/campaign_combat_report_v1.png"))
 	report.scroll.scroll_vertical = int(report.scroll.get_v_scroll_bar().max_value)
 	await capture("campaign_combat_report_v1_scrolled")
+	assert(report.scroll.scroll_vertical > 0)
+	await click_control(report.summary_button)
+	assert(report.summary.visible and not report.scroll.visible)
 	await click_control(report.close_button)
+	assert(not is_instance_valid(driver.review_dialog))
+	await click_control(driver.review_button)
+	assert(driver.review_dialog.summary.visible)
+	var esc := InputEventKey.new()
+	esc.keycode = KEY_ESCAPE
+	esc.pressed = true
+	root.push_input(esc, true)
+	await frame()
+	assert(driver.report_health == snapshot and state.hero_current_hp == saved)
+	assert(driver.review_button.has_focus())
 	assert(not is_instance_valid(driver.review_dialog))
 	print("COMBAT_REPORT_NATIVE_PASS: production outcome, grouped executor history, scroll and close")
