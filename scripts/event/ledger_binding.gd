@@ -115,7 +115,14 @@ func _tooling(board: Node3D) -> void:
 		host._stone(board,p+d*0.331,0.024,gold)
 	host._disc(board,0.266,0.063,brass,p,32)
 	host._rim(board,0.246,0.023,gold,p-Vector3.UP*0.04)
-	host._stone(board,p-Vector3.UP*0.032,0.197,garnet).scale.y = 0.54
+	host._disc(board,0.194,0.046,binding,p-Vector3.UP*0.044,32)
+	var seal := p-Vector3.UP*0.074
+	host._rim(board,0.189,0.01,gold,seal)
+	for side: float in [-1.,1.]:
+		host._bar(board,seal+Vector3(-0.128,0,side*0.074),seal+Vector3(-0.033,0,-side*0.074),0.012,gold)
+	for i in 3:
+		var tick := seal+Vector3(0.017+i*0.053,0,0)
+		host._bar(board,tick+Vector3.FORWARD*0.072,tick+Vector3.BACK*0.072,0.012,gold)
 	# A hinged tongue fastens the two boards.
 	clasp = host._pivot(book,Vector3(1.533,0.448,-0.967))
 	host._block(clasp,Vector3(0.337,0.061,0.193),Vector3(-0.14,0,0),brass)

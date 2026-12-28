@@ -69,19 +69,21 @@ float letters(vec2 p,float aa){
 
 void fragment(){
 	vec2 st = UV;
+	bool reverse_leaf = turning && !FRONT_FACING;
+	if(reverse_leaf) st.x = 1.-st.x;
 	float aa = clamp(length(fwidth(st))*0.49,0.0012,0.013);
 	float grain = hash2(floor(st*vec2(317.,461.)));
 	float skin = 0.60*mottling(st*6.)+0.28*mottling(st*22.)+0.12*mottling(st*vec2(72.,125.));
 	float fibers = mottling(st*vec2(32.,237.));
 	float cut = appear*1.28-1.115+st.y+0.12*(skin-0.5)+0.056*(grain-0.5);
 	if(cut<0.) discard;
-	float gutter = verso ? (1.-st.x) : st.x;
+	float gutter = (verso || reverse_leaf) ? (1.-st.x) : st.x;
 	vec2 p = (st-0.5)*vec2(1.,1.30);
 	vec2 a = abs(p);
 	float edge = min(0.5-a.x,0.65-a.y);
 	float wear = smoothstep(0.,0.097,edge+0.026*(skin-0.63));
 	float shade = 0.46+0.54*smoothstep(0.,0.15,gutter);
-	vec3 ground = mix(vec3(0.323,0.132,0.054),vec3(0.859,0.645,0.36),wear);
+	vec3 ground = mix(vec3(0.323,0.132,0.054),vec3(0.783,0.604,0.352),wear);
 	ground *= (0.59+0.56*skin+0.13*grain+0.056*fibers)*shade;
 	vec3 black = vec3(0.059,0.024,0.015);
 	vec3 red = vec3(0.393,0.012,0.013);
@@ -108,7 +110,7 @@ void fragment(){
 	float r = length(q);
 	float theta = atan(q.y,q.x+0.00001);
 	float rays = cos(26.*theta);
-	if(verso && !turning) {
+	if(verso || reverse_leaf) {
 		// The unnamed scribe: bone, toothed nimbus and a narrow black cowl.
 		float arch = min(r-0.339,max(abs(q.x)-0.339,max(-q.y,q.y-0.361)));
 		float line = min(r-0.292,max(abs(q.x)-0.292,max(-q.y,q.y-0.327)));
@@ -143,7 +145,7 @@ void fragment(){
 		float wax = r-0.197+0.011*sin(theta*9.)+0.017*sin(theta*4.);
 		paint = mix(paint,red*(0.62+0.53*skin+0.23*grain),shape(wax,aa));
 		paint = mix(paint,red*0.4,band(wax+0.021,0.012,aa));
-		float letters_x = band(abs(q.x+0.081)-0.041+0.035*(1.-abs(q.y)*11.),0.009,aa);
+		float letters_x = band(abs(q.x+0.081)-0.59*abs(q.y),0.009,aa);
 		float numeral = max(letters_x,band(abs(q.x-0.081)-0.05,0.009,aa)+band(q.x-0.081,0.009,aa));
 		gilt += (numeral*band(q.y,0.073,aa)+band(r-0.228,0.007,aa))*(1.-hidden);
 		if (prize && hidden>0.0) {

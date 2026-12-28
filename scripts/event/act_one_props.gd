@@ -577,7 +577,9 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	after = minf(elapsed,t-SETTLE) if selected>=0 else -1.0
 	choice = selected if after>=0.0 else -1
 	if ledger!=null:
-		ledger.advance(age,after)
+		# A skipped deal can be committed before SETTLE. Both the quill and
+		# the returning cards must use the same clock once Enter is pressed.
+		ledger.advance(age,elapsed if selected>=0 else -1.)
 		contact = ledger.contact
 		get_parent().call("_update_contact")
 		return

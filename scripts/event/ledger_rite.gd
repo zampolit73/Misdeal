@@ -113,7 +113,7 @@ func _shut(t: float) -> void:
 	var thump := sin(PI*smoothstep(0.973,1.088,t))
 	kit.left.rotation.z = -PI*closed+0.036*thump
 	# Guide the far side only to the balance point. Momentum closes it.
-	var outer := kit.left.to_global(Vector3(-1.496,-0.212,-1.165))
+	var outer := kit.left.to_global(Vector3(-1.433,-0.207,-1.858))
 	_reach(0,smoothstep(0.,0.177,t)*(1.-smoothstep(0.609,0.801,t)),outer,0.411,0.294)
 	var grip := kit.book.to_global(Vector3(1.497,0.017,-1.279))
 	var latch := kit.clasp.to_global(Vector3(-0.241,0.074,0))
@@ -150,17 +150,19 @@ func advance(age: float, t: float) -> void:
 	var refuse := slot==3
 	var raise := smoothstep(0.201,0.47,t)
 	var centre := smoothstep(0.443,1.083,t) if refuse else 0.
-	body.position = ORIGIN-Vector3.RIGHT*0.751*centre
-	shadow.position.x = body.position.x
-	kit.book.rotation.x = 0.341+0.404*raise+0.019*sin(PI*raise)
+	kit.book.position.x = -0.754*centre
+	# Guide the far brass corner before presenting the closed cover.
+	# Keeping the lectern shallow until the balance point clears the wrist.
+	var tilt := smoothstep(0.684,1.141,t) if refuse else raise
+	kit.book.rotation.x = 0.341+0.404*tilt+0.019*sin(PI*tilt)
 	kit.quill.position = BINDING.INK
 	kit.clasp.visible = refuse and t>0.968
 	kit.clasp.rotation.z = 1.428*(1.-smoothstep(0.961,1.084,t))
-	var bend := smoothstep(0.504,1.113,age)
-	kit.turn.visible = bend>0. and bend<1.
+	var bend := maxf(smoothstep(0.504,1.113,age),smoothstep(0.,0.187,t))
+	kit.turn.visible = bend<1. and fill>0.
 	kit.leaf.set_shader_parameter("bend",bend)
 	kit.leaf.set_shader_parameter("appear",fill)
-	if age>=0.558: _cue("leaf","paper",-18.,0.804)
+	if bend>0.01: _cue("leaf","paper",-18.,0.804)
 	if t>=0. and slot>=0:
 		if refuse: _shut(t)
 		else: _write(t)
