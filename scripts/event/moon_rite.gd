@@ -37,6 +37,7 @@ var played := {}
 var samples := Vector2i.ZERO
 var grip_error := Vector2.ZERO
 var transfer_error := 0.0
+var max_adjustment := 0.0
 var transfer_samples := 0
 var contact := 0.0
 var seated := false
@@ -204,14 +205,21 @@ func _hands(t: float, stroke: float) -> void:
 		var weight := reach*(1.-smoothstep(release,release+0.166,t))
 		if weight<=0.0: continue
 		var change := smoothstep(0.575,0.746,t) if takes else 0.0
-		var lip := token.to_global(Vector3(0.369*(2*h-1),0.045,-0.164))
+		var rim := Vector3(0.369*(2*h-1),0.045,-0.164)
+		var lip := token.to_global(rim)
 		var goal := knob.lerp(lip,change)+Vector3.UP*(0.173*sin(change*PI)+0.164*sin(PI*weight))
 		hands.reach(h,weight,goal,0.31+0.21*stroke+0.22*change,0.79+0.18*change,0.31)
 		if weight>0.999 and change==0.0:
 			var gap := hands.pad(h).distance_to(knob)
 			_sample_knob(h,gap)
 		if takes and t>=0.746 and t<=1.059:
-			transfer_error = maxf(transfer_error,hands.pad(h).distance_to(lip))
+			# A sold seal remains in the hand until occluded. Follow the solved
+			# index, including the arm's reach limit, without stretching bones.
+			if branch==Act.SELL:
+				var correction := hands.pad(h)-lip
+				max_adjustment = maxf(max_adjustment,correction.length())
+				token.global_position += correction
+			transfer_error = maxf(transfer_error,hands.pad(h).distance_to(token.to_global(rim)))
 			transfer_samples += 1
 
 func _sample_knob(h: int, gap: float) -> void:
@@ -224,8 +232,8 @@ func _resolve(t: float, socket: Transform3D) -> void:
 	if branch==Act.KEEP or branch==Act.SELL:
 		var sell := branch==Act.SELL
 		var u := smoothstep(0.746,1.059,t)
-		var end := Vector3(-1.946,0.533,-0.227) if sell else Vector3(2.083,0.071,-0.142)
-		var p := socket.origin.lerp(end,u)+Vector3(0,0.49,0.411)*sin(PI*u)
+		var end := Vector3(-2.026,0.533,-0.683) if sell else Vector3(2.083,0.071,-0.142)
+		var p := socket.origin.lerp(end,u)+Vector3(0,0.49,0.234 if sell else 0.411)*sin(PI*u)
 		token.transform = Transform3D(socket.basis.slerp(Basis(Vector3.RIGHT,2.78 if sell else 0.04),u),p)
 		token.visible = not sell or u<1.0
 		for i in (6 if sell else 2):

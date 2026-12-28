@@ -266,7 +266,8 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 				if cash.scene.visible or cash.shadow.visible or cash.shine.light_energy>0.0: return fail("purse cleanup")
 			if id=="moon_seal":
 				var dial = props.lunar
-				print("MOON_CHECK ",tag," ",dial.samples," ",dial.grip_error," ",dial.transfer_samples," ",dial.transfer_error," ",dial.peak," ",dial.paid," ",dial.played.keys())
+				print("MOON_CHECK ",tag," ",dial.samples," ",dial.grip_error," ",dial.transfer_samples," ",dial.transfer_error," ",dial.peak," ",dial.paid," ",dial.played.keys()," adjust ",dial.max_adjustment)
+				if dial.max_adjustment>0.055: return fail("seal leaves arm reach")
 				if dial.branch!=slot or dial.samples.x<6 or dial.samples.y<6: return fail("seal timing")
 				if dial.grip_error.x>0.055 or dial.grip_error.y>0.055: return fail("finger lost winding stud")
 				if slot<2 and (dial.transfer_samples<6 or dial.transfer_error>0.055): return fail("finger lost seal")
