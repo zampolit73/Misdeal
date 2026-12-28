@@ -1,4 +1,4 @@
-"""DARK FORGE 7.2. Select a design experiment locally, without changing scope or QA."""
+"""DARK FORGE 7.3. Select a design experiment locally, without changing scope or QA."""
 import json
 from pathlib import Path
 import re
@@ -129,13 +129,17 @@ def argument_parser():
     parser.add_argument("--refs", action="store_true", help="Verify private snapshot and read all three DF rows")
     parser.add_argument("--root", type=Path, help="Private snapshot with --refs")
     parser.add_argument("--list", action="store_true", help="List the ten disciplines")
-    parser.add_argument("--role", help="Add the matching book exercise or show a role brief")
+    parser.add_argument("--role", help="One role or comma-separated aliases, e.g. designer,qa")
     return parser
 
 
 def arguments(argv):
     # Skip argparse startup for the common quoted topic and option pairs.
     # Leave all other syntax and every usage error to the normal parser.
+    if len(argv) == 2 and argv[0] == "--role" and not argv[1].startswith("-"):
+        from types import SimpleNamespace
+        return SimpleNamespace(query=[], also=[], role=argv[1], full=False,
+                               list=False, refs=False, root=None)
     if (len(argv) % 2 and all(not v.startswith("-") for v in argv[::2])
             and all(k in ("--also", "--role") for k in argv[1::2])):
         from types import SimpleNamespace

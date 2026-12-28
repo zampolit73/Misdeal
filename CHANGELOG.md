@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**DARK FORGE 7.3 · 28 декабря 2026.** Добавлены 115 упражнений по пяти книгам, совместный запрос по ролям и парное сравнение журналов боёв. Обновлены 14 инструкций и их копии Claude. Без изменений игрового кода и хоста.
+
 ## 2026-12-28 — DARK FORGE 8 hybrid
 
 Added a pinned GitHub handoff for mobile sessions, per-revision Actions summaries and JSON snapshots, optional Windows sign-in dashboard and guarded fast-forward sync. No game or VPS changes.
