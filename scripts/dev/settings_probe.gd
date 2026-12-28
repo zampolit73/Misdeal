@@ -18,10 +18,12 @@ func test() -> void:
 	var panel := win.get_node("SettingsPlate") as Panel
 	await shot(win,"old")
 	for child in panel.get_children():
+		if child is Button and child.text == "ГОТОВО":
+			child.position.y += 7
 		if child is Label and child.text.begins_with("Текст увеличится"):
 			child.hide()
-	var sample: Label = prefs._label(panel, "", Rect2(44,418,512,27), 18, prefs.BONE, HORIZONTAL_ALIGNMENT_CENTER)
-	var note: Label = prefs._label(panel, "", Rect2(30,445,540,20), 15, prefs.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
+	var sample: Label = prefs._label(panel, "", Rect2(44,426,512,27), 18, prefs.BONE, HORIZONTAL_ALIGNMENT_CENTER)
+	var note: Label = prefs._label(panel, "", Rect2(30,452,540,20), 15, prefs.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
 	var measure: Label = prefs._label(btn, "", Rect2(0,0,510,27), 18, prefs.BONE)
 	measure.visible = false
 	measure.clip_text = true
@@ -37,9 +39,9 @@ func test() -> void:
 		print("FONT ",scale," ",actual)
 		sample.text = measure.text
 		sample.add_theme_font_size_override("font_size", actual)
-		note.text = "Образец карты  ·  %d пкс" % actual
+		note.text = "Текст карты  ·  %d пикс." % actual
 		if actual < roundi(18.0 * scale / 100.0):
-			note.text += "  ·  Размер ограничен шириной строки"
+			note.text += "  ·  Уменьшен по ширине строки"
 		await shot(win,str(i))
 	print("SETTINGS_OK")
 	quit()
