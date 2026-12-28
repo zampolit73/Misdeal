@@ -16,7 +16,7 @@ jobs:
             .github/workflows
             tools/dark_forge
       - run: |
-          echo inventory-start
-          git ls-files .github/workflows tools/dark_forge/*.py
-          git ls-files | grep -Ei '(export|win64|windows|visual.check|screenshot|build.*exe|handoff|conflict|session|brief|visual.qa)' | grep -Ei '\.(md|py|yml|cfg|gd|ps1|sh)$' | head -100
-          echo inventory-end
+          echo tools-start
+          git ls-files | grep -Ei '(windows|export|win64|build.*exe|handoff|conflict|session|brief|visual.qa)' | grep -Ei '\.(py|yml|cfg|gd|ps1|sh)$' | tail -80
+          echo tools-end
+          curl -fsSL --retry 2 https://api.github.com/repos/godotengine/godot/releases/tags/4.7.2-stable | jq -r '.assets[]|select(.name|test("export_templates.tpz$|win64.exe.zip$"))|[.name,.digest,.size]|@tsv'
