@@ -25,6 +25,16 @@ func start() -> void:
 		"altar": await play("black_altar",0,35,"knight","altar",true)
 		"tithe": await play("black_altar",1,35,"knight","tithe",true)
 		"plunder": await play("black_altar",2,35,"knight","plunder",true)
+		"vault": await play("echo_crypt",0,35,"knight","vault",true)
+		"breach": await play("echo_crypt",0,35,"knight","breach",true)
+		"tribute": await play("echo_crypt",1,35,"knight","tribute",true)
+		"voices": await play("echo_crypt",2,35,"knight","voices",true)
+		"shut": await play("echo_crypt",3,35,"knight","shut",true)
+		"echo_edges":
+			await play("echo_crypt",0,35,"knight","bare",false)
+			await play("echo_crypt",0,35,"knight","spent",false)
+			await play("echo_crypt",1,35,"knight","plain",false)
+			await play("echo_crypt",2,35,"knight","heard",false)
 		"keep": await play("moon_seal",0,35,"knight","keep",true)
 		"sell": await play("moon_seal",1,35,"knight","sell",true)
 		"burn": await play("moon_seal",2,35,"knight","burn",true)
@@ -65,6 +75,14 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 	RunState.reset_run()
 	RunState.choose_protagonist(role)
 	if tag in ["archer","spell"]: RunState.recruit_companion("knight","Camp fixture")
+	var previous := str({"vault":"kept","breach":"sold","tribute":"kept","voices":"burned","shut":"left","spent":"kept","heard":"kept"}.get(tag,""))
+	var exhausted := tag in ["bare","spent"]
+	if id=="echo_crypt":
+		if not previous.is_empty(): RunState.set_event_outcome("moon_seal",previous)
+		if exhausted:
+			for relic_id in RunState.get_available_artifact_ids(): RunState.add_artifact(relic_id)
+		if RunState.get_available_artifact_ids().is_empty()!=exhausted: return fail("crypt stock setup")
+	var initial_relics: int = RunState.artifact_ids.size()
 	RunState.gold = coins
 	var damage_before: float = RunState.party_damage_bonus
 	var health_before: float = RunState.party_hp_bonus
@@ -194,6 +212,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 		if index == (80 if movie else (53 if variant else 26)):
 			if view._cards[slot].disabled: return fail("disabled")
 			if not view._cards[slot].has_focus(): return fail("focus")
+			if id=="echo_crypt": seed(235171)
 			var key := InputEventKey.new()
 			key.keycode = KEY_ENTER
 			key.pressed = true
@@ -281,6 +300,16 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			if not root.continue_button.visible or root.continue_button.disabled: return fail("continue")
 			break
 	if not paid: return fail("no action")
+	if id=="echo_crypt":
+		var kept := previous=="kept"
+		var payment := (5.0 if kept else 15.0) if slot==2 else (15.0 if slot==0 and not kept and not exhausted else 0.0)
+		var gain := (40 if kept else 25) if slot==1 else (35 if slot==0 and exhausted else 0)
+		if RunState.gold!=coins+gain or not is_equal_approx(RunState.party_hp_bonus,health_before-payment): return fail("crypt price")
+		if not is_equal_approx(RunState.party_damage_bonus,damage_before+(1.5 if slot==2 else 0.0)): return fail("crypt damage")
+		if RunState.artifact_ids.size()!=initial_relics+int(slot==0 and not exhausted): return fail("crypt relic")
+		if RunState.get_event_outcome("moon_seal")!=previous or RunState.get_event_outcome(id)!=["opened","gold","listened","left"][slot]: return fail("crypt history")
+		if RunState.has_castle_fact(RunState.CASTLE_FACT_CONFLICT)!=(slot==2 or (slot==0 and kept)): return fail("crypt clue")
+		print("CRYPT_RESULT ",tag," ",previous," ",gain," ",payment," ",RunState.artifact_ids.size()-initial_relics)
 	if id=="moon_seal":
 		if RunState.gold!=coins+[10,30,0,0][slot]: return fail("seal gold")
 		if RunState.get_event_outcome(id)!=["kept","sold","burned","left"][slot]: return fail("seal outcome")
@@ -308,7 +337,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 		root.continue_button.pressed.emit()
 		for i in 400:
 			await RenderingServer.frame_post_draw
-			if tag=="well" or id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal"]: shot("%s_%03d" % [tag,next_frame+i])
+			if tag=="well" or id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt"]: shot("%s_%03d" % [tag,next_frame+i])
 			if i==23:
 				if tree.root.find_children("*","Node",true,false).all(func(n: Node) -> bool: return n.scene_file_path!="res://scenes/travel/travel_transition.tscn"):
 					return fail("missing live travel overlay")
@@ -316,7 +345,7 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 			if not is_instance_valid(root):
 				for tail in 22:
 					await RenderingServer.frame_post_draw
-					if tag=="well" or id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal"]: shot("%s_%03d" % [tag,next_frame+i+1+tail])
+					if tag=="well" or id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt"]: shot("%s_%03d" % [tag,next_frame+i+1+tail])
 				shot("returned")
 				if tree.current_scene.scene_file_path != "res://scenes/table/table.tscn": return fail("route")
 				print("RETURN ",tree.current_scene.scene_file_path)
