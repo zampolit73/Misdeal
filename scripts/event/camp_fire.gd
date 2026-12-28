@@ -100,11 +100,12 @@ func ignite() -> void:
 		var vapour := i==3
 		var mat := ShaderMaterial.new()
 		mat.shader = FIRE
+		mat.render_priority = -1 if vapour else 0
 		mat.set_shader_parameter("phase",i*13.47)
 		mat.set_shader_parameter("plume",vapour)
 		var quad := QuadMesh.new()
-		quad.size = [Vector2(1.54,1.24),Vector2(1.06,0.98),Vector2(1.10,0.79),Vector2(1.94,1.94)][i]
-		var p := [Vector3(-0.08,0.24,-0.24),Vector3(0.246,0.245,0.026),Vector3(-0.21,0.135,0.324),Vector3(0,0.32,-0.36)][i] as Vector3
+		quad.size = [Vector2(1.49,1.34),Vector2(1.06,1.02),Vector2(1.10,0.815),Vector2(1.98,2.07)][i]
+		var p := [Vector3(-0.07,0.22,-0.08),Vector3(0.246,0.245,0.082),Vector3(-0.21,0.135,0.324),Vector3(0.01,0.235,0.19)][i] as Vector3
 		var sheet: MeshInstance3D = host._piece(root,quad,mat,p+Vector3.UP*quad.size.y/2)
 		sheet.rotation.y = [0.0,0.25,-0.15,0.0][i]
 		sheet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -135,7 +136,7 @@ func advance(age: float, t: float, fill: float, boost: float, fade: float) -> vo
 	var glow := smoothstep(0.18,0.81,fill)
 	var pulse := 0.08*sin(13.1*age)+0.045*sin(23.63*age+1.6)+0.12*sin(4.3*age)
 	fire = glow*(0.84+0.41*boost+pulse)*(1.0-fade)
-	haze = glow*(0.38+0.14*boost+0.38*fade)
+	haze = glow*(0.324+0.09*boost+0.534*fade)
 	flare.position = Vector3(0.082*sin(age*6.2),0.61+0.53*pulse,0.10)
 	flare.light_energy = 2.48*fire+0.39*glow
 	for mat in plumes:
@@ -151,14 +152,14 @@ func advance(age: float, t: float, fill: float, boost: float, fade: float) -> vo
 		var spray := i>=23
 		var u := fposmod(0.6321*i+age*(0.61+0.17*sin(i*5.1)),1.0)
 		var tilt := 0.59*sin(i*7.15)
-		var pos := Vector3(tilt+0.14*sin(i+u*4.5)*u,0.15+(0.87+0.43*cos(i*4.67))*u,0.47*cos(i*2.4))
+		var pos := Vector3(tilt+0.14*sin(i+u*4.5)*u,0.15+(0.87+0.43*cos(i*4.67))*u,0.236*cos(i*2.4)+0.39*u)
 		var scale := (0.67+0.53*cos(i*4.7))*sin(PI*u)*fire
 		if spray:
 			var s := maxf(0,t-0.456-0.16*fposmod(i*0.688,1.0))
 			var duration := 0.67+0.246*sin(i*1.74)
 			u = clampf(s/duration,0,1)
 			var drift := (1.0-exp(-s*2.55))*1.27
-			pos = Vector3(-0.361+drift*(0.33+sin(3.67*i)),0.33+3.96*duration*s-4.09*s*s,0.08+drift*0.52*cos(i*0.42))
+			pos = Vector3(-0.361+drift*(0.33+sin(3.67*i)),0.33+3.96*duration*s-4.09*s*s,0.18+drift*(0.23+0.31*cos(i*0.42)))
 			scale = sin(PI*u)*(0.85+0.47*cos(i))*glow
 			if scale>0.4: kicked = true
 		var basis := Basis.from_euler(Vector3(i+u*13.,i,tilt+u*3.9)).scaled(Vector3.ONE*maxf(0.0001,scale))

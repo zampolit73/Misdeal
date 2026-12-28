@@ -37,9 +37,21 @@ func _capture() -> void:
 			quit(1)
 			return
 	(screen.get_node("Frame/ConfirmButton") as Button).pressed.emit()
-	await create_timer(1.5).timeout
+	# SceneTransition prepares the table on a worker, then swaps it under
+	# the veil. A wall-clock snapshot can capture the previous scene.
+	var deadline := Time.get_ticks_msec()+12000
+	var transition := root.get_node_or_null("SceneTransition")
+	while Time.get_ticks_msec()<deadline:
+		if current_scene!=null and current_scene.scene_file_path=="res://scenes/table/table.tscn":
+			if transition==null or not transition.get("_busy"):
+				break
+		await process_frame
+	if transition!=null and transition.get("_busy"):
+		push_error("D415 table transition did not finish within 12 seconds")
+		quit(1)
+		return
 	if current_scene == null or current_scene.scene_file_path != "res://scenes/table/table.tscn" or state.get("party_roles") != ["mage"]:
-		push_error("D415 confirmation did not reach the real Table with solo Mage")
+		push_error("D415 confirmation did not reach the real Table with solo Mage, scene=%s party=%s" % [current_scene.scene_file_path if current_scene!=null else "<none>",state.get("party_roles")])
 		quit(1)
 		return
 	await _save(args[0], "confirmed_table")
