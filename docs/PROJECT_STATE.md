@@ -2,7 +2,7 @@
 
 ## 2026-12-28 — DARK FORGE Studio 8 on demand
 
-Verified the isolated VPS snapshot `569f3bc` over a local Unix socket. Four tools, dashboard and 40 tasks passed. No public port or automatic Git sync. The tunnel service passed local health checks and is enabled at boot. A ChatGPT workspace is linked. ChatGPT and Work loaded the instructions. ChatGPT rate-limited MCP setup twice. Verify control-plane polling, then run a fresh remote dashboard check in both clients. See [UNIFIED](forge/UNIFIED.md).
+Verified the isolated VPS snapshot `569f3bc` over a local Unix socket. Four tools, dashboard and 40 tasks passed. No public port or automatic Git sync. The tunnel service passed local health checks and is enabled at boot. A ChatGPT workspace is linked. ChatGPT and Work loaded the instructions. Remote MCP is blocked. Local readiness passed but control-plane polling returned HTTP 403 (unsupported region). Confirm a supported hosting location and successful polling before testing both clients. See [UNIFIED](forge/UNIFIED.md).
 
 **DARK FORGE 8 · хост · 28 декабря 2026.** Облачный пакет Studio прошёл проверку инструкции в новых сеансах ChatGPT и Work. Отдельный личный туннель зарегистрирован. Запуск на постоянном хосте и чтение реального dashboard из облака ещё не подтверждены. [Локальный запуск](forge/UNIFIED.md).
 
