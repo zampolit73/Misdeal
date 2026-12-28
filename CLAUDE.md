@@ -4,6 +4,5 @@
 
 Use the active role’s short brief. Add `--role ALIAS` to the same design query when useful. For a shared question use one call with `--role designer,qa`. Open [book exercises](docs/forge/BOOKS.md) only for deeper work.
 @docs/forge/SHARED.md
-@docs/PROJECT_STATE.md
-@docs/HANDOFF.md
+Read relevant sections of docs/PROJECT_STATE.md and docs/HANDOFF.md via the revision-pinned workflow in AGENTS.md.
 @docs/forge/CLAUDE_START.md

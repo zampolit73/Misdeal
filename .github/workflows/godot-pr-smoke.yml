@@ -392,6 +392,8 @@ jobs:
           PY
 
       - name: Check scene composition, palette, texture and modal motion
+        env:
+          SELECTED_SCENES: ${{ needs.select.outputs.scenes }}
         if: needs.select.outputs.mode == 'visual' || needs.select.outputs.mode == 'release'
         shell: bash
         run: |
@@ -400,7 +402,8 @@ jobs:
           ref=tools/dark_forge/reference.json
           flags=()
           if test -f "$ref"; then flags+=(--reference "$ref"); fi
-          python tools/dark_forge/visual.py "$RUNNER_TEMP/misdeal-smart-qa/visual" --revision "$GITHUB_SHA" "${flags[@]}"
+          read -ra expected <<< "$SELECTED_SCENES"
+          python tools/dark_forge/visual.py --expected "${expected[@]}" --revision "$GITHUB_SHA" "$RUNNER_TEMP/misdeal-smart-qa/visual" "${flags[@]}"
 
       - name: QA Hub real launch return and isolated profile
         if: (needs.select.outputs.mode == 'visual' || needs.select.outputs.mode == 'release') && contains(needs.select.outputs.scenes, 'qa-hub')

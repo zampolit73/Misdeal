@@ -47,11 +47,37 @@ jobs:
           args=()
           if [[ -n "$TASK_ID" ]]; then args+=("--id=$TASK_ID"); fi
           python3 tools/dark_forge/unified/hybrid.py ci "${args[@]}" > "$RUNNER_TEMP/studio-mobile.json"
+      - name: Compact handoff for Work, Codex and Claude
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          TASK_ID: ${{ inputs.task }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -n "$BASE" && "$BASE" != 0000000000000000000000000000000000000000 ]]; then
+            args+=("--since=$BASE")
+          fi
+          if [[ -n "$TASK_ID" ]]; then args+=("--id=$TASK_ID"); fi
+          python3 tools/dark_forge/session.py "${args[@]}" > "$RUNNER_TEMP/session.json"
+          python3 - "$RUNNER_TEMP/session.json" <<'PYTHON'
+          import json, os, sys
+          from pathlib import Path
+          data = json.loads(Path(sys.argv[1]).read_text())
+          if data['revision'] != os.environ['GITHUB_SHA']:
+              raise SystemExit('Unexpected session revision')
+          print('SESSION', data['revision'], 'paths', data['changed_count'], 'refresh', data['refresh'])
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              print('### Session ·', data['revision'], file=f)
+              print('Changed paths:', data['changed_count'], '· active tasks:', len(data['reservations']), file=f)
+              print('\nSee session.json for revision, changes and pending checks.', file=f)
+          PYTHON
       - name: Save mobile snapshot for this exact revision
         uses: actions/upload-artifact@v4
         with:
           name: studio-mobile-${{ github.sha }}
-          path: ${{ runner.temp }}/studio-mobile.json
+          path: |
+            ${{ runner.temp }}/studio-mobile.json
+            ${{ runner.temp }}/session.json
           if-no-files-found: error
           retention-days: 7
       - name: Report queue
