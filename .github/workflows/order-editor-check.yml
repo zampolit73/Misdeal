@@ -1,0 +1,63 @@
+name: Verify order copy
+on:
+  push:
+    branches: ['qa/orders-b-fdc9b603']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: visual
+      - run: |
+          set -euo pipefail
+          git grep -nE 'explanation.text|После личного убийства или через|перейти к следующему приказу' -- tests || true
+          if ! command -v xvfb-run >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y xvfb libgl1-mesa-dri; fi
+          export LIBGL_ALWAYS_SOFTWARE=1
+          mkdir -p /tmp/pics
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("scripts/dev/combat_planning_capture.gd")
+          source = path.read_text()
+          place = 'await capture("visual_v4_combat")'
+          assert source.count(place) == 1
+          path.write_text(source.replace(place, place + """
+              paused = true
+              var hud = pilot.ui.hud
+              var samples: Array[Dictionary] = [
+                  {"role":"knight","hero":"Рыцарь","stage":"II","tactic":"Оборона","remaining":"5,8 с"},
+                  {"role":"ranger","hero":"Следопыт","stage":"I","tactic":"Охота","remaining":"5,8 с"},
+                  {"role":"mage","hero":"Маг","stage":"II","tactic":"Натиск","remaining":"до конца"}]
+              hud.present_transition("", false)
+              hud.present_rows(samples)
+              await capture("timer_a")
+              samples[1].remaining = "до 5,8 с"
+              hud.present_rows(samples)
+              await capture("timer_b")
+              samples[0].remaining = "4,2 с"
+              samples[1].remaining = "до конца"
+              samples[1].stage = "II"
+              samples[1].tactic = "Натиск"
+              hud.present_rows(samples)
+              hud.present_transition("Следопыт → II Натиск · после личного убийства", true)
+              await capture("timer_c")
+              paused = false
+          """.replace("    ", "\t")))
+          PY
+          timeout 185s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/combat_planning_capture.gd -- /tmp/pics 2>&1 | tee /tmp/pics/out.log
+          grep 'COMBAT_REPORT_NATIVE_PASS' /tmp/pics/out.log
+          ! grep -E 'SCRIPT ERROR|Assertion failed|Parse Error' /tmp/pics/out.log || exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: order-evidence
+          path: |
+            /tmp/pics/order*.png
+            /tmp/pics/timer*.png
+            /tmp/pics/visual_v4_edit_order.png
+            /tmp/pics/visual_v4_combat.png
+            /tmp/pics/*.log
+          retention-days: 7
