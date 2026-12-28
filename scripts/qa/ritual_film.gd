@@ -89,6 +89,16 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 		if (index>0 and not camera.global_transform.is_equal_approx(pose)) or not is_equal_approx(camera.fov,lens):
 			return fail("camera drift %s %d %s" % [tag,index,camera.global_transform])
 		var props := stage.get_node("RitualProps")
+		if id=="black_altar":
+			for key in props.rite.played:
+				if heard.has(key): continue
+				heard[key] = true
+				var entry: Array = props.rite.played[key]
+				var sample := str(entry[0])
+				print("ALTAR_SFX ",tag," ",frame," ",sample," ",entry[1]," ",entry[2])
+				var file := FileAccess.open(out.path_join(sample+".ogg"),FileAccess.WRITE)
+				file.store_buffer(FileAccess.get_file_as_bytes("res://assets/audio/act1/"+sample+".ogg"))
+				file.close()
 		if tag=="well" or variant:
 			if not props.scenery.scale.is_equal_approx(Vector3.ONE): return fail("well resized")
 			for key in props.foley.played:
@@ -187,7 +197,12 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 				if props.scenery.visible or props.surface.visible or props.ground.visible or not props.ritual_complete: return fail("well not cleared")
 			if tag=="well" and spray_frames<4: return fail("missing splash")
 			if tag=="well" and (props.impact<0.0 or props.parts[0].visible): return fail("coin did not enter water")
-			if movie and tag!="plunder" and props.contact<0.015: return fail("contact")
+			if movie and id=="black_altar":
+				print("ALTAR_CHECK ",props.rite.grips," ",props.rite.hand_error," ",props.rite.hit," ",props.rite.peak)
+				if props.rite.branch!=slot or props.rite.grips<10 or props.rite.hand_error>0.065 or not props.rite.handoff or props.rite.peak<0.8 or props.rite.altar.visible: return fail("altar blocking")
+				if slot==0 and not props.rite.stream_seen: return fail("no blood stream")
+				if not heard.has("verdict"): return fail("altar sound")
+			if movie and props.contact<0.015: return fail("contact")
 			if not paid or RunState.has_active_card() or RunState.cards_resolved != 1: return fail("resolve")
 			print("RESULT ",tag," ", RunState.gold," ",RunState.party_roles," ",RunState.get_event_outcome(id)," travel ",not root.travel_context.is_empty())
 			shot(tag+"_result")

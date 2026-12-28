@@ -266,12 +266,14 @@ func _resolve(index: int, event: Control, footer: Panel) -> void:
 	reaction = 2 if kind == "МОНЕТА" else (1 if kind == "КРОВЬ" else 3)
 	if id == "whispering_well":
 		reaction = index + 1
+	elif id=="black_altar":
+		reaction = index+1 if prop.rescue else (3 if index==3 else 1)
 	elif kind not in ["ОТКАЗ","МОНЕТА","КРОВЬ"]:
 		reaction = 2
 	stage.body_study.react_to(["","smirk","respect","disappointment"][reaction])
 	# Leave room for the achievement toast when it arrives.
 	var voice := footer.get_parent().get_node("WizardLine") as Label
-	if id == "whispering_well":
+	if id in ["whispering_well","black_altar"]:
 		var description := footer.get_parent().get_node("Description") as Label
 		description.create_tween().tween_property(description,"modulate:a",0.0,0.21)
 	voice.create_tween().tween_property(voice,"modulate:a",0.0,0.22)
@@ -333,7 +335,7 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	# Feather the type over the cloak without obscuring the dealer's face.
 	var shade := 1.0
-	if id == "whispering_well":
+	if id in ["whispering_well","black_altar"]:
 		shade -= 0.87*smoothstep(0.0,0.25,after)
 	for j in 28:
 		draw_rect(Rect2(119+j*6,172+j*1.35,1042-j*12,155-j*2.7), Color(0.04,0.02,0.018,0.040*shade))

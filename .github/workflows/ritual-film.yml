@@ -45,7 +45,11 @@ jobs:
           grep -E "SCRIPT ERROR|Parse Error|Failed to load script" /tmp/import.log | head -40 || :
           resolution=1280x720
           if [ "$SAMPLE" = controls ]; then resolution=960x540; fi
-          LIBGL_ALWAYS_SOFTWARE=1 timeout 890s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution "$resolution" 2>&1 | tee "$RITUAL/record.log"
+          movie=()
+          case "$SAMPLE" in
+            altar|tithe|plunder) movie=(--write-movie "$RITUAL/sound.avi") ;;
+          esac
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 890s xvfb-run -a "$godot" --path . "${movie[@]}" --fixed-fps 24 --audio-driver Dummy --resolution "$resolution" 2>&1 | tee "$RITUAL/record.log"
           if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$RITUAL/record.log"; then exit 1; fi
           grep RITUAL_PASS "$RITUAL/record.log"
       - uses: actions/upload-artifact@v4

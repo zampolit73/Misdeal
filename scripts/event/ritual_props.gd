@@ -8,7 +8,8 @@ const ART := preload("res://scripts/ui/card_art_catalog.gd")
 # Earliest visible response per story. A fast click still resolves at once.
 const READY := [1.32,1.57,1.04,1.35,1.84]
 const SURFACE := 1.132
-const JET := Vector3(1.03,SURFACE,-1.47)
+const ALTAR := preload("res://scripts/event/altar_rite.gd")
+var rite: ALTAR
 
 const BASIN := Vector3(0,1.448,-1.48)
 var bounce: OmniLight3D
@@ -44,8 +45,6 @@ var sparks: Array[Node3D] = []
 var speeds: Array[Vector3] = []
 var release := Vector3.ZERO
 var impact := -1.0
-var travel := 0.0
-var velocity := 0.0
 var contact := 0.0
 var scenery : Node3D
 var axle : Node3D
@@ -61,6 +60,10 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 	story = kind
 	rescue = available
 	grip = GRASP.new(get_parent().body_study)
+	if story==2:
+		rite = ALTAR.new(self,grip)
+		parts.append(rite.altar)
+		return
 	ink = ShaderMaterial.new()
 	ink.shader = WATER if story==0 else INK
 	var art: Texture2D = ART.get_run_card_texture(id)
@@ -113,12 +116,6 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 				coin.rotation.y = i*1.17
 				parts.append(coin)
 				speeds.append(Vector3.ZERO)
-		2:
-			_disc(self,0.4,0.08,coal,JET,8)
-			_rim(self,0.34,0.029,brass,JET+Vector3.UP*0.049)
-			var key := _disc(self,0.25,0.092,brass,JET,8)
-			_disc(key,0.207,0.068,ruby,Vector3.UP*0.051,8)
-			parts.append(key)
 		3:
 			for i in 24:
 				parts.append(_rim(self,0.081,0.023,iron,Vector3.ZERO))
@@ -228,6 +225,11 @@ func advance(t: float, elapsed: float, selected: int, payment: int, dt: float) -
 	choice = selected if after>=0.0 else -1
 	if choice<0:
 		payment = 0
+	if story==2:
+		rite.advance(age,after,choice,rescue)
+		contact = rite.contact
+		get_parent().call("_update_contact")
+		return
 	ink.set_shader_parameter("age",age)
 	ink.set_shader_parameter("after",after)
 	match story:
@@ -236,7 +238,6 @@ func advance(t: float, elapsed: float, selected: int, payment: int, dt: float) -
 			_well(payment)
 			foley.advance(self,age,after,choice,impact)
 		1: _coins(dt)
-		2: _altar(dt)
 		3: _chains()
 		4: _coals()
 	if story!=0:
@@ -371,28 +372,6 @@ func _coins(dt: float) -> void:
 		coin.scale = Vector3.ONE*maxf(0.001,(1.0-u)*smoothstep(0.0,0.34,age))
 		coin.visible = u<1.0
 	_glow(Vector3(0,1.36,-1.47),0.48)
-
-
-func _altar(dt: float) -> void:
-	var enter := smoothstep(0.02,1.08,age)
-	var offering := choice in [0,1] or (choice==2 and not rescue)
-	var push := smoothstep(0.0,0.43,after) if offering else 0.0
-	var lift := smoothstep(0.58,1.43,after) if offering else smoothstep(0.0,0.94,after)
-	var at := JET+Vector3(0,0.235-push*0.115+0.33*sin(PI*enter)+0.28*sin(PI*lift),0)
-	grip.reach(1,enter*(1.0-lift),at,0.09+0.25*push,0.89)
-	var pad := grip.pad(1)
-	var limit := clampf(JET.y+0.235-pad.y,0.0,0.115) if absf(pad.x-JET.x)<0.23 else 0.0
-	# Compression follows the actual finger. Spring back only when unloaded.
-	for i in 4:
-		var step := minf(0.05,dt)*0.25
-		velocity += (-236.0*travel-21.0*velocity)*step
-		travel = maxf(limit,travel+velocity*step)
-		if travel<=limit: velocity = 0.0
-	parts[0].position = JET+Vector3.UP*(0.15-travel)
-	contact = maxf(contact,travel)
-	ruby.emission_energy_multiplier = 0.55+travel*21.0
-	_glow(JET,0.24+travel*9.0)
-	ink.set_shader_parameter("after",after-0.34)
 
 
 func _chains() -> void:
@@ -533,24 +512,6 @@ func _dress_table() -> void:
 			_disc(clasp,0.14,0.02,coal,Vector3.UP*0.268)
 			for k in 9: _disc(clasp,0.018,0.026,gilding,Vector3(0.181*sin(k),0.305,0.181*cos(k)),8)
 			CRAFT.pool(scenery,Vector3(-0.72,0.003,-0.36),Vector2(1.48,0.8))
-		2:
-			# A carved retable framing the existing spring-mounted seal.
-			for s: int in [-1,1]:
-				var base := Vector3(-0.68+s*0.52,0,-0.12)
-				_disc(scenery,0.172,0.132,slate,base+Vector3.UP*0.066,8)
-				_disc(scenery,0.083,0.306,coal,base+Vector3.UP*0.269,8)
-				for h: float in [0.14,0.35,0.421]:
-					_rim(scenery,0.093,0.022,brass,base+Vector3.UP*h)
-				var fire := _bead(scenery,0.046,flame)
-				fire.position = base+Vector3.UP*0.508
-				cinders.append(fire)
-			_cut(scenery,Vector3(-0.68,0.09,-0.12),Vector3(0.932,0.18,0.46),slate)
-			_cut(scenery,Vector3(-0.68,0.207,-0.12),Vector3(1.061,0.07,0.518),coal)
-			for k in 7:
-				var boss := _cut(scenery,Vector3(-0.68+(k-3)*0.115,0.09,0.114),Vector3(0.074,0.074,0.018),brass)
-				boss.rotation.z = PI/4
-			_rim(parts[0],0.18,0.015,gilding,Vector3.UP*0.089)
-			for i in 3: _cut(parts[0],Vector3(0.058*(i-1),0.088,0),Vector3(0.027,0.019,0.172),coal)
 		3:
 			_rim(clasp,0.124,0.032,iron,Vector3.UP*0.08).rotation.x = PI/2
 			_cut(clasp,Vector3.ZERO,Vector3(0.33,0.26,0.137),brass)
