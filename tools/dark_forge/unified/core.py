@@ -136,7 +136,7 @@ class Studio:
             'audio':'звук|аудио|audio|sfx', 'animator':'анимац|ригг|шейдер|shader|motion',
             'character':'лицо|руки|бород|анатом|character', 'environment':'город|окружен|environment|лес',
             'director':'арт.дир|art direction|стил', 'qa':'регресс|тест|qa|проверить',
-            'ui':'интерфейс|ux|ui|типограф|hud|клик|читаб', 'artist':'спрайт|иллюстр|арт|sprite',
+            'ui':r'интерфейс|\bux\b|\bui\b|типограф|hud|клик|читаб', 'artist':'спрайт|иллюстр|арт|sprite',
             'producer':'релиз|приоритет|срок|план работ', 'orchestrator':'резерв|очеред|handoff|возобнов',
             'designer':'баланс|механик|колод|эконом|design'})
         lead=next((r for r,pat in rules.items() if r in roles and re.search(pat,goal,re.I)),'developer')
@@ -187,7 +187,10 @@ class Studio:
                 role={'design':'designer','ux':'ui','art':'director'}[action]
                 return self.legacy('design',[q,'--role',role]).decode() if self.native else self.search(q)
             if action=='quality':
-                return dict(board=self.legacy('forge',['validate']).decode(),scope=self.route(q),
+                if not self.native:
+                    return dict(checks=self.p.get('checks',[]),acceptance='Requires project-specific runner')
+                goal,*paths=q.split('|')
+                return dict(board=self.legacy('forge',['validate']).decode(),scope=self.route(goal,[s.strip() for s in paths]),
                             acceptance='Not granted. Verify evidence on the target revision.')
             if action=='references':
                 from opengame import search

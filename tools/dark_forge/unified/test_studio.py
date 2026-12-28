@@ -40,6 +40,8 @@ class Tests(unittest.TestCase):
         samples='баланс спрайт код интерфейс релиз анимация тест звук anti-slop очередь стиль лицо город vfx'.split()
         for q,r in zip(samples,reading.ALIASES,strict=True):
             self.assertEqual(self.s.route(q)['role'],r)
+        self.assertEqual(self.s.route('build')['role'],'developer')
+        self.assertEqual(self.s.execute('quality','code|scripts/core/example.gd')['scope']['plan']['mode'],'FULL')
         self.assertEqual(self.s.route('save')['plan']['mode'],'FULL')
         self.assertEqual(self.s.route('doc',['docs/CONCEPT.md'])['plan']['mode'],'FAST')
         self.assertIn('native',self.s.route('UX')['plan']['checks'])

@@ -44,7 +44,7 @@ function draw(v){
  let row=el('aside','');for(let [k,n] of Object.entries(v.counts))el('label',({accepted:'Принято',todo:'В очереди',blocked:'Заблокировано',superseded:'Заменено'})[k]||k,el('article',n,row))
  el('article',v.genre+'  ·  '+v.style+'\nВ работе: '+(v.active.join(', ')||'нет активных задач'))
  if(v.queue?.length)el('label','Задачи без резерва')
- for(const t of v.queue||[]){const card=el('article','');el('button',t.id+' ↗',card).onclick=()=>select(9,'handoff',t.id);el('span',t.goal,card)}
+ for(const t of v.queue||[]){const card=el('article','');el('button',t.id,card).onclick=()=>select(9,'handoff',t.id);el('span',t.goal,card)}
  return}
  if(Array.isArray(v)&&!v.length)el('article','Нет совпадений')
  for(let item of Array.isArray(v)?v:[v]){
@@ -53,7 +53,7 @@ function draw(v){
  for(let [k,x] of Object.entries(item)){
  if(k==='preview'&&typeof x==='string'&&x.startsWith('data:image/jpeg;base64,')){el('img','',box).src=x;continue}
  el('label',k,box)
- if(typeof x==='string'&&/^https:\/\/(gui\.)?opengame\.io\//.test(x)){let a=el('a','Открыть ↗',box);a.href=x;a.target='_blank';a.rel='noopener noreferrer'}
+ if(typeof x==='string'&&/^https:\/\/(gui\.)?opengame\.io\//.test(x)){let a=el('a','Открыть',box);a.href=x;a.target='_blank';a.rel='noopener noreferrer'}
  else el('div',typeof x==='string'?x:JSON.stringify(x,null,2),box)
  }
  if(item.id&&action==='tasks')el('button','Передача',box).onclick=()=>select(9,'handoff',item.id)
