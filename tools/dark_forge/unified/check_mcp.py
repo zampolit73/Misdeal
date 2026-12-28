@@ -14,6 +14,7 @@ async def test():
         for action,query in [('dashboard',''),('handoff','TYPO-FIT'),('ux','clarity'),('route','UX')]:
             result=await c.call_tool('forge_read',dict(action=action,query=query))
             assert not result.isError, result.content
+            assert 'data' in (result.structuredContent or {})
             print(action,'PASS')
         assert (await c.call_tool('forge_read',dict(action='claim'))).isError
         assert not (await c.call_tool('forge_open',{})).isError

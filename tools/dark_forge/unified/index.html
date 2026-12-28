@@ -29,13 +29,15 @@ function rpc(method,params){
 addEventListener('message',e=>{
  if(e.source!==parent||parent===window||origin&&e.origin!==origin)return
  const r=e.data, cb=requests.get(r?.id)
- if(cb){requests.delete(r.id);r.error?cb.fail(Error(r.error.message)):cb.ok(r.result)}
+ if(cb){if(!origin&&e.origin!=="null")origin=e.origin;requests.delete(r.id);r.error?cb.fail(Error(r.error.message)):cb.ok(r.result)}
 })
 async function call(a,q){
  if(parent===window)return (await fetch('/read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify([a,q])})).json()
  const r=await rpc('tools/call',a==='ci'?{name:'forge_ci',arguments:{}}:a==='references'?{name:'forge_references',arguments:{filters:q}}:{name:'forge_read',arguments:{action:a,query:q}})
  if(r.isError)throw Error('Проверьте запрос и доступность источника')
- return r.structuredContent.data
+ const payload=r.structuredContent??JSON.parse(r.content?.find(x=>x.type==='text')?.text||'{}')
+ if(!payload||!Object.prototype.hasOwnProperty.call(payload,'data'))throw Error('Ответ MCP не содержит данных Studio')
+ return payload.data
 }
 function el(tag,text,box=out){let n=document.createElement(tag);n.textContent=text;box.append(n);return n}
 function draw(v){
