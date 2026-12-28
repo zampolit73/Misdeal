@@ -1,0 +1,31 @@
+name: Compare the original battle baseline
+on:
+  push:
+    branches: ['qa/report-b-baseline-bff015ec']
+permissions:
+  contents: read
+jobs:
+  base:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bff015ece1c826bbdf7b2922ef03d4b5d3060c3f
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: visual
+      - run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          dest="$RUNNER_TEMP/evidence"
+          mkdir -p "$dest"
+          GODOT=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          XDG_DATA_HOME=$(mktemp -d) timeout 900s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/armory_slot_pressure_audit.gd -- "$dest/cases.json" 2>&1 | tee "$dest/cases.log"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/armory_slot_reference_audit.gd -- "$dest/reference.json" 2>&1 | tee "$dest/reference.log"
+          sha256sum "$dest"/*.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: before-report
+          path: ${{ runner.temp }}/evidence/
+          retention-days: 7
