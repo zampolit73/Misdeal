@@ -642,7 +642,7 @@ func _direct_well() -> void:
 	var travel_weight := 1.0-smoothstep(0.0,1.0,down)+remove
 	var appear := smoothstep(0.07,0.65,age)*(1.0-smoothstep(2.55,3.14,after))
 	var rise := 0.42*(1.0-down*down)+0.49*remove
-	var load_angle := 0.043*travel_weight*sin(PI*appear*0.5)
+	var load_angle := 0.043*travel_weight*smoothstep(0.08,0.64,appear)
 	scenery.rotation.z = load_angle
 	scenery.position = Vector3(-0.39*travel_weight,SURFACE+0.006+rise+1.7*load_angle,-1.48-0.41*travel_weight)
 	ash_front.draw(scenery,appear,after>=2.55)

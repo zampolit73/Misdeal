@@ -16,6 +16,10 @@ func _init(parent: Node3D, well: Node3D) -> void:
 			var mat := ShaderMaterial.new()
 			mat.shader = FRONT
 			mat.set_shader_parameter("tint",finish.albedo_color)
+			mat.set_shader_parameter("pitch",finish.uv1_scale)
+			mat.set_shader_parameter("metal",finish.metallic)
+			if finish.albedo_texture!=null:
+				mat.set_shader_parameter("surface_map",finish.albedo_texture)
 			by_finish[finish] = mat
 		faces.append(piece)
 		originals.append(finish)
