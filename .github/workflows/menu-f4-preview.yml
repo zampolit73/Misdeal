@@ -1,0 +1,41 @@
+name: Menu F4 comparison
+on:
+  push:
+    branches: ['qa/menu-toggle-b5652be6']
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 27
+    strategy:
+      fail-fast: false
+      matrix:
+        take: [original, proposal]
+    env:
+      TAKE: ${{ matrix.take }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare isolated menu
+        run: |
+          if [ "$TAKE" = original ]; then sed -i 's/Включить %s  ·  F4/Стол в %s  ·  F4/' scripts/table/table_presentation.gd; fi
+          sha256sum scripts/table/table_presentation.gd
+          sed -i '/^AchievementNotice=/a MenuFilm="*res://scripts/qa/menu_f4_film.gd"' project.godot
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: visual
+      - name: Capture live menu, F4 and mouse
+        run: |
+          set -euo pipefail
+          if ! command -v xvfb-run >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y xvfb libgl1-mesa-dri; fi
+          export XDG_DATA_HOME=/tmp/menu-profile LIBGL_ALWAYS_SOFTWARE=1
+          mkdir -p /tmp/menu
+          timeout 1150s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --path . --windowed --fixed-fps 24 --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy 2>&1 | tee /tmp/menu/run.log
+          if grep -E 'SCRIPT ERROR|SHADER ERROR|Assertion failed|Parse Error' /tmp/menu/run.log; then exit 1; fi
+          grep MENU_PASS /tmp/menu/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: menu-${{ matrix.take }}
+          path: /tmp/menu/
+          retention-days: 7
