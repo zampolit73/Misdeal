@@ -221,7 +221,7 @@ func _open(button: Button) -> void:
 	dialog.exclusive = true
 	dialog.process_mode = Node.PROCESS_MODE_ALWAYS
 	dialog.content_scale_size = Vector2i(600, 554)
-	dialog.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	dialog.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
 	var ratio := minf(1.0, minf(get_window().size.x / 624.0, get_window().size.y / 578.0))
 	dialog.size = Vector2i(Vector2(600, 554) * ratio)
 	button.add_child(dialog)

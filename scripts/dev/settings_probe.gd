@@ -32,6 +32,8 @@ func test() -> void:
 			opt.button_pressed = true
 			opt.pressed.emit()
 			await shot(win, str(int(small)) + "_" + str(i))
+			if i == 3:
+				root.get_texture().get_image().save_png("/tmp/pics/settings_full%d.png" % int(small))
 			var point := sample.get_theme_font_size("font_size")
 			print("FONT ", point, " ", note.text, " ", win.size)
 			assert(point == [18,20,22,20][i])
