@@ -23,6 +23,9 @@ var leather := _metal("703921",0.14)
 var black := _metal("191015",0.04)
 const LUNAR := preload("res://scripts/event/moon_rite.gd")
 var lunar: LUNAR
+const CRYPT := preload("res://scripts/event/crypt_rite.gd")
+var crypt: CRYPT
+var prior_seal := ""
 var fire := _metal("ff923a",2.0)
 var gold := _metal("e9ab55",0.48)
 var flint := _metal("615851",0.08)
@@ -42,6 +45,12 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 	story = kind
 	rescue = available
 	grip = GRASP.new(get_parent().body_study)
+	if key=="echo_crypt":
+		crypt = CRYPT.new(self,grip,assembly,prior_seal)
+		parts.append(assembly)
+		mechanism.free()
+		detail.free()
+		return
 	if key=="moon_seal":
 		lunar = LUNAR.new(self,grip,assembly,mechanism,detail)
 		parts.append(assembly)
@@ -146,8 +155,8 @@ func _page(parent: Node3D, p: Vector3, width: float, depth: float) -> Node3D:
 	return page
 
 
-func _coffer(tomb: bool) -> void:
-	var mat := flint if tomb else oak
+func _coffer() -> void:
+	var mat := oak
 	_block(assembly,Vector3(1.69,0.32,0.77),Vector3(0,0.18,0),mat)
 	_block(assembly,Vector3(1.54,0.04,0.66),Vector3(0,0.343,0),black)
 	_block(assembly,Vector3(1.77,0.08,0.86),Vector3(0,0.04,0),coal)
@@ -158,16 +167,10 @@ func _coffer(tomb: bool) -> void:
 		_block(mechanism,Vector3(0.061,0.11,0.82),Vector3(x,0.045,0.39),brass)
 		_stone(assembly,Vector3(x,0.22,0.405),0.024,gold)
 	_medal(assembly,Vector3(0,0.24,0.414),0.145,oxblood).rotation.x = PI/2.0
-	if tomb:
-		_block(mechanism,Vector3(0.75,0.035,0.067),Vector3(0,0.11,0.39),gold)
-		_block(mechanism,Vector3(0.07,0.033,0.45),Vector3(-0.15,0.11,0.39),gold)
-		for i in 8:
-			_disc(detail,0.104,0.03,gold,Vector3((i-3.5)*0.15,0.373,0.16*sin(i*1.6)),12)
-	else:
-		for i in 3:
-			var scroll := _disc(detail,0.086,0.51,ivory,Vector3((i-1)*0.39,0.38,0))
-			scroll.rotation.x = PI*0.5
-			_rim(scroll,0.088,0.02,oxblood,Vector3.ZERO)
+	for i in 3:
+		var scroll := _disc(detail,0.086,0.51,ivory,Vector3((i-1)*0.39,0.38,0))
+		scroll.rotation.x = PI*0.5
+		_rim(scroll,0.088,0.02,oxblood,Vector3.ZERO)
 	handle = Vector3(-0.70,0.455,-0.19)
 
 
@@ -222,9 +225,6 @@ func _brazier(tall: bool) -> void:
 
 func _build() -> void:
 	match key:
-		"echo_crypt":
-			_coffer(true)
-			light.light_color = Color("8fe2cd")
 		"faceless_card":
 			_block(assembly,Vector3(1.59,0.093,0.9),Vector3.UP*0.05,coal)
 			_block(assembly,Vector3(1.53,0.026,0.855),Vector3.UP*0.105,gold)
@@ -363,7 +363,7 @@ func _build() -> void:
 				for j in 5: _stone(boot,Vector3(sin(j*0.57-1.14)*0.235,0.086,0.24+cos(j*0.57-1.14)*0.45),0.021,iron)
 			handle = Vector3(0.57,0.65,-0.17)
 		"gravedigger_shop":
-			_coffer(false)
+			_coffer()
 		"candle_seller":
 			_disc(assembly,0.84,0.092,brass,Vector3.UP*0.05,16).scale.z = 0.62
 			_disc(assembly,0.79,0.033,coal,Vector3.UP*0.104,16).scale.z = 0.61
@@ -458,20 +458,17 @@ func _build() -> void:
 
 func _respond(x: float, pulse: float) -> void:
 	match key:
-		"echo_crypt", "gravedigger_shop":
+		"gravedigger_shop":
 			var open := 0.18+0.03*sin(age*2.0)
-			if not refused: open += x*(1.07 if choice!=2 or key=="gravedigger_shop" else 0.52)
+			if not refused: open += x*1.07
 			else: open *= 1.0-x
 			mechanism.rotation.x = -open-0.071*sin(x*PI*3.0)*pulse if not refused else -open
 			handle = mechanism.transform*Vector3(-0.695,0.082,0.59)
-			if key=="gravedigger_shop" and choice in [0,1,2] and not refused:
+			if choice in [0,1,2] and not refused:
 				var chosen_scroll := detail.get_child(choice) as Node3D
 				chosen_scroll.position.y = 0.38+0.19*x
 				chosen_scroll.position.z = 0.49*x
 				chosen_scroll.rotation.x = PI*0.5+0.32*pulse
-			elif not refused:
-				detail.position = Vector3(0,0.105*x,0.36*x)
-				if key=="echo_crypt" and choice==2: detail.position.z = 0.0
 		"faceless_card":
 			mechanism.rotation.x = PI*x if choice==0 else 0.48*pulse
 			mechanism.position.y = 0.14+0.46*pulse
@@ -623,6 +620,11 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	age = t
 	after = minf(elapsed,t-SETTLE) if selected>=0 else -1.0
 	choice = selected if after>=0.0 else -1
+	if crypt!=null:
+		crypt.advance(age,after)
+		contact = crypt.contact
+		get_parent().call("_update_contact")
+		return
 	if lunar!=null:
 		lunar.advance(age,after,choice)
 		contact = lunar.contact
@@ -633,11 +635,11 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	var release_weight := smoothstep(1.08,1.32,after)
 	var x := smoothstep(0.0,0.73,after)
 	var pulse := sin(PI*x)
-	var hand := 0 if key in ["echo_crypt","faceless_card","ash_rest","jack","banner_seamstress","gravedigger_shop","unsent_letters","last_signal"] else 1
+	var hand := 0 if key in ["faceless_card","ash_rest","jack","banner_seamstress","gravedigger_shop","unsent_letters","last_signal"] else 1
 	var side := 2.0*hand-1.0
 	var intent := -1.0 if refused else (0.65 if choice==1 else 1.0)
 	var carry := 1.0-enter+lift
-	var mass := 0.56 if key in ["echo_crypt","gravedigger_shop","curse_forge","broken_crown","blood_ledger"] else 1.0
+	var mass := 0.56 if key in ["gravedigger_shop","curse_forge","broken_crown","blood_ledger"] else 1.0
 	var pos := center+Vector3(side*(0.71*carry+0.09*sin(PI*lift)),0.15*carry+mass*0.095*sin(PI*carry),-1.06*carry+0.09*pulse*intent)
 	foot.position = Vector3(pos.x,SURFACE+0.006,pos.z)
 	foot.scale = Vector3.ONE*maxf(0.001,(1.0-carry*0.77)*smoothstep(0.0,0.18,t)*(1.0-smoothstep(1.02,1.26,after)))
@@ -688,7 +690,7 @@ func _support(hand: int, reach: float, pulse: float, carry: float) -> void:
 		"broken_crown": hold = pieces[0].transform*Vector3(-0.65,0.27,0.13)
 		"blood_ledger": hold = Vector3(-0.83,0.208,-0.14+0.24*pulse)
 		"debtor_bones": hold = Vector3(-0.77,0.137,-0.052)
-		"gravedigger_shop","echo_crypt":
+		"gravedigger_shop":
 			hold = Vector3(0.79,0.35,0.11)
 		"rattling_bridge": hold = Vector3(-1.021,0.563,-0.345)
 		"curse_forge": hold = Vector3(-0.52,0.419,0.18)
@@ -729,10 +731,10 @@ func _satchel(parent: Node3D) -> void:
 
 func _embellish() -> void:
 	match key:
-		"echo_crypt","gravedigger_shop":
+		"gravedigger_shop":
 			for k in 4:
-				_block(assembly,Vector3(1.002,0.068,0.021),Vector3(0,0.059+k*0.076,0.391),flint if key=="echo_crypt" else oak)
-				_block(mechanism,Vector3(0.993,0.012,0.174),Vector3(0,0.089,0.101+k*0.19),patina if key=="echo_crypt" else oak)
+				_block(assembly,Vector3(1.002,0.068,0.021),Vector3(0,0.059+k*0.076,0.391),oak)
+				_block(mechanism,Vector3(0.993,0.012,0.174),Vector3(0,0.089,0.101+k*0.19),oak)
 			for s: int in [-1,1]:
 				_disc(assembly,0.051,0.395,brass,Vector3(0.568*s,0.363,-0.38)).rotation.z = PI*0.5
 				for h: float in [0.06,0.315]:
@@ -744,13 +746,12 @@ func _embellish() -> void:
 			_block(latch,Vector3(0.125,0.164,0.044),Vector3.DOWN*0.069,brass)
 			_disc(latch,0.039,0.039,black,Vector3(0,-0.092,0.024)).rotation.x = PI/2
 			hinges.append(latch)
-			if key=="gravedigger_shop":
-				for item in detail.get_children():
-					var scroll := item as Node3D
-					for end: int in [-1,1]:
-						_rim(scroll,0.058,0.009,leather,Vector3.UP*end*0.256)
-						_rim(scroll,0.027,0.009,oak,Vector3.UP*end*0.26)
-					_stone(scroll,Vector3(0,0,-0.098),0.046,wine)
+			for item in detail.get_children():
+				var scroll := item as Node3D
+				for end: int in [-1,1]:
+					_rim(scroll,0.058,0.009,leather,Vector3.UP*end*0.256)
+					_rim(scroll,0.027,0.009,oak,Vector3.UP*end*0.26)
+				_stone(scroll,Vector3(0,0,-0.098),0.046,wine)
 		"faceless_card":
 			for side: int in [-1,1]:
 				for j in 5:
@@ -865,7 +866,7 @@ func _secondary(x: float, pulse: float, carry: float) -> void:
 	var elapsed := maxf(0.0,after)
 	var recoil := sin(elapsed*19.0)*exp(-elapsed*3.6)
 	match key:
-		"gravedigger_shop","echo_crypt":
+		"gravedigger_shop":
 			hinges[0].rotation.x = -mechanism.rotation.x-0.27*recoil
 		"faceless_card":
 			mechanism.rotation.y = (0.67*x if choice==1 else 0.0)+0.08*recoil

@@ -212,7 +212,9 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 		if index == (80 if movie else (53 if variant else 26)):
 			if view._cards[slot].disabled: return fail("disabled")
 			if not view._cards[slot].has_focus(): return fail("focus")
-			if id=="echo_crypt": seed(235171)
+			if id=="echo_crypt":
+				if props.crypt.branch!=-1 or props.crypt.shown or props.crypt.clue or props.crypt.scar or props.crypt.payout!=0: return fail("crypt preview revealed choice")
+				seed(235171)
 			var key := InputEventKey.new()
 			key.keycode = KEY_ENTER
 			key.pressed = true
@@ -283,6 +285,20 @@ func play(id: String, slot: int, coins: int, role: String, tag: String, movie: b
 				if cash.samples.x<14 or cash.samples.y<4 or cash.error.x>0.06 or cash.error.y>0.06: return fail("purse grip")
 				if cash.played.has("cinch")!=(slot==3) or cash.played.has("tap0")!=(slot<3): return fail("purse cues")
 				if cash.scene.visible or cash.shadow.visible or cash.shine.light_energy>0.0: return fail("purse cleanup")
+			if id=="echo_crypt":
+				var crypt = props.crypt
+				var held := previous=="kept"
+				var clue := slot==2 or (slot==0 and held)
+				var dispensed := (8 if held else 5) if slot==1 else (7 if slot==0 and exhausted else 0)
+				print("CRYPT_GRIP ",tag," ",crypt.samples," ",crypt.grip_error," open ",crypt.peak," coins ",crypt.paid," relic ",crypt.reward," sounds ",crypt.played.keys())
+				if crypt.branch!=slot or crypt.kept!=held or (crypt.kit.moon!=null)!=held: return fail("crypt seal")
+				if crypt.samples.x<10 or crypt.samples.y<10 or crypt.grip_error.x>0.055 or crypt.grip_error.y>0.055: return fail("lost crypt handle")
+				if crypt.peak<[1.36,1.36,0.86,0.0][slot] or (slot==3 and crypt.peak>0.15): return fail("crypt doors")
+				if crypt.scar!=(slot==2 or (slot==0 and not held and not exhausted)): return fail("false blood price")
+				if crypt.shown!=(slot==0 and not exhausted) or crypt.paid!=dispensed or crypt.echoes!=(3 if slot==2 else 0): return fail("crypt outcome")
+				if crypt.shown and (crypt.reward!=RunState.artifact_ids.back() or crypt.icon.albedo_texture==null): return fail("crypt prize")
+				if crypt.clue!=clue or crypt.played.has("orders")!=clue or not crypt.played.has("stop"): return fail("crypt orders")
+				if movie and (crypt.body.visible or crypt.shadow.visible or crypt.ash.ash.visible or crypt.light.light_energy>0.0): return fail("crypt cleanup")
 			if id=="moon_seal":
 				var dial = props.lunar
 				print("MOON_CHECK ",tag," ",dial.samples," ",dial.grip_error," ",dial.transfer_samples," ",dial.transfer_error," ",dial.peak," ",dial.paid," ",dial.played.keys()," adjust ",dial.max_adjustment)
