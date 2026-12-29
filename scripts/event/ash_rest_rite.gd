@@ -101,15 +101,31 @@ func _take(h: int,goal: Vector3,t: float,start:=.195,end:=1.036,curl:=.51) -> vo
 func _ear(h: int,t: float) -> void:
 	_take(h,scene.to_global(KIT.HANDLE*Vector3(2*h-1,1,1)+Vector3.UP*.063),t)
 
-func _invite(t: float) -> void:
-	var offer := smoothstep(.213,1.01,t)
+# The wrist stops at release. Give the stave its own short flight until
+# the leather binding and the horn of each limb rest on the tabletop.
+func _land(t: float,forward: float) -> void:
+	var dt := t-.965
+	if dt<=0.: return
 	var bow := kit.bow
-	bow.position = KIT.PALM.lerp(Vector3(-.88,.603,.95),offer)+Vector3.UP*.435*sin(offer*PI)
+	var drop := bow.position.y-.078
+	var duration := sqrt(2.*drop/19.6)
+	var u := minf(1.,dt/duration)
+	var rebound := clampf((dt-duration)/(.38*duration),0.,1.)
+	bow.position.y += drop*(.1444*rebound*(1.-rebound)-u*u)
+	bow.position.z += forward*(.926*u+.074*rebound*(2.-rebound))
+	bow.rotation.z += (PI*.5-bow.rotation.z)*u
+	if dt>=duration: sound.cue("land","wood-step",-21.,1.237)
+
+func _invite(t: float) -> void:
+	var offer := smoothstep(.213,.963,t)
+	var bow := kit.bow
+	bow.position = KIT.PALM.lerp(Vector3(-.836,.443,.649),offer)+Vector3.UP*.435*sin(offer*PI)
 	bow.rotation.x = .642*(1.-offer)
 	bow.rotation.z = .255+offer*1.212
 	bow.rotation.y = -.38*sin(offer*PI)
 	kit.scar.emission_energy_multiplier = .13+1.68*sin(offer*PI)+.62*offer
-	_take(0,bow.to_global(Vector3(-.065,.012,0)),t)
+	_take(0,bow.to_global(Vector3(-.065,.012,0)),t,.195,.961)
+	_land(t,.385)
 	_ear(1,t)
 	if t>.622: sound.cue("scar","warden-bell",-20.,.641)
 
@@ -133,13 +149,14 @@ func _supplies(t: float) -> void:
 		if u>1.: sound.cue("till"+str(i),"coins",-18.-i,.95+.07*i)
 
 func _depart(t: float) -> void:
-	var lower := smoothstep(.235,.996,t)
+	var lower := smoothstep(.235,.963,t)
 	kit.bow.rotation.x = .642*(1.-lower)
 	kit.bow.rotation.z = .255+1.246*lower
-	kit.bow.position = KIT.PALM.lerp(Vector3(-1.645,.238,.619),lower)
+	kit.bow.position = KIT.PALM.lerp(Vector3(-1.645,.315,.484),lower)
 	kit.bow.position.y += .21*sin(lower*PI)
 	kit.bag.position.z = .106-.385*lower
-	_take(0,kit.bow.to_global(Vector3(-.073,.02,0)),t)
+	_take(0,kit.bow.to_global(Vector3(-.073,.02,0)),t,.195,.961)
+	_land(t,.188)
 	_take(1,kit.bag.to_global(Vector3(0,.432,.445)),t)
 
 func _repair(t: float) -> void:
@@ -178,7 +195,7 @@ func _kindle(t: float) -> void:
 	var pulse := sin(arc*PI)
 	kit.boss.position = Vector3.BACK*.186+Vector3(-.794,.642,.581)*arc+Vector3(.0,.18,.188)*pulse
 	kit.boss.rotation.y = .47*arc
-	kit.lens.emission_energy_multiplier = .21+arc*2.19
+	kit.lens.emission_energy_multiplier = .21+arc*1.08
 	fire.roll(smoothstep(.523,.826,t))
 	_ear(0,t)
 	_take(1,kit.boss.to_global(Vector3(.177,.045,.09)),t,.204,1.057,.442)

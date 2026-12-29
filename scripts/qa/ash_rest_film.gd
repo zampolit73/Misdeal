@@ -110,6 +110,7 @@ func _record(tag: String, movie: bool) -> void:
 			if act.branch!=(slot if rescue else slot+3): return fail("wrong beat")
 			if act.imprint!=upgrade or act.seal.is_visible_in_tree()!=(not upgrade.is_empty()): return fail("wrong seal")
 			if act.coins.size()*5!=RunState.gold-cash: return fail("payment")
+			if act.branch in [0,2] and (not is_equal_approx(act.kit.bow.position.y,.078) or not is_equal_approx(act.kit.bow.rotation.z,PI*.5)): return fail("bow still aloft")
 			if act.branch==0 and act.kit.bow.position.z<.9: return fail("bow not offered")
 			if act.branch==1 and act.opening<.99: return fail("satchel")
 			if act.branch in [1,2,6] and (act.fire.fire>.005 or act.fire.haze<.5): return fail("coals")

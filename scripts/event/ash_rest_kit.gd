@@ -125,7 +125,7 @@ func _hunter() -> void:
 		var span := .492+.112*sin(2.1*i)
 		host._disc(feather,.016,span,hide,Vector3.UP*(span*.5),8)
 		for s: int in [-1,1]:
-			host._cut(feather,Vector3(.026*s,span-.121,0),Vector3(.044,.171,.015),bone if i%2 else scar).rotation.z = -.193*s
+			host._cut(feather,Vector3(.026*s,span-.121,0),Vector3(.044,.171,.015),bone if i%2 else copper).rotation.z = -.193*s
 
 # Keep both strands at their braced length. The rigid limb pivots inward
 # at the binding as the nocking point moves away from the tips.
@@ -161,7 +161,7 @@ func _satchel() -> void:
 			host._stone(bag,Vector3(.302*s,.152+.081*j,.296),.014,brass)
 		host._rim(bag,.109,.021,copper,Vector3(.54*s,.405,.028)).rotation.y = PI*.5
 	var bed := Vector3(0,.756,-.398)
-	host._disc(bag,.21,1.236,scar,bed,24).rotation.z = PI*.5
+	host._disc(bag,.21,1.236,_finish("75372c",.025,.132),bed,24).rotation.z = PI*.5
 	for s: int in [-1,1]:
 		host._disc(bag,.224,.106,suede,bed+Vector3.RIGHT*.369*s,24).rotation.z = PI*.5
 		for j in 3:
