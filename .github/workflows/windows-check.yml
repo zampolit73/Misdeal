@@ -41,14 +41,3 @@ jobs:
         run: python -m unittest discover -s scripts/ci -p test_windows_check.py
       - name: Verify Godot downloads, export and boot in a temporary folder
         run: python scripts/ci/windows_check.py
-  evidence:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - run: |
-          python3 -B scripts/dev/rights_inventory.py "$RUNNER_TEMP/legacy.json"
-          git ls-files 'assets/audio/*' | grep -E '(README|LICENSE|md$|json$)' || true
-          git ls-files |grep -Ei '((THIRD_PARTY|AUDIO|archery|d373).*\.(gd|py|md|sh)$)'|head -65

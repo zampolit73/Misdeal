@@ -116,20 +116,16 @@ def main():
         try:
             shutil.copyfile(ci / 'raw_export_plugin.gd.txt', addon / 'plugin.gd')
             (addon / 'plugin.cfg').write_text('[plugin]\nname="Internal raw copy"\ndescription="Windows check"\nauthor="Misdeal"\nversion="1"\nscript="plugin.gd"\n')
-            project.write_bytes(original.replace(key, b'enabled=PackedStringArray("res://addons/misdeal_raw_export_probe/plugin.cfg")'))
-            preset.write_text((ci / 'raw_export_presets_travel02.cfg').read_text().replace('[preset.0.options]', 'script_export_mode=0\n[preset.0.options]') +
+            project.write_bytes(original.replace(key, b'enabled=PackedStringArray("res://addons/misdeal_raw_export_probe/plugin.cfg")') + b'\n[editor]\nexport/convert_text_resources_to_binary=false\n')
+            preset.write_text((ci / 'raw_export_presets_travel02.cfg').read_text() +
                               f'\ncustom_template/release="{template.as_posix()}"\napplication/modify_resources=false\nbinary_format/embed_pck=false\n')
             output = tmp / 'build'
             output.mkdir()
             exe = output / 'Misdeal.exe'
             pack = exe.with_suffix('.pck')
             checked([editor, '--headless', '--import'], root, tmp/'import.log', 'Godot Engine')
-            try:
-                checked([editor, '--verbose', '--headless', '--export-release', 'RawCandidate', exe], root,
-                        tmp/'export.log', 'RAW_EXPORT_COMPLETE ')
-            except RuntimeError:
-                print('DIAGNOSTIC ONLY, pending error')
-                (tmp/'editor.failed').touch()
+            checked([editor, '--verbose', '--headless', '--export-release', 'RawCandidate', exe], root,
+                    tmp/'export.log', 'RAW_EXPORT_COMPLETE ')
             check_pe(exe)
             with pack.open('rb') as stream:
                 if pack.stat().st_size < 1024 or stream.read(4) != b'GDPC':
@@ -153,8 +149,6 @@ def main():
             checked([editor, '--headless', '--main-pack', pack, '--script', probe, '--', manifest],
                     output, tmp/'media.log', f'RAW_RUNTIME_RESULT {count} {count} 0')
             checked([exe, '--headless', '--quit-after', '60'], output, tmp/'boot.log', 'Godot Engine')
-            if (tmp/'editor.failed').exists():
-                raise RuntimeError("editor failed")
             with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
                 print(f'### Internal Windows x64 · {rev}\n\nHeadless boot passed. Verified {count} media files. Distribution disabled.\n', file=summary)
                 for path in (exe, pack):
