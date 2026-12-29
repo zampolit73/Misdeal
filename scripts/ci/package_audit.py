@@ -49,6 +49,8 @@ def check_paths(paths, dev_names):
         key = p.lower()
         if (key in ('.gutconfig.json', 'third_party_assets.json') or key.startswith(('tools/', 'docs/', 'addons/gut/', 'addons/misdeal_raw_export_probe/', 'tests/',
                             '.agents/', '.claude/', 'assets/source_archive/'))
+                or (key.startswith('assets/') and (key.endswith('provenance.json')
+                    or ('prompt' in key and key.endswith(('.txt', '.json')))))
                 or PurePosixPath(key).name == 'source_code_pro.fnt'
                 or any(key.startswith('.godot/imported/' + n + '-') for n in dev_names)):
             rejected.append(p)
@@ -88,7 +90,7 @@ def dev_filter(root):
     code = {p: (root / p).read_text(encoding='utf-8') for p in tracked
             if p.endswith(('.gd', '.tscn', '.tres', '.godot'))
             and not p.startswith(('addons/', 'tools/', 'tests/', 'docs/', 'assets/source_archive/'))}
-    dev = {p for p in code if p.startswith(('scripts/dev/', 'scenes/dev/'))}
+    dev = {p for p in code if p.startswith(('scripts/dev/', 'scenes/dev/', 'scripts/qa/', 'scenes/qa/'))}
     classes = {}
     for path in dev:
         if not re.fullmatch(r'[a-zA-Z0-9_./-]+', path):

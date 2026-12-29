@@ -114,7 +114,8 @@ def main():
                                 b'\n[editor]\nexport/convert_text_resources_to_binary=false\n')
             excluded, retained = dev_filter(root)
             config = (ci / 'raw_export_presets_travel02.cfg').read_text()
-            extra = ','.join(['tools/*', 'THIRD_PARTY_ASSETS.json', *excluded])
+            extra = ','.join(['tools/*', 'THIRD_PARTY_ASSETS.json', 'assets/*provenance.json',
+                              'assets/*PROVENANCE.json', 'assets/*prompt*.txt', 'assets/*prompt*.json', *excluded])
             preset.write_text(config.replace('exclude_filter="', 'exclude_filter="' + extra + ',') +
                               f'\ncustom_template/release="{template.as_posix()}"\napplication/modify_resources=false\nbinary_format/embed_pck=false\n')
             output = tmp / 'build'

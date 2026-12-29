@@ -31,7 +31,7 @@ class ExportTests(unittest.TestCase):
 
     def test_developer_exclusions(self):
         check_paths(['project.binary', 'assets/play.png'], ['gut.ttf'])
-        for item in ['.gutconfig.json', 'docs/qa/unused.png', 'tools/config.json', 'THIRD_PARTY_ASSETS.json', 'addons/gut/font.fnt', 'tests/example.gd.remap',
+        for item in ['.gutconfig.json', 'docs/qa/unused.png', 'assets/pixel/prompts.txt', 'assets/a/provenance.json', 'tools/config.json', 'THIRD_PARTY_ASSETS.json', 'addons/gut/font.fnt', 'tests/example.gd.remap',
                      '.godot/imported/gut.ttf-1122.fontdata', '.claude/script']:
             with self.assertRaises(ValueError):
                 check_paths([item], ['gut.ttf'])
