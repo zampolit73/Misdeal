@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/unit/archive_ui_case.gd"
 
 const SCENE := preload("res://scenes/archive/wizard_archive.tscn")
 const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")

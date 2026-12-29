@@ -39,12 +39,15 @@ jobs:
           "$godot" --headless --path . -s addons/gut/gut_cmdln.gd -gconfig="$RUNNER_TEMP/archive-tests.json" \
             -gtest=res://tests/unit/test_archive_40.gd,res://tests/unit/test_achievement_system_v2.gd,res://tests/unit/test_wizard_archive_visual_v3.gd,res://tests/unit/test_wizard_archive.gd,res://tests/unit/test_chronicle_path.gd -gexit 2>&1 | tee "$out/tests.log"
           grep -F 'All tests passed!' "$out/tests.log"
+          # The mixer can report retained resources after GUT returns success.
+          leaks='ObjectDB instance[s]? (was |were )?leaked|resources? still in use at exit'
+          if grep -Ei "$leaks" "$out/tests.log"; then exit 1; fi
           timeout 1500s xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" \
             "$godot" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility \
             --write-movie "$RUNNER_TEMP/archive.avi" --fixed-fps 30 --audio-driver Dummy \
             --script res://scripts/qa/archive_film.gd 2>&1 | tee "$out/record.log"
           grep -F 'ARCHIVE_FILM_PASS' "$out/record.log"
-          if grep -Eq 'SCRIPT ERROR|Assertion failed|SHADER ERROR' "$out/record.log"; then exit 1; fi
+          if grep -Ei "SCRIPT ERROR|Assertion failed|SHADER ERROR|$leaks" "$out/record.log"; then exit 1; fi
           ffmpeg -v error -i "$RUNNER_TEMP/archive.avi" -c:v libx264 -preset veryfast -crf 16 \
             -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$RUNNER_TEMP/archive.mp4"
           ffprobe -v error -show_streams "$RUNNER_TEMP/archive.mp4" >"$out/streams.txt"

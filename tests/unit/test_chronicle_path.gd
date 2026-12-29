@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/unit/archive_ui_case.gd"
 
 const BOOK := preload("res://scripts/ui/wizard_chronicle.gd")
 const PATH := preload("res://scripts/ui/chronicle_path.gd")

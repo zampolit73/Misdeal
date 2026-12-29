@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/unit/archive_ui_case.gd"
 
 const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
 const SCREEN := preload("res://scenes/archive/wizard_archive.tscn")
@@ -88,6 +88,21 @@ func test_unknown_slots_never_mount_art_or_replay_and_rapid_switches_are_safe() 
 	assert_false(book._slots[5].visible)
 	assert_eq(book._slots[5].accessibility_name,"")
 	assert_eq(profile.enemies.size(),2)
+
+
+func test_tab_audio_releases_replaced_playbacks_and_can_play_again() -> void:
+	add_child_autofree(screen)
+	var playbacks: Array[WeakRef] = []
+	for tab in [2, 0, 2, 0]:
+		screen._tabs[tab].pressed.emit()
+		var voice := SoundDirector._feedback
+		assert_true(voice.has_stream_playback())
+		playbacks.append(weakref(voice.get_stream_playback()))
+	await _release_archive_feedback()
+	for playback in playbacks:
+		assert_null(playback.get_ref(), "The mixer must release even interrupted tab sounds")
+	screen._tabs[2].pressed.emit()
+	assert_true(SoundDirector._feedback.has_stream_playback())
 
 
 func test_archive_types_and_emblems_stay_local_and_fit_all_four_tabs() -> void:

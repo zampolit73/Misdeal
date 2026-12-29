@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/unit/archive_ui_case.gd"
 
 const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
 const CATALOG := preload("res://scripts/core/achievement_catalog.gd")
