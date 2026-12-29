@@ -42,9 +42,67 @@ func _release(battle: Control) -> void:
 	await process_frame
 
 
+func _check_grave_bell(formation: int) -> void:
+	var battle := _battle("grave_bell", formation)
+	await process_frame
+	var view: TextureRect = battle.battle_backdrop
+	var swing: Node2D = view.grave_bell
+	_check(battle.enemy_formation_variant == formation and is_instance_valid(swing), "Belfry formation %d" % formation)
+	if not is_instance_valid(swing):
+		await _release(battle)
+		return
+	_check(view.material == null and view.living_profile_id.is_empty(), "No shared graveyard mask")
+	var old: Image = view.runtime_textures[view.GRAVE_BELL_ORIGINAL].get_image()
+	var plate := view.texture.get_image()
+	var chapel_and_moon := Rect2i(0, 0, 940, 308)
+	_check(plate.get_region(chapel_and_moon).get_data() == old.get_region(chapel_and_moon).get_data(), "Original chapel, cemetery and moon remain intact")
+	_check(plate.get_region(Rect2i(418, 390, 438, 131)).get_data() != old.get_region(Rect2i(418, 390, 438, 131)).get_data(), "The new stone replaces the center emblem")
+	_check((swing.position / swing.scale).is_equal_approx(Vector2(1034, 55)), "Bell remains on its old iron mount")
+	_check(not swing.struck and not swing.is_processing(), "Bell rests in preparation")
+	var keeper: BattleUnit
+	for unit: BattleUnit in battle.units:
+		if unit.visual_role == "grave_bellkeeper":
+			keeper = unit
+	_check(is_instance_valid(keeper), "Grave Bell keeper present")
+	if is_instance_valid(keeper):
+		keeper.diagnostic_heal.emit(keeper, null, 0.0)
+		_check(not swing.struck, "No bell on zero healing")
+		keeper.diagnostic_heal.emit(keeper, null, 12.0)
+		_check(swing.struck and swing.is_processing(), "First effective heal starts motion")
+		await process_frame
+		await process_frame
+		var age: float = swing.age
+		keeper.diagnostic_heal.emit(keeper, null, 8.0)
+		_check(age > 0.0 and swing.age == age, "Another recipient cannot reset the swing")
+		view.set_living_paused(true)
+		await process_frame
+		_check(not swing.is_processing() and swing.age == age, "Bell freezes with arena pause")
+		view.set_living_paused(false)
+		_check(swing.is_processing(), "Swing resumes")
+		view.set_living_enabled(false)
+		_check(not swing.is_processing() and swing.visible, "Static mode retains the casting")
+		view.set_living_enabled(true)
+		if formation == 1:
+			swing._process(swing.SETTLE)
+			keeper.diagnostic_heal.emit(keeper, null, 6.0)
+			_check(is_equal_approx(swing.age, swing.SETTLE) and not swing.is_processing(), "Settled bell stays at rest on later heals")
+		view.finish_living_arena()
+		_check(not swing.is_processing(), "Result stops the bell")
+	var preview := preload("res://scripts/dev/grave_bell_arena_art_preview.gd").new()
+	battle.add_child(preview)
+	_check(preview.setup(battle,"a") and view.grave_bell == null, "Shared cemetery has no suspended bell")
+	_check(preview.set_variant("b") and view.grave_bell != null, "Preview B reinstates the bell")
+	_check(preview.set_variant("c") and view.grave_bell == null, "No bell over preview C")
+	view.set_arena_id("graveyard", "graveyard_ambush")
+	_check(view.grave_bell == null, "Ambush stays separate")
+	await _release(battle)
+
+
 func _run() -> void:
 	state = root.get_node("RunState")
 	scene = load("res://scenes/battle/battle.tscn") as PackedScene
+	for formation in [0, 1]:
+		await _check_grave_bell(formation)
 	var approved := "res://assets/pixel/battle/arenas/scale_v3/"
 	_party("res://resources/encounters/cursed_armory.tres")
 	state.active_card_id = "cursed_armory"

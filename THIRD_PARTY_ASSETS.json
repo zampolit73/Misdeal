@@ -5086,6 +5086,22 @@
       }
     },
     {
+      "id": "grave-bell-paving-v21",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "exec-00bf5b59-dbf1-48f3-8aaa-7a1933ecf83e",
+      "obtained_on": "2026-12-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original Grave Bell B with a localized fill behind the moving bell and the paving inset from Misdeal Grave Bell V2. Both source paintings are from this project. Art approval pending. Review any changed release package separately.",
+      "evidence": "docs/qa/arena_scale_pass/grave_bell_v21.md",
+      "files": {
+        "assets/pixel/battle/arenas/grave_bell_v21.webp": "602af73e25e0c9080a7edc7fa0ab258ffd928632eeff95ec7b835fab823a34dc"
+      }
+    },
+    {
       "id": "gallows-volley-terrace-v1",
       "status": "verified",
       "origin": "generated",
