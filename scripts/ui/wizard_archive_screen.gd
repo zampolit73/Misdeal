@@ -36,12 +36,12 @@ func _ready() -> void:
 	header.atlas = CABINET.WOOD
 	header.region = Rect2(0,0,1600,207.5)
 	RELIQUARY.picture(self,header,Rect2(0,0,1280,166)).name = "ArchiveHeader"
-	_title_caption = RELIQUARY.caption(self,Rect2(371,1,538,42),"АРХИВ ВОЛШЕБНИКА",26,RELIQUARY.GOLD)
+	_title_caption = RELIQUARY.inscription(self,Rect2(371,1,538,42),"АРХИВ ВОЛШЕБНИКА",28,VISUAL.STYLE.IVORY)
 	var back_area := Rect2(1090,4,168,36)
 	var back_caption := "К столу [Esc]" if opens_over_table else "В меню [Esc]"
 	var back := RELIQUARY.hotspot(self, back_area, back_caption)
-	VISUAL.style_button(back, true)
-	var back_text := RELIQUARY.caption(back, Rect2(Vector2.ZERO, back_area.size),
+	VISUAL.archive_button(back, true)
+	var back_text := RELIQUARY.inscription(back, Rect2(Vector2.ZERO, back_area.size),
 		back_caption, 18, RELIQUARY.GOLD)
 	back.focus_entered.connect(func() -> void: back_text.modulate = Color(1.2, 1.2, 1.2))
 	back.focus_exited.connect(func() -> void: back_text.modulate = Color.WHITE)
@@ -53,11 +53,10 @@ func _ready() -> void:
 		var index := int(tab.index)
 		var area: Rect2 = TAB_AREAS[index]
 		var button := RELIQUARY.hotspot(self,area,tab.label)
-		var icon := AtlasTexture.new()
-		icon.atlas = CABINET.HARDWARE
-		icon.region = Rect2(194+60*index,6,60,60)
-		RELIQUARY.picture(button,icon,Rect2(17,4,38,38))
-		var caption := RELIQUARY.caption(button,Rect2(51,0,area.size.x-66,46),tab.label,21,RELIQUARY.GOLD)
+		var badge := RELIQUARY.picture(button, VISUAL.STYLE.symbol(index), Rect2(16, 5, 36, 36))
+		badge.name = "Insignia"
+		badge.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		var caption := RELIQUARY.inscription(button, Rect2(54, 0, area.size.x-70, 46), tab.label, 21, RELIQUARY.GOLD)
 		_tabs.append(button)
 		_tab_captions.append(caption)
 		button.pressed.connect(_show_tab.bind(index))
@@ -77,8 +76,11 @@ func _ready() -> void:
 func _update_tab(index: int) -> void:
 	var button := _tabs[index]
 	var active := index == _active_tab
-	VISUAL.style_button(button, active)
-	_tab_captions[index].modulate = Color(1.18, 1.18, 1.18) if button.has_focus() else Color.WHITE
+	VISUAL.archive_button(button, active)
+	var hot := button.has_focus() or button.is_hovered()
+	var tint := Color("fff3d6") if hot else (VISUAL.STYLE.IVORY if active else Color("eed6b4"))
+	_tab_captions[index].add_theme_color_override("font_color", tint)
+	button.get_node("Insignia").modulate = Color.WHITE if active or hot else Color("e1d6c9")
 
 
 

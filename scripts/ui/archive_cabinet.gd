@@ -1,5 +1,6 @@
 extends Control
 ## Source art is authored at 1600x900. Its 0.8 scale is shared by art and hit tests.
+const STYLE := preload("res://scripts/ui/archive_style.gd")
 const ROOT := "res://assets/pixel/ui/archive_40/"
 const WOOD := preload(ROOT + "cabinet.webp")
 const HARDWARE := preload(ROOT + "hardware.webp")
@@ -29,6 +30,7 @@ var items: Array[Texture2D] = []
 var _flight: Array[float] = []
 var _page_time := 1.0
 var _tick := 0.0
+var _crest: AtlasTexture
 var _font: Font
 var _previous_shelf: Array = []
 
@@ -37,7 +39,7 @@ func _ready() -> void:
 	size = Vector2(1600,900)
 	scale = Vector2.ONE * SCALE
 	mouse_filter = MOUSE_FILTER_IGNORE
-	_font = preload("res://scripts/class_select/class_select_card_skin.gd").heading_font()
+	_font = STYLE.TYPE.face(true)
 	visibility_changed.connect(_visibility)
 	_visibility()
 
@@ -56,6 +58,7 @@ func layout(offset: int, count: int, bestiary: bool) -> void:
 		_page_time = 0
 		SoundDirector.play_feedback("creak", 1.18)
 	start = offset
+	_crest = STYLE.symbol(1 if bestiary else 0)
 	set_hover(-1)
 	points.clear()
 	items.clear()
@@ -137,7 +140,7 @@ func _number(at: Vector2, number: int, active: bool, zoom := 1.0) -> void:
 	draw_texture_rect_region(HARDWARE,Rect2(at-sz*0.5,sz),Rect2(201.5,111,77,24))
 	if active:
 		_glow(at,Vector2(49,16)*zoom,Color("ec8a33"),0.29)
-	draw_string(_font,at+Vector2(-37,6)*zoom,roman(number),HORIZONTAL_ALIGNMENT_CENTER,74*zoom,int(17*zoom),GOLD if active else Color("dcba89"))
+	draw_string(_font,at+Vector2(-37,6)*zoom,roman(number),HORIZONTAL_ALIGNMENT_CENTER,74*zoom,int(18*zoom),STYLE.IVORY if active else Color("e8cb95"))
 
 
 func _ambient() -> void:
@@ -151,12 +154,15 @@ func _ambient() -> void:
 	for i in 56:
 		var p := Vector2(104+(i*523)%1340+7*sin(elapsed+i),754-fposmod(i*86.7+elapsed*(10+i%6),509))
 		_sprite(STAR,p,Vector2.ONE*5,GOLD,0.19+0.18*cos(i+elapsed*1.8))
-	var step := 340.0/maxi(total,1)
-	for i in total:
-		var p := Vector2(214+step*i,862)
-		draw_rect(Rect2(p,Vector2(step-3,8)),Color("f4c179") if i<found else Color("4b3120"))
-		if i<found:
-			_glow(p+Vector2(step*0.5,4),Vector2(step,9),Color("fca02f"),0.34)
+	# The wood underneath has a line-art chest baked into the counter.
+	# Fit a new recessed badge over it without replacing the carved plate.
+	if _crest != null:
+		var center := Vector2(161, 853)
+		draw_circle(center, 28, Color("27160f"))
+		draw_circle(center, 26, Color("9c663c"))
+		draw_circle(center, 24, STYLE.INK)
+		draw_texture_rect(_crest, Rect2(center - Vector2(23, 23), Vector2(46, 46)), false)
+	STYLE.track(self, Vector2(219, 866), 330, found, total)
 
 
 func _display_item(i: int) -> void:
