@@ -36,6 +36,8 @@ const ASH_REST := preload("res://scripts/event/ash_rest_rite.gd")
 var embers: ASH_REST
 const JACK := preload("res://scripts/event/jack_rite.gd")
 var bond: JACK
+const BRIDGE := preload("res://scripts/event/bridge_rite.gd")
+var span: BRIDGE
 var fire := _metal("ff923a",2.0)
 var gold := _metal("e9ab55",0.48)
 var flint := _metal("615851",0.08)
@@ -54,6 +56,10 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 	story = kind
 	rescue = available
 	grip = GRASP.new(get_parent().body_study)
+	if key=="rattling_bridge":
+		span = BRIDGE.new(self,grip,assembly,mechanism,detail,rescue)
+		parts.append(assembly)
+		return
 	if key=="jack":
 		bond = JACK.new(self,grip,assembly,mechanism,detail)
 		parts.append(assembly)
@@ -258,21 +264,6 @@ func _build() -> void:
 		"last_signal":
 			_brazier(true)
 			light.light_color = Color("ff7538")
-		"rattling_bridge":
-			for s: int in [-1,1]:
-				for d: int in [-1,1]:
-					var post := Vector3(1.02*s,0.283,0.345*d)
-					_disc(assembly,0.048,0.56,leather,post,8)
-					_rim(assembly,0.054,0.02,brass,post+Vector3.UP*0.226)
-			for i in 11:
-				var board := _pivot(assembly,Vector3((i-5)*0.196,0.211,0))
-				pieces.append(board)
-				_block(board,Vector3(0.178,0.072,0.78+0.036*sin(i*3)),Vector3.ZERO,oak if i%2 else leather)
-				for d: int in [-1,1]:
-					_stone(board,Vector3(0,0.036,d*0.295),0.019,brass)
-					if i%2==0: _bar(board,Vector3(0,0,d*0.32),Vector3(0,0.272,d*0.32),0.012,ivory)
-					if i<10: _bar(board,Vector3(0,0.272,d*0.32),Vector3(0.213,0.272+0.03*(i-4.5)/5.0,d*0.32),0.018,ivory)
-			handle = Vector3(1.021,0.563,-0.345)
 		"banner_seamstress":
 			_bar(assembly,Vector3(-1.07,0.145,-0.39),Vector3(1.07,0.145,-0.39),0.058,leather)
 			for k: int in [-1,1]: _stone(assembly,Vector3(k*1.07,0.145,-0.39),0.092,brass)
@@ -423,15 +414,6 @@ func _respond(x: float, pulse: float) -> void:
 				mechanism.position.x = -0.5*x
 				handle = mechanism.position+Vector3(-0.76,0.20,0)
 			elif choice==0: mechanism.rotation.y = 0.17*pulse
-		"rattling_bridge":
-			for i in pieces.size():
-				var sag := sin(PI*i/10.0)
-				var wave := sin(PI*clampf(x*2.1-i*0.11,0,1))
-				var shock := 0.0 if choice==2 else wave*0.104
-				pieces[i].position.y = 0.21-sag*(0.087+shock)+0.011*sin(age*5.0+i)
-				pieces[i].rotation.z = 0.06*(i-5)/5.0+shock*2.1
-				if encounter!=null and encounter.presentation_roll_success==false:
-					pieces[i].rotation.x = x*sag*0.59
 		"banner_seamstress":
 			for i in pieces.size():
 				pieces[i].rotation.x = -0.09-0.046*sin(i*1.7+age*2)-0.25*pulse
@@ -524,6 +506,11 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	age = t
 	after = minf(elapsed,t-SETTLE) if selected>=0 else -1.0
 	choice = selected if after>=0.0 else -1
+	if span!=null:
+		span.advance(age,elapsed if selected>=0 else -1.)
+		contact = span.contact
+		get_parent().call("_update_contact")
+		return
 	if bond!=null:
 		bond.advance(age,elapsed if selected>=0 else -1.)
 		contact = bond.contact
@@ -621,7 +608,6 @@ func _support(hand: int, reach: float, pulse: float, carry: float) -> void:
 		"debtor_bones": hold = Vector3(-0.77,0.137,-0.052)
 		"gravedigger_shop":
 			hold = Vector3(0.79,0.35,0.11)
-		"rattling_bridge": hold = Vector3(-1.021,0.563,-0.345)
 		"curse_forge": hold = Vector3(-0.52,0.419,0.18)
 		"banner_seamstress": hold = detail.transform*Vector3(0.34,0.04,0)
 		"bone_tax","false_weights": hold = mechanism.transform*(pieces[0].transform*Vector3(-0.284,-0.396,0.073))
@@ -689,13 +675,6 @@ func _embellish() -> void:
 			for j in 3:
 				var log_piece := _disc(mechanism,0.055,0.744,oak,Vector3(0,0.283+0.032*j,0),8)
 				log_piece.rotation = Vector3(0.06,j*1.21,PI/2)
-		"rattling_bridge":
-			for i in pieces.size():
-				var board := pieces[i]
-				for j in 3:
-					_block(board,Vector3(0.009,0.004,0.14+0.107*sin(i+j)),Vector3(0.045*(j-1),0.037,0.14*sin(j*6.2+i)),coal)
-				for s: int in [-1,1]:
-					_rim(board,0.045,0.012,trim,Vector3(0,0.004,s*0.328)).rotation.x = PI/2
 		"banner_seamstress":
 			for i in pieces.size():
 				var fold := pieces[i]

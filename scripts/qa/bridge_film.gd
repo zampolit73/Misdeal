@@ -86,6 +86,7 @@ func _record(tag: String, movie: bool) -> void:
 			if cards.any(func(b: Button) -> bool: return b.disabled): return fail("locked option")
 			cards[slot].grab_focus()
 		if index==chosen:
+			if not props.span.outcome.is_empty() or not props.span.coins.is_empty(): return fail("spoiler")
 			if not event.presentation_action.is_empty() or RunState.gold!=cash: return fail("early result")
 			if not cards[slot].has_focus() or deal.delivered!=full or (movie and deal.dealt_touch!=full): return fail("deal or focus")
 			shot(tag+"_open")
@@ -110,7 +111,29 @@ func _record(tag: String, movie: bool) -> void:
 			var up := key.duplicate() as InputEventKey
 			up.pressed = false
 			get_viewport().push_input(up,true)
+		if index>chosen and index<chosen+53:
+			for plank: Node3D in props.span.kit.deck:
+				for s: int in [-1,1]:
+					if (plank.transform*Vector3(0,-.126,s*.418)).y<0.: return fail("table penetration")
+		if index==chosen+49:
+			var act: RefCounted = props.span
+			if act.outcome!=(tag if action=="rush" else action): return fail("mismatched staging")
+			if act.coins.size()*5!=int(PAY.get(tag,0)) or act.paid!=RunState.gold-cash: return fail("payout")
+			for coin in act.coins:
+				if not coin.visible or not is_equal_approx(coin.position.y,.027): return fail("unsettled gold")
+			if action=="recruit" and not is_equal_approx(act.kit.quiver.rotation.z,PI*.5): return fail("quiver")
+			if action=="loot_recruitment" and act.kit.flap.rotation.x>-1.6: return fail("bag")
+			if action=="abandon" and act.kit.lights[1].light_energy>.001: return fail("abandoned bank")
+			if tag=="fall" and (act.dropped<.99 or act.kit.deck[6].position.y>.25): return fail("collapse")
+			if not meeting and tag!="fall" and act.crossing<.99: return fail("lantern")
 		if index==chosen+78:
+			var rite: RefCounted = props.span
+			print("HAND ",tag," ",rite.samples," ",rite.grip_error," LINK ",rite.kit.link_error," STRAIN ",rite.strain)
+			if rite.kit.link_error>.0001: return fail("chain")
+			for h in 2:
+				if rite.samples[h]<15 or rite.grip_error[h]>.055: return fail("hand slip")
+				if rite.kit.lights[h].light_energy>.001: return fail("bank residue")
+			if rite.scene.visible or rite.ash.ash.visible or rite.kit.step_light.light_energy>.001 or rite.shadow.visible or rite.marks.any(func(n: Node3D) -> bool: return n.visible): return fail("residue")
 			if deal.pressed_mask!=rest or deal.collected!=rest or deal.taken_touch!=rest or deal.chosen!=slot or deal.contact_error>0.012 or deal.press_error>9.0: return fail("pickup")
 			for n in count:
 				if cards[n].get_node("TablePrint").visible!=(n==slot): return fail("wrong choice")

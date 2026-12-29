@@ -1,3 +1,5 @@
+**Rattling Bridge · 2026-12-29.** Original runtime geometry and motion in `scripts/event/bridge_kit.gd` and `scripts/event/bridge_rite.gd`, based on the approved in-project bridge illustration. Existing finish, ash, coin dies, hand rig and sound cues. No new external assets.
+
 **Grave Bell V2.1 · 2026-12-29.** [Source and motion review](qa/arena_scale_pass/grave_bell_v21.md). `assets/pixel/battle/arenas/grave_bell_v21.webp` preserves the original cemetery and takes the paving from V2. Keep `qa_art_correction_84/grave_bell_b.webp` as the source of the suspended bronze. Owner approved V2.1 on 2026-12-29 for both Grave Bell formations.
 
 **Jack · 2026-12-29.** Original runtime geometry and motion in `scripts/event/jack_kit.gd` and `jack_rite.gd`. Collar colors based on the existing `assets/pixel/events/jack/card.webp`. Uses project materials, ash, contact rig and existing sound cues. No new external assets.
