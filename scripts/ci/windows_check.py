@@ -78,7 +78,7 @@ def checked(argv, cwd, log, marker):
         chunk = file.read_text(encoding='utf-8', errors='replace')
         output += chunk + chr(10)
         failed, shutdown = diagnostics(chunk, log.name == 'export.log')
-        print('Leaks', [line[:140] for line in chunk.splitlines() if 'Resource still in use:' in line or 'Leaked instance:' in line][:12])
+        print('Leaks', [line[:140] for line in chunk.splitlines() if 'Resource still in use:' in line][:150])
         errors.extend(failed)
         for issue in shutdown:
             print('::warning::OPEN editor shutdown diagnostic — ' + issue)
@@ -117,15 +117,19 @@ def main():
             shutil.copyfile(ci / 'raw_export_plugin.gd.txt', addon / 'plugin.gd')
             (addon / 'plugin.cfg').write_text('[plugin]\nname="Internal raw copy"\ndescription="Windows check"\nauthor="Misdeal"\nversion="1"\nscript="plugin.gd"\n')
             project.write_bytes(original.replace(key, b'enabled=PackedStringArray("res://addons/misdeal_raw_export_probe/plugin.cfg")'))
-            preset.write_text((ci / 'raw_export_presets_travel02.cfg').read_text() +
+            preset.write_text((ci / 'raw_export_presets_travel02.cfg').read_text().replace('[preset.0.options]', 'script_export_mode=0\n[preset.0.options]') +
                               f'\ncustom_template/release="{template.as_posix()}"\napplication/modify_resources=false\nbinary_format/embed_pck=false\n')
             output = tmp / 'build'
             output.mkdir()
             exe = output / 'Misdeal.exe'
             pack = exe.with_suffix('.pck')
             checked([editor, '--headless', '--import'], root, tmp/'import.log', 'Godot Engine')
-            checked([editor, '--verbose', '--headless', '--export-release', 'RawCandidate', exe], root,
-                    tmp/'export.log', 'RAW_EXPORT_COMPLETE ')
+            try:
+                checked([editor, '--verbose', '--headless', '--export-release', 'RawCandidate', exe], root,
+                        tmp/'export.log', 'RAW_EXPORT_COMPLETE ')
+            except RuntimeError:
+                print('DIAGNOSTIC ONLY, pending error')
+                (tmp/'editor.failed').touch()
             check_pe(exe)
             with pack.open('rb') as stream:
                 if pack.stat().st_size < 1024 or stream.read(4) != b'GDPC':
@@ -149,6 +153,8 @@ def main():
             checked([editor, '--headless', '--main-pack', pack, '--script', probe, '--', manifest],
                     output, tmp/'media.log', f'RAW_RUNTIME_RESULT {count} {count} 0')
             checked([exe, '--headless', '--quit-after', '60'], output, tmp/'boot.log', 'Godot Engine')
+            if (tmp/'editor.failed').exists():
+                raise RuntimeError("editor failed")
             with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
                 print(f'### Internal Windows x64 · {rev}\n\nHeadless boot passed. Verified {count} media files. Distribution disabled.\n', file=summary)
                 for path in (exe, pack):

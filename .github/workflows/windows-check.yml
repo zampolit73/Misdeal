@@ -49,12 +49,6 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - run: |
-          echo FILERECORDS
-          for path in .agents/skills/*/assets/icon.svg .claude/skills/*/assets/icon.svg shaders/*.gdshader; do
-            echo "FILE $(sha256sum "$path") $(git log -1 --format='%H %cs %s' -- "$path")"
-          done
-          echo AUDIORECORDS
-          git ls-files 'assets/audio/*.wav' 'assets/audio/*.ogg' | xargs sha256sum
-          echo EXTRARECORDS
-          git ls-files |grep -Ei '(license|credit|copyright|provenance|\.ttf$|\.otf$)' |grep -vE '(\.import|\.uid|\.json)'|head -100
-          echo ENDMETA
+          python3 -B scripts/dev/rights_inventory.py "$RUNNER_TEMP/legacy.json"
+          git ls-files 'assets/audio/*' | grep -E '(README|LICENSE|md$|json$)' || true
+          git ls-files |grep -Ei '((THIRD_PARTY|AUDIO|archery|d373).*\.(gd|py|md|sh)$)'|head -65
