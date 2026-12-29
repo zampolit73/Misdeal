@@ -88,6 +88,29 @@ func _run() -> void:
 	_check(backdrop.texture == new_plate and backdrop.material.get_shader_parameter("source_plate") == new_plate, "Crossroads restores V1")
 	await _release(crossroads)
 
+	var terrace := Image.new()
+	_check(terrace.load_webp_from_buffer(FileAccess.get_file_as_bytes("res://assets/pixel/battle/arenas/gallows_volley_v1.webp")) == OK, "Gallows V1 decodes")
+	_check(terrace.get_size() == Vector2i(1280, 720), "Gallows native dimensions")
+	for formation in [0, 1]:
+		var volley := _battle("gallows_volley", formation)
+		await process_frame
+		var gallows: TextureRect = volley.battle_backdrop
+		var pavement := gallows.texture
+		_check(volley.enemy_formation_variant == formation, "Gallows formation %d" % formation)
+		_check(pavement.get_image().get_data() == terrace.get_data(), "Gallows V1 campaign pixels %d" % formation)
+		_check(gallows.living_profile_id == "gallows" and gallows.material != null, "Gallows keeps ropes, mist and braziers")
+		gallows.set_living_enabled(false)
+		_check(gallows.material == null and gallows.texture == pavement, "Static Gallows keeps V1")
+		gallows.set_living_enabled(true)
+		_check(gallows.material.get_shader_parameter("source_plate") == pavement, "Animated Gallows uses V1")
+		gallows.set_arena_id("gallows")
+		_check(gallows.texture != pavement, "Original Gallows available in isolation")
+		var upper := Rect2i(0, 0, 1280, 360)
+		_check(gallows.texture.get_image().get_region(upper).get_data() == terrace.get_region(upper).get_data(), "Gallows upper painting and anchors preserved")
+		gallows.set_arena_id("gallows", "gallows_volley")
+		_check(gallows.texture == pavement and gallows.material.get_shader_parameter("source_plate") == pavement, "Gallows restores V1")
+		await _release(volley)
+
 	var pasture := Image.new()
 	_check(pasture.load_webp_from_buffer(FileAccess.get_file_as_bytes("res://assets/pixel/battle/arenas/bone_shepherd_v1.webp")) == OK, "Pasture V1 decodes")
 	_check(pasture.get_size() == Vector2i(1280, 720), "Pasture V1 native dimensions")

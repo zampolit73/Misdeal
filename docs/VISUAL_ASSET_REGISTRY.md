@@ -1,3 +1,5 @@
+**Gallows Volley V1 · 2026-12-29.** [Source and A/B protocol](qa/arena_scale_pass/gallows_volley_v1.md). Project artwork with a new paving inset in `assets/pixel/battle/arenas/gallows_volley_v1.webp`. The source painting is retained. Internal review only.
+
 **Archive 4.1 · 2026-12-29.** Tab insignia from one transparent 1254 × 1254 project generation (SHA-256 cff91e199a0fafe38bf5e2c44a170a25970f99a7bfb830b6d045881f68eecfe9) with the four approved Misdeal assets in assets/ui/table_hud_d as references. Chest, wolf, book and swords share a 192 × 192 RGBA sheet reduced with Lanczos. See archive-41-tab-insignia for the runtime hash. All lettering remains live Liberation Serif. The bevels, two-tone arrows and diamond counters are drawn in Godot. No shelf, creature, lighting or sound replacement.
 
 **Ash Rest · 2026-12-29.** Original in-engine field equipment, pivots and motion in `scripts/event/ash_rest_kit.gd` and `ash_rest_rite.gd`. Reuses the Misdeal camp fire, ash, foley, procedural finishes, coin dies and approved upgrade portraits through the existing catalog. No third-party files added.

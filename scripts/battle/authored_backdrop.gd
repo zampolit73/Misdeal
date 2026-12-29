@@ -55,6 +55,8 @@ const FUNERAL_PROCESSION_PLATE_PATH := "res://assets/pixel/battle/arenas/qa_art_
 const COURT_QA_LEGACY_PATH := "res://assets/pixel/battle/arenas/court_of_the_mute_d265_rich_qa.webp.b64"
 const BACKDROP_SIZE := Vector2i(1280, 720)
 const CROSSFIRE_PLATE_PATH := "res://assets/pixel/battle/arenas/grave_crossfire_v1.webp"
+const GALLOWS_VOLLEY_ENCOUNTER := "gallows_volley"
+const GALLOWS_VOLLEY_PLATE_PATH := "res://assets/pixel/battle/arenas/gallows_volley_v1.webp"
 const THEATRE_PLATE_PATH := "res://assets/pixel/battle/arenas/threadbare_theatre_stage_v1.webp"
 const FIRING_SQUARE_PLATE_PATH := "res://assets/pixel/battle/arenas/firing_square_v1.webp"
 const LAST_BELL_PLATE_PATH := "res://assets/pixel/battle/arenas/last_bell_v1.webp"
@@ -137,6 +139,8 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 		encounter_plate_path = FUNERAL_PROCESSION_PLATE_PATH
 	elif arena_id == ARENA_GRAVE_CROSSFIRE and encounter_id == ARENA_GRAVE_CROSSFIRE:
 		encounter_plate_path = CROSSFIRE_PLATE_PATH
+	elif arena_id == ARENA_GALLOWS and encounter_id == GALLOWS_VOLLEY_ENCOUNTER:
+		encounter_plate_path = GALLOWS_VOLLEY_PLATE_PATH
 	elif arena_id == ARENA_THREADBARE_THEATRE and encounter_id == ARENA_THREADBARE_THEATRE:
 		encounter_plate_path = THEATRE_PLATE_PATH
 	elif arena_id == ARENA_FIRING_SQUARE and encounter_id == ARENA_FIRING_SQUARE:
@@ -159,6 +163,7 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 	var use_original_mask := not has_encounter_plate or encounter_plate_path in [
 		AMBUSH_PLATE_PATH, GATE_PLATE_PATH, IRON_WALL_PLATE_PATH,
 		LAST_BELL_PLATE_PATH, FIRING_SQUARE_PLATE_PATH, THEATRE_PLATE_PATH, CROSSFIRE_PLATE_PATH,
+		GALLOWS_VOLLEY_PLATE_PATH,
 	]
 	living_profile_id = LIVING_PROFILE.for_encounter(arena_id, encounter_id) if use_original_mask else ""
 	_configure_living_arena()
