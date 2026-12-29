@@ -49,7 +49,9 @@ const AMBUSH_PLATE_PATH := "res://assets/pixel/battle/arenas/graveyard_ambush_v2
 const SHEPHERD_ENCOUNTER := "bone_shepherd"
 const SHEPHERD_PLATE_PATH := "res://assets/pixel/battle/arenas/bone_shepherd_v1.webp"
 const GRAVE_BELL_ENCOUNTER := "grave_bell"
-const GRAVE_BELL_PLATE_PATH := "res://assets/pixel/battle/arenas/qa_art_correction_84/grave_bell_b.webp"
+const GRAVE_BELL_PLATE_PATH := "res://assets/pixel/battle/arenas/grave_bell_v2.webp"
+const GRAVE_BELL_ORIGINAL := "res://assets/pixel/battle/arenas/qa_art_correction_84/grave_bell_b.webp"
+const BELL_SWING := preload("res://scripts/battle/grave_bell_swing.gd")
 const FUNERAL_PROCESSION_ENCOUNTER := "funeral_procession"
 const FUNERAL_PROCESSION_PLATE_PATH := "res://assets/pixel/battle/arenas/qa_art_correction_85/funeral_procession_b.webp"
 const COURT_QA_LEGACY_PATH := "res://assets/pixel/battle/arenas/court_of_the_mute_d265_rich_qa.webp.b64"
@@ -106,12 +108,14 @@ const ARENA_PATHS := {
 var arena_id := ARENA_CRYPT
 var runtime_textures: Dictionary = {}
 var _ossuary_parapet: Polygon2D
+var grave_bell: BELL_SWING
 var court_qa_show_legacy := false
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	resized.connect(_sync_ossuary_parapet_size)
+	resized.connect(_size_grave_bell)
 	set_arena_id(arena_id)
 
 func set_arena_id(value: String, encounter_id: String = "") -> void:
@@ -212,7 +216,36 @@ func reveal_empty_warden_throne() -> void:
 	if living_material != null:
 		living_material.set_shader_parameter("source_plate", texture)
 
+func _size_grave_bell() -> void:
+	if grave_bell != null:
+		grave_bell.scale = size / Vector2(BACKDROP_SIZE)
+		grave_bell.position = BELL_SWING.HINGE * grave_bell.scale
+
+
+func _mount_grave_bell() -> void:
+	# The historical comparison can switch paintings within the same battle.
+	if grave_bell != null:
+		grave_bell.free()
+		grave_bell = null
+	if arena_id != ARENA_GRAVEYARD or texture == null or texture != runtime_textures.get(GRAVE_BELL_PLATE_PATH):
+		return
+	var original := _get_runtime_texture(ARENA_GRAVEYARD, GRAVE_BELL_ORIGINAL)
+	if original == null:
+		return
+	grave_bell = BELL_SWING.new()
+	grave_bell.name = "GraveBell"
+	add_child(grave_bell)
+	grave_bell.mount(original, texture)
+	_size_grave_bell()
+
+
+func on_grave_bell_heal(_source: BattleUnit, _recipient: BattleUnit, amount: float) -> void:
+	if grave_bell != null and not living_finished and not living_paused and amount > 0.0:
+		grave_bell.strike()
+
+
 func _configure_living_arena() -> void:
+	_mount_grave_bell()
 	living_motion_v5 = false
 	_reaction_age = REACTION_DURATION
 	_reaction_cue = &""
@@ -342,6 +375,8 @@ func start_living_wave_two() -> void:
 
 func set_living_enabled(enabled: bool) -> void:
 	living_enabled = enabled
+	if grave_bell != null:
+		grave_bell.sync_motion(enabled, living_finished or living_paused)
 	var use_living := enabled and not (arena_id == ARENA_COURT_OF_THE_MUTE and court_qa_show_legacy)
 	material = living_material if use_living else null
 	set_process(material != null and not living_finished and not living_paused)
@@ -364,6 +399,8 @@ func finish_living_arena(won: bool = false) -> void:
 	if living_material != null and (not won or _reaction_cue != &"victory"):
 		living_material.set_shader_parameter("reaction_strength", 0.0)
 	living_finished = true
+	if grave_bell != null:
+		grave_bell.sync_motion(living_enabled, true)
 	set_process(false)
 
 func advance_living(delta: float) -> void:

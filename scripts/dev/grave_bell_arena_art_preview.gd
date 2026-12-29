@@ -6,7 +6,7 @@ const ENCOUNTER := "grave_bell"
 const ARENA := "graveyard"
 const VARIANTS := ["a", "b", "c"]
 const PLATES := {
-	"b": "res://assets/pixel/battle/arenas/qa_art_correction_84/grave_bell_b.webp",
+	"b": "res://assets/pixel/battle/arenas/grave_bell_v2.webp",
 	"c": "res://assets/pixel/battle/arenas/qa_art_correction_84/grave_bell_c.webp",
 }
 const NAMES := {"a": "A / исходное кладбище", "b": "B / кладбищенская колокольня", "c": "C / разрушенное аббатство"}
@@ -31,6 +31,8 @@ func setup(battle: Node, initial: String = "b") -> bool:
 	var approved_b := candidates["b"] as Texture2D
 	if production_plate.get_image().get_data() != approved_b.get_image().get_data():
 		return false
+	# Keep the same texture identity as the live rig when returning to B.
+	candidates["b"] = production_plate
 	# Load shared A separately; set_arena_id(ARENA, ENCOUNTER) now resolves to B.
 	original = backdrop._get_runtime_texture(ARENA)
 	if original == null:
@@ -49,7 +51,7 @@ func set_variant(variant: String) -> bool:
 		# Restore the shared original painting and its own living motion mask.
 		backdrop.set_arena_id(ARENA)
 	else:
-		# B/C are static candidates; the original graveyard mask is traced for A only.
+		# The old mask belongs to A. B mounts its own bell and C is static.
 		backdrop.texture = candidates[variant]
 		backdrop.living_profile_id = ""
 		backdrop._configure_living_arena()

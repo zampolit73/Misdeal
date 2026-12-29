@@ -5086,6 +5086,22 @@
       }
     },
     {
+      "id": "grave-bell-ruined-belfry-v2",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "exec-9b7c65f8-551a-4879-b69f-99df7e178e0d",
+      "obtained_on": "2026-12-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Misdeal Grave Bell B as the only reference. The rig samples bronze from the original project painting. Internal review, pending owner selection. Recheck the exact package before distribution.",
+      "evidence": "docs/qa/arena_scale_pass/grave_bell_v2.md",
+      "files": {
+        "assets/pixel/battle/arenas/grave_bell_v2.webp": "8ca6dcfb918c95b4cc9943d06bf26dd0c7812bc308f4100021eac16fd73d4364"
+      }
+    },
+    {
       "id": "gallows-volley-terrace-v1",
       "status": "verified",
       "origin": "generated",

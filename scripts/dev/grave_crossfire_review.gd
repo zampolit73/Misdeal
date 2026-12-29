@@ -1,10 +1,12 @@
 extends SceneTree
 ## Offline A/B only. Use a fresh user data directory for each Movie Maker run.
 const BACKDROP := preload("res://scripts/battle/authored_backdrop.gd")
-## Default Grave Crossfire. --gallows selects Gallows Volley. --alternate uses formation two.
+## Default Grave Crossfire. Use --gallows or --bell for the other paired captures.
+## --alternate uses formation two.
 const START_FRAME := 105
 var trace: FileAccess
 var hits := 0
+var first_heal := -1
 var live_frame := -1
 var end_frame := -1
 
@@ -16,6 +18,22 @@ func _initialize() -> void:
 func _damage(attacker: BattleUnit, target: BattleUnit, value: float) -> void:
 	hits += 1
 	trace.store_line(JSON.stringify([Engine.get_process_frames(), "damage", attacker.visual_role, target.visual_role, value]))
+
+
+func _heal(healer: BattleUnit, target: BattleUnit, value: float) -> void:
+	var frame := Engine.get_process_frames()
+	if first_heal < 0:
+		first_heal = frame
+	print("HEAL ", frame, " ", target.visual_role, " +", value)
+	trace.store_line(JSON.stringify([frame, "heal", healer.visual_role, target.visual_role, value]))
+
+
+func _previous_plate(view: TextureRect, arena: String) -> void:
+	view.set_arena_id(arena)
+	if arena == "graveyard":
+		view.texture = view._get_runtime_texture(arena, "res://assets/pixel/battle/arenas/qa_art_correction_84/grave_bell_b.webp")
+		view.living_profile_id = ""
+		view._configure_living_arena()
 
 
 func _run() -> void:
@@ -34,6 +52,10 @@ func _run() -> void:
 	var gallows := args.has("--gallows")
 	var encounter_id := "gallows_volley" if gallows else "grave_crossfire"
 	var arena_id := "gallows" if gallows else encounter_id
+	var bell := args.has("--bell")
+	if bell:
+		encounter_id = "grave_bell"
+		arena_id = "graveyard"
 	var formation := 1 if args.has("--alternate") else 0
 	var size := Vector2i(960,540) if small else Vector2i(1280,720)
 	root.size = size
@@ -43,10 +65,16 @@ func _run() -> void:
 	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	view.size = Vector2(1280,720)
 	root.add_child(view)
-	view.set_arena_id(arena_id, "" if original else encounter_id)
+	if original:
+		_previous_plate(view, arena_id)
+	else:
+		view.set_arena_id(arena_id, encounter_id)
 	var art := view.texture
-	assert(view.living_profile_id == arena_id and view.material != null)
-	assert(view.material.get_shader_parameter("source_plate") == art)
+	if bell:
+		assert(view.living_profile_id.is_empty() and view.material == null)
+	else:
+		assert(view.living_profile_id == arena_id and view.material != null)
+		assert(view.material.get_shader_parameter("source_plate") == art)
 	view.set_living_enabled(false)
 	assert(view.texture == art and view.material == null)
 	view.set_living_enabled(true)
@@ -76,14 +104,16 @@ func _run() -> void:
 	var b := (load("res://scenes/battle/battle.tscn") as PackedScene).instantiate() as Control
 	root.add_child(b)
 	if original:
-		b.battle_backdrop.set_arena_id(arena_id)
+		_previous_plate(b.battle_backdrop, arena_id)
 	assert(b.encounter.encounter_id == encounter_id and b.units.size() == 7)
 	assert(b.enemy_formation_variant == formation)
 	print("ENCOUNTER ", encounter_id, " formation ", b.enemy_formation_variant)
-	assert(b.battle_backdrop.living_profile_id == arena_id)
+	assert(b.battle_backdrop.living_profile_id == ("" if bell else arena_id))
 	assert(b.battle_backdrop.texture.get_image().get_data() == art.get_image().get_data())
 	for u: BattleUnit in b.units:
 		u.diagnostic_damage.connect(_damage)
+		if bell:
+			u.diagnostic_heal.connect(_heal)
 	await process_frame
 	if not Engine.get_write_movie_path().is_empty() and not b.combat_audio.enable_qa_recording_clock(60):
 		push_error("The mixer requires a fixed 60 Hz recording.")
@@ -104,7 +134,7 @@ func _run() -> void:
 		for u: BattleUnit in b.units:
 			row.append([u.visual_role, u.global_position.x, u.global_position.y, u.hp, u.alive, u.frame_state])
 		trace.store_line(JSON.stringify(row))
-		if f in [20, 100, 160] or (live_frame >= 0 and f-live_frame in [5, 45, 82, 112, 155, 210, 270, 360]):
+		if (first_heal >= 0 and Engine.get_process_frames() - first_heal in [0, 12, 25, 40, 58, 80, 120]) or f in [20, 100, 160] or (live_frame >= 0 and f-live_frame in [5, 45, 82, 112, 155, 210, 270, 360]):
 			root.get_texture().get_image().save_png(dst.path_join("frame_%04d.png" % f))
 			print("SAMPLE ", f, " engine ", Engine.get_process_frames())
 		if end_frame >= 0 and f >= end_frame + 38:
