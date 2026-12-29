@@ -2,7 +2,7 @@ name: Internal Windows x64 export
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [ops/rights-audit-b5a8850]
     paths:
       - '.github/workflows/windows-check.yml'
       - 'scripts/ci/windows_check.py'
@@ -41,3 +41,20 @@ jobs:
         run: python -m unittest discover -s scripts/ci -p test_windows_check.py
       - name: Verify Godot downloads, export and boot in a temporary folder
         run: python scripts/ci/windows_check.py
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: |
+          echo FILERECORDS
+          for path in .agents/skills/*/assets/icon.svg .claude/skills/*/assets/icon.svg shaders/*.gdshader; do
+            echo "FILE $(sha256sum "$path") $(git log -1 --format='%H %cs %s' -- "$path")"
+          done
+          echo AUDIORECORDS
+          git ls-files 'assets/audio/*.wav' 'assets/audio/*.ogg' | xargs sha256sum
+          echo EXTRARECORDS
+          git ls-files |grep -Ei '(license|credit|copyright|provenance|\.ttf$|\.otf$)' |grep -vE '(\.import|\.uid|\.json)'|head -100
+          echo ENDMETA

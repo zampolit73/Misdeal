@@ -78,6 +78,7 @@ def checked(argv, cwd, log, marker):
         chunk = file.read_text(encoding='utf-8', errors='replace')
         output += chunk + chr(10)
         failed, shutdown = diagnostics(chunk, log.name == 'export.log')
+        print('Leaks', [line[:140] for line in chunk.splitlines() if 'Resource still in use:' in line or 'Leaked instance:' in line][:12])
         errors.extend(failed)
         for issue in shutdown:
             print('::warning::OPEN editor shutdown diagnostic — ' + issue)
@@ -115,7 +116,7 @@ def main():
         try:
             shutil.copyfile(ci / 'raw_export_plugin.gd.txt', addon / 'plugin.gd')
             (addon / 'plugin.cfg').write_text('[plugin]\nname="Internal raw copy"\ndescription="Windows check"\nauthor="Misdeal"\nversion="1"\nscript="plugin.gd"\n')
-            project.write_bytes(original.replace(key, key[:-1] + b', "res://addons/misdeal_raw_export_probe/plugin.cfg")'))
+            project.write_bytes(original.replace(key, b'enabled=PackedStringArray("res://addons/misdeal_raw_export_probe/plugin.cfg")'))
             preset.write_text((ci / 'raw_export_presets_travel02.cfg').read_text() +
                               f'\ncustom_template/release="{template.as_posix()}"\napplication/modify_resources=false\nbinary_format/embed_pck=false\n')
             output = tmp / 'build'
@@ -123,12 +124,23 @@ def main():
             exe = output / 'Misdeal.exe'
             pack = exe.with_suffix('.pck')
             checked([editor, '--headless', '--import'], root, tmp/'import.log', 'Godot Engine')
-            checked([editor, '--headless', '--export-release', 'RawCandidate', exe], root,
+            checked([editor, '--verbose', '--headless', '--export-release', 'RawCandidate', exe], root,
                     tmp/'export.log', 'RAW_EXPORT_COMPLETE ')
             check_pe(exe)
             with pack.open('rb') as stream:
                 if pack.stat().st_size < 1024 or stream.read(4) != b'GDPC':
                     raise ValueError('Invalid pack')
+            with pack.open('rb') as fp:
+                fp.seek(32)
+                fp.seek(struct.unpack('<Q', fp.read(8))[0])
+                n = struct.unpack('<I', fp.read(4))[0]
+                items = []
+                for _ in range(n):
+                    length, = struct.unpack('<I', fp.read(4))
+                    assert 0 < length < 8192
+                    items.append(fp.read(length).rstrip(b'\0').decode())
+                    fp.read(36)
+                print('INDEX', n, 'EXTRA', [p for p in items if any(v in p.lower() for v in ('gut/', 'addons/', '.ttf', '.otf', '.fnt', 'd369_', 'tests/', 'source_code','icon.svg','anonymouspro'))][:45])
             probe = tmp / 'probe.gd'
             shutil.copyfile(ci / 'raw_pack_probe.gd.txt', probe)
             count = len(json.loads(manifest.read_text(encoding='utf-8'))['files'])
