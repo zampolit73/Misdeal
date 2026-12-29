@@ -16,7 +16,10 @@ var _bestiary: Control
 var _chronicle: Control
 var _challenges: Control
 var _plate: TextureRect
-var _reliquary_plate: Texture2D
+const CABINET := RELIQUARY.CABINET
+const TRANSITION := preload("res://scripts/ui/archive_transition.gd")
+const TAB_AREAS := [Rect2(161,46,234,46),Rect2(400,46,205,46),Rect2(610,46,294,46),Rect2(909,46,213,46)]
+var _transition := TRANSITION.new()
 var _tab_captions: Array[Label] = []
 var _active_tab := 0
 var _title_caption: Label
@@ -28,18 +31,18 @@ func _ready() -> void:
 	add_to_group("achievement_notice_blocker")
 	var design: Dictionary = RELIQUARY.LAYOUT.data
 	var canvas := Vector2(design.resolution[0], design.resolution[1])
-	_reliquary_plate = RELIQUARY.asset(design.plate)
-	_plate = RELIQUARY.picture(self, _reliquary_plate, Rect2(Vector2.ZERO, canvas))
-
-	var title: Dictionary = design.title
-	VISUAL.plaque(self, Rect2(326, 27, 511, 80), true).name = "ArchiveV3Title"
-	_title_caption = RELIQUARY.caption(self, RELIQUARY.rect(title.rect), "АРХИВ ВОЛШЕБНИКА", int(title.font_size), RELIQUARY.GOLD)
-	var back_area := RELIQUARY.rect(design.back.rect)
+	_plate = RELIQUARY.picture(self,CABINET.WOOD,Rect2(Vector2.ZERO,canvas))
+	var header := AtlasTexture.new()
+	header.atlas = CABINET.WOOD
+	header.region = Rect2(0,0,1600,207.5)
+	RELIQUARY.picture(self,header,Rect2(0,0,1280,166)).name = "ArchiveHeader"
+	_title_caption = RELIQUARY.caption(self,Rect2(371,1,538,42),"АРХИВ ВОЛШЕБНИКА",26,RELIQUARY.GOLD)
+	var back_area := Rect2(1090,4,168,36)
 	var back_caption := "К столу [Esc]" if opens_over_table else "В меню [Esc]"
 	var back := RELIQUARY.hotspot(self, back_area, back_caption)
 	VISUAL.style_button(back, true)
 	var back_text := RELIQUARY.caption(back, Rect2(Vector2.ZERO, back_area.size),
-		back_caption, int(design.back.font_size), RELIQUARY.GOLD)
+		back_caption, 18, RELIQUARY.GOLD)
 	back.focus_entered.connect(func() -> void: back_text.modulate = Color(1.2, 1.2, 1.2))
 	back.focus_exited.connect(func() -> void: back_text.modulate = Color.WHITE)
 	back.pressed.connect(close)
@@ -48,11 +51,13 @@ func _ready() -> void:
 
 	for tab: Dictionary in design.tabs:
 		var index := int(tab.index)
-		var area := RELIQUARY.rect(tab.rect)
-		var button := RELIQUARY.hotspot(self, area, tab.label)
-		var text_area := RELIQUARY.rect(tab.text_rect)
-		text_area.position -= area.position
-		var caption := RELIQUARY.caption(button, text_area, tab.label, 22, RELIQUARY.GOLD)
+		var area: Rect2 = TAB_AREAS[index]
+		var button := RELIQUARY.hotspot(self,area,tab.label)
+		var icon := AtlasTexture.new()
+		icon.atlas = CABINET.HARDWARE
+		icon.region = Rect2(194+60*index,6,60,60)
+		RELIQUARY.picture(button,icon,Rect2(17,4,38,38))
+		var caption := RELIQUARY.caption(button,Rect2(51,0,area.size.x-66,46),tab.label,21,RELIQUARY.GOLD)
 		_tabs.append(button)
 		_tab_captions.append(caption)
 		button.pressed.connect(_show_tab.bind(index))
@@ -65,6 +70,7 @@ func _ready() -> void:
 	add_child(_reliquary)
 	_reliquary.set_collection(_archive.relics, _archive.error_message)
 	_tabs[0].focus_neighbor_bottom = _tabs[0].get_path_to(_reliquary.first_niche())
+	add_child(_transition)
 	_show_tab(0)
 
 
@@ -93,6 +99,10 @@ func close() -> void:
 
 
 func _show_tab(index: int) -> void:
+	if index != _active_tab:
+		_transition.travel(_tabs[_active_tab].get_rect().get_center().x, _tabs[index].get_rect().get_center().x)
+	elif index == 3 and _challenges != null and _challenges.is_collection_open():
+		return
 	if _challenges != null and _challenges.is_collection_open():
 		_challenges.close_collection(false)
 	_active_tab = index
@@ -104,12 +114,7 @@ func _show_tab(index: int) -> void:
 	var is_chronicle := index == 2
 	var is_challenges := index == 3
 	_reliquary.visible = is_reliquary
-	match index:
-		1: _plate.texture = BESTIARY.PLATE
-		2: _plate.texture = CHRONICLE.PLATE
-		3: _plate.texture = CHALLENGES.PLATE
-		_: _plate.texture = _reliquary_plate
-	VISUAL.present_page(_plate, index)
+	_plate.texture = CHRONICLE.PLATE if is_chronicle else (CHALLENGES.PLATE if is_challenges else CABINET.WOOD)
 	if is_bestiary and _bestiary == null:
 		_bestiary = BESTIARY.new()
 		add_child(_bestiary)
@@ -138,9 +143,7 @@ func _show_tab(index: int) -> void:
 func _on_collection_mode_changed(active: bool) -> void:
 	if _active_tab != 3:
 		return
-	# Keep Challenges selected; only the cabinet changes to the 12-niche layout.
 	_plate.texture = CHALLENGES.COLLECTION_PLATE if active else CHALLENGES.PLATE
-	VISUAL.present_page(_plate, 1 if active else 3)
 	_title_caption.text = _challenges.collection_title() if active else "АРХИВ ВОЛШЕБНИКА"
 	var destination := "К столу" if opens_over_table else "В меню"
 	# Escape is local to the collection; the global button still exits Archive.

@@ -27,12 +27,15 @@ func _open() -> Control:
 
 func _assert_page(screen: Control, index: int) -> void:
 	var plate: TextureRect = screen._plate
-	var panel := plate.get_node("ArchiveV3Details") as Panel
-	assert_eq(panel.get_rect(), VISUAL.DETAIL_RECTS[index])
-	assert_eq(panel.mouse_filter, Control.MOUSE_FILTER_IGNORE)
-	assert_eq(panel.get_theme_stylebox("panel").texture, VISUAL.MENU.plate_style(VISUAL.MENU.SECONDARY).texture)
-	assert_eq(plate.material.shader, VISUAL.GRADE)
-	assert_true(plate.material.get_shader_parameter("full_plate"))
+	var header := screen.get_node("ArchiveHeader") as TextureRect
+	assert_eq(header.texture.atlas,screen.CABINET.WOOD)
+	assert_eq(header.mouse_filter,Control.MOUSE_FILTER_IGNORE)
+	assert_eq(screen._transition.mouse_filter,Control.MOUSE_FILTER_IGNORE)
+	if index <= 1:
+		assert_eq(plate.texture,screen.CABINET.WOOD)
+		assert_null(plate.material)
+	else:
+		assert_eq(plate.texture,screen.CHRONICLE.PLATE if index==2 else screen.CHALLENGES.PLATE)
 	for i in range(4):
 		var button: Button = screen._tabs[i]
 		var style := button.get_theme_stylebox("normal") as StyleBoxTexture
@@ -63,7 +66,7 @@ func test_partial_profile_real_artwork_and_four_native_pages() -> void:
 	relic._buttons[shield_index].pressed.emit()
 	assert_eq(relic._title.text, RunState.get_artifact("dead_mans_shield").title)
 	assert_eq(relic._description.text, RunState.get_artifact("dead_mans_shield").description)
-	assert_null(relic._portrait.material, "Do not regrade actual relic art")
+	assert_null(relic._stage.material, "Do not regrade actual relic art")
 	assert_eq(relic._description.get_theme_color("default_color"), VISUAL.COPY)
 	var unknown: int = relic._buttons.size() - 1
 	relic._buttons[unknown].pressed.emit()
@@ -74,7 +77,7 @@ func test_partial_profile_real_artwork_and_four_native_pages() -> void:
 	assert_eq(bestiary._count.text, "Встречено 2 / 26")
 	bestiary._slots[ARCHIVE.ENEMY_IDS.find("bone_warden")].pressed.emit()
 	assert_eq(bestiary._title.text, "Костяной надзиратель")
-	assert_null(bestiary._portrait.material)
+	assert_null(bestiary._stage.material)
 	bestiary._next.pressed.emit()
 	assert_eq(bestiary._page_label.text, "2 / 3")
 	screen._tabs[2].pressed.emit()
@@ -160,7 +163,7 @@ func test_full_reliquary_displays_real_art_and_keeps_discovery_state() -> void:
 				continue
 			relic._buttons[index].pressed.emit()
 			assert_eq(relic._title.text, RunState.get_artifact(relic._ids[global_index]).title)
-			assert_not_null(relic._portrait.texture)
+			assert_not_null(relic._stage.items[index])
 			assert_eq(relic._status.text, "НАЙДЕНО")
 	assert_eq(profile.relics.size(), 25)
 
@@ -191,13 +194,13 @@ func test_act2_bestiary_reuses_combat_art_and_hides_undiscovered_enemies() -> vo
 	bestiary._show_page(floori(float(index) / bestiary._page_size))
 	bestiary._slots[index % bestiary._page_size].pressed.emit()
 	assert_eq(bestiary._title.text, "Гарт")
-	assert_not_null(bestiary._portrait.texture)
+	assert_not_null(bestiary._stage.actors[bestiary._selected].sprite)
 	assert_true(bestiary._description.text.contains("50%"))
 	index = bestiary._enemy_ids.find("royal_deserter_shield")
 	bestiary._show_page(floori(float(index) / bestiary._page_size))
 	bestiary._slots[index % bestiary._page_size].pressed.emit()
 	assert_eq(bestiary._title.text, "Неизвестный противник")
-	assert_null(bestiary._portrait.texture)
+	assert_true(bestiary._stage.actors[bestiary._selected].is_empty())
 	assert_eq(profile.enemies, before)
 	for id in ARCHIVE.ACT2_ENEMY_IDS:
 		var data := load("res://resources/units/%s.tres" % id) as UnitData

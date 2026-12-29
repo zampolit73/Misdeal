@@ -1,0 +1,51 @@
+name: Archive 4.0 native playback
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/qa/archive_film.gd'
+      - '.github/workflows/archive-film.yml'
+permissions:
+  contents: read
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the project engine and recorder
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          if ! command -v ffmpeg || ! command -v xvfb-run; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg xvfb libgl1-mesa-dri
+          fi
+      - name: Record real Archive input on an isolated profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/archive-profile" LIBGL_ALWAYS_SOFTWARE=1
+          out="$RUNNER_TEMP/recording"
+          mkdir -p "$out"
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          "$godot" --headless --path . --editor --import --quit >"$RUNNER_TEMP/import.log" 2>&1
+          timeout 1500s xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" \
+            "$godot" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility \
+            --write-movie "$RUNNER_TEMP/archive.avi" --fixed-fps 30 --audio-driver Dummy \
+            --script res://scripts/qa/archive_film.gd 2>&1 | tee "$out/record.log"
+          grep -F 'ARCHIVE_FILM_PASS' "$out/record.log"
+          if grep -Eq 'SCRIPT ERROR|Assertion failed|SHADER ERROR' "$out/record.log"; then exit 1; fi
+          ffmpeg -v error -i "$RUNNER_TEMP/archive.avi" -c:v libx264 -preset veryfast -crf 16 \
+            -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$RUNNER_TEMP/archive.mp4"
+          ffprobe -v error -show_streams "$RUNNER_TEMP/archive.mp4" >"$out/streams.txt"
+          split -b 32M -d "$RUNNER_TEMP/archive.mp4" "$out/archive.mp4."
+          sha256sum "$RUNNER_TEMP/archive.mp4" | cut -d' ' -f1 >"$out/hash.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: archive-native-film
+          path: ${{ runner.temp }}/recording/
+          retention-days: 7
+          compression-level: 0

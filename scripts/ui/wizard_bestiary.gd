@@ -1,86 +1,52 @@
 extends Control
 
 const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
-const ART := preload("res://scripts/battle/unit_animation_library.gd")
 const UI := preload("res://scripts/ui/wizard_reliquary.gd")
-const CARD_SKIN := preload("res://scripts/class_select/class_select_card_skin.gd")
-const LAYOUT := preload("res://assets/pixel/ui/wizard_bestiary_v2/layout_1280x720.json")
-const PLATE := preload("res://assets/pixel/ui/wizard_bestiary_v2/bestiary_plate.webp")
-const ART_PATH := "res://assets/pixel/ui/wizard_bestiary_v2/"
+const MOTION := preload("res://scripts/ui/bestiary_motion.gd")
+
+var _stage := MOTION.new()
+
 
 var _slots: Array[Button] = []
 var _entries: Array[UnitData] = []
-var _portraits: Dictionary = {}
 var _encountered: Dictionary
-var _unknown: Texture2D
 var _page := 0
-var _page_size: int = int(LAYOUT.data.page_size)
-var _enemy_ids: Array = ARCHIVE.ENEMY_IDS.duplicate()
-var _page_count: int = ceili(float(_enemy_ids.size()) / _page_size)
+var _page_size := 12
+var _enemy_ids: Array = []
+var _page_count := 1
 var _selected := 0
 var _previous: Button
 var _next: Button
 var _page_label: Label
 var _count: Label
 var _status: Label
-var _portrait: TextureRect
 var _title: Label
 var _description: RichTextLabel
+var _replay: Button
+
+
+func _init() -> void:
+	add_child(_stage)
 
 
 func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
-	var design: Dictionary = LAYOUT.data
-	_unknown = load(ART_PATH + String(design.unknown_texture)) as Texture2D
-	var group := ButtonGroup.new()
-	for slot: Dictionary in design.slots:
-		var index := int(slot.index)
-		var area := UI.rect(slot.rect)
-		var button := UI.hotspot(self, area, "")
-		button.toggle_mode = true
-		button.button_group = group
-		var highlight := load(ART_PATH + String(slot.highlight)) as Texture2D
-		var glow := UI.picture(button, highlight, Rect2(Vector2.ZERO, area.size))
-		glow.name = "Highlight"
-		UI.VISUAL.mute_highlight(glow)
-		var art_area := UI.rect(slot.art_rect)
-		art_area.position -= area.position
-		var artwork := UI.picture(button, null, art_area)
-		artwork.name = "Portrait"
-		artwork.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		artwork.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		UI.caption(button, art_area, "?", 27, UI.GOLD).name = "UnknownMark"
+	for index in _page_size:
+		var button := UI.choice(self,_stage,index)
+		button.gui_input.connect(_slot_key.bind(index))
 		_slots.append(button)
-		button.pressed.connect(_select.bind(index))
-		button.focus_entered.connect(_update_highlight.bind(button))
-		button.focus_exited.connect(_update_highlight.bind(button))
-		button.mouse_entered.connect(_update_highlight.bind(button))
-		button.mouse_exited.connect(_update_highlight.bind(button))
-	_entries.resize(_slots.size())
-
-	var pages: Dictionary = design.pagination
-	_previous = _page_button(UI.rect(pages.previous), "‹", "Предыдущая страница", -1)
-	_page_label = UI.caption(self, UI.rect(pages.text), "", 20, UI.GOLD)
-	_next = _page_button(UI.rect(pages.next), "›", "Следующая страница", 1)
-
-	var details: Dictionary = design.details
-	_status = UI.caption(self, UI.rect(details.status), "", 17, UI.MUTED)
-	_portrait = UI.picture(self, null, UI.rect(details.image))
-	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_title = UI.caption(self, UI.rect(details.title), "", 22, UI.GOLD)
-	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_title.clip_text = true
-	_description = RichTextLabel.new()
-	_description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_description.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_description.focus_mode = Control.FOCUS_ALL
-	_description.add_theme_font_override("normal_font", CARD_SKIN.heading_font())
-	_description.add_theme_font_size_override("normal_font_size", 19)
-	_description.add_theme_color_override("default_color", UI.COPY)
-	UI.put(self, _description, UI.rect(details.description))
-	UI.VISUAL.plaque(self, Rect2(912, 615, 187, 44), true)
-	_count = UI.caption(self, UI.rect(details.count), "", 17, UI.GOLD)
+	_entries.resize(_page_size)
+	_previous = _page_button(Rect2(538,660,52,44),"‹","Предыдущая страница",-1)
+	_page_label = UI.caption(self,Rect2(590,659,193,46),"",20,UI.GOLD)
+	_next = _page_button(Rect2(784,660,52,44),"›","Следующая страница",1)
+	_title = UI.heading(self)
+	_status = UI.caption(self,Rect2(928,445,230,22),"",16,UI.GOLD)
+	_description = UI.body(self)
+	_count = UI.caption(self,Rect2(165,658,290,30),"",20,UI.GOLD)
+	_replay = UI.hotspot(self,Rect2(925,155,235,231),"Повторить атаку")
+	_replay.tooltip_text = "Повторить атаку"
+	_replay.pressed.connect(_stage.replay)
+	_replay.add_theme_stylebox_override("focus",_slots[0].get_theme_stylebox("focus"))
 
 
 func set_collection(enemies: Dictionary, error_message: String) -> void:
@@ -103,6 +69,8 @@ func set_collection(enemies: Dictionary, error_message: String) -> void:
 	for id in _enemy_ids:
 		if enemies.has(id):
 			found += 1
+	_stage.found = found
+	_stage.total = _enemy_ids.size()
 	_count.text = "Встречено %d / %d" % [found, _enemy_ids.size()]
 	if not error_message.is_empty():
 		UI.caption(self, Rect2(350, 685, 580, 28), error_message, 16, UI.GOLD)
@@ -110,98 +78,69 @@ func set_collection(enemies: Dictionary, error_message: String) -> void:
 
 
 func first_niche() -> Button:
-	return _slots[0]
+	return _slots[_selected]
+
 
 
 func _show_page(page: int) -> void:
-	_page = page
+	_page = clampi(page,0,_page_count-1)
+	var offset := _page*_page_size
+	_stage.layout(offset,mini(_page_size,_enemy_ids.size()-offset),true)
+	_stage.populate(_enemy_ids,_encountered)
 	var first_seen := -1
-	for index in _slots.size():
-		var button := _slots[index]
-		var entry_index := _page * _page_size + index
-		var has_entry := entry_index < _enemy_ids.size()
-		button.visible = has_entry
-		button.disabled = not has_entry
-		_entries[index] = null
-		if not has_entry:
+	for i in _slots.size():
+		var button := _slots[i]
+		_entries[i] = null
+		button.visible = i < _stage.points.size()
+		button.disabled = not button.visible
+		if button.disabled:
+			button.accessibility_name = ""
+			button.tooltip_text = ""
 			continue
-		var id: String = _enemy_ids[entry_index]
-		var seen := _encountered.has(id)
-		var artwork := button.get_node("Portrait") as TextureRect
-		var unknown_mark := button.get_node("UnknownMark") as Label
-		unknown_mark.visible = not seen
-		if seen:
-			var data := load("res://resources/units/%s.tres" % id) as UnitData
-			_entries[index] = data
-			artwork.texture = _idle_portrait(data)
-			button.accessibility_name = data.unit_name
-			if first_seen == -1:
-				first_seen = index
-		else:
-			artwork.texture = _unknown
-			button.accessibility_name = "Неизвестный противник"
-
+		var area := _stage.hit(i)
+		button.position = area.position
+		button.size = area.size
+		var id: String = _enemy_ids[offset+i]
+		if _encountered.has(id):
+			_entries[i] = load("res://resources/units/%s.tres" % id) as UnitData
+			if first_seen < 0: first_seen = i
+		button.accessibility_name = _entries[i].unit_name if _entries[i] != null else "Неизвестный противник"
+		button.tooltip_text = button.accessibility_name
+		_stage.items.append(_idle_portrait(_entries[i]) if _entries[i] != null else null)
 	_previous.disabled = _page == 0
-	_next.disabled = _page == _page_count - 1
+	_next.disabled = _page == _page_count-1
 	_update_page_caption(_previous)
 	_update_page_caption(_next)
-	_page_label.text = "%d / %d" % [_page + 1, _page_count]
-	_select(maxi(0, first_seen))
+	_page_label.text = "%d / %d" % [_page+1,_page_count]
+	_select(maxi(0,first_seen))
 
 
 func _select(index: int) -> void:
+	if index < 0 or index >= _stage.actors.size(): return
 	_selected = index
-	_slots[index].set_pressed_no_signal(true)
-	for button in _slots:
-		_update_highlight(button)
+	_stage.select(index)
 	var data := _entries[index]
+	_replay.visible = data != null
+	_replay.disabled = data == null
 	if data == null:
 		_status.text = "НЕ ВСТРЕЧЕН"
-		_portrait.texture = null
 		_title.text = "Неизвестный противник"
 		_description.text = "Встретьте противника в бою, чтобы открыть запись."
 	else:
-		_status.text = "ВСТРЕЧЕН"
-		_portrait.texture = _idle_portrait(data)
+		_status.text = "%d HP   ·   %s урона" % [int(data.max_hp),String.num(data.damage,1).trim_suffix(".0").replace(".",",")]
 		_title.text = data.unit_name
 		_description.text = _combat_features(data)
-		if _portrait.texture == null:
-			_status.text = "ПОРТРЕТ НЕДОСТУПЕН"
+	UI.fit_label(_title)
 	_description.scroll_to_line(0)
 
 
 func _idle_portrait(data: UnitData) -> Texture2D:
-	var role: String = data.visual_role
-	var id: String = data.resource_path.get_file().get_basename()
-	var armory: bool = id in ARCHIVE.ARMORY_ENEMY_IDS
-	var kennels: bool = id in ARCHIVE.KENNELS_ENEMY_IDS
-	var key: String = id if armory or kennels else role
-	if _portraits.has(key):
-		return _portraits[key] as Texture2D
-	var frames: SpriteFrames
-	if armory:
-		var loader: Script = load("res://scripts/dev/armory_plate_animation_preview.gd")
-		match id:
-			"armory_plate": frames = loader.load_plate_candidate()
-			"armory_armorer": frames = loader.load_armorer_candidate()
-			"armory_watchman": frames = loader.load_watchman_candidate()
-	elif kennels:
-		var loader: Script = load("res://scripts/dev/kennels_hound_animation_preview.gd")
-		frames = loader.load_candidate(id == "kennels_handler")
-	else:
-		frames = ART.get_frames(role, true, true)
-	var still: Texture2D
-	if frames != null and frames.get_frame_count("idle") > 0:
-		still = frames.get_frame_texture("idle", 0)
-	elif not armory and not kennels:
-		still = ART.get_static_texture(role)
-	var portrait: ImageTexture
-	if still != null:
-		var image := still.get_image()
-		if image != null and image.get_used_rect().has_area():
-			portrait = ImageTexture.create_from_image(image.get_region(image.get_used_rect()))
-	_portraits[key] = portrait
-	return portrait
+	var id := data.resource_path.get_file().get_basename()
+	var pose: Dictionary = MOTION.POSES.data[id]
+	var still := AtlasTexture.new()
+	still.atlas = _stage.atlas_for(id)
+	still.region = Rect2(0,0,pose.w,pose.h)
+	return still
 
 
 func _combat_features(data: UnitData) -> String:
@@ -232,12 +171,6 @@ func _combat_features(data: UnitData) -> String:
 	return "\n".join(features)
 
 
-func _update_highlight(button: Button) -> void:
-	var highlight := button.get_node("Highlight") as TextureRect
-	highlight.visible = button.button_pressed or button.has_focus() or button.is_hovered()
-	highlight.modulate.a = 0.80 if button.button_pressed else 0.28
-
-
 func _page_button(area: Rect2, glyph: String, title: String, direction: int) -> Button:
 	var button := UI.hotspot(self, area, title)
 	UI.VISUAL.style_button(button)
@@ -263,6 +196,20 @@ func _step_page(direction: int) -> void:
 	if page != _page:
 		_show_page(page)
 		_slots[_selected].grab_focus()
+
+
+func _slot_key(event: InputEvent, index: int) -> void:
+	if not event is InputEventKey or not event.pressed: return
+	if event.keycode in [KEY_LEFT,KEY_RIGHT]:
+		accept_event()
+		var target := posmod(_page*_page_size+index+(-1 if event.keycode==KEY_LEFT else 1),_enemy_ids.size())
+		var page := floori(float(target)/_page_size)
+		if page!=_page: _show_page(page)
+		_select(target%_page_size)
+		_slots[_selected].grab_focus()
+	elif event.keycode in [KEY_ENTER,KEY_SPACE] and index==_selected:
+		accept_event()
+		if not event.echo: _stage.replay()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

@@ -4444,6 +4444,38 @@
         "assets/pixel/ui/challenge_sanctuary/locked.webp": "ccf49f0c44b44694b60b8ccf7be2b3a69ab4ccada4b5665e19a376435c7a18f9",
         "assets/pixel/ui/challenge_sanctuary/nave.webp": "686dbc39e0492759971ca5a798dd0fc18a5252ab59659e5c383a04e9715ad697"
       }
+    },
+    {
+      "id": "archive-living-cabinet-b5",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ChatGPT ImageGen and project-authored animation",
+      "revision": "2026-12-29 / Reliquary B5, Bestiary 03, in-game atlas mapping",
+      "obtained_on": "2026-12-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Project cabinet, seals, backdrops and effects adapted from the selected Misdeal prototypes. No external animation code, fonts or third-party sprite assets added. The 40 existing game atlases were matched by decoded bytes. Source hashes in registry. Commercial distribution review remains separate.",
+      "evidence": "docs/VISUAL_ASSET_REGISTRY.md",
+      "files": {
+        "assets/pixel/ui/archive_40/banners.webp": "956ff3710f7a3a2f077062ac2b3ba204393054898fa73385a24405c732d5f833",
+        "assets/pixel/ui/archive_40/cabinet.webp": "54ab4f25834b815830e74175329661f659af851cbcf9341e9dc51b7905c729b1",
+        "assets/pixel/ui/archive_40/fx_0.webp": "32958bee9410409ad67e053ad02f81d26b237f8b687f25203984abe2e99fc071",
+        "assets/pixel/ui/archive_40/fx_1.webp": "2e4d0af7f3cf0b6403290b529309b9b8856087fdd8d27217e5a3cd58033dd215",
+        "assets/pixel/ui/archive_40/fx_10.webp": "b67cbc43d5b0a59de4ec181231688fc4c9a86f3dbd029a8d6712b895dff2a458",
+        "assets/pixel/ui/archive_40/fx_3.webp": "11e2c9f4f0f70c95fca308057a479023d79f0b53abcf603c7eb1da16aec1b397",
+        "assets/pixel/ui/archive_40/fx_7.webp": "4f898f216b065275dcf12e35ca70f3e85ef4e805b97b66326694c041d498ee3d",
+        "assets/pixel/ui/archive_40/gates.webp": "ad141719a363704136635d5a17ddb18723882c881a9975dee4b153876a17cdfc",
+        "assets/pixel/ui/archive_40/glow.webp": "7b213da112d2aceb80b67c865f103a1b895dd0ae7360e82e2e9dbbcca287c1cd",
+        "assets/pixel/ui/archive_40/gold_arch.webp": "1facd94251862bfa74b303951ae07f937e2c436f5d405e8e4d17796cedf13c11",
+        "assets/pixel/ui/archive_40/halo.webp": "35eb1cba66a2b1970f8964c0b125c94305a22e99f28c1b9b4f0e049a727b43ac",
+        "assets/pixel/ui/archive_40/hardware.webp": "ac6ac5f70eba3671304d5508016e77fcd9f339e626f81a9d79b1cd42817ae580",
+        "assets/pixel/ui/archive_40/portals.webp": "1964f5988a36adb27a8d35d6eff1001f16a18ef3583afc3f0ff951e037199e4c",
+        "assets/pixel/ui/archive_40/poses.json": "bf6bf1caa15ffa57585337de5e81f84699a41ab1557e9ec2d53bc88b4a11d5a1",
+        "assets/pixel/ui/archive_40/red_arch.webp": "33d936bc76beaca3fca605ba76fcf3ca95063a3da84cd686b1399f7dd8fd55c2",
+        "assets/pixel/ui/archive_40/ripples.webp": "7372a5601fff37228cf86ca39e84ee01cb855261159a49052e2d8680c3ac01a3",
+        "assets/pixel/ui/archive_40/star.webp": "f681983f83267b0f992ff98930ae195f34e973822c496e45d9cc96cf44b5e7f8"
+      }
     }
   ],
   "release": {

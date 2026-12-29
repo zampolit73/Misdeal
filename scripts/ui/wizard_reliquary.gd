@@ -1,5 +1,5 @@
 extends Control
-## Places the live collection over the supplied 1280×720 cabinet artwork.
+## Archive 4.0 B. Discovery and gameplay descriptions come from the live profile.
 
 const VISUAL := preload("res://scripts/ui/wizard_archive_visual_v3.gd")
 const ART := preload("res://scripts/ui/artifact_art_catalog.gd")
@@ -12,10 +12,8 @@ const MUTED := VISUAL.MUTED
 
 var _buttons: Array[Button] = []
 var _ids: Array[String] = []
-var _artworks: Array[Texture2D] = []
-var _unknown: Array[Texture2D] = []
-var _portrait: TextureRect
-var _portrait_area: Rect2
+const CABINET := preload("res://scripts/ui/archive_cabinet.gd")
+var _stage := CABINET.new()
 var _title: Label
 var _status: Label
 var _description: RichTextLabel
@@ -23,7 +21,7 @@ var _count: Label
 var _notice: Label
 var _selected := -1
 var _page := 0
-var _page_size: int = LAYOUT.data.slots.size()
+var _page_size := 13
 var _page_count := 1
 var _discovered: Dictionary = {}
 var _previous: Button
@@ -32,33 +30,21 @@ var _page_label: Label
 
 
 func _ready() -> void:
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for path: String in LAYOUT.data.unknown_textures:
-		_unknown.append(asset(path))
-	_build_niches()
-	_page_count = ceili(float(_ids.size()) / _page_size)
-	_previous = _page_button(Rect2(455, 655, 50, 28), "‹", "Предыдущая страница", -1)
-	_page_label = caption(self, Rect2(510, 655, 96, 28), "", 18, GOLD)
-	_next = _page_button(Rect2(610, 655, 50, 28), "›", "Следующая страница", 1)
-
-	var details: Dictionary = LAYOUT.data.details
-	_status = caption(self, rect(details.status), "", 17, MUTED)
-	_portrait_area = rect(details.image)
-	_portrait = picture(self, null, _portrait_area)
-	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_title = caption(self, rect(details.title), "", 23, GOLD)
-	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_title.clip_text = true
-	_description = RichTextLabel.new()
-	_description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_description.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_description.add_theme_font_override("normal_font", CARD_SKIN.heading_font())
-	_description.add_theme_font_size_override("normal_font_size", 19)
-	_description.add_theme_color_override("default_color", COPY)
-	put(self, _description, rect(details.description))
-	VISUAL.plaque(self, Rect2(912, 615, 187, 44), true)
-	_count = caption(self, rect(details.count), "", 17, GOLD)
-	_notice = caption(self, Rect2(350, 685, 580, 28), "", 16, GOLD)
+	mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(_stage)
+	_ids.assign(RunState.ARTIFACT_PATHS.keys())
+	for index in _page_size:
+		_buttons.append(choice(self,_stage,index))
+	_page_count = ceili(float(_ids.size())/_page_size)
+	_previous = _page_button(Rect2(538,660,52,44),"‹","Предыдущая страница",-1)
+	_page_label = caption(self,Rect2(590,659,193,46),"",20,GOLD)
+	_next = _page_button(Rect2(784,660,52,44),"›","Следующая страница",1)
+	_title = heading(self)
+	_status = caption(self,Rect2(928,445,230,22),"",15,MUTED)
+	_description = body(self)
+	_count = caption(self,Rect2(165,658,290,30),"",20,GOLD)
+	_notice = caption(self,Rect2(864,657,392,50),"",15,GOLD)
+	_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_notice.hide()
 
 
@@ -72,121 +58,102 @@ func set_collection(relics: Dictionary, error_message: String) -> void:
 	for id in _ids:
 		if relics.has(id):
 			found += 1
+	_stage.found = found
+	_stage.total = _ids.size()
 	_count.text = "Найдено %d / %d" % [found, _ids.size()]
 	_notice.text = error_message
 	_notice.visible = not error_message.is_empty()
 	_show_page(0)
 
 
+
 func _show_page(page: int) -> void:
-	_page = clampi(page, 0, _page_count - 1)
+	_page = clampi(page,0,_page_count-1)
+	var offset := _page*_page_size
+	_stage.layout(offset,mini(_page_size,_ids.size()-offset),false)
 	var first_found := -1
-	_artworks.resize(_page_size)
 	for index in _buttons.size():
-		var entry_index := _page * _page_size + index
 		var niche := _buttons[index]
-		niche.visible = entry_index < _ids.size()
+		niche.visible = index < _stage.points.size()
 		niche.disabled = not niche.visible
-		_artworks[index] = null
-		if not niche.visible:
-			niche.set_pressed_no_signal(false)
+		if niche.disabled:
+			niche.accessibility_name = ""
 			continue
-		var id := _ids[entry_index]
+		var id := _ids[offset+index]
 		var known := _discovered.has(id)
-		var artwork := niche.get_node("Artwork") as TextureRect
-		var art_area := rect(LAYOUT.data.slots[index].art_rect)
-		art_area.position -= niche.position
-		var question := niche.get_node("UnknownMark") as Label
-		question.visible = not known
-		var texture := _item_art(id) if known else null
-		_artworks[index] = texture
-		artwork.texture = texture if texture != null else _unknown[index % _unknown.size()]
-		var fit := art_area.size
-		if texture == null:
-			fit *= 0.73
-		var original := artwork.texture.get_size()
-		var ratio := minf(fit.x / original.x, fit.y / original.y)
-		artwork.size = original * ratio
-		artwork.position = Vector2(art_area.get_center().x - artwork.size.x * 0.5, art_area.end.y - artwork.size.y)
-		question.position = artwork.position + Vector2(0, artwork.size.y * 0.46)
-		question.size = Vector2(artwork.size.x, 28)
+		var area := _stage.hit(index)
+		niche.position = area.position
+		niche.size = area.size
 		niche.accessibility_name = RunState.get_artifact(id).title if known else "Скрытая реликвия"
+		niche.tooltip_text = niche.accessibility_name
+		_stage.items.append(ART.get_trimmed_reliquary_texture(id) if known else null)
 		if known and first_found == -1:
 			first_found = index
 	_previous.disabled = _page == 0
-	_next.disabled = _page == _page_count - 1
+	_next.disabled = _page == _page_count-1
 	_update_page_caption(_previous)
 	_update_page_caption(_next)
-	_page_label.text = "%d / %d" % [_page + 1, _page_count]
-	_select(maxi(0, first_found))
-
-
-func _build_niches() -> void:
-	var group := ButtonGroup.new()
-	_ids.assign(RunState.ARTIFACT_PATHS.keys())
-	for slot: Dictionary in LAYOUT.data.slots:
-		var index := int(slot.index)
-		var area := rect(slot.rect)
-		var niche := hotspot(self, area, "")
-		niche.toggle_mode = true
-		niche.button_group = group
-		var highlight := picture(niche, asset(slot.highlight), Rect2(Vector2.ZERO, area.size))
-		highlight.name = "Highlight"
-		VISUAL.mute_highlight(highlight)
-		highlight.hide()
-		var artwork := picture(niche, null, Rect2())
-		artwork.name = "Artwork"
-		var question := caption(niche, Rect2(), "?", 23, MUTED)
-		question.name = "UnknownMark"
-		niche.pressed.connect(_select.bind(index))
-		niche.focus_entered.connect(_update_highlight.bind(niche))
-		niche.focus_exited.connect(_update_highlight.bind(niche))
-		niche.mouse_entered.connect(_update_highlight.bind(niche))
-		niche.mouse_exited.connect(_update_highlight.bind(niche))
-		_buttons.append(niche)
+	_page_label.text = "%d / %d" % [_page+1,_page_count]
+	_select(maxi(0,first_found))
 
 
 func _select(index: int) -> void:
-	if index < 0 or index >= _buttons.size() or _buttons[index].disabled:
-		return
+	if index < 0 or index >= _stage.items.size(): return
 	_selected = index
-	_buttons[index].set_pressed_no_signal(true)
-	for button in _buttons:
-		_update_highlight(button)
-	var texture := _artworks[index]
-	if texture != null:
-		var relic := RunState.get_artifact(_ids[_page * _page_size + index])
+	_stage.select(index)
+	if _stage.items[index] != null:
+		var relic := RunState.get_artifact(_ids[_page*_page_size+index])
 		_status.text = "НАЙДЕНО"
-		_portrait.texture = texture
-		_portrait.position = _portrait_area.position
-		_portrait.size = _portrait_area.size
-		_portrait.modulate.a = 1.0
 		_title.text = relic.title
 		_description.text = relic.description
 	else:
 		_status.text = "НИША ЗАКРЫТА"
-		_portrait.texture = _unknown.back()
-		_portrait.size = _portrait_area.size * 0.60
-		_portrait.position = _portrait_area.get_center() - _portrait.size * 0.5
-		_portrait.modulate.a = 0.72
 		_title.text = "Неизвестная реликвия"
 		_description.text = "Найдите реликвию во время забега, чтобы открыть эту запись."
+	fit_label(_title)
 	_description.scroll_to_line(0)
 
 
-func _update_highlight(niche: Button) -> void:
-	var highlight := niche.get_node("Highlight") as TextureRect
-	highlight.visible = niche.button_pressed or niche.has_focus() or niche.is_hovered()
-	highlight.modulate.a = 1.0 if niche.button_pressed else 0.46
+static func choice(parent: Control, stage: Control, slot: int) -> Button:
+	var button := hotspot(parent, Rect2(), "")
+	var focus := StyleBoxFlat.new()
+	focus.draw_center = false
+	focus.border_color = Color(GOLD,0.75)
+	focus.set_border_width_all(2)
+	focus.set_corner_radius_all(13)
+	button.add_theme_stylebox_override("focus",focus)
+	button.pressed.connect(parent._select.bind(slot))
+	button.mouse_entered.connect(stage.set_hover.bind(slot))
+	button.mouse_exited.connect(stage.set_hover.bind(-1))
+	return button
 
 
-func _item_art(id: String) -> Texture2D:
-	# Trim the atlas cell's transparent margin so the visible object rests on the cushion.
-	var texture := ART.get_reliquary_texture(id)
-	if texture == null:
-		return null
-	var image := texture.get_image()
-	return ImageTexture.create_from_image(image.get_region(image.get_used_rect()))
+static func body(parent: Control) -> RichTextLabel:
+	var label := RichTextLabel.new()
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.focus_mode = FOCUS_ALL
+	label.add_theme_font_override("normal_font",CARD_SKIN.heading_font())
+	label.add_theme_font_size_override("normal_font_size",17)
+	label.add_theme_color_override("default_color",COPY)
+	put(parent,label,Rect2(931,467,224,112))
+	return label
+
+
+static func heading(parent: Control) -> Label:
+	var label := caption(parent,Rect2(928,399,230,48),"",20,GOLD)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.clip_text = true
+	return label
+
+
+static func fit_label(label: Label) -> void:
+	var font := label.get_theme_font("font")
+	for n in range(20,14,-1):
+		var extent := font.get_multiline_string_size(label.text,HORIZONTAL_ALIGNMENT_CENTER,226,n)
+		if extent.y <= label.size.y-5.0 or n == 15:
+			label.add_theme_font_size_override("font_size",n)
+			break
 
 
 static func rect(coordinates: Array) -> Rect2:
