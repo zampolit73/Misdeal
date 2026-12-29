@@ -1,5 +1,6 @@
 extends RefCounted
 ## Shared native Archive V3 materials. No collection, profile or input logic.
+const STYLE := preload("res://scripts/ui/archive_style.gd")
 const MENU := preload("res://scripts/ui/system_dialog.gd")
 const GRADE := preload("res://scripts/ui/wizard_archive_grade.gdshader")
 const ROOM := preload("res://assets/pixel/ui/wizard_archive/library.webp")
@@ -57,6 +58,17 @@ static func style_button(button: Button, selected: bool = false) -> void:
 	for side in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
 		focus.set_content_margin(side, 0.0)
 	button.add_theme_stylebox_override("focus", focus)
+
+
+static func archive_button(button: Button, selected := false) -> void:
+	if not button.has_meta(&"_archive_primary"):
+		button.draw.connect(STYLE.bevel.bind(button))
+	elif button.get_meta(&"_archive_primary") == selected:
+		return
+	style_button(button, selected)
+	for state in ["hover", "pressed", "hover_pressed"]:
+		var frame := button.get_theme_stylebox(state) as StyleBoxTexture
+		frame.modulate_color = Color(1.32, 1.24, 1.12) if state == "hover" else Color(0.74, 0.69, 0.65)
 
 
 static func present_page(plate: TextureRect, index: int) -> void:

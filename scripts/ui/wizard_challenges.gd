@@ -3,7 +3,6 @@ extends Control
 signal collection_mode_changed(active: bool)
 
 const UI := preload("res://scripts/ui/wizard_reliquary.gd")
-const CARD_SKIN := UI.CARD_SKIN
 const CHARTER := preload("res://scripts/core/run_charter.gd")
 const LAYOUT := preload("res://assets/pixel/ui/wizard_challenges_v2/layout_1280x720.json")
 const PLATE := preload("res://assets/pixel/ui/wizard_challenges_v2/challenges_plate.webp")
@@ -57,16 +56,16 @@ func _ready() -> void:
 		layer.mouse_filter = MOUSE_FILTER_IGNORE
 		UI.put(self, layer, Rect2(Vector2.ZERO, size))
 	_collection.hide()
-	_kind = UI.caption(self, Rect2(872, 43, 344, 31), "", 21, UI.GOLD)
+	_kind = UI.inscription(self, Rect2(872, 43, 344, 31), "", 21, UI.GOLD)
 	_seal = UI.picture(self, null, Rect2(962, 71, 164, 164))
 	_seal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_seal.pivot_offset = Vector2(82, 82)
-	_title = UI.caption(self, Rect2(864, 227, 360, 62), "", 24, UI.GOLD)
+	_title = UI.inscription(self, Rect2(864, 227, 360, 62), "", 24, UI.GOLD)
 	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_title.max_lines_visible = 2
 	_title.clip_text = true
-	_status = UI.caption(self, Rect2(864, 286, 360, 29), "", 18, UI.GOLD)
-	_date = UI.caption(self, Rect2(1027, 286, 191, 29), "", 16, UI.COPY)
+	_status = UI.inscription(self, Rect2(864, 286, 360, 29), "", 18, UI.GOLD)
+	_date = UI.inscription(self, Rect2(1027, 286, 191, 29), "", 16, UI.COPY, false)
 	_condition = _body(Rect2(873, 325, 342, 66))
 	_effect = _body(Rect2(873, 402, 342, 107))
 	_effect.add_theme_color_override("default_color", UI.GOLD)
@@ -113,7 +112,7 @@ func set_archive(archive: RefCounted) -> void:
 	_build_collection()
 	if not archive.error_message.is_empty():
 		UI.VISUAL.plaque(self, Rect2(332, 514, 616, 39))
-		UI.caption(self, Rect2(340, 517, 600, 31), archive.error_message, 16, UI.GOLD)
+		UI.inscription(self, Rect2(340, 517, 600, 31), archive.error_message, 16, UI.GOLD)
 	_select(0)
 
 
@@ -126,8 +125,8 @@ func _build_navigation(counts: Array) -> void:
 		var button := UI.hotspot(self, Rect2(24, 167 + i * 66, 268, 60), titles[i] + " " + count)
 		var icon := UI.picture(button, icons[i], Rect2(8, 6, 48, 48))
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		UI.caption(button, Rect2(54, 3, 145, 54), titles[i], 20, UI.COPY)
-		var value := UI.caption(button, Rect2(198, 3, 61, 54), count, 17, UI.GOLD)
+		UI.inscription(button, Rect2(54, 3, 145, 54), titles[i], 19, UI.COPY)
+		var value := UI.inscription(button, Rect2(198, 3, 61, 54), count, 18, UI.STYLE.IVORY)
 		if i == Hall.AWARDS:
 			_open_collection = button
 			_achievement_heading = value
@@ -136,7 +135,15 @@ func _build_navigation(counts: Array) -> void:
 			button.pressed.connect(_go_to.bind(i))
 		_navigation.append(button)
 	UI.VISUAL.plaque(self, Rect2(44, 115, 228, 43))
-	_count = UI.caption(self, Rect2(50, 118, 216, 37), "", 19, UI.GOLD)
+	_count = UI.inscription(self, Rect2(50, 115, 216, 33), "", 19, UI.STYLE.IVORY)
+	_count.draw.connect(_draw_count_track)
+
+
+func _draw_count_track() -> void:
+	var medals := is_collection_open()
+	var earned := _achievement_open_count if medals else _total_open_count
+	var total := ACHIEVEMENTS.ENTRIES.size() + (0 if medals else _entries.size())
+	UI.STYLE.track(_count, Vector2(17, 32), 182, earned, total)
 
 
 func _go_to(room: int) -> void:
@@ -220,7 +227,7 @@ func _add_choice(entry: Dictionary, hero: bool) -> void:
 	button.pressed.connect(_select.bind(index))
 	if hero:
 		UI.VISUAL.plaque(button, Rect2(9, 339, 136, 40))
-		UI.caption(button, Rect2(9, 339, 136, 40), RunState.get_hero_unit_data(STAGE.ROLES[slot]).unit_name, 19, UI.GOLD)
+		UI.inscription(button, Rect2(9, 339, 136, 40), RunState.get_hero_unit_data(STAGE.ROLES[slot]).unit_name, 19, UI.GOLD)
 	_buttons.append(button)
 
 
@@ -240,17 +247,17 @@ func _choice(parent: Control, area: Rect2) -> Button:
 
 func _build_collection() -> void:
 	_back_to_overview = UI.hotspot(_collection, Rect2(53, 362, 213, 42), "Назад [Esc]")
-	UI.VISUAL.style_button(_back_to_overview)
-	UI.caption(_back_to_overview, Rect2(0, 0, 213, 42), "‹  Назад [Esc]", 17, UI.GOLD)
+	UI.VISUAL.archive_button(_back_to_overview)
+	UI.inscription(_back_to_overview, Rect2(0, 0, 213, 42), "‹  Назад [Esc]", 17, UI.GOLD)
 	_back_to_overview.pressed.connect(close_collection)
 	for slot in ACHIEVEMENT_PAGE_SIZE:
 		var button := _choice(_collection, Rect2(STAGE.center(slot) - Vector2(52, 52), Vector2(104, 104)))
 		button.pressed.connect(_select_collection.bind(slot))
 		_collection_buttons.append(button)
-	_achievement_previous = _page_button(Rect2(445, 468, 59, 47), "‹", "Предыдущая страница", -1)
+	_achievement_previous = UI.page_button(_collection, Rect2(445, 468, 59, 47), -1, _step_achievement_page)
 	UI.VISUAL.plaque(_collection, Rect2(506, 468, 136, 47))
-	_achievement_page_label = UI.caption(_collection, Rect2(506, 468, 136, 47), "", 20, UI.GOLD)
-	_achievement_next = _page_button(Rect2(644, 468, 59, 47), "›", "Следующая страница", 1)
+	_achievement_page_label = UI.inscription(_collection, Rect2(506, 468, 136, 47), "", 20, UI.GOLD)
+	_achievement_next = UI.page_button(_collection, Rect2(644, 468, 59, 47), 1, _step_achievement_page)
 
 
 func _select(index: int) -> void:
@@ -282,7 +289,7 @@ func _select_collection(index: int) -> void:
 
 func _render_detail(entry: Dictionary, room: int, slot: int, texture: Texture2D) -> void:
 	for i in _navigation.size():
-		UI.VISUAL.style_button(_navigation[i], i == room)
+		UI.VISUAL.archive_button(_navigation[i], i == room)
 	_stage.present(room, slot, entry.get("id", ""), entry.unlocked)
 	_seal.texture = texture
 	if _reveal != null:
@@ -352,18 +359,7 @@ func _show_achievement_page(page: int, animate := true) -> void:
 	_achievement_page_label.text = "%d / %d" % [page + 1, _achievement_page_count()]
 	_achievement_previous.disabled = page == 0
 	_achievement_next.disabled = page == _achievement_page_count() - 1
-	for arrow in [_achievement_previous, _achievement_next]:
-		arrow.get_node("Arrow").modulate.a = 0.3 if arrow.disabled else 1.0
 	_select_collection(0 if animate else mini(_collection_selected, textures.size() - 1))
-
-
-func _page_button(area: Rect2, glyph: String, accessible_title: String, direction: int) -> Button:
-	var button := UI.hotspot(_collection, area, accessible_title)
-	UI.VISUAL.style_button(button)
-	UI.caption(button, Rect2(Vector2.ZERO, area.size), glyph, 30, UI.GOLD).name = "Arrow"
-	button.tooltip_text = accessible_title
-	button.pressed.connect(_step_achievement_page.bind(direction))
-	return button
 
 
 func _achievement_page_count() -> int:
@@ -392,8 +388,6 @@ func _body(area: Rect2) -> RichTextLabel:
 	var label := RichTextLabel.new()
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.add_theme_font_override("normal_font", CARD_SKIN.heading_font())
-	label.add_theme_font_size_override("normal_font_size", 19)
-	label.add_theme_color_override("default_color", UI.COPY)
+	UI.STYLE.copy_style(label, 19, UI.COPY)
 	UI.put(self, label, area)
 	return label

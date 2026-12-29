@@ -1,7 +1,7 @@
 extends Control
 ## A read-only timeline. Controls stay live while the hero walks.
 const ANIM := preload("res://scripts/battle/unit_animation_library.gd")
-const SKIN := preload("res://scripts/class_select/class_select_card_skin.gd")
+const TYPE := preload("res://scripts/ui/misdeal_typography.gd")
 const FX := preload("res://assets/pixel/ui/chronicle_path/effects.webp")
 const CARDS := ["—", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII"]
 const POINTS := [
@@ -25,7 +25,7 @@ var _elapsed := 0.0
 var _arrival := 0.0
 var _clock := 0.0
 var _delta := 0.0
-var _font: Font = SKIN.heading_font()
+var _font: Font = TYPE.face(true)
 
 
 func _ready() -> void:

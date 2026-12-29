@@ -88,3 +88,45 @@ func test_unknown_slots_never_mount_art_or_replay_and_rapid_switches_are_safe() 
 	assert_false(book._slots[5].visible)
 	assert_eq(book._slots[5].accessibility_name,"")
 	assert_eq(profile.enemies.size(),2)
+
+
+func test_archive_types_and_emblems_stay_local_and_fit_all_four_tabs() -> void:
+	add_child_autofree(screen)
+	var style := preload("res://scripts/ui/archive_style.gd")
+	var tiles := {}
+	for i in 4:
+		var tab: Button = screen._tabs[i]
+		tab.pressed.emit()
+		var label: Label = screen._tab_captions[i]
+		var art := tab.get_node("Insignia") as TextureRect
+		assert_eq(art.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+		assert_eq(art.texture.atlas, style.ICONS)
+		tiles[art.texture.region] = true
+		assert_eq(label.get_theme_font("font"), style.TYPE.face(true))
+		assert_lte(label.get_theme_font("font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x, label.size.x - 2)
+		assert_eq(label.get_theme_constant("outline_size"), 1)
+	assert_eq(tiles.size(), 4)
+	var relic: Control = screen._reliquary
+	assert_eq(relic._description.get_theme_font("normal_font"), style.TYPE.face())
+	var plain: Label = screen.RELIQUARY.caption(screen, Rect2(0, 0, 100, 25), "HUD", 16, Color.WHITE)
+	assert_eq(plain.get_theme_font("font"), style.TYPE.face())
+	assert_false(plain.has_theme_constant_override("outline_size"))
+	var trials: Control = screen._challenges
+	for i in trials._entries.size():
+		trials._select(i)
+		await get_tree().process_frame
+		_check_trial_copy(trials)
+	trials.open_collection()
+	for page in trials._achievement_page_count():
+		trials._show_achievement_page(page)
+		for i in trials._collection_entries.size():
+			trials._select_collection(i)
+			await get_tree().process_frame
+			_check_trial_copy(trials)
+
+
+func _check_trial_copy(trials: Control) -> void:
+	var title: Label = trials._title
+	assert_eq(title.get_line_count(), title.get_visible_line_count(), title.text)
+	for label: RichTextLabel in [trials._effect, trials._condition]:
+		assert_lte(label.get_content_height(), int(label.size.y), title.text + " · " + label.text)

@@ -1,10 +1,14 @@
-name: Archive 4.0 native playback
+name: Archive native playback
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'visual/archive/**']
     paths:
       - 'scripts/qa/archive_film.gd'
+      - 'scripts/ui/archive*.gd'
+      - 'scripts/ui/wizard*.gd'
+      - 'scripts/ui/chronicle_path.gd'
+      - 'assets/pixel/ui/archive_41/**'
       - '.github/workflows/archive-film.yml'
 permissions:
   contents: read
@@ -31,6 +35,10 @@ jobs:
           mkdir -p "$out"
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
           "$godot" --headless --path . --editor --import --quit >"$RUNNER_TEMP/import.log" 2>&1
+          echo '{"dirs":[],"should_exit":true,"log_level":1,"hide_orphans":true}' > "$RUNNER_TEMP/archive-tests.json"
+          "$godot" --headless --path . -s addons/gut/gut_cmdln.gd -gconfig="$RUNNER_TEMP/archive-tests.json" \
+            -gtest=res://tests/unit/test_archive_40.gd,res://tests/unit/test_achievement_system_v2.gd,res://tests/unit/test_wizard_archive_visual_v3.gd,res://tests/unit/test_wizard_archive.gd,res://tests/unit/test_chronicle_path.gd -gexit 2>&1 | tee "$out/tests.log"
+          grep -F 'All tests passed!' "$out/tests.log"
           timeout 1500s xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" \
             "$godot" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility \
             --write-movie "$RUNNER_TEMP/archive.avi" --fixed-fps 30 --audio-driver Dummy \

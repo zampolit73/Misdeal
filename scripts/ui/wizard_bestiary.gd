@@ -36,13 +36,13 @@ func _ready() -> void:
 		button.gui_input.connect(_slot_key.bind(index))
 		_slots.append(button)
 	_entries.resize(_page_size)
-	_previous = _page_button(Rect2(538,660,52,44),"‹","Предыдущая страница",-1)
-	_page_label = UI.caption(self,Rect2(590,659,193,46),"",20,UI.GOLD)
-	_next = _page_button(Rect2(784,660,52,44),"›","Следующая страница",1)
+	_previous = UI.page_button(self, Rect2(538,660,52,44), -1, _step_page)
+	_page_label = UI.inscription(self,Rect2(590,659,193,46),"",22,UI.GOLD)
+	_next = UI.page_button(self, Rect2(784,660,52,44), 1, _step_page)
 	_title = UI.heading(self)
-	_status = UI.caption(self,Rect2(928,445,230,22),"",16,UI.GOLD)
+	_status = UI.inscription(self,Rect2(928,445,230,22),"",16,UI.GOLD)
 	_description = UI.body(self)
-	_count = UI.caption(self,Rect2(165,658,290,30),"",20,UI.GOLD)
+	_count = UI.inscription(self,Rect2(165,657,290,30),"",21,UI.STYLE.IVORY)
 	_replay = UI.hotspot(self,Rect2(925,155,235,231),"Повторить атаку")
 	_replay.tooltip_text = "Повторить атаку"
 	_replay.pressed.connect(_stage.replay)
@@ -73,7 +73,7 @@ func set_collection(enemies: Dictionary, error_message: String) -> void:
 	_stage.total = _enemy_ids.size()
 	_count.text = "Встречено %d / %d" % [found, _enemy_ids.size()]
 	if not error_message.is_empty():
-		UI.caption(self, Rect2(350, 685, 580, 28), error_message, 16, UI.GOLD)
+		UI.inscription(self, Rect2(350, 685, 580, 28), error_message, 16, UI.GOLD)
 	_show_page(0)
 
 
@@ -109,8 +109,6 @@ func _show_page(page: int) -> void:
 		_stage.items.append(_idle_portrait(_entries[i]) if _entries[i] != null else null)
 	_previous.disabled = _page == 0
 	_next.disabled = _page == _page_count-1
-	_update_page_caption(_previous)
-	_update_page_caption(_next)
 	_page_label.text = "%d / %d" % [_page+1,_page_count]
 	_select(maxi(0,first_seen))
 
@@ -131,7 +129,7 @@ func _select(index: int) -> void:
 		_title.text = data.unit_name
 		_description.text = _combat_features(data)
 	UI.fit_label(_title)
-	_description.scroll_to_line(0)
+	UI.STYLE.fit_body(_description)
 
 
 func _idle_portrait(data: UnitData) -> Texture2D:
@@ -169,26 +167,6 @@ func _combat_features(data: UnitData) -> String:
 	if data.splash_radius > 0.0:
 		features.append("Способен задеть несколько целей.")
 	return "\n".join(features)
-
-
-func _page_button(area: Rect2, glyph: String, title: String, direction: int) -> Button:
-	var button := UI.hotspot(self, area, title)
-	UI.VISUAL.style_button(button)
-	UI.caption(button, Rect2(Vector2.ZERO, area.size), glyph, 30, UI.GOLD).name = "Arrow"
-	button.pressed.connect(_step_page.bind(direction))
-	button.focus_entered.connect(_update_page_caption.bind(button))
-	button.focus_exited.connect(_update_page_caption.bind(button))
-	button.mouse_entered.connect(_update_page_caption.bind(button))
-	button.mouse_exited.connect(_update_page_caption.bind(button))
-	return button
-
-
-func _update_page_caption(button: Button) -> void:
-	var caption := button.get_node("Arrow") as Label
-	if button.disabled:
-		caption.modulate.a = 0.31
-	else:
-		caption.modulate = Color.WHITE if button.has_focus() or button.is_hovered() else Color(0.85, 0.85, 0.85)
 
 
 func _step_page(direction: int) -> void:

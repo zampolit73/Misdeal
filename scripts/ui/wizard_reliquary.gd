@@ -3,6 +3,7 @@ extends Control
 
 const VISUAL := preload("res://scripts/ui/wizard_archive_visual_v3.gd")
 const ART := preload("res://scripts/ui/artifact_art_catalog.gd")
+const STYLE := VISUAL.STYLE
 const CARD_SKIN := preload("res://scripts/class_select/class_select_card_skin.gd")
 const LAYOUT := preload("res://assets/pixel/ui/wizard_archive_v21/layout_1280x720.json")
 const ART_PATH := "res://assets/pixel/ui/wizard_archive_v21/"
@@ -36,14 +37,14 @@ func _ready() -> void:
 	for index in _page_size:
 		_buttons.append(choice(self,_stage,index))
 	_page_count = ceili(float(_ids.size())/_page_size)
-	_previous = _page_button(Rect2(538,660,52,44),"‹","Предыдущая страница",-1)
-	_page_label = caption(self,Rect2(590,659,193,46),"",20,GOLD)
-	_next = _page_button(Rect2(784,660,52,44),"›","Следующая страница",1)
+	_previous = page_button(self, Rect2(538,660,52,44), -1, _step_page)
+	_page_label = inscription(self,Rect2(590,659,193,46),"",22,GOLD)
+	_next = page_button(self, Rect2(784,660,52,44), 1, _step_page)
 	_title = heading(self)
-	_status = caption(self,Rect2(928,445,230,22),"",15,MUTED)
+	_status = inscription(self,Rect2(928,445,230,22),"",16,GOLD)
 	_description = body(self)
-	_count = caption(self,Rect2(165,658,290,30),"",20,GOLD)
-	_notice = caption(self,Rect2(864,657,392,50),"",15,GOLD)
+	_count = inscription(self,Rect2(165,657,290,30),"",21,STYLE.IVORY)
+	_notice = inscription(self,Rect2(864,657,392,50),"",15,GOLD)
 	_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_notice.hide()
 
@@ -91,8 +92,6 @@ func _show_page(page: int) -> void:
 			first_found = index
 	_previous.disabled = _page == 0
 	_next.disabled = _page == _page_count-1
-	_update_page_caption(_previous)
-	_update_page_caption(_next)
 	_page_label.text = "%d / %d" % [_page+1,_page_count]
 	_select(maxi(0,first_found))
 
@@ -111,7 +110,7 @@ func _select(index: int) -> void:
 		_title.text = "Неизвестная реликвия"
 		_description.text = "Найдите реликвию во время забега, чтобы открыть эту запись."
 	fit_label(_title)
-	_description.scroll_to_line(0)
+	STYLE.fit_body(_description)
 
 
 static func choice(parent: Control, stage: Control, slot: int) -> Button:
@@ -133,15 +132,13 @@ static func body(parent: Control) -> RichTextLabel:
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.focus_mode = FOCUS_ALL
-	label.add_theme_font_override("normal_font",CARD_SKIN.heading_font())
-	label.add_theme_font_size_override("normal_font_size",17)
-	label.add_theme_color_override("default_color",COPY)
-	put(parent,label,Rect2(931,467,224,112))
+	STYLE.copy_style(label, 18, COPY)
+	put(parent,label,Rect2(927,469,232,115))
 	return label
 
 
 static func heading(parent: Control) -> Label:
-	var label := caption(parent,Rect2(928,399,230,48),"",20,GOLD)
+	var label := inscription(parent,Rect2(926,398,234,48),"",22,STYLE.IVORY)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.clip_text = true
 	return label
@@ -149,8 +146,8 @@ static func heading(parent: Control) -> Label:
 
 static func fit_label(label: Label) -> void:
 	var font := label.get_theme_font("font")
-	for n in range(20,14,-1):
-		var extent := font.get_multiline_string_size(label.text,HORIZONTAL_ALIGNMENT_CENTER,226,n)
+	for n in range(22,14,-1):
+		var extent := font.get_multiline_string_size(label.text,HORIZONTAL_ALIGNMENT_CENTER, label.size.x-4, n)
 		if extent.y <= label.size.y-5.0 or n == 15:
 			label.add_theme_font_size_override("font_size",n)
 			break
@@ -192,6 +189,12 @@ static func caption(parent: Control, area: Rect2, value: String, font_size: int,
 	return label
 
 
+static func inscription(parent: Control, area: Rect2, value: String, font_size: int, color: Color, heavy := true) -> Label:
+	var label := caption(parent, area, value, font_size, color)
+	STYLE.label_style(label, font_size, color, heavy)
+	return label
+
+
 static func hotspot(parent: Control, area: Rect2, accessible_title: String) -> Button:
 	var button := Button.new()
 	button.accessibility_name = accessible_title
@@ -200,26 +203,6 @@ static func hotspot(parent: Control, area: Rect2, accessible_title: String) -> B
 		button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
 	put(parent, button, area)
 	return button
-
-
-func _page_button(area: Rect2, glyph: String, title: String, direction: int) -> Button:
-	var button := hotspot(self, area, title)
-	VISUAL.style_button(button)
-	caption(button, Rect2(Vector2.ZERO, area.size), glyph, 30, GOLD).name = "Arrow"
-	button.pressed.connect(_step_page.bind(direction))
-	button.focus_entered.connect(_update_page_caption.bind(button))
-	button.focus_exited.connect(_update_page_caption.bind(button))
-	button.mouse_entered.connect(_update_page_caption.bind(button))
-	button.mouse_exited.connect(_update_page_caption.bind(button))
-	return button
-
-
-func _update_page_caption(button: Button) -> void:
-	var arrow := button.get_node("Arrow") as Label
-	if button.disabled:
-		arrow.modulate.a = 0.31
-	else:
-		arrow.modulate = Color.WHITE if button.has_focus() or button.is_hovered() else Color(0.85, 0.85, 0.85)
 
 
 func _step_page(direction: int) -> void:
@@ -235,3 +218,13 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if event.keycode == KEY_PAGEUP or event.keycode == KEY_PAGEDOWN:
 		get_viewport().set_input_as_handled()
 		_step_page(-1 if event.keycode == KEY_PAGEUP else 1)
+
+
+static func page_button(parent: Control, area: Rect2, direction: int, move: Callable) -> Button:
+	var title := "Предыдущая страница" if direction < 0 else "Следующая страница"
+	var button := hotspot(parent, area, title)
+	VISUAL.archive_button(button)
+	button.draw.connect(STYLE.arrow.bind(button, direction))
+	button.pressed.connect(move.bind(direction))
+	button.tooltip_text = title
+	return button

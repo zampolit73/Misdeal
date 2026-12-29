@@ -58,9 +58,9 @@ func _ready() -> void:
 	_build_rows()
 	_build_details()
 	_build_relics()
-	_empty = UI.caption(self, Rect2(419, 15, 442, 38), "Здесь появятся завершённые забеги.", 21, UI.COPY)
+	_empty = UI.inscription(self, Rect2(419, 15, 442, 38), "Здесь появятся завершённые забеги.", 21, UI.COPY)
 	_error = UI.VISUAL.plaque(self, Rect2(361, 106, 558, 47))
-	_notice = UI.caption(_error, Rect2(10, 5, 538, 37), "", 17, UI.GOLD)
+	_notice = UI.inscription(_error, Rect2(10, 5, 538, 37), "", 17, UI.GOLD)
 	move_child(_tip, -1)
 	visibility_changed.connect(_hide_tip)
 
@@ -111,40 +111,40 @@ func _build_rows() -> void:
 		var button := UI.hotspot(_details, Rect2(28, 398 + 50 * i, 338, 48), "")
 		button.toggle_mode = true
 		button.button_group = group
-		UI.caption(button, Rect2(10, 0, 52, 48), "", 21, UI.GOLD).name = "Card"
-		UI.caption(button, Rect2(62, 1, 118, 25), "", 17, UI.COPY).name = "Hero"
-		UI.caption(button, Rect2(175, 1, 151, 25), "", 17, UI.GOLD).name = "Outcome"
-		var date := UI.caption(button, Rect2(62, 23, 264, 22), "", 15, UI.COPY)
+		UI.inscription(button, Rect2(10, 0, 52, 48), "", 21, UI.GOLD).name = "Card"
+		UI.inscription(button, Rect2(62, 1, 118, 25), "", 17, UI.COPY).name = "Hero"
+		UI.inscription(button, Rect2(175, 1, 151, 25), "", 17, UI.GOLD).name = "Outcome"
+		var date := UI.inscription(button, Rect2(62, 23, 264, 22), "", 15, UI.COPY, false)
 		date.name = "Date"
 		date.clip_text = true
 		button.pressed.connect(_select.bind(i))
 		_rows.append(button)
-	_previous = _page_button(Rect2(40, 499, 72, 39), "‹", "Предыдущая страница", -1)
-	_page_label = UI.caption(_details, Rect2(112, 498, 164, 39), "", 19, UI.GOLD)
-	_next = _page_button(Rect2(276, 499, 72, 39), "›", "Следующая страница", 1)
+	_previous = UI.page_button(_details, Rect2(40, 499, 72, 39), -1, _step_page)
+	_page_label = UI.inscription(_details, Rect2(112, 498, 164, 39), "", 21, UI.STYLE.IVORY)
+	_next = UI.page_button(_details, Rect2(276, 499, 72, 39), 1, _step_page)
 
 
 func _build_details() -> void:
-	_hero = UI.caption(_details, Rect2(485, 14, 157, 36), "", 23, UI.COPY)
-	_outcome = UI.caption(_details, Rect2(641, 14, 216, 36), "", 21, UI.GOLD)
-	_date = UI.caption(_details, Rect2(490, 57, 359, 33), "", 18, UI.COPY)
+	_hero = UI.inscription(_details, Rect2(485, 14, 157, 36), "", 23, UI.COPY)
+	_outcome = UI.inscription(_details, Rect2(641, 14, 216, 36), "", 21, UI.GOLD)
+	_date = UI.inscription(_details, Rect2(490, 57, 359, 33), "", 18, UI.COPY, false)
 	_date.clip_text = true
-	_summary = UI.caption(_details, Rect2(490, 72, 359, 22), "", 16, UI.COPY)
-	UI.caption(_details, Rect2(393, 399, 236, 30), "Отряд", 22, UI.GOLD)
-	_style = UI.caption(_details, Rect2(380, 496, 262, 22), "", 16, UI.COPY)
-	_oath = UI.caption(_details, Rect2(380, 517, 262, 22), "", 16, UI.COPY)
-	UI.caption(_details, Rect2(936, 399, 310, 30), "Ставки Волшебника", 21, UI.GOLD)
-	_wagers = UI.caption(_details, Rect2(933, 436, 316, 32), "", 20, UI.COPY)
-	_last_deal = UI.caption(_details, Rect2(935, 472, 312, 58), "", 17, UI.COPY)
+	_summary = UI.inscription(_details, Rect2(490, 72, 359, 22), "", 16, UI.COPY, false)
+	UI.inscription(_details, Rect2(393, 399, 236, 30), "Отряд", 22, UI.GOLD)
+	_style = UI.inscription(_details, Rect2(380, 496, 262, 22), "", 16, UI.COPY, false)
+	_oath = UI.inscription(_details, Rect2(380, 517, 262, 22), "", 16, UI.COPY, false)
+	UI.inscription(_details, Rect2(936, 399, 310, 30), "Ставки Волшебника", 21, UI.GOLD)
+	_wagers = UI.inscription(_details, Rect2(933, 436, 316, 32), "", 20, UI.COPY)
+	_last_deal = UI.inscription(_details, Rect2(935, 472, 312, 58), "", 17, UI.COPY, false)
 	_last_deal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 
 func _build_relics() -> void:
-	_loot_label = UI.caption(_details, Rect2(661, 399, 244, 30), "", 21, UI.GOLD)
-	_relic_prev = _relic_arrow(650, "‹", "Предыдущие реликвии", -1)
+	_loot_label = UI.inscription(_details, Rect2(661, 399, 244, 30), "", 21, UI.GOLD)
+	_relic_prev = _relic_arrow(650, "Предыдущие реликвии", -1)
 	for i in RELIC_SLOTS:
 		var button := UI.hotspot(_details, Rect2(0, 440, 65, 82), "")
-		UI.VISUAL.style_button(button)
+		UI.VISUAL.archive_button(button)
 		var icon := UI.picture(button, null, Rect2(6, 6, 53, 70))
 		icon.name = "Icon"
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -154,18 +154,17 @@ func _build_relics() -> void:
 		button.mouse_exited.connect(_hide_tip.bind(button))
 		button.focus_exited.connect(_hide_tip.bind(button))
 		_relics.append(button)
-	_relic_next = _relic_arrow(886, "›", "Следующие реликвии", 1)
+	_relic_next = _relic_arrow(886, "Следующие реликвии", 1)
 	_tip = UI.VISUAL.plaque(self, Rect2(360, 102, 560, 125))
-	_tip_title = UI.caption(_tip, Rect2(20, 9, 520, 32), "", 22, UI.GOLD)
-	_tip_body = UI.caption(_tip, Rect2(20, 40, 520, 76), "", 17, UI.COPY)
+	_tip_title = UI.inscription(_tip, Rect2(20, 9, 520, 32), "", 22, UI.GOLD)
+	_tip_body = UI.inscription(_tip, Rect2(20, 40, 520, 76), "", 17, UI.COPY, false)
 	_tip_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_tip.hide()
 
 
-func _relic_arrow(x: int, glyph: String, title: String, direction: int) -> Button:
+func _relic_arrow(x: int, title: String, direction: int) -> Button:
 	var button := UI.hotspot(_details, Rect2(x, 446, 32, 70), title)
-	button.text = glyph
-	button.add_theme_font_size_override("font_size", 30)
+	button.draw.connect(UI.STYLE.arrow.bind(button, direction))
 	button.pressed.connect(_show_relics.bind(direction))
 	return button
 
@@ -233,8 +232,6 @@ func _show_page(page: int) -> void:
 		button.tooltip_text = button.accessibility_name
 	_previous.disabled = _page == 0
 	_next.disabled = _page + 1 >= total
-	_update_arrow(_previous)
-	_update_arrow(_next)
 	_page_label.text = "%d / %d" % [_page + 1, total] if total > 0 else "—"
 	_details.visible = total > 0
 	_empty.visible = total == 0
@@ -253,7 +250,7 @@ func _select(index: int) -> void:
 		return
 	_rows[index].set_pressed_no_signal(true)
 	for row in _rows:
-		UI.VISUAL.style_button(row, row == _rows[index])
+		UI.VISUAL.archive_button(row, row == _rows[index])
 	var record := _records[number]
 	_path.present(record)
 	_hero.text = _hero_name(record.role)
@@ -312,23 +309,6 @@ func _relic_icon(id: String) -> Texture2D:
 			var image := source.get_image()
 			_relic_textures[id] = ImageTexture.create_from_image(image.get_region(image.get_used_rect()))
 	return _relic_textures.get(id) as Texture2D
-
-
-func _page_button(area: Rect2, glyph: String, title: String, direction: int) -> Button:
-	var button := UI.hotspot(_details, area, title)
-	UI.VISUAL.style_button(button)
-	UI.caption(button, Rect2(Vector2.ZERO, area.size), glyph, 30, UI.GOLD).name = "Arrow"
-	button.pressed.connect(_step_page.bind(direction))
-	button.focus_entered.connect(_update_arrow.bind(button))
-	button.focus_exited.connect(_update_arrow.bind(button))
-	button.mouse_entered.connect(_update_arrow.bind(button))
-	button.mouse_exited.connect(_update_arrow.bind(button))
-	return button
-
-
-func _update_arrow(button: Button) -> void:
-	var label := button.get_node("Arrow") as Label
-	label.modulate.a = 0.30 if button.disabled else (1.0 if button.has_focus() or button.is_hovered() else 0.75)
 
 
 func _step_page(direction: int) -> void:
