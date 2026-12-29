@@ -2,10 +2,10 @@
   "profile": "windows-x64",
   "reviewed_on": "2026-12-29",
   "publication": false,
-  "workflow": "https://github.com/zampolit73/Misdeal/actions/runs/52468167712",
-  "inventory": "https://github.com/zampolit73/Misdeal/actions/runs/52468167606",
+  "workflow": "https://github.com/zampolit73/Misdeal/actions/runs/52469510593",
+  "inventory": "https://github.com/zampolit73/Misdeal/actions/runs/52469293180",
   "review": "Inspected the Windows x64 release-template export in isolation. All PCK sources trace to Git paths or Godot-generated files. All imported IDs match source URIs. No unassigned baseline paths, external DLLs, GUT, tools root, source_archive, tests, project registry or authoring prompts in the pack. Four Liberation Serif faces. Keep all staged notices at the listed relative paths beside the two binaries. The project-specific retained dev/QA references include audio probes, trial scenes, QA hub, arena variants, dealer and table components. These are accounted for under the game's rights review, with no separate distribution of sources authorized. The QA velvet shader is registered separately. Runtime dependency retention is conservative. This is not a minimal size, gameplay, licensing opinion or publication approval. For any rebuild check the staged bytes and review differences before shipping.",
-  "revision": "a714ff921a8884ee0a8d40f70ed3db1ca79825df",
+  "revision": "5bcad7d9d5de7eddaa1a99b071f14ffe415ab362",
   "baseline_matches": {
     "direct": [],
     "import_or_remap": [],
@@ -594,6 +594,7 @@
     "scripts/dev/warden_balance_audit.gd",
     "scripts/qa/act_one_film.gd",
     "scripts/qa/archive_film.gd",
+    "scripts/qa/ash_rest_film.gd",
     "scripts/qa/crown_film.gd",
     "scripts/qa/dealer_hands_qa.gd",
     "scripts/qa/fate_camera_qa.gd",
@@ -713,7 +714,7 @@
   ],
   "binaries": {
     "Misdeal.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
-    "Misdeal.pck": "8a33cbe9e8e134412278c076e8b821468a3239c939f88e9a6f5be033b75f4bcf"
+    "Misdeal.pck": "37179c8d505982a2122a9b4c6ccccd0bb47fe0fc28e9471ede57151edb12d190"
   },
   "notices": {
     "THIRD_PARTY_NOTICES.md": "9435d511d3c29576090c279ff81ab14d6711254c3b2d381f9f10c26d8d6cccc7",
