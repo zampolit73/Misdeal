@@ -109,9 +109,42 @@ func run() -> void:
 	hub._show_group("СОБЫТИЯ")
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(destination+"/search.png")
+	await _capture_challenges()
 	print("QA_HUB_NATIVE_PASS: ",entries.size()," indexed routes; ",travelled," actual Travel launch/return; ",exercised," live cards prepared; actual event/battle/reward/fate/end launch/replay/return; isolated save+memory")
 	# Remove the developer session and verify its original singleton references.
 	session.queue_free()
 	await process_frame
 	assert(SAVE.shared==previous_save and MEMORY.shared==previous_memory)
 	quit()
+
+
+func _capture_challenges() -> void:
+	# Separate, in-memory evidence profile. Never replace the archive singleton.
+	var archive_script: GDScript = load("res://scripts/core/wizard_archive.gd")
+	var profile: RefCounted = archive_script.new()
+	profile.history["demo"] = {"won": true, "role": "knight", "oath": 1}
+	for id in ["trio_xiii", "first_step", "first_battle", "first_victory", "first_relic", "three_relics", "trio_formed"]:
+		profile.achievements[id] = {"run_uid": "demo", "earned_at": "2026-12-29T12:00:00"}
+	profile.relics = {"dead_mans_shield": true, "blind_quiver": true, "harvest_ring": true}
+	var screen := (load("res://scenes/archive/wizard_archive.tscn") as PackedScene).instantiate() as Control
+	screen._archive = profile
+	screen.opens_over_table = true
+	root.add_child(screen)
+	screen._tabs[3].pressed.emit()
+	var page: Control = screen._challenges
+	for shot in ["styles", "awards", "second", "oaths"]:
+		match shot:
+			"awards":
+				page._navigation[1].pressed.emit()
+				page._collection_buttons[1].pressed.emit()
+			"second":
+				page._achievement_next.pressed.emit()
+				page._collection_buttons[2].pressed.emit()
+			"oaths":
+				page._navigation[2].pressed.emit()
+				page._buttons[4].pressed.emit()
+		await create_timer(1.1).timeout
+		await RenderingServer.frame_post_draw
+		var result := root.get_texture().get_image().save_png(destination + "/challenges_" + shot + ".png")
+		assert(result == OK)
+	screen.free()

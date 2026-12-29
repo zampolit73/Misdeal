@@ -113,13 +113,14 @@ func test_all_24_predicates_and_page_navigation() -> void:
 	screen._tabs[3].pressed.emit()
 	var page: Control = screen._challenges
 	assert_eq(page._achievement_page_count(), 2)
-	assert_eq(page._achievement_heading.text, "Все достижения 24/24  ›")
-	assert_eq(page._buttons.size(), 12, "Original 3 + 4 + 5 overview")
+	assert_eq(page._achievement_heading.text, "24/24")
+	assert_eq(page._buttons.size(), 8, "Three statues and five oath seals")
 	assert_eq(page._count.text, "Открыто 30 / 32")
-	assert_eq(page._entries[11].status, "ПРОЙДЕНО")
-	for slot in range(3, 7):
-		assert_false(page._buttons[slot].has_node("AchievementNamePlate"))
-		assert_eq(page._entries[slot].id, CATALOG.ENTRIES[slot - 3][0])
+	assert_eq(page._entries[7].status, "ПРОЙДЕНО")
+	assert_eq(page._navigation.size(), 3)
+	assert_eq(page._stage.styles.size(), 3)
+	assert_eq(page._stage.oaths.size(), 5)
+	assert_eq(page.STAGE.MEDAL_IDS, CATALOG.ENTRIES.map(func(entry: Array) -> String: return entry[0]))
 	var before: Dictionary = profile.achievements.duplicate(true)
 	var saved_before := FileAccess.get_file_as_string(_path)
 	page._open_collection.pressed.emit()
@@ -144,12 +145,10 @@ func test_all_24_predicates_and_page_navigation() -> void:
 			assert_eq(page._condition.text, CATALOG.condition(page._collection_entries[slot].id))
 			assert_eq(page._title.get_visible_line_count(), page._title.get_line_count(), page._title.text)
 			assert_true(page._condition.get_content_height() <= page._condition.size.y, page._condition.text)
-			var label := button.get_node("AchievementNamePlate/AchievementName") as Label
-			assert_eq(label.get_theme_font_size("font_size"), 16)
-			assert_eq(label.max_lines_visible, 2)
-			assert_false(label.text.is_empty())
-			assert_true(label.get_line_count() <= 2, label.text)
-			assert_eq(label.get_visible_line_count(), label.get_line_count(), label.text)
+			var coin := page._seal.texture as AtlasTexture
+			assert_eq(coin.atlas, page.STAGE.EARNED)
+			assert_eq(coin.region, Rect2((slot % 6) * 192, (number * 2 + floori(slot / 6.0)) * 192, 192, 192))
+			assert_string_contains(button.accessibility_name, CATALOG.title(page._collection_entries[slot].id))
 			assert_true(button.tooltip_text.contains(CATALOG.title(page._collection_entries[slot].id)))
 		if number == 0:
 			page._achievement_next.pressed.emit()
@@ -178,19 +177,18 @@ func test_collection_esc_page_keys_and_tab_switch_preserve_overview() -> void:
 	add_child_autofree(screen)
 	screen._tabs[3].pressed.emit()
 	var page: Control = screen._challenges
-	page._buttons[11].pressed.emit()
+	page._navigation[2].pressed.emit()
+	page._buttons[7].pressed.emit()
 	var previous_title: String = page._title.text
 	page._open_collection.pressed.emit()
-	assert_eq(page._achievement_heading.text, "Все достижения 1/24  ›")
+	assert_eq(page._achievement_heading.text, "1/24")
 	assert_eq(page._collection_entries[4].id, "first_step")
 	page._collection_buttons[4].pressed.emit()
 	assert_eq(page._status.text, "ВЫПОЛНЕНО")
-	var unlocked_seal: Texture2D = page._collection_buttons[4].get_node("Seal").texture
-	assert_true(unlocked_seal.resource_path.ends_with("_open.png"))
+	assert_eq(page._stage.medals[4].atlas, page.STAGE.EARNED)
 	page._collection_buttons[0].pressed.emit()
 	assert_eq(page._status.text, "ЗАКРЫТО")
-	var locked_seal: Texture2D = page._collection_buttons[0].get_node("Seal").texture
-	assert_true(locked_seal.resource_path.ends_with("_locked.png"))
+	assert_eq(page._stage.medals[0].atlas, page.STAGE.LOCKED)
 	var down := InputEventKey.new()
 	down.keycode = KEY_PAGEDOWN
 	down.pressed = true
@@ -268,3 +266,41 @@ func test_legacy_relic_milestone_needs_the_original_thirteen_not_just_any_thirte
 	state.artifact_ids = CATALOG.LEGACY_RELIC_IDS.duplicate()
 	profile.observe_checkpoint(state, "legacy_relics", DATE)
 	assert_true(profile.has_achievement("all_relics"))
+
+
+func test_partial_sanctuary_dates_progress_and_interrupted_navigation() -> void:
+	profile.relics = {"dead_mans_shield": true, "blind_quiver": true, "harvest_ring": true}
+	profile.achievements["trio_xiii"] = {"run_uid": "dated", "earned_at": DATE}
+	profile.achievements["first_step"] = {"run_uid": "legacy", "earned_at": ""}
+	var snapshot: Dictionary = profile.achievements.duplicate(true)
+	var screen := SCREEN.instantiate() as Control
+	screen.opens_over_table = true
+	add_child_autofree(screen)
+	screen._tabs[3].pressed.emit()
+	var page: Control = screen._challenges
+	assert_eq(page._stage.relic_icons.size(), 3)
+	assert_eq(page._stage.latest_id, "trio_xiii")
+	for i in 8:
+		if i == 3:
+			page._navigation[2].pressed.emit()
+		page._buttons[i].pressed.emit()
+		await get_tree().process_frame
+		assert_not_null(page._seal.texture)
+		assert_lte(page._condition.get_content_height(), int(page._condition.size.y), page._condition.text)
+		assert_lte(page._effect.get_content_height(), int(page._effect.size.y), page._effect.text)
+	page._navigation[1].pressed.emit()
+	page._collection_buttons[1].pressed.emit()
+	assert_eq(page._date.text, "27.11.2026")
+	page._collection_buttons[4].pressed.emit()
+	assert_eq(page._date.text, "")
+	page._achievement_next.pressed.emit()
+	page._collection_buttons[2].pressed.emit()
+	assert_eq(page._effect.text, "Открыто 3 из 13")
+	page._navigation[0].pressed.emit()
+	page._navigation[2].pressed.emit()
+	assert_eq(page._selected, 7)
+	assert_eq(page._status.text, "ЗАКРЫТО")
+	screen._tabs[0].pressed.emit()
+	assert_false(page._stage.is_processing())
+	assert_eq(profile.achievements, snapshot)
+	assert_eq(profile.highest_oath(), 0)

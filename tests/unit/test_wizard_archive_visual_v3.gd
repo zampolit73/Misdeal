@@ -89,10 +89,11 @@ func test_partial_profile_real_artwork_and_four_native_pages() -> void:
 	screen._tabs[3].pressed.emit()
 	_assert_page(screen, 3)
 	var challenges: Control = screen._challenges
-	assert_eq(challenges._buttons.size(), 12)
+	assert_eq(challenges._buttons.size(), 8)
 	assert_eq(challenges._status.text, "ОТКРЫТО")
 	assert_eq(challenges._condition.get_theme_color("default_color"), VISUAL.COPY)
 	assert_null(challenges._seal.material)
+	challenges._navigation[2].pressed.emit()
 	challenges._buttons.back().pressed.emit()
 	assert_eq(challenges._status.text, "ЗАКРЫТО")
 	screen._tabs[0].pressed.emit()

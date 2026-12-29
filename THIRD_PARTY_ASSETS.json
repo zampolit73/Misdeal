@@ -4243,6 +4243,26 @@
         "assets/pixel/ui/chronicle_path/effects.webp": "dfa06109d2c73cfbadd49da64e4f5e9f7634784eae21b4dc916410a8fd4c40d0",
         "assets/pixel/ui/chronicle_path/path.webp": "332c8006e3386ecd58d045eab690a6602677b8f93c475b139417b41a47d919be"
       }
+    },
+    {
+      "id": "challenges-sanctuary-b",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ChatGPT ImageGen",
+      "revision": "2026-12-29 / Challenges 4.0 B, WebP scenery and two 6x4 medal atlases",
+      "obtained_on": "2026-12-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original Misdeal art and project-rendered medals from Misdeal_Challenges_40_B_Source.zip. No external art, font or plugin added. Source hashes in registry. Commercial release review remains separate.",
+      "evidence": "docs/VISUAL_ASSET_REGISTRY.md",
+      "files": {
+        "assets/pixel/ui/challenge_sanctuary/arcade.webp": "6b75e69d7f27264c70a565af865b0ce1f0f78f581c93e94c8744dfeffc6d9324",
+        "assets/pixel/ui/challenge_sanctuary/candle.webp": "067a85da81ed145cef5c690f91718d03c7332adb7fe5d6d49b6d5f3ee18e7ddd",
+        "assets/pixel/ui/challenge_sanctuary/earned.webp": "244b01d56f7bfb652602795b9ea5fbb4ee7ccf29f0c1d21a42a41e6611c6d71b",
+        "assets/pixel/ui/challenge_sanctuary/locked.webp": "ccf49f0c44b44694b60b8ccf7be2b3a69ab4ccada4b5665e19a376435c7a18f9",
+        "assets/pixel/ui/challenge_sanctuary/nave.webp": "686dbc39e0492759971ca5a798dd0fc18a5252ab59659e5c383a04e9715ad697"
+      }
     }
   ],
   "release": {
