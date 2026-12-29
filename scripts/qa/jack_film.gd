@@ -97,7 +97,19 @@ func _record(tag: String, movie: bool) -> void:
 			var up := key.duplicate() as InputEventKey
 			up.pressed = false
 			get_viewport().push_input(up,true)
+		if index==chosen+49:
+			var act: RefCounted = props.bond
+			if act.outcome!=outcome or act.loose!=(slot==2): return fail("wrong pendant")
+			if act.pin_error>.0001: return fail("ring drift")
+			if slot==0 and (act.kit.gauze.scale.z<1.45 or act.kit.collar.position.z<.45): return fail("dressing")
+			if slot==1 and act.kit.collar.position.z>-.84: return fail("retreat")
+			if slot==2 and (not is_equal_approx(act.kit.tag.position.y,act.FLOOR) or act.kit.tag.position.x<1.0 or not act.kit.tag.rotation.is_zero_approx()): return fail("medal landing")
 		if index==chosen+78:
+			var rite: RefCounted = props.bond
+			print("HAND ",tag," ",rite.samples," ",rite.grip_error," PIN ",rite.pin_error)
+			for h in 2:
+				if rite.samples[h]<15 or rite.grip_error[h]>.055: return fail("hand slip")
+			if rite.scene.visible or rite.ash.ash.visible or rite.glint.light_energy>.001 or rite.shadows.any(func(n: Node3D) -> bool: return n.visible): return fail("residue")
 			if deal.pressed_mask!=rest or deal.collected!=rest or deal.taken_touch!=rest or deal.chosen!=slot or deal.contact_error>0.012 or deal.press_error>9.0: return fail("pickup")
 			for n in count:
 				if cards[n].get_node("TablePrint").visible!=(n==slot): return fail("wrong choice")

@@ -34,6 +34,8 @@ const CROWN := preload("res://scripts/event/crown_rite.gd")
 var crown: CROWN
 const ASH_REST := preload("res://scripts/event/ash_rest_rite.gd")
 var embers: ASH_REST
+const JACK := preload("res://scripts/event/jack_rite.gd")
+var bond: JACK
 var fire := _metal("ff923a",2.0)
 var gold := _metal("e9ab55",0.48)
 var flint := _metal("615851",0.08)
@@ -52,6 +54,10 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 	story = kind
 	rescue = available
 	grip = GRASP.new(get_parent().body_study)
+	if key=="jack":
+		bond = JACK.new(self,grip,assembly,mechanism,detail)
+		parts.append(assembly)
+		return
 	if key=="ash_rest":
 		embers = ASH_REST.new(self,grip,assembly,mechanism,detail,rescue)
 		parts.append(assembly)
@@ -252,24 +258,6 @@ func _build() -> void:
 		"last_signal":
 			_brazier(true)
 			light.light_color = Color("ff7538")
-		"jack":
-			# Stitched leather collar with a removable brass paw tag.
-			for i in 28:
-				var a := i*TAU/28.0
-				var stud := _pivot(assembly,Vector3(0.74*sin(a),0.143,0.55*cos(a)))
-				stud.rotation.y = a
-				_block(stud,Vector3(0.18,0.24,0.044),Vector3.ZERO,leather)
-				for k: int in [-1,1]:
-					_block(stud,Vector3(0.126,0.009,0.015),Vector3(0,k*0.085,0.026),ivory)
-				if i%2==0: _stone(stud,Vector3(0,0,0.031),0.031,gold)
-			_rim(assembly,0.14,0.031,brass,Vector3(-0.74,0.164,0)).rotation.z = PI*0.5
-			mechanism.position = Vector3(0,0.25,0.54)
-			var tag := _medal(mechanism,Vector3.ZERO,0.243,brass)
-			tag.rotation.x = 0.79
-			_stone(tag,Vector3(0,0.058,0.038),0.064,coal).scale = Vector3(1.13,0.28,1)
-			for k in 3:
-				_stone(tag,Vector3(0.077*(k-1),0.057,-0.068+0.026*absf(k-1)),0.028,coal)
-			handle = Vector3(-0.74,0.28,0)
 		"rattling_bridge":
 			for s: int in [-1,1]:
 				for d: int in [-1,1]:
@@ -435,11 +423,6 @@ func _respond(x: float, pulse: float) -> void:
 				mechanism.position.x = -0.5*x
 				handle = mechanism.position+Vector3(-0.76,0.20,0)
 			elif choice==0: mechanism.rotation.y = 0.17*pulse
-		"jack":
-			mechanism.rotation.z = 0.14*sin(age*3.1)*(1.0-x)
-			mechanism.position = Vector3(0.61*x if choice==2 else 0.0,0.25+0.235*pulse,0.54+0.22*x)
-			if choice==0: assembly.rotation.x = -0.16*pulse
-			if choice==1: mechanism.rotation.x = -0.74*x
 		"rattling_bridge":
 			for i in pieces.size():
 				var sag := sin(PI*i/10.0)
@@ -541,6 +524,11 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	age = t
 	after = minf(elapsed,t-SETTLE) if selected>=0 else -1.0
 	choice = selected if after>=0.0 else -1
+	if bond!=null:
+		bond.advance(age,elapsed if selected>=0 else -1.)
+		contact = bond.contact
+		get_parent().call("_update_contact")
+		return
 	if embers!=null:
 		embers.advance(age,elapsed if selected>=0 else -1.)
 		contact = embers.contact
@@ -578,7 +566,7 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	var release_weight := smoothstep(1.08,1.32,after)
 	var x := smoothstep(0.0,0.73,after)
 	var pulse := sin(PI*x)
-	var hand := 0 if key in ["jack","banner_seamstress","gravedigger_shop","unsent_letters","last_signal"] else 1
+	var hand := 0 if key in ["banner_seamstress","gravedigger_shop","unsent_letters","last_signal"] else 1
 	var side := 2.0*hand-1.0
 	var intent := -1.0 if refused else (0.65 if choice==1 else 1.0)
 	var carry := 1.0-enter+lift
@@ -701,14 +689,6 @@ func _embellish() -> void:
 			for j in 3:
 				var log_piece := _disc(mechanism,0.055,0.744,oak,Vector3(0,0.283+0.032*j,0),8)
 				log_piece.rotation = Vector3(0.06,j*1.21,PI/2)
-		"jack":
-			_rim(assembly,0.091,0.02,brass,Vector3(0,0.269,0.559)).rotation.z = PI/2
-			var buckle := _pivot(assembly,Vector3(-0.52,0.152,0.396))
-			buckle.rotation.y = -0.57
-			for s: int in [-1,1]:
-				_block(buckle,Vector3(0.057,0.271,0.058),Vector3(0.115*s,0,0.032),trim)
-				_block(buckle,Vector3(0.271,0.049,0.058),Vector3(0,s*0.12,0.032),trim)
-			_bar(buckle,Vector3(-0.124,0,0.057),Vector3(0.13,0,0.074),0.015,iron)
 		"rattling_bridge":
 			for i in pieces.size():
 				var board := pieces[i]
@@ -798,9 +778,6 @@ func _secondary(x: float, pulse: float, carry: float) -> void:
 	match key:
 		"gravedigger_shop":
 			hinges[0].rotation.x = -mechanism.rotation.x-0.27*recoil
-		"jack":
-			mechanism.rotation.z += recoil*0.47+0.17*carry
-			mechanism.position.x += 0.043*recoil
 		"banner_seamstress":
 			for i in pieces.size():
 				pieces[i].position.y = 0.137+0.028*sin(2.12*i+age*2.1)+0.061*sin(i*1.35-elapsed*11.0)*pulse
