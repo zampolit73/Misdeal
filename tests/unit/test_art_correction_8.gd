@@ -278,10 +278,16 @@ func test_grave_bell_selected_b_is_encounter_local_and_qa_variants_preserve_comb
 	var backdrop: TextureRect = battle.battle_backdrop
 	assert_eq(battle.encounter.arena_id, "graveyard")
 	var approved_b := Image.new()
-	assert_eq(approved_b.load_webp_from_buffer(FileAccess.get_file_as_bytes("res://assets/pixel/battle/arenas/qa_art_correction_84/grave_bell_b.webp")), OK)
-	assert_eq(backdrop.texture.get_image().get_data(), approved_b.get_data(), "Normal Grave Bell battle uses the exact selected B export")
+	assert_eq(approved_b.load_webp_from_buffer(FileAccess.get_file_as_bytes("res://assets/pixel/battle/arenas/grave_bell_v21.webp")), OK)
+	assert_true(backdrop.texture.get_image().get_data() == approved_b.get_data(), "Normal Grave Bell battle uses the exact V2.1 paving export")
 	assert_true(backdrop.living_profile_id.is_empty(), "B must not inherit the original graveyard mask")
-	assert_null(backdrop.material, "B is static until a matching motion treatment is authored")
+	assert_null(backdrop.material, "The moving bell is a separate layer")
+	assert_not_null(backdrop.grave_bell)
+	var bronze := Image.new()
+	assert_eq(bronze.load_webp_from_buffer(FileAccess.get_file_as_bytes("res://assets/pixel/battle/arenas/qa_art_correction_84/grave_bell_b.webp")), OK)
+	if is_instance_valid(backdrop.grave_bell):
+		assert_true(backdrop.grave_bell._casting.get_image().get_data() == bronze.get_data(), "Bell still samples the original bronze")
+		assert_false(backdrop.grave_bell.is_processing(), "Bell rests until the first effective heal")
 
 	var shared := load("res://scripts/battle/authored_backdrop.gd").new() as TextureRect
 	add_child_autofree(shared)
@@ -302,8 +308,10 @@ func test_grave_bell_selected_b_is_encounter_local_and_qa_variants_preserve_comb
 	backdrop.living_finished = true
 	assert_true(preview.setup(battle, "c"))
 	assert_eq(preview.current_variant, "c")
+	assert_null(backdrop.grave_bell)
 	for variant in ["b", "c", "a", "b", "a"]:
 		assert_true(preview.set_variant(variant))
+		assert_eq(is_instance_valid(backdrop.grave_bell), variant == "b", "Only B mounts the bell")
 		assert_eq(backdrop.texture.get_size(), Vector2(1280, 720))
 		assert_eq(backdrop.living_profile_id, "graveyard" if variant == "a" else "")
 		assert_eq(backdrop.material != null, variant == "a")
@@ -311,11 +319,11 @@ func test_grave_bell_selected_b_is_encounter_local_and_qa_variants_preserve_comb
 		assert_true(backdrop.living_finished)
 		assert_false(backdrop.is_processing())
 		if variant == "a":
-			assert_eq(backdrop.texture.get_image().get_data(), original_a.get_image().get_data())
+			assert_true(backdrop.texture.get_image().get_data() == original_a.get_image().get_data(), "Variant A restores the shared graveyard")
 		else:
 			var expected := Image.new()
 			assert_eq(expected.load_webp_from_buffer(FileAccess.get_file_as_bytes(preview.PLATES[variant])), OK)
-			assert_eq(backdrop.texture.get_image().get_data(), expected.get_data())
+			assert_true(backdrop.texture.get_image().get_data() == expected.get_data(), "Exact source pixels for variant " + variant)
 	assert_false(preview.set_variant("unrecognized"))
 	assert_eq(preview.current_variant, "a")
 	assert_eq(battle.units.map(func(unit): return unit.global_position), positions)
@@ -333,22 +341,23 @@ func test_grave_bell_selected_b_is_encounter_local_and_qa_variants_preserve_comb
 	assert_ne(shared.texture, pasture)
 	var ambush := Image.new()
 	assert_eq(ambush.load_webp_from_buffer(FileAccess.get_file_as_bytes(shared.AMBUSH_PLATE_PATH)), OK)
-	assert_eq(shared.texture.get_image().get_data(), ambush.get_data())
-	assert_ne(ambush.get_data(), original_a.get_image().get_data())
+	assert_true(shared.texture.get_image().get_data() == ambush.get_data(), "Ambush loads its own paving")
+	assert_true(ambush.get_data() != original_a.get_image().get_data(), "Ambush paving differs from the shared graveyard")
 	var sky := Rect2i(0, 0, 1280, 315)
-	assert_eq(ambush.get_region(sky).get_data(), original_a.get_image().get_region(sky).get_data())
+	assert_true(ambush.get_region(sky).get_data() == original_a.get_image().get_region(sky).get_data(), "Ambush keeps the original skyline")
 	assert_eq(shared.living_profile_id, "graveyard")
 	assert_not_null(shared.material)
 	# The Grave Bell exception is encounter-local; Last Bell remains its own arena.
 	shared.set_arena_id("graveyard", "grave_bell")
-	assert_eq(shared.texture.get_image().get_data(), approved_b.get_data())
+	assert_true(shared.texture.get_image().get_data() == approved_b.get_data(), "Returning to Grave Bell restores V2.1")
 	assert_true(shared.living_profile_id.is_empty())
 	assert_null(shared.material)
 	shared.set_arena_id("last_bell")
+	assert_null(shared.grave_bell)
 	assert_eq(shared.arena_id, "last_bell")
-	assert_ne(shared.texture.get_image().get_data(), approved_b.get_data())
+	assert_true(shared.texture.get_image().get_data() != approved_b.get_data(), "Last Bell has a distinct backdrop")
 	# Candidate C remains a distinct reversible QA alternative.
-	assert_ne(preview.candidates.b.get_image().get_data(), preview.candidates.c.get_image().get_data())
+	assert_true(preview.candidates.b.get_image().get_data() != preview.candidates.c.get_image().get_data(), "B and C remain visually distinct")
 
 
 func test_funeral_procession_selected_b_is_encounter_local_and_preserves_last_rite() -> void:
