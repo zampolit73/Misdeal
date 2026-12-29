@@ -25,6 +25,7 @@ var _back_button: Button
 
 
 func _ready() -> void:
+	add_to_group("achievement_notice_blocker")
 	var design: Dictionary = RELIQUARY.LAYOUT.data
 	var canvas := Vector2(design.resolution[0], design.resolution[1])
 	_reliquary_plate = RELIQUARY.asset(design.plate)

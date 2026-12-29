@@ -304,3 +304,29 @@ func test_partial_sanctuary_dates_progress_and_interrupted_navigation() -> void:
 	assert_false(page._stage.is_processing())
 	assert_eq(profile.achievements, snapshot)
 	assert_eq(profile.highest_oath(), 0)
+
+
+func test_archive_pauses_active_notice_and_preserves_pending_awards() -> void:
+	var notice := NOTICE.new()
+	add_child_autofree(notice)
+	notice.enqueue(["first_step"])
+	assert_true(notice._panel.visible)
+	var screen := SCREEN.instantiate() as Control
+	screen.opens_over_table = true
+	add_child_autofree(screen)
+	screen._tabs[3].pressed.emit()
+	notice._process(0.0)
+	assert_false(notice._panel.visible)
+	assert_true(notice._timer.paused)
+	notice.enqueue(["first_battle"])
+	screen._challenges.open_collection()
+	notice._process(0.0)
+	assert_false(notice._panel.visible)
+	assert_eq(notice._queue.size(), 1)
+	screen.hide()
+	notice._process(0.0)
+	assert_false(notice._timer.paused)
+	assert_true(notice._panel.visible)
+	assert_eq(notice._names.text, CATALOG.title("first_step"))
+	notice._show_next()
+	assert_eq(notice._names.text, CATALOG.title("first_battle"))
