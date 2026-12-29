@@ -54,15 +54,42 @@ func _init(parent: Node3D, scene: Node3D, belt: Node3D, medal: Node3D) -> void:
 	_dressing(scene)
 	_apothecary(scene)
 
+# Broad breast plate in front, narrow flexible strap behind. The back
+# edge sits below the Keeper's hanging fold even on the retreat.
+func _width(z: float) -> float:
+	return .395+.605*smoothstep(-.72,.51,z)
+
+func _band(section: PackedVector2Array, finish: Material) -> void:
+	var arrays := CRAFT.turn(section).surface_get_arrays(0)
+	var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	for i in vertices.size():
+		var v := vertices[i]
+		var width := _width(v.z)
+		var slope := (_width(v.z+.001)-_width(v.z-.001))*500.
+		var n := normals[i]
+		n.y /= width
+		n.z -= v.y*slope*n.y
+		normals[i] = n.normalized()
+		vertices[i].y *= width
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	host._piece(collar,mesh,finish,BACKING).scale = AXES
+
 func _strap() -> void:
 	# Continuous rounded section, with a rolled rim over a darker suede lining.
 	var cross := PackedVector2Array([Vector2(.915,.067),Vector2(.941,.013),Vector2(.994,.009),
 		Vector2(1.,.072),Vector2(1.,.504),Vector2(.983,.555),Vector2(.928,.553),
 		Vector2(.915,.512),Vector2(.915,.067)])
-	host._piece(collar,CRAFT.turn(cross),hide,BACKING).scale = AXES
+	_band(cross,hide)
 	for y: float in [.047,.52]:
-		host._rim(collar,1.,.036,piping,BACKING+Vector3.UP*y).scale = AXES
-	host._piece(collar,CRAFT.turn(PackedVector2Array([Vector2(.914,.522),Vector2(.914,.035)])),dark,BACKING).scale = AXES
+		var edge := PackedVector2Array()
+		for k in 11:
+			edge.append(Vector2(1.,y)+.036*Vector2.from_angle(TAU*k/10.))
+		_band(edge,piping)
+	_band(PackedVector2Array([Vector2(.914,.522),Vector2(.914,.035)]),dark)
 	# Double saddle stitch. Batch the thread into one mesh.
 	var batch := MultiMesh.new()
 	batch.transform_format = MultiMesh.TRANSFORM_3D
@@ -72,14 +99,15 @@ func _strap() -> void:
 	batch.instance_count = 144
 	for i in 72:
 		var a := TAU*i/72.
+		var width := _width(cos(a))
 		var normal := Vector3(sin(a),0,cos(a))/AXES
 		var frame := Basis(Vector3.UP,atan2(normal.x,normal.z))
 		var p := BACKING+Vector3(sin(a),0,cos(a))*AXES
 		for j in 2:
-			batch.set_instance_transform(2*i+j,Transform3D(frame*Basis(Vector3.BACK,.073),p+Vector3.UP*(.114+j*.34)))
+			batch.set_instance_transform(2*i+j,Transform3D(frame*Basis(Vector3.BACK,.073),p+Vector3.UP*(.114+j*.34)*width))
 		if i%4!=0 or i==0: continue
-		var rivet: Node3D = host._pivot(collar,p+Vector3.UP*.281)
-		rivet.basis = frame
+		var rivet: Node3D = host._pivot(collar,p+Vector3.UP*(.281*width))
+		rivet.basis = frame.scaled(Vector3.ONE*sqrt(width))
 		host._stone(rivet,Vector3.ZERO,.076,bronze).scale.z = .54
 		host._stone(rivet,Vector3.BACK*.027,.05,brass).scale.z = .57
 	var seams := MultiMeshInstance3D.new()
