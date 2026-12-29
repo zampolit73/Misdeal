@@ -225,6 +225,11 @@ func _run() -> void:
 	wave_driver.ui.update_live(0.0)
 	if not verify(wave_driver.ui.hud_stages.get("knight", -1) == 0 and wave_driver.ui.notice_text.is_empty() and not wave_driver.ui.hud.notice_panel.visible, "wave II starts at I without a false transition"): return
 	print("UX07_WAVE_HUD_PASS: real wave I transition, intermission reset, wave II initial stage")
+	# This run ends mid-wave, before the usual end-of-battle ambience fade.
+	waves.process_mode = Node.PROCESS_MODE_DISABLED
+	var voices: Array[AudioStreamPlayer] = []
+	voices.assign(waves.find_children("*", "AudioStreamPlayer", true, false))
+	await root.get_node("SoundDirector").release_for_exit(voices)
 	await cleanup_battle(waves)
 
 	print("COMBAT_PLANNING_CAMPAIGN_NATIVE_PASS: %d encounters + solo/duo/trio + special fallback + two-wave handoff" % count)

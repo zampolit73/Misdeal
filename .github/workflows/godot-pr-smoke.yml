@@ -320,7 +320,7 @@ jobs:
           log="$RUNNER_TEMP/misdeal-smart-qa/d416-table.log"
           timeout 45s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
             env LIBGL_ALWAYS_SOFTWARE=1 /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
-            --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility \
+            --audio-driver Dummy --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility \
             --script res://scripts/dev/d416_capture_clean_table.gd -- "$out" 2>&1 | tee "$log"
           grep -Fq 'D416_CLEAN_TABLE_CAPTURE_PASS' "$log"
           ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$log"
@@ -338,7 +338,7 @@ jobs:
           log="$RUNNER_TEMP/misdeal-smart-qa/d417-motion.log"
           timeout 60s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
             env LIBGL_ALWAYS_SOFTWARE=1 /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
-            --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --fixed-fps 60 \
+            --audio-driver Dummy --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --fixed-fps 60 \
             --script res://scripts/dev/d417_capture_ui_motion.gd -- "$frames" 2>&1 | tee "$log"
           grep -Fq 'D417_UI_MOTION_CAPTURE_PASS' "$log"
           ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$log"
@@ -351,6 +351,23 @@ jobs:
           for index in 005 014 017 023 030 044; do
             cp "$frames/$index.png" "$out/"
           done
+
+      - name: Verify mixer cleanup after native routes and captures
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Some checks are optional in fast mode. Godot can report a leak
+          # after the script's PASS marker and still return exit code zero.
+          failed=0
+          for name in campaign-planning class-select cards d412-live-route d416-table d417-motion; do
+            log="$RUNNER_TEMP/misdeal-smart-qa/$name.log"
+            if [[ -f "$log" ]] && grep -Ei 'ObjectDB instances? (were |was )?leaked|resources? still in use at exit' "$log"; then
+              echo "::error::Godot retained objects or resources on exit in $name"
+              failed=1
+            fi
+          done
+          exit "$failed"
 
       - name: Capture actual current Godot scene screenshots
         if: needs.select.outputs.mode == 'visual' || needs.select.outputs.mode == 'release'

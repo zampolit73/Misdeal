@@ -119,6 +119,7 @@ func _verify() -> void:
 		selection.queue_free()
 		quit(1)
 		return
-	print("D282_CLASS_SELECT_PASS: native V2 plate, original portraits, live stats, selected seal and solo Mage")
 	selection.queue_free()
+	await root.get_node("SoundDirector").release_for_exit()
+	print("D282_CLASS_SELECT_PASS: native V2 plate, original portraits, live stats, selected seal and solo Mage")
 	quit(0)

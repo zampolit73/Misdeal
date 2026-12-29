@@ -182,6 +182,9 @@ func _exercise() -> void:
 	if RunState.ACT1_CARD_IDS.size() != 46 or not RunState.ACT1_CARD_IDS.has(CARD):
 		_fail("release disappeared from ordinary draw pool")
 		return
+	# The next deal is already playing when Reward hands control back.
+	table.process_mode = Node.PROCESS_MODE_DISABLED
+	await table.get_node("TableAudio").release_for_exit()
 	print("D273_COURT_RELEASE_ROUTE_PASS: ordinary deal → Combat Planning → victory → Reward → Table")
 	get_tree().quit(0)
 

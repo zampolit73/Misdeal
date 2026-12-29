@@ -565,9 +565,10 @@ func _verify() -> void:
                 return
     print("D380_REWARD_COPY_PASS: Knight/Ranger/Mage modifiers and descriptions fit")
     print("D379_REWARD_LAYOUT_PASS: selectable cards and footer remain separated")
-    print("D315_CARD_DS3_NATIVE_PASS: full card atlas, reward UI, source art and preserved click handlers")
     reward_scene.queue_free()
     await process_frame
+    await root.get_node("SoundDirector").release_for_exit()
+    print("D315_CARD_DS3_NATIVE_PASS: full card atlas, reward UI, source art and preserved click handlers")
     quit(0)
 
 func _fail(message: String) -> void:

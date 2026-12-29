@@ -39,6 +39,14 @@ func _capture() -> void:
 		quit(1)
 		return
 	await _save(args[0], "selected_event")
+	# Leave the draw callback before tearing down the selected event.
+	await process_frame
+	current_scene.process_mode = Node.PROCESS_MODE_DISABLED
+	var voices: Array[AudioStreamPlayer] = []
+	voices.assign(current_scene.find_children("*", "AudioStreamPlayer", true, false))
+	await root.get_node("SoundDirector").release_for_exit(voices)
+	current_scene.queue_free()
+	await process_frame
 	print("D416_CLEAN_TABLE_CAPTURE_PASS: exposed table, two real offers, hover, choice motion and actual event route")
 	quit()
 

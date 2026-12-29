@@ -70,6 +70,15 @@ func _capture() -> void:
 	var timing_file := FileAccess.open(destination.path_join("timings.json"), FileAccess.WRITE)
 	timing_file.store_string(JSON.stringify(times))
 	timing_file.close()
+	await process_frame
+	# Closing the inspector restores card focus. Dropping that focus can
+	# play the landing cue, so do it while TableAudio can still drain it.
+	root.gui_release_focus()
+	scene.hide()
+	scene.process_mode = Node.PROCESS_MODE_DISABLED
+	await scene.get_node("TableAudio").release_for_exit()
+	scene.queue_free()
+	await process_frame
 	print("D417_UI_MOTION_CAPTURE_PASS: native hover/press/three popup recordings; offers unchanged")
 	quit()
 
