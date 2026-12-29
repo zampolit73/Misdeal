@@ -34,8 +34,8 @@ func _ready() -> void:
 
 
 func _check_all() -> void:
-	if RunState.ACT1_CARD_IDS.size() != 35 or not RunState.ACT1_CARD_IDS.has("funeral_procession") or not RunState.ACT1_CARD_IDS.has("defiled_laboratory"):
-		failures.append("The released D151 and D152 cards must be in the 35-card Act1 pool")
+	if RunState.ACT1_CARD_IDS.size() != 46 or not RunState.ACT1_CARD_IDS.has("funeral_procession") or not RunState.ACT1_CARD_IDS.has("defiled_laboratory"):
+		failures.append("The released D151 and D152 cards must be in the 46-card Act1 pool")
 	var card := load("res://resources/cards/funeral_procession.tres") as RunCardData
 	if card == null or card.card_id != "funeral_procession" or card.tier != 1 or card.resolution_type != "combat":
 		failures.append("Missing released D151 card Resource")
@@ -69,6 +69,10 @@ func _check_all() -> void:
 		status_label.text = "\n".join(failures)
 		status_label.add_theme_color_override("font_color", Color(0.94, 0.33, 0.30))
 		push_error(status_label.text)
+	if "--ci-exit" in OS.get_cmdline_user_args():
+		if failures.is_empty():
+			print("LAST_RITE_PASS: revival, interruption, fury and restoration")
+		get_tree().quit(0 if failures.is_empty() else 1)
 
 
 func _fixture() -> Dictionary:

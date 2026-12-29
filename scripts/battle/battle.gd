@@ -512,6 +512,7 @@ func _setup_funeral_procession_rite() -> void:
 	last_rite_controller = LAST_RITE_SCRIPT.new() as LastRiteController
 	units_layer.add_child(last_rite_controller)
 	last_rite_controller.configure(priest, bearers, LAST_RITE_DATA)
+	battle_backdrop.bind_procession(last_rite_controller)
 
 
 func _setup_defiled_laboratory_hazards() -> void:

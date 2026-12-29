@@ -2453,6 +2453,22 @@
       }
     },
     {
+      "id": "funeral-procession-v2-cathedral-motion",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / Godot canvas shader",
+      "revision": "Funeral Procession visual candidate based on 92fb2d8c7fc7e9557d7ee06d44cc67cb87da943a",
+      "obtained_on": "2026-12-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Local motion on the existing cathedral painting. Uses the project value-noise approach. No new external textures, libraries or audio. Existing artwork review is unchanged.",
+      "evidence": "docs/qa/arena_scale_pass/funeral_procession_v2.md",
+      "files": {
+        "shaders/funeral_procession.gdshader": "f6ea0173b2b9f9c609a0bc314282efe76de6969d6c78e1b183280733850ada76"
+      }
+    },
+    {
       "id": "living-arenas-v5-motion-pilot",
       "status": "verified",
       "origin": "original",
