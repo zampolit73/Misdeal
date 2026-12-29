@@ -66,7 +66,87 @@ def changed_paths(root, baseline):
                    if p and relevant(p) and (root / p).is_file()})
 
 
-def validate(root, release=False, inventory=False):
+def verify_candidate(root, registry, folder=None):
+    """A rights review applies only to the inspected build and exact staged bytes."""
+    release = registry['release']
+    path = safe_path(root, release['package_review_report'])
+    if sha256(path) != release.get('package_review_sha256'):
+        raise ValueError('Package review digest missing or changed')
+    report = json.loads(path.read_text(encoding='utf-8'))
+    rev = report['revision']
+    if not COMMIT.fullmatch(rev) or report['profile'] != 'windows-x64' or not report['review'].strip():
+        raise ValueError('Invalid candidate review')
+    subprocess.run(['git', '-C', str(root), 'merge-base', '--is-ancestor', rev, 'HEAD'],
+                   check=True, capture_output=True)
+    # The registry is excluded from the pack. Only the evidence pointer may change.
+    prior = json.loads(git(root, 'show', rev + ':THIRD_PARTY_ASSETS.json'))
+    now = dict(registry, release=dict(release, package_review_report=None))
+    now['release'].pop('package_review_sha256')
+    prior['release'].update(package_review_report=None)
+    prior['release'].pop('package_review_sha256', None)
+    if prior != now:
+        raise ValueError('Registry changed since package inspection')
+    skip = ('docs/', 'tests/', 'THIRD_PARTY_ASSETS.json', 'scripts/dev/check_licenses.py',
+            '.github/workflows/release-rights-audit.yml', 'CHANGELOG.md')
+    delta = git(root, 'diff', '--no-renames', '--name-only', '-z', rev, '--')
+    delta += git(root, 'ls-files', '--others', '--exclude-standard', '-z')
+    changed = {p for p in delta.decode().split('\0') if p and not (
+        p.startswith(skip[:2]) or p in skip[2:])}
+    if changed:
+        raise ValueError('Package inputs changed: ' + str(sorted(changed)[:5]))
+    notices, binaries = report['notices'], report['binaries']
+    if set(binaries) != {'Misdeal.exe', 'Misdeal.pck'} or not all(
+            SHA256.fullmatch(h) for h in binaries.values()):
+        raise ValueError('Missing or invalid package fingerprints')
+    expected = {'THIRD_PARTY_NOTICES.md', release['godot_license_bundle']}
+    for item in registry['legacy_items'] + registry['new_resources']:
+        expected.update(item.get('license_files', []))
+    if not expected <= set(notices) or set(binaries) & set(notices):
+        raise ValueError('Incomplete package notice list')
+    for name, digest in notices.items():
+        if sha256(safe_path(root, name)) != digest:
+            raise ValueError('Changed package notice: ' + name)
+    paths = report['paths']
+    if 'project.binary' not in paths or len(paths) != len(set(paths)):
+        raise ValueError('Incomplete or duplicate PCK inventory')
+    # Godot uses the source URI digest as a path identifier for imported assets.
+    tracked = set(git(root, 'ls-tree', '-r', '--name-only', '-z', rev).decode().split('\0'))
+    sources = set()
+    for name in paths:
+        if name.startswith(('docs/', 'tools/', 'tests/', 'addons/', 'assets/source_archive/')):
+            raise ValueError('Excluded file in PCK: ' + name)
+        if name in {'project.binary', '.godot/global_script_class_cache.cfg', '.godot/uid_cache.bin'}:
+            continue
+        if name.startswith('.godot/imported/'):
+            continue
+        source = name.removesuffix('.import').removesuffix('.remap')
+        if source.endswith('.gdc'):
+            source = source[:-1]
+        if source not in tracked:
+            raise ValueError('Unknown pack source: ' + name)
+        sources.add(source)
+    ids = {hashlib.md5(('res://' + name).encode(), usedforsecurity=False).hexdigest()
+           for name in sources}
+    for name in paths:
+        if name.startswith('.godot/imported/') and name.rsplit('-', 1)[-1].split('.')[0] not in ids:
+            raise ValueError('Unknown Godot import: ' + name)
+    if folder is not None:
+        if folder.is_symlink() or getattr(folder, 'is_junction', lambda: False)():
+            raise ValueError('Linked staging root')
+        staged = {}
+        for item in folder.rglob('*'):
+            if item.is_symlink() or getattr(item, 'is_junction', lambda: False)():
+                raise ValueError('Linked package entry')
+            if not item.is_dir():
+                if not item.is_file():
+                    raise ValueError('Invalid package entry')
+                staged[item.relative_to(folder).as_posix()] = sha256(item)
+        if staged != {**binaries, **notices}:
+            raise ValueError('Staged package differs from reviewed package')
+    print('Reviewed candidate:', rev, 'staged bytes checked:', folder is not None)
+
+
+def validate(root, release=False, inventory=False, package_dir=None):
     errors, warnings = [], []
     manifest = json.loads((root / "THIRD_PARTY_ASSETS.json").read_text(encoding="utf-8"))
     if manifest["schema_version"] != 1:
@@ -176,6 +256,15 @@ def validate(root, release=False, inventory=False):
         for field in ("godot_license_bundle", "package_review_report"):
             if not evidence(manifest.get("release", {}).get(field)):
                 errors.append(f"Release evidence missing: {field}")
+        if not errors:
+            # Refuse an incomplete baseline even if a document says it was reviewed.
+            legacy = [p for x in manifest['legacy_items'] for p in x['paths']]
+            for p in git(root, 'ls-files', '-z').decode().split('\0'):
+                if p and relevant(p) and p not in registered and not any(
+                        p == q or p.startswith(q + '/') for q in legacy):
+                    errors.append('Unreviewed tracked resource: ' + p)
+            if not errors:
+                verify_candidate(root, manifest, package_dir)
     for msg in warnings:
         print("WARN:", msg)
     for msg in errors:
@@ -191,9 +280,12 @@ def main():
     p.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     p.add_argument("--release", action="store_true", help="Require release evidence and resolved legacy audit")
     p.add_argument("--inventory", action="store_true", help="Print SHA-256 for unregistered changed resources")
+    p.add_argument('--package-dir', type=Path, help='Also require byte-identical staged release files')
     a = p.parse_args()
+    if a.package_dir and not a.release:
+        p.error('--package-dir requires --release')
     try:
-        return validate(a.root.resolve(), a.release, a.inventory)
+        return validate(a.root.resolve(), a.release, a.inventory, a.package_dir)
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
         print(f"FAIL: license preflight could not validate: {exc}", file=sys.stderr)
         return 2

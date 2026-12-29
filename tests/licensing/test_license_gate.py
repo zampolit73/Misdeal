@@ -107,11 +107,44 @@ class LicenseGateTests(unittest.TestCase):
         self.register()
         self.write("docs/legacy-review.md", "completed review fixture")
         self.write("licenses/godot.txt", "engine notices fixture")
-        self.write("docs/package-review.md", "export reviewed fixture")
+
         self.manifest["legacy_audit"] = {"completed": True, "report": "docs/legacy-review.md"}
         self.manifest["release"] = {"godot_license_bundle": "licenses/godot.txt",
-                                    "package_review_report": "docs/package-review.md"}
-        self.assertEqual(self.run_gate("--release").returncode, 0)
+                                    "package_review_report": None}
+        self.save()
+        self.git("add", ".")
+        self.git("commit", "-qm", "candidate")
+        report = {"revision": self.git("rev-parse", "HEAD").stdout.strip(),
+                  "profile": "windows-x64", "review": "test inspection", "paths": ["project.binary"],
+                  "notices": {}, "binaries": {}}
+        for name in ("THIRD_PARTY_NOTICES.md", "licenses/godot.txt", "licenses/fixture/LICENSE.txt"):
+            data = (self.root / name).read_bytes()
+            report["notices"][name] = hashlib.sha256(data).hexdigest()
+        for name in ("Misdeal.exe", "Misdeal.pck"):
+            report["binaries"][name] = hashlib.sha256(name.encode()).hexdigest()
+        body = json.dumps(report)
+        self.write("docs/package-review.json", body)
+        self.manifest["release"].update(package_review_report="docs/package-review.json",
+            package_review_sha256=hashlib.sha256(body.encode()).hexdigest())
+        with tempfile.TemporaryDirectory() as folder:
+            for name in report["notices"]:
+                dest = Path(folder) / name
+                dest.parent.mkdir(exist_ok=True, parents=True)
+                dest.write_bytes((self.root / name).read_bytes())
+            for name in report["binaries"]:
+                (Path(folder) / name).write_bytes(name.encode())
+            args = ["--release", "--package-dir", folder]
+            result = self.run_gate(*args)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            (Path(folder) / "extra.dll").touch()
+            self.assertIn("Staged package differs", self.run_gate(*args).stderr)
+            (Path(folder) / "extra.dll").unlink()
+            (Path(folder) / "Misdeal.pck").write_bytes(b"other")
+            self.assertIn("Staged package differs", self.run_gate(*args).stderr)
+        self.write("scripts/runtime.gd", "pass")
+        self.assertIn("Package inputs changed", self.run_gate("--release").stderr)
+        self.write("docs/package-review.json", "{}")
+        self.assertIn("digest missing or changed", self.run_gate("--release").stderr)
 
     def test_legacy_hash_cannot_drift(self):
         self.write("legacy.md", "credit")

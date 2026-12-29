@@ -43,11 +43,9 @@ for their historical evidence. `licenses/` holds archived original texts for fut
 imports; existing vendored texts remain at their original paths.
 
 The baseline is pinned to the actual pre-policy Git revision
-`0e1dd62ac0c52cf02d7daa3e6a467cd9a6272c14`. Historical entries are
-`documented`, not independently cleared. The legacy audit remains incomplete:
-complete the inventory of the original assets, fonts, code, source archives,
-AI/reference provenance and actual export contents before a commercial release.
-The baseline never grants a license.
+`0e1dd62ac0c52cf02d7daa3e6a467cd9a6272c14`. The [historical review](provenance/baseline-review.md) records the scoped
+owner declaration and file hashes. See the registry for recorded grants and
+exclusions. The baseline never grants a license.
 
 For every new or changed asset/addon/shader in the gate's scope add a
 `new_resources` entry (batch entries may cover multiple exact files):
@@ -133,6 +131,25 @@ OFL: https://openfontlicense.org/open-font-license-official-text/
 GitHub no-license guidance:
 https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository
 
-Current implementation is a local preflight; no repository branch rules,
-export profiles, or GitHub Actions settings are changed. Release automation
-must call the strict gate before packaging when a release pipeline is added.
+## Reviewed Windows candidate
+
+The [manifest](provenance/windows-reviewed.json) is scoped to one inspected
+Windows build. See its revision, review, SHA-256 values, notice files, PCK
+index and dev reference exceptions. The GitHub jobs retain evidence only.
+The game bytes are discarded. The owner has not authorized publication.
+
+Run the strict check with full history and a clean checkout. It checks the
+review digest and rejects drift in packaged inputs or registry content.
+A source-only run does not verify a newly staged binary. Before any actual
+distribution also run the following against the entire staging directory
+outside the checkout, replacing the example path.
+
+```sh
+python3 scripts/dev/check_licenses.py --release --inventory --package-dir /path/to/staging
+```
+
+An extra file, link, missing notice or different binary invalidates the byte
+comparison. Even a rebuild at the same commit can differ. For a new candidate
+inspect its internal-package.json, provenance, dependencies and CI for that
+exact revision again. Update the reviewed JSON and its digest only after
+inspection. A passing result is not permission to publish.
