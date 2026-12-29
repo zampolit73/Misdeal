@@ -5086,6 +5086,22 @@
       }
     },
     {
+      "id": "gallows-volley-terrace-v1",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "exec-c59bf36e-eb1d-46ea-9b9f-4c74faa02edd",
+      "obtained_on": "2026-12-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Misdeal Gallows V2 as the sole visual reference. Original painting with a generated paving inset. Owner approved the artwork for both Act I formations on 2026-12-29. Review any changed release package separately.",
+      "evidence": "docs/qa/arena_scale_pass/gallows_volley_v1.md",
+      "files": {
+        "assets/pixel/battle/arenas/gallows_volley_v1.webp": "5d4cc963115a40c5c5b47c7500c522263954e5cebeebdc79e7a189fa0a929ec8"
+      }
+    },
+    {
       "id": "grave-crossfire-burial-road-v1",
       "status": "verified",
       "origin": "generated",

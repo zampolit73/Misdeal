@@ -1,7 +1,7 @@
 extends SceneTree
 ## Offline A/B only. Use a fresh user data directory for each Movie Maker run.
 const BACKDROP := preload("res://scripts/battle/authored_backdrop.gd")
-const ID := "grave_crossfire"
+## Default Grave Crossfire. --gallows selects Gallows Volley. --alternate uses formation two.
 const START_FRAME := 105
 var trace: FileAccess
 var hits := 0
@@ -31,6 +31,10 @@ func _run() -> void:
 		return
 	var original := args[1] == "A"
 	var small := args.has("--small")
+	var gallows := args.has("--gallows")
+	var encounter_id := "gallows_volley" if gallows else "grave_crossfire"
+	var arena_id := "gallows" if gallows else encounter_id
+	var formation := 1 if args.has("--alternate") else 0
 	var size := Vector2i(960,540) if small else Vector2i(1280,720)
 	root.size = size
 	DirAccess.make_dir_recursive_absolute(dst)
@@ -39,9 +43,9 @@ func _run() -> void:
 	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	view.size = Vector2(1280,720)
 	root.add_child(view)
-	view.set_arena_id(ID, "" if original else ID)
+	view.set_arena_id(arena_id, "" if original else encounter_id)
 	var art := view.texture
-	assert(view.living_profile_id == ID and view.material != null)
+	assert(view.living_profile_id == arena_id and view.material != null)
 	assert(view.material.get_shader_parameter("source_plate") == art)
 	view.set_living_enabled(false)
 	assert(view.texture == art and view.material == null)
@@ -62,18 +66,21 @@ func _run() -> void:
 	var state := root.get_node("RunState")
 	state.reset_run()
 	state.choose_protagonist("ranger")
-	state.recruit_companion("knight", "Crossroads review")
-	state.recruit_companion("mage", "Crossroads review")
+	state.recruit_companion("knight", "Arena review")
+	state.recruit_companion("mage", "Arena review")
 	state.set_event_outcome("jack", "recruited")
-	state.active_card_id = ID
-	state.select_encounter("res://resources/encounters/grave_crossfire.tres")
+	state.active_card_id = encounter_id
+	state.select_encounter("res://resources/encounters/%s.tres" % encounter_id)
+	state.combat_formation_by_card[encounter_id] = formation
 	seed(713)
 	var b := (load("res://scenes/battle/battle.tscn") as PackedScene).instantiate() as Control
 	root.add_child(b)
 	if original:
-		b.battle_backdrop.set_arena_id(ID)
-	assert(b.encounter.encounter_id == ID and b.units.size() == 7)
-	assert(b.battle_backdrop.living_profile_id == ID)
+		b.battle_backdrop.set_arena_id(arena_id)
+	assert(b.encounter.encounter_id == encounter_id and b.units.size() == 7)
+	assert(b.enemy_formation_variant == formation)
+	print("ENCOUNTER ", encounter_id, " formation ", b.enemy_formation_variant)
+	assert(b.battle_backdrop.living_profile_id == arena_id)
 	assert(b.battle_backdrop.texture.get_image().get_data() == art.get_image().get_data())
 	for u: BattleUnit in b.units:
 		u.diagnostic_damage.connect(_damage)
