@@ -88,6 +88,7 @@ func _record(tag: String, movie: bool) -> void:
 			if tag=="limit" and not (cards[0].disabled and cards[1].disabled and cards[2].disabled): return fail("cap")
 			cards[slot].grab_focus()
 		if index==chosen:
+			if props.embers.branch!=-1 or not props.embers.imprint.is_empty() or not props.embers.coins.is_empty(): return fail("premature award")
 			if not cards[slot].has_focus() or deal.delivered!=full or (movie and deal.dealt_touch!=full): return fail("deal or focus")
 			shot(tag+"_open")
 			for b in cards:
@@ -104,7 +105,25 @@ func _record(tag: String, movie: bool) -> void:
 			var up := key.duplicate() as InputEventKey
 			up.pressed = false
 			get_viewport().push_input(up,true)
+		if index==chosen+49:
+			var act: RefCounted = props.embers
+			if act.branch!=(slot if rescue else slot+3): return fail("wrong beat")
+			if act.imprint!=upgrade or act.seal.is_visible_in_tree()!=(not upgrade.is_empty()): return fail("wrong seal")
+			if act.coins.size()*5!=RunState.gold-cash: return fail("payment")
+			if act.branch==0 and act.kit.bow.position.z<.9: return fail("bow not offered")
+			if act.branch==1 and act.opening<.99: return fail("satchel")
+			if act.branch in [1,2,6] and (act.fire.fire>.005 or act.fire.haze<.5): return fail("coals")
+			if act.branch==3 and act.kit.fractures.any(func(n: Node3D) -> bool: return n.visible): return fail("unmended")
+			if act.branch==4 and (act.draw<.95 or act.kit.string_error>.0001): return fail("bowstring")
+			if act.branch==5 and act.peak<1.36: return fail("no flare")
+			if act.branch==6 and act.scene.position.z>-2.1: return fail("tray")
 		if index==chosen+78:
+			var rite: RefCounted = props.embers
+			print("HAND ",tag," ",rite.samples," ",rite.grip_error," CORD ",rite.kit.string_error," PEAK ",rite.peak)
+			for h in 2:
+				var required := 8 if rite.branch==4 and h==1 else 16
+				if rite.samples[h]<required or rite.grip_error[h]>.055: return fail("hand slip")
+			if rite.scene.visible or rite.shadow.visible or rite.ash.ash.visible or rite.fire.flare.light_energy>.001: return fail("residue")
 			if deal.pressed_mask!=rest or deal.collected!=rest or deal.taken_touch!=rest or deal.chosen!=slot or deal.contact_error>0.012 or deal.press_error>9.0: return fail("pickup")
 			for n in count:
 				if cards[n].get_node("TablePrint").visible!=(n==slot): return fail("wrong choice")

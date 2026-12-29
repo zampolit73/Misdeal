@@ -32,6 +32,8 @@ const LEDGER := preload("res://scripts/event/ledger_rite.gd")
 var ledger: LEDGER
 const CROWN := preload("res://scripts/event/crown_rite.gd")
 var crown: CROWN
+const ASH_REST := preload("res://scripts/event/ash_rest_rite.gd")
+var embers: ASH_REST
 var fire := _metal("ff923a",2.0)
 var gold := _metal("e9ab55",0.48)
 var flint := _metal("615851",0.08)
@@ -50,6 +52,10 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 	story = kind
 	rescue = available
 	grip = GRASP.new(get_parent().body_study)
+	if key=="ash_rest":
+		embers = ASH_REST.new(self,grip,assembly,mechanism,detail,rescue)
+		parts.append(assembly)
+		return
 	if key=="broken_crown":
 		crown = CROWN.new(self,grip,assembly,mechanism,detail)
 		parts.append(assembly)
@@ -243,8 +249,8 @@ func _brazier(tall: bool) -> void:
 func _build() -> void:
 	match key:
 
-		"ash_rest", "last_signal":
-			_brazier(key=="last_signal")
+		"last_signal":
+			_brazier(true)
 			light.light_color = Color("ff7538")
 		"jack":
 			# Stitched leather collar with a removable brass paw tag.
@@ -417,7 +423,7 @@ func _respond(x: float, pulse: float) -> void:
 				chosen_scroll.position.z = 0.49*x
 				chosen_scroll.rotation.x = PI*0.5+0.32*pulse
 
-		"ash_rest", "last_signal":
+		"last_signal":
 			var fade := (1.0-x) if choice==2 or refused else 1.0+1.48*pulse
 			for i in pieces.size():
 				var h := (1.63+0.65*sin(age*12+i*1.6)+0.4*cos(age*21+i))*fade
@@ -535,6 +541,11 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	age = t
 	after = minf(elapsed,t-SETTLE) if selected>=0 else -1.0
 	choice = selected if after>=0.0 else -1
+	if embers!=null:
+		embers.advance(age,elapsed if selected>=0 else -1.)
+		contact = embers.contact
+		get_parent().call("_update_contact")
+		return
 	if crown!=null:
 		crown.advance(age,elapsed if selected>=0 else -1.)
 		contact = crown.contact
@@ -567,7 +578,7 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	var release_weight := smoothstep(1.08,1.32,after)
 	var x := smoothstep(0.0,0.73,after)
 	var pulse := sin(PI*x)
-	var hand := 0 if key in ["ash_rest","jack","banner_seamstress","gravedigger_shop","unsent_letters","last_signal"] else 1
+	var hand := 0 if key in ["jack","banner_seamstress","gravedigger_shop","unsent_letters","last_signal"] else 1
 	var side := 2.0*hand-1.0
 	var intent := -1.0 if refused else (0.65 if choice==1 else 1.0)
 	var carry := 1.0-enter+lift
@@ -681,7 +692,7 @@ func _embellish() -> void:
 					_rim(scroll,0.058,0.009,leather,Vector3.UP*end*0.256)
 					_rim(scroll,0.027,0.009,oak,Vector3.UP*end*0.26)
 				_stone(scroll,Vector3(0,0,-0.098),0.046,wine)
-		"ash_rest","last_signal":
+		"last_signal":
 			for j in 12:
 				var a := TAU*j/12
 				var dir := Vector3(sin(a),0,cos(a))
