@@ -707,6 +707,8 @@ func _spawn_unit(
 
 	unit.set_combat_bounds(_get_combat_bounds())
 	unit.died.connect(_on_unit_died)
+	if team == 1 and encounter.encounter_id == "grave_bell" and unit.visual_role == "grave_bellkeeper":
+		unit.diagnostic_heal.connect(battle_backdrop.on_grave_bell_heal)
 	unit.health_critical.connect(_on_unit_health_critical)
 	unit.placement_rejected.connect(_on_placement_rejected)
 	if unit.is_boss:

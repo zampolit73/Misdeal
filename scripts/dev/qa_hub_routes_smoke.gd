@@ -162,6 +162,7 @@ func _run() -> void:
 						var expected: Texture2D = preview.original if variant == "a" else preview.candidates[variant]
 						_check(preview.current_variant == variant and scene.battle_backdrop.texture == expected, "Grave Bell G selects " + variant)
 						_check((scene.battle_backdrop.material != null) == (variant == "a"), "Grave Bell correct mask " + variant)
+						_check((scene.battle_backdrop.grave_bell != null) == (variant == "b"), "Grave Bell rig only on B")
 					_check(SAVE.new().snapshot(state).state == before and scene.units.map(func(unit): return unit.global_position) == positions, "Grave Bell A/B/C keeps state and positions")
 			elif entry.id == "art85:funeral_procession_arena":
 				var preview := scene.get_node_or_null("FuneralProcessionArenaArtPreview")
@@ -214,7 +215,7 @@ func _run() -> void:
 					var expected := Image.new()
 					_check(expected.load_webp_from_buffer(FileAccess.get_file_as_bytes(scene.battle_backdrop.LABORATORY_PLATE_PATH)) == OK and scene.battle_backdrop.texture.get_image().get_data() == expected.get_data(), "Normal lab uses exact approved B pixels")
 				if entry.card_id == "grave_bell":
-					_check(scene.get_node_or_null("GraveBellArenaArtPreview") == null and scene.battle_backdrop.living_profile_id.is_empty(), "Ordinary Grave Bell uses static B without the shared graveyard mask")
+					_check(scene.get_node_or_null("GraveBellArenaArtPreview") == null and scene.battle_backdrop.living_profile_id.is_empty() and scene.battle_backdrop.grave_bell != null, "Ordinary Grave Bell mounts the suspended bell without the shared graveyard mask")
 					var grave_bell_expected := Image.new()
 					_check(grave_bell_expected.load_webp_from_buffer(FileAccess.get_file_as_bytes(scene.battle_backdrop.GRAVE_BELL_PLATE_PATH)) == OK and scene.battle_backdrop.texture.get_image().get_data() == grave_bell_expected.get_data(), "Ordinary Grave Bell uses exact selected B pixels")
 				if entry.card_id == "funeral_procession":
