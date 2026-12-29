@@ -69,6 +69,25 @@ func _run() -> void:
 	_check(actual.get_size() == Vector2i(1280, 720) and actual.get_data() == expected.get_data(), "Campaign selects Laboratory V2 pixels")
 	await _release(laboratory)
 
+	var crossroads := _battle("grave_crossfire")
+	await process_frame
+	var backdrop: TextureRect = crossroads.battle_backdrop
+	var road_art := Image.new()
+	_check(road_art.load_webp_from_buffer(FileAccess.get_file_as_bytes("res://assets/pixel/battle/arenas/grave_crossfire_v1.webp")) == OK, "Crossroads V1 decodes")
+	_check(road_art.get_size() == Vector2i(1280, 720), "Crossroads native dimensions")
+	var new_plate := backdrop.texture
+	_check(new_plate.get_image().get_data() == road_art.get_data(), "Campaign selects Crossroads V1")
+	_check(backdrop.living_profile_id == "grave_crossfire" and backdrop.material != null, "Crossroads keeps valley haze and firelight")
+	backdrop.set_living_enabled(false)
+	_check(backdrop.material == null and backdrop.texture == new_plate, "Static Crossroads keeps V1")
+	backdrop.set_living_enabled(true)
+	_check(backdrop.material.get_shader_parameter("source_plate") == new_plate, "V1 and animated plate agree")
+	backdrop.set_arena_id("grave_crossfire")
+	_check(backdrop.texture != new_plate, "Original Crossroads available in isolation")
+	backdrop.set_arena_id("grave_crossfire", "grave_crossfire")
+	_check(backdrop.texture == new_plate and backdrop.material.get_shader_parameter("source_plate") == new_plate, "Crossroads restores V1")
+	await _release(crossroads)
+
 	var pasture := Image.new()
 	_check(pasture.load_webp_from_buffer(FileAccess.get_file_as_bytes("res://assets/pixel/battle/arenas/bone_shepherd_v1.webp")) == OK, "Pasture V1 decodes")
 	_check(pasture.get_size() == Vector2i(1280, 720), "Pasture V1 native dimensions")

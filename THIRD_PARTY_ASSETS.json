@@ -5086,6 +5086,22 @@
       }
     },
     {
+      "id": "grave-crossfire-burial-road-v1",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "exec-735160b2-bd37-4c24-855e-387019a4f584",
+      "obtained_on": "2026-12-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original Misdeal arena as the sole reference. Owner selected this variant for the Act I encounter on 2026-12-29. Existing commercial rights review applies.",
+      "evidence": "docs/qa/arena_scale_pass/grave_crossfire_v1.md",
+      "files": {
+        "assets/pixel/battle/arenas/grave_crossfire_v1.webp": "d520659c61b4fa8f2615ee8ced2dd61be7570a441fd722d0ffc9406a557ec894"
+      }
+    },
+    {
       "id": "threadbare-theatre-stage-v1",
       "status": "verified",
       "origin": "generated",
