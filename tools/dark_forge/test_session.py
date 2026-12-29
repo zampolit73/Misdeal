@@ -60,6 +60,27 @@ class Session(unittest.TestCase):
         self.board.write_text('{}')
         self.assertTrue(session.packet(self.root, requested=['other'])['conflicts'])
 
+    def test_staged_changes_hidden_by_restored_worktree(self):
+        for file in (self.board, self.root/'AGENTS.md'):
+            original = file.read_bytes()
+            file.write_bytes(original + b'\n')
+            self.git('add', file.relative_to(self.root).as_posix())
+            file.write_bytes(original)
+        p = session.packet(self.root, self.base, requested=['AGENTS.md'])
+        self.assertEqual(p['local_count'], 2)
+        self.assertIn('AGENTS.md', p['refresh'])
+        self.assertIn(['AGENTS.md', 'local_changes'], p['conflicts'])
+        self.assertIn([session.BOARD, 'local_board'], p['conflicts'])
+
+    def test_staged_and_unstaged_count_once(self):
+        file = self.root/'AGENTS.md'
+        file.write_text('first edit')
+        self.git('add', 'AGENTS.md')
+        file.write_text('second edit')
+        p = session.packet(self.root, requested=['other'])
+        self.assertEqual(p['local_count'], 1)
+        self.assertFalse(p['conflicts'])
+
     def test_wrong_base_and_task(self):
         for spec in [dict(since='main'),dict(task_id='missing'),dict(requested=['../unsafe'])]:
             with self.assertRaises(ValueError):

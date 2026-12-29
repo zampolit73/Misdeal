@@ -80,8 +80,10 @@ def packet(root, since=None, task_id=None, owner=None, requested=(), check_main=
     for line in paths(g('--literal-pathspecs', 'ls-tree', '-z', head, '--', *sources)):
         meta, name = line.split('\t', 1)
         blobs[name] = meta.split()[2]
-    dirty = paths(g('diff', '--name-only', '--no-renames', '-z', head))
-    dirty.extend(paths(g('ls-files', '--others', '--exclude-standard', '-z')))
+    # The working tree can match HEAD even when the index contains other edits.
+    dirty = set(paths(g('diff', '--cached', '--name-only', '--no-renames', '-z', head)))
+    dirty.update(paths(g('diff', '--name-only', '--no-renames', '-z')))
+    dirty.update(paths(g('ls-files', '--others', '--exclude-standard', '-z')))
     blocks = conflicts(tasks, requested, delta, task_id, owner)
     if requested:
         for p in requested:
