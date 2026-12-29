@@ -1,0 +1,36 @@
+name: Jack integration diagnostics
+on:
+  push:
+    branches: [qa/jack-gut-437c421b]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: release
+          writer: 'false'
+      - name: Retain test results even on failure
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/evidence"
+          log="$RUNNER_TEMP/evidence/gut.log"
+          status=0
+          timeout 420s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . -s res://addons/gut/gut_cmdln.gd -gdir=res://tests/unit -gconfig= -gexit -glog=1 > "$log" 2>&1 || status=$?
+          echo "Unit status $status"
+          du -h "$log"
+          tail -c 3500 "$log"
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jack-gut-results
+          path: ${{ runner.temp }}/evidence
+          retention-days: 2
