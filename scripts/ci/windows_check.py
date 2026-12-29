@@ -11,6 +11,8 @@ import sys
 import tempfile
 import zipfile
 
+from package_audit import audit
+
 VERSION = '4.7.2-stable'
 SUMS = {
     'win64.exe.zip': '83decd58fdf67b9d657958a1ae6bf1929c20785315a81effe245874cdc57acb709bf868e00778a96984338c1b29dafdb453c6847747694621c6ecf5da2259993',
@@ -41,27 +43,14 @@ def check_pe(path):
             raise ValueError('not a Windows x64 executable')
 
 
-# Preserve known Windows editor shutdown diagnostics as an open issue.
-# Never allow them during import, the packed media probe or the game itself.
-EDITOR_EXIT = re.compile(
-    r"ERROR: (?:[1-9]\d* RID allocations of type 'PN(?:13RendererDummy14TextureStorage12DummyTextureE|"
-    r"18TextServerAdvanced(?:22ShapedTextDataAdvancedE|12FontAdvancedE))' were leaked at exit\.|"
-    r"[1-9]\d* resources still in use at exit \(run with --verbose for details\)\.|"
-    r"Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE)")
-
-
-def diagnostics(output, export):
-    complete = False
-    errors, shutdown = [], []
+def diagnostics(output):
+    errors = []
     for raw in output.splitlines():
         line = re.sub(r'\x1b\[[0-9;]*m', '', raw).strip()
-        if re.fullmatch(r'RAW_EXPORT_COMPLETE [1-9]\d* [1-9]\d*', line):
-            complete = True
-        if export and complete and EDITOR_EXIT.fullmatch(line):
-            shutdown.append(line)
-        elif re.search('SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|^ERROR:', line):
+        if re.search(r'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|^ERROR:|'
+                     r'leaked at exit|resources? still in use at exit|^Leaked instance:|^Resource still in use:', line):
             errors.append(line)
-    return errors, shutdown
+    return errors
 
 
 def checked(argv, cwd, log, marker):
@@ -77,13 +66,10 @@ def checked(argv, cwd, log, marker):
             continue
         chunk = file.read_text(encoding='utf-8', errors='replace')
         output += chunk + chr(10)
-        failed, shutdown = diagnostics(chunk, log.name == 'export.log')
-        errors.extend(failed)
-        for issue in shutdown:
-            print('::warning::OPEN editor shutdown diagnostic — ' + issue)
+        errors.extend(diagnostics(chunk))
     print(log.name, 'exit', p.returncode, 'marker', marker in output, flush=True)
     if p.returncode or marker not in output or errors:
-        print('\n'.join(errors[-10:] + output.splitlines()[-12:]))
+        print('\n'.join(errors[:15] + output.splitlines()[-12:]))
         raise RuntimeError(f'{log.name} failed, exit {p.returncode}, expected {marker}')
 
 
@@ -111,11 +97,21 @@ def main():
         key = b'enabled=PackedStringArray("res://addons/gut/plugin.cfg")'
         if original.count(key) != 1 or preset.exists() or addon.exists():
             raise ValueError('Review existing export settings before proceeding')
+        gut_config = root / '.gutconfig.json'
+        if not gut_config.is_file() or gut_config.is_symlink():
+            raise ValueError('Review test configuration')
         addon.mkdir()
         try:
+            # The editor includes the hidden JSON even when the addon itself is excluded.
+            shutil.move(gut_config, tmp / 'gut-config.json')
             shutil.copyfile(ci / 'raw_export_plugin.gd.txt', addon / 'plugin.gd')
             (addon / 'plugin.cfg').write_text('[plugin]\nname="Internal raw copy"\ndescription="Windows check"\nauthor="Misdeal"\nversion="1"\nscript="plugin.gd"\n')
-            project.write_bytes(original.replace(key, key[:-1] + b', "res://addons/misdeal_raw_export_probe/plugin.cfg")'))
+            # Edit the disposable copy only. No GUT editor dock or conversion of text scenes.
+            plugin = b'enabled=PackedStringArray("res://addons/misdeal_raw_export_probe/plugin.cfg")'
+            if b'[editor]' in original or b'convert_text_resources_to_binary' in original:
+                raise ValueError('Review explicit project export settings')
+            project.write_bytes(original.replace(key, plugin) +
+                                b'\n[editor]\nexport/convert_text_resources_to_binary=false\n')
             preset.write_text((ci / 'raw_export_presets_travel02.cfg').read_text() +
                               f'\ncustom_template/release="{template.as_posix()}"\napplication/modify_resources=false\nbinary_format/embed_pck=false\n')
             output = tmp / 'build'
@@ -129,6 +125,7 @@ def main():
             with pack.open('rb') as stream:
                 if pack.stat().st_size < 1024 or stream.read(4) != b'GDPC':
                     raise ValueError('Invalid pack')
+            audit(root, output, Path(os.environ['RUNNER_TEMP']) / 'internal-package.json')
             probe = tmp / 'probe.gd'
             shutil.copyfile(ci / 'raw_pack_probe.gd.txt', probe)
             count = len(json.loads(manifest.read_text(encoding='utf-8'))['files'])
@@ -145,6 +142,8 @@ def main():
                     print(path.name, path.stat().st_size, digest)
                     print(f'- {path.name} · {path.stat().st_size} bytes · SHA256 `{digest}`', file=summary)
         finally:
+            if (tmp / 'gut-config.json').exists() and not gut_config.exists():
+                shutil.move(tmp / 'gut-config.json', gut_config)
             project.write_bytes(original)
             preset.unlink(missing_ok=True)
             shutil.rmtree(addon)

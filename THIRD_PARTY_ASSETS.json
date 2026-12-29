@@ -4,7 +4,7 @@
   "legacy_audit": {
     "completed": false,
     "report": null,
-    "notes": "Initial index derived from existing project evidence only; current file identities, original license grants, all embedded fonts and remaining art/source archives, code snippets, generated/reference assets, dependencies and actual export contents still require review. No claim of clearance."
+    "notes": "Tracked inventory is generated per SHA by the distribution preflight. See docs/provenance/windows-package-review.md for the internal package comparison. Historical file provenance and two audio groups still require independent review."
   },
   "legacy_items": [
     {
@@ -48,7 +48,24 @@
         "https://opengameart.org/content/loopable-dungeon-ambience"
       ],
       "evidence": "docs/audio/THIRD_PARTY_AUDIO_LICENSES.md",
-      "notes": "Per-file identities and original listings in evidence."
+      "notes": "Per-file identities and original listings in evidence.",
+      "files": {
+        "assets/audio/act1/armor-fall.ogg": "b0cab75d1befa32b4cf215d8ee7e1c400a39182e8b105963b8e310f825b198a1",
+        "assets/audio/act1/arrow-hit.ogg": "b183cf7a5bd783817e0e4b82af34ac6658fa1927049089dadc8b15c2ecc771dc",
+        "assets/audio/act1/bones.ogg": "cab47a6256e1508dd47d6afc25c9c71f5d26633724d322ef01df474cb704d4b7",
+        "assets/audio/act1/cloth-hit.ogg": "5069e3571a77d7f7aae9ef71d0364aa245fb7d64a7c8cc9956f221d03088c089",
+        "assets/audio/act1/coins.ogg": "c1d2c4f9910d4529581ae56a9a9a01454c4619fbb7d6da7616221d8ec58cc0c4",
+        "assets/audio/act1/creak.ogg": "465356e0e32e71a5c29fda529a0ac23af7791c62e3bd862e8cb2961eb104e1b1",
+        "assets/audio/act1/dice.ogg": "e0b8c370503b2c5c2a72d311cccae30fe63a6afd48f2be32e771fcf1a98585d6",
+        "assets/audio/act1/dungeon.ogg": "df491823e4877371c34dbda4e9321cd83a4a14fa7573cee0ebca1ae423b70e6e",
+        "assets/audio/act1/metal.ogg": "e8a9eaba7c4d27422e4eeb3e6c7100d5d7dc0f83e005efc98c960adcc5265337",
+        "assets/audio/act1/paper.ogg": "e674a1679ec87b507047fe012d068ad2c412125f56186f0e732684705c2a6888",
+        "assets/audio/act1/stone-door.ogg": "97e05a01ba45c324094f0f51a5094dc23fbb6f915db6c39154d9cac34939149c",
+        "assets/audio/act1/stone-step.ogg": "b21fa546d74941196b25da8a20b7010abd8c05c4fcf93545d1f344e66a664e13",
+        "assets/audio/act1/warden-bell.ogg": "9df61e3ae9a83dc65e5a1fd3ed19d480876f3b22b963a1b9ef6fa293592dcec4",
+        "assets/audio/act1/wind.ogg": "0cfdbd3f21ed449689a9024264edf267d0037a6495813a7010827672ec191dac",
+        "assets/audio/act1/wood-step.ogg": "e4f68e1c9fd55b4dc8ca89ed2bbab6f200171bc54bdc18aa96b80d8e7336f462"
+      }
     },
     {
       "id": "legacy-combat-audio-v2",
@@ -99,11 +116,39 @@
         "https://opengameart.org/content/wind1"
       ],
       "evidence": "docs/audio/THIRD_PARTY_AUDIO_LICENSES.md",
-      "notes": "Per-output constituent samples and edit details in evidence."
+      "notes": "Per-output constituent samples and edit details in evidence.",
+      "files": {
+        "assets/audio/combat/v2/arena-courtyard.wav": "7b0a6638df526ee7298a993170df02092818a003c35be885081b078c719062ec",
+        "assets/audio/combat/v2/arena-hall.wav": "c1bb14812d06f447399ead660caae3d77784e4a9e80577f098c3288c9b227eaa",
+        "assets/audio/combat/v2/armor-fall.wav": "e48128202d1fb05da214f3b038c763d2c5fc0666f3d226cbadddd624405f429f",
+        "assets/audio/combat/v2/armor-hit.wav": "75826fab244b3678ffb00be54b13a1d3b5b91685b9f1146e0ca06d239a8eabd5",
+        "assets/audio/combat/v2/arrow-hit.wav": "6f196c66238d713197a3b731b6eec77e9cd6f0a54b7e3ff409bb01776b6a1ff1",
+        "assets/audio/combat/v2/blade.wav": "0b08e3bfcfc66f90bb5ab1efbefcef46e38d4859b96d6d8c1ff20c619dd05bf0",
+        "assets/audio/combat/v2/body-fall.wav": "9396ff115a40852ef11642ce372795c9cb5e348ecdc28bfdb2460e8e543bcbd6",
+        "assets/audio/combat/v2/body-hit.wav": "1a659c126d4cea6083889f68927f74b09f67c3534f50c63f738c31a118ef1af9",
+        "assets/audio/combat/v2/bone-break.wav": "a582da4d51017c1e010fd288b3b8029967867ce759ccef1253b0a5abc5b82988",
+        "assets/audio/combat/v2/bone-hit.wav": "bb122360d71514bae78e48c46484929a51321bce20f959e4c4e50035e0f1cc23",
+        "assets/audio/combat/v2/bow-a.wav": "b517db358f17c01957837eaf64345fd2d252af39eca7ac6584ca7e31535e81aa",
+        "assets/audio/combat/v2/bow-b.wav": "f1a9c62437c6e2a357b5d60544f524a205f9f35922728bfdf95c3b822cc78b30",
+        "assets/audio/combat/v2/command.wav": "24d89c093dc0a9ad9dbaf9f1752bd13ed40a9e59ba5a3eb556cfa30b1c5ea948",
+        "assets/audio/combat/v2/defeat.wav": "9a57b333811a1c85e00e37b4342b8fd81379184a8ff942744cec653237b06649",
+        "assets/audio/combat/v2/engage.wav": "1a6fe6e40b312e97e0398b9ee1bfcfc164c5273ce1d869ba707dc453550b451c",
+        "assets/audio/combat/v2/rite.wav": "ce9cf5ef20e30ca0670ba6d5cfee9ea39d8f43219d9d4c8fb0b5c641ffa4fd08",
+        "assets/audio/combat/v2/skeleton-swing.wav": "aa8d702d4346065e098ffcd9fb6a441228f5e3b5286676163d2bdcde90af6eb3",
+        "assets/audio/combat/v2/spell-heavy.wav": "ee79723accb9da86a61bdcd534aaf2e61f5030f659816fe69b76945bb9fa880f",
+        "assets/audio/combat/v2/spell-hit.wav": "d8821ca08d1ba0cf79e50bbd73a65763dd932507f6b56fbac2515c918773d3d1",
+        "assets/audio/combat/v2/spell.wav": "a49b6fadc1c9322b682392089f1e06d6424522f96079a27a90eb213b73cb393c",
+        "assets/audio/combat/v2/victory.wav": "d4649a3e42b1d7fd473bbf7479d7c81c379f52e0c86055a66a493716bf8f8b5e",
+        "assets/audio/combat/v2/warden-entry.wav": "79366f30517b75ae5019f17c038831d7a364d89c54ca55040da1018eff406c1d",
+        "assets/audio/combat/v2/warden-fall.wav": "9137a800a5eb2a5f0e6989606aa0b5a6b4fc7258de7a9bc9876672c0549012d4",
+        "assets/audio/combat/v2/warden-phase.wav": "1552be577eb7dd323e6a5d412f144036ed6009a3167d3b7efe02176c775c2dc7",
+        "assets/audio/combat/v2/warden-strike.wav": "7351b5eee4ac01630386154ddbbb8eb35e10428aa7f01589210ffd1d5cd7ebb3",
+        "assets/audio/combat/v2/whistle.wav": "91694fc6cdd488bfce5048b91a5ec15d4928527a9b1f1e0c08a64adfbd3f6c45"
+      }
     },
     {
       "id": "legacy-combat-hotfix",
-      "status": "documented",
+      "status": "verified",
       "paths": [
         "assets/audio/combat/hotfix/arrow-impact.wav",
         "assets/audio/combat/hotfix/bow-release-a.wav",
@@ -128,11 +173,24 @@
         "https://freesound.org/people/JoeDinesSound/sounds/534956/"
       ],
       "evidence": "docs/audio/THIRD_PARTY_AUDIO_LICENSES.md",
-      "notes": "Per-file sources; Freesound takes edited."
+      "notes": "Per-file sources; Freesound takes edited.",
+      "files": {
+        "assets/audio/combat/hotfix/arrow-impact.wav": "da5c3495dd90dcad95d9c3d3f7a1a626b41c1b78196a8aa21ce4149b87acbc28",
+        "assets/audio/combat/hotfix/bow-release-a.wav": "db39a80d172e2328ae5f3982c0aeae7326ef8627b696a6da43891756d043a6c7",
+        "assets/audio/combat/hotfix/bow-release-b.wav": "a1a1dea631e8a13ba5dd443c18b36da8b9b36a9e57217837b15b0a4edd476de9",
+        "assets/audio/combat/hotfix/footstep_run_01.ogg": "d7267e183067757c92c169de2a379abea592cfca6b39bb2e8feea15221ad79fe",
+        "assets/audio/combat/hotfix/footstep_run_02.ogg": "507a75eb19b897087855a3be3cf11a12d7fa37d143ad535eeebe0b8031c7325d",
+        "assets/audio/combat/hotfix/footstep_run_03.ogg": "b21fa546d74941196b25da8a20b7010abd8c05c4fcf93545d1f344e66a664e13",
+        "assets/audio/combat/hotfix/footstep_run_04.ogg": "8b513c2f0316324060b9174b8f28df6c2147418c506e6a53b77f18e149a5547b"
+      },
+      "license_files": [
+        "licenses/qc19-hound-vocal/CC0-1.0.txt"
+      ],
+      "review": "docs/provenance/december-rights.md"
     },
     {
       "id": "legacy-d373-ambience",
-      "status": "documented",
+      "status": "verified",
       "paths": [
         "assets/audio/ambience/d369_castle_roomtone.wav",
         "assets/audio/ambience/d369_ossuary_roomtone.wav"
@@ -152,11 +210,20 @@
         "https://opengameart.org/content/ambient-water-drips"
       ],
       "evidence": "docs/D373_RECORDED_FOLEY_CREDITS.md",
-      "notes": "D374 disabled default playback, but assets remain in repo; export exclusion must be proven or notices shipped. Source/output fingerprints in evidence."
+      "notes": "D374 disabled default playback, but assets remain in repo; export exclusion must be proven or notices shipped. Source/output fingerprints in evidence.",
+      "files": {
+        "assets/audio/ambience/d369_castle_roomtone.wav": "e246e807528d32db9b7b32ec178fe1b135eb0f65978e88e00beb8467b818bd94",
+        "assets/audio/ambience/d369_ossuary_roomtone.wav": "09f7f774e8988d2dde984d0b048cfb665e07b851fe0224dae5846c042fff7113"
+      },
+      "license_files": [
+        "licenses/qc19-hound-vocal/CC0-1.0.txt",
+        "licenses/audio/CC-BY-3.0.txt"
+      ],
+      "review": "docs/provenance/december-rights.md"
     },
     {
       "id": "legacy-gut",
-      "status": "documented",
+      "status": "excluded",
       "paths": [
         "addons/gut"
       ],
@@ -173,11 +240,12 @@
       "license_files": [
         "addons/gut/LICENSE.md"
       ],
-      "notes": "Developer-only GUT 9.7.1; root license not blanket clearance for bundled fonts/images. Review subassets and exclude developer addon/test scenes from player export."
+      "notes": "Excluded from the checked internal Windows pack by path and imported asset checks. Development sources stay in Git. Review source rights independently and recheck the actual release preset.",
+      "export_evidence": "docs/provenance/windows-package-review.md"
     },
     {
       "id": "legacy-gut-fonts",
-      "status": "documented",
+      "status": "excluded",
       "paths": [
         "addons/gut/fonts",
         "addons/gut/source_code_pro.fnt"
@@ -195,11 +263,12 @@
       "license_files": [
         "addons/gut/fonts/OFL.txt"
       ],
-      "notes": "Existing OFL notice identifies Anonymous Pro only. Verify Courier Prime, Lobster Two, Source Code Pro and any image/icon notices individually; do not mark group verified yet."
+      "notes": "Excluded from the checked internal Windows pack by path and imported asset checks. Development sources stay in Git. Review source rights independently and recheck the actual release preset.",
+      "export_evidence": "docs/provenance/windows-package-review.md"
     },
     {
       "id": "legacy-godot",
-      "status": "documented",
+      "status": "verified",
       "paths": [
         "project.godot"
       ],
@@ -212,8 +281,18 @@
       "sources": [
         "https://docs.godotengine.org/en/stable/about/complying_with_licenses.html"
       ],
-      "evidence": "docs/LICENSE_POLICY.md",
-      "notes": "Game engine distribution has multiple third-party notices. Obtain license and full copyright bundle from actual export engine version."
+      "evidence": "docs/provenance/december-rights.md",
+      "notes": "Godot 4.7.2-stable, official Windows editor and export templates pinned by SHA-512. Include all three notices beside the build. Re-review for other versions.",
+      "license_files": [
+        "licenses/godot-4.7.2/LICENSE.txt",
+        "licenses/godot-4.7.2/COPYRIGHT.txt",
+        "licenses/godot-4.7.2/AUTHORS.md"
+      ],
+      "files": {
+        "licenses/godot-4.7.2/LICENSE.txt": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80",
+        "licenses/godot-4.7.2/COPYRIGHT.txt": "cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d",
+        "licenses/godot-4.7.2/AUTHORS.md": "6ca51d335b9de108ea53c5621e820c187d98c6faf92e14c8413ddb946b5e56cf"
+      }
     }
   ],
   "new_resources": [
@@ -487,7 +566,9 @@
       "author": "Misdeal project",
       "revision": "e0bbf4bc45de7dc7fd0834bbb3a63dd93bcbc977",
       "obtained_on": "2026-12-13",
-      "licenses": ["PROJECT-ORIGIN"],
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
       "rights_review": "Internal QA contact sheet from 39 existing project atlases at f2ab886. Original arrangement and role labels, no external art or embedded font files. Documentation only.",
       "evidence": "docs/qa/sprite_review/README.md",
       "files": {
@@ -4245,6 +4326,106 @@
       }
     },
     {
+      "id": "table-shader-review-2026-12-26",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / DARK FORGE with AI assistance",
+      "revision": "Misdeal through 71949f626ad0b9f4283274ca9805ca81c9ad63cc, individual commits listed in the evidence register",
+      "obtained_on": "2026-12-26",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Reviewed in-tree scene-specific spatial shader source and revision history. Supplemental David Hoskins MIT notice for similar shader math. Covers shader logic only, not sampled images or release permissions.",
+      "evidence": "docs/provenance/december-rights.md",
+      "files": {
+        "shaders/ritual_engraving.gdshader": "378e2543b14aa62fdd75bdad77d5badf9864e4bbcf4ec90b266e826c3f11f346"
+      }
+    },
+    {
+      "id": "table-shader-review-2026-12-28",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / DARK FORGE with AI assistance",
+      "revision": "Misdeal through 71949f626ad0b9f4283274ca9805ca81c9ad63cc, individual commits listed in the evidence register",
+      "obtained_on": "2026-12-28",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Reviewed in-tree scene-specific spatial shader source and revision history. Supplemental David Hoskins MIT notice for similar shader math. Covers shader logic only, not sampled images or release permissions.",
+      "evidence": "docs/provenance/december-rights.md",
+      "files": {
+        "shaders/altar_offering.gdshader": "b7536b35f2cdf6df612922fa2009a446f6f58155f220d48d71c12c8aef6818ba",
+        "shaders/altar_runes.gdshader": "9117f3037b4e280cc7ac1b0ec6c42f361469d63bbed62be3751b1f5b6ca3d0a9",
+        "shaders/camp_char.gdshader": "a80083a148808ef69f2414311a53af0479bb3d25e32a94bf97da58416da8563b",
+        "shaders/camp_fire.gdshader": "6112a6a435856977ff381a2eacd59fae37ae2748ec540742c0c38c8f9c5f6b1c",
+        "shaders/moon_dial.gdshader": "336fbce731422f0272f9e07073493e5a832adde72ad42474cce1a56f501d4ac8",
+        "shaders/well_ash.gdshader": "d403ee7ba41690616cf7a2beb7c57ec8eebdcebdee07be28356919f6e65fbf43",
+        "shaders/well_contact.gdshader": "d12f5ab767f5e0bbd339e547054c65f1b854324667983bccfaab6d9256547764",
+        "shaders/whispering_pool.gdshader": "76a2b85e183f318811a20ef6ea057fd33f634f74df5b2afc46c52600edf525a8"
+      }
+    },
+    {
+      "id": "table-shader-review-2026-12-29",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / DARK FORGE with AI assistance",
+      "revision": "Misdeal through 71949f626ad0b9f4283274ca9805ca81c9ad63cc, individual commits listed in the evidence register",
+      "obtained_on": "2026-12-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Reviewed in-tree scene-specific spatial shader source and revision history. Supplemental David Hoskins MIT notice for similar shader math. Covers shader logic only, not sampled images or release permissions.",
+      "evidence": "docs/provenance/december-rights.md",
+      "files": {
+        "shaders/faceless_fire.gdshader": "b06a2091a377ab9123df442790e1f19d91578d223365c33538b7b8d9b214833e",
+        "shaders/faceless_leaf.gdshader": "b050a802adb11635ce33e58e65b751b823bc4df60b4760cbc06ccde2e55e2fa8",
+        "shaders/ledger_stroke.gdshader": "be2b2ddd273342d240fedb109b0b67074cedf3131a4e809efc4cc37796592040",
+        "shaders/ledger_vellum.gdshader": "71d2aeba30ea807f54b9011939d0b6ed892f5307eee324f0c5408e13cfcc6b35",
+        "shaders/crown_metal.gdshader": "312d2e62ea7478a9aa30c48d2c81f93124241133170ab05111d0b4d8f311c463"
+      }
+    },
+    {
+      "id": "forge-role-badges-v1",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / DARK FORGE with AI assistance",
+      "revision": "13 original 24-unit badges, mirrored for two clients",
+      "obtained_on": "2026-12-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "AI-assisted project-authored SVG paths and color selections. New geometric designs, no imported font, linked asset, external path data or reference image. Development tools only.",
+      "evidence": "docs/provenance/december-rights.md",
+      "files": {
+        ".agents/skills/dark-fantasy-game-artist/assets/icon.svg": "bc9fe270dc38bbae1e79f58d2fdec8d1bce4aa3b56b69b68ad9d17e67b62b20a",
+        ".agents/skills/dark-fantasy-roguelike-designer/assets/icon.svg": "eb59b7b47c1ccbac232c0811f5915a2b50e023c65b898915e947127645aa6760",
+        ".agents/skills/dark-forge-anti-slop-inspector/assets/icon.svg": "0ad4d3bd72d72e0afbaadaf88d96c4078e0baaec3c5c7a6442da8b76d56be3cb",
+        ".agents/skills/dark-forge-art-director/assets/icon.svg": "5d84e6d73fb49b7701e2c893b3f5af4952584c0e6706d297b4fad684c07baeca",
+        ".agents/skills/dark-forge-audio-designer/assets/icon.svg": "efc02a35864d5288719555ef28f6239acacdb593f68cbf53824f968a4d79897d",
+        ".agents/skills/dark-forge-character-artist/assets/icon.svg": "c8c48b67297c3421a1e4f83b83e633fa2569e665f27d6964ca912a6910c4eeb3",
+        ".agents/skills/dark-forge-environment-artist/assets/icon.svg": "ef1a7c7d1755c8858c7c5fe3c0d3f880918aae9201b04cbc4dfa33bad05c2f5f",
+        ".agents/skills/dark-forge-game-developer/assets/icon.svg": "cf477062bbe7e26b3c137c3df5be92c4d5d6e4149d479dabadfaac49361728fb",
+        ".agents/skills/dark-forge-game-ui-ux-designer/assets/icon.svg": "0ca3a77e0254cdf295304c5b9f299e0c8ac2167e3ac4f5b64c1393c1d0bfa8d7",
+        ".agents/skills/dark-forge-orchestrator/assets/icon.svg": "3626be04aa77011eed7248cf744f897c748dd92e269f96f07739da83443fbffb",
+        ".agents/skills/dark-forge-qa-engineer/assets/icon.svg": "0ad6e9fa835805ac7f39e460c60ac43fa3a8acd06549f5303d0bf22f9f8c92de",
+        ".agents/skills/dark-forge-studio-producer/assets/icon.svg": "e0001d1ce6b5511b59626763f00d5a26e0c8ad86653bc958401c8bdd54325597",
+        ".agents/skills/dark-forge-technical-artist-animator/assets/icon.svg": "df372885906a9b1c53bd9ebd6327d52fd1d4189e0a42ec809fffe58dfdd8d558",
+        ".claude/skills/dark-fantasy-game-artist/assets/icon.svg": "bc9fe270dc38bbae1e79f58d2fdec8d1bce4aa3b56b69b68ad9d17e67b62b20a",
+        ".claude/skills/dark-fantasy-roguelike-designer/assets/icon.svg": "eb59b7b47c1ccbac232c0811f5915a2b50e023c65b898915e947127645aa6760",
+        ".claude/skills/dark-forge-anti-slop-inspector/assets/icon.svg": "0ad4d3bd72d72e0afbaadaf88d96c4078e0baaec3c5c7a6442da8b76d56be3cb",
+        ".claude/skills/dark-forge-art-director/assets/icon.svg": "5d84e6d73fb49b7701e2c893b3f5af4952584c0e6706d297b4fad684c07baeca",
+        ".claude/skills/dark-forge-audio-designer/assets/icon.svg": "efc02a35864d5288719555ef28f6239acacdb593f68cbf53824f968a4d79897d",
+        ".claude/skills/dark-forge-character-artist/assets/icon.svg": "c8c48b67297c3421a1e4f83b83e633fa2569e665f27d6964ca912a6910c4eeb3",
+        ".claude/skills/dark-forge-environment-artist/assets/icon.svg": "ef1a7c7d1755c8858c7c5fe3c0d3f880918aae9201b04cbc4dfa33bad05c2f5f",
+        ".claude/skills/dark-forge-game-developer/assets/icon.svg": "cf477062bbe7e26b3c137c3df5be92c4d5d6e4149d479dabadfaac49361728fb",
+        ".claude/skills/dark-forge-game-ui-ux-designer/assets/icon.svg": "0ca3a77e0254cdf295304c5b9f299e0c8ac2167e3ac4f5b64c1393c1d0bfa8d7",
+        ".claude/skills/dark-forge-orchestrator/assets/icon.svg": "3626be04aa77011eed7248cf744f897c748dd92e269f96f07739da83443fbffb",
+        ".claude/skills/dark-forge-qa-engineer/assets/icon.svg": "0ad6e9fa835805ac7f39e460c60ac43fa3a8acd06549f5303d0bf22f9f8c92de",
+        ".claude/skills/dark-forge-studio-producer/assets/icon.svg": "e0001d1ce6b5511b59626763f00d5a26e0c8ad86653bc958401c8bdd54325597",
+        ".claude/skills/dark-forge-technical-artist-animator/assets/icon.svg": "df372885906a9b1c53bd9ebd6327d52fd1d4189e0a42ec809fffe58dfdd8d558"
+      }
+    },
+    {
       "id": "challenges-sanctuary-b",
       "status": "verified",
       "origin": "generated",
@@ -4266,7 +4447,7 @@
     }
   ],
   "release": {
-    "godot_license_bundle": null,
+    "godot_license_bundle": "licenses/godot-4.7.2/COPYRIGHT.txt",
     "package_review_report": null
   }
 }

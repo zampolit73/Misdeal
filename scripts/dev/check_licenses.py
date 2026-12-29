@@ -89,6 +89,19 @@ def validate(root, release=False, inventory=False):
             errors.append(f"{item_id}: legacy paths missing; update the registry after removal")
         if not evidence(entry.get("evidence")):
             errors.append(f"{item_id}: missing provenance document")
+        pinned = entry.get("files", {})
+        if "files" in entry and (not isinstance(pinned, dict) or not pinned):
+            raise ValueError(f"{item_id}: invalid legacy file map")
+        for path, digest in pinned.items():
+            actual = safe_path(root, path)
+            if (not isinstance(digest, str) or not SHA256.fullmatch(digest)
+                    or not actual.is_file() or sha256(actual) != digest):
+                errors.append(f"{item_id}: legacy hash mismatch for {path}")
+        if pinned and item_id.startswith("legacy-") and all(p.startswith("assets/audio/") for p in entry["paths"]):
+            if set(pinned) != set(entry["paths"]):
+                errors.append(f"{item_id}: incomplete audio fingerprints")
+        if entry.get("review") and not evidence(entry["review"]):
+            errors.append(f"{item_id}: missing review document")
         status = entry["status"]
         if status not in {"documented", "verified", "excluded"}:
             errors.append(f"{item_id}: invalid legacy status")

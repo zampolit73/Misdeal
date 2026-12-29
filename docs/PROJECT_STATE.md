@@ -32,6 +32,10 @@
 
 **Закованный пленник · 28 декабря 2026.** Ключ лежит на двух опорах, короткий стержень подводится к замочной скважине по дуге внутри досягаемости Хранителя. После освобождения рыцарь прижимает кулак к нагруднику. На общем столе Хранитель натягивает цепь, отпирает замок ключом, забирает деньги или оставляет рыцаря в оковах. Сцена читает подтверждённый выбор, найм и награды остаются в act_choice. Оригинальная 3D-фигура и звенья строятся в scripts/event/captive_*.gd. Для повтора в Table ritual native playback есть captive, key, search, forsake, irons и controls. Сравнивать с af24de4a. На плейтесте проверить, понятна ли разница между освобождением за золото и разрывом оков с игровой камеры.
 
+## 2026-12-29 — [Windows package evidence](provenance/windows-package-review.md)
+
+Only the temporary Windows export omits the test plugin and preserves text scenes. Native boot and the PCK audit are separate from distribution approval. Review Act I and Combat V2 audio grants, the historical inventory and the actual release package before public distribution. Keep Q08 paused.
+
 ## 2026-12-29 — [DARK FORGE via GitHub](forge/SESSION.md)
 
 Use GitHub main and the same revision's coordination summary for Work, Claude and Codex. The former VPS service was removed. No MCP is needed. Internal Windows checks discard the game after validation. Distribution remains blocked pending the rights review and owner approval. Visual warnings still require human review.

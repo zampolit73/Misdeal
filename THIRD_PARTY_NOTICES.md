@@ -29,11 +29,16 @@ a completed commercial-release clearance or an export-ready exhaustive list.
 See [License Policy](docs/LICENSE_POLICY.md) and [registry](THIRD_PARTY_ASSETS.json).
 Preserve the actual upstream license/copyright text when distributing.
 
+## Procedural shader math
+
+Supplemental attribution for arithmetic variants resembling [Hash without Sine](https://www.shadertoy.com/view/4djSRW).
+Copyright (c) 2014 David Hoskins. Retain the [MIT notice](licenses/shader-math/Hoskins-MIT.txt).
+
 ## Godot — legacy-godot
 
-Godot Engine contributors, MIT. The exact engine version's license and
-third-party copyright notices must accompany the release; retain the actual
-bundle from the export engine.
+Godot Engine 4.7.2-stable, Godot Engine contributors and Juan Linietsky, Ariel Manzur.
+[MIT license](licenses/godot-4.7.2/LICENSE.txt) · [authors](licenses/godot-4.7.2/AUTHORS.md) ·
+[third-party copyright notices](licenses/godot-4.7.2/COPYRIGHT.txt). Keep all three files with the Windows build.
 [Official guidance](https://docs.godotengine.org/en/stable/about/complying_with_licenses.html).
 
 ## GUT 9.7.1 — legacy-gut / legacy-gut-fonts
@@ -44,8 +49,9 @@ Tom "Butch" Wesley, MIT; version and pinned upstream commit documented
 The vendored Anonymous Pro font notice (Mark Simonson, OFL-1.1) is at
 [addons/gut/fonts/OFL.txt](addons/gut/fonts/OFL.txt).
 Check notices separately for the remaining GUT fonts, images and dependencies.
-GUT is development tooling; exclude it from the commercial player export
-where possible. Do not assume upstream MIT applies to all bundled assets.
+The internal Windows export excludes GUT and its fonts. See the
+[package review](docs/provenance/windows-package-review.md). This does not
+extend MIT to bundled fonts or clear historical source redistribution.
 
 ## Third-party CC0 audio — legacy-act1-audio / legacy-combat-audio-v2 / legacy-combat-hotfix
 
@@ -56,9 +62,12 @@ bonebrah, Department64, JaggedStone, SketchMan3, artisticdude (submitted by
 Ogrebane), Zane Little Music, Brian MacIntosh (BMacZero), Julie Damsgaard /
 Spring Spring, Luke.RUSTLTD, saturdaysoundguy and JoeDinesSound.
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
-Retain detailed per-file mapping and independently verify before release.
+[CC0 text](licenses/qc19-hound-vocal/CC0-1.0.txt). The independent review of Act I and Combat V2 is pending.
+The four Kenney steps and the three edited archery recordings are credited in the audio ledger above.
 
 ## Recorded ambience — legacy-d373-ambience
+
+[Attribution 3.0 Unported text](licenses/audio/CC-BY-3.0.txt).
 
 - **Creaky light wooden door** by **fractilegames** —
   [source](https://opengameart.org/content/creaky-light-wooden-door),

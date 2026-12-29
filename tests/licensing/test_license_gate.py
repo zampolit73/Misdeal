@@ -113,6 +113,15 @@ class LicenseGateTests(unittest.TestCase):
                                     "package_review_report": "docs/package-review.md"}
         self.assertEqual(self.run_gate("--release").returncode, 0)
 
+    def test_legacy_hash_cannot_drift(self):
+        self.write("legacy.md", "credit")
+        self.manifest["legacy_items"] = [dict(id="old", status="documented",
+            paths=["legacy.md"], evidence="legacy.md",
+            files={"legacy.md": hashlib.sha256(b"credit").hexdigest()})]
+        self.assertEqual(self.run_gate().returncode, 0)
+        self.write("legacy.md", "other")
+        self.assertIn("legacy hash mismatch", self.run_gate().stderr)
+
     def test_import_artifacts_are_not_separate_assets(self):
         self.write("assets/scene.png.import", "metadata")
         self.write("assets/scene.gd.uid", "uid")

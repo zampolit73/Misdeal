@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Сборка Windows и права · 29 декабря.** [Проверка комплекта](provenance/windows-package-review.md) и [реестр источников](provenance/december-rights.md). Сверьте SHA двух запусков Actions. Незакрытые права проверяйте по отчёту Distribution rights preflight. Публикация Q08 остаётся на паузе.
+
 **[С телефона и с ПК](forge/MOBILE.md)** · Сверь main и ID задачи. Если Studio недоступна или отстаёт, продолжай через GitHub на этом SHA. Показ локальной доски без связи не подтверждает актуальность резервов.
 
 **Реликвии Хранителя · 26 декабря 2026.** Материалы и скругления в scripts/event/relic_craft.gd. Первая пятёрка в ritual_props.gd, остальные постановки в act_one_props.gd. Ритм кистей в ritual_grasp.gd и изгиб листа в tarot_deal.gd. Ветка checkpoint/relic-93e31074, пробная запись 51993238699. Для сверки брать 51974554702 и 51974554910.
