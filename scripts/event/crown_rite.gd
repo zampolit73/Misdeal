@@ -91,15 +91,41 @@ func confirm(index: int, delta_gold: int, skill: String, art: Texture2D) -> void
 	if art==null: return
 	has_art = true
 	var enamel := StandardMaterial3D.new()
-	enamel.albedo_texture = art
-	enamel.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	var face: Texture2D = host._cell(art)
+	enamel.albedo_texture = face
+	enamel.albedo_color = Color("c49c78")
+	enamel.vertex_color_use_as_albedo = true
+	enamel.roughness = .62
+	enamel.metallic_specular = .12
 	enamel.emission_enabled = true
-	enamel.emission_texture = art
-	enamel.emission = Color.WHITE
-	enamel.emission_energy_multiplier = .43
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(.737,.737)
-	host._piece(token,plane,enamel,Vector3.UP*.057)
+	enamel.emission_texture = face
+	enamel.emission = Color("ffd490")
+	enamel.emission_energy_multiplier = .64
+	host._rim(token,.471,.018,host.gilding,Vector3.UP*.068)
+	host._piece(token,_cameo(),enamel,Vector3.UP*.057)
+
+# Map the actual reward onto a convex round enamel inset. The last ring
+# slips below the bezel. Shade the perimeter to keep the drawing legible.
+func _cameo() -> ArrayMesh:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for j in 7:
+		var r := j/6.
+		for k in 48:
+			var a := TAU*k/48.
+			var p := Vector2(cos(a),sin(a))*r
+			var shade := 1.-.67*smoothstep(.63,1.,r)
+			tool.set_color(Color(shade,shade,shade))
+			tool.set_uv(Vector2(.5,.5)+p*.489)
+			tool.set_normal(Vector3(p.x*.278,1.,p.y*.278).normalized())
+			tool.add_vertex(Vector3(p.x*.475,.062*(1.-r*r),p.y*.475))
+			if j==0: continue
+			var i := j*48+k
+			var n := j*48+(k+1)%48
+			for idx: int in [i-48,i,n]: tool.add_index(idx)
+			if j>1:
+				for idx: int in [i-48,n,n-48]: tool.add_index(idx)
+	return tool.commit()
 
 func _cue(key: String, sound: String, level: float, pitch: float) -> void:
 	if played.has(key): return
