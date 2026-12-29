@@ -121,6 +121,9 @@ func _record(tag: String, movie: bool) -> void:
 			if act.coins.size()*5!=int(PAY.get(tag,0)) or act.paid!=RunState.gold-cash: return fail("payout")
 			for coin in act.coins:
 				if not coin.visible or not is_equal_approx(coin.position.y,.027): return fail("unsettled gold")
+				if absf(coin.position.x)<.6 or coin.position.z>.55: return fail("gold behind seal or Tarot")
+				for other in act.coins:
+					if coin!=other and coin.position.distance_to(other.position)<.284: return fail("overlapping coins")
 			if action=="recruit" and not is_equal_approx(act.kit.quiver.rotation.z,PI*.5): return fail("quiver")
 			if action=="loot_recruitment" and act.kit.flap.rotation.x>-1.6: return fail("bag")
 			if action=="abandon" and act.kit.lights[1].light_energy>.001: return fail("abandoned bank")

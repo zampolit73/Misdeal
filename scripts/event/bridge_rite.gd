@@ -4,6 +4,9 @@ const KIT := preload("res://scripts/event/bridge_kit.gd")
 const GRASP := preload("res://scripts/event/ritual_grasp.gd")
 const CRAFT := preload("res://scripts/event/relic_craft.gd")
 const ASH := preload("res://scripts/event/well_ash.gd")
+# Leave the central seal and the near Tarot edge clear. Throw the
+# longest arc first so the following coins cannot overtake it.
+const LANDINGS := [-1.343,-1.011,-.679,.666,1.006]
 const BASE := Vector3(0,1.142,-1.595)
 var host: Node3D
 var hands: GRASP
@@ -106,10 +109,11 @@ func _loot(t: float,fill: float) -> void:
 		if not coin.visible:
 			marks[i].hide()
 			continue
-		var dest := Vector3(.593-.365*i,.027,.817+.081*cos(i*3.58))
+		var lane := i+1 if coins.size()==3 else i
+		var dest := Vector3(LANDINGS[lane],.027,.394+.066*cos(i*3.58))
 		var pos := origin.lerp(dest,u)
 		pos.y += (.532+.057*sin(i*4.3))*4.*u*(1.-u)+.106*sin(b*PI)
-		pos.z += .138*sin(u*PI)+.075*b
+		pos.z += .332*sin(u*PI)+.075*b
 		coin.position = pos
 		coin.rotation = Vector3((1.-u)*TAU+.168*sin(b*PI),i*1.37+u*2.31,.221*sin(u*PI))
 		coin.scale = Vector3.ONE*smoothstep(.17,.638,fill)
