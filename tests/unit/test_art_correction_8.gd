@@ -387,13 +387,15 @@ func test_funeral_procession_selected_b_is_encounter_local_and_preserves_last_ri
 		var production_b: Texture2D = backdrop.texture
 		var expected_b := Image.new()
 		assert_eq(expected_b.load_webp_from_buffer(FileAccess.get_file_as_bytes(backdrop.FUNERAL_PROCESSION_PLATE_PATH)), OK)
-		assert_eq(production_b.get_image().get_data(), expected_b.get_data(), "Normal battle uses exact user-selected B")
+		assert_true(production_b.get_image().get_data() == expected_b.get_data(), "Normal battle uses exact user-selected B")
 		assert_true(backdrop.living_profile_id.is_empty())
 		assert_null(backdrop.material)
 		var original_a: Texture2D = backdrop._get_runtime_texture("graveyard")
-		assert_ne(production_b.get_image().get_data(), original_a.get_image().get_data())
+		assert_true(production_b.get_image().get_data() != original_a.get_image().get_data())
 		var rite: LastRiteController = battle.last_rite_controller
 		assert_not_null(rite)
+		assert_not_null(backdrop.procession)
+		assert_eq(backdrop.procession.rite, rite)
 		assert_eq(rite.priest.visual_role, "funeral_priest")
 		assert_eq(rite.bearers.size(), 2)
 		# Controlled telegraph (not a played victory) must survive art cycling.
@@ -420,6 +422,10 @@ func test_funeral_procession_selected_b_is_encounter_local_and_preserves_last_ri
 			assert_eq(backdrop.texture.get_size(), Vector2(1280, 720))
 			assert_eq(backdrop.living_profile_id, "graveyard" if variant == "a" else "")
 			assert_eq(backdrop.material != null, variant == "a")
+			assert_eq(backdrop.procession != null, variant == "b")
+			if variant == "b":
+				assert_eq(backdrop.procession.rite, rite)
+				assert_false(backdrop.procession.is_processing())
 			assert_true(backdrop.living_paused)
 			assert_true(backdrop.living_finished)
 			assert_false(backdrop.is_processing())
@@ -428,8 +434,8 @@ func test_funeral_procession_selected_b_is_encounter_local_and_preserves_last_ri
 			else:
 				var expected := Image.new()
 				assert_eq(expected.load_webp_from_buffer(FileAccess.get_file_as_bytes(preview.PLATES[variant])), OK)
-				assert_eq(backdrop.texture.get_image().get_data(), expected.get_data())
-		assert_ne(preview.candidates.b.get_image().get_data(), preview.candidates.c.get_image().get_data())
+				assert_true(backdrop.texture.get_image().get_data() == expected.get_data())
+		assert_true(preview.candidates.b.get_image().get_data() != preview.candidates.c.get_image().get_data())
 		assert_false(preview.set_variant("invalid"))
 		assert_eq(preview.current_variant, "a")
 		assert_eq(battle.last_rite_controller, rite)
@@ -461,7 +467,8 @@ func test_funeral_procession_selected_b_is_encounter_local_and_preserves_last_ri
 	shared.set_arena_id("graveyard", "grave_bell")
 	var grave_bell_b: Texture2D = shared.texture
 	shared.set_arena_id("graveyard", "funeral_procession")
-	assert_ne(shared.texture.get_image().get_data(), grave_bell_b.get_image().get_data())
+	assert_true(shared.texture.get_image().get_data() != grave_bell_b.get_image().get_data())
 	assert_true(shared.living_profile_id.is_empty())
 	shared.set_arena_id("last_bell", "last_bell")
+	assert_null(shared.procession)
 	assert_eq(shared.arena_id, "last_bell")

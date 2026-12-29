@@ -52,6 +52,7 @@ const GRAVE_BELL_ENCOUNTER := "grave_bell"
 const GRAVE_BELL_PLATE_PATH := "res://assets/pixel/battle/arenas/grave_bell_v21.webp"
 const GRAVE_BELL_ORIGINAL := "res://assets/pixel/battle/arenas/qa_art_correction_84/grave_bell_b.webp"
 const BELL_SWING := preload("res://scripts/battle/grave_bell_swing.gd")
+const PROCESSION_MOTION := preload("res://scripts/battle/funeral_procession_motion.gd")
 const FUNERAL_PROCESSION_ENCOUNTER := "funeral_procession"
 const FUNERAL_PROCESSION_PLATE_PATH := "res://assets/pixel/battle/arenas/qa_art_correction_85/funeral_procession_b.webp"
 const COURT_QA_LEGACY_PATH := "res://assets/pixel/battle/arenas/court_of_the_mute_d265_rich_qa.webp.b64"
@@ -109,6 +110,8 @@ var arena_id := ARENA_CRYPT
 var runtime_textures: Dictionary = {}
 var _ossuary_parapet: Polygon2D
 var grave_bell: BELL_SWING
+var procession: PROCESSION_MOTION
+var _procession_rite: LastRiteController
 var court_qa_show_legacy := false
 
 func _ready() -> void:
@@ -244,8 +247,27 @@ func on_grave_bell_heal(_source: BattleUnit, _recipient: BattleUnit, amount: flo
 		grave_bell.strike()
 
 
+func bind_procession(rite: LastRiteController) -> void:
+	_procession_rite = rite
+	if procession != null:
+		procession.bind_rite(rite)
+
+
+func _mount_procession() -> void:
+	if procession != null:
+		procession.free()
+		procession = null
+	if arena_id != ARENA_GRAVEYARD or texture == null or texture != runtime_textures.get(FUNERAL_PROCESSION_PLATE_PATH):
+		return
+	procession = PROCESSION_MOTION.new()
+	procession.name = "FuneralProcession"
+	add_child(procession)
+	procession.mount(self, _procession_rite)
+
+
 func _configure_living_arena() -> void:
 	_mount_grave_bell()
+	_mount_procession()
 	living_motion_v5 = false
 	_reaction_age = REACTION_DURATION
 	_reaction_cue = &""
@@ -375,6 +397,8 @@ func start_living_wave_two() -> void:
 
 func set_living_enabled(enabled: bool) -> void:
 	living_enabled = enabled
+	if procession != null:
+		procession.sync_motion(enabled, living_finished or living_paused)
 	if grave_bell != null:
 		grave_bell.sync_motion(enabled, living_finished or living_paused)
 	var use_living := enabled and not (arena_id == ARENA_COURT_OF_THE_MUTE and court_qa_show_legacy)
@@ -399,6 +423,8 @@ func finish_living_arena(won: bool = false) -> void:
 	if living_material != null and (not won or _reaction_cue != &"victory"):
 		living_material.set_shader_parameter("reaction_strength", 0.0)
 	living_finished = true
+	if procession != null:
+		procession.sync_motion(living_enabled, true)
 	if grave_bell != null:
 		grave_bell.sync_motion(living_enabled, true)
 	set_process(false)

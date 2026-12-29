@@ -182,6 +182,7 @@ func _run() -> void:
 						var expected: Texture2D = preview.original if variant == "a" else preview.candidates[variant]
 						_check(preview.current_variant == variant and scene.battle_backdrop.texture == expected, "Funeral Procession G selects " + variant)
 						_check((scene.battle_backdrop.material != null) == (variant == "a"), "Funeral Procession correct mask " + variant)
+						_check((scene.battle_backdrop.procession != null) == (variant == "b"), "Cathedral motion only on B " + variant)
 					_check(SAVE.new().snapshot(state).state == before and scene.units.map(func(unit): return unit.global_position) == positions and scene.last_rite_controller == rite, "Funeral Procession A/B/C keeps state and positions")
 			elif entry.id == "art8:lab_arena":
 				var preview := scene.get_node_or_null("LabArenaArtPreview")
@@ -219,7 +220,7 @@ func _run() -> void:
 					var grave_bell_expected := Image.new()
 					_check(grave_bell_expected.load_webp_from_buffer(FileAccess.get_file_as_bytes(scene.battle_backdrop.GRAVE_BELL_PLATE_PATH)) == OK and scene.battle_backdrop.texture.get_image().get_data() == grave_bell_expected.get_data(), "Ordinary Grave Bell uses exact selected B pixels")
 				if entry.card_id == "funeral_procession":
-					_check(scene.get_node_or_null("FuneralProcessionArenaArtPreview") == null and scene.battle_backdrop.living_profile_id.is_empty() and scene.battle_backdrop.material == null, "Ordinary Funeral Procession uses static B without the old mask")
+					_check(scene.get_node_or_null("FuneralProcessionArenaArtPreview") == null and scene.battle_backdrop.living_profile_id.is_empty() and scene.battle_backdrop.material == null and is_instance_valid(scene.battle_backdrop.procession), "Ordinary Funeral Procession uses B with local motion and no old mask")
 					var funeral_expected := Image.new()
 					_check(funeral_expected.load_webp_from_buffer(FileAccess.get_file_as_bytes(scene.battle_backdrop.FUNERAL_PROCESSION_PLATE_PATH)) == OK and scene.battle_backdrop.texture.get_image().get_data() == funeral_expected.get_data(), "Ordinary Funeral Procession uses exact selected B pixels")
 				if entry.card_id == "echo_crypt":
