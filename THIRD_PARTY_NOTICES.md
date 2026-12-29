@@ -62,7 +62,7 @@ bonebrah, Department64, JaggedStone, SketchMan3, artisticdude (submitted by
 Ogrebane), Zane Little Music, Brian MacIntosh (BMacZero), Julie Damsgaard /
 Spring Spring, Luke.RUSTLTD, saturdaysoundguy and JoeDinesSound.
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
-[CC0 text](licenses/qc19-hound-vocal/CC0-1.0.txt). The independent review of Act I and Combat V2 is pending.
+[CC0 text](licenses/qc19-hound-vocal/CC0-1.0.txt). [Act I and Combat V2 grant review](docs/provenance/december-rights.md) covers 41 project files.
 The four Kenney steps and the three edited archery recordings are credited in the audio ledger above.
 
 ## Recorded ambience — legacy-d373-ambience

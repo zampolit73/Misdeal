@@ -4,6 +4,7 @@ from hashlib import file_digest
 import json
 from pathlib import PurePosixPath
 import os
+import re
 import subprocess
 import sys
 import shutil
@@ -46,7 +47,7 @@ def check_paths(paths, dev_names):
     rejected = []
     for p in paths:
         key = p.lower()
-        if (key == '.gutconfig.json' or key.startswith(('addons/gut/', 'addons/misdeal_raw_export_probe/', 'tests/',
+        if (key in ('.gutconfig.json', 'third_party_assets.json') or key.startswith(('tools/', 'docs/', 'addons/gut/', 'addons/misdeal_raw_export_probe/', 'tests/',
                             '.agents/', '.claude/', 'assets/source_archive/'))
                 or PurePosixPath(key).name == 'source_code_pro.fnt'
                 or any(key.startswith('.godot/imported/' + n + '-') for n in dev_names)):
@@ -81,7 +82,53 @@ def trace_sources(root, names, registry):
     return groups
 
 
-def audit(root, output, report):
+def dev_filter(root):
+    """Keep dev files referenced by production paths and their transitive dependencies."""
+    tracked = subprocess.check_output(['git', 'ls-files', '-z'], cwd=root).decode().split('\0')
+    code = {p: (root / p).read_text(encoding='utf-8') for p in tracked
+            if p.endswith(('.gd', '.tscn', '.tres', '.godot'))
+            and not p.startswith(('addons/', 'tools/', 'tests/', 'docs/', 'assets/source_archive/'))}
+    dev = {p for p in code if p.startswith(('scripts/dev/', 'scenes/dev/'))}
+    classes = {}
+    for path in dev:
+        if not re.fullmatch(r'[a-zA-Z0-9_./-]+', path):
+            raise ValueError('Review dev filter path: ' + path)
+        match = re.search(r'(?m)^class_name\s+(\w+)', code[path])
+        if match:
+            classes[match[1]] = path
+    keep = set()
+    todo = list(code.keys() - dev)
+    while todo:
+        path = todo.pop()
+        source = code[path]
+        refs = set(re.findall(r"""res://([^"'\s]+)""", source)) & dev
+        refs.update(classes[name] for name in set(re.findall(r'\w+', source)) & classes.keys())
+        todo.extend(refs - keep)
+        keep.update(refs)
+    return sorted(dev - keep), sorted(keep)
+
+
+def package_files(output, notices):
+    expected = {'Misdeal.exe', 'Misdeal.pck'} | set(notices)
+    actual = set()
+    for path in output.rglob('*'):
+        name = path.relative_to(output).as_posix()
+        if path.is_symlink() or getattr(path, 'is_junction', lambda: False)():
+            raise ValueError('Linked package entry: ' + name)
+        if path.is_dir():
+            continue
+        if not path.is_file():
+            raise ValueError('Unexpected package entry: ' + name)
+        actual.add(name)
+    if actual != expected:
+        raise ValueError(f'Package differs from manifest: {sorted(actual ^ expected)[:10]}')
+    for name, sha in notices.items():
+        if digest(output / name) != sha:
+            raise ValueError('Changed staged notice: ' + name)
+    return {name: digest(output / name) for name in ('Misdeal.exe', 'Misdeal.pck')}
+
+
+def audit(root, output, report, excluded, retained):
     pack = output / 'Misdeal.pck'
     names = index(pack)
     # Check the source names as well as imported font textures and GUT icons.
@@ -91,6 +138,10 @@ def audit(root, output, report):
     if not dev_assets or 'project.binary' not in names:
         raise ValueError('Unexpected addon inventory or missing project settings')
     check_paths(names, dev_assets)
+    leaks = {n for p in excluded for n in (p, p + '.remap', p + 'c') if n in names}
+    if leaks:
+        raise ValueError(f'Unexpected dev files: {sorted(leaks)[:8]}')
+    print('DEV_FILTER', len(excluded), 'excluded,', len(retained), 'retained')
     registry = json.loads((root / 'THIRD_PARTY_ASSETS.json').read_text(encoding='utf-8'))
     files = {'THIRD_PARTY_NOTICES.md', 'licenses/shader-math/Hoskins-MIT.txt', 'docs/provenance/december-rights.md', 'docs/provenance/windows-package-review.md', 'docs/audio/THIRD_PARTY_AUDIO_LICENSES.md',
              'docs/D373_RECORDED_FOLEY_CREDITS.md'}
@@ -117,13 +168,12 @@ def audit(root, output, report):
         notices[name] = digest(dest)
         if notices[name] != digest(source):
             raise ValueError(f'Notice differs: {name}')
-    binaries = {p.name: digest(p) for p in output.iterdir() if p.suffix.lower() in ('.exe', '.pck', '.dll')}
-    if set(binaries) != {'Misdeal.exe', 'Misdeal.pck'}:
-        raise ValueError(f'Unexpected executable dependencies {list(binaries)}')
+    binaries = package_files(output, notices)
     print('PACK_AUDIT', len(names), 'paths,', len(notices), 'notices; GUT and tests absent')
     print('PACK_GROUPS', Counter(n.split('/')[0] for n in names).most_common(15))
     review = trace_sources(root, names, registry)
     print('BASELINE_MATCHES', {k: len(v) for k, v in review.items()})
     report.write_text(json.dumps(dict(revision=os.environ['GITHUB_SHA'], baseline_matches=review,
+                                      dev_excluded=excluded, dev_retained=retained,
                                       binaries=binaries, notices=notices, paths=sorted(names)),
                                  indent=2) + '\n', encoding='utf-8')

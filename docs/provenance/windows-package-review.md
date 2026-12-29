@@ -17,3 +17,20 @@ The 265b840 baseline comparison found 966 exact paths, 334 import or remap paths
 ## Editor shutdown
 
 With GUT enabled, the prior Windows export reported 159 resources in use at exit. In [the plugin-only isolation](https://github.com/zampolit73/Misdeal/actions/runs/52455297110) there were 127. [Changing script serialization](https://github.com/zampolit73/Misdeal/actions/runs/52456006163) did not remove them. Verbose output named scene-related scripts, fonts, textures and shaders. Keeping text scenes and resources while compiling scripts avoided those diagnostic messages in the tested export. This is a build-path fix, not a general claim about memory usage during gameplay. Do not restore a warning exception. Verify import, export, package media and boot separately.
+
+## Follow-up at e526965e6997015c0f527aaa2ee0905baa128dbe
+
+[Inventory](https://github.com/zampolit73/Misdeal/actions/runs/52465830534) and [Windows export](https://github.com/zampolit73/Misdeal/actions/runs/52465830399) were compared at the same revision. Of 6,138 entries, the old export included six tools records (four internal JSON files and a QA baking script with remap), the source registry, 834 scripts/dev entries and 240 scenes/dev entries. Keep these internal. The follow-up export disallows tools and the root registry, filters dev code by explicit path and global class references and verifies the entire staged directory, including nested binaries. SoundDirector preloads d377_live_audio_probe.gd. Do not delete that script from the project. Dynamic paths, scene trial branches and QA media need a player review before distribution. The filter only affects the disposable runner.
+
+### Historical inventory
+
+The two old audio groups, twelve synthesized samples and 24 shaders have separate evidence in the [December register](december-rights.md). Removing those 36 newly classified files from the old 2,065 leaves these review sets at this snapshot.
+
+| Paths | Count | Evidence required |
+|---|---:|---|
+| assets/art, assets/story and assets/pixel with a package path or import | 1,264 | 8 early art files, 27 story files and 1,229 other pixel files. Link masters to authors, authoring terms and input permissions. Start with card_back.webp, table_background.webp, wizard_portrait.webp and five unit images in assets/art. |
+| docs | 564 | QA captures and galleries. No direct pack record. Check underlying art when reusing captures. |
+| assets/source_archive | 144 | No direct pack record. Keep receipts and verify referenced inputs to derivative work. |
+| assets/pixel with no direct match and assets/concepts | 57 | 55 pixel resources and two concept references. Absence of a matching filename does not clear derived work. |
+
+The new internal-package.json records the revised counts and retained dev paths. Cross-check the three baseline_matches lists with tracked-inventory.json by revision and path for SHA-256. The two reports cover a diagnostic export. Do not use them as sign-off for an unreviewed player build.

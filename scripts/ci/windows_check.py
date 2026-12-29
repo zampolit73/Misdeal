@@ -11,7 +11,7 @@ import sys
 import tempfile
 import zipfile
 
-from package_audit import audit
+from package_audit import audit, dev_filter
 
 VERSION = '4.7.2-stable'
 SUMS = {
@@ -112,7 +112,10 @@ def main():
                 raise ValueError('Review explicit project export settings')
             project.write_bytes(original.replace(key, plugin) +
                                 b'\n[editor]\nexport/convert_text_resources_to_binary=false\n')
-            preset.write_text((ci / 'raw_export_presets_travel02.cfg').read_text() +
+            excluded, retained = dev_filter(root)
+            config = (ci / 'raw_export_presets_travel02.cfg').read_text()
+            extra = ','.join(['tools/*', 'THIRD_PARTY_ASSETS.json', *excluded])
+            preset.write_text(config.replace('exclude_filter="', 'exclude_filter="' + extra + ',') +
                               f'\ncustom_template/release="{template.as_posix()}"\napplication/modify_resources=false\nbinary_format/embed_pck=false\n')
             output = tmp / 'build'
             output.mkdir()
@@ -125,7 +128,7 @@ def main():
             with pack.open('rb') as stream:
                 if pack.stat().st_size < 1024 or stream.read(4) != b'GDPC':
                     raise ValueError('Invalid pack')
-            audit(root, output, Path(os.environ['RUNNER_TEMP']) / 'internal-package.json')
+            audit(root, output, Path(os.environ['RUNNER_TEMP']) / 'internal-package.json', excluded, retained)
             probe = tmp / 'probe.gd'
             shutil.copyfile(ci / 'raw_pack_probe.gd.txt', probe)
             count = len(json.loads(manifest.read_text(encoding='utf-8'))['files'])

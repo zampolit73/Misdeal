@@ -33,7 +33,25 @@ The per-output records below are pinned to the [project audio ledger](../audio/T
 
 For legacy-combat-hotfix, checked the Kenney Impact Sounds CC0 release and all three original Freesound pages (394178, 394179, 534956) against the sample names, contributor mapping and edit notes in the audio ledger. For legacy-d373-ambience, matched both composite output hashes to D373 and checked the primary CC BY 3.0 listings for Creaky light wooden door and Ambient Water Drips. The creator’s [Bones 2 listing](https://freesound.org/people/AntumDeluge/sounds/188034/) corroborates the CC0 recording identified in D373. Keep all source links, author names and changes with the composites. These checks do not authorize reenabling disabled playback.
 
-The Act I and Combat V2 files have recorded credits and source links but the independent source-grant review remains incomplete. Do not treat a third-party mirror or a hash alone as license evidence.
+## Act I and Combat V2 source review · 2026-12-29
+
+Reviewed the 15 Act I outputs and 26 Combat V2 renders at e526965e6997015c0f527aaa2ee0905baa128dbe using the [per-file ledger](../audio/THIRD_PARTY_AUDIO_LICENSES.md), the pinned output hashes in THIRD_PARTY_ASSETS.json and the authors' catalog and release records below. The [CC0 1.0 text](../../licenses/qc19-hound-vocal/CC0-1.0.txt) covers the selected grants. The ledger identifies the takes and changes. Output hashes identify project copies, not original download hashes. No claim of exclusive authorship, reconstruction of mixes or audio quality approval.
+
+| Original grant reviewed | Work used |
+|---|---|
+| Kenney [catalog](https://kenney.nl/assets/category:Audio?sort=name) and [author terms for all asset pages](https://kenney.nl/support) | Casino Audio, card-slide-2 and dice-throw-2. The individual pack page was unavailable. Both the named pack and the author's CC0 terms were confirmed independently of the sample mirror. |
+| Kenney [Impact Sounds](https://kenney.nl/assets/impact-sounds) | Concrete, wood, metal, tin, wood impact, plate, soft and bell takes, eight rows in the ledger |
+| AntumDeluge [Bones 2](https://opengameart.org/content/bones-2) | bones-2.ogg |
+| bonebrah [Stone Door](https://opengameart.org/content/stone-door) | stone_door.ogg, contributor describes an edit of CC0 stone audio |
+| Department64 via AntumDeluge [Tree Creaking](https://opengameart.org/content/tree-creaking) | tree_creak.ogg, cleaned and normalized |
+| JaggedStone [Loopable Dungeon Ambience](https://opengameart.org/content/loopable-dungeon-ambience) and SketchMan3 [wind whoosh loop](https://opengameart.org/content/wind-whoosh-loop) | dungeon_ambient_1.ogg and its filtered loop wind woosh loop.ogg |
+| artisticdude via Ogrebane [Battle Sound Effects](https://opengameart.org/content/battle-sound-effects) | CC0 option for battle_sound_effects_0.zip, Bow and swish 3/4 |
+| Zane Little Music [Deep Bone Crack/Break SFX](https://opengameart.org/content/deep-bone-crackbreak-sfx) | deep_breaks.zip, takes 3, 7 and 10 |
+| BMacZero [Metal Impact Sounds](https://opengameart.org/content/metal-impact-sounds) | bong1, clink2, thud2 and thud3 |
+| Spring Spring [Various Sound Effects](https://opengameart.org/content/various-sound-effects-0) | break_stone.wav |
+| Luke.RUSTLTD [wind1](https://opengameart.org/content/wind1) | wind1.wav |
+
+The D367, D368 and D369 synthetic outputs are separate. Project production notes identify digital synthesis, independent of the third-party recordings. Only the courtyard loop is included from D369 here. D373 has a separate source chain.
 
 ## Engine
 
@@ -42,3 +60,30 @@ Godot [4.7.2-stable source](https://github.com/godotengine/godot/tree/ed1daf0bf0
 ## Additional shader evidence
 
 Broken Crown arrived during review. Its procedural metal program is described in docs/VISUAL_ASSET_REGISTRY.md and pinned in the table above. Several shaders use brief arithmetic patterns resembling Hash without Sine. As a precaution retain the David Hoskins MIT notice from the [attributed copy](https://github.com/dartmouth-vcl/sparse-conv-gpis-shadertoy/blob/c9e30ad8e366c7a8bf3a031d9a70858786bc53a2/hash.glsl). This is a supplemental credit for similar math, not a claim about the original source of the project files.
+
+## Pre-policy shader programs · 2026-12-29
+
+24 source programs recovered from the baseline and compared with the current tree. This date records acquisition into the review set. The source programs implement scene-specific grading, masked movement, fades, logo keys, card styling and candlelight. No external library, attribution marker, include or embedded asset identified in these programs. Keep the shader math notice above. Texture and reference rights remain separate. The three quiet_atmosphere copies use the Travel scene clock and a motion mask. The wizard_archive_grade program handles the supplied Archive plates. These four are pinned to [the baseline tree](https://github.com/zampolit73/Misdeal/tree/0e1dd62ac0c52cf02d7daa3e6a467cd9a6272c14) and all 24 hashes are recorded under baseline-scene-shader-programs.
+
+| Additional path | Project history |
+|---|---|
+| shaders/campfire_layer.gdshader | [2026-11-12](https://github.com/zampolit73/Misdeal/commit/ae270a4e25cdecc17eadbc06188ff1113ead8854) |
+| shaders/card_ds3_ink.gdshader | [2026-10-21](https://github.com/zampolit73/Misdeal/commit/ec1546ed8ac5f7818d8a0d81ef4d6cdc14c2ecb3) |
+| shaders/class_select_brocade_cover.gdshader | [2026-10-19](https://github.com/zampolit73/Misdeal/commit/419e0af407551096ae6ec61b4d8207377f7797e3) |
+| shaders/class_select_logo_key.gdshader | [2026-10-20](https://github.com/zampolit73/Misdeal/commit/5b40b2856ff65b424b10ea39386b6b3799fe70d8) |
+| shaders/dressing_station_layer.gdshader | [2026-11-11](https://github.com/zampolit73/Misdeal/commit/60b4e8b86df6f785c610492735182edd0b61c05e) |
+| shaders/dressing_station_walk.gdshader | [2026-11-11](https://github.com/zampolit73/Misdeal/commit/86f2d0f2ebf32949eea44fb779bc98f87c1593af) |
+| shaders/event_choice_bronze.gdshader | [2026-11-25](https://github.com/zampolit73/Misdeal/commit/5597210ddbab81c8aca84d7ac9864ef37c5b4de8) |
+| shaders/granary_layer.gdshader | [2026-11-12](https://github.com/zampolit73/Misdeal/commit/aa71b88f73ced061307d75eccd58927a302277a0) |
+| shaders/main_menu_candle.gdshader | [2026-11-26](https://github.com/zampolit73/Misdeal/commit/8a7090388f5442d29670ede79679d1a73f84fead) |
+| shaders/misdeal_art_grade.gdshader | [2026-10-08](https://github.com/zampolit73/Misdeal/commit/822d7641462fe84b31fcb13cbfd369530e67426a) |
+| shaders/pilot_batch_scene.gdshader | [2026-11-26](https://github.com/zampolit73/Misdeal/commit/30238076dd3b7095dc5bd75401927050c8844fad) |
+| shaders/posthouse_layer.gdshader | [2026-11-11](https://github.com/zampolit73/Misdeal/commit/506f58680de5ca94b2c023a73befb31336eed0d2) |
+| shaders/posthouse_mountains.gdshader | [2026-11-11](https://github.com/zampolit73/Misdeal/commit/506f58680de5ca94b2c023a73befb31336eed0d2) |
+| shaders/table_book_finish.gdshader | [2026-11-24](https://github.com/zampolit73/Misdeal/commit/b716a2883e8f00f21156e0db86a23d2ca7e562ee) |
+| shaders/table_offer_parchment.gdshader | [2026-10-19](https://github.com/zampolit73/Misdeal/commit/0d3a1b958809eb47f1adaf62f2bd5baca35a2457) |
+| shaders/travel_cloth.gdshader | [2026-11-11](https://github.com/zampolit73/Misdeal/commit/565729aa3d05e27cf84c37a3992939289719c491) |
+| shaders/travel_cutout.gdshader | [2026-11-11](https://github.com/zampolit73/Misdeal/commit/565729aa3d05e27cf84c37a3992939289719c491) |
+| shaders/travel_fog.gdshader | [2026-11-11](https://github.com/zampolit73/Misdeal/commit/d4fead3f85d53bd35ecdd4f9fa122cce42b11eed) |
+| shaders/travel_road.gdshader | [2026-11-11](https://github.com/zampolit73/Misdeal/commit/565729aa3d05e27cf84c37a3992939289719c491) |
+| shaders/wizard_archive_candlelight.gdshader | [2026-11-24](https://github.com/zampolit73/Misdeal/commit/bc41156f18de8068f73db6e891c9c5a3e36ed90a) |

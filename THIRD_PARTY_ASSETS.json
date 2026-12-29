@@ -4,12 +4,12 @@
   "legacy_audit": {
     "completed": false,
     "report": null,
-    "notes": "Tracked inventory is generated per SHA by the distribution preflight. See docs/provenance/windows-package-review.md for the internal package comparison. Historical file provenance and two audio groups still require independent review."
+    "notes": "See docs/provenance/december-rights.md for the reviewed audio and shaders. The baseline media and reference review is still open. Check the internal package evidence separately."
   },
   "legacy_items": [
     {
       "id": "legacy-act1-audio",
-      "status": "documented",
+      "status": "verified",
       "paths": [
         "assets/audio/act1/armor-fall.ogg",
         "assets/audio/act1/arrow-hit.ogg",
@@ -65,11 +65,15 @@
         "assets/audio/act1/warden-bell.ogg": "9df61e3ae9a83dc65e5a1fd3ed19d480876f3b22b963a1b9ef6fa293592dcec4",
         "assets/audio/act1/wind.ogg": "0cfdbd3f21ed449689a9024264edf267d0037a6495813a7010827672ec191dac",
         "assets/audio/act1/wood-step.ogg": "e4f68e1c9fd55b4dc8ca89ed2bbab6f200171bc54bdc18aa96b80d8e7336f462"
-      }
+      },
+      "license_files": [
+        "licenses/qc19-hound-vocal/CC0-1.0.txt"
+      ],
+      "review": "docs/provenance/december-rights.md"
     },
     {
       "id": "legacy-combat-audio-v2",
-      "status": "documented",
+      "status": "verified",
       "paths": [
         "assets/audio/combat/v2/arena-courtyard.wav",
         "assets/audio/combat/v2/arena-hall.wav",
@@ -144,7 +148,11 @@
         "assets/audio/combat/v2/warden-phase.wav": "1552be577eb7dd323e6a5d412f144036ed6009a3167d3b7efe02176c775c2dc7",
         "assets/audio/combat/v2/warden-strike.wav": "7351b5eee4ac01630386154ddbbb8eb35e10428aa7f01589210ffd1d5cd7ebb3",
         "assets/audio/combat/v2/whistle.wav": "91694fc6cdd488bfce5048b91a5ec15d4928527a9b1f1e0c08a64adfbd3f6c45"
-      }
+      },
+      "license_files": [
+        "licenses/qc19-hound-vocal/CC0-1.0.txt"
+      ],
+      "review": "docs/provenance/december-rights.md"
     },
     {
       "id": "legacy-combat-hotfix",
@@ -4475,6 +4483,102 @@
         "assets/pixel/ui/archive_40/red_arch.webp": "33d936bc76beaca3fca605ba76fcf3ca95063a3da84cd686b1399f7dd8fd55c2",
         "assets/pixel/ui/archive_40/ripples.webp": "7372a5601fff37228cf86ca39e84ee01cb855261159a49052e2d8680c3ac01a3",
         "assets/pixel/ui/archive_40/star.webp": "f681983f83267b0f992ff98930ae195f34e973822c496e45d9cc96cf44b5e7f8"
+      }
+    },
+    {
+      "id": "baseline-d367-synthesis",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project",
+      "revision": "e526965e6997015c0f527aaa2ee0905baa128dbe",
+      "obtained_on": "2026-10-27",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Project production record identifies digital synthesis for these specific outputs. No external recording indicated. Excludes later recorded Foley replacements. No listening approval inferred.",
+      "evidence": "docs/D366_D367_AUDIO_PILOT.md",
+      "files": {
+        "assets/audio/pilot/d367_deal_a_parchment.wav": "ebc023705cb9260061beddba18be87027a8d4766e1314dd723f6c758cd6aa674",
+        "assets/audio/pilot/d367_deal_b_oak.wav": "4162f27c7258b1bebb24dae102363136611900a8cb2e530d03e360936c5ebf9b",
+        "assets/audio/pilot/d367_deal_c_cursed.wav": "19c99eee2500f81932da44104786312295ea68ccabc05e12bff417c649027653"
+      }
+    },
+    {
+      "id": "baseline-d368-synthesis",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project",
+      "revision": "e526965e6997015c0f527aaa2ee0905baa128dbe",
+      "obtained_on": "2026-10-28",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Project production record identifies digital synthesis for these specific outputs. No external recording indicated. Excludes later recorded Foley replacements. No listening approval inferred.",
+      "evidence": "docs/D368_COMBAT_FOLEY.md",
+      "files": {
+        "assets/audio/combat/d368_attack_magic.wav": "0249104b4a10042918a0732a763a7f91dbed4069619638071f1c8e47a3a1a5fe",
+        "assets/audio/combat/d368_attack_melee.wav": "76a0e56c2eb2c675ed23ea6808dca458e52a3a2c1bfea1e6453c1771ca821176",
+        "assets/audio/combat/d368_attack_ranged_a.wav": "dc1f33aefb3faa6d1a7b70d3e1be7a453b5f7767ae4c1325e9937560d1442cc2",
+        "assets/audio/combat/d368_attack_ranged_b.wav": "ae6d77ae4e28cf49858afdee57588dcbaaa784189fd66e253fc8dd44d3f1df75",
+        "assets/audio/combat/d368_boss.wav": "aa9fac7a6e995b4c4b2b180458a6b54e24e7fadb302c1ea26901e674fff8a63a",
+        "assets/audio/combat/d368_death.wav": "0c91eb6d38c9ccf63f033b451b5d009a2e4b7d8b08b67e6ac7b3ae40fd1d5715",
+        "assets/audio/combat/d368_heal.wav": "625cb955e5da7cad645d00357410baf2d985435aee428a27fb69e5da07d838f2",
+        "assets/audio/combat/d368_hit.wav": "31d5675d9e7be49696612bb9d2c35702eaed255ecdd1b0b006cfc2585a98db04"
+      }
+    },
+    {
+      "id": "baseline-d369-synthesis",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project",
+      "revision": "e526965e6997015c0f527aaa2ee0905baa128dbe",
+      "obtained_on": "2026-10-28",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Project production record identifies digital synthesis for these specific outputs. No external recording indicated. Excludes later recorded Foley replacements. No listening approval inferred.",
+      "evidence": "docs/D369_AMBIENCE_PILOT.md",
+      "files": {
+        "assets/audio/ambience/d369_courtyard_roomtone.wav": "b88ee52f8673b43a20a15cfa88cfd77ac60ad4c49c7bcb87a0dc4c9e5a50c4e6"
+      }
+    },
+    {
+      "id": "baseline-scene-shader-programs",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project",
+      "revision": "0e1dd62ac0c52cf02d7daa3e6a467cd9a6272c14",
+      "obtained_on": "2026-12-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Reviewed baseline copies of Misdeal scene programs on this date. Tree history, code scope and supplemental math notice are recorded in the evidence. No clearance of textures or reference artwork inferred.",
+      "evidence": "docs/provenance/december-rights.md",
+      "files": {
+        "assets/pixel/travel/pilot_01/gravedigger_shop/layers/quiet_atmosphere.gdshader": "74b3e7883410e88c44b15372cd8eda5cdb0acbff782efcdff31e3656d931fc45",
+        "assets/pixel/travel/pilot_01/last_signal/layers/quiet_atmosphere.gdshader": "74b3e7883410e88c44b15372cd8eda5cdb0acbff782efcdff31e3656d931fc45",
+        "assets/pixel/travel/pilot_01/lost_purse/layers/quiet_atmosphere.gdshader": "74b3e7883410e88c44b15372cd8eda5cdb0acbff782efcdff31e3656d931fc45",
+        "scripts/ui/wizard_archive_grade.gdshader": "4d24fe293a29926c10a1a5a8a1239ac6dec138d8e022ca708e3a6f97a849a1af",
+        "shaders/campfire_layer.gdshader": "85305ce681171b514a8ea9f807e4392d856fb508a61e6334be02884d43b67194",
+        "shaders/card_ds3_ink.gdshader": "55af4b4e61cbd5836b955385a9c928ff94992484b7471256ae877c190c10eb16",
+        "shaders/class_select_brocade_cover.gdshader": "2fb8ab5527fa25fd8499a640680ffb9e06c251761667e5065df39ac10c871805",
+        "shaders/class_select_logo_key.gdshader": "866451e28d16e406800053438be42d34d30ecf4a14f32d733142e5aebe604c8a",
+        "shaders/dressing_station_layer.gdshader": "226c5f4095dfa005887287127ece777a456f8867da3d25dec1292c045a37b2b4",
+        "shaders/dressing_station_walk.gdshader": "7abae60a39af45072fcff05b2fa07e7d97df982a3cf0633e5338a175e51b6609",
+        "shaders/event_choice_bronze.gdshader": "449dd631d11fe6031c38f88bfa9235e217336112ec63782e3fcb5c6c25733470",
+        "shaders/granary_layer.gdshader": "c39f9c0ee6ca36edc806fd31f4fa3dae27349d56af76cca2474e14a15e2239d3",
+        "shaders/main_menu_candle.gdshader": "2bd0f50130548006be9df55db0ba01bbc5daa73337cb70c76df653733b9295c6",
+        "shaders/misdeal_art_grade.gdshader": "56d126b968e731f9efa115baa92f6d8301246146059c91227b90231abaf8a2e1",
+        "shaders/pilot_batch_scene.gdshader": "e63a14033bfaf547b082d39f1777d4776c4c064541b3bd64134c918e100d1320",
+        "shaders/posthouse_layer.gdshader": "e3666619063ff0b20a395380c0f78494d4426198d515d385aa9b848a17d618bf",
+        "shaders/posthouse_mountains.gdshader": "81fc594a03824cf829e8d45b5681fafd47c0aeeb1a21905a847877ad6bdc0899",
+        "shaders/table_book_finish.gdshader": "b6a860371faca0d6da0ec59215cc3895dc308f27cbfdcbe07373a73458109aae",
+        "shaders/table_offer_parchment.gdshader": "cb0bf5abda58d4082d8f3b4a808549e4f4ef771599792eee992fe1054ce3e85b",
+        "shaders/travel_cloth.gdshader": "8e874a04ac23967553771e1a94ed561f11c53ab5896a60b2d993c7b73c93e0db",
+        "shaders/travel_cutout.gdshader": "73b5e2b0c98ca836b86264bed08e7dbced48dd9053b5f966f5f13db7c216c119",
+        "shaders/travel_fog.gdshader": "bb9d7c4502ab4a6256fddf310e832a39b1e304061294f766d2728abdb222abc0",
+        "shaders/travel_road.gdshader": "ae577af0e551e3eeb66518c01ba83d99add8ca37d87032f70716ec0702946209",
+        "shaders/wizard_archive_candlelight.gdshader": "93747a22450f8879c962882e5d107745337202d35cdccae50826eb4a0306f341"
       }
     }
   ],

@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from windows_check import check_pe, diagnostics
-from package_audit import index, check_paths
+from package_audit import index, check_paths, package_files, digest, dev_filter
 
 
 class ExportTests(unittest.TestCase):
@@ -31,10 +31,41 @@ class ExportTests(unittest.TestCase):
 
     def test_developer_exclusions(self):
         check_paths(['project.binary', 'assets/play.png'], ['gut.ttf'])
-        for item in ['.gutconfig.json', 'addons/gut/font.fnt', 'tests/example.gd.remap',
+        for item in ['.gutconfig.json', 'docs/qa/unused.png', 'tools/config.json', 'THIRD_PARTY_ASSETS.json', 'addons/gut/font.fnt', 'tests/example.gd.remap',
                      '.godot/imported/gut.ttf-1122.fontdata', '.claude/script']:
             with self.assertRaises(ValueError):
                 check_paths([item], ['gut.ttf'])
+
+    def test_transitive_dev_dependencies(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'scripts/dev').mkdir(parents=True)
+            (root / 'main.gd').write_text('preload("res://scripts/dev/audio.gd")')
+            (root / 'scripts/dev/audio.gd').write_text('Probe.new()')
+            (root / 'scripts/dev/probe.gd').write_text('class_name Probe')
+            (root / 'scripts/dev/unrelated.gd').write_text('pass')
+            subprocess.run(['git', 'init', '-q'], cwd=root, check=True)
+            subprocess.run(['git', 'add', '.'], cwd=root, check=True)
+            self.assertEqual(dev_filter(root), (['scripts/dev/unrelated.gd'],
+                             ['scripts/dev/audio.gd', 'scripts/dev/probe.gd']))
+
+    def test_complete_package(self):
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder)
+            for name in ['Misdeal.exe', 'Misdeal.pck', 'credits.txt']:
+                (output / name).write_bytes(b'fixture')
+            notices = {'credits.txt': digest(output / 'credits.txt')}
+            self.assertEqual(set(package_files(output, notices)), {'Misdeal.exe', 'Misdeal.pck'})
+            (output / 'nested').mkdir()
+            for name in ['nested/plugin.dll', 'extra.zip']:
+                (output / name).touch()
+                with self.assertRaises(ValueError):
+                    package_files(output, notices)
+                (output / name).unlink()
+            (output / 'credits.txt').write_bytes(b'changed')
+            with self.assertRaises(ValueError):
+                package_files(output, notices)
 
     def test_directory_bounds_and_duplicate_entries(self):
         with tempfile.TemporaryDirectory() as folder:
