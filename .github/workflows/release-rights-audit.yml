@@ -3,10 +3,15 @@ name: Distribution rights preflight
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [ops/validate-rights-71949f62]
     paths:
       - '.github/workflows/release-rights-audit.yml'
       - 'scripts/dev/check_licenses.py'
+      - 'scripts/dev/rights_inventory.py'
+      - 'tests/licensing/**'
+      - 'docs/provenance/december-rights.md'
+      - 'scripts/ci/windows_check.py'
+      - 'scripts/ci/package_audit.py'
       - 'THIRD_PARTY_ASSETS.json'
       - 'THIRD_PARTY_NOTICES.md'
       - 'licenses/**'
@@ -23,6 +28,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Run isolated license tests
+        run: python3 -m unittest discover -s tests/licensing
       - name: Check inventory and strict publication gate independently
         shell: bash
         run: |
@@ -31,6 +38,7 @@ jobs:
           mkdir -p "$OUT"
           git rev-parse HEAD > "$OUT/revision.txt"
           git status --porcelain > "$OUT/worktree.txt"
+          python3 -B scripts/dev/rights_inventory.py "$OUT/tracked-inventory.json"
           set +e
           python3 scripts/dev/check_licenses.py --inventory > "$OUT/inventory.log" 2>&1
           dev_rc=$?
