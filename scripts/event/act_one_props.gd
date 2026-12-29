@@ -30,6 +30,8 @@ const FACELESS := preload("res://scripts/event/faceless_rite.gd")
 var faceless: FACELESS
 const LEDGER := preload("res://scripts/event/ledger_rite.gd")
 var ledger: LEDGER
+const CROWN := preload("res://scripts/event/crown_rite.gd")
+var crown: CROWN
 var fire := _metal("ff923a",2.0)
 var gold := _metal("e9ab55",0.48)
 var flint := _metal("615851",0.08)
@@ -37,7 +39,6 @@ var oak := _metal("976340",0.14)
 var trim := _metal("d4aa66",0.27)
 var wine := _metal("751327",0.13)
 var hinges: Array[Node3D] = []
-var loose: Array[Node3D] = []
 var _surfaces: Array[StandardMaterial3D] = []
 var _last_fade := -1.0
 var foot: MeshInstance3D
@@ -49,6 +50,10 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 	story = kind
 	rescue = available
 	grip = GRASP.new(get_parent().body_study)
+	if key=="broken_crown":
+		crown = CROWN.new(self,grip,assembly,mechanism,detail)
+		parts.append(assembly)
+		return
 	if key=="blood_ledger":
 		ledger = LEDGER.new(self,grip,assembly,mechanism,detail)
 		parts.append(assembly)
@@ -237,37 +242,7 @@ func _brazier(tall: bool) -> void:
 
 func _build() -> void:
 	match key:
-		"broken_crown":
-			for side: int in [-1,1]:
-				var half := _pivot(assembly,Vector3.ZERO)
-				pieces.append(half)
-				for k in 8:
-					var a := PI*(k+0.5)/8.0
-					var joint := _pivot(half,Vector3(side*0.675*sin(a),0,0.675*cos(a)))
-					joint.rotation.y = side*a
-					_block(joint,Vector3(0.27,0.247,0.044),Vector3.UP*0.135,brass)
-					for h: float in [0.048,0.232]:
-						_block(joint,Vector3(0.272,0.029,0.064),Vector3.UP*h,gold)
-					_block(joint,Vector3(0.256,0.117,0.015),Vector3(0,0.137,0.023),coal)
-					for d: int in [-1,1]:
-						_bar(joint,Vector3(0,0.1,0.043),Vector3(d*0.123,0.181,0.043),0.012,trim)
-						_stone(joint,Vector3(d*0.112,0.075,0.037),0.016,ivory)
-					_stone(joint,Vector3(0,0.14,0.037),0.031,trim)
-					if k%2==0:
-						var tooth := _block(joint,Vector3(0.196,0.196,0.055),Vector3.UP*0.249,gold)
-						tooth.rotation.z = PI*0.25
-						_rim(joint,0.075,0.015,brass,Vector3(0,0.235,0.052)).rotation.x = PI/2.0
-						_stone(joint,Vector3(0,0.235,0.064),0.064,ruby).scale.z = 0.63
-						for d: int in [-1,1]:
-							_bar(joint,Vector3(d*0.112,0.245,0),Vector3(0,0.413,0),0.019,trim)
-					else:
-						_stone(joint,Vector3.UP*0.268,0.036,trim)
-					if k%2==0:
-						_stone(joint,Vector3.UP*0.42,0.041,ivory)
-			for k in 12:
-				var fleck := _stone(assembly,Vector3.ZERO,0.014+0.005*(k%4),ruby if k%4==0 else trim)
-				loose.append(fleck)
-			handle = Vector3(0.65,0.27,0.13)
+
 		"ash_rest", "last_signal":
 			_brazier(key=="last_signal")
 			light.light_color = Color("ff7538")
@@ -441,23 +416,7 @@ func _respond(x: float, pulse: float) -> void:
 				chosen_scroll.position.y = 0.38+0.19*x
 				chosen_scroll.position.z = 0.49*x
 				chosen_scroll.rotation.x = PI*0.5+0.32*pulse
-		"broken_crown":
-			for i in 2:
-				var side := 2.0*i-1.0
-				var split := smoothstep(0.235,0.52,after) if choice==1 else 0.0
-				var settle := sin(PI*smoothstep(0.47,0.69,after))
-				if choice==1: split += settle*0.08
-				pieces[i].position = Vector3(side*split*0.49,0.04*split+0.19*pulse+0.052*settle*split,0)
-				pieces[i].rotation.z = -side*split*(0.24*pulse+0.03)
-				if choice==2:
-					pieces[i].scale.y = maxf(0.13,1.0-x)
-					ruby.emission_energy_multiplier = 2.0*pulse
-				if choice==0: pieces[i].rotation.y = x*1.1
-			for k in loose.size():
-				var u := smoothstep(0.26,0.78+0.09*sin(k),after)
-				loose[k].visible = choice==1 and u>0
-				loose[k].position = Vector3(sin(k*10.9)*u*0.79,0.037+0.23*(1.0-u)+0.38*absf(sin(u*PI*1.88))*(1.0-u),0.65+0.31*cos(k*1.5)*u)
-			handle = pieces[1].transform*Vector3(0.65,0.27,0.13)
+
 		"ash_rest", "last_signal":
 			var fade := (1.0-x) if choice==2 or refused else 1.0+1.48*pulse
 			for i in pieces.size():
@@ -576,6 +535,11 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	age = t
 	after = minf(elapsed,t-SETTLE) if selected>=0 else -1.0
 	choice = selected if after>=0.0 else -1
+	if crown!=null:
+		crown.advance(age,elapsed if selected>=0 else -1.)
+		contact = crown.contact
+		get_parent().call("_update_contact")
+		return
 	if ledger!=null:
 		# A skipped deal can be committed before SETTLE. Both the quill and
 		# the returning cards must use the same clock once Enter is pressed.
@@ -607,7 +571,7 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	var side := 2.0*hand-1.0
 	var intent := -1.0 if refused else (0.65 if choice==1 else 1.0)
 	var carry := 1.0-enter+lift
-	var mass := 0.56 if key in ["gravedigger_shop","curse_forge","broken_crown"] else 1.0
+	var mass := 0.56 if key in ["gravedigger_shop","curse_forge"] else 1.0
 	var pos := center+Vector3(side*(0.71*carry+0.09*sin(PI*lift)),0.15*carry+mass*0.095*sin(PI*carry),-1.06*carry+0.09*pulse*intent)
 	foot.position = Vector3(pos.x,SURFACE+0.006,pos.z)
 	foot.scale = Vector3.ONE*maxf(0.001,(1.0-carry*0.77)*smoothstep(0.0,0.18,t)*(1.0-smoothstep(1.02,1.26,after)))
@@ -655,7 +619,6 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 func _support(hand: int, reach: float, pulse: float, carry: float) -> void:
 	var hold := Vector3.ZERO
 	match key:
-		"broken_crown": hold = pieces[0].transform*Vector3(-0.65,0.27,0.13)
 		"debtor_bones": hold = Vector3(-0.77,0.137,-0.052)
 		"gravedigger_shop":
 			hold = Vector3(0.79,0.35,0.11)

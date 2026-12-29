@@ -82,6 +82,7 @@ func _record(tag: String, movie: bool) -> void:
 			if cards[0].disabled!=(tag=="owned") or cards[2].disabled!=(tag=="limit"): return fail("incorrect gate")
 			cards[slot].grab_focus()
 		if index==chosen:
+			if props.crown.slot!=-1 or props.crown.has_art or not props.crown.coins.is_empty(): return fail("preview leaked")
 			if not cards[slot].has_focus() or deal.delivered!=full or (movie and deal.dealt_touch!=full): return fail("deal or focus")
 			shot(tag+"_open")
 			for b in cards:
@@ -98,7 +99,19 @@ func _record(tag: String, movie: bool) -> void:
 			var up := key.duplicate() as InputEventKey
 			up.pressed = false
 			get_viewport().push_input(up,true)
+		if index==chosen+50:
+			var cast: RefCounted = props.crown
+			if cast.slot!=slot or cast.coins.size()*5!=RunState.gold-cash: return fail("payment")
+			if cast.has_art!=(slot==2) or cast.token.is_visible_in_tree()!=(slot==2): return fail("seal")
+			if slot==2 and cast.imprint!=RunState.get_last_hero_upgrade_id(): return fail("wrong imprint")
+			if slot==1 and cast.halves[1].position.x-cast.halves[0].position.x<1.: return fail("split")
+			if slot==0 and absf(cast.halves[0].position.x)>.001: return fail("join")
+			if slot==3 and cast.body.position.z>-1.9: return fail("withdraw")
 		if index==chosen+78:
+			print("HAND ",tag," ",props.crown.samples," ",props.crown.grip_error)
+			for h in 2:
+				if props.crown.grip_error[h]>.055 or props.crown.samples[h]<12: return fail("grip")
+			if props.crown.body.visible or props.crown.ash.ash.visible or props.crown.shadow.visible or props.crown.light.light_energy>.001: return fail("residue")
 			if deal.pressed_mask!=rest or deal.collected!=rest or deal.taken_touch!=rest or deal.chosen!=slot or deal.contact_error>0.012 or deal.press_error>9.0: return fail("pickup")
 			for n in 4:
 				if cards[n].get_node("TablePrint").visible!=(n==slot): return fail("wrong choice")
