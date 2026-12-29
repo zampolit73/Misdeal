@@ -101,8 +101,8 @@ func _record(tag: String, movie: bool) -> void:
 			var act: RefCounted = props.bond
 			if act.outcome!=outcome or act.loose!=(slot==2): return fail("wrong pendant")
 			if act.pin_error>.0001: return fail("ring drift")
-			if slot==0 and (act.kit.gauze.scale.z<1.45 or act.kit.collar.position.z<.45): return fail("dressing")
-			if slot==1 and act.kit.collar.position.z>-.84: return fail("retreat")
+			if slot==0 and (act.kit.gauze.scale.z<1.45 or act.kit.collar.position.z<.45 or not is_equal_approx(act.kit.reel.position.z,act.kit.gauze.position.z-act.kit.gauze.scale.z)): return fail("dressing")
+			if slot==1 and (not act.kit.collar.position.is_equal_approx(Vector3(-.154,0,-.314)) or not is_equal_approx(act.kit.collar.rotation.y,-.328)): return fail("retreat")
 			if slot==2 and (not is_equal_approx(act.kit.tag.position.y,act.FLOOR) or act.kit.tag.position.x<1.0 or not act.kit.tag.rotation.is_zero_approx()): return fail("medal landing")
 		if index==chosen+78:
 			var rite: RefCounted = props.bond

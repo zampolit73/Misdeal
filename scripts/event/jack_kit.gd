@@ -3,9 +3,10 @@ extends RefCounted
 const CRAFT := preload("res://scripts/event/relic_craft.gd")
 const PIN := Vector3(0,.582,.795)
 const ARM := Vector3(0,0,.449)
-const REEL := Vector3(-1.967,.326,-.315)
-const BOTTLE := Vector3(1.951,0,-.347)
-const AXES := Vector3(1.376,1.,.694)
+const REEL := Vector3(-1.907,.326,.562)
+const BOTTLE := Vector3(1.959,0,.536)
+const AXES := Vector3(1.376,1.,.384)
+const BACKING := Vector3(0,0,.31)
 var host: Node3D
 var collar: Node3D
 var tag: Node3D
@@ -38,16 +39,16 @@ func _init(parent: Node3D, scene: Node3D, belt: Node3D, medal: Node3D) -> void:
 	tag = medal
 	scene.add_child(collar)
 	scene.add_child(tag)
-	brass = _finish("ecba6d",.68,.284)
+	brass = _finish("ecba6d",.68,.198)
 	bronze = _finish("9f552a",.63,.178)
-	hide = _finish("913221",.034,.149,.78)
+	hide = _finish("7c2a1e",.034,.149,.78)
 	piping = _finish("56211b",.014,.115,.67)
 	dark = _finish("2a1916",.043,.101)
 	linen = _finish("dfc89b",.015,.22,.63)
 	linen.albedo_texture = CRAFT.vellum
 	thread = _finish("c78f56",.02,.216)
 	enamel = _finish("17504d",.38,.199,.27)
-	paw = _finish("ffcf79",.58,.37)
+	paw = _finish("db9d50",.69,.21)
 	_strap()
 	_medal()
 	_dressing(scene)
@@ -58,10 +59,10 @@ func _strap() -> void:
 	var cross := PackedVector2Array([Vector2(.915,.067),Vector2(.941,.013),Vector2(.994,.009),
 		Vector2(1.,.072),Vector2(1.,.504),Vector2(.983,.555),Vector2(.928,.553),
 		Vector2(.915,.512),Vector2(.915,.067)])
-	host._piece(collar,CRAFT.turn(cross),hide,Vector3.ZERO).scale = AXES
+	host._piece(collar,CRAFT.turn(cross),hide,BACKING).scale = AXES
 	for y: float in [.047,.52]:
-		host._rim(collar,1.,.036,piping,Vector3.UP*y).scale = AXES
-	host._piece(collar,CRAFT.turn(PackedVector2Array([Vector2(.914,.522),Vector2(.914,.035)])),dark,Vector3.ZERO).scale = AXES
+		host._rim(collar,1.,.036,piping,BACKING+Vector3.UP*y).scale = AXES
+	host._piece(collar,CRAFT.turn(PackedVector2Array([Vector2(.914,.522),Vector2(.914,.035)])),dark,BACKING).scale = AXES
 	# Double saddle stitch. Batch the thread into one mesh.
 	var batch := MultiMesh.new()
 	batch.transform_format = MultiMesh.TRANSFORM_3D
@@ -73,7 +74,7 @@ func _strap() -> void:
 		var a := TAU*i/72.
 		var normal := Vector3(sin(a),0,cos(a))/AXES
 		var frame := Basis(Vector3.UP,atan2(normal.x,normal.z))
-		var p := Vector3(sin(a),0,cos(a))*AXES
+		var p := BACKING+Vector3(sin(a),0,cos(a))*AXES
 		for j in 2:
 			batch.set_instance_transform(2*i+j,Transform3D(frame*Basis(Vector3.BACK,.073),p+Vector3.UP*(.114+j*.34)))
 		if i%4!=0 or i==0: continue
@@ -86,8 +87,8 @@ func _strap() -> void:
 	seams.material_override = thread
 	collar.add_child(seams)
 	for s: int in [-1,1]:
-		var buckle: Node3D = host._pivot(collar,Vector3(.945*s,.29,.513))
-		buckle.rotation.y = s*.458
+		var buckle: Node3D = host._pivot(collar,Vector3(.945*s,.29,.594))
+		buckle.rotation.y = s*.264
 		for k: int in [-1,1]:
 			host._block(buckle,Vector3(.065,.59,.092),Vector3(.196*k,0,.039),brass)
 			host._block(buckle,Vector3(.411,.069,.092),Vector3(0,.266*k,.039),bronze)
@@ -132,13 +133,15 @@ func _dressing(scene: Node3D) -> void:
 		host._disc(stock,.109,.031,dark,Vector3.UP*(.321*s))
 		host._rim(stock,.094,.019,thread,Vector3.UP*(.335*s))
 	host._block(reel,Vector3(.413,.028,.059),Vector3(0,.307,0),thread)
-	gauze = host._pivot(scene,Vector3(REEL.x,.016,REEL.z-.196))
+	gauze = host._pivot(scene,Vector3(REEL.x,.016,REEL.z+.523))
+	gauze.rotation.y = PI
 	host._block(gauze,Vector3(.625,.021,1.),Vector3.BACK*.5,linen)
 	for s: int in [-1,1]:
 		host._block(gauze,Vector3(.027,.006,1.),Vector3(s*.247,.012,.5),hide)
 
 func _apothecary(scene: Node3D) -> void:
 	var flask: Node3D = host._pivot(scene,BOTTLE)
+	flask.scale = Vector3.ONE*.872
 	var glass := _finish("21615a",.28,.198,.13)
 	glass.roughness = .33
 	var shape := PackedVector2Array([Vector2(.03,.011),Vector2(.29,.014),Vector2(.342,.092),

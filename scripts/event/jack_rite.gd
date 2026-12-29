@@ -64,22 +64,22 @@ func _bind(t: float) -> void:
 	# Unwind without sliding. The right hand draws the complete collar forward.
 	var feed := smoothstep(.221,.946,t)
 	var offer := smoothstep(.265,1.019,t)
-	var distance := 1.28*feed
-	kit.reel.position = KIT.REEL+Vector3.BACK*distance
-	kit.reel.rotation.x = distance/.314
-	kit.gauze.scale.z = .196+distance
+	var distance := .949*feed
+	kit.reel.position = KIT.REEL-Vector3.BACK*distance
+	kit.reel.rotation.x = -distance/.314
+	kit.gauze.scale.z = .523+distance
 	kit.collar.position = Vector3(.108*offer,.178*sin(PI*offer),.492*offer)
 	kit.collar.rotation.y = -.231*offer
 	_hinge(REST+.294*sin(PI*offer),.147*sin(TAU*offer))
-	_reach(0,kit.reel.global_position+Vector3(0,.315,0),t,.198,.946,.362)
+	_reach(0,kit.reel.global_position+Vector3(.041,.295,-.105),t,.198,.946,.362)
 	_reach(1,kit.grips[1].global_position,t)
 	if t>.26: _cue("paper",-14.,.83)
 	if t>.932: _cue("metal",-21.,1.61)
 
 func _pass(t: float) -> void:
 	var away := smoothstep(.223,1.019,t)
-	kit.collar.position = Vector3(-.071*away,0,-.875*away)
-	kit.collar.rotation.y = -.493*away
+	kit.collar.position = Vector3(-.154*away,0,-.314*away)
+	kit.collar.rotation.y = -.328*away
 	_hinge(REST-.17*sin(PI*away),.236*sin(TAU*away))
 	for h in 2: _reach(h,kit.grips[h].global_position,t)
 	if t>.34: _cue("wood-step",-18.,.594)
@@ -88,7 +88,7 @@ func _keep(t: float) -> void:
 	var pull := smoothstep(.273,.914,t)
 	var resist := smoothstep(.223,.372,t)
 	var slide := smoothstep(.371,1.023,t)
-	kit.collar.position = Vector3(-.38*slide,0,.069*resist-.646*slide)
+	kit.collar.position = Vector3(-.247*slide,0,.069*resist-.318*slide)
 	kit.collar.rotation.y = -.205*slide
 	_hinge(REST,0.)
 	_reach(0,kit.grips[0].global_position,t)
@@ -96,12 +96,12 @@ func _keep(t: float) -> void:
 	# go before the last drop and the medal settles flat under gravity.
 	var rise := sin(PI*pull)
 	var tag := kit.tag
-	var target := Vector3(.964,.295,1.173)
+	var target := Vector3(.964,.295,.897)
 	var q := smoothstep(.271,.421,t)
 	loose = q>0.
 	tag.position = tag.position.lerp(target,pull)+Vector3(.08*q,.764*rise,.27*rise)
 	tag.rotation = Vector3(REST+.395*rise-.443*pull,-.515*rise,.281*sin(TAU*pull))
-	_reach(1,tag.to_global(Vector3(.297,.081,-.116)),t,.224,.915,.516)
+	_reach(1,tag.to_global(Vector3(.238,.07,-.217)),t,.224,.915,.516)
 	if t>.34: _cue("metal",-15.,1.44)
 	var drop := maxf(0.,t-.915)
 	if drop<=0.: return
@@ -116,7 +116,7 @@ func advance(age: float, t: float) -> void:
 	var fill := smoothstep(0.,.533,age)*(1.-smoothstep(2.368,3.042,t))
 	scene.visible = fill>0.
 	ash.draw(scene,fill,t>2.36)
-	kit.gauze.scale.z = .196
+	kit.gauze.scale.z = .523
 	match outcome:
 		"recruited": _bind(t)
 		"passed": _pass(t)
@@ -126,9 +126,9 @@ func advance(age: float, t: float) -> void:
 	var pulse := smoothstep(.227,.645,t)*(1.-smoothstep(.796,1.386,t))
 	var retreat := smoothstep(.193,1.027,t) if outcome=="passed" else 0.
 	var offer := smoothstep(.295,1.068,t) if outcome=="recruited" else 0.
-	kit.paw.emission_energy_multiplier = .37-.275*retreat+.332*offer+.61*pulse*(1.-retreat)
+	kit.paw.emission_energy_multiplier = .21-.14*retreat+.18*offer+.202*pulse*(1.-retreat)
 	glint.position = kit.tag.position+Vector3(-.24,.677,.383)
-	glint.light_energy = fill*(.306+.762*pulse+.247*offer)*(1.-retreat)
+	glint.light_energy = fill*(.169+.233*pulse+.095*offer)*(1.-retreat)
 	var points := [kit.collar.position,kit.reel.position,KIT.BOTTLE,kit.tag.position]
 	for i in shadows.size():
 		var p: Vector3 = points[i]
