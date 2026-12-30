@@ -40,6 +40,8 @@ const BRIDGE := preload("res://scripts/event/bridge_rite.gd")
 var span: BRIDGE
 const BANNER_RITE := preload("res://scripts/event/banner_rite.gd")
 var banner: BANNER_RITE
+const BOOTS_RITE := preload("res://scripts/event/boots_rite.gd")
+var footwear: BOOTS_RITE
 var fire := _metal("ff923a",2.0)
 var gold := _metal("e9ab55",0.48)
 var flint := _metal("615851",0.08)
@@ -58,6 +60,10 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 	story = kind
 	rescue = available
 	grip = GRASP.new(get_parent().body_study)
+	if key=="borrowed_boots":
+		footwear = BOOTS_RITE.new(self,grip,assembly,mechanism,detail)
+		parts.append(assembly)
+		return
 	if key=="banner_seamstress":
 		banner = BANNER_RITE.new(self,grip,assembly,mechanism,detail)
 		parts.append(assembly)
@@ -270,22 +276,6 @@ func _build() -> void:
 		"last_signal":
 			_brazier(true)
 			light.light_color = Color("ff7538")
-		"borrowed_boots":
-			for side: int in [-1,1]:
-				var boot := _pivot(assembly,Vector3(side*0.39,0,-0.17))
-				pieces.append(boot)
-				boot.rotation.y = side*0.29
-				var hide_mat := leather if side<0 else coal
-				_disc(boot,0.24,0.12,black,Vector3(0,0.078,0.24),16).scale.z = 1.92
-				_stone(boot,Vector3(0,0.166,0.29),0.23,hide_mat).scale = Vector3(0.99,0.71,1.73)
-				_disc(boot,0.216,0.51,hide_mat,Vector3.UP*0.372,16)
-				_disc(boot,0.243,0.13,hide_mat,Vector3.UP*0.585,16)
-				_disc(boot,0.2,0.013,black,Vector3.UP*0.652,16)
-				for j in 3:
-					var band := _rim(boot,0.221,0.027,brass if j==2 else black,Vector3.UP*(0.30+0.11*j))
-					_block(band,Vector3(0.103,0.069,0.024),Vector3(0,0,0.236),gold)
-				for j in 5: _stone(boot,Vector3(sin(j*0.57-1.14)*0.235,0.086,0.24+cos(j*0.57-1.14)*0.45),0.021,iron)
-			handle = Vector3(0.57,0.65,-0.17)
 		"gravedigger_shop":
 			_coffer()
 		"candle_seller":
@@ -406,13 +396,6 @@ func _respond(x: float, pulse: float) -> void:
 				mechanism.position.x = -0.5*x
 				handle = mechanism.position+Vector3(-0.76,0.20,0)
 			elif choice==0: mechanism.rotation.y = 0.17*pulse
-		"borrowed_boots":
-			if choice in [0,1]:
-				var boot := pieces[choice]
-				boot.position.z = -0.17+0.57*x
-				boot.position.y = 0.16*pulse
-				boot.rotation.x = -0.28*pulse
-				if choice==1: handle = boot.transform*Vector3(0.18,0.65,0)
 		"candle_seller":
 			for i in 3:
 				var flame := pieces[i].get_node("Flame") as Node3D
@@ -491,6 +474,11 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	age = t
 	after = minf(elapsed,t-SETTLE) if selected>=0 else -1.0
 	choice = selected if after>=0.0 else -1
+	if footwear!=null:
+		footwear.advance(age,elapsed if selected>=0 else -1.)
+		contact = footwear.contact
+		get_parent().call("_update_contact")
+		return
 	if banner!=null:
 		banner.advance(age,elapsed if selected>=0 else -1.)
 		contact = banner.contact
@@ -664,16 +652,6 @@ func _embellish() -> void:
 			for j in 3:
 				var log_piece := _disc(mechanism,0.055,0.744,oak,Vector3(0,0.283+0.032*j,0),8)
 				log_piece.rotation = Vector3(0.06,j*1.21,PI/2)
-		"borrowed_boots":
-			for boot in pieces:
-				for j in 4:
-					var height := 0.26+j*0.066
-					for s: int in [-1,1]:
-						_bar(boot,Vector3(0.114*s,height,0.183),Vector3(-0.114*s,height+0.076,0.213),0.012,trim)
-						_stone(boot,Vector3(0.114*s,height,0.196),0.02,iron)
-				_rim(boot,0.215,0.024,leather,Vector3.UP*0.654)
-				_block(boot,Vector3(0.327,0.088,0.261),Vector3(0,0.043,-0.044),oak)
-
 		"candle_seller":
 			for j in 3:
 				var stick := pieces[j]
@@ -738,9 +716,6 @@ func _secondary(x: float, pulse: float, carry: float) -> void:
 	match key:
 		"gravedigger_shop":
 			hinges[0].rotation.x = -mechanism.rotation.x-0.27*recoil
-		"borrowed_boots":
-			for j in 2:
-				pieces[j].rotation.y = (2*j-1)*(0.29+0.15*carry)+recoil*(0.51 if j==choice else 0.053)
 		"candle_seller":
 			for stick in pieces:
 				var wick := stick.get_node("Flame") as Node3D

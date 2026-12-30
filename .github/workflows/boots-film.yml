@@ -1,0 +1,53 @@
+name: Borrowed Boots native playback
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/event/boots_*.gd'
+      - 'shaders/boots_*.gdshader'
+      - 'scripts/qa/boots_film.gd'
+      - '.github/workflows/boots-film.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  film:
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: [repair, hobnails, passed, margin]
+    runs-on: ubuntu-latest
+    env:
+      SAMPLE: ${{ matrix.sample }}
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          if ! command -v xvfb-run >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y xvfb libgl1-mesa-dri
+          fi
+      - run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/player" RITUAL="$RUNNER_TEMP/film"
+          mkdir -p "$RITUAL"
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          sed -i '/^AchievementNotice=/a EventFilm="*res://scripts/qa/boots_film.gd"' project.godot
+          "$godot" --headless --path . --editor --import --quit >/tmp/import.log 2>&1
+          grep -E "SCRIPT ERROR|Parse Error|Failed to load script" /tmp/import.log | head -40 || :
+          resolution=1280x720
+          if [ "$SAMPLE" = margin ]; then resolution=960x540; fi
+          movie=()
+          case "$SAMPLE" in
+            repair|hobnails|passed) movie=(--write-movie "$RITUAL/sound.avi") ;;
+          esac
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 890s xvfb-run -a "$godot" --path . "${movie[@]}" --fixed-fps 24 --audio-driver Dummy --resolution "$resolution" 2>&1 | tee "$RITUAL/record.log"
+          if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$RITUAL/record.log"; then exit 1; fi
+          grep BOOTS_PASS "$RITUAL/record.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          retention-days: 7
+          name: film-${{ matrix.sample }}
+          path: ${{ runner.temp }}/film/
