@@ -1,6 +1,7 @@
 extends RefCounted
 ## Two shaped panels. Simulate the heavy folds in skeleton space, then skin
 ## both layers, their piping and the metalwork with the same displacement field.
+const Tailor := preload("res://scripts/qa/keeper_tailor.gd")
 const WIDTH := 3
 const ROWS := 5
 const PANEL := WIDTH * ROWS
@@ -18,6 +19,13 @@ var links: Array[Vector3] = []
 # Frame-local force from the fold between the yoke and free hem.
 var bend := PackedVector3Array()
 var ready := false
+# Secondary motion of the centre of the folded wrap. The simulated point
+# lives in the same inertial frame as the two shoulder panels.
+var sling := Vector3.ZERO
+var _pendant := Vector3.ZERO
+var _speed := Vector3.ZERO
+var _last_anchor := Vector3.ZERO
+const BIAS := Vector3(-0.053,0.811,0.981)
 
 # Across the shoulder from neck to hem. Down the front from back yoke
 # to lapel. Near the shoulder the pattern changes direction by 90 degrees.
@@ -86,6 +94,7 @@ func bind(part: MeshInstance3D, rig: Skeleton3D, chest: int, head: int) -> void:
 	var shaped := ArrayMesh.new()
 	for surface in range(source.get_surface_count()):
 		var data := source.surface_get_arrays(surface)
+		var rigid := source.surface_get_material(surface).resource_name in Tailor.METAL
 		var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
 		var bones: PackedInt32Array = data[Mesh.ARRAY_BONES]
 		var weights: PackedFloat32Array = data[Mesh.ARRAY_WEIGHTS]
@@ -98,7 +107,12 @@ func bind(part: MeshInstance3D, rig: Skeleton3D, chest: int, head: int) -> void:
 			# Both panels meet on the back seam. Pin its lower join.
 			if absf(points[i].x)<0.05:
 				continue
-			var patch := _patch(points[i])
+			# All metal surfaces on one side share the same triangle and
+			# barycentric weights. The pin follows the cloth without flexing.
+			var sample := points[i]
+			if rigid:
+				sample = Vector3(0.683*signf(sample.x),1.274,0.99)
+			var patch := _patch(sample)
 			var index := base+int(patch.x)
 			var stride := int(patch.y)
 			bones[k] = index
@@ -138,6 +152,48 @@ func _bend_forces(frame: Transform3D) -> void:
 			bend[a] = -0.5*force
 			bend[b] = -0.5*force
 
+		# Resist transverse kinks when the arm closes. Only the outer two
+		# rows are free. This lifts a soft ridge along a compressed weft.
+		for row in [3,4]:
+			var left: int = side+row*WIDTH
+			var middle := left+1
+			var right := middle+1
+			var line := pos[right]-pos[left]
+			var expected := rest[right]-rest[left]
+			var buckle := clampf(expected.length()-line.length(),0.0,0.073)
+			var bow := rest[middle]-0.5*(rest[right]+rest[left])
+			bow.z += buckle*0.62
+			var shift := 0.5*(pos[left]+pos[right])-pos[middle]+frame.basis*bow
+			var differential := 0.5*(velocity[left]+velocity[right])-velocity[middle]
+			var reaction := shift*61.0+differential*3.45
+			bend[middle] += reaction
+			bend[left] -= reaction*0.5
+			bend[right] -= reaction*0.5
+
+
+func _advance_sling(frame: Transform3D, dt: float, reset: bool) -> void:
+	# Use the two loaded shoulders as supports. Gravity is already present
+	# in the static catenary. The centre follows their moving midpoint.
+	var anchor := frame*BIAS
+	anchor += 0.31*((pos[10]-frame*rest[10])+(pos[PANEL+10]-frame*rest[PANEL+10]))
+	if reset:
+		_pendant = anchor
+		_speed = Vector3.ZERO
+	elif dt>0.0:
+		var steps := maxi(1,ceili(dt/STEP-0.00001))
+		var h := dt/steps
+		for i in steps:
+			var target := _last_anchor.lerp(anchor,float(i+1)/steps)
+			var delta := target-_pendant
+			var force := delta*91.0+frame.basis.y*delta.dot(frame.basis.y)*75.0
+			_speed = (_speed+(force-_speed*12.4)*h).limit_length(1.35)
+			_pendant += _speed*h
+			_pendant = target+(_pendant-target).limit_length(0.074)
+	_last_anchor = anchor
+	sling = frame.basis.transposed()*(_pendant-frame*BIAS)
+	sling = sling.limit_length(0.079)
+
+
 func advance(rig: Skeleton3D, frame: Transform3D, shoulders: Array[Vector3], dt: float) -> void:
 	if joints.size()!=COUNT:
 		return
@@ -157,7 +213,7 @@ func advance(rig: Skeleton3D, frame: Transform3D, shoulders: Array[Vector3], dt:
 		# The embroidered edge resists abrupt changes more than the yoke.
 		# Integrate drag in seconds, including split steps on slow frames.
 		var yoke_drag := exp(-7.6*h)
-		var hem_drag := exp(-10.8*h)
+		var hem_drag := exp(-8.9*h)
 		var start := PackedVector3Array()
 		start.resize(COUNT)
 		var goal := PackedVector3Array()
@@ -172,8 +228,8 @@ func advance(rig: Skeleton3D, frame: Transform3D, shoulders: Array[Vector3], dt:
 					pos[i] = goal[i]
 				else:
 					var free := mobility[i]
-					var stiffness := lerpf(295.0,68.0,free)
-					var force := (goal[i]-pos[i])*stiffness+Vector3.DOWN*lerpf(3.8,5.2,free)
+					var stiffness := lerpf(302.0,56.0,free)
+					var force := (goal[i]-pos[i])*stiffness+Vector3.DOWN*lerpf(3.7,4.6,free)
 					force += bend[i]*free
 					var drag := lerpf(yoke_drag,hem_drag,free)
 					pos[i] += velocity[i]*h*drag+force*h*h
@@ -200,6 +256,7 @@ func advance(rig: Skeleton3D, frame: Transform3D, shoulders: Array[Vector3], dt:
 				local += normal*maxf(0.0,-0.009-local.dot(normal))
 				pos[i] = goal[i]+frame.basis*local.limit_length(0.098)
 				velocity[i] = ((pos[i]-start[i])/h).limit_length(1.5)
+	_advance_sling(frame,dt,reset)
 	ready = true
 	var inverse := frame.affine_inverse()
 	for i in range(COUNT):

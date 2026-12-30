@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="-16 256 1024 768">
+  <!-- Data, not albedo. R = metal, G = pale silk, B = undercut.
+       Half of the Cowl cut at 1000 units per UV. The last row holds
+       one repeat for the separately bound collar. -->
+  <rect x="-16" y="256" width="1024" height="768" fill="#000"/>
+  <!-- Recessed lozenge and its couched rim. -->
+  <g fill="none" stroke-linejoin="round">
+    <path stroke="#0000ed" stroke-width="35" d="M-8 470 208 707 -8 879"/>
+    <path stroke="#bc2800" stroke-width="5" d="M-8 447 229 709 103 811"/>
+    <path stroke="#df2d00" stroke-width="13" d="M-8 470 208 707 -8 879"/>
+    <path stroke="#ff9600" stroke-width="4" d="M-8 476 202 707 -8 873"/>
+    <path stroke="#c74200" stroke-width="4" d="M-8 504 177 706 -8 852"/>
+    <path stroke="#8a2400" stroke-width="5" d="M-8 525 70 612 M72 763 0 823"/>
+  </g>
+  <path fill="#862200" d="M0 483 23 560 0 631 -6 599 -6 494Z"/>
+  <path fill="#ff8000" d="M0 538 6 571 2 628 -4 612Z"/>
+  <path fill="#c94800" d="M0 702C22 740 51 728 74 707 51 756 20 745 0 808H-5V702Z"/>
+  <path fill="#ffc100" d="M-4 731 10 754 0 789 -4 785Z"/>
+  <path fill="#ae2000" d="M31 572Q40 608 99 669 77 633 79 622 51 610 31 572Z"/>
+  <path fill="#df4600" d="M43 716Q89 660 159 700 126 701 99 723 109 703 128 697 87 684 43 716Z"/>
+  <path fill="#ad2a00" d="M50 735C79 720 87 694 102 696 94 738 71 741 50 735Z"/>
+  <path fill="#c66700" d="M-5 600 52 675 0 742 -6 733Z"/>
+  <path fill="#0000ff" d="M-5 618 39 675 0 725 -5 720Z"/>
+  <!-- Branch and pointed leaves, with a narrow shadow where the wire sinks into the pile. -->
+  <g fill="none">
+    <path stroke="#0000fe" stroke-width="23" d="M157 606C245 587 287 721 407 675S504 485 667 494C791 501 824 586 923 575"/>
+    <path stroke="#c13900" stroke-width="10" d="M157 606C245 587 287 721 407 675S504 485 667 494C791 501 824 586 923 575"/>
+    <path stroke="#926e00" stroke-width="4" d="M157 602C245 583 287 717 407 671S504 481 667 490C791 497 824 582 923 571"/>
+    <path stroke="#bf5800" stroke-width="7" d="M279 656Q309 564 406 561C492 560 436 665 393 624 377 608 395 591 416 598"/>
+    <path stroke="#ac3900" stroke-width="7" d="M453 646C536 567 576 706 662 643 711 608 658 559 626 587 609 601 629 620 643 609"/>
+    <path stroke="#605400" stroke-width="5" d="M218 685C305 790 583 752 717 637S849 464 948 462"/>
+  </g>
+  <path fill="#9f4100" d="M196 584C237 536 336 559 379 499 370 565 331 585 249 585L276 571Q237 568 196 584Z"/>
+  <path fill="#874800" d="M243 608Q269 595 339 577 307 583 278 632Z"/>
+  <path fill="#df5b00" d="M216 622C227 581 276 628 300 670 273 640 229 670 216 622Z"/>
+  <path fill="#110030" d="M221 619Q252 624 280 652 241 637 221 619Z"/>
+  <path fill="#aa4500" d="M292 667C329 662 370 670 410 649 351 662 338 610 371 583 315 603 336 646 292 667Z"/>
+  <path fill="#ba5200" d="M356 583C362 519 443 538 496 466 480 542 410 539 356 583Z"/>
+  <path fill="#745400" d="M414 554Q466 510 549 508 513 521 459 580Z"/>
+  <path fill="#dc4d00" d="M426 669C482 652 468 605 534 570 517 606 477 665 426 669Z"/>
+  <path fill="#983900" d="M468 679C532 603 588 705 651 670 614 721 532 696 508 670L568 679Q511 649 468 679Z"/>
+  <path fill="#714900" d="M497 630Q518 571 622 533 580 571 596 638 546 599 497 630Z"/>
+  <path fill="#040029" d="M552 609 586 563 566 615Z"/>
+  <path fill="#6b3300" d="M554 518C600 462 693 472 772 437 727 487 625 462 554 518Z"/>
+  <path fill="#854500" d="M642 506C694 499 710 524 809 554 740 566 695 526 655 529L688 553Q642 537 642 506Z"/>
+  <path fill="#665000" d="M688 610C735 609 807 543 898 610 825 587 794 650 738 634L783 603Q746 598 688 610Z"/>
+  <g fill="#ff9d00">
+    <circle cx="414" cy="598" r="12"/><circle cx="642" cy="610" r="10"/>
+    <path d="M103 550 126 566 130 591 107 577Z M245 713 264 712 271 733 251 733Z"/>
+    <path d="M382 712 411 720 388 732 361 722Z M532 455 549 469 533 483 515 473Z"/>
+  </g>
+  <!-- A single loop of the neck binding. Width 256, height 96. -->
+  <g transform="translate(0 912)">
+    <path fill="none" stroke="#ca4300" stroke-width="8" d="M-9 38C23 85 69 85 98 51L128 16 157 51C202 94 238 73 265 39"/>
+    <path fill="#ba4600" d="M0 46Q36 -9 74 43L44 31 65 60 33 46 28 30Z M256 46Q220 -9 182 43L212 31 191 60 223 46 228 30Z"/>
+    <path fill="#ffd400" d="M128 7 167 48 128 90 89 48Z"/>
+    <path fill="#0000ff" d="M128 20 153 48 128 77 103 48Z"/>
+    <path fill="#fd7500" d="M128 32 140 48 128 65 116 48Z"/>
+  </g>
+</svg>

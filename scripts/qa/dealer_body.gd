@@ -26,6 +26,10 @@ var expression := Vector4.ZERO
 var digits: Array[int] = []
 var hands := preload("res://scripts/qa/dealer_hands.gd").new()
 var portrait: MeshInstance3D
+var acting := preload("res://scripts/qa/keeper_acting.gd").new()
+var _signet_lift := Vector3.ZERO
+var _signet_turn := 0.0
+var performance := preload("res://scripts/qa/keeper_face.gd").new()
 
 # Runtime glTF images may arrive without a mip chain. Generate it once per
 # shared source texture so the material on each lock samples the same levels.
@@ -57,6 +61,10 @@ func _filter_maps(meshes: Array[Node]) -> void:
 
 # Match the seven-sided sweeps in dealer_body.py by bind position.
 # The export may reorder vertices or split normals between triangles.
+const Tailor := preload("res://scripts/qa/keeper_tailor.gd")
+const Groom := preload("res://scripts/qa/keeper_groom.gd")
+
+
 func _lock_station(guide: int, station: int) -> Vector3:
 	var u := guide/22.0
 	var t := station/15.0
@@ -78,6 +86,8 @@ func _shape_locks() -> void:
 		var finish := source.surface_get_material(surface)
 		if finish != null and finish.resource_name in ["IronGrey","Charcoal","Silver"]:
 			rings += _taper_rings(data)
+		if finish != null and finish.resource_name in ["IronGrey","Charcoal","Silver","Filament"]:
+			Groom.fit(data,head,beard,brows,finish.resource_name=="Filament")
 		shaped.add_surface_from_arrays(source.surface_get_primitive_type(surface),data)
 		shaped.surface_set_material(surface,finish)
 		shaped.surface_set_name(surface,source.surface_get_name(surface))
@@ -140,16 +150,15 @@ func _taper_rings(data: Array) -> int:
 func _hood_cut(p: Vector3) -> Vector3:
 	if p.y<=1.52:
 		return p
-	# Keep the load-bearing collar. Above it, cut a single raised crown
-	# and carry the bias of the cloth back from a near-centred face seam.
+	# Keep the face binding and the back seam on the same centreline.
+	# Apply the same cut to the shell, its inner return and the piping.
 	var hood := smoothstep(1.86,2.235,p.y)
 	var crown := smoothstep(2.18,2.63,p.y)
 	var forward := smoothstep(0.48,1.0,p.z)
-	var spine := exp(-pow((p.x+0.013)*4.7,2.0))
+	var spine := exp(-pow(p.x*4.7,2.0))
 	var arch := p
-	arch.x += 0.002*forward-0.042*crown*(1.0-forward)
 	arch.x -= signf(p.x)*smoothstep(0.21,0.59,absf(p.x))*(0.056+0.021*forward)
-	arch.y += 0.032*crown*spine-0.052*crown+0.024*p.x
+	arch.y += 0.032*crown*spine-0.052*crown+0.024*p.x*(1.0-hood)
 	arch.y -= forward*(0.023+0.035*spine)
 	arch.z += forward*(0.084+0.044*spine)-0.055*crown
 	var q := arch if hood>=1.0 else _collar_cut(p).lerp(arch,hood)
@@ -440,6 +449,11 @@ func _fit_garment(part: MeshInstance3D, mantle: bool, sleeve: bool = false) -> v
 	var pieces: Array[Array] = []
 	for surface: int in range(source.get_surface_count()):
 		var data := source.surface_get_arrays(surface)
+		var label := source.surface_get_material(surface).resource_name
+		if mantle and label in Tailor.METAL:
+			Tailor.seat_pin(data)
+			pieces.append(data)
+			continue
 		if sleeve:
 			var raw: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
 			for i in range(raw.size()):
@@ -464,6 +478,13 @@ func _fit_garment(part: MeshInstance3D, mantle: bool, sleeve: bool = false) -> v
 			points[i] = q
 		data[Mesh.ARRAY_VERTEX] = points
 		data[Mesh.ARRAY_NORMAL] = normals
+		if mantle:
+			for j in points.size():
+				points[j] = Tailor.panel(points[j])
+			data[Mesh.ARRAY_VERTEX] = points
+			Tailor._normals(data)
+		elif label=="Midnight":
+			Tailor.shape_shell(data)
 		pieces.append(data)
 	if sleeve:
 		_sleeve_normals(pieces)
@@ -477,6 +498,7 @@ func _fit_garment(part: MeshInstance3D, mantle: bool, sleeve: bool = false) -> v
 
 # Three damped cloth guides share the head pivot, but rotate relative to
 # Chest. The scalp stays on Head and the lower return rests on the mantle.
+var collar_material: ShaderMaterial
 var hood_guides: Array[int] = []
 var hood_target := Vector2.ZERO
 var hood_last := -INF
@@ -516,11 +538,19 @@ func _carry(time: float, breath: float, selected: int, beat: float) -> void:
 	var goal := Vector3(0.044*drive,0.013*breath-0.025*beat,0.029*breath+0.056*absf(drive)+0.098*beat)
 	goal.z += (0.042*vigil+0.049*scrutiny-0.026*mood)*(1.0-beat)
 	goal.y -= 0.011*scrutiny
+	# The player owns the card as soon as a choice is committed. The
+	# existing cloth integrator settles the old weight over the new pose.
+	var attend := 1.0 if selected<0 else 0.0
+	goal += attend*(acting.body+Vector3(0.090*acting.inclination,-0.025*acting.study,0.102*acting.study+0.078*acting.challenge))
+	goal.y += 0.013*breath
+	goal.z += 0.027*breath+0.018*acting.speech_accent
 	var rest_weight := smoothstep(1.7,4.9,idle_age)*(1.0-beat)
 	goal.x += rest_weight*(0.016*sin(time*0.423)+0.009*sin(time*0.217+0.64))
 	goal.z += 0.012*_residue.z-0.009*_residue.w+rest_weight*0.009*cos(time*0.311)
 	var reach := Vector2(beat if selected==1 else 0.0,beat if selected==0 else 0.0)
-	var lift := reach*0.072+Vector2(-1.0,1.0)*drive*0.034+Vector2.ONE*breath*0.020
+	var lift := reach*0.072+Vector2(-1.0,1.0)*drive*0.034+Vector2.ONE*breath*0.033
+	var counter := 0.030*acting.inclination+acting.shoulders
+	lift += Vector2(-counter,counter+_signet_lift.y*0.34)*attend
 	lift += Vector2(-1.0,1.0)*rest_weight*0.008*sin(0.49*time+0.51)
 	if dt<0.0 or dt>0.25:
 		torso = goal
@@ -546,6 +576,8 @@ func _carry(time: float, breath: float, selected: int, beat: float) -> void:
 		_offset(rig.get_bone_parent(elbows[i]),shoulder_shift[i])
 	var frame := rig.get_bone_pose(chest)*rig.get_bone_rest(chest).affine_inverse()
 	drape.advance(rig,frame,shoulder_shift,dt)
+	if collar_material!=null:
+		collar_material.set_shader_parameter("sling_motion",drape.sling)
 
 func deal_corner(age: float) -> Vector3:
 	# Track the fitted left wrist until release, then use the same fully
@@ -572,6 +604,8 @@ func _brace(i: int, sweep: float) -> Vector2:
 	var caress := maxf(hands.outcome,0.0)*(1.0-sweep)*(1.0-hands.hush)
 	if i==1:
 		target += Vector3(-0.062,0.0,0.035)*caress*sin(hands.stroke*TAU)
+		target += _signet_lift
+		wrist_turn = wrist_turn*Quaternion(Vector3.BACK,-_signet_turn)*Quaternion(Vector3.RIGHT,-0.55*_signet_turn)
 	var root := rig.get_bone_pose(chest)*rig.get_bone_pose_position(shoulder)
 	var axis := target-root
 	var distance := maxf(0.001,axis.length())
@@ -789,19 +823,22 @@ func _bind_hood(part: MeshInstance3D) -> void:
 	part.mesh = shaped
 	print("DEALER_HOOD_GUIDES ",hood_guides.size()," surfaces ",shaped.get_surface_count())
 
-func _settle_hood(time: float) -> void:
+func _settle_hood(time: float, roll: float = 0.0) -> void:
 	var dt := time-hood_last
 	hood_last = time
 	for i: int in range(hood_guides.size()):
 		var side := 0.0 if i==0 else (-1.0 if i==1 else 1.0)
 		var goal := hood_target*(0.92 if i==0 else 0.60)
 		# The lower lobes ride the shoulders. The crown stays close to the skull.
-		var carry := 0.24 if i==0 else 0.68
+		var carry := 0.30 if i==0 else 0.77
 		goal -= Vector2(torso_speed.x,torso_speed.z)*carry*0.31
 		if i>0:
-			goal.y -= shoulder_shift[i-1].y*0.32
+			goal.y -= shoulder_shift[i-1].y*0.38
+			# The lifted sleeve pulls the back pleat before the return
+			# brushes the cheek. The opening remains on the head weights.
+			goal.x += side*shoulder_shift[i-1].z*0.42
 		# Let the shoulder folds settle a little later than the crown.
-		var freq := 22.0 if i==0 else 12.1+side*0.85
+		var freq := 19.0 if i==0 else 10.1+side*0.71
 		var angle: Vector2 = hood_angles[i]
 		var speed: Vector2 = hood_speed[i]
 		if dt<0.0 or dt>0.25:
@@ -809,7 +846,7 @@ func _settle_hood(time: float) -> void:
 			speed = Vector2.ZERO
 		elif dt>0.0:
 			# Analytic underdamped response. Preserve momentum on a reversal.
-			var decay_rate := freq*(0.79 if i==0 else 0.56)
+			var decay_rate := freq*(0.82 if i==0 else 0.66)
 			var omega := sqrt(freq*freq-decay_rate*decay_rate)
 			var decay := exp(-decay_rate*dt)
 			var offset := angle-goal
@@ -822,13 +859,16 @@ func _settle_hood(time: float) -> void:
 		var drag := (angle-hood_target).limit_length(0.083 if i==0 else 0.135)
 		var turn := hood_target+drag
 		var joint := hood_guides[i]
-		var sag := 0.013 if i==0 else 0.021
+		var sag := 0.012 if i==0 else 0.024
 		var lift := clampf(side*drag.x*0.21,-0.024,0.024)
 		if i>0:
-			lift += 0.44*shoulder_shift[i-1].y
+			lift += 0.52*shoulder_shift[i-1].y
 		rig.set_bone_pose_position(joint,rig.get_bone_pose_position(head)+Vector3(0,lift-sag,0.014))
 		rig.set_bone_pose_scale(joint,rig.get_bone_pose_scale(head))
-		rig.set_bone_pose_rotation(joint,Quaternion(Vector3.UP,turn.x)*Quaternion(Vector3.RIGHT,turn.y))
+		# The crown tips with the skull. Leave the two ends on the
+		# shoulders and let the existing contact pass seat the hem.
+		var follow_roll := Quaternion(Vector3.BACK,roll*(0.97 if i==0 else 0.49))
+		rig.set_bone_pose_rotation(joint,Quaternion(Vector3.UP,turn.x)*Quaternion(Vector3.RIGHT,turn.y)*follow_roll)
 
 	_contact_hood(dt)
 
@@ -1181,6 +1221,17 @@ void fragment(){
 		+vec3(1.23,0.89,0.61)*fire*(0.45+0.55*hearth.x)*(1.0-seal.y)
 		+vec3(0.47,0.55,0.69)*window;
 	EMISSION+=vec3(0.94,0.078,0.015)*seal.x*(0.60*inner+0.54*girdle+facet);
+	// Internal facets under the table of the garnet. A small light
+	// return grazes the opposite bevel as the wearer moves.
+	float spoke=6.0*angle+0.39+0.42*radius;
+	float star=pow(abs(cos(spoke)),5.0)*(1.0-smoothstep(0.06,0.33,fwidth(radius)));
+	float pavilion=(1.0-smoothstep(0.39,0.74,radius))*(0.25+0.75*star);
+	float rim_cut=exp(-pow(abs(radius-0.62)*15.0,2.0))*smoothstep(-0.43,0.25,p.x-p.y);
+	float chip=length((p-vec2(-0.23,0.31)-0.17*VIEW.xy)*vec2(0.75,1.23));
+	float face_glint=1.0-smoothstep(0.028,0.11+0.33*fwidth(chip),chip);
+	EMISSION*=0.74+0.26*facet;
+	EMISSION+=vec3(0.49,0.031,0.016)*(pavilion+0.68*rim_cut)*(0.48+0.52*hearth.x);
+	EMISSION+=vec3(0.83,0.67,0.47)*face_glint*(0.44+0.34*fire)*(1.0-seal.y);
 	SPECULAR=0.42;
 	ROUGHNESS=0.17+0.095*cut;
 	METALLIC=0.045;
@@ -1262,7 +1313,16 @@ void fragment(){
 	float glint=pow(max(0.0,dot(r,normalize(vec3(-0.81,0.57,0.22)))),8.0);
 	EMISSION=vec3(0.391,0.245,0.12)*(0.118+0.89*key*COLOR.g+0.22*COLOR.a)
 		+vec3(0.30,0.26,0.205)*rim*COLOR.b+vec3(1.10,0.82,0.48)*glint*COLOR.g;
-	EMISSION*=1.0-0.77*tarnish;
+	EMISSION*=1.0-0.66*tarnish;
+	EMISSION+=vec3(0.175,0.081,0.028)*(0.49+0.51*key)*(1.0-0.55*tarnish);
+	// Thin polish scars disappear at play distance. Leave the recessed
+	// channel oxidized even when the outer edge faces the key.
+	float tool=dot(pin_rest,vec3(131.0,59.0,73.0))+0.63*spot;
+	float burnish=sin(tool*6.283185)*(1.0-smoothstep(0.12,0.48,fwidth(tool)));
+	float lip=smoothstep(0.54,0.91,COLOR.r)*(1.0-0.73*tarnish);
+	ROUGHNESS=clamp(ROUGHNESS+0.12*burnish-0.11*lip,0.22,0.88);
+	EMISSION*=0.88+0.26*lip+0.15*burnish;
+	EMISSION+=vec3(0.071,0.113,0.106)*tarnish*rim;
 }
 """
 	for mesh: MeshInstance3D in meshes:
@@ -1331,7 +1391,7 @@ void fragment(){
 		return false
 	for cap: Vector4 in shoulder_caps:
 		cap_patches.append(drape._patch(Vector3(cap.x,cap.y,cap.z)))
-	return meshes.size() == 10
+	return meshes.size() == 10 and performance.fit(rig,head,portrait)
 
 # Bind-space UV2 is shared by the skin, moustache, beard and guard hair.
 # Paired corner lifts, corrugator tension and lower-lid pressure use the same
@@ -1414,10 +1474,21 @@ void vertex(){
 	float twitch=mix(appraisal.x,appraisal.y,smoothstep(-0.025,0.025,x));
 	VERTEX.y+=twitch*(0.008*ridge_pair+0.006*nose*front);
 	VERTEX.x+=sign(x)*twitch*front*0.004*nose;
-	float lift=side*(0.025*corner+0.014*cheek+0.009*nose);
+	float lift=side*(0.024*corner+0.020*cheek+0.010*nose);
+	// Carry the zygomatic lift into the lower lid. The near brow
+	// gathers above the crease before the cheek reaches full height.
+	float ledge=pad_at(vec2((ax-0.133)*12.0,(y-2.108-0.18*(ax-0.12))*22.0));
+	VERTEX.y+=skin_weight*(0.016*twitch-0.008*muscle.z)*ledge;
+	VERTEX.z+=skin_weight*(0.004+0.006*muscle.z)*ledge;
+	// Re-seat the original brow sweeps and fine guard hairs on the new
+	// supraorbital plane. Protect the lash arc on the moving lid.
+	float root_band=hair_weight*smoothstep(2.056,2.069,y)*(1.0-smoothstep(0.221,0.267,ax));
+	float brow_front=0.018*exp(-pow(abs((ax-0.108)*10.0),2.0));
+	VERTEX.z+=root_band*(0.013+brow_front+0.006*muscle.z+0.003*abs(twitch));
+	VERTEX.y+=root_band*(0.003+0.003*sign(x));
 	// Press, pull one corner and release the lower lip. Use a single
 	// displacement field across skin, vermilion, moustache and beard.
-	float mid=1.735-0.013*pow(ax/0.119,2.0);
+	float mid=1.7471+0.0026*exp(-pow(abs((ax-0.043)*45.0),2.0))-0.005*smoothstep(0.055,0.096,ax);
 	float line=y-mid;
 	float lip=front*(1.0-smoothstep(0.079,0.133,ax))*(1.0-smoothstep(0.018,0.062,abs(line)));
 	float upper_roll=smoothstep(-0.009,0.010,line);
@@ -1437,22 +1508,28 @@ void vertex(){
 	VERTEX.x+=gather*sign(x)*smoothstep(0.0,0.06,ax)*(0.008*pad+0.005*arch);
 	float curl=grin*corner*front;
 	VERTEX.x+=sign(x)*0.010*curl;
-	VERTEX.y+=0.024*curl+lip*(0.003*bow*upper_roll+mouth.z*(0.006-0.011*upper_roll));
-	VERTEX.z+=lip*(0.007*roll+0.003*bow*upper_roll-0.004*mouth.z)-0.006*curl;
+	VERTEX.y+=0.041*curl+lip*(0.003*bow*upper_roll+mouth.z*(0.006-0.011*upper_roll));
+	VERTEX.z+=lip*(0.004*roll+0.003*bow*upper_roll-0.004*mouth.z)-0.006*curl;
 	// Recess the old hard root line behind the new curved bundles.
 	float tuck=front*hair_weight*(1.0-smoothstep(0.105,0.166,ax))
 		*smoothstep(1.598,1.684,y)*(1.0-smoothstep(1.696,1.723,y));
-	VERTEX.z-=0.014*tuck;
-	VERTEX.y-=0.006*tuck;
+	VERTEX.z-=(0.018+0.009*phoneme.x)*tuck;
+	VERTEX.y-=(0.008+0.007*phoneme.x)*tuck;
 	// Open along the actual lip split. Upper moustache roots stay pinned.
 	float hinge=front*(1.0-smoothstep(0.045,0.19,ax))*(1.0-smoothstep(-0.013,0.005,line));
 	float drop=hinge*smoothstep(1.32,1.65,y)*phoneme.x;
-	VERTEX.y-=0.033*drop;
-	VERTEX.z+=0.009*drop+0.010*lip*phoneme.y;
+	// Jaw skinning moves the chin and lower arcade. Only the soft
+	// tissues roll out. The guard hairs follow their own beard joint.
+	float gate=1.0-smoothstep(0.045,0.118,ax);
+	float reveal=front*gate*pad_at(vec2(0.0,(line-0.014)*35.0))*upper_roll;
+	VERTEX.y+=0.007*reveal*phoneme.x-0.011*hair_weight*drop;
+	VERTEX.z+=0.007*drop+0.016*lip*phoneme.y;
+	VERTEX.y+=0.004*lip*phoneme.y*(1.0-2.0*upper_roll);
+	VERTEX.x+=0.010*sign(x)*lip*phoneme.x*(1.0-phoneme.y);
 	VERTEX.x-=lip*x*0.19*phoneme.y;
 	VERTEX.y+=front*(0.004*cheek+0.006*nose)*phoneme.x;
 	VERTEX.y+=hair_weight*lip*upper_roll*0.006*phoneme.y;
-	float squeeze=(0.0035*side+0.004*muscle.w)*lower;
+	float squeeze=(0.005*side+0.004*muscle.w+0.002*max(grin,0.0))*lower;
 	// Bend the free ends only. Both the opaque locks and the fine
 	// filaments use the same bind coordinates and deformation.
 	// Tuck the inner moustache guides under the nose. Keep the
@@ -1461,37 +1538,26 @@ void vertex(){
 		*smoothstep(1.759,1.825,y)*(1.0-smoothstep(1.868,1.924,y));
 	VERTEX.z-=0.037*part;
 	VERTEX.y-=0.018*part;
-	// Turn the lower edge down around each corner. Reduce the skirt
-	// during a grin so the lift is still readable from the play camera.
-	float skirt=hair_weight*front*smoothstep(0.066,0.115,ax)*(1.0-smoothstep(0.14,0.19,ax))
-		*smoothstep(1.682,1.729,y)*(1.0-smoothstep(1.748,1.797,y));
-	VERTEX.y-=0.016*skirt*(1.0-0.28*grin);
-	VERTEX.z+=0.008*skirt;
-	float sweep=smoothstep(0.08,0.15,ax)*(1.0-smoothstep(0.19,0.24,ax))
-		*smoothstep(1.54,1.66,y)*(1.0-smoothstep(1.78,1.83,y));
-	VERTEX.y+=hair_weight*sweep*(0.012*grin-0.003*mouth.z);
-	float free_end=hair_weight*(1.0-smoothstep(1.15,1.71,y));
-	float group=sin(26.0*x+3.4*y);
-	// Stagger the lower locks and their fine tips in the same bind space.
-	float fringe=free_end*(1.0-smoothstep(1.19,1.48,y));
-	VERTEX.y+=fringe*(0.022*sin(51.0*x+0.63)+0.012*sin(87.0*x-0.41));
-	VERTEX.x+=fringe*(0.012*sin(17.0*y+26.0*x)+0.048*x);
-	VERTEX.x+=free_end*(follow_through.x*(0.86+0.14*group)+0.009*group+0.005*sin(13.0*y-19.0*x));
-	// Break up the lower mass into a pair of unequal swept locks.
-	// All three hair passes evaluate the same rest-space deformation.
-	float cleft_axis=x+0.019*sin(7.1*y+0.34);
-	float parting=clamp(cleft_axis*25.0,-1.0,1.0);
-	float combed=sin(39.0*cleft_axis+2.1*y);
-	VERTEX.x+=free_end*(0.011*parting-0.008+0.007*combed);
-	VERTEX.y+=fringe*(0.022*(1.0-abs(parting))+0.018*parting-0.010);
-	VERTEX.z+=free_end*(follow_through.y+0.008*group+0.009*combed);
+	// The lip corners carry the moustache, with less travel at the return.
+	float sweep=smoothstep(0.035,0.12,ax)*(1.0-smoothstep(0.171,0.23,ax))
+		*smoothstep(1.55,1.69,y)*(1.0-smoothstep(1.78,1.83,y));
+	VERTEX.y+=hair_weight*sweep*(-0.002+0.004*grin-0.004*mouth.z);
+	float free_end=hair_weight*(1.0-smoothstep(1.10,1.69,y));
+	// A longer fall to the left carries more inertia. The return to the
+	// collar damps the shorter tips, including during an abrupt discard.
+	float wing=smoothstep(-0.097,0.054,x+0.017*sin(10.1*y-0.31));
+	float group=sin(31.0*x+4.8*y);
+	float lag=free_end*(1.25-0.56*wing+0.14*group);
+	VERTEX.x+=lag*follow_through.x;
+	VERTEX.z+=lag*(follow_through.y+0.006*group*phoneme.x);
+	VERTEX.y-=lag*follow_through.y*(0.62-0.91*wing);
 	// Soft wrap proxy derived from the raised diagonal edge of _wrap_point.
 	// Project only trailing tips near the clavicle. Keep the roots anchored.
 	float clearance=0.722+0.171*smoothstep(0.021,0.226,abs(VERTEX.x));
 	float edge_y=1.082+0.139*VERTEX.x+0.74*abs(VERTEX.x);
 	float touch=free_end*(1.0-smoothstep(edge_y-0.042,edge_y+0.078,VERTEX.y));
 	VERTEX.z+=touch*clamp(clearance-VERTEX.z,0.0,0.046);
-	VERTEX.x+=free_end*(0.012*group*phoneme.x+0.005*sin(y*29.0+x*11.0));
+	VERTEX.x+=free_end*0.006*group*phoneme.x;
 	VERTEX.z+=hair_weight*upper_roll*lip*0.006*phoneme.y;
 
 	VERTEX.y+=front*(lift+squeeze-0.008*crease-0.009*jaw*muscle.z);
@@ -1521,8 +1587,8 @@ func _chin_bundles() -> ArrayMesh:
 		var depth := rng.randf_range(-0.008,0.010)
 		for station: int in range(10):
 			var t := station/9.0
-			var x := u*(0.118+0.026*t)+turn*t+0.005*t*sin(arc+7.0*t)+0.009*sin(t*PI)*u
-			var y := start-length*t
+			var x := u*(0.118+0.026*t)+turn*t+0.004*t*sin(arc+7.0*t)+0.021*sin(t*PI)*u+0.009*t*t*sin(8.0*u)
+			var y := start-length*t-0.011*(1.0-side)*cos(9.0*u)
 			var z := 0.785-0.032*side*side+0.116*sin(1.83*t)+depth+0.006*sin(arc+5.0*t)
 			var radius := width*(0.075+0.925*smoothstep(0.0,0.31,t))*(1.0-0.97*t*t)
 			var follow := smoothstep(0.04,0.66,t)
@@ -1533,7 +1599,7 @@ func _chin_bundles() -> ArrayMesh:
 				brush.set_normal(Vector3(u*0.47,-0.16,1.0).normalized())
 				brush.set_uv(Vector2(tone,t))
 				brush.set_uv2(Vector2(0.5+point.x,1.0-point.y/3.0))
-				brush.add_vertex(point)
+				brush.add_vertex(Groom.fall(point))
 			if station>0:
 				var a := strand*20+(station-1)*2
 				for offset: int in [0,2,1,1,2,3]:
@@ -1548,7 +1614,12 @@ func _add_hair_vertex(brush: SurfaceTool, point: Vector3, normal: Vector3, joint
 	brush.set_normal(normal.normalized())
 	brush.set_uv(Vector2(tone,t))
 	brush.set_uv2(Vector2(0.5+point.x,1.0-point.y/3.0))
-	brush.add_vertex(point)
+	if joint==head:
+		brush.add_vertex(Groom.whisker(point))
+	elif joint==beard:
+		brush.add_vertex(Groom.fall(point))
+	else:
+		brush.add_vertex(Groom.arch(point))
 
 # Follow the moustache guides in tools/table_3d/dealer_body.py. Keep
 # these on Head like their opaque cores, including during the discard.
@@ -1559,9 +1630,9 @@ func _sweep_whiskers(brush: SurfaceTool, rng: RandomNumberGenerator, first: int)
 			var guide := roundi(u*16.0)
 			var phase := rng.randf_range(0.0,TAU)
 			var width := rng.randf_range(0.00065,0.00162)
-			var tone := rng.randf_range(0.035,0.78)
+			var tone := rng.randf_range(0.08,0.90)
 			var depth := rng.randf_range(0.004,0.018)
-			var finish := rng.randf_range(0.81,1.094)
+			var finish := rng.randf_range(0.84,1.015)
 			for station: int in range(15):
 				var f := station/14.0
 				# Start some fibres closer to the parting and let the
@@ -1571,8 +1642,9 @@ func _sweep_whiskers(brush: SurfaceTool, rng: RandomNumberGenerator, first: int)
 				var y := 1.841-0.074*u-0.032*t-0.151*pow(t,2.8)+0.009*cos(7*t+2*u)
 				y += 0.005*side+0.006*sin(5*guide+5*t)+0.005*sin(phase+7*t)
 				var fringe := smoothstep(0.67,1.0,u)*smoothstep(0.28,0.56,t)*(1.0-smoothstep(0.70,0.94,t))
-				y -= fringe*(0.015+0.012*sin(phase))
-				x += 0.012*sin(phase+4.1*f)*f*f
+				y -= fringe*(0.008+0.008*sin(phase))
+				y += 0.018*smoothstep(0.83,1.03,t)*(0.45+0.55*cos(phase))
+				x += 0.009*sin(phase+4.1*f)*f*f+0.012*f*f*f
 				var z := 0.827+0.037*sin(t*PI)-0.051*t+0.014*u+0.009*cos(guide*3)+0.044*pow(t,4)
 				z += depth+0.004*sin(phase+9*t)
 				var radius := width*smoothstep(-0.05,0.19,f)*(1.0-0.97*f*f)
@@ -1603,7 +1675,7 @@ func _feather_roots(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) 
 			# cross the next lock at mid-length without new vertices.
 			var flowing := strand%3==1 or strand==8
 			if flowing:
-				length = 0.57+0.18*cos(guide*3.7+strand)
+				length = 0.71+0.16*cos(guide*3.7+strand)
 				root = 0.025+0.021*sin(guide*2.6+strand)
 			var tone := rng.randf_range(0.02,0.75)
 			var width := rng.randf_range(0.0007,0.0018)
@@ -1618,8 +1690,20 @@ func _feather_roots(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) 
 				var z := 0.849-0.167*u*u+0.057*t+0.018*cos(7*t+guide)+0.020*sin(PI*t*1.3+u*5)
 				z += depth-0.048*pow(maxf(0,1-t*7),2)
 				if flowing:
-					x += 0.031*sin(guide*2.1)*sin(PI*f)+0.006*sin(8.0*f+strand)
-					z += 0.014*sin(PI*f)
+					x += 0.014*sin(guide*0.68)*sin(PI*f)+0.004*sin(8.0*f+strand)
+					z += 0.021*sin(PI*f)
+				# Shorter chin sweeps bridge the cheek and the side of the mouth.
+				# Bury the roots under the moustache and follow the beard joint.
+				if absi(guide)>=6 and absi(guide)<=12 and not flowing:
+					var rank := (absi(guide)-6+strand/9.0)/7.0
+					var side := signf(u)
+					var fall := 0.188+0.032*cos(strand+guide)
+					x = side*(0.084+0.075*rank+0.023*f+0.009*sin(5.6*f+rank))+offset*0.27
+					y = 1.778-0.021*rank-fall*f+root*0.29
+					z = 0.789+0.080*f+depth-0.033*rank+0.019*sin(PI*f)
+					width = 0.0026+0.0009*cos(guide+strand)
+					if station==0:
+						tone *= 0.57
 				var radius := width*(0.12+0.88*smoothstep(0,0.31,f))*(1.0-0.97*f*f)
 				for edge: int in [-1,1]:
 					var point := Vector3(x+edge*radius,y,z)
@@ -1639,7 +1723,7 @@ func _feather_ends(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) -
 		var start := 1.68+0.285*u*u+0.006*cos(guide*4)
 		var end := 1.082+0.196*pow(absf(u),1.85)+0.037*sin(7*guide)+0.023*cos(1.7*guide)
 		var bend := rng.randf_range(-0.026,0.026)+0.022*u
-		var reach := rng.randf_range(0.019,0.063)
+		var reach := rng.randf_range(0.017,0.046)
 		for strand: int in range(7):
 			var loose := strand==0
 			var spread := rng.randf_range(-0.014,0.014)
@@ -1662,7 +1746,7 @@ func _feather_ends(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) -
 				x += f*f*(0.013*sin(guide*2.3)+0.006*sin(7.0*f+strand))
 				x += bend*f+spread*(0.5+sin(PI*f))+0.017*u*sin(PI*f)
 				if loose:
-					x += 0.032*sin(PI*f)*signf(u)
+					x += 0.026*sin(PI*f)*signf(u)
 				var y := lerpf(start,end,t)-length*f*f
 				var z := 0.849-0.167*u*u+0.057*t+0.018*cos(7*t+guide)+0.020*sin(PI*t*1.3+u*5)
 				z += 0.016*sin(PI*f)+spread*f
@@ -1697,21 +1781,21 @@ func _brow_fibres() -> ArrayMesh:
 		for strand: int in range(118):
 			var root := 0.037+0.171*pow((strand+rng.randf())/118.0,1.19)
 			var turn := smoothstep(0.032,0.11,root)
-			var span := rng.randf_range(0.024,0.057)*(0.63+0.37*turn)
+			var span := rng.randf_range(0.027,0.064)*(0.63+0.37*turn)
 			var height := rng.randf_range(-0.011,0.014)
 			var bend := rng.randf_range(-0.003,0.009)
 			var tone := rng.randf_range(0.05,0.81) if strand%9 else 0.98
-			var width := rng.randf_range(0.00049,0.00107)
+			var width := rng.randf_range(0.00052,0.00126)
 			var depth := rng.randf_range(0.003,0.011)
 			for j: int in range(8):
 				var f := j/7.0
 				var x := root+span*f*(0.62+0.38*(turn+(1.0-turn)*f))
 				var q := (x-0.043)/0.208
 				var y := 2.079+height+0.031*sin(q*2.65)-0.019*q*q+side*0.004
-				y += bend*sin(PI*f)+(0.012-0.018*turn)*(f-0.45)
+				y += bend*sin(PI*f)+(0.017-0.023*turn)*(f-0.45)
 				# Sparse wiry guard hairs emerge above the swept brow.
 				if strand%9==0:
-					y += 0.012*sin(PI*f*0.83)-0.007*turn*f*f
+					y += 0.016*sin(PI*f*0.83)-0.009*turn*f*f
 					x += 0.009*f*turn
 				var z := 0.789-0.135*q*q+0.026*sin(PI*q)-0.025*q+depth+0.005*sin(PI*f)
 				var w := width*(0.16+0.84*smoothstep(0,0.25,f))*(1.0-0.94*f*f)
@@ -1782,7 +1866,7 @@ func _wrap_point(u: float, v: float) -> Vector3:
 	# The cloth hangs lower away from both pins. Carry the diagonal
 	# through the middle fold while leaving the lip under the jaw fitted.
 	var sling := exp(-pow((u+0.19-0.17*v)*2.05,2.0))
-	y -= sling*smoothstep(0.04,0.84,v)*0.149
+	y -= sling*smoothstep(0.04,0.84,v)*0.174
 	# Bias cut. Carry the left return across the chest before letting
 	# it roll under the higher, weight-bearing fold on the right.
 	y += (0.044-0.127*v)*sin(3.6*u+0.84)*fall
@@ -1792,6 +1876,9 @@ func _wrap_point(u: float, v: float) -> Vector3:
 	var bias_pull := sin(PI*v)*exp(-pow((u+0.42-0.22*v)*3.4,2.0))
 	y -= 0.074*bias_pull
 	y -= 0.071*exp(-pow((u+0.30)*3.5,2.0))*(1.0-v)
+	# Deeper crossed return. Keep the centre clear of the longest lock.
+	var lapel := smoothstep(0.14,0.45,a)*(1.0-smoothstep(0.70,1.0,a))
+	y += lapel*(0.068+0.033*u)*(1.0-smoothstep(0.12,0.77,v))
 	var x := u*(0.70+0.13*v)+0.048*(1.0-a*a)*v
 	var t := v+0.101*sin(4.3*u+1.97*v)*sin(PI*v)+0.052*u*sin(PI*v)
 	var folds := 0.087*exp(-pow((t-0.18-0.06*u)/0.113,2.0))
@@ -1804,6 +1891,7 @@ func _wrap_point(u: float, v: float) -> Vector3:
 	var z := 0.933-0.040*v-0.68*smoothstep(0.64,0.98,a)
 	z -= 0.238*(1.0-smoothstep(0.06,0.34,a))*(1.0-smoothstep(0.28,0.57,v))
 	z += 0.046*bias_pull-0.022*sin(PI*v)*exp(-pow((u-0.38+0.31*v)*6.2,2.0))
+	z += lapel*0.041*exp(-pow((v-0.21+0.068*u)/0.13,2.0))
 	z += folds*(0.56+0.44*fall)-0.108*exp(-v*35.0)-0.092*exp((v-1.0)*34.0)
 	z += 0.012*sin(16*u+5*v)*sin(PI*v)+0.008*sin(28*u-9*v)
 	return Vector3(x,y,z)
@@ -1850,8 +1938,19 @@ func _fit_wrap() -> void:
 	velvet.shader.code = """
 shader_type spatial;
 render_mode cull_disabled;
+uniform sampler2D goldwork : filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D jacquard_map : source_color,hint_default_black,filter_linear_mipmap,repeat_enable;
 uniform vec3 sunrise;
+uniform vec3 sling_motion;
+void vertex(){
+	// Only the free span below the beard can swing. Both clasp seats
+	// and the rolled neckline remain attached to their weighted bones.
+	float bias=UV.x*2.0-1.0;
+	float free_span=(1.0-smoothstep(0.43,0.93,abs(bias)))*smoothstep(0.095,0.68,UV.y);
+	float underfold=sin(3.141593*UV.y);
+	VERTEX+=free_span*sling_motion;
+	VERTEX.z+=free_span*underfold*(sling_motion.y*0.81-0.49*sling_motion.x*bias);
+}
 void fragment(){
 	vec3 n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
 	float amber=max(0.0,dot(n,normalize(vec3(-0.82,0.83,0.45))));
@@ -1866,7 +1965,7 @@ void fragment(){
 	float valley=0.66+0.098*(2.0*UV.x-1.0);
 	shade*=0.48+0.52*smoothstep(0.0,0.20,min(abs(fold-0.30),abs(fold-valley)));
 	float yarn=sin(920.0*UV.x+5.0*sin(11.0*UV.y))*(1.0-smoothstep(0.001,0.006,fwidth(UV.x)));
-	vec3 dye=mix(vec3(0.062,0.054,0.073),vec3(0.13,0.023,0.022),selvage);
+	vec3 dye=mix(vec3(0.046,0.040,0.082),vec3(0.13,0.023,0.022),selvage);
 	vec3 light=vec3(0.16,0.083,0.045)*amber+vec3(0.064,0.087,0.138)*sky;
 	if(sunrise.x>0.0){
 		light=vec3(0.072,0.083,0.109)*amber+vec3(0.19,0.114,0.067)*smoothstep(-0.56,0.65,dot(n,sunrise));
@@ -1928,7 +2027,34 @@ void fragment(){
 	float plush=smoothstep(0.05,0.78,velvet)*(1.0-selvage);
 	ALBEDO=mix(ALBEDO*vec3(0.89,0.85,0.98),gilt*shade,0.40*piping);
 	EMISSION+=shade*(gilt*glimmer*piping*(0.20+0.61*amber+0.36*sky)+plush*sheen*0.76);
-	ROUGHNESS=0.88-0.14*worn-0.085*fiber-0.16*piping;
+	// Wine silk shows between the two wraps. A narrow pair of broken
+	// cords is sewn into its turned edge. It follows the moving UVs.
+	float reveal=1.0-smoothstep(0.182,0.206+footprint,UV.y);
+	float braid_line=1.0-smoothstep(0.001,0.007+footprint,abs(UV.y-0.168));
+	// Thirteen repeats along the original wrap. Use the derivative of
+	// the whole strip across each repeat to keep the mip choice stable.
+	float run=13.0*UV.x;
+	float silk_v=clamp((UV.y-0.123)/0.106,-0.53,0.53);
+	vec2 panel=vec2(256.0*run,96.0*(UV.y-0.123)/0.106)/vec2(1024.0,768.0);
+	vec2 at=vec2(16.0+256.0*fract(run),704.0+96.0*silk_v)/vec2(1024.0,768.0);
+	vec3 sprig=textureGrad(goldwork,at,dFdx(panel),dFdy(panel)).rgb;
+	sprig*=1.0-smoothstep(0.047,0.061,abs(UV.y-0.123));
+	float gold_mask=clamp(braid_line*min(1.0,0.013/footprint)+sprig.r,0.0,1.0);
+	float oxblood=smoothstep(0.047,0.11,UV.y)*reveal;
+	float rib_phase=2.0*abs(fract(UV.x*24.0)-0.5)*2.9+fold*39.0;
+	float fine_twill=sin(6.283185*rib_phase)*(1.0-smoothstep(0.17,0.57,139.2*fwidth(UV.x)+39.0*fwidth(fold)));
+	float velvet_gain=1.0+0.17*fine_twill+0.26*fiber;
+	float relief=gold_mask-0.55*sprig.b;
+	vec2 tilt=clamp(vec2(-dFdx(relief),dFdy(relief)),vec2(-0.5),vec2(0.5));
+	NORMAL=normalize(NORMAL+vec3(tilt*0.32,0.0));
+	vec3 bullion=gold_mask*vec3(0.56,0.308,0.107)+vec3(0.26,0.24,0.189)*sprig.g;
+	float flash=(0.39+0.51*amber+0.37*sky)*(0.83+0.35*tilt.y+0.60*fiber);
+	ALBEDO=mix(ALBEDO,vec3(0.21,0.023,0.036)*nap*shade,0.77*oxblood);
+	ALBEDO=ALBEDO*velvet_gain+0.40*shade*bullion;
+	EMISSION*=vec3(0.85,0.89,1.04)*velvet_gain*(1.0-0.54*oxblood)*(1.0-0.54*sprig.b);
+	EMISSION+=shade*(wine*0.84*oxblood+bullion*flash);
+	EMISSION+=sheen*shade*(0.08+0.36*crown+0.32*worn)*velvet_gain*(1.0-oxblood);
+	ROUGHNESS=clamp(0.88-0.14*worn-0.085*fiber-0.16*piping-0.32*gold_mask,0.37,1.0);
 	SPECULAR=0.085;
 }
 """
@@ -1939,6 +2065,8 @@ void fragment(){
 			velvet.set_shader_parameter("jacquard_map",cloth.albedo_texture)
 			break
 	velvet.set_shader_parameter("sunrise",morning_sun)
+	velvet.set_shader_parameter("goldwork",preload("res://assets/table_3d/keeper_goldwork.svg"))
+	collar_material = velvet
 	wrap.material_override = velvet
 	rig.add_child(wrap)
 
@@ -1970,6 +2098,15 @@ float feature(vec2 delta){
 float wrinkle(float d,float width){
 	float w=width+0.49*min(0.026,fwidth(d));
 	return exp(-d*d/(w*w))*width/w;
+}
+// A thin furrow and the short bank that catches the key beside it.
+// Keep both in neutral facial coordinates and filter as a single pair.
+float incision(float d,float w){
+	return wrinkle(d,w)-0.54*wrinkle(d-1.52*w,1.07*w);
+}
+float lentigo(vec2 uv,vec2 center,vec2 axes){
+	vec2 delta=(uv-center)/axes;
+	return exp(-dot(delta,delta))*(1.0-smoothstep(0.62,1.72,length(fwidth(delta))));
 }
 void fragment(){
 	float x = UV2.x-0.5;
@@ -2122,7 +2259,42 @@ void fragment(){
 	float weather=plane*cheek*(0.46+0.54*sin(88.0*x+sin(93.0*y)))*grain;
 	skin*=vec3(1.0)+vec3(0.02,-0.035,-0.044)*weather-0.118*pit
 		-vec3(0.19,0.245,0.26)*fold_line+vec3(0.103,0.077,0.062)*bank;
-	float relief=0.062*bank-0.098*fold_line-0.108*pit+pores*0.25+grey.r*0.83-0.085*crease-0.067*tracks-0.036*spots;
+	// A broken lower orbit, a fan opening from the outer canthus
+	// and a short ridge as the cheek turns into the nose. Vary their
+	// lengths on each side and let the actor bunch the lower lid.
+	float furrows=0.0;
+	float pigment_spots=0.0;
+	if(flesh>0.5){
+		float bias=0.0032*sign(x);
+		float eye_dx=ax-0.176;
+		float swept=y-2.031+0.004*lift-0.006*draw_side+0.002*sin(69.0*x);
+		float spray=smoothstep(0.159,0.199,ax)*(1.0-smoothstep(0.223,0.274+bias,ax));
+		float crease_fan=incision(swept-0.23*eye_dx+bias,0.0036)
+			+0.73*incision(swept+0.71*eye_dx+0.012,0.0029)
+			+0.46*incision(swept+0.41*eye_dx+0.033+1.7*bias,0.0022);
+		float tired=y-1.972-1.48*(ax-0.12)*(ax-0.12)-0.17*eye_dx-0.008*draw_side;
+		float orbit_arc=feature(vec2((ax-0.161)*16.0,tired*14.0));
+		float fold_end=0.82*incision(tired+0.006*sin(55.0*x),0.0046)
+			+0.48*incision(tired+0.017-0.13*eye_dx+bias,0.0027);
+		float bridge_cut=incision(ax-0.041+0.64*(y-2.108)+0.004*sin(101.0*y),0.0041)
+			*feature(vec2((ax-0.043)*19.0,(y-2.107)*25.0));
+		float forehead_arc=y-2.144+0.021*muscle.z-0.007*sin(46.0*x+0.69)+0.13*ax;
+		float brow_lines=incision(forehead_arc,0.0035)+0.68*incision(forehead_arc-0.034+0.08*x,0.0032);
+		furrows=spray*crease_fan*(0.37+0.09*draw_side)+orbit_arc*fold_end*0.32+0.39*bridge_cut;
+		furrows+=0.23*brow_lines*(1.0-smoothstep(0.082,0.173,ax));
+		furrows+=midface*(0.20*incision(groove-0.004,0.009)+0.17*incision(groove-0.022,0.004));
+		furrows=clamp(furrows,-0.23,0.52)*(0.39+0.61*grain);
+		vec2 uv_skin=vec2(x,y);
+		pigment_spots=lentigo(uv_skin,vec2(-0.178,1.935),vec2(0.0069,0.0052))
+			+0.71*lentigo(uv_skin,vec2(-0.191,1.928),vec2(0.0034,0.0047))
+			+0.63*lentigo(uv_skin,vec2(-0.201,1.950),vec2(0.0041,0.0035))
+			+0.81*lentigo(uv_skin,vec2(0.158,1.916),vec2(0.0045,0.0067))
+			+0.58*lentigo(uv_skin,vec2(0.184,1.937),vec2(0.0057,0.0042));
+		float breakup=0.67*pores+0.170*(fine*grain)-0.26*pit;
+		skin*=vec3(1.0)+breakup-vec3(0.36,0.51,0.56)*pigment_spots;
+		skin*=vec3(1.0)-vec3(0.10,0.16,0.13)*orbital+vec3(0.052,0.027,-0.013)*nose;
+	}
+	float relief=-0.41*furrows+0.062*bank-0.098*fold_line-0.108*pit+pores*0.25+grey.r*0.83-0.085*crease-0.067*tracks-0.036*spots;
 	vec2 delta=vec2(-dFdx(relief),dFdy(relief));
 	vec3 softened=normalize(NORMAL+vec3(clamp(delta,vec2(-0.11),vec2(0.11)),0.0)*grain*0.88);
 	NORMAL=normalize(mix(NORMAL,softened,flesh));
@@ -2175,8 +2347,8 @@ void fragment(){
 	vec3 silver=mix(texel,grey,0.83)*vec3(1.02,1.035,1.10);
 	// A few long grizzled streaks follow the direction of growth. Fade
 	// to the mapped colour once the strands become subpixel.
-	float flow_x=x+0.012*sin(y*18.0+x*21.0)+0.007*sin(x*27.0-y*12.0);
-	float flow_y=y+0.064*sin(9.2*abs(x))+0.054*abs(x);
+	float flow_x=x+0.013*sin(y*13.0+x*19.0)+0.005*sin(x*22.0-y*11.0);
+	float flow_y=y+0.024*ax+0.144*pow(min(1.0,ax*5.14),3.2);
 	float root=mix(flow_x,flow_y,upper);
 	float fiber=sin(root*801.0)+0.64*sin(root*447.0+sin(x*22.0+y*17.0));
 	silver*=1.0+0.073*fiber*coarse*(1.0-smoothstep(0.0012,0.005,fwidth(root)));
@@ -2230,8 +2402,8 @@ void fragment(){
 	glint+=depth*vec3(0.093,0.096,0.105)*silver_lock*(0.28+tips)*(0.42+0.58*salt);
 	hair*=mix(vec3(0.87,0.82,0.76),vec3(1.13,1.19,1.28),silver_lock);
 	float root_shadow=coarse*(1.0-upper)*smoothstep(1.36,1.72,y);
-	hair*=1.0-0.25*root_shadow;
-	glint*=1.0-0.34*root_shadow;
+	hair*=1.0-0.18*root_shadow;
+	glint*=1.0-0.22*root_shadow;
 	// Flatten large painted white wedges underneath the fine geometry.
 	// Combine two non-harmonic combs only where they resolve on screen.
 	float comb_coord=flow_x+0.004*sin(117.0*flow_x+6.0*y);
@@ -2274,33 +2446,64 @@ void fragment(){
 	vec3 cold_fill=sunrise.x>0.0?vec3(0.121,0.109,0.090):vec3(0.053,0.097,0.154);
 	scatter+=face_gate*veil*ao*(cold_fill*window_side*(0.27+roll_light)*(0.40+0.79*malar_light)
 		+vec3(0.077,0.036,0.018)*malar_light*warm);
-	// Broad locks survive at table distance. Attenuate subpixel filaments.
-	float lock_axis=flow_x-0.018*sin(8.3*y+0.52);
-	float grey_sweep=wrinkle(lock_axis+0.119-0.056*(y-1.38),0.045)
-		+0.78*wrinkle(lock_axis-0.148+0.067*(y-1.53),0.031);
-	float break_line=wrinkle(lock_axis+0.004,0.018);
-	float lock_rim=clamp((ax-0.088)*4.7,0.0,1.0);
-	float ribbon=dense*depth*(0.4+0.6*smoothstep(1.01,1.55,y))*(0.63+0.29*waves+0.08*filtered*variation);
-	float grayness=0.29+0.77*grey_sweep+0.45*lock_rim;
-	// Fine pale hairs cross dark cores without tracing their polygon edges.
-	float wispy=filtered*(0.5+0.5*sin(676.0*comb_coord+sin(14.0*y+flow_x*64.0)));
-	float patina=dense*depth*wispy*wispy*(1.0-lip_shadow);
-	glint+=patina*(0.41+0.59*grey_sweep)*vec3(0.063,0.073,0.085);
-	vec3 edge_tint=mix(vec3(0.214,0.172,0.133),vec3(0.15,0.191,0.254),window_side);
-	hair*=1.0-dense*(0.19*break_line+0.10*(1.0-waves));
-	glint*=1.0-dense*(0.25*break_line+0.15*(1.0-waves));
-	glint+=ribbon*edge_tint*grayness*(0.63+0.27*silk_lobe)*(1.0-0.75*lip_shadow);
-	glint+=upper*coarse*depth*edge_tint*(0.16+0.32*flank)*(0.7+0.3*waves);
-	// Cool silver ridges, warm recesses. Taper each group towards
-	// its root and let the two cheeks grey at different heights.
-	float stream=comb_coord+0.006*sin(17.0*y+43.0*x);
-	float striation=sin(186.0*stream+1.1*sin(59.0*stream));
-	float part=dense*depth*(1.0-lip_shadow)*smoothstep(1.025,1.315,y);
-	float flank_silver=wrinkle(ax-0.204+0.023*sin(12.0*y+3.0*x),0.034)*smoothstep(1.39,1.67,y);
-	float silver_streak=part*(0.55+0.45*striation)*(grey_sweep+flank_silver);
-	hair*=1.0+part*(0.22*striation-0.075);
-	glint*=1.0+part*(0.29*striation-0.13);
-	glint+=edge_tint*(0.74*silver_streak+0.29*part*filtered*wispy*wispy);
+	// Temple grey and a split silver fall. Use bind coordinates for colour,
+	// so the directional light break follows the lock through the full turn.
+	float fall_axis=x+0.021+0.017*sin(10.1*y-0.31);
+	float left_lock=wrinkle(fall_axis+0.101+0.046*(1.40-y),0.044);
+	float right_lock=wrinkle(fall_axis-0.164+0.095*(1.5-y),0.032);
+	float temples=wrinkle(ax-0.214+0.016*sin(14.0*y+5.0*x),0.056)*smoothstep(1.37,1.76,y);
+	// Break the broad streak into fine warm and cool groups. Reduce
+	// coverage over the cheek roots without lightening the hood cavity.
+	float tips_fade=smoothstep(0.98,1.23,y);
+	float temple_fade=1.0-0.68*smoothstep(1.61,1.87,y);
+	float grey_mass=dense*max(0.61*temples,max(0.93*left_lock,0.88*right_lock));
+	float hairline=dense*wrinkle(fall_axis,0.025);
+	float crest=0.5+0.5*sin(151.0*flow_x+1.4*sin(64.0*flow_x+2.5*y));
+	float lock_grain=0.54+0.24*crest+0.22*filtered*sin(741.0*comb_coord+1.53*waves);
+	vec3 silver_key=mix(vec3(0.30,0.237,0.191),vec3(0.195,0.252,0.34),window_side);
+	if(sunrise.x>0.0){
+		silver_key=mix(vec3(0.23,0.264,0.31),vec3(0.326,0.273,0.19),window_side);
+	}
+	float plane_light=depth*(0.63+0.37*silk_lobe)*(1.0-0.83*lip_shadow);
+	float veil_edge=grey_mass*(0.34+0.54*lock_grain)+0.20*dense*(1.0+waves);
+	float cross_grain=filtered*(0.55*sin(477.0*flow_x+0.5*waves)+0.45*sin(693.0*flow_x-0.48*y));
+	veil_edge*=tips_fade*temple_fade*(0.80+0.23*crest+0.15*cross_grain);
+	float split=1.0-0.18*hairline-0.18*dense*(1.0-crest);
+	hair=hair*split+silver_key*plane_light*0.48*veil_edge;
+	glint=glint*split+silver_key*plane_light*(veil_edge+0.26*dense*lock_grain*temple_fade);
+	// A less reflective root over the mouth. The handle turns into
+	// light at mid-length and sinks into the sideburn at the tip.
+	float handle=upper*coarse*smoothstep(0.007,0.098,ax);
+	glint+=silver_key*depth*handle*(0.37+0.48*salt+0.17*silk_lobe);
+	float brow_grey=locks*smoothstep(2.055,2.092,y)*smoothstep(0.054,0.154,ax);
+	glint+=silver_key*brow_grey*depth*(0.23+0.25*salt);
+	if(locks>0.5){
+		// The handlebar grows outwards, the fall grows downwards. Keep
+		// their two coordinates separate until after filtering: mixing
+		// the coordinates pulls comb lines across the upper lip.
+		float fall=flow_x+0.009*sin(14.0*y+36.0*x)+0.003*sin(33.0*y-8.0*x);
+		float curl=y+0.085*ax+1.48*ax*ax+0.006*sin(37.0*x+4.2*y);
+		float part=sin(129.0*fall+1.45*sin(52.0*fall+5.3*y));
+		float plume=sin(212.0*curl+1.01*sin(88.0*curl-8.5*ax));
+		float strand_fade=1.0-smoothstep(0.0020,0.0068,fwidth(fall));
+		float lip_fade=1.0-smoothstep(0.0021,0.0069,fwidth(curl));
+		float threads=sin(544.0*fall+2.5*part+0.72*sin(17.0*y))
+			+0.68*sin(838.0*fall+1.4*part+0.9*sin(33.0*y+18.0*x));
+		float strands=sin(632.0*curl+1.96*plume)+0.63*sin(895.0*curl+1.06*plume-19.0*ax);
+		float combing=mix(threads*strand_fade,strands*lip_fade,upper);
+		float groups=mix(part,plume,upper);
+		float tonal=0.18*combing+0.16*groups-0.27*smoothstep(0.51,0.98,-groups);
+		float separated=1.0+coarse*tonal*(1.0-0.56*far_field);
+		float hair_return=max(0.0,combing*0.56+0.28*groups);
+		float halo=depth*(0.54+0.89*silk_lobe)*(1.0-0.85*lip_shadow)*coarse;
+		vec3 pale=mix(vec3(0.44,0.36,0.29),vec3(0.31,0.39,0.50),window_side);
+		if(sunrise.x>0.0){pale=silver_key*1.45;}
+		float gloss_band=0.49+0.48*band+0.62*handle;
+		float light_tips=halo*(0.24+0.76*tips_fade)*(0.21+0.27*salt+0.17*hair_return);
+		hair=hair*separated+pale*light_tips*(0.28+0.31*gloss_band);
+		glint=glint*separated+pale*(light_tips*gloss_band+halo*hair_return*0.41);
+		glint+=silver_key*depth*(0.28*brow_grey+0.17*handle);
+	}
 	vec3 under=mix(pigment.rgb*veil,mix(diffuse,hair,locks),painted);
 	ALBEDO=mix(under,pigment.rgb*0.71,shine);
 	EMISSION=mix(scatter,glint,locks)*painted+pigment.rgb*shine*(0.30+0.21*shine);
@@ -2328,7 +2531,7 @@ void fragment(){
 	// Restrict the deep occlusion to the seam. The adjacent skin
 	// receives a small amount of reflected light from the table.
 	float recess=feature(vec2((ax-0.116)*24.0,(y-1.715)*31.0));
-	float seam=1.0-smoothstep(0.003,0.015,abs(y-1.735+0.013*pow(ax/0.119,2.0)));
+	float seam=1.0-smoothstep(0.003,0.015,abs(y-1.747));
 	float falloff=(1.0-corner*(0.88-0.55*recess*(1.0-seam)))*(1.0-0.91*smoothstep(0.238,0.315,abs(x)));
 	ALBEDO*=mix(falloff,1.0,locks);
 	EMISSION*=mix(falloff,1.0,locks);
@@ -2336,33 +2539,50 @@ void fragment(){
 	// Preserve the mesh seam and carry the warm reflected light along
 	// the lower roll. Keep both ends inside the moustache shadow.
 	if(vermilion>0.5 || flesh>0.5){
-		float mid=1.735-0.013*pow(ax/0.119,2.0);
+		float mid=1.7471+0.0026*exp(-pow(abs((ax-0.043)*45.0),2.0))-0.005*smoothstep(0.055,0.096,ax);
 		float line=y-mid;
 		float span=1.0-smoothstep(0.066,0.111,ax);
 		float lip_mask=span*(1.0-smoothstep(0.016,0.032,abs(line)));
-		float lower_roll=wrinkle(line+0.014+0.002*cos(68.0*x),0.0065);
+		float lower_roll=wrinkle(line+0.020+0.002*cos(68.0*x),0.009);
+		// Tint the wet rim, letting the folded inner edge fall into shade.
+		float wet_edge=span*wrinkle(line+0.004,0.007);
+		float commissure=smoothstep(0.044,0.098,ax)*(1.0-smoothstep(0.102,0.135,ax))
+			*feature(vec2(0.0,(y-1.731)*30.0));
+		ALBEDO*=1.0-0.46*wet_edge-0.48*commissure;
+		EMISSION*=1.0-0.53*wet_edge-0.52*commissure;
 		float grooves=sin(436.0*x+0.46*sin(163.0*x)+line*48.0);
 		grooves*=1.0-smoothstep(0.003,0.009,footprint);
 		float shine_lip=lower_roll*(0.59+0.22*grooves+0.18*mouth.z+0.61*feature(vec2((x+0.024)*27.0,line*24.0)));
 		vec3 stain=vec3(1.10,0.90,0.91)*(1.0+0.048*grooves);
 		ALBEDO*=mix(vec3(1.0),stain,lip_mask);
 		EMISSION+=lip_mask*(vec3(0.022,0.005,0.004)+vec3(0.052,0.030,0.021)*shine_lip);
-		float gap=span*wrinkle(line+0.002,0.0028+0.006*phoneme.x);
+		float gap=span*wrinkle(line+0.0004,0.0026);
 		ALBEDO*=1.0-0.85*gap;
 		EMISSION*=1.0-0.83*gap;
 		EMISSION+=vec3(0.054,0.026,0.021)*shine_lip*lip_mask;
 		ROUGHNESS=mix(ROUGHNESS,0.49,lip_mask*shine_lip);
 	}
-	// Recessed oral surface. Fade the tooth edges into their sockets on
-	// closure and at the corners. Existing split stays in charge of opening.
-	float dental_line=y-1.735+0.013*pow(ax/0.119,2.0);
-	float opening_mask=(1.0-smoothstep(0.044,0.091,ax))*smoothstep(0.23,0.83,phoneme.x);
-	float oral=opening_mask*(1.0-smoothstep(0.003,0.009,abs(dental_line+0.002)))*(1.0-locks);
-	float incisor=fract((x+0.001)*35.0+0.12*sin(44.0*x));
-	float enamel=smoothstep(0.0,0.14,incisor)*(1.0-smoothstep(0.86,1.0,incisor));
-	enamel*=wrinkle(dental_line-0.0015+0.0009*sin(124.0*x),0.0027)*grain;
-	ALBEDO=mix(ALBEDO,vec3(0.031,0.007,0.008)+enamel*vec3(0.19,0.14,0.096),oral);
-	EMISSION=mix(EMISSION,vec3(0.008,0.001,0.002)+enamel*vec3(0.049,0.031,0.023),oral);
+	// Paired structural shadows. Under the arch the shadow is deepest
+	// at the medial edge and falls away over the lit cheek plane.
+	float socket_depth=feature(vec2((ax-0.129)*10.9,(y-2.057-0.15*(ax-0.12))*22.0));
+	float malar_shadow=feature(vec2((ax-0.203)*13.0,(y-1.864+0.42*(ax-0.18))*14.0));
+	float ridge_cut=feature(vec2((ax-0.184)*14.0,(y-1.945-0.12*(ax-0.14))*26.0));
+	float pressure_line=wrinkle(ax-0.029-0.12*(y-2.11)+0.002*sin(y*112.0),0.0046);
+	float corrugate=pressure_line*feature(vec2(0.0,(y-2.137)*17.0))*(0.10+0.27*muscle.z);
+	float age_relief=flesh*(0.20*malar_shadow+0.225*socket_depth+corrugate-0.145*ridge_cut);
+	ALBEDO*=1.0-age_relief;
+	EMISSION*=1.0-age_relief;
+	// Let the crests and hollows also interrupt the reflected sky.
+	if(flesh>0.5){
+		float mask=clamp(1.0-0.19*cheek_cut-0.17*nose_flank-0.14*nasal_root+0.09*ridge_cut,0.48,1.10);
+		float chisel=mask*(1.0-furrows)*(1.0-0.38*tracks);
+		float dusk=0.62+0.38*warm;
+		ALBEDO*=chisel;
+		EMISSION*=chisel*(1.0-0.17*pigment_spots);
+		EMISSION+=vec3(0.115,0.080,0.045)*veil*dusk*(bank*0.64+0.42*brow_plane+0.18*ridge_cut);
+		ROUGHNESS=clamp(ROUGHNESS+0.16*furrows-0.24*pores+0.11*pit,0.34,0.93);
+	}
+	// Retain the amber return without a white pin stuck to the pupil.
 	if(shine>0.1 && shine<0.6){
 		// Limit the sclera to the opening between the two modeled lids.
 		// UV2 belongs to the eye itself so this aperture closes on a blink.
@@ -2401,7 +2621,7 @@ void fragment(){
 		float light_gate=0.5+0.5*cos(3.6*u+gaze_shift);
 		float meniscus=wrinkle(v+0.76-0.62*u*u,0.092)*opening;
 		ALBEDO=mix(ALBEDO,eyelid*vec3(1.08,0.62,0.58),0.72*duct);
-		EMISSION+=vec3(0.32,0.267,0.217)*meniscus*(0.78+0.22*light_gate)+vec3(0.043,0.012,0.009)*duct;
+		EMISSION+=vec3(0.44,0.356,0.292)*meniscus*(0.78+0.22*light_gate)+vec3(0.043,0.012,0.009)*duct;
 		SPECULAR=0.12;
 		ROUGHNESS=0.42;
 	}
@@ -2429,11 +2649,11 @@ void fragment(){
 		// Evaluate the reflections on all iris surfaces, including the
 		// old glint geometry. Let them shift against the pupil during turns.
 		vec2 lamp=lens-vec2(-0.395-0.10*gaze_shift,0.265-0.12*abs(gaze_shift));
-		float radius=max(0.168,0.69*fwidth(lens.x));
+		float radius=max(0.129,0.60*fwidth(lens.x));
 		float glint_energy=min(1.34,0.051/(radius*radius));
 		float candle=feature(lamp/vec2(radius,1.32*radius))*glint_energy;
 		float reflection=feature((lens-vec2(0.36-0.16*gaze_shift,0.24))*vec2(3.5,5.7));
-		vec3 iris_color=vec3(0.019,0.011,0.008)+vec3(0.396,0.196,0.054)*amber;
+		vec3 iris_color=vec3(0.019,0.011,0.008)+vec3(0.47,0.216,0.057)*amber;
 		iris_color+=vec3(0.092,0.041,0.008)*collarette*light;
 		iris_color+=vec3(0.060,0.095,0.146)*reflection;
 		// A secondary reflection along the lower corneal arc.
@@ -2442,14 +2662,19 @@ void fragment(){
 		if(sunrise.x>0.0){
 			iris_color+=vec3(0.22,0.165,0.088)*reflection+vec3(0.46,0.49,0.53)*candle;
 		}else{
-			iris_color+=vec3(1.0,0.82,0.58)*candle*(0.89+0.23*hearth.x);
+			iris_color+=vec3(0.68,0.50,0.27)*candle*(0.89+0.23*hearth.x);
 			iris_color+=moonlight*reflection*0.44;
 			iris_color+=vec3(0.081,0.038,0.009)*amber*far_field;
 		}
 		float iris_return=wrinkle(r-0.66,0.124+0.22*blur)*light*pupil*border;
 		iris_color+=iris_return*vec3(0.158,0.084,0.022)*(0.74+0.38*far_field);
-		iris_color*=1.0-0.38*smoothstep(0.76,1.0,r);
-		float canopy=1.0-0.54*smoothstep(0.11,0.94,lens.y+0.3*lens.x*lens.x);
+		// Broad honey striations survive after fine spokes have averaged.
+		float rays=0.5+0.5*sin(9.0*ray+1.4*sin(3.0*ray+2.2*r)-2.7*r);
+		rays=mix(rays,0.46,smoothstep(0.16,0.58,fwidth(ray)));
+		iris_color+=vec3(0.283,0.181,0.052)*(0.40+0.94*rays)*iris_return;
+		iris_color+=vec3(0.144,0.192,0.251)*reflection+vec3(0.38,0.34,0.24)*candle;
+		iris_color*=1.0-0.59*smoothstep(0.77,1.0,r);
+		float canopy=1.0-0.68*smoothstep(0.11,0.94,lens.y+0.3*lens.x*lens.x);
 		ALBEDO=iris_color*0.76*canopy;
 		EMISSION=iris_color*(0.62+0.15*far_field)*canopy+vec3(0.37,0.36,0.27)*candle;
 		SPECULAR=0.10;
@@ -2471,7 +2696,7 @@ void fragment(){
 	float brow=smoothstep(1.96,2.044,y);
 	float silver=smoothstep(0.05,0.98,UV.x);
 	float root=smoothstep(0.0,0.33,UV.y);
-	float strand=(0.135+silver*0.343)*(0.63+0.37*root)*(1.0-0.38*brow);
+	float strand=(0.141+silver*0.416)*(0.63+0.37*root)*(1.0-0.29*brow);
 	float edge=smoothstep(0.06,0.27,x);
 	vec3 tint=mix(vec3(1.0,0.88,0.75),vec3(0.71,0.83,1.0),edge);
 	// Integrate the projected width of the tapered tips over the opaque
@@ -2481,7 +2706,7 @@ void fragment(){
 	float distant=smoothstep(0.0031,0.0077,footprint);
 	float taper=(0.23+0.77*min(1.0,UV.y*6.0))*(1.0-0.97*UV.y*UV.y);
 	float coverage=clamp(0.00285*taper/max(footprint,0.0001),0.0,1.0);
-	ALPHA=coverage*(0.86-0.36*distant)*mix(0.67,1.0,brow);
+	ALPHA=coverage*(0.73-0.31*distant)*mix(0.67,1.0,brow);
 	// Give the finer hairs a soft belly and let the tips recede.
 	strand*=mix(0.70+0.21*sin(3.14159*UV.y),1.0,brow);
 	strand=mix(strand,0.33*(1.0-0.54*brow),0.39*distant);
@@ -2494,7 +2719,12 @@ void fragment(){
 	float filament=sin(6.28*UV.y+19.0*UV.x+3.8*x);
 	float glancing=smoothstep(0.36,0.98,filament)*silver*root;
 	strand*=1.05+0.38*silver_tip+0.48*glancing*(1.0-distant);
-	strand*=1.0+0.40*brow*silver*root;
+	// Separate dark strands under the silver guard hairs. Keep alpha
+	// and the taper fixed so a highlight cannot widen the silhouette.
+	float travel=UV.y-0.50-0.11*sin(14.0*UV.x+2.7*y)-0.045*VIEW.x;
+	float comb_light=exp(-travel*travel*43.0)*root*silver;
+	strand*=0.82+0.46*silver+0.86*comb_light*(1.0-distant);
+	strand*=1.0+0.68*brow*silver*root;
 	tint=mix(tint,vec3(0.86,0.89,0.98),silver_tip*0.42);
 	if(sunrise.x>0.0){
 		tint=mix(vec3(0.92,0.94,0.99),vec3(1.15,0.96,0.74),edge);
@@ -2558,6 +2788,8 @@ var suspicion := 0.0
 var idle_age := 0.0
 var window_glance := 0.0
 var _syllables := PackedVector2Array()
+var _contacts := PackedFloat32Array()
+var _contact := 0.0
 var _spoken := ""
 var _line_age := 0.0
 var _accent := 0.0
@@ -2594,6 +2826,7 @@ func set_viseme(opening: float, rounding: float) -> void:
 	_viseme = Vector2(clampf(opening,0.0,1.0),clampf(rounding,0.0,1.0))
 
 func react_to(cue: String) -> void:
+	acting.cue = cue if EXPRESSION_KEYS.has(cue) else "calm"
 	_hand_cue = -1.0 if cue=="fury" else (1.0 if cue=="smirk" else 0.0)
 	_accent = 0.0
 	_intent = EXPRESSION_KEYS.get(cue,Vector4.ZERO)
@@ -2620,11 +2853,14 @@ func say(line: String) -> void:
 	_recorded = false
 	_line_age = 0.0
 	_syllables.clear()
+	_contacts.clear()
 	# Rhythmic articulation of printed Russian, with rounded vowels and
 	# closed bilabials. Pauses cost time but never advance the game.
 	for ch in line.to_lower().left(130):
 		if ch in ".,!?:;…—":
 			_syllables.append(Vector2.ZERO)
+			_contacts.append(0.0)
+		_contacts.append(1.0 if ch in "лдтнр" else 0.0)
 		if ch in "аояэ":
 			_syllables.append(Vector2(0.94,0.48 if ch=="о" else 0.08))
 		elif ch in "уюё":
@@ -2652,6 +2888,7 @@ func act(delta: float, occupied: bool, danger: bool) -> void:
 	_line_age += delta
 	_reaction_age += delta
 	_danger_age = minf(1.6,_danger_age+delta) if danger else 0.0
+	acting.advance(delta,_reaction_age,danger,_line_age,_syllables,_recorded)
 	var target := smoothstep(0.09,0.32,_danger_age)*(1.0-smoothstep(0.71,1.57,_danger_age))
 	suspicion = lerpf(suspicion,target,1.0-exp(-13.0*delta))
 	mood = _accent*smoothstep(0.08,0.34,_reaction_age)*(1.0-smoothstep(1.08,1.98,_reaction_age))
@@ -2661,6 +2898,8 @@ func act(delta: float, occupied: bool, danger: bool) -> void:
 	if i<_syllables.size():
 		var following := _syllables[i+1] if i+1<_syllables.size() else Vector2.ZERO
 		shape = _syllables[i].lerp(following,smoothstep(0.0,1.0,pos-i))
+	var contact := _contacts[i] if i<_contacts.size() and not _recorded else 0.0
+	_contact = lerpf(_contact,contact,1.0-exp(-24.0*delta))
 	if _recorded:
 		shape = _viseme
 	var envelope := smoothstep(0.045,0.24,_reaction_age)*(1.0-smoothstep(0.76,1.66,_reaction_age))
@@ -2690,9 +2929,14 @@ func act(delta: float, occupied: bool, danger: bool) -> void:
 
 
 func aim(yaw: float, pitch: float, focus_yaw: float = INF) -> void:
-	hood_target = Vector2(yaw,pitch)
-	head_follow = clampf(yaw / 0.17,-1.0,1.0)
-	glance = clampf((yaw if is_inf(focus_yaw) else focus_yaw) * 8.0,-1.0,1.0)
+	# A glance back to the player leads the chin. Leave the original
+	# input yaw untouched so the same button still drives both cameras.
+	var direct := not is_inf(focus_yaw)
+	var follow := yaw*(1.0-0.94*acting.head_return) if direct else yaw
+	var eye := focus_yaw*(1.0-acting.eye_return) if direct else yaw
+	hood_target = Vector2(follow,pitch)
+	head_follow = clampf(follow / 0.17,-1.0,1.0)
+	glance = clampf(eye*8.0+acting.eyes.x,-1.0,1.0)
 	rig.set_bone_pose_rotation(head, Quaternion(Vector3.UP, yaw) * Quaternion(Vector3.RIGHT, pitch))
 
 func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> void:
@@ -2708,18 +2952,34 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	var blink := smoothstep(-0.087,-0.014,phase_eye)*(1.0-smoothstep(0.027,0.166,phase_eye))
 	blink *= 1.0-0.37*smoothstep(5.8,5.92,cycle)*(1.0-smoothstep(6.21,6.44,cycle))
 	var air := time*1.412+0.34*sin(time*0.319)+0.17*sin(time*0.127)
-	var breath := (0.71*sin(air)+0.21*sin(air*0.797+0.82)-0.08*sin(air*2.0))*(1.0-0.24*voice.x)
+	var breath := acting.breathe(air,voice.x)
+	# Move a spontaneous blink away from the held stare. The scored
+	# release still closes sclera, lash and pupil together.
+	var still := maxf(acting.stillness,acting.challenge)
+	blink = maxf(acting.blink,blink*(1.0-smoothstep(0.21,0.87,still)))
+	# A pick may interrupt the signet in mid-air. Ease its residual
+	# height out over the beginning of the 1.24 s dismissal.
+	var free := 1.0 if selected<0 else 1.0-smoothstep(0.0,0.17,progress)
+	var hand_free := free*(1.0-hands.hush)*(1.0-hands.grip)
+	_signet_lift = acting.hand*hand_free
+	_signet_turn = acting.roll*hand_free
+	hands.presentation = acting.finger*hand_free
+	hands.question = acting.challenge*hand_free
 	# The gaze leads the decision. Neck pitches at commitment and the
 	# hood follows on its own springs. Do not accumulate corrections.
 	var look := smoothstep(0.03,0.26,progress)*(1.0-smoothstep(0.35,0.81,progress)) if selected>=0 else 0.0
 	var recovery := smoothstep(0.39,0.64,progress)*(1.0-smoothstep(0.69,0.97,progress)) if selected>=0 else 0.0
 	var nod := 0.036*look-0.012*recovery+0.025*scrutiny-0.015*mood
 	var tilt := 0.023*mood-0.014*suspicion+0.011*head_follow+0.006*breath
+	nod += acting.head.y+free*(0.072*acting.study-0.046*acting.head_return)
+	nod += 0.023*acting.speech_accent-0.011*breath
+	tilt += acting.head.z-free*(0.085*acting.inclination+0.038*acting.challenge)
 	var rest_aim := hood_target
-	hood_target += Vector2(0.009*mood+0.005*breath,nod+0.006*breath)
+	hood_target += Vector2(0.009*mood+0.005*breath+acting.head.x,nod+0.006*breath)
+	hood_target.y = clampf(hood_target.y,-0.153,0.213)
 	rig.set_bone_pose_rotation(head,Quaternion(Vector3.UP,hood_target.x)*Quaternion(Vector3.RIGHT,hood_target.y)*Quaternion(Vector3.BACK,tilt))
 	_carry(time,breath,selected,beat)
-	_settle_hood(time)
+	_settle_hood(time,tilt)
 	hood_target = rest_aim
 	var return_gaze := smoothstep(0.30,0.39,fposmod(time,4.8))*(1.0-smoothstep(0.53,0.62,fposmod(time,4.8)))
 	var glance_down := absf(glance)
@@ -2773,9 +3033,31 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		clasp_ruby.set_shader_parameter("seal",pulse if pulse != null else Vector2.ZERO)
 		for hand_material: ShaderMaterial in hands.palms:
 			hand_material.set_shader_parameter("awakening",clampf(pulse.x,0.0,1.0) if pulse is Vector2 else 0.0)
+	# Draw one corner back in contempt. Narrow the opposite eye in suspicion.
+	# Preserve the envelope of each existing cue and the actor's planted hands.
+	var sneer := maxf(0.0,_residue.w)
+	var anger := maxf(0.0,-_residue.w)
+	var query := _residue.x-_residue.y
+	mouth_pose.x+=0.78*sneer-0.19*anger
+	mouth_pose.y-=0.15*sneer+0.24*anger
+	mouth_pose.z+=0.26*anger
+	appraisal+=Vector2(0.35*query,-0.38*query)
+	# The zygomatic lift narrows the same eye as the curling lip.
+	# Keep the lip seal during consonants and bound the brow attachment.
+	var doubt := acting.challenge*free
+	var asymmetry := acting.brow+Vector2(0.58,-0.32)*doubt
+	appraisal = (appraisal+asymmetry*(1.0-blink)).clamp(Vector2(-0.63,-0.63),Vector2(1.12,1.12))
+	var grin := acting.cheek*(1.0-0.64*voice.x)
+	mouth_pose.x = clampf(mouth_pose.x+grin.x,-0.40,1.10)
+	mouth_pose.y = clampf(mouth_pose.y+grin.y-0.12*doubt,-0.40,1.02)
+	mouth_pose.z = clampf(mouth_pose.z+(acting.press+0.30*doubt)*(1.0-voice.x),0.0,1.0)
+	expression.x = clampf(expression.x+0.78*grin.x+0.17*doubt,-0.28,1.0)
+	expression.y = clampf(expression.y+0.60*grin.y+0.32*doubt,-0.28,1.0)
+	expression.z = clampf(expression.z+0.22*doubt+0.29*acting.press,0.0,1.0)
+	var speech: Vector2 = performance.articulate(rig,time,voice,_contact,morning_sun.x>0.0)
 	for layer in face_layers:
 		layer.set_shader_parameter("hearth",hearth)
-		layer.set_shader_parameter("phoneme",voice)
+		layer.set_shader_parameter("phoneme",speech)
 		layer.set_shader_parameter("appraisal",appraisal)
 		layer.set_shader_parameter("mouth",mouth_pose)
 		layer.set_shader_parameter("gaze_shift",glance)
@@ -2787,8 +3069,9 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		var raised := maxf(0.0,side*head_follow)
 		# Pair the lid with the same lip corner. Blink still owns full closure.
 		var gather := mouth_pose[i]+0.24*maxf(0.0,mood)*(1.0+0.42*side)
-		var squint := 0.0035*gather + 0.0015*glance_down + 0.0012*maxf(0.0,-side*head_follow) + 0.002*beat
+		var squint := 0.006*gather+0.005*anger+0.004*maxf(0.0,-appraisal[i]) + 0.0015*glance_down + 0.0012*maxf(0.0,-side*head_follow) + 0.002*beat
 		# Lid and lash move together. The sclera closes toward the lower rim.
+		squint = clampf(squint+0.0047*doubt*float(i)+0.005*maxf(0.0,grin[i]),-0.002,0.011)
 		_offset(lids[i],Vector3(0,-0.044*blink-squint*(1.0-blink),0.007*blink))
 		_offset(eyes[i],Vector3(0,-0.017*blink,0))
 		rig.set_bone_pose_scale(eyes[i],Vector3(1.0,1.0-0.985*blink,1.0))
@@ -2801,13 +3084,17 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		var near := (1.0-blink)*glance_down
 		gaze_x += -side*0.0015*near+0.00052*sin(time*3.13+side*0.52)
 		gaze_y += 0.00047*cos(time*2.26+side*0.37)
+		gaze_y += acting.eyes.y+free*(0.0034*acting.eye_return-0.0024*acting.study)
+		gaze_y = clampf(gaze_y,-0.008,0.007)
 		var recession := (gaze_x*gaze_x+gaze_y*gaze_y)/(2.0*0.082)
 		_offset(irises[i],Vector3(gaze_x,gaze_y,0.003-0.0015*side*glance-recession))
-		var arch := 0.016*appraisal[i]-0.005*appraisal[1-i]+0.012*gather-0.006*mouth_pose[1-i]+0.040*raised-0.011*attended-0.012*beat+0.005*breath*side-0.004*blink
-		_offset(brows[i],Vector3(-side*0.008*pressure,arch,0.004*raised))
+		var arch := 0.033*appraisal[i]-0.011*anger+0.008*sneer*side-0.005*appraisal[1-i]+0.012*gather-0.006*mouth_pose[1-i]+0.040*raised-0.011*attended-0.012*beat+0.005*breath*side-0.004*blink
+		arch = clampf(arch,-0.038,0.057)
+		_offset(brows[i],Vector3(-side*(0.009*pressure+0.008*anger),arch,0.004*raised))
 	# Chin first, then a pendular return at the free end.
 	var trailing := -0.042*lag-0.43*tilt-0.021*torso_speed.x
-	var beard_pitch := 0.016*sin(air-0.94)+beat*0.047+0.024*voice.x-0.48*nod+0.018*recovery
+	var beard_pitch := 0.016*sin(air-0.94)+beat*0.047+0.019*speech.x-0.48*nod+0.018*recovery
+	_offset(beard,Vector3(0,-0.027*speech.x,-0.009*speech.x))
 	rig.set_bone_pose_rotation(beard,Quaternion(Vector3.RIGHT,beard_pitch)*Quaternion(Vector3.BACK,trailing))
 	hands.stroke = clampf(_reaction_age/1.98,0.0,1.0)
 	hands.outcome = _hand_cue*smoothstep(0.12,0.48,_reaction_age)*(1.0-smoothstep(1.02,1.93,_reaction_age))
