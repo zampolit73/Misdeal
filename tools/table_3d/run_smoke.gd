@@ -21,10 +21,24 @@ func _check() -> void:
 	var dealer := BODY.new()
 	stage.add_child(dealer)
 	var start := Time.get_ticks_usec()
-	if not dealer.mount() or dealer.rig.get_bone_count() != 25+7+30+18+2 or not dealer.check_motion():
+	if not dealer.mount() or dealer.rig.get_bone_count() != 25+7+30+18+2+1 or not dealer.check_motion():
 		quit(4)
 		return
-	# Each additional bind belongs to the live hand. The original GLB is pinned above.
+	var jaw := dealer.rig.find_bone("Mandible")
+	var oral := dealer.rig.get_node_or_null("OralCavity") as MeshInstance3D
+	if jaw<0 or dealer.rig.get_bone_parent(jaw)!=dealer.head or jaw!=dealer.performance.jaw:
+		push_error("Missing jaw attachment")
+		quit(28)
+		return
+	if oral==null or oral.mesh.get_surface_count()!=1 or oral.mesh.surface_get_array_len(0)!=2016:
+		push_error("Incomplete oral cavity")
+		quit(29)
+		return
+	if FABRIC.GOLDWORK.get_size()!=Vector2(1024,768):
+		push_error("Wrong embroidery texture in dealer pack")
+		quit(30)
+		return
+	# The original GLB is pinned above. Verify the live finger chains independently.
 	for i in 8:
 		if dealer.rig.get_bone_parent(dealer.hands.middle[i])!=dealer.digits[i] or dealer.rig.get_bone_parent(dealer.hands.tips[i])!=dealer.hands.middle[i]:
 			push_error("Invalid phalanx chain")
