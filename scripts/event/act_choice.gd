@@ -1716,9 +1716,13 @@ func _return_to_table() -> void:
 	continue_button.disabled = true
 	if _ledger_relic_found:
 		get_tree().root.set_meta(HUD.LEDGER_RELIC_MARK, true)
-	# Consume this batch of confirmation input before mounting the next
-	# scene. A second Enter in the same frame must not skip an unseen road.
-	_open_road.call_deferred()
+	# A disabled or absent road has no skip key, so preserve direct navigation
+	# (including the successful save-retry path). Otherwise drain confirmation
+	# input before mounting a road that would receive a second Enter as skip.
+	if travel_context.is_empty():
+		_open_road()
+	else:
+		_open_road.call_deferred()
 
 func _open_road() -> void:
 	if not is_inside_tree() or is_queued_for_deletion():
