@@ -1420,7 +1420,13 @@ void vertex(){
 	// gathers above the crease before the cheek reaches full height.
 	float ledge=pad_at(vec2((ax-0.133)*12.0,(y-2.108-0.18*(ax-0.12))*22.0));
 	VERTEX.y+=skin_weight*(0.016*twitch-0.008*muscle.z)*ledge;
-	VERTEX.z+=skin_weight*(0.005+0.009*muscle.z)*ledge;
+	VERTEX.z+=skin_weight*(0.004+0.006*muscle.z)*ledge;
+	// Re-seat the original brow sweeps and fine guard hairs on the new
+	// supraorbital plane. Protect the lash arc on the moving lid.
+	float root_band=hair_weight*smoothstep(2.056,2.069,y)*(1.0-smoothstep(0.221,0.267,ax));
+	float brow_front=0.018*exp(-pow(abs((ax-0.108)*10.0),2.0));
+	VERTEX.z+=root_band*(0.013+brow_front+0.006*muscle.z+0.003*abs(twitch));
+	VERTEX.y+=root_band*(0.003+0.003*sign(x));
 	// Press, pull one corner and release the lower lip. Use a single
 	// displacement field across skin, vermilion, moustache and beard.
 	float mid=1.7471+0.0026*exp(-pow(abs((ax-0.043)*45.0),2.0))-0.005*smoothstep(0.055,0.096,ax);
@@ -1443,13 +1449,13 @@ void vertex(){
 	VERTEX.x+=gather*sign(x)*smoothstep(0.0,0.06,ax)*(0.008*pad+0.005*arch);
 	float curl=grin*corner*front;
 	VERTEX.x+=sign(x)*0.010*curl;
-	VERTEX.y+=0.036*curl+lip*(0.003*bow*upper_roll+mouth.z*(0.006-0.011*upper_roll));
-	VERTEX.z+=lip*(0.007*roll+0.003*bow*upper_roll-0.004*mouth.z)-0.006*curl;
+	VERTEX.y+=0.041*curl+lip*(0.003*bow*upper_roll+mouth.z*(0.006-0.011*upper_roll));
+	VERTEX.z+=lip*(0.004*roll+0.003*bow*upper_roll-0.004*mouth.z)-0.006*curl;
 	// Recess the old hard root line behind the new curved bundles.
 	float tuck=front*hair_weight*(1.0-smoothstep(0.105,0.166,ax))
 		*smoothstep(1.598,1.684,y)*(1.0-smoothstep(1.696,1.723,y));
-	VERTEX.z-=0.014*tuck;
-	VERTEX.y-=0.006*tuck;
+	VERTEX.z-=(0.018+0.009*phoneme.x)*tuck;
+	VERTEX.y-=(0.008+0.007*phoneme.x)*tuck;
 	// Open along the actual lip split. Upper moustache roots stay pinned.
 	float hinge=front*(1.0-smoothstep(0.045,0.19,ax))*(1.0-smoothstep(-0.013,0.005,line));
 	float drop=hinge*smoothstep(1.32,1.65,y)*phoneme.x;
@@ -2352,7 +2358,13 @@ void fragment(){
 		float line=y-mid;
 		float span=1.0-smoothstep(0.066,0.111,ax);
 		float lip_mask=span*(1.0-smoothstep(0.016,0.032,abs(line)));
-		float lower_roll=wrinkle(line+0.014+0.002*cos(68.0*x),0.0065);
+		float lower_roll=wrinkle(line+0.020+0.002*cos(68.0*x),0.009);
+		// Tint the wet rim, letting the folded inner edge fall into shade.
+		float wet_edge=span*wrinkle(line+0.004,0.007);
+		float commissure=smoothstep(0.044,0.098,ax)*(1.0-smoothstep(0.102,0.135,ax))
+			*feature(vec2(0.0,(y-1.731)*30.0));
+		ALBEDO*=1.0-0.46*wet_edge-0.48*commissure;
+		EMISSION*=1.0-0.53*wet_edge-0.52*commissure;
 		float grooves=sin(436.0*x+0.46*sin(163.0*x)+line*48.0);
 		grooves*=1.0-smoothstep(0.003,0.009,footprint);
 		float shine_lip=lower_roll*(0.59+0.22*grooves+0.18*mouth.z+0.61*feature(vec2((x+0.024)*27.0,line*24.0)));
@@ -2371,8 +2383,8 @@ void fragment(){
 	float malar_shadow=feature(vec2((ax-0.203)*13.0,(y-1.864+0.42*(ax-0.18))*14.0));
 	float ridge_cut=feature(vec2((ax-0.184)*14.0,(y-1.945-0.12*(ax-0.14))*26.0));
 	float pressure_line=wrinkle(ax-0.029-0.12*(y-2.11)+0.002*sin(y*112.0),0.0046);
-	float corrugate=pressure_line*feature(vec2(0.0,(y-2.137)*17.0))*(0.24+0.54*muscle.z);
-	float age_relief=flesh*(0.25*malar_shadow+0.28*socket_depth+corrugate-0.145*ridge_cut);
+	float corrugate=pressure_line*feature(vec2(0.0,(y-2.137)*17.0))*(0.10+0.27*muscle.z);
+	float age_relief=flesh*(0.20*malar_shadow+0.225*socket_depth+corrugate-0.145*ridge_cut);
 	ALBEDO*=1.0-age_relief;
 	EMISSION*=1.0-age_relief;
 	// Retain the amber return without a white pin stuck to the pupil.
@@ -2798,7 +2810,7 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	var sneer := maxf(0.0,_residue.w)
 	var anger := maxf(0.0,-_residue.w)
 	var query := _residue.x-_residue.y
-	mouth_pose.x+=0.58*sneer-0.19*anger
+	mouth_pose.x+=0.78*sneer-0.19*anger
 	mouth_pose.y-=0.15*sneer+0.24*anger
 	mouth_pose.z+=0.26*anger
 	appraisal+=Vector2(0.35*query,-0.38*query)
@@ -2817,7 +2829,7 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		var raised := maxf(0.0,side*head_follow)
 		# Pair the lid with the same lip corner. Blink still owns full closure.
 		var gather := mouth_pose[i]+0.24*maxf(0.0,mood)*(1.0+0.42*side)
-		var squint := 0.006*gather+0.008*anger+0.005*maxf(0.0,-appraisal[i]) + 0.0015*glance_down + 0.0012*maxf(0.0,-side*head_follow) + 0.002*beat
+		var squint := 0.006*gather+0.005*anger+0.004*maxf(0.0,-appraisal[i]) + 0.0015*glance_down + 0.0012*maxf(0.0,-side*head_follow) + 0.002*beat
 		# Lid and lash move together. The sclera closes toward the lower rim.
 		_offset(lids[i],Vector3(0,-0.044*blink-squint*(1.0-blink),0.007*blink))
 		_offset(eyes[i],Vector3(0,-0.017*blink,0))
@@ -2833,12 +2845,12 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		gaze_y += 0.00047*cos(time*2.26+side*0.37)
 		var recession := (gaze_x*gaze_x+gaze_y*gaze_y)/(2.0*0.082)
 		_offset(irises[i],Vector3(gaze_x,gaze_y,0.003-0.0015*side*glance-recession))
-		var arch := 0.035*appraisal[i]-0.016*anger+0.008*sneer*side-0.005*appraisal[1-i]+0.012*gather-0.006*mouth_pose[1-i]+0.040*raised-0.011*attended-0.012*beat+0.005*breath*side-0.004*blink
+		var arch := 0.033*appraisal[i]-0.011*anger+0.008*sneer*side-0.005*appraisal[1-i]+0.012*gather-0.006*mouth_pose[1-i]+0.040*raised-0.011*attended-0.012*beat+0.005*breath*side-0.004*blink
 		_offset(brows[i],Vector3(-side*(0.009*pressure+0.008*anger),arch,0.004*raised))
 	# Chin first, then a pendular return at the free end.
 	var trailing := -0.042*lag-0.43*tilt-0.021*torso_speed.x
-	var beard_pitch := 0.016*sin(air-0.94)+beat*0.047+0.015*speech.x-0.48*nod+0.018*recovery
-	_offset(beard,Vector3(0,-0.023*speech.x,-0.006*speech.x))
+	var beard_pitch := 0.016*sin(air-0.94)+beat*0.047+0.019*speech.x-0.48*nod+0.018*recovery
+	_offset(beard,Vector3(0,-0.027*speech.x,-0.009*speech.x))
 	rig.set_bone_pose_rotation(beard,Quaternion(Vector3.RIGHT,beard_pitch)*Quaternion(Vector3.BACK,trailing))
 	hands.stroke = clampf(_reaction_age/1.98,0.0,1.0)
 	hands.outcome = _hand_cue*smoothstep(0.12,0.48,_reaction_age)*(1.0-smoothstep(1.02,1.93,_reaction_age))

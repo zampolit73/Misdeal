@@ -135,7 +135,7 @@ void fragment(){
 		tint=vec3(0.16,0.031,0.022);
 	}
 	ALBEDO=tint*(0.036+0.19*light);
-	EMISSION=tint*(0.013+0.19*light)*mix(vec3(1.0),vec3(0.93,1.07,1.22),daylight);
+	EMISSION=tint*(0.023+0.265*light)*mix(vec3(1.0),vec3(0.93,1.07,1.22),daylight);
 	SPECULAR=0.05*light;
 	ROUGHNESS=0.68;
 }

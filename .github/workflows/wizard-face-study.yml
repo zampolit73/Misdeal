@@ -30,15 +30,20 @@ jobs:
             scripts/qa/keeper_cast.tres
             scripts/qa/keeper_xiii.tres
           retention-days: 2
-      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: visual
+          writer: 'false'
       - name: Check import and neutral supports
         run: |
           set -euo pipefail
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
-          timeout 300s "$godot" --headless --path . --editor --import --quit > evidence/import.log 2>&1 || { tail -80 evidence/import.log; exit 1; }
+          cp "$RUNNER_TEMP/misdeal-smart-qa/import.log" evidence/import.log
           if grep -E 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log; then exit 1; fi
           "$godot" --headless --path . --script res://tools/table_3d/check_drape.gd 2>&1 | tee evidence/drape.log
           grep -Fq "DEALER_MOTION fps=120" evidence/drape.log
+          timeout 45s "$godot" --headless --path . --script res://tools/qa/check_wizard_face.gd 2>&1 | tee evidence/face.log
+          grep -Fq 'WIZARD_2_ARTICULATION_PASS 13' evidence/face.log
       - name: Paired acting capture
         run: |
           set -euo pipefail
@@ -68,15 +73,17 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Install pinned Godot
-        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: visual
+          writer: 'false'
       - name: Import and parse
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p evidence
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
-          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee evidence/import.log
+          cp "$RUNNER_TEMP/misdeal-smart-qa/import.log" evidence/import.log
           if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log; then exit 1; fi
       - name: Stress both shoulder contacts, free hems and planted hands
         if: matrix.size == '1280x720'
@@ -116,7 +123,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: visual
+          writer: 'false'
       - name: Check the project entry point and both table views
         shell: bash
         run: |
@@ -125,7 +135,7 @@ jobs:
           export MISDEAL_F5_EVIDENCE="$PWD/evidence"
           mkdir -p evidence
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
-          timeout 300s "$godot" --headless --path . --editor --import --quit >evidence/import.log 2>&1
+          cp "$RUNNER_TEMP/misdeal-smart-qa/import.log" evidence/import.log
           LIBGL_ALWAYS_SOFTWARE=1 timeout 60s xvfb-run -a "$godot" --path . --fixed-fps 60 --resolution 1280x720 --audio-driver Dummy --script res://scripts/dev/d417_capture_ui_motion.gd -- "$RUNNER_TEMP/d417-f5" 2>&1 | tee evidence/driver.log
           grep -Fq D417_UI_MOTION_CAPTURE_PASS evidence/driver.log
           if grep -Fq TABLE_3D_PROFILE evidence/driver.log; then exit 1; fi
