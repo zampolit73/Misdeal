@@ -759,6 +759,8 @@ func _spawn_unit(
 		unit.diagnostic_heal.connect(battle_backdrop.on_ossuary_heal)
 	if team == 1 and encounter.encounter_id == "firing_square" and unit.visual_role == "bone_archer":
 		unit.diagnostic_attack.connect(battle_backdrop.on_square_release)
+	if team == 1 and encounter.encounter_id == "graveyard_ambush" and unit.visual_role == "bone_archer":
+		unit.diagnostic_attack.connect(battle_backdrop.on_ambush_shot)
 	unit.health_critical.connect(_on_unit_health_critical)
 	unit.placement_rejected.connect(_on_placement_rejected)
 	if unit.is_boss:

@@ -149,6 +149,10 @@ Runtime masks only. The well plate supplies the stone, the gift outcome supplies
 
 [Five approved V3 sheets](qa/RITUAL_D420_30_REVIEW.md) adopted from 97dc3242. Masters 54355c88, D420 originals 97e6f59d. [SHA-256 per role](qa/sprite_review/ritual_d420_30_comparison.json). Only walk and attack rows changed.
 
+## Graveyard Ambush V3 · 2026-12-31
+
+The approved `graveyard_ambush_v2.webp` stays intact. `ambush_wind.gdshader` samples that plate at the sky and rear gate. `ambush_roost.gd` draws original articulated ravens and windblown leaves over it. No new external art or audio. No change to the wet paving or the shared graveyard profile. [Native reproduction](qa/arena_scale_pass/graveyard_ambush_v3.md).
+
 ## Ossuary Gate V3 · 2026-12-31
 
 Only the existing `ossuary_gate_v2.webp` is sampled, without changing the texture or its license. Three brazier pivots and the masks for the central relief and eight skulls use local coordinates on that plate. `ossuary_vigil.gd` and `ossuary_vigil.gdshader` animate those regions above y=288. No new image, audio or model. [Reproduce both formations](qa/arena_scale_pass/ossuary_gate_v3.md).
