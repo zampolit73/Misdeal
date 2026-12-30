@@ -1205,6 +1205,17 @@ void fragment(){
 		+vec3(1.23,0.89,0.61)*fire*(0.45+0.55*hearth.x)*(1.0-seal.y)
 		+vec3(0.47,0.55,0.69)*window;
 	EMISSION+=vec3(0.94,0.078,0.015)*seal.x*(0.60*inner+0.54*girdle+facet);
+	// Internal facets under the table of the garnet. A small light
+	// return grazes the opposite bevel as the wearer moves.
+	float spoke=6.0*angle+0.39+0.42*radius;
+	float star=pow(abs(cos(spoke)),5.0)*(1.0-smoothstep(0.06,0.33,fwidth(radius)));
+	float pavilion=(1.0-smoothstep(0.39,0.74,radius))*(0.25+0.75*star);
+	float rim_cut=exp(-pow(abs(radius-0.62)*15.0,2.0))*smoothstep(-0.43,0.25,p.x-p.y);
+	float chip=length((p-vec2(-0.23,0.31)-0.17*VIEW.xy)*vec2(0.75,1.23));
+	float face_glint=1.0-smoothstep(0.028,0.11+0.33*fwidth(chip),chip);
+	EMISSION*=0.74+0.26*facet;
+	EMISSION+=vec3(0.49,0.031,0.016)*(pavilion+0.68*rim_cut)*(0.48+0.52*hearth.x);
+	EMISSION+=vec3(0.83,0.67,0.47)*face_glint*(0.44+0.34*fire)*(1.0-seal.y);
 	SPECULAR=0.42;
 	ROUGHNESS=0.17+0.095*cut;
 	METALLIC=0.045;
@@ -1288,6 +1299,14 @@ void fragment(){
 		+vec3(0.30,0.26,0.205)*rim*COLOR.b+vec3(1.10,0.82,0.48)*glint*COLOR.g;
 	EMISSION*=1.0-0.66*tarnish;
 	EMISSION+=vec3(0.175,0.081,0.028)*(0.49+0.51*key)*(1.0-0.55*tarnish);
+	// Thin polish scars disappear at play distance. Leave the recessed
+	// channel oxidized even when the outer edge faces the key.
+	float tool=dot(pin_rest,vec3(131.0,59.0,73.0))+0.63*spot;
+	float burnish=sin(tool*6.283185)*(1.0-smoothstep(0.12,0.48,fwidth(tool)));
+	float lip=smoothstep(0.54,0.91,COLOR.r)*(1.0-0.73*tarnish);
+	ROUGHNESS=clamp(ROUGHNESS+0.12*burnish-0.11*lip,0.22,0.88);
+	EMISSION*=0.88+0.26*lip+0.15*burnish;
+	EMISSION+=vec3(0.071,0.113,0.106)*tarnish*rim;
 }
 """
 	for mesh: MeshInstance3D in meshes:
@@ -1903,6 +1922,7 @@ func _fit_wrap() -> void:
 	velvet.shader.code = """
 shader_type spatial;
 render_mode cull_disabled;
+uniform sampler2D goldwork : filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D jacquard_map : source_color,hint_default_black,filter_linear_mipmap,repeat_enable;
 uniform vec3 sunrise;
 uniform vec3 sling_motion;
@@ -1995,16 +2015,30 @@ void fragment(){
 	// cords is sewn into its turned edge. It follows the moving UVs.
 	float reveal=1.0-smoothstep(0.182,0.206+footprint,UV.y);
 	float braid_line=1.0-smoothstep(0.001,0.007+footprint,abs(UV.y-0.168));
-	float repeat_x=58.0*UV.x+0.113*sin(UV.x*19.0);
-	float stitch_width=clamp(fwidth(repeat_x)+9.0*footprint,0.027,1.0);
-	float lozenge=abs(fract(repeat_x)-0.5)*2.0+abs(UV.y-0.123)*22.0;
-	float figure=1.0-smoothstep(0.036,0.121+stitch_width,abs(lozenge-0.72));
-	float gold_mask=braid_line*min(1.0,0.013/footprint)+0.63*figure*(1.0-smoothstep(0.26,0.97,stitch_width));
+	// Thirteen repeats along the original wrap. Use the derivative of
+	// the whole strip across each repeat to keep the mip choice stable.
+	float run=13.0*UV.x;
+	float silk_v=clamp((UV.y-0.123)/0.106,-0.53,0.53);
+	vec2 panel=vec2(256.0*run,96.0*(UV.y-0.123)/0.106)/vec2(1024.0,768.0);
+	vec2 at=vec2(16.0+256.0*fract(run),704.0+96.0*silk_v)/vec2(1024.0,768.0);
+	vec3 sprig=textureGrad(goldwork,at,dFdx(panel),dFdy(panel)).rgb;
+	sprig*=1.0-smoothstep(0.047,0.061,abs(UV.y-0.123));
+	float gold_mask=clamp(braid_line*min(1.0,0.013/footprint)+sprig.r,0.0,1.0);
 	float oxblood=smoothstep(0.047,0.11,UV.y)*reveal;
-	ALBEDO=mix(ALBEDO,vec3(0.19,0.025,0.03)*nap*shade,0.72*oxblood);
-	EMISSION*=vec3(0.84,0.86,1.0)*(1.0-0.54*oxblood);
-	EMISSION+=shade*(wine*0.76*oxblood+gold_mask*gilt*(0.55+0.64*amber+0.42*sky));
-	ROUGHNESS=0.88-0.14*worn-0.085*fiber-0.16*piping-0.11*gold_mask;
+	float rib_phase=2.0*abs(fract(UV.x*24.0)-0.5)*2.9+fold*39.0;
+	float fine_twill=sin(6.283185*rib_phase)*(1.0-smoothstep(0.17,0.57,139.2*fwidth(UV.x)+39.0*fwidth(fold)));
+	float velvet_gain=1.0+0.17*fine_twill+0.26*fiber;
+	float relief=gold_mask-0.55*sprig.b;
+	vec2 tilt=clamp(vec2(-dFdx(relief),dFdy(relief)),vec2(-0.5),vec2(0.5));
+	NORMAL=normalize(NORMAL+vec3(tilt*0.32,0.0));
+	vec3 bullion=gold_mask*vec3(0.56,0.308,0.107)+vec3(0.26,0.24,0.189)*sprig.g;
+	float flash=(0.39+0.51*amber+0.37*sky)*(0.83+0.35*tilt.y+0.60*fiber);
+	ALBEDO=mix(ALBEDO,vec3(0.21,0.023,0.036)*nap*shade,0.77*oxblood);
+	ALBEDO=ALBEDO*velvet_gain+0.40*shade*bullion;
+	EMISSION*=vec3(0.85,0.89,1.04)*velvet_gain*(1.0-0.54*oxblood)*(1.0-0.54*sprig.b);
+	EMISSION+=shade*(wine*0.84*oxblood+bullion*flash);
+	EMISSION+=sheen*shade*(0.08+0.36*crown+0.32*worn)*velvet_gain*(1.0-oxblood);
+	ROUGHNESS=clamp(0.88-0.14*worn-0.085*fiber-0.16*piping-0.32*gold_mask,0.37,1.0);
 	SPECULAR=0.085;
 }
 """
@@ -2015,6 +2049,7 @@ void fragment(){
 			velvet.set_shader_parameter("jacquard_map",cloth.albedo_texture)
 			break
 	velvet.set_shader_parameter("sunrise",morning_sun)
+	velvet.set_shader_parameter("goldwork",preload("res://assets/table_3d/keeper_goldwork.svg"))
 	collar_material = velvet
 	wrap.material_override = velvet
 	rig.add_child(wrap)
@@ -2047,6 +2082,15 @@ float feature(vec2 delta){
 float wrinkle(float d,float width){
 	float w=width+0.49*min(0.026,fwidth(d));
 	return exp(-d*d/(w*w))*width/w;
+}
+// A thin furrow and the short bank that catches the key beside it.
+// Keep both in neutral facial coordinates and filter as a single pair.
+float incision(float d,float w){
+	return wrinkle(d,w)-0.54*wrinkle(d-1.52*w,1.07*w);
+}
+float lentigo(vec2 uv,vec2 center,vec2 axes){
+	vec2 delta=(uv-center)/axes;
+	return exp(-dot(delta,delta))*(1.0-smoothstep(0.62,1.72,length(fwidth(delta))));
 }
 void fragment(){
 	float x = UV2.x-0.5;
@@ -2199,7 +2243,42 @@ void fragment(){
 	float weather=plane*cheek*(0.46+0.54*sin(88.0*x+sin(93.0*y)))*grain;
 	skin*=vec3(1.0)+vec3(0.02,-0.035,-0.044)*weather-0.118*pit
 		-vec3(0.19,0.245,0.26)*fold_line+vec3(0.103,0.077,0.062)*bank;
-	float relief=0.062*bank-0.098*fold_line-0.108*pit+pores*0.25+grey.r*0.83-0.085*crease-0.067*tracks-0.036*spots;
+	// A broken lower orbit, a fan opening from the outer canthus
+	// and a short ridge as the cheek turns into the nose. Vary their
+	// lengths on each side and let the actor bunch the lower lid.
+	float furrows=0.0;
+	float pigment_spots=0.0;
+	if(flesh>0.5){
+		float bias=0.0032*sign(x);
+		float eye_dx=ax-0.176;
+		float swept=y-2.031+0.004*lift-0.006*draw_side+0.002*sin(69.0*x);
+		float spray=smoothstep(0.159,0.199,ax)*(1.0-smoothstep(0.223,0.274+bias,ax));
+		float crease_fan=incision(swept-0.23*eye_dx+bias,0.0036)
+			+0.73*incision(swept+0.71*eye_dx+0.012,0.0029)
+			+0.46*incision(swept+0.41*eye_dx+0.033+1.7*bias,0.0022);
+		float tired=y-1.972-1.48*(ax-0.12)*(ax-0.12)-0.17*eye_dx-0.008*draw_side;
+		float orbit_arc=feature(vec2((ax-0.161)*16.0,tired*14.0));
+		float fold_end=0.82*incision(tired+0.006*sin(55.0*x),0.0046)
+			+0.48*incision(tired+0.017-0.13*eye_dx+bias,0.0027);
+		float bridge_cut=incision(ax-0.041+0.64*(y-2.108)+0.004*sin(101.0*y),0.0041)
+			*feature(vec2((ax-0.043)*19.0,(y-2.107)*25.0));
+		float forehead_arc=y-2.144+0.021*muscle.z-0.007*sin(46.0*x+0.69)+0.13*ax;
+		float brow_lines=incision(forehead_arc,0.0035)+0.68*incision(forehead_arc-0.034+0.08*x,0.0032);
+		furrows=spray*crease_fan*(0.37+0.09*draw_side)+orbit_arc*fold_end*0.32+0.39*bridge_cut;
+		furrows+=0.23*brow_lines*(1.0-smoothstep(0.082,0.173,ax));
+		furrows+=midface*(0.20*incision(groove-0.004,0.009)+0.17*incision(groove-0.022,0.004));
+		furrows=clamp(furrows,-0.23,0.52)*(0.39+0.61*grain);
+		vec2 uv_skin=vec2(x,y);
+		pigment_spots=lentigo(uv_skin,vec2(-0.178,1.935),vec2(0.0069,0.0052))
+			+0.71*lentigo(uv_skin,vec2(-0.191,1.928),vec2(0.0034,0.0047))
+			+0.63*lentigo(uv_skin,vec2(-0.201,1.950),vec2(0.0041,0.0035))
+			+0.81*lentigo(uv_skin,vec2(0.158,1.916),vec2(0.0045,0.0067))
+			+0.58*lentigo(uv_skin,vec2(0.184,1.937),vec2(0.0057,0.0042));
+		float breakup=0.67*pores+0.170*(fine*grain)-0.26*pit;
+		skin*=vec3(1.0)+breakup-vec3(0.36,0.51,0.56)*pigment_spots;
+		skin*=vec3(1.0)-vec3(0.10,0.16,0.13)*orbital+vec3(0.052,0.027,-0.013)*nose;
+	}
+	float relief=-0.41*furrows+0.062*bank-0.098*fold_line-0.108*pit+pores*0.25+grey.r*0.83-0.085*crease-0.067*tracks-0.036*spots;
 	vec2 delta=vec2(-dFdx(relief),dFdy(relief));
 	vec3 softened=normalize(NORMAL+vec3(clamp(delta,vec2(-0.11),vec2(0.11)),0.0)*grain*0.88);
 	NORMAL=normalize(mix(NORMAL,softened,flesh));
@@ -2382,6 +2461,33 @@ void fragment(){
 	glint+=silver_key*depth*handle*(0.37+0.48*salt+0.17*silk_lobe);
 	float brow_grey=locks*smoothstep(2.055,2.092,y)*smoothstep(0.054,0.154,ax);
 	glint+=silver_key*brow_grey*depth*(0.23+0.25*salt);
+	if(locks>0.5){
+		// The handlebar grows outwards, the fall grows downwards. Keep
+		// their two coordinates separate until after filtering: mixing
+		// the coordinates pulls comb lines across the upper lip.
+		float fall=flow_x+0.009*sin(14.0*y+36.0*x)+0.003*sin(33.0*y-8.0*x);
+		float curl=y+0.085*ax+1.48*ax*ax+0.006*sin(37.0*x+4.2*y);
+		float part=sin(129.0*fall+1.45*sin(52.0*fall+5.3*y));
+		float plume=sin(212.0*curl+1.01*sin(88.0*curl-8.5*ax));
+		float strand_fade=1.0-smoothstep(0.0020,0.0068,fwidth(fall));
+		float lip_fade=1.0-smoothstep(0.0021,0.0069,fwidth(curl));
+		float threads=sin(544.0*fall+2.5*part+0.72*sin(17.0*y))
+			+0.68*sin(838.0*fall+1.4*part+0.9*sin(33.0*y+18.0*x));
+		float strands=sin(632.0*curl+1.96*plume)+0.63*sin(895.0*curl+1.06*plume-19.0*ax);
+		float combing=mix(threads*strand_fade,strands*lip_fade,upper);
+		float groups=mix(part,plume,upper);
+		float tonal=0.18*combing+0.16*groups-0.27*smoothstep(0.51,0.98,-groups);
+		float separated=1.0+coarse*tonal*(1.0-0.56*far_field);
+		float hair_return=max(0.0,combing*0.56+0.28*groups);
+		float halo=depth*(0.54+0.89*silk_lobe)*(1.0-0.85*lip_shadow)*coarse;
+		vec3 pale=mix(vec3(0.44,0.36,0.29),vec3(0.31,0.39,0.50),window_side);
+		if(sunrise.x>0.0){pale=silver_key*1.45;}
+		float gloss_band=0.49+0.48*band+0.62*handle;
+		float light_tips=halo*(0.24+0.76*tips_fade)*(0.21+0.27*salt+0.17*hair_return);
+		hair=hair*separated+pale*light_tips*(0.28+0.31*gloss_band);
+		glint=glint*separated+pale*(light_tips*gloss_band+halo*hair_return*0.41);
+		glint+=silver_key*depth*(0.28*brow_grey+0.17*handle);
+	}
 	vec3 under=mix(pigment.rgb*veil,mix(diffuse,hair,locks),painted);
 	ALBEDO=mix(under,pigment.rgb*0.71,shine);
 	EMISSION=mix(scatter,glint,locks)*painted+pigment.rgb*shine*(0.30+0.21*shine);
@@ -2450,6 +2556,16 @@ void fragment(){
 	float age_relief=flesh*(0.20*malar_shadow+0.225*socket_depth+corrugate-0.145*ridge_cut);
 	ALBEDO*=1.0-age_relief;
 	EMISSION*=1.0-age_relief;
+	// Let the crests and hollows also interrupt the reflected sky.
+	if(flesh>0.5){
+		float mask=clamp(1.0-0.19*cheek_cut-0.17*nose_flank-0.14*nasal_root+0.09*ridge_cut,0.48,1.10);
+		float chisel=mask*(1.0-furrows)*(1.0-0.38*tracks);
+		float dusk=0.62+0.38*warm;
+		ALBEDO*=chisel;
+		EMISSION*=chisel*(1.0-0.17*pigment_spots);
+		EMISSION+=vec3(0.115,0.080,0.045)*veil*dusk*(bank*0.64+0.42*brow_plane+0.18*ridge_cut);
+		ROUGHNESS=clamp(ROUGHNESS+0.16*furrows-0.24*pores+0.11*pit,0.34,0.93);
+	}
 	// Retain the amber return without a white pin stuck to the pupil.
 	if(shine>0.1 && shine<0.6){
 		// Limit the sclera to the opening between the two modeled lids.
@@ -2489,7 +2605,7 @@ void fragment(){
 		float light_gate=0.5+0.5*cos(3.6*u+gaze_shift);
 		float meniscus=wrinkle(v+0.76-0.62*u*u,0.092)*opening;
 		ALBEDO=mix(ALBEDO,eyelid*vec3(1.08,0.62,0.58),0.72*duct);
-		EMISSION+=vec3(0.32,0.267,0.217)*meniscus*(0.78+0.22*light_gate)+vec3(0.043,0.012,0.009)*duct;
+		EMISSION+=vec3(0.44,0.356,0.292)*meniscus*(0.78+0.22*light_gate)+vec3(0.043,0.012,0.009)*duct;
 		SPECULAR=0.12;
 		ROUGHNESS=0.42;
 	}
@@ -2536,7 +2652,12 @@ void fragment(){
 		}
 		float iris_return=wrinkle(r-0.66,0.124+0.22*blur)*light*pupil*border;
 		iris_color+=iris_return*vec3(0.158,0.084,0.022)*(0.74+0.38*far_field);
-		iris_color*=1.0-0.38*smoothstep(0.76,1.0,r);
+		// Broad honey striations survive after fine spokes have averaged.
+		float rays=0.5+0.5*sin(9.0*ray+1.4*sin(3.0*ray+2.2*r)-2.7*r);
+		rays=mix(rays,0.46,smoothstep(0.16,0.58,fwidth(ray)));
+		iris_color+=vec3(0.283,0.181,0.052)*(0.40+0.94*rays)*iris_return;
+		iris_color+=vec3(0.144,0.192,0.251)*reflection+vec3(0.38,0.34,0.24)*candle;
+		iris_color*=1.0-0.59*smoothstep(0.77,1.0,r);
 		float canopy=1.0-0.68*smoothstep(0.11,0.94,lens.y+0.3*lens.x*lens.x);
 		ALBEDO=iris_color*0.76*canopy;
 		EMISSION=iris_color*(0.62+0.15*far_field)*canopy+vec3(0.37,0.36,0.27)*candle;
@@ -2582,7 +2703,12 @@ void fragment(){
 	float filament=sin(6.28*UV.y+19.0*UV.x+3.8*x);
 	float glancing=smoothstep(0.36,0.98,filament)*silver*root;
 	strand*=1.05+0.38*silver_tip+0.48*glancing*(1.0-distant);
-	strand*=1.0+0.47*brow*silver*root;
+	// Separate dark strands under the silver guard hairs. Keep alpha
+	// and the taper fixed so a highlight cannot widen the silhouette.
+	float travel=UV.y-0.50-0.11*sin(14.0*UV.x+2.7*y)-0.045*VIEW.x;
+	float comb_light=exp(-travel*travel*43.0)*root*silver;
+	strand*=0.82+0.46*silver+0.86*comb_light*(1.0-distant);
+	strand*=1.0+0.68*brow*silver*root;
 	tint=mix(tint,vec3(0.86,0.89,0.98),silver_tip*0.42);
 	if(sunrise.x>0.0){
 		tint=mix(vec3(0.92,0.94,0.99),vec3(1.15,0.96,0.74),edge);
