@@ -1,3 +1,5 @@
+**Last Bell V2 · 2026-12-30.** Uses the [approved V1 terrace](qa/arena_scale_pass/production.md) in `shaders/last_bell.gdshader`. Original procedural silhouettes in `scripts/battle/last_bell_flock.gd`. No new imports, sounds or third-party material.
+
 **Act I final nine · 2026-12-30.** Original procedural meshes, mechanisms and motion in `scripts/event/cabinet_stage.gd`, `cabinet_traders.gd`, `cabinet_forge.gd`, `cabinet_balance.gd`, `cabinet_debts.gd`, `cabinet_post.gd` and `cabinet_signal.gd`. Reference only: approved in-repo `assets/pixel/event/v7`, `v8`, `v9` and `assets/pixel/events/final_five` event art. Reuses the live hand solver, existing material grain, ash and sound cues. No external artwork or new binary imports.
 
 **Borrowed Boots · 2026-12-30.** Original procedural lasts, stitched welts, laces, buckles, hobnails, leather purse, brass coins and carrying loops in `scripts/event/boots_kit.gd`. Motion and contact in `scripts/event/boots_rite.gd`. Shapes follow the approved in-project `assets/pixel/events/final_five/borrowed_boots` illustrations. Reuses existing PBR maps, ash, hand solver and sound cues. No new external assets.

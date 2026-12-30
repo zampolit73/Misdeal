@@ -66,6 +66,7 @@ const GALLOWS_VOLLEY_ENCOUNTER := "gallows_volley"
 const GALLOWS_VOLLEY_PLATE_PATH := "res://assets/pixel/battle/arenas/gallows_volley_v1.webp"
 const THEATRE_PLATE_PATH := "res://assets/pixel/battle/arenas/threadbare_theatre_stage_v1.webp"
 const FIRING_SQUARE_PLATE_PATH := "res://assets/pixel/battle/arenas/firing_square_v1.webp"
+const TOWER := preload("res://scripts/battle/last_bell_motion.gd")
 const LAST_BELL_PLATE_PATH := "res://assets/pixel/battle/arenas/last_bell_v1.webp"
 const IRON_WALL_PLATE_PATH := "res://assets/pixel/battle/arenas/iron_wall_v1.webp"
 const GATE_ENCOUNTER := "ossuary_gate"
@@ -115,6 +116,7 @@ var arena_id := ARENA_CRYPT
 var runtime_textures: Dictionary = {}
 var wager_gallery: WAGER_MOTION
 var _ossuary_parapet: Polygon2D
+var last_tower: TOWER
 var grave_bell: BELL_SWING
 var pasture: PASTURE_MOTION
 var procession: PROCESSION_MOTION
@@ -244,6 +246,23 @@ func _size_grave_bell() -> void:
 		grave_bell.position = BELL_SWING.HINGE * grave_bell.scale
 
 
+func _mount_last_tower() -> void:
+	if last_tower != null:
+		last_tower.free()
+		last_tower = null
+	if arena_id != ARENA_LAST_BELL or texture == null or texture != runtime_textures.get(LAST_BELL_PLATE_PATH):
+		return
+	last_tower = TOWER.new()
+	last_tower.name = "LastBellTower"
+	add_child(last_tower)
+	last_tower.mount(self)
+
+
+func on_last_bell_heal(_source: BattleUnit, _recipient: BattleUnit, amount: float) -> void:
+	if last_tower != null and amount > 0.0:
+		last_tower.strike()
+
+
 func _mount_grave_bell() -> void:
 	# The historical comparison can switch paintings within the same battle.
 	if grave_bell != null:
@@ -319,6 +338,7 @@ func _mount_procession() -> void:
 func _configure_living_arena() -> void:
 	_court = null
 	_mount_grave_bell()
+	_mount_last_tower()
 	_mount_pasture()
 	_mount_procession()
 	living_motion_v5 = false
@@ -463,6 +483,8 @@ func start_living_wave_two() -> void:
 
 func set_living_enabled(enabled: bool) -> void:
 	living_enabled = enabled
+	if last_tower != null:
+		last_tower.sync_motion(enabled, living_finished or living_paused)
 	if pasture != null:
 		pasture.sync_motion(enabled, living_finished or living_paused)
 	if procession != null:
@@ -495,6 +517,8 @@ func finish_living_arena(won: bool = false) -> void:
 	if living_material != null and (not won or _reaction_cue != &"victory"):
 		living_material.set_shader_parameter("reaction_strength", 0.0)
 	living_finished = true
+	if last_tower != null:
+		last_tower.sync_motion(living_enabled, true)
 	if living_material != null and living_material.shader == COURT_SHADER:
 		living_material.set_shader_parameter("scales", Vector3.ZERO)
 	if pasture != null:
