@@ -1,5 +1,6 @@
 extends TextureRect
 
+const AMBUSH_ROOST := preload("res://scripts/battle/ambush_roost.gd")
 const VIGIL := preload("res://scripts/battle/ossuary_vigil.gd")
 const IRON_WORKS := preload("res://scripts/battle/iron_wall_works.gd")
 const THEATRE_LOFT := preload("res://scripts/battle/theatre_loft.gd")
@@ -16,6 +17,7 @@ var living_elapsed := 0.0
 var living_material: ShaderMaterial
 var iron_works: IRON_WORKS
 var ossuary_vigil: VIGIL
+var ambush_roost: AMBUSH_ROOST
 var theatre_loft: THEATRE_LOFT
 var living_profile_id := ""
 var living_phase_mix := 0.0
@@ -181,6 +183,14 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 		has_encounter_plate = texture != null
 	if not has_encounter_plate:
 		texture = _get_runtime_texture(arena_id)
+	if ambush_roost != null:
+		ambush_roost.free()
+		ambush_roost = null
+	if has_encounter_plate and encounter_plate_path == AMBUSH_PLATE_PATH:
+		ambush_roost = AMBUSH_ROOST.new()
+		ambush_roost.name = "AmbushRoost"
+		add_child(ambush_roost)
+		ambush_roost.mount(self)
 	if ossuary_vigil != null:
 		ossuary_vigil.free()
 		ossuary_vigil = null
@@ -503,6 +513,11 @@ func set_living_phase_two(active: bool) -> void:
 	if _living_reacts_to_phase and not living_finished:
 		_living_phase_target = 1.0 if active else 0.0
 
+func on_ambush_shot(_archer: BattleUnit, _target: BattleUnit) -> void:
+	if ambush_roost != null and not living_finished and not living_paused:
+		ambush_roost.first_arrow()
+
+
 func on_square_release(archer: BattleUnit, _target: BattleUnit) -> void:
 	if not living_enabled or living_finished or living_paused or living_material == null or living_material.shader != SQUARE_SHADER:
 		return
@@ -524,6 +539,8 @@ func set_living_enabled(enabled: bool) -> void:
 		iron_works.enable_motion(enabled)
 	if ossuary_vigil != null:
 		ossuary_vigil.enable_motion(enabled)
+	if ambush_roost != null:
+		ambush_roost.enable_motion(enabled)
 	if last_tower != null:
 		last_tower.sync_motion(enabled, living_finished or living_paused)
 	if pasture != null:
@@ -583,6 +600,8 @@ func advance_living(delta: float) -> void:
 		iron_works.advance(maxf(0.0,delta))
 	if ossuary_vigil != null:
 		ossuary_vigil.advance(maxf(0.0, delta))
+	if ambush_roost != null:
+		ambush_roost.advance(maxf(0.0, delta))
 	if theatre_loft != null:
 		theatre_loft.advance(maxf(0.0, delta))
 	living_elapsed += maxf(0.0, delta)

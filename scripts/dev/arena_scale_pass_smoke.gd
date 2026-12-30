@@ -148,6 +148,49 @@ func _check_last_bell(formation: int) -> void:
 	await _release(battle)
 
 
+func _check_ambush_roost() -> void:
+	var battle := _battle("graveyard_ambush")
+	await process_frame
+	var view: TextureRect = battle.battle_backdrop
+	var roost: Node2D = view.ambush_roost
+	var archer: BattleUnit
+	for actor: BattleUnit in battle.units:
+		if actor.team == 1 and actor.visual_role == "bone_archer":
+			archer = actor
+	_check(is_instance_valid(roost) and is_instance_valid(archer), "Ambush owns the roost and archer")
+	if not is_instance_valid(roost) or not is_instance_valid(archer):
+		await _release(battle)
+		return
+	view.cue_living_reaction(&"start")
+	view.advance_living(3.0)
+	_check(not roost.startled and roost.flight < 0.0, "Planning and the lantern cue leave ravens perched")
+	archer.diagnostic_attack.emit(archer, battle.units[0])
+	view.advance_living(0.38)
+	archer.diagnostic_attack.emit(archer, battle.units[0])
+	_check(roost.startled and is_equal_approx(roost.flight, 0.38), "Only the first enemy arrow launches ravens")
+	view.set_living_paused(true)
+	var clock: float = roost.elapsed
+	view.advance_living(1.0)
+	_check(roost.elapsed == clock and is_equal_approx(roost.flight, 0.38), "Pause freezes flight and gate")
+	view.set_living_paused(false)
+	view.advance_living(6.0)
+	_check(is_equal_approx(roost.flight, roost.FINISH), "First bird lands at chapel")
+	view.set_living_enabled(false)
+	_check(not roost.visible and view.material == null, "Unmodified static cemetery")
+	view.set_living_enabled(true)
+	_check(roost.visible and is_equal_approx(roost.flight, roost.FINISH), "Enabling motion does not replay flight")
+	view.finish_living_arena(true)
+	clock = roost.elapsed
+	view.advance_living(1.0)
+	_check(roost.elapsed == clock, "Result freezes cemetery")
+	for id in ["grave_bell", "bone_shepherd", "funeral_procession", ""]:
+		view.set_arena_id("graveyard", id)
+		_check(view.ambush_roost == null and not is_instance_valid(roost), "No ambush birds on cemetery variant " + id)
+	view.set_arena_id("graveyard", "graveyard_ambush")
+	_check(view.ambush_roost != null and not view.ambush_roost.startled, "Reload restores both perches")
+	await _release(battle)
+
+
 func _check_ossuary_echo(formation: int) -> void:
 	var battle := _battle("ossuary_gate", formation)
 	await process_frame
@@ -240,6 +283,7 @@ func _run() -> void:
 		await _check_last_bell(formation)
 		await _check_iron_wall(formation)
 		await _check_ossuary_echo(formation)
+	await _check_ambush_roost()
 	var approved := "res://assets/pixel/battle/arenas/scale_v3/"
 	_party("res://resources/encounters/cursed_armory.tres")
 	state.active_card_id = "cursed_armory"
