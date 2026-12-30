@@ -81,6 +81,11 @@ func _fight(b: Control, key: String) -> void:
 	var court: CourtVerdictController=b.court_verdict_controller
 	for i in range(60):
 		await process_frame
+	var backdrop: TextureRect = b.battle_backdrop
+	var hall := backdrop.material as ShaderMaterial
+	if not _check(hall!=null and hall.shader==preload("res://shaders/court_of_the_mute.gdshader"),"D271 Court shader "+key): return
+	var read_warning := false
+	var read_active := false
 	var old := {}
 	var old_phase := court.phase
 	var strict := 0
@@ -89,6 +94,11 @@ func _fight(b: Control, key: String) -> void:
 	for i in range(3600):
 		await process_frame
 		if not is_instance_valid(b): break
+		var measured: Vector3 = hall.get_shader_parameter("scales")
+		if court.phase=="warning" and measured.x>0.65 and measured.x<1.0 and measured.y==0.0:
+			read_warning = true
+		if court.phase=="active" and measured.x==1.0 and measured.y>0.1:
+			read_active = true
 		var mark: BattleUnit=court.marked_hero
 		if court.phase=="active" and old_phase=="warning" and is_instance_valid(mark) and mark.alive:
 			for guard: BattleUnit in court.bailiffs:
@@ -107,6 +117,8 @@ func _fight(b: Control, key: String) -> void:
 	_check(is_instance_valid(b) and b.battle_finished and root.get_node("RunState").last_battle_won,"real natural win "+key)
 	_check(retained==(2 if key=="negative" else 0),"live Mage retained at verdict "+key+" count="+str(retained))
 	_check(strict==(2 if key=="positive" else 0) and court.bailiff_redirects==(2 if key=="positive" else 0),"expected strict live-to-live result "+key+" count="+str(strict))
+	_check(read_warning and read_active,"backdrop follows both phases "+key)
+	_check(hall.get_shader_parameter("scales")==Vector3.ZERO,"no lingering judgement at finish "+key)
 	print("COURT133_CASE ",key," strict=",strict," redirects=",court.bailiff_redirects)
 
 func _run() -> void:

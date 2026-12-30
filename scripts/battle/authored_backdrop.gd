@@ -3,6 +3,8 @@ extends TextureRect
 const LIVING_PROFILE := preload("res://scripts/battle/living_arena_profile.gd")
 const LIVING_SHADER := preload("res://shaders/living_arena.gdshader")
 const SQUARE_SHADER := preload("res://shaders/firing_square.gdshader")
+const COURT_SHADER := preload("res://shaders/court_of_the_mute.gdshader")
+var _court: CourtVerdictController
 var living_enabled := true
 var living_motion_v5 := false
 var living_paused := false
@@ -248,6 +250,21 @@ func on_grave_bell_heal(_source: BattleUnit, _recipient: BattleUnit, amount: flo
 		grave_bell.strike()
 
 
+func bind_court(controller: CourtVerdictController) -> void:
+	_court = controller
+
+
+# Read the same mark and clock as the combat seal. No second verdict timer.
+func _sync_court() -> void:
+	var scales := Vector3.ZERO
+	if is_instance_valid(_court) and _court.running and is_instance_valid(_court.marked_hero) and _court.marked_hero.alive:
+		if _court.phase == "warning":
+			scales.x = clampf(_court.elapsed_in_phase / CourtVerdictController.WARNING_SECONDS, 0.0, 1.0)
+		elif _court.phase == "active":
+			scales = Vector3(1.0, _court.elapsed_in_phase, 1.0 - smoothstep(0.0, 0.42, _court.remaining))
+	living_material.set_shader_parameter("scales", scales)
+
+
 func bind_procession(rite: LastRiteController) -> void:
 	_procession_rite = rite
 	if procession != null:
@@ -267,6 +284,7 @@ func _mount_procession() -> void:
 
 
 func _configure_living_arena() -> void:
+	_court = null
 	_mount_grave_bell()
 	_mount_procession()
 	living_motion_v5 = false
@@ -287,6 +305,8 @@ func _configure_living_arena() -> void:
 		living_material.shader = LIVING_SHADER
 		if living_profile_id == ARENA_FIRING_SQUARE and texture != null and texture == runtime_textures.get(FIRING_SQUARE_PLATE_PATH):
 			living_material.shader = SQUARE_SHADER
+		elif living_profile_id == ARENA_COURT_OF_THE_MUTE and not court_qa_show_legacy and texture != null:
+			living_material.shader = COURT_SHADER
 		living_material.set_shader_parameter("reaction_strength", 0.0)
 		living_material.set_shader_parameter("source_plate", texture)
 		living_material.set_shader_parameter("region_mask", LIVING_PROFILE.mask_for(living_profile_id))
@@ -435,6 +455,8 @@ func finish_living_arena(won: bool = false) -> void:
 	if living_material != null and (not won or _reaction_cue != &"victory"):
 		living_material.set_shader_parameter("reaction_strength", 0.0)
 	living_finished = true
+	if living_material != null and living_material.shader == COURT_SHADER:
+		living_material.set_shader_parameter("scales", Vector3.ZERO)
 	if procession != null:
 		procession.sync_motion(living_enabled, true)
 	if grave_bell != null:
@@ -446,6 +468,8 @@ func advance_living(delta: float) -> void:
 	if is_inside_tree() and get_tree().paused: return
 	living_elapsed += maxf(0.0, delta)
 	living_material.set_shader_parameter("elapsed", living_elapsed)
+	if living_material.shader == COURT_SHADER:
+		_sync_court()
 	if _reaction_age < REACTION_DURATION:
 		_reaction_age = minf(_reaction_age + delta, REACTION_DURATION)
 		var envelope := smoothstep(0.0, 0.23, _reaction_age) * (1.0 - smoothstep(0.23, REACTION_DURATION, _reaction_age))

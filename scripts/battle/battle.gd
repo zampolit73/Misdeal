@@ -430,6 +430,7 @@ func _setup_court_verdict() -> void:
 	court_verdict_controller = COURT_VERDICT_SCRIPT.new() as CourtVerdictController
 	units_layer.add_child(court_verdict_controller)
 	court_verdict_controller.configure(scribe, bailiffs, heroes)
+	battle_backdrop.bind_court(court_verdict_controller)
 
 
 func _setup_black_lantern_light() -> void:
