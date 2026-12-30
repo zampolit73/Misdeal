@@ -1,4 +1,6 @@
 extends SceneTree
+const PRINT_PROBE := preload("res://scripts/dev/card_print_probe.gd")
+
 ## Exercise the actual F6 launcher, real card button, combat, reward, and
 ## Main Continue across independent Godot processes. No forced battle result.
 const HUB := "res://scenes/dev/qa_hub.tscn"
@@ -181,7 +183,7 @@ func _run() -> void:
 					break
 			if is_instance_valid(card_button): break
 		if not _check(is_instance_valid(card_button),"real selectable card button"): return
-		if not _check(card_button.get_node("Title").text=="ПРОКЛЯТАЯ ОРУЖЕЙНАЯ" and card_button.get_node("Art").texture==session.armory_profile.art,"actual table title and candidate illustration"): return
+		if not _check(card_button.get_node("Title").text=="ПРОКЛЯТАЯ ОРУЖЕЙНАЯ" and PRINT_PROBE.matches(table, card_button, session.armory_profile.art, "cursed_armory"),"actual table title and candidate illustration"): return
 		var description: Label = card_button.get_node("Description")
 		var copy_font := description.get_theme_font("font")
 		var copy_size := description.get_theme_font_size("font_size")
@@ -305,7 +307,7 @@ func _inspect_offer(table: Node, card_button: Button) -> bool:
 	for i in range(35): await _frame()
 	var reader: Control=table.card_lore_inspect
 	if not _check(is_instance_valid(reader) and table.has_table_modal(),"RMB opens actual table reader"):return false
-	if not _check(reader.lore_art.texture==candidate_art and reader.lore_title.text==state.get_card(card_id).title and reader.lore_body.text==state.get_card(card_id).card_text and reader.lore_kind.text=="БОЙ • ЗАМАХ 110°","reader uses exact approved A and card copy"):return false
+	if not _check(reader.lore_art.texture==card_button.get_node("Art").texture and reader.lore_title.text==state.get_card(card_id).title and reader.lore_body.text==state.get_card(card_id).card_text and reader.lore_kind.text=="БОЙ • ЗАМАХ 110°","reader uses exact approved A and card copy"):return false
 	await _capture("reader")
 	reader.frame.get_node("CloseButton").pressed.emit()
 	for i in range(10): await _frame()

@@ -1,4 +1,6 @@
 extends SceneTree
+const PRINT_PROBE := preload("res://scripts/dev/card_print_probe.gd")
+
 ## 4.13: real deal-policy cohort; model-only prior resolutions are not combat evidence.
 ## Separate normal-profile route uses a naturally generated III offer, real Table,
 ## selected battle, real combat and reward. No F6 overrides or injected card IDs.
@@ -215,7 +217,7 @@ func _normal() -> void:
 				break
 		if is_instance_valid(card_button): break
 	if not _ok(is_instance_valid(card_button) and state.current_offer_ids==offer and state.cards_resolved==2,"natural offer survived real Table"): return
-	if not _ok(card_button.get_node("Title").text=="ПРОКЛЯТАЯ ОРУЖЕЙНАЯ" and card_button.get_node("Art").texture==load("res://assets/pixel/card_unification_v1/qa_armory/a.webp"),"approved card A, ordinary profile"): return
+	if not _ok(card_button.get_node("Title").text=="ПРОКЛЯТАЯ ОРУЖЕЙНАЯ" and PRINT_PROBE.matches(table, card_button, load("res://assets/pixel/card_unification_v1/qa_armory/a.webp"), "cursed_armory"),"approved card A, ordinary profile"): return
 	await _capture("01_table")
 	card_button.pressed.emit()
 	var battle := await _wait_scene(FORGE)

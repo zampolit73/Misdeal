@@ -78,6 +78,13 @@ static func clear_offer(host: Control, slot: Button) -> void:
 
 
 static func bind_offer(host: Control, slot: Button, art: TextureRect, id: String) -> void:
+	# The two historic F6 trials borrow the swarm's slot, not its painting.
+	if OS.is_debug_build() and id == "bone_swarm":
+		var trial := host.get_node_or_null("/root/QAHubSession")
+		if trial != null and trial.has_method("kennels_trial_art") and trial.call("kennels_trial_art", id) != null:
+			id = "cursed_kennels"
+		elif trial != null and trial.has_method("armory_trial_art") and trial.call("armory_trial_art", id) != null:
+			id = "cursed_armory"
 	var key := "LivingPrint_" + String(slot.name)
 	var previous := host.get_node_or_null(key)
 	if not MOTIFS.has(id) or not slot.has_node("PrintedAperture") or art.texture == null or art.texture.get_size() != Vector2(EXTENT) \
