@@ -91,6 +91,39 @@ func test_contractor_unlocks_bridge_after_restore_without_review_favors(choice =
 	assert_eq(road.facts.has("bridge_repaired"), choice != "pass")
 	assert_eq(RunState.gold, balance, "crew does not charge a second time")
 
+func test_consecutive_fights_recover_less_and_preserve_the_floor_on_continue() -> void:
+	var maximum: float = RunState.get_hero_max_hp("knight")
+	_card("act2_horseshoe_on_door")
+	assert_false(road.resolve_event(RunState, "iron").is_empty())
+	_card("act2_two_uniforms")
+	assert_eq(road.victory_heal_fraction(RunState, road.active), 0.25)
+	assert_false(road.resolve_fight(RunState, true, false).is_empty())
+	_card("act2_broken_signpost")
+	var snapshot := SAVE.route_snapshot(road)
+	road = RUN.new()
+	SAVE.restore_route(road, snapshot)
+	var rate: float = road.victory_heal_fraction(RunState, road.active)
+	assert_eq(rate, 0.05)
+	assert_eq(SAVE.route_snapshot(road), snapshot)
+	for pair in [[0.0, 0.45], [0.01, 0.45], [0.65, 0.70], [0.99, 1.0]]:
+		RunState.record_battle_health("knight", pair[0] * maximum)
+		RunState.heal_party_after_victory(rate)
+		assert_almost_eq(RunState.get_hero_current_hp("knight"), pair[1] * maximum, 0.001)
+	assert_false(road.resolve_fight(RunState, true, false).is_empty())
+	_card("act2_night_collectors")
+	assert_eq(road.victory_heal_fraction(RunState, road.active), 0.05)
+	assert_eq(road.victory_heal_fraction(RunState, RUN.BOSS), 0.25)
+
+func test_event_between_fights_restores_normal_recovery() -> void:
+	_card("act2_horseshoe_on_door")
+	assert_false(road.resolve_event(RunState, "iron").is_empty())
+	_card("act2_two_uniforms")
+	assert_false(road.resolve_fight(RunState, true, false).is_empty())
+	_card("act2_salt_for_flour")
+	assert_false(road.resolve_event(RunState, "pass").is_empty())
+	_card("act2_night_collectors")
+	assert_eq(road.victory_heal_fraction(RunState, road.active), 0.25)
+
 func test_road_firing_lines_and_reserves_scale_without_buffing_ambushes() -> void:
 	var battle := preload("res://scripts/dev/act2_deck_battle.gd").new()
 	var shooter := preload("res://resources/units/road_deserter_crossbow.tres")

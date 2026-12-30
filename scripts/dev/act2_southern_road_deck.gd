@@ -478,11 +478,15 @@ func _offer_card(data: Dictionary, position: Vector2, slot: int) -> Button:
 	art.texture = _offer_art(data)
 	button.add_child(art)
 	var kind := "БОЙ" if data.has("fight") else "СОБЫТИЕ"
+	var footer := "ВЫБРАТЬ"
 	if data.id == RUN.BOSS_ID:
 		kind = "БОСС"
+		footer = "ПРИНЯТЬ ВЫЗОВ"
+	elif data.has("fight"):
+		footer = "ЗА ПОБЕДУ +%d%% HP" % roundi(route.victory_heal_fraction(state, data) * 100)
 	var copies := {
 		"Title": data.title, "Type": kind, "Description": OFFER_COPY.short_description(_road_face(data), 56),
-		"Hint": "ПРИНЯТЬ ВЫЗОВ" if data.id == RUN.BOSS_ID else "ВЫБРАТЬ", "Mark": ""
+		"Hint": footer, "Mark": ""
 	}
 	for key: String in copies:
 		var label := Label.new()
@@ -542,7 +546,7 @@ func _card_description(data: Dictionary) -> String:
 	if data.id == RUN.BOSS_ID or route.alerted_patrol(data.id):
 		return data.description + " " + _road_face(data)
 	if route.road_favors_enabled and data.id == "act2_watchtower_whistle":
-		return data.description + " Если свисток прозвучит, базовый урон стрелков у пропуска и во дворе вырастет на 2."
+		return data.description + " Свисток даст стрелкам у пропуска и во дворе +2 к базовому урону."
 	if route.road_favors_enabled and data.id == "act2_signal_horn" and not route.facts.has("deserters_left"):
 		return data.description + " Без сигнала у стрелка второй волны Гарта −%d к базовому здоровью и −%d к урону." % [RUN.HORN_HP_PENALTY, RUN.HORN_DAMAGE_PENALTY]
 	return data.description
@@ -554,7 +558,12 @@ func _inspect_card(button: Button, data: Dictionary, kind: String) -> bool:
 	var reader := READER.instantiate() as Control
 	reader.name = "JourneyCardReader"
 	_mount_modal(reader, button)
-	reader.call("present", data.title, kind, _card_description(data), button.get_node("Art").texture)
+	var description := _card_description(data)
+	if data.has("fight") and data.id != RUN.BOSS_ID:
+		kind += " • После события +%d%% HP, за бой подряд +%d%%" % [
+			roundi(state.VICTORY_HEAL_FRACTION * 100), roundi(RUN.CONSECUTIVE_HEAL_FRACTION * 100)]
+		description += "\nПосле победы у всех от %d%% HP." % roundi(state.VICTORY_HP_FLOOR * 100)
+	reader.call("present", data.title, kind, description, button.get_node("Art").texture)
 	return true
 
 func _offer_modal_open() -> bool:
@@ -1005,7 +1014,7 @@ func _after_battle() -> void:
 		for actor in battle.get("units"):
 			if actor.team == 0 and actor.visual_role != "jack":
 				state.record_battle_health(actor.visual_role, actor.hp if actor.alive else 0.0)
-		state.heal_party_after_victory()
+		state.heal_party_after_victory(route.victory_heal_fraction(state, route.active))
 	var objective := bool(battle.get("book_recovered") if id == RED_RULES.RECEIPT else battle.get("objective_recovered") if id != RED_RULES.MARKET else false)
 	var message := route.resolve_fight(state, won, objective)
 	for child in battle.find_children("*", "AudioStreamPlayer", true, false):
@@ -1036,7 +1045,7 @@ func _campaign_battle_result(won: bool) -> void:
 		for actor in battle.units:
 			if actor.team==0 and actor.visual_role!="jack":
 				state.record_battle_health(actor.visual_role,actor.hp if actor.alive else 0.0)
-		state.heal_party_after_victory()
+		state.heal_party_after_victory(route.victory_heal_fraction(state, route.active))
 		var objective:=bool(battle.get("book_recovered") if id==RED_RULES.RECEIPT else battle.get("objective_recovered") if id!=RED_RULES.MARKET else false)
 		message=route.resolve_fight(state,true,objective)
 		state.deals_survived+=1

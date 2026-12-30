@@ -91,6 +91,15 @@ func _run() -> void:
 		if not _check(not options.is_empty(), "complete route slot %d" % (slot + 1)):
 			break
 		var card: Dictionary = options[0]
+		# The printed card hides the face and footer until the deal turns it over.
+		if pilot:
+			await create_timer(0.72).timeout
+		for offer in options:
+			if offer.has("fight") and offer.id != RUN.BOSS_ID:
+				var button := host.screen.get_node("Offer_" + offer.id) as Button
+				var footer := button.get_node("Hint") as Label
+				var expected := 5 if slot % 4 == 2 else 25
+				_check(not button.disabled and footer.visible and footer.text == "ЗА ПОБЕДУ +%d%% HP" % expected, "recovery before choosing " + offer.id)
 		# This is a moderate route with one required fight per chapter.
 		for offer in options:
 			if not offer.has("fight"):
@@ -98,8 +107,6 @@ func _run() -> void:
 				break
 		var boss_art: Texture2D
 		if slot == 12:
-			if pilot:
-				await create_timer(0.72).timeout
 			_check(options.size() == 1 and card.id == RUN.BOSS_ID and host.route.history.size() == 12, "only XIII follows twelve resolved cards")
 			boss_art = load("res://assets/pixel/act2_southern_road/cards/act2_gart_xiii.webp") as Texture2D
 			_check(boss_art != null and boss_art.get_size() == Vector2(1254, 627), "approved XIII imports")
@@ -266,6 +273,8 @@ func _verify_table(host: Control) -> void:
 		_check(host._inspect_card(offer, card, "ЮЖНАЯ ДОРОГА"), "reader opens: " + card.id)
 		reader = host.screen.get_node("JourneyCardReader")
 		_check(approved != null and reader.lore_art.texture == approved, "approved reader art: " + card.id)
+		if card.has("fight") and card.id != RUN.BOSS_ID:
+			_check(reader.lore_kind.text.contains("+5%") and reader.lore_body.text.contains("45%"), "recovery rule: " + card.id)
 		reader.close()
 		await process_frame
 		await process_frame
@@ -303,7 +312,10 @@ func _check_printed_offer(host: Control, offer: Button, card: Dictionary) -> voi
 	_check(copy.get_visible_line_count() == copy.get_line_count() and heading.get_visible_line_count() == heading.get_line_count(), "visible printed copy: " + card.id)
 	_check(not heading.get_rect().intersects(copy.get_rect()) and not copy.get_rect().intersects(hint.get_rect()), "printed text separation: " + card.id)
 	_check(frame.texture == printed.rank_face(category.text, not pilot) and offer.has_node("PrintedOfferRule") == pilot and mark.visible and mark.texture != null, "printed rank and type: " + card.id)
-	_check(seal.visible == (card.id != RUN.BOSS_ID) and hint.visible == (card.id == RUN.BOSS_ID), "printed footer state: " + card.id)
+	_check(seal.visible == (not card.has("fight")) and hint.visible == card.has("fight"), "printed footer state: " + card.id)
+	if card.has("fight"):
+		var width := hint.get_theme_font("font").get_string_size(hint.text, HORIZONTAL_ALIGNMENT_LEFT, -1, hint.get_theme_font_size("font_size")).x
+		_check(width <= hint.size.x, "recovery text fits: " + card.id)
 	_check(offer.size.is_equal_approx(offer_size) and offer.has_node("PrintedAperture"), "printed B geometry: " + card.id)
 
 func _verify_action_layout(host: Control, card: Dictionary) -> void:

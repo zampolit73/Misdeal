@@ -7,6 +7,7 @@ const RIVER := preload("res://scripts/event/act2_red_sails_rules.gd")
 const GART_BREAD := preload("res://scripts/event/act2_gart_bread.gd")
 const BOSS_ID := "act2_gart_xiii"
 const ACT_LENGTH := 12
+const CONSECUTIVE_HEAL_FRACTION := 0.05
 # Base stats of the second-wave shooter, before party scaling.
 const HORN_HP_PENALTY := 20
 const HORN_DAMAGE_PENALTY := 2
@@ -115,6 +116,18 @@ func choose(card_id: String) -> bool:
 		remaining.erase(candidate)
 	offered.clear()
 	return true
+
+# Only the mixed offers in slots 3 and 4 of a chapter can chain fights.
+# The last completed card survives Continue and paid retries unchanged.
+func victory_heal_fraction(state: Node, card: Dictionary) -> float:
+	if card.has("fight") and card.id != BOSS_ID and history.size() % 4 >= 2:
+		var previous_id: String = history.back().id
+		for previous: Dictionary in CATALOG.data:
+			if previous.id == previous_id:
+				if previous.has("fight"):
+					return CONSECUTIVE_HEAL_FRACTION
+				break
+	return state.VICTORY_HEAL_FRACTION
 
 # Campaign and optional F6 consequence: a previously silenced watchtower delays the next alarm.
 # Return an encounter-local copy; never mutate the catalog or persisted active card.

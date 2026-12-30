@@ -5,6 +5,7 @@ const MAX_DEALS: int = ACT_CARD_TARGET
 const BOSS_CARD_ID := "bone_warden"
 const DOWNED_HP_FRACTION := 0.20
 const VICTORY_HEAL_FRACTION := 0.25
+const VICTORY_HP_FLOOR := DOWNED_HP_FRACTION + VICTORY_HEAL_FRACTION
 const CAMP_STOPS := preload("res://scripts/core/run_camp_stops.gd")
 const RUN_SAVE := preload("res://scripts/core/run_save_service.gd")
 const CHARTER := preload("res://scripts/core/run_charter.gd")
@@ -1128,13 +1129,12 @@ func record_battle_health(role: String, remaining_hp: float) -> void:
 		var maximum := get_hero_max_hp(role)
 		hero_current_hp[role] = minf(remaining_hp if remaining_hp > 0.0 else maximum * DOWNED_HP_FRACTION, maximum)
 
-func heal_party_after_victory() -> void:
+func heal_party_after_victory(fraction: float = VICTORY_HEAL_FRACTION) -> void:
 	for role in party_roles:
-		# Surviving on a sliver of HP must never leave a hero worse off
-		# than being downed. Apply the same floor only on a won fight.
+		# Short recovery between fights never lowers the victory safety net.
 		var maximum := get_hero_max_hp(role)
-		var recovered := maxf(get_hero_current_hp(role), maximum * DOWNED_HP_FRACTION)
-		hero_current_hp[role] = minf(recovered + maximum * VICTORY_HEAL_FRACTION, maximum)
+		var recovered := get_hero_current_hp(role) + maximum * fraction
+		hero_current_hp[role] = clampf(recovered, maximum * VICTORY_HP_FLOOR, maximum)
 
 func get_available_hero_upgrade_ids_for_role(role: String) -> Array[String]:
 	var available: Array[String] = []
