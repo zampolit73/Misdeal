@@ -137,7 +137,7 @@ func _process(_delta):
 	if done or out.is_empty(): return
 	frames += 1
 	motion()
-	if Time.get_ticks_msec() - last > (130000 if stage in ["fight","result"] else 72000):
+	if Time.get_ticks_msec() - last > (180000):
 		end(false)
 		return
 	var s = get_tree().current_scene

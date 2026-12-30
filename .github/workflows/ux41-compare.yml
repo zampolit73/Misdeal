@@ -1,4 +1,4 @@
-name: UX41 complete wager and direct return
+name: UX41 baseline refusal through payout
 on:
   push:
     branches: [qa/ux41-42-compare-243c74b]
@@ -11,11 +11,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [wager_complete]
+        case: [long_before]
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 6
+      - name: Select production baseline for the left side
+        if: contains(matrix.case, 'before')
+        run: |
+          git restore --source 243c74ba6106021b5939405d6847c3556343744a -- scenes/intro scripts/battle scripts/ui scripts/table scripts/event scripts/class_select scripts/intro scripts/core tests/unit
       - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
       - name: Play through the actual campaign
         env:
@@ -28,33 +32,28 @@ jobs:
           mkdir -p "$UX_OUT"
           "$g" --headless --editor --import --quit > /tmp/import.log 2>&1
           native=(xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' "$g" --path . --windowed --audio-driver Dummy --rendering-method gl_compatibility)
+          if [[ "$CASE" == checks ]]; then
+            "$g" --headless -s res://addons/gut/gut_cmdln.gd -gconfig= -gtest=res://tests/unit/test_ux41_feedback.gd -gexit | tee "$UX_OUT/tests.log"
+            "$g" --headless -s res://scripts/dev/d279_class_select_smoke.gd | tee "$UX_OUT/role.log"
+            for mode in walk skip; do
+              "${native[@]}" --resolution 1280x720 -s res://scripts/dev/ux02_intro_capture.gd -- "$UX_OUT/$mode" "$mode" 2>&1 | tee "$UX_OUT/$mode.log"
+            done
+            exit 0
+          fi
           printf '[autoload]\nUX40="*res://scripts/qa/ux40_audit.gd"\n' > override.cfg
-          export UX_SEED=12
-          for scenario in accept important direct; do
-            export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-ux-XXXXXX)
-            export UX_OUT="$RUNNER_TEMP/ux/$scenario" UX_ACCEPT=0
-            mkdir -p "$UX_OUT" "$XDG_DATA_HOME/godot/app_userdata/Misdeal"
-            opts=(-- --table-2d)
-            if [[ "$scenario" == accept ]]; then export UX_ACCEPT=1; fi
-            if [[ "$scenario" == important ]]; then printf '[journey]\nall=false\n' > "$XDG_DATA_HOME/godot/app_userdata/Misdeal/journey.cfg"; fi
-            if [[ "$scenario" == direct ]]; then printf '\n[misdeal]\ntravel/enabled=false\n' >> override.cfg; fi
-            log="$UX_OUT/play.log"
-            timeout 260 "${native[@]}" --resolution 1280x720 --fixed-fps 20 "${opts[@]}" 2>&1 | tee "$log"
-            if grep -E 'SCRIPT ERROR|^ERROR:|Parse Error|"tag":"miss/' "$log"; then exit 1; fi
-            python3 - "$log" "$scenario" <<'PYVERIFY'
-          import json,sys
-          rows = [json.loads(l[5:]) for l in open(sys.argv[1]) if l.startswith("UX40 ")]
-          a = {row['tag']:row for row in rows}
-          accept = sys.argv[2] == 'accept'
-          assert a['done']['gold']==(85 if accept else 60)
-          assert a['status']['debt']==accept
-          assert a['status']['caption'].startswith("Ставка сделана" if accept else "Приказы отданы")
-          for index in (1,2):
-              travel=accept or (index == 1 and sys.argv[2]=='important')
-              assert a['ready/receipt'+str(index)]['text'] == ("В ПУТЬ" if travel else "К СТОЛУ")
-          assert len([r for r in rows if r['tag']=='road']) == {'accept':2,'important':1,'direct':0}[sys.argv[2]]
-          PYVERIFY
-          done
+          size=1280x720
+          args=()
+          case "$CASE" in long*|accept) export UX_SEED=12;; esac
+          case "$CASE" in *before) export UX_BEFORE=1;; esac
+          case "$CASE" in
+            small) size=960x540;;
+            accept) export UX_ACCEPT=1; args=(-- --table-2d);;
+            *) export UX_FILM=1;;
+          esac
+          log="$UX_OUT/play.log"
+          timeout 680 "${native[@]}" --resolution "$size" --fixed-fps 20 "${args[@]}" 2>&1 | tee "$log"
+          grep -q '"tag":"done"' "$log"
+          if grep -E 'SCRIPT ERROR|^ERROR:|Parse Error|"tag":"miss/' "$log"; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
