@@ -203,11 +203,15 @@ func _death_boundary() -> void:
 		actor.combat_started = false
 	await _back()
 
+# Also used by the paired-arena and motion capture subclasses.
+func _opening(b: Control, policy: String) -> void:
+	KENNELS.prepare_opening(b,policy,_check)
+
 func _natural(candidate: String,formation: int,party: Array,policy: String) -> Dictionary:
 	var b := await _open(candidate,formation,party)
 	if b == null:
 		return {}
-	KENNELS.prepare_opening(b,policy,_check)
+	_opening(b,policy)
 	var h: Node2D = b.kennels_tactics
 	var start := _snapshot(b)
 	b.combat_plan_controller.start_planned_battle()
