@@ -627,6 +627,16 @@ void fragment(){
 				EMISSION=EMISSION*(1.0-0.44*work.x)+padded*0.43*face_key;
 				EMISSION+=hollow*(copper*metallic*0.81+vec3(0.44,0.091,0.020)*work.z*reflectance);
 				ROUGHNESS=mix(ROUGHNESS,0.54,work.y);
+				if(sunrise.x>0.0){
+					// The pavilion throws a warm cast onto the top of the hood.
+					// Sky reflected into the nap fills the shadows. The raised
+					// metal thread catches more of it than the recessed silk.
+					vec3 sky_dye=vec3(0.80,1.02,1.15);
+					float skylight_fill=(0.48+0.52*hollow)*(0.74+0.26*damask_lift);
+					ALBEDO*=sky_dye;
+					EMISSION=EMISSION*sky_dye+vec3(0.004,0.021,0.047)*skylight_fill;
+					EMISSION+=vec3(0.045,0.103,0.138)*metallic*skylight_fill;
+				}
 			}
 		}else if(lining<0.5){
 			// Old red facing, outlined in twisted brass. Smooth to the
