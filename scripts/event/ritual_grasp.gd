@@ -229,6 +229,18 @@ func _align(h: int, point: Vector3, tip: Vector3, angle: Quaternion) -> Quaterni
 	return (Quaternion.IDENTITY.slerp(align,clampf(trim/bend,0.,1.))*angle).normalized()
 
 
+# A collected stack stays on the table until the scene changes. Translate
+# the relaxed palm to the top card without changing the finger rotations.
+func rest_on_paper(hand: int, surface_y: float) -> void:
+	var low := pad(hand).y
+	for finger in range(1,5):
+		low = minf(low,pad(hand,finger).y)
+	if low>=surface_y: return
+	var wrist := rig.get_bone_global_pose(body.wrists[hand])
+	var rise := rig.global_transform.basis.inverse()*Vector3.UP*(surface_y-low)
+	_arm(hand,wrist.origin+rise,wrist.basis.get_rotation_quaternion(),0.)
+
+
 func _arm(hand: int, goal: Vector3, turn: Quaternion, flare: float) -> void:
 	var elbow: int = body.elbows[hand]
 	var wrist: int = body.wrists[hand]

@@ -126,9 +126,11 @@ func _pay(t: float) -> void:
 
 func advance(age: float,t: float) -> void:
 	holding.fill(false)
-	var fill := smoothstep(0.,.56,age)*(1.-smoothstep(2.37,3.043,t))
+	# Start the ash after releasing the ties and paying the last coin.
+	# Clear the steel toes before the first Tarot press at 1.49 s.
+	var fill := smoothstep(0.,.56,age)*(1.-smoothstep(1.10,1.48,t))
 	scene.visible = fill>0.
-	ash.draw(scene,fill,t>2.37)
+	ash.draw(scene,fill,t>1.10)
 	var pass_to_player := smoothstep(.275,.995,t)
 	var up := smoothstep(.244,.547,t)*(1.-smoothstep(.713,1.021,t))
 	match outcome:

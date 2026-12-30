@@ -133,6 +133,8 @@ func start() -> void:
 			if not point.is_finite() or not orient.is_finite(): return fail("non-finite body")
 			pose_row.append("%.6f %.6f %.6f %.6f %.6f %.6f %.6f"%[point.x,point.y,point.z,orient.x,orient.y,orient.z,orient.w])
 		balance.store_line(" ".join(pose_row))
+		if id=="borrowed_boots" and i>=112 and props.footwear.scene.visible:
+			return fail("boots still in card lane")
 		if notice!=null and i>=2 and notice._panel.is_visible_in_tree():
 			return fail("achievement obscures the event")
 		if i==46: cards[slot].grab_focus()

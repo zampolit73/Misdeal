@@ -44,6 +44,8 @@ func run() -> void:
 	var peak := Vector3.ZERO
 	var lean_peak := 0.
 	var drive_peak := 0.
+	var fastest_release := 0.
+	var settled := 0
 	for fps: int in [24,30,60,120]:
 		var biggest := Vector2.ZERO
 		for count: int in [3,4]:
@@ -68,7 +70,9 @@ func run() -> void:
 						faces.append(face)
 					deal.mount(grip,camera,cards,faces,null)
 					var fired := int(fps*.31) if quick else int(fps*1.98)
-					for tick in range(fired+int(fps*3.08)):
+					var previous: Array[Vector3] = [Vector3.ZERO,Vector3.ZERO]
+					var resting: Array[bool] = [false,false]
+					for tick in range(fired+int(fps*3.16)):
 						var age := float(tick)/fps
 						var after:float=float(tick-fired)/fps if tick>=fired else -1.
 						actor.pose(age,-1,0.)
@@ -102,9 +106,31 @@ func run() -> void:
 							if not err.is_finite() or bend.x*(float(h)*2.-1.)<0.0:
 								failures += 1
 							peak = peak.max(err)
+							# A hand releases only its final stack. Keep collecting on
+							# the original clock, then settle on the upper sheet.
+							var tip: Vector3 = grip.pad(h)
+							var last: int = deal.last_take[h]
+							if last>=0:
+								var layer: int = deal.take_order[last]
+								var phase := after-Deal.RETURN_AT-.075*h-Deal.STEP*layer
+								if phase>=Deal.RELEASE and not (deal.collected & (1<<last)):
+									failures+=1
+								if phase>=Deal.STACKED+1.0/fps:
+									var speed: float = tip.distance_to(previous[h])*fps/24.
+									fastest_release = maxf(fastest_release,speed)
+									var low := tip.y
+									for finger in range(1,5):
+										low = minf(low,grip.pad(h,finger).y)
+									var level := 1.18+.036*layer
+									if low<level-.0001: failures+=1
+									if after>=3.06:
+										if absf(low-level)>.0001: failures+=1
+										resting[h] = true
+							previous[h] = tip
 						actor.event_arms.restore(rig)
 						if rig.get_bone_pose(actor.chest)!=chest_before or rig.get_bone_pose(actor.head)!=head_before:
 							failures += 1
+					settled += int(resting[0])+int(resting[1])
 					var wanted:int=((1<<count)-1)^(1<<slot)
 					var good:bool=(deal.chosen==slot and deal.collected==wanted
 						and deal.rolled_in==wanted and deal.pressed_mask==wanted
@@ -121,6 +147,8 @@ func run() -> void:
 	print("BONE_ERRORS ",peak)
 	print("CHEST_CLAVICLE ",lean_peak," ",drive_peak)
 	if peak.length()>.0001 or lean_peak<.04 or drive_peak<.025: failures += 1
+	print("RELEASE ",fastest_release," RESTING ",settled)
+	if settled!=2*runs or fastest_release>.46: failures+=1
 	print("CHOICES ",runs," FAILED ",failures)
 	stage.free()
 	actor.free()
