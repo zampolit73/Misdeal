@@ -39,8 +39,8 @@ func _cue(key: String, clip: String, db: float, pitch: float) -> void:
 	if sound!=null: sound.play_scene_cue(host,clip,db,pitch)
 
 func _reach(h: int, goal: Vector3, t: float, start:=.192, release:=1.053, curl:=.421, purse:=false) -> void:
-	# Clear the boot shaft on the way in. The purse has already travelled
-	# back outside the rim on release, so let the hand follow a lower arc.
+	# Clear the boot shaft on the way in. The purse moves inside the
+	# opening and comes down along a lower arc on release.
 	var returning_purse := purse and t>release
 	var withdraw := .236 if returning_purse else .177
 	var w := smoothstep(start-.177,start,t)*(1.-smoothstep(release,release+withdraw,t))
@@ -48,7 +48,7 @@ func _reach(h: int, goal: Vector3, t: float, start:=.192, release:=1.053, curl:=
 	# Climb beside the outer edge first, then cross the rim. GRASP blends
 	# the wrist by w, so the apex must arrive before the midpoint of the reach.
 	var side := 2.*h-1.
-	var lift := .686 if h==0 else (1.02 if returning_purse else 1.312)
+	var lift := .686 if h==0 else (.81 if purse else 1.312)
 	var arc := Vector3(.673*side,lift,0.)*sin(w*PI)
 	hands.reach(h,w,goal+arc,curl,.89,.213)
 	if w>.999:
@@ -90,7 +90,9 @@ func _pay(t: float) -> void:
 	var high := smoothstep(.171,.299,t)*(1.-smoothstep(.971,1.088,t))
 	var pour := smoothstep(.39,.486,t)*(1.-smoothstep(.786,.862,t))
 	bag.visible = t>=.18 and t<=1.08
-	bag.position = Vector3(lerpf(.90,.114,smoothstep(0.,.64,out)),.867+.492*high,lerpf(-.92,.02,smoothstep(.52,1.,out)))
+	# Approach from the inside, in front of the shoulder. The old path
+	# took the wrist behind the shoulder as the hand crossed the boot.
+	bag.position = Vector3(lerpf(.55,.114,out),.867+.492*high,lerpf(.16,.02,out))
 	bag.rotation.z = .135*pour*sin(31.*t)
 	kit.mouth.scale.x = .61+.47*pour
 	kit.mouth.scale.z = .61+.47*pour

@@ -452,6 +452,10 @@ func _process(delta: float) -> void:
 		prop.grip.prepare(prop_age,after,selected)
 		prop.advance(prop_age,after,selected,reaction,delta)
 	deal.advance(age,after)
+	# The prop and the returning cards can both write the same wrist.
+	# Only the final pose owns elbow placement.
+	var actor = stage.body_study
+	actor.event_arms.solve(actor.rig,actor.elbows,actor.wrists)
 	if id in ACT_ONE.FINALE and prop.visible:
 		prop.cabinet.trace()
 	if id=="borrowed_boots" and prop.visible:
@@ -462,6 +466,13 @@ func _process(delta: float) -> void:
 		# Sample the final hand pose after both the prop and card solvers.
 		prop.ground.trace(prop.grip,prop.scenery,prop_age,prop.after)
 	queue_redraw()
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(stage) and is_instance_valid(stage.body_study):
+		var actor = stage.body_study
+		if is_instance_valid(actor.rig):
+			actor.event_arms.restore(actor.rig)
 
 
 func _draw() -> void:
