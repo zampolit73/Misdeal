@@ -85,6 +85,8 @@ func _close() -> void:
 	if close_button.disabled:
 		return
 	UI_MOTION.stop(frame)
+	if frame.has_node("TurningLeaf"):
+		frame.get_node("TurningLeaf").finish()
 	set_process_input(false)
 	set_process_unhandled_input(false)
 	close_button.disabled = true
@@ -98,10 +100,17 @@ func _close() -> void:
 
 
 func _select_role(role: String, animate: bool = true) -> void:
+	var leaf := frame.get_node_or_null("TurningLeaf")
+	if leaf != null:
+		if animate and role != current_role:
+			var order := ["knight", "ranger", "mage"]
+			leaf.lift(1 if order.find(role) > order.find(current_role) else -1)
+		elif not animate:
+			leaf.finish()
 	current_role = role
 	_refresh_role_buttons()
 	_refresh_hero()
-	if animate:
+	if animate and leaf == null:
 		_animate_role_switch(role)
 
 func _animate_open() -> void:
