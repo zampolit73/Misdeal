@@ -169,3 +169,41 @@ func test_stopping_horn_weakens_only_garts_second_wave_shooter() -> void:
 	assert_eq(shooter.max_hp, 88.0)
 	assert_false(RUN.BOSS.has("late_escort"))
 	battle.free()
+
+func test_covered_lines_scale_for_parties_without_changing_the_catalog_or_reserve() -> void:
+	var battle := preload("res://scripts/dev/act2_deck_battle.gd").new()
+	var shooter := preload("res://resources/units/road_deserter_crossbow.tres")
+	var shield := preload("res://resources/units/royal_deserter_shield.tres")
+	road.active = RUN.BOSS
+	battle.road_card = road.combat_card()
+	assert_eq(battle._opening_pattern(), "sc")
+	for role in ["ranger", "mage"]:
+		RunState.recruit_companion(role, "road balance")
+		battle.battle_wave_index = 1
+		assert_eq(battle._opening_pattern(), "scc")
+		assert_eq(battle._patrol_unit_data(shield).max_hp, 106.25)
+		var local := battle._patrol_unit_data(shooter)
+		assert_eq(local.damage, 13.0)
+		assert_eq(local.attack_range, 315.0)
+		assert_almost_eq(local.attack_interval, 1.35, 0.001)
+		battle.battle_wave_index = 2
+		assert_eq(battle._patrol_unit_data(shooter).damage, 10.0)
+	assert_eq(RUN.BOSS.fight.pattern, "sc")
+	for row in [
+		["act2_white_dust", 315.0, 1.35, 12.0],
+		["act2_pine_marks", 295.0, 1.45, 11.0],
+		["act2_sealed_granary", 290.0, 1.45, 17.0],
+		["act2_two_uniforms", 250.0, 1.60, 15.0],
+		["act2_guard_change", 290.0, 1.45, 17.0],
+	]:
+		road.setup(713)
+		_card(row[0])
+		battle.road_card = road.combat_card()
+		battle.battle_wave_index = 1
+		var local := battle._patrol_unit_data(shooter)
+		assert_eq(local.attack_range, row[1], row[0])
+		assert_almost_eq(local.attack_interval, row[2], 0.001, row[0])
+		assert_eq(local.damage, row[3], row[0])
+	assert_eq(shield.max_hp, 150.0)
+	assert_eq(shooter.damage, 15.0)
+	battle.free()

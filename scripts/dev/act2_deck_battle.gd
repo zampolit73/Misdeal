@@ -79,6 +79,8 @@ const DOUBLE_CROSSBOW := ["act2_pine_marks", "act2_white_dust"]
 const PAIRED_ENCOUNTERS := ["act2_two_uniforms", "act2_false_pass", "act2_broken_signpost", "act2_sack_under_canvas", "act2_mill_channel", "act2_flour_on_boots", "act2_night_collectors", "act2_convoy_in_ditch"] + DOUBLE_CROSSBOW
 var paired_melee: BattleUnit
 var paired_partner: BattleUnit
+var gart_second_shooter: BattleUnit
+var _shown_second_target: BattleUnit
 var _shown_blade_target: BattleUnit
 var _shown_partner_target: BattleUnit
 var gart_actor: BattleUnit
@@ -103,6 +105,7 @@ func _load_selected_encounter() -> EncounterData:
 	var fight: Dictionary = road_card.fight
 	if fight.get("native", false):
 		return super._load_selected_encounter()
+	var opening := _opening_pattern()
 	var data := EncounterData.new()
 	data.encounter_id = road_card.id
 	data.title = road_card.title
@@ -111,11 +114,11 @@ func _load_selected_encounter() -> EncounterData:
 	data.planning_hint = road_card.get("planning_hint", "")
 	data.planning_hint_detail = road_card.get("planning_hint_detail", "")
 	data.arena_id = "act2_golden_harvest"
-	data.enemy_unit_paths = PackedStringArray(_paths(fight.pattern))
-	data.enemy_names = PackedStringArray(_names(fight.pattern))
-	data.enemy_positions = PackedVector2Array(FORMATIONS[int(fight.formation)].slice(0, fight.pattern.length()))
+	data.enemy_unit_paths = PackedStringArray(_paths(opening))
+	data.enemy_names = PackedStringArray(_names(opening))
+	data.enemy_positions = PackedVector2Array(FORMATIONS[int(fight.formation)].slice(0, opening.length()))
 	if fight.get("alternate", false):
-		data.alternate_enemy_positions = PackedVector2Array(FORMATIONS[2].slice(0, fight.pattern.length()))
+		data.alternate_enemy_positions = PackedVector2Array(FORMATIONS[2].slice(0, opening.length()))
 		data.alternate_formation_hint = "Щитоносец меняет подход, стрелок и знаменосец меняют линии." if BANNER in data.enemy_unit_paths else "Стрелок выходит с ближней стороны, заслон держит дальнюю."
 	# F6-only controlled tactical comparison: same roster, a nearer medic.
 	if granary_formation_preview and road_card.id == "act2_sealed_granary":
@@ -170,6 +173,9 @@ func _load_selected_encounter() -> EncounterData:
 			if road_card.get("late_escort",false) and CROSSBOW in data.second_wave_unit_paths:
 				reserve = "Гарт и ослабленный арбалетчик"
 			data.planning_hint_detail = "Во второй волне — %s. Перед ней можно переставить отряд." % reserve
+			if opening == "scc":
+				data.planning_hint = "Щитоносец и два арбалетчика"
+				data.planning_hint_detail = "Против стрелков попробуйте «Охоту на поддержку». " + data.planning_hint_detail
 			data.second_wave_planning_hint = "Разведите бойцов · топор заденет соседей"
 			data.second_wave_hint = "%s. Топор заденет соседей цели. При 50%% здоровья Гарт впадает в ярость." % reserve
 			if RunState.party_roles == ["mage"]:
@@ -233,11 +239,49 @@ func _get_placement_regions() -> Array[Rect2]:
 		return [PLAYER_PLACEMENT_BOUNDS.intersection(_get_combat_bounds())]
 	return super._get_placement_regions()
 
+func _opening_pattern() -> String:
+	if road_card.id == RUN.BOSS_ID and RunState.get_party_size() > 1:
+		return "scc"
+	return road_card.fight.pattern
+
+# Only a crossbow covered by a shield or medic in this wave gets the bonus.
+# Gart's reserve is governed solely by the horn and the deserters.
+const LINE_HP := [1.0, 1.10, 1.20, 1.25]
+const LINE_RANGE := [0.0, 20.0, 40.0, 65.0]
+const LINE_INTERVAL := [0.0, 0.10, 0.15, 0.25]
+
+func _line_rank() -> int:
+	if RunState.get_party_size() < 2 or int(road_card.tier) == 0:
+		return 0
+	if road_card.id == RUN.BOSS_ID:
+		return 0 if battle_wave_index == 2 else 3
+	var pattern: String = road_card.fight.get("wave", "") if battle_wave_index == 2 else _opening_pattern()
+	if pattern.contains("c") and (pattern.contains("s") or pattern.contains("m")):
+		return int(road_card.tier)
+	return 0
+
 func _patrol_unit_data(data: UnitData) -> UnitData:
-	# Native and garrison encounters retain authored stats.
-	if road_card.fight.get("native", false) or road_card.fight.get("garrison", false):
+	if road_card.fight.get("native", false):
 		return data
 	if data.visual_role not in ["royal_deserter_shield", "road_deserter_crossbow"]:
+		return data
+	var rank := _line_rank()
+	var base := _base_patrol_data(data)
+	if rank == 0:
+		return base
+	if base == data:
+		base = data.duplicate() as UnitData
+		base.set_meta("archive_enemy_id", data.resource_path.get_file().get_basename())
+	if base.visual_role == "royal_deserter_shield":
+		base.max_hp *= LINE_HP[rank]
+	else:
+		base.damage += rank
+		base.attack_range += LINE_RANGE[rank]
+		base.attack_interval -= LINE_INTERVAL[rank]
+	return base
+
+func _base_patrol_data(data: UnitData) -> UnitData:
+	if road_card.fight.get("garrison", false):
 		return data
 	var source_id := data.resource_path.get_file().get_basename()
 	data = data.duplicate() as UnitData
@@ -336,7 +380,10 @@ func _setup_role_notice() -> void:
 				if actor.visual_role == "royal_deserter_shield":
 					paired_melee = actor
 				elif actor.visual_role == "road_deserter_crossbow":
-					paired_partner = actor
+					if paired_partner == null:
+						paired_partner = actor
+					else:
+						gart_second_shooter = actor
 		role_notice.hide()
 		_update_pair_notice()
 	elif TRAPPER in paths:
@@ -510,9 +557,11 @@ func _update_pair_notice() -> void:
 		return
 	var blade := _paired_target(paired_melee)
 	var partner_target := _paired_target(paired_partner)
-	if blade == _shown_blade_target and partner_target == _shown_partner_target:
+	var second := _paired_target(gart_second_shooter)
+	if blade == _shown_blade_target and partner_target == _shown_partner_target and second == _shown_second_target:
 		return
 	_shown_blade_target = blade
+	_shown_second_target = second
 	_shown_partner_target = partner_target
 	if road_card.id in DOUBLE_CROSSBOW:
 		role_notice.visible = blade != null or partner_target != null
@@ -527,7 +576,13 @@ func _update_pair_notice() -> void:
 	var lines := PackedStringArray()
 	if blade != null:
 		lines.append(paired_melee.display_name.to_upper() + " → " + blade.display_name)
-	if partner_target != null:
+	if second != null and partner_target == second:
+		lines.append("ОБА АРБАЛЕТЧИКА → " + second.display_name)
+	elif second != null and partner_target != null:
+		lines.append("СТРЕЛКИ → %s / %s" % [partner_target.display_name, second.display_name])
+	elif second != null:
+		lines.append("АРБАЛЕТЧИК → " + second.display_name)
+	elif partner_target != null:
 		lines.append(paired_partner.display_name.to_upper() + " → " + partner_target.display_name)
 	role_notice.visible = not lines.is_empty()
 	if role_notice.visible:

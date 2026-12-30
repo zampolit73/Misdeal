@@ -413,7 +413,7 @@ func _verify_approved_arenas(host: Control) -> void:
 		var path := "res://assets/pixel/battle/arenas/act2_southern_road/" + str(expected[card.id])
 		var floor := Rect2(110, 310, 1060, 132)
 		_check(b.battle_backdrop.texture == load(path) and b._get_combat_bounds() == floor, "exact accepted plate and floor " + card.id)
-		_check(b.encounter.encounter_id == card.id and b.units.size() == 3 + str(card.fight.pattern).length(), "full deck roster")
+		_check(b.encounter.encounter_id == card.id and b.units.size() == 3 + (3 if card.id == RUN.BOSS_ID else str(card.fight.pattern).length()), "full deck roster")
 		if card.id in ["act2_white_dust", "act2_sealed_granary", "act2_guard_change"]:
 			_check(not b.encounter.planning_hint.is_empty() and not b.encounter.planning_hint_detail.is_empty(), "scoped counterplay copy " + card.id)
 			if card.id == "act2_white_dust":
@@ -423,8 +423,8 @@ func _verify_approved_arenas(host: Control) -> void:
 					continue
 				var ranged: bool = actor.visual_role == "road_deserter_crossbow"
 				var garrison: bool = card.id != "act2_white_dust"
-				var expected_hp := (88.0 if ranged else 150.0) if garrison else (57.0 if ranged else 85.0)
-				var expected_damage := (15.0 if ranged else 13.0) if garrison else (11.0 if ranged else 10.0)
+				var expected_hp := (88.0 if ranged else 180.0) if garrison else (57.0 if ranged else 93.5)
+				var expected_damage := (17.0 if ranged else 13.0) if garrison else (12.0 if ranged else 10.0)
 				_check(is_equal_approx(actor.max_hp, expected_hp) and is_equal_approx(actor.damage, expected_damage), "scoped authored stats " + card.id)
 		if card.id == RUN.BOSS_ID:
 			_check(b.encounter.second_wave_names[0] == "Гарт" and b.encounter.second_wave_unit_paths[0] == deck.GART_UNIT, "ordinary deck uses the same unique Gart as F6 review")
@@ -656,7 +656,7 @@ func _verify_approved_arenas(host: Control) -> void:
 			_check(b.role_notice.text.begins_with("ГОЛОВОРЕЗ → " + b.units[2].display_name), "False Pass follows closer mage")
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CROSSBOW, deck.CUTTHROAT]) and b.role_notice.text.contains("ГОЛОВОРЕЗ"), "ordinary deck crossbow and cutthroat")
 		elif card.id == RUN.BOSS_ID:
-			_check(b.role_notice.visible and b.role_notice.text.contains("ЩИТОНОСЕЦ →") and b.role_notice.text.contains("АРБАЛЕТЧИК →") and not b.role_notice.text.contains("ГАРТ"), "opening targets without premature axe warning")
+			_check(b.role_notice.visible and b.role_notice.text.contains("ЩИТОНОСЕЦ →") and (b.role_notice.text.contains("ОБА АРБАЛЕТЧИКА →") or b.role_notice.text.contains("СТРЕЛКИ →")) and not b.role_notice.text.contains("ГАРТ"), "opening targets without premature axe warning")
 			_check(b.encounter.second_wave_hint.contains("арбалетчик") == b.encounter.second_wave_unit_paths.has(deck.CROSSBOW), "Gart deployment matches reserve")
 			var heroes := []
 			for actor in b.units:
@@ -749,6 +749,13 @@ func _fight(battle: Control) -> bool:
 	var gart_battle: bool = battle.encounter.encounter_id == RUN.BOSS_ID
 	if gart_battle:
 		Engine.time_scale = 1.0
+		# Send the ranger down the near lane to hunt the two crossbows.
+		var opening := {"knight": Vector2(490, 375), "ranger": Vector2(535, 428), "mage": Vector2(440, 310)}
+		for hero: BattleUnit in battle.units:
+			if hero.team == 0 and opening.has(hero.visual_role):
+				hero.position = hero._clamp_to_placement_regions(opening[hero.visual_role])
+				hero.z_index = int(hero.position.y)
+		preload("res://scripts/battle/planning/battle_plan_presets.gd").apply(battle.combat_plan_controller.plans, "hunt")
 	battle.combat_plan_controller.start_planned_battle()
 	var deadline := Time.get_ticks_msec() + (60000 if battle.encounter.encounter_id == RUN.BOSS_ID else 30000)
 	while not battle.battle_finished and Time.get_ticks_msec() < deadline:
@@ -757,7 +764,8 @@ func _fight(battle: Control) -> bool:
 				# Use the readable counterplay instead of the old always-assault
 				# fixture; no synthetic health, rewards, damage or wins.
 				battle.formation_order_button.pressed.emit()
-				var positions := {"knight": Vector2(510, 365), "ranger": Vector2(410, 406), "mage": Vector2(360, 334)}
+				preload("res://scripts/battle/planning/battle_plan_presets.gd").apply(battle.combat_plan_controller.plans, "assault")
+				var positions := {"knight": Vector2(510, 372), "ranger": Vector2(492, 428), "mage": Vector2(476, 312)}
 				for hero: BattleUnit in battle.units:
 					if hero.team == 0 and hero.alive and positions.has(hero.visual_role):
 						print("ROUTE_GART_WAVE2 ", hero.visual_role, " hp=", hero.hp, "/", hero.max_hp)
