@@ -493,6 +493,7 @@ func _setup_threadbare_theatre_tethers() -> void:
 	thread_tether_controller = THREAD_TETHER_SCRIPT.new() as ThreadTetherController
 	units_layer.add_child(thread_tether_controller)
 	thread_tether_controller.configure(master, puppets)
+	thread_tether_controller.bind_stage(battle_backdrop.theatre_loft, enemy_formation_variant)
 
 
 func _setup_funeral_procession_rite() -> void:
@@ -1537,6 +1538,8 @@ func _caption_shift(_unit: BattleUnit) -> Vector2:
 func _layout_unit_captions() -> void:
 	if is_instance_valid(_ritual_stage) and _ritual_stage.layout():
 		return
+	if thread_tether_controller != null:
+		thread_tether_controller.project_cast(combat_elapsed)
 	var visible_units: Array[BattleUnit] = []
 	for unit in units:
 		if is_instance_valid(unit) and unit.alive:

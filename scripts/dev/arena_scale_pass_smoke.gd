@@ -224,6 +224,39 @@ func _run() -> void:
 			if id == "threadbare_theatre":
 				_check(battle.units.any(func(u: Node) -> bool: return u.visual_role == "knight" and u.position.x >= 250.0), "Knight away from painted ladder")
 				_check(enemies.all(func(u: Node2D) -> bool: return u.position.x <= 1055.0), "Theatre right units clear the machine")
+				var rig: Node2D = battle.battle_backdrop.theatre_loft
+				var control: ThreadTetherController = battle.thread_tether_controller
+				_check(is_instance_valid(rig) and rig.controller == control, "Theatre mounted on approved plate")
+				if is_instance_valid(rig):
+					var facade: TextureRect = battle.battle_backdrop
+					var feet := control.marionettes[0].position
+					_check(control.shift.x == (-146.0 if formation == 0 else 0.0), "Only Curtain splits the silhouettes")
+					control.project_cast(1.4)
+					_check(control.shift == Vector2.ZERO and feet == control.marionettes[0].position, "Only the canvas moved")
+					control.start_threads()
+					facade.advance_living(0.65)
+					_check(rig.pulls == Vector2.ONE and control.connections_made == 2, "Both bars are pulled by live tethers")
+					facade.set_living_paused(true)
+					var frozen: float = rig.clock
+					facade.advance_living(1.0)
+					_check(rig.clock == frozen, "Pause holds rig")
+					facade.set_living_paused(false)
+					control.marionettes[0].position.x -= 380
+					control.refresh_links()
+					facade.advance_living(0.5)
+					_check(rig.pulls == Vector2.DOWN and control.connections_broken == 1, "Only the released bar recoils")
+					control.stop_threads()
+					facade.advance_living(0.5)
+					_check(rig.pulls == Vector2.ZERO, "Free bars after release")
+					facade.set_living_enabled(false)
+					_check(not rig.visible, "Static stage")
+					facade.set_living_enabled(true)
+					facade.finish_living_arena(false)
+					frozen = rig.clock
+					facade.advance_living(1.0)
+					_check(rig.visible and rig.clock == frozen, "Final curtain stays put")
+					facade.set_arena_id("threadbare_theatre","")
+					_check(not is_instance_valid(rig) and facade.theatre_loft == null, "No rig on fallback art")
 			elif id == "firing_square":
 				_check(enemies.all(func(u: Node2D) -> bool: return u.position.x <= 1060.0), "Square right edge clear")
 				_check(battle.encounter.second_wave_positions[1].x == 1040.0, "Square reserve uses safe right slot")
