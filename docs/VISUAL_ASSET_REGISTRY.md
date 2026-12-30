@@ -1,5 +1,7 @@
 **Borrowed Boots · 2026-12-30.** Original procedural lasts, stitched welts, laces, buckles, hobnails, leather purse, brass coins and carrying loops in `scripts/event/boots_kit.gd`. Motion and contact in `scripts/event/boots_rite.gd`. Shapes follow the approved in-project `assets/pixel/events/final_five/borrowed_boots` illustrations. Reuses existing PBR maps, ash, hand solver and sound cues. No new external assets.
 
+**Death Wager V2 · 2026-12-30.** The gallery in `scripts/battle/wager_motion.gd` samples the existing [approved hall](qa/arena_scale_pass/production.md) and uses an original procedural rotating coin in `shaders/death_wager.gdshader`. No new imports, external assets or sounds.
+
 **Seamstress · 2026-12-30.** Original indexed cloth, scissors, linen, skeletal hand and candle in `scripts/event/banner_cloth.gd`, `banner_kit.gd`, `banner_rite.gd` and `shaders/banner_weave.gdshader`. Heraldic mark, colour and wear follow the existing `assets/pixel/events/final_five/banner_seamstress/` illustrations. Reuses in-project surface maps, Keeper rig, ash reveal and audio. No imported assets.
 
 **Rattling Bridge · 2026-12-29.** Original runtime geometry and motion in `scripts/event/bridge_kit.gd` and `scripts/event/bridge_rite.gd`, based on the approved in-project bridge illustration. Existing finish, ash, coin dies, hand rig and sound cues. No new external assets.
