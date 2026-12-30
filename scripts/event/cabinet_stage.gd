@@ -116,8 +116,11 @@ func confirm(action: String, paid: int) -> void:
 		outcome = action
 		payment = paid
 
-func hold(h: int, part: Node3D, offset: Vector3, curl:=.398, start:=.194, release:=1.06) -> void:
-	var w := smoothstep(start-.18,start,t)*(1.-smoothstep(release,release+.174,t))
+func hold(h: int, part: Node3D, offset: Vector3, curl:=.398, start:=.194, release:=1.06,
+		approach:=.18, withdraw:=.174) -> void:
+	# Longer free travel for a cross-body reach. Preserve the first and
+	# last frame of the grip. Both ends still follow the moving fitting.
+	var w := smoothstep(start-approach,start,t)*(1.-smoothstep(release,release+withdraw,t))
 	if w<=0.: return
 	var goal := part.to_global(offset)
 	# Pass around the rim, then settle vertically. A lighter return avoids

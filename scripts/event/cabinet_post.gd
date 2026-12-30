@@ -117,7 +117,7 @@ func pose() -> void:
 		letter.scale = Vector3.ONE*(1.-.418*draw)
 		letter.rotation.z = -.21*sin(PI*draw)-.114*flight
 		letter.visible = right.visible
-		hold(1,letter,Vector3(.551,.062,.206),.346,.4,.9)
+		hold(1,letter,Vector3(.551,.062,.206),.346,.4,.9,.342)
 		cue("wings","paper",.911,-12.,1.13)
 		cue("wings2","paper",1.211,-16.,1.32)
 	elif read:
@@ -126,7 +126,7 @@ func pose() -> void:
 		letter.position.y += .178*sin(PI*show)
 		letter.rotation.x = .961*show
 		flap.rotation.x = -2.895*show
-		hold(1,letter,Vector3(.561,.059,-.023),.386,.405,1.124)
+		hold(1,letter,Vector3(.561,.059,-.023),.386,.405,1.124,.342)
 		cue("open","paper",.558,-10.,.83)
 		cue("fold","paper",1.389,-15.,.76)
 	else:

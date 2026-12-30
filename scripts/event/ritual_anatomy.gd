@@ -12,6 +12,36 @@ const FLARE := 0.56
 const MIN_SPAN := 0.84
 const MAX_SPAN := UPPER + FOREARM - 0.022
 
+# Signed weight at the first contact and at the transfer, then effort.
+# Negative is screen left. Small tools are worked from the wrist. The
+# balanced props press down on both shoulders instead of alternating.
+const WEIGHT := {
+	"whispering_well": Vector3(-.70,.61,.62),
+	"lost_purse": Vector3(-.42,.52,.66),
+	"black_altar": Vector3(-.74,-.32,.80),
+	"chained_prisoner": Vector3(.18,-.46,.81),
+	"last_camp": Vector3(-.51,.31,.83),
+	"moon_seal": Vector3(-.25,.73,.87),
+	"echo_crypt": Vector3(.0,.0,.88),
+	"faceless_card": Vector3(-.12,.34,.68),
+	"blood_ledger": Vector3(.78,.35,.96),
+	"broken_crown": Vector3(.06,-.14,.81),
+	"ash_rest": Vector3(-.65,.25,.76),
+	"jack": Vector3(-.62,.71,.78),
+	"rattling_bridge": Vector3(.69,-.39,.85),
+	"banner_seamstress": Vector3(-.26,.78,.68),
+	"borrowed_boots": Vector3(-.35,.44,.35),
+	"gravedigger_shop": Vector3(-.34,.93,.59),
+	"candle_seller": Vector3(.31,-.18,.53),
+	"curse_forge": Vector3(.83,-.48,.73),
+	"bone_tax": Vector3(.08,.48,.78),
+	"false_weights": Vector3(-.65,.29,.68),
+	"debtor_bones": Vector3(-.21,.29,.48),
+	"wizard_tithe": Vector3(.32,-.47,.57),
+	"unsent_letters": Vector3(-.43,.93,.79),
+	"last_signal": Vector3(-.24,.99,.73),
+}
+
 var _bones: Array[int] = []
 var _positions: Array[Vector3] = []
 var _rotations: Array[Quaternion] = []
@@ -30,23 +60,74 @@ func restore(rig: Skeleton3D) -> void:
 	_rotations.clear()
 
 
-func solve(rig: Skeleton3D, elbows: Array[int], wrists: Array[int]) -> void:
+func _save(rig: Skeleton3D, bone: int) -> void:
+	_bones.append(bone)
+	_positions.append(rig.get_bone_pose_position(bone))
+	_rotations.append(rig.get_bone_pose_rotation(bone))
+
+
+# Work from the prop clock. Waiting for a choice must not play an outcome
+# or accumulate a drift. The torso settles first and releases last.
+func _load(rig: Skeleton3D, elbows: Array[int], palms: Array[Transform3D],
+		head: int, cue: Vector3, age: float, after: float) -> void:
+	var settle := smoothstep(.12,.96,age)
+	var attack := smoothstep(.0,.34,after)
+	var pass_over := smoothstep(.36,.96,after)
+	var follow := 1.0-smoothstep(.99,1.67,after)
+	var load_amount := (.22*settle+.78*attack)*follow
+	if load_amount<=0.: return
+	var chest := rig.get_bone_parent(rig.get_bone_parent(elbows[0]))
+	_save(rig,chest)
+	_save(rig,head)
+	var lean := cue.z*load_amount
+	var side := lerpf(cue.x,cue.y,pass_over)*load_amount
+	var press := lean*(1.0-.34*pass_over)
+	var pitch := .155*press
+	var twist := -.148*side
+	var bank := -.082*side
+	var turn := Quaternion(Vector3.UP,twist)*Quaternion(Vector3.BACK,bank)*Quaternion(Vector3.RIGHT,pitch)
+	rig.set_bone_pose_position(chest,rig.get_bone_pose_position(chest)+Vector3(.106*side,-.061*press,.045*lean))
+	rig.set_bone_pose_rotation(chest,(turn*rig.get_bone_pose_rotation(chest)).normalized())
+	# Keep watching the work as the breastbone turns under the hood.
+	var counter := Quaternion.IDENTITY.slerp(turn.inverse(),.51)
+	rig.set_bone_pose_rotation(head,(counter*rig.get_bone_pose_rotation(head)).normalized())
+
+	for hand in 2:
+		var shoulder := rig.get_bone_parent(elbows[hand])
+		var sign_x := 2.0*hand-1.
+		var hand_pos := rig.to_global(palms[hand].origin)
+		var pivot := rig.to_global(rig.get_bone_global_pose(shoulder).origin)
+		var span := hand_pos-pivot
+		# The clavicle raises with a lifted hand and slides forward on
+		# a reach. Retract it for a close grip so the cuff clears the chest.
+		var up := smoothstep(-1.56,-.12,span.y)
+		var forward := smoothstep(.77,1.96,span.z)
+		var drive := load_amount*(.51+.49*up)+.23*sign_x*side
+		var slide := Vector3(.038*clampf(span.x,-1.,1.),.112*up-.024,.123*forward-.051)
+		rig.set_bone_pose_position(shoulder,rig.get_bone_pose_position(shoulder)+slide*drive)
+
+
+func solve(rig: Skeleton3D, elbows: Array[int], wrists: Array[int], head := -1,
+		story := "", age := 0., after := -1.) -> void:
 	if not _bones.is_empty(): return
+	# Cache both grips before moving their shared parent.
+	var palms: Array[Transform3D] = []
 	for hand in 2:
 		var elbow := elbows[hand]
-		var wrist := wrists[hand]
-		var shoulder := rig.get_bone_parent(elbow)
-		for bone: int in [shoulder,elbow,wrist]:
-			_bones.append(bone)
-			_positions.append(rig.get_bone_pose_position(bone))
-			_rotations.append(rig.get_bone_pose_rotation(bone))
-		_fit(rig,shoulder,elbow,wrist,2.0*hand-1.0)
+		palms.append(rig.get_bone_global_pose(wrists[hand]))
+		_save(rig,rig.get_bone_parent(elbow))
+		_save(rig,elbow)
+		_save(rig,wrists[hand])
+	if head>=0 and WEIGHT.has(story):
+		_load(rig,elbows,palms,head,WEIGHT[story],age,after)
+	for hand in 2:
+		var elbow := elbows[hand]
+		_fit(rig,rig.get_bone_parent(elbow),elbow,wrists[hand],2.0*hand-1.0,palms[hand])
 
 
-func _fit(rig: Skeleton3D, shoulder: int, elbow: int, wrist: int, side: float) -> void:
+func _fit(rig: Skeleton3D, shoulder: int, elbow: int, wrist: int, side: float, palm: Transform3D) -> void:
 	var chest := rig.get_bone_global_pose(rig.get_bone_parent(shoulder))
 	var root := rig.to_global(rig.get_bone_global_pose(shoulder).origin)
-	var palm := rig.get_bone_global_pose(wrist)
 	var end := rig.to_global(palm.origin)
 	var span := end-root
 	var d := span.length()

@@ -80,7 +80,10 @@ func start() -> void:
 		if props.grip.TASKS.size()!=LIVE.EVENTS.size(): return fail("unexpected grip inventory")
 		for story_id in LIVE.EVENTS:
 			if not props.grip.TASKS.has(story_id) or props.grip.TASKS[story_id].size()!=2: return fail("missing hand pair")
+	var actor = stage.body_study
+	if not actor.event_arms.WEIGHT.has(id): return fail("missing weight transfer")
 	var path := FileAccess.open(out.path_join("motion.tsv"),FileAccess.WRITE)
+	var balance := FileAccess.open(out.path_join("balance.tsv"),FileAccess.WRITE)
 	var board := get_viewport()
 	var capture := OS.get_environment("CHECK_ONLY")!="1"
 	print("FRAMES ",begin," 155")
@@ -110,6 +113,13 @@ func start() -> void:
 			if not pivot.is_finite(): return fail("non-finite shoulder")
 			row.append("%.6f %.6f %.6f"%[pivot.x,pivot.y,pivot.z])
 		path.store_line(" ".join(row))
+		var pose_row := PackedStringArray([str(i)])
+		for bone: int in [actor.chest,actor.head,rig.get_bone_parent(actor.elbows[0]),rig.get_bone_parent(actor.elbows[1])]:
+			var point := rig.get_bone_pose_position(bone)
+			var orient := rig.get_bone_pose_rotation(bone)
+			if not point.is_finite() or not orient.is_finite(): return fail("non-finite body")
+			pose_row.append("%.6f %.6f %.6f %.6f %.6f %.6f %.6f"%[point.x,point.y,point.z,orient.x,orient.y,orient.z,orient.w])
+		balance.store_line(" ".join(pose_row))
 		if notice!=null and i>=2 and notice._panel.is_visible_in_tree():
 			return fail("achievement obscures the event")
 		if i==46: cards[slot].grab_focus()
@@ -132,6 +142,7 @@ func start() -> void:
 			up.pressed = false
 			get_viewport().push_input(up,true)
 	path.close()
+	balance.close()
 	close.queue_free()
 	if live:
 		var deal := stage.get_node("KeeperDeal")

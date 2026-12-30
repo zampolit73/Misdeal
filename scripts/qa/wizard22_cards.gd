@@ -42,6 +42,8 @@ func run() -> void:
 	var runs := 0
 	var failures := 0
 	var peak := Vector3.ZERO
+	var lean_peak := 0.
+	var drive_peak := 0.
 	for fps: int in [24,30,60,120]:
 		var biggest := Vector2.ZERO
 		for count: int in [3,4]:
@@ -81,7 +83,14 @@ func run() -> void:
 						deal.advance(age,after)
 						var left := grip.pad(0)
 						var right := grip.pad(1)
-						actor.event_arms.solve(rig,actor.elbows,actor.wrists)
+						var chest_before := rig.get_bone_pose(actor.chest)
+						var head_before := rig.get_bone_pose(actor.head)
+						var shoulder := rig.get_bone_parent(actor.elbows[1])
+						var support_before := rig.get_bone_pose_position(shoulder)
+						var story := "gravedigger_shop" if quick else "last_signal"
+						actor.event_arms.solve(rig,actor.elbows,actor.wrists,actor.head,story,age,after)
+						lean_peak = maxf(lean_peak,chest_before.origin.distance_to(rig.get_bone_pose_position(actor.chest)))
+						drive_peak = maxf(drive_peak,support_before.distance_to(rig.get_bone_pose_position(shoulder)))
 						for h in 2:
 							var upper := rig.get_bone_parent(actor.elbows[h])
 							var root_pos := rig.to_global(rig.get_bone_global_pose(upper).origin)
@@ -93,6 +102,9 @@ func run() -> void:
 							if not err.is_finite() or bend.x*(float(h)*2.-1.)<0.0:
 								failures += 1
 							peak = peak.max(err)
+						actor.event_arms.restore(rig)
+						if rig.get_bone_pose(actor.chest)!=chest_before or rig.get_bone_pose(actor.head)!=head_before:
+							failures += 1
 					var wanted:int=((1<<count)-1)^(1<<slot)
 					var good:bool=(deal.chosen==slot and deal.collected==wanted
 						and deal.rolled_in==wanted and deal.pressed_mask==wanted
@@ -107,7 +119,8 @@ func run() -> void:
 		print("FREQUENCY ",fps," ",biggest)
 	actor.event_arms.restore(rig)
 	print("BONE_ERRORS ",peak)
-	if peak.length()>.0001: failures += 1
+	print("CHEST_CLAVICLE ",lean_peak," ",drive_peak)
+	if peak.length()>.0001 or lean_peak<.04 or drive_peak<.025: failures += 1
 	print("CHOICES ",runs," FAILED ",failures)
 	stage.free()
 	actor.free()

@@ -71,7 +71,7 @@ func pose() -> void:
 	if salvage:
 		cup.position.x *= .827
 		# Release the far bail before it leaves the left arm's reach.
-		hold(0,loops[0],Vector3(0,0,-.184),.47,.19,.791)
+		hold(0,loops[0],Vector3(0,0,-.184),.47,.19,.791,.18,.368)
 		hold(1,loops[1],Vector3(0,0,-.184),.47,.201,1.047)
 		cue("socket","metal",.36,-14.,.811)
 		cue("land","wood-step",1.007,-13.,.792)

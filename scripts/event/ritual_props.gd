@@ -480,8 +480,9 @@ func _direct_well() -> void:
 				carry_samples += 1
 				carry_error = maxf(carry_error,grip.pad(hand).distance_to(handle))
 	# Follow the actual rotating wood in world space, including the return
-	# stroke. Release before the dealer takes back the unchosen Tarot.
-	var wind := smoothstep(0.92,1.30,age)*(1.0-smoothstep(1.20,1.32,after))
+	# stroke. Blend the free arm into the approach to the unchosen
+	# Tarot. The crank has stopped at 1.20 and card contact is at 1.49.
+	var wind := smoothstep(0.92,1.30,age)*(1.0-smoothstep(1.20,1.435,after))
 	if wind>0.0:
 		var aim := crank.global_position+Vector3(0.0,0.041,0.04)
 		grip.reach(0,wind,aim,0.88,0.54+0.12*sin(axle.rotation.x),0.76+0.2*cos(axle.rotation.x))

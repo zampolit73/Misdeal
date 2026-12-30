@@ -104,7 +104,7 @@ func _lesson(idx: int) -> void:
 		tube.rotation = Vector3(-.1+.152*u,.055-.37*u,-.236*lift)
 	hold(0,left,Vector3(-.851,.389,.649))
 	if take:
-		hold(1,scrolls[idx],Vector3(0,.341,.016),.438,.447,1.133)
+		hold(1,scrolls[idx],Vector3(0,.341,.016),.438,.447,1.133,.374)
 		light_at = scrolls[idx].position+Vector3(0,.591,.422)
 		burst_note(idx)
 		cue("page","paper",.502,-13.,.824)
