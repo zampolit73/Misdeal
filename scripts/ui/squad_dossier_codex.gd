@@ -108,7 +108,8 @@ static func apply(scene: Control) -> bool:
 				child.hide()
 	var title := frame.get_node("Title") as Label
 	_label(title, 18, GOLD, HORIZONTAL_ALIGNMENT_CENTER)
-	_place(title, 49, 20, 183, 35)
+	title.add_theme_stylebox_override("normal", _plate(Color("200e0bd9"), Color("875428"), 1, 4))
+	_place(title, 62, 20, 165, 34)
 	var close := frame.get_node("CloseButton") as Button
 	_place(close, 1169, 15, 45, 40)
 	close.text = "X"
@@ -128,7 +129,14 @@ static func apply(scene: Control) -> bool:
 		hi.color = GOLD
 		hi.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		button.add_child(hi)
-		_place(hi,14,53,204,2)
+		_place(hi,14,52,204,3)
+		var jewel := ColorRect.new()
+		jewel.color = Color("ffe6ac")
+		jewel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hi.add_child(jewel)
+		_place(jewel,98,-3,8,8)
+		jewel.pivot_offset = Vector2(4,4)
+		jewel.rotation = PI*0.25
 		button.get_node("D414SelectedBar").hide()
 		var mini := button.get_node("MiniPortrait") as TextureRect
 		_place(mini, 7, 6, 54, 43)
@@ -215,18 +223,21 @@ static func apply(scene: Control) -> bool:
 		state.clip_text = true
 		state.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_place(frame.get_node("BuildList"),708,225,472,99)
-	_place(frame.get_node("RelicsList"),708,509,451,94)
+	_place(frame.get_node("RelicsList"),708,509,393,98)
 	for path in ["BuildList","RelicsList"]:
 		var list := frame.get_node(path) as RichTextLabel
 		list.add_theme_font_override("normal_font", _serif)
 		list.add_theme_font_override("bold_font", TYPE.face(true))
-		list.add_theme_font_size_override("normal_font_size",19)
-		list.add_theme_font_size_override("bold_font_size",19)
+		list.add_theme_font_size_override("normal_font_size",18)
+		list.add_theme_font_size_override("bold_font_size",18)
 		list.add_theme_color_override("default_color",UMBER)
 		list.add_theme_constant_override("line_separation",3)
 		list.scroll_active = true
 		var bar := list.get_v_scroll_bar()
-		bar.add_theme_stylebox_override("scroll",_plate(Color("ab6c3430"),Color.TRANSPARENT,0,1))
+		var rail := _plate(Color("ab6c3442"),Color.TRANSPARENT,0,2)
+		rail.set_content_margin_all(5)
+		bar.add_theme_stylebox_override("scroll",rail)
+		bar.custom_minimum_size.x = 11.0
 		for state in ["grabber","grabber_highlight","grabber_pressed"]:
 			var grip := _plate(Color("733521") if state == "grabber" else OX, UMBER,1,4)
 			grip.set_content_margin_all(5)
@@ -283,6 +294,7 @@ static func refresh(scene: Control, role: String, available: bool) -> void:
 	if available:
 		stats.text = _stats(RunState.get_effective_hero_stats(role), RunState.get_hero_current_hp(role))
 	else:
+		stats.text = stats.text.replace("#8f8583","#d4bd9c")
 		description.text = str(BASE_DOSSIER.ROLE_NOTES.get(role, ""))
 		stats.tooltip_text = ""
 		specialization.tooltip_text = ""
@@ -334,7 +346,7 @@ static func refresh(scene: Control, role: String, available: bool) -> void:
 			painted = painted.replace(color,"#741e14")
 		for color in ["#bcae9e","#756b68","#b99a90","#9b8070"]:
 			painted = painted.replace(color,"#342012")
-		list.text = painted.replace("#9cbf97","#23542b")
+		list.text = painted.replace("#9cbf97","#214424")
 		list.scroll_to_line(0)
 
 static func _number(value: float, decimals: int) -> String:

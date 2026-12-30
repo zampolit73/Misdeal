@@ -102,12 +102,34 @@ func run() -> void:
 	assert(list.get_parsed_text().contains("КРОВАВЫЙ ОСЕЛОК"))
 	report("long")
 	save_still("small")
-	list.get_v_scroll_bar().value = list.get_v_scroll_bar().max_value
+	var bar := list.get_v_scroll_bar()
+	print("RELIC SCROLL ", bar.visible, " ",bar.size, " ",bar.max_value)
+	var cursor := list.get_global_rect().get_center()
+	var move := InputEventMouseMotion.new()
+	move.position = cursor
+	root.push_input(move, true)
+	for down in [true,false]:
+		var wheel := InputEventMouseButton.new()
+		wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
+		wheel.position = cursor
+		wheel.global_position = cursor
+		wheel.pressed = down
+		root.push_input(wheel, true)
+	for i in 4: await tick()
+	print("SCROLL WHEEL ",bar.value)
+	bar.value = bar.max_value
 	var build := dossier.get_node("Frame/BuildList") as RichTextLabel
 	build.get_v_scroll_bar().value = build.get_v_scroll_bar().max_value
 	await tick()
 	save_still("end")
 	assert(list.get_v_scroll_bar().value > 0.0)
+	press(KEY_2)
+	for i in 23:
+		await tick()
+		if i in [5,10,14]: save_still("turn960_%d" % i)
+	assert(dossier.current_role == "ranger")
+	dossier.call("_select_role","knight",false)
+	for i in 4: await tick()
 	press(KEY_2)
 	await tick()
 	press(KEY_3)
