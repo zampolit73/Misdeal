@@ -416,6 +416,7 @@ func _present_development() -> void:
 			continue
 		offers.append({
 			"index": index,
+			"upgrade_id": id,
 			"title": upgrade_title_labels[index].text,
 			"role": upgrade_role_labels[index].text,
 			"art": upgrade_portraits[index].texture,

@@ -3,6 +3,8 @@ extends Control
 signal chosen(index: int)
 signal inspect_input(event: InputEvent, index: int)
 
+const FORECAST := preload("res://scripts/reward/upgrade_forecast.gd")
+var _forecast: FORECAST
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
 const PRINTED := preload("res://scripts/ui/tarot_printed_face.gd")
 const PRINTED_POSITIVE := Color("#344129")
@@ -42,12 +44,16 @@ func build(offers: Array[Dictionary], title: String, stage: String, hint: String
 		else:
 			var button := _build_card(slot, offers[position_in_offer], design.colors)
 			button.modulate.a = 0.0
-			create_tween().tween_property(button, "modulate:a", 1.0, 0.22)
+			create_tween().tween_property(button, "modulate:a", 1.0, 0.14).set_delay(0.04*position_in_offer)
 	for i in _buttons.size():
 		var button := _buttons[i]
 		button.focus_neighbor_left = button.get_path_to(_buttons[posmod(i - 1, _buttons.size())])
 		button.focus_neighbor_right = button.get_path_to(_buttons[(i + 1) % _buttons.size()])
 	if not _buttons.is_empty():
+		if _printed_pilot:
+			_forecast = FORECAST.new()
+			add_child(_forecast)
+			_forecast.arrange(offers, _buttons)
 		_buttons[0].grab_focus()
 
 
@@ -85,7 +91,10 @@ func _build_card(slot: Dictionary, offer: Dictionary, _colors: Dictionary) -> Bu
 		cta.get_node("Caption").text = "ВЫБРАНО" if _locked and _picked == index else "ВЫБРАТЬ"
 		if _printed_pilot:
 			cta.self_modulate = Color("#795737")
-			cta.get_node("Caption").add_theme_color_override("font_color", PRINTED_DISABLED if button.disabled and _picked != index else PRINTED.INK)
+			var ink_color := PRINTED_DISABLED if button.disabled and _picked != index else PRINTED.INK
+			var backing := cta.get_node_or_null("Vermilion") as Panel
+			if backing != null and backing.visible: ink_color = Color("fff0c6")
+			cta.get_node("Caption").add_theme_color_override("font_color", ink_color)
 	button.mouse_entered.connect(refresh)
 	button.mouse_exited.connect(refresh)
 	button.focus_entered.connect(refresh)
@@ -132,6 +141,7 @@ func set_locked(locked: bool, index: int = -1) -> void:
 		button.disabled = locked
 		var refresh: Callable = button.get_meta("refresh_style")
 		refresh.call()
+	if is_instance_valid(_forecast): _forecast.sync_lock(locked,index)
 	if not locked:
 		var previous_button := get_node_or_null("Option%d" % previous) as Button
 		if previous_button != null:
