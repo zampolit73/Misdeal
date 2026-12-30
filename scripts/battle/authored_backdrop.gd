@@ -55,6 +55,7 @@ const GRAVE_BELL_ENCOUNTER := "grave_bell"
 const GRAVE_BELL_PLATE_PATH := "res://assets/pixel/battle/arenas/grave_bell_v21.webp"
 const GRAVE_BELL_ORIGINAL := "res://assets/pixel/battle/arenas/qa_art_correction_84/grave_bell_b.webp"
 const BELL_SWING := preload("res://scripts/battle/grave_bell_swing.gd")
+const PASTURE_MOTION := preload("res://scripts/battle/pasture_motion.gd")
 const PROCESSION_MOTION := preload("res://scripts/battle/funeral_procession_motion.gd")
 const FUNERAL_PROCESSION_ENCOUNTER := "funeral_procession"
 const FUNERAL_PROCESSION_PLATE_PATH := "res://assets/pixel/battle/arenas/qa_art_correction_85/funeral_procession_b.webp"
@@ -113,6 +114,7 @@ var arena_id := ARENA_CRYPT
 var runtime_textures: Dictionary = {}
 var _ossuary_parapet: Polygon2D
 var grave_bell: BELL_SWING
+var pasture: PASTURE_MOTION
 var procession: PROCESSION_MOTION
 var _procession_rite: LastRiteController
 var court_qa_show_legacy := false
@@ -265,6 +267,23 @@ func _sync_court() -> void:
 	living_material.set_shader_parameter("scales", scales)
 
 
+func bind_shepherd(controller: BoneShepherdWhistleController) -> void:
+	if pasture != null:
+		pasture.bind_whistle(controller)
+
+
+func _mount_pasture() -> void:
+	if pasture != null:
+		pasture.free()
+		pasture = null
+	if arena_id != ARENA_GRAVEYARD or texture == null or texture != runtime_textures.get(SHEPHERD_PLATE_PATH):
+		return
+	pasture = PASTURE_MOTION.new()
+	pasture.name = "PastureMotion"
+	add_child(pasture)
+	pasture.mount(self)
+
+
 func bind_procession(rite: LastRiteController) -> void:
 	_procession_rite = rite
 	if procession != null:
@@ -286,6 +305,7 @@ func _mount_procession() -> void:
 func _configure_living_arena() -> void:
 	_court = null
 	_mount_grave_bell()
+	_mount_pasture()
 	_mount_procession()
 	living_motion_v5 = false
 	_reaction_age = REACTION_DURATION
@@ -429,6 +449,8 @@ func start_living_wave_two() -> void:
 
 func set_living_enabled(enabled: bool) -> void:
 	living_enabled = enabled
+	if pasture != null:
+		pasture.sync_motion(enabled, living_finished or living_paused)
 	if procession != null:
 		procession.sync_motion(enabled, living_finished or living_paused)
 	if grave_bell != null:
@@ -457,6 +479,8 @@ func finish_living_arena(won: bool = false) -> void:
 	living_finished = true
 	if living_material != null and living_material.shader == COURT_SHADER:
 		living_material.set_shader_parameter("scales", Vector3.ZERO)
+	if pasture != null:
+		pasture.sync_motion(living_enabled, true)
 	if procession != null:
 		procession.sync_motion(living_enabled, true)
 	if grave_bell != null:

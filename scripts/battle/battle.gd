@@ -554,6 +554,7 @@ func _setup_bone_shepherd_whistle() -> void:
 	shepherd_whistle_controller = SHEPHERD_WHISTLE_SCRIPT.new() as BoneShepherdWhistleController
 	units_layer.add_child(shepherd_whistle_controller)
 	shepherd_whistle_controller.configure(shepherd, lambs, SHEPHERD_WHISTLE_DATA)
+	battle_backdrop.bind_shepherd(shepherd_whistle_controller)
 
 
 func _get_party_spawn_positions() -> Array[Vector2]:
