@@ -155,7 +155,7 @@ func _run() -> void:
 	if not verify(current_scene.scene_file_path.ends_with("/table.tscn"), "return to table"): return
 	await _shot("07_table")
 	var chrome: Variant = load("res://scripts/travel/travel_chrome.gd")
-	if not verify(chrome.should_show("ash_rest", "recruit") and not chrome.should_show("ash_rest", "mage"), "recruitment stays visible"): return
+	if not verify(chrome.all_scenes() and chrome.should_show("ash_rest", "mage"), "fresh profile shows all scenes"): return
 	var film: Variant = load("res://scenes/travel/travel_transition.tscn").instantiate()
 	film.context = load("res://scripts/travel/travel_catalog.gd").context_for("lost_purse", "safe", state.party_roles)
 	film.use_cinematic_v5 = true
@@ -163,11 +163,14 @@ func _run() -> void:
 	await _frames(40)
 	await _shot("08_card")
 	var key: String = chrome.repeat_key(film.context)
+	var switch: Button = film.composition.get_node("JourneyPace")
+	if not verify(switch.button_pressed, "all scenes selected on the first card"): return
+	if not await _point(switch): return
+	if not verify(chrome.should_show("ash_rest", "recruit") and not chrome.should_show("ash_rest", "mage"), "recruitment stays visible in condensed mode"): return
 	if not verify(not key.is_empty() and chrome.pace(key)==1.0, "full first viewing"): return
 	chrome.remember(key)
 	if not verify(chrome.pace(key)>1.0 and chrome.repeat_key({"resolved_card_id":"jack","visual_action":"recruited"})=="", "only routine repeats shortened"): return
-	var switch: Button = film.composition.get_node("JourneyPace")
-	if not verify(not chrome.should_show("candle_seller", "buy"), "ordinary purchase omitted by default"): return
+	if not verify(not chrome.should_show("candle_seller", "buy"), "ordinary purchase omitted in condensed mode"): return
 	if not await _point(switch): return
 	if not verify(chrome.should_show("ash_rest", "mage") and chrome.pace(key)==1.0, "all scenes saved"): return
 	if not verify(chrome.should_show("candle_seller", "buy"), "all scenes includes the candle seller"): return
