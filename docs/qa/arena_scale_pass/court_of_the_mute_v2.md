@@ -1,4 +1,6 @@
-# Court of the Mute V2 · visual review
+# Court of the Mute V2 · approved 2026-12-30
+
+[PR #177](https://github.com/zampolit73/Misdeal/pull/177) merged as ae0be62d. Both fights matched across 1083 recorded frames on Godot 4.7.2.
 
 The approved D271 plate remains intact. Its paired standards, two hanging
 pans and four fires move locally. Light through the tracery carries the
@@ -36,4 +38,4 @@ The opening backdrop is isolated. The two fights run through the actual
 QA Hub and Battle scene. Compare fight.jsonl byte for byte, including units,
 HP, animation states, targets, verdicts, redirects and victory frames.
 Compare static.png and check the combat strip on the isolated plate frames.
-The private film is a review copy. Record approval separately.
+The private film is a review copy. Approval covers both verdict cases.
