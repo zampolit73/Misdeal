@@ -161,7 +161,8 @@ func reach(hand: int, weight: float, aim: Vector3, close: float, yaw: float, rol
 	var task := Grip.PAPER if paper else _task(hand)
 	var pressure := clampf(close,0.,1.)
 	var arc := sin(PI*weight)
-	var wrap := _rim_weight(hand) if story=="debtor_bones" else 0.
+	# The same solver deals and collects Tarot before and after the prop.
+	var wrap := _rim_weight(hand) if not paper and story=="debtor_bones" else 0.
 	if wrap>=1.: task = Grip.HANDLE
 	_fingers(hand,task,weight,pressure,roll,side)
 	if wrap>0. and wrap<1.:
