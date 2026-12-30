@@ -64,3 +64,10 @@ Pair 41 uses (500,406) and (440,383). Require legal separated starts, equal
 A/B preparations and hound 0 missing a living Knight on the first path.
 A cancellation or interruption cannot count as a miss. There are 82 natural
 battles and 1500 checks including the separate boundary tests.
+
+The [first rerun](https://github.com/zampolit73/Misdeal/actions/runs/52690297254)
+passed the 82 fights and exposed the same missing miss in the next art check.
+Guard Kennels 1.7 reuses the 1.6 opening for the original 16 trio cases
+and four additional split Hunt cases. Compare the full simulation, including
+path records, against the base on each of the three plates. Require a real
+first miss for the duo and an interception for the trio.

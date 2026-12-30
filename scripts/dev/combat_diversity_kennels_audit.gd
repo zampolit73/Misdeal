@@ -5,6 +5,7 @@ const HUB := "res://scenes/dev/qa_hub.tscn"
 const PRESETS := preload("res://scripts/battle/planning/battle_plan_presets.gd")
 const PARTIES := [["knight"],["ranger"],["mage"],["knight","mage"],["ranger","mage"],["ranger","jack"],["knight","ranger","mage"],["ranger","knight","mage","jack"]]
 const CASE_SEED := 713
+const SPLIT_PARTY := ["knight","mage"]
 var state: Node
 var session: Node
 var save: GDScript
@@ -203,7 +204,8 @@ func _death_boundary() -> void:
 		actor.combat_started = false
 	await _back()
 
-func _opening(b: Control, policy: String) -> void:
+# Also used by the arena art audit. Both checks must launch the same plan.
+static func prepare_opening(b: Control, policy: String, check: Callable) -> void:
 	var controller: Node = b.combat_plan_controller
 	PRESETS.apply(controller.plans,"assault")
 	var heroes: Array[BattleUnit] = []
@@ -230,15 +232,15 @@ func _opening(b: Control, policy: String) -> void:
 			order.target = weakref(other)
 			controller.plans[actor.visual_role].orders.assign([order])
 		actor.position = actor._clamp_to_placement_regions(desired)
-		_check(actor.placement_enabled and actor.position == desired,"legal actual opening "+actor.visual_role)
+		check.call(actor.placement_enabled and actor.position == desired,"legal actual opening "+actor.visual_role)
+	if policy == "split_hunt":
+		check.call(heroes.size() == 2 and heroes.all(func(u: BattleUnit) -> bool: return not u._overlaps_friendly_unit()),"separate legal lanes")
 
 func _natural(candidate: String,formation: int,party: Array,policy: String) -> Dictionary:
 	var b := await _open(candidate,formation,party)
 	if b == null:
 		return {}
-	_opening(b,policy)
-	if policy == "split_hunt":
-		_check(not _role(b,"knight")._overlaps_friendly_unit() and not _role(b,"mage")._overlaps_friendly_unit(),"separate legal lanes")
+	prepare_opening(b,policy,_check)
 	var h: Node2D = b.kennels_tactics
 	var start := _snapshot(b)
 	b.combat_plan_controller.start_planned_battle()
@@ -321,8 +323,8 @@ func _run() -> void:
 			pairs += 1
 	# Post-#171 the original trio can finish before the second warning.
 	# Keep all 40 pairs and require a real first-lunge miss in a separate pair.
-	var split_a := await _natural("a",0,["knight","mage"],"split_hunt")
-	var split_b := await _natural("b",0,["knight","mage"],"split_hunt")
+	var split_a := await _natural("a",0,SPLIT_PARTY,"split_hunt")
+	var split_b := await _natural("b",0,SPLIT_PARTY,"split_hunt")
 	if not split_a.is_empty() and not split_b.is_empty():
 		_check(split_a.start == split_b.start,"matched split Hunt opening")
 		_check(split_b.misses > 0 and not split_b.paths.is_empty() and split_b.paths[0].hound == 0

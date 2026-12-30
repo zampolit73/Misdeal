@@ -1,7 +1,7 @@
 extends SceneTree
 ## Actual same-mechanics F6 battles. Art only; not native framebuffer QA.
 const HUB := "res://scenes/dev/qa_hub.tscn"
-const PRESETS := preload("res://scripts/battle/planning/battle_plan_presets.gd")
+const KENNELS := preload("res://scripts/dev/combat_diversity_kennels_audit.gd")
 const PLATES := "res://assets/pixel/battle/arenas/qa_combat_diversity_kennels/"
 const PARTY := ["knight","ranger","mage"]
 var entries := {}
@@ -71,37 +71,12 @@ func _capture(b: Control, variant: String, formation: int, policy: String) -> vo
 	if file != null:
 		file.store_string(JSON.stringify(frames))
 
-func _opening(b: Control, policy: String) -> void:
-	var controller: Node = b.combat_plan_controller
-	PRESETS.apply(controller.plans,"assault")
-	var heroes: Array[BattleUnit] = []
-	for actor: BattleUnit in b.units:
-		if actor.team == 0 and actor.visual_role != "jack":
-			heroes.append(actor)
-	for i in range(heroes.size()):
-		var actor := heroes[i]
-		var desired := Vector2(500.0-35.0*i,350.0+35.0*(i%2))
-		if policy == "spread" and heroes.size() > 1:
-			desired = Vector2(265.0,398.0) if i == heroes.size()-1 else Vector2(505.0-45.0*i,345.0+45.0*(i%2))
-			if i == heroes.size()-1:
-				controller.plans[actor.visual_role].orders.assign([PRESETS.step("defense","nearest","time",3),PRESETS.step("assault")])
-		if policy == "flank":
-			var other: BattleUnit = b.kennels_tactics.hounds[1]
-			var upper: bool = other.position.y < b.kennels_tactics.hounds[0].position.y
-			var region: Rect2 = actor.placement_regions[0]
-			var edge := region.position.y+actor.body_radius if upper else region.end.y-actor.body_radius
-			desired = Vector2(500.0-42.0*i,edge+23.0*i if upper else edge-23.0*i)
-			var order := PRESETS.step("hunt","farthest")
-			order.target = weakref(other)
-			controller.plans[actor.visual_role].orders.assign([order])
-		actor.position = actor._clamp_to_placement_regions(desired)
-		_check(actor.placement_enabled and actor.position == desired,"legal actual opening "+actor.visual_role)
-
 func _natural(variant: String, formation: int, policy: String) -> Dictionary:
 	var entry: Dictionary = entries[variant].duplicate(true)
 	entry.variant = formation
 	seed(713)
-	var launched: bool = session.launch_entry(entry, {"roles":PARTY,"gold":200,"upgrades":false,"recruitment":true})
+	var party: Array = KENNELS.SPLIT_PARTY if policy == "split_hunt" else PARTY
+	var launched: bool = session.launch_entry(entry, {"roles":party,"gold":200,"upgrades":false,"recruitment":true})
 	_check(launched, "actual F6 launch "+variant)
 	if not launched:
 		return {}
@@ -110,14 +85,14 @@ func _natural(variant: String, formation: int, policy: String) -> Dictionary:
 	if not is_instance_valid(b):
 		return {}
 	var h: Node2D = b.kennels_tactics
-	_check(b.enemy_formation_variant == formation and b.units.size() == 6 and h.enabled, "same trio / lunges / formation")
+	_check(b.enemy_formation_variant == formation and b.units.size() == party.size()+3 and h.enabled, "same party / lunges / formation")
 	_check(b.isolated_encounter_review and b.combat_plan_controller.editable() and not state.has_active_card() and save.shared.path.is_empty(), "isolated editable plan")
 	_check(b.units.all(func(u: BattleUnit) -> bool: return is_instance_valid(u.art_sprite) and u.art_sprite.texture != null), "actual actor textures")
 	if variant != "base":
 		var plate: Texture2D = b.battle_backdrop.texture
 		_check(plate != null and plate.resource_path == PLATES+variant+".webp" and plate.get_size() == Vector2(1280,720), "exact candidate texture")
 		_check(b.battle_backdrop.living_profile_id.is_empty() and b.battle_backdrop.living_material == null and b.battle_backdrop.material == null, "no inherited mask/source plate")
-	_opening(b,policy)
+	KENNELS.prepare_opening(b,policy,_check)
 	_capture(b,variant,formation,policy)
 	var start := _actors(b)
 	var bounds: Rect2 = b._get_combat_bounds()
@@ -160,21 +135,28 @@ func _run() -> void:
 	if entries.size() != 4:
 		quit(1)
 		return
-	var natural_miss := false
 	var natural_intercept := false
 	for formation in [0,1]:
 		for policy in ["spread","flank"]:
 			var base := await _natural("base",formation,policy)
 			_check(not base.is_empty() and base.warnings > 0 and base.contacts > 0, "actual native strike baseline")
 			if not base.is_empty():
-				natural_miss = natural_miss or base.misses > 0
 				natural_intercept = natural_intercept or base.intercepts > 0
 			for candidate in ["a","b","c"]:
 				var result := await _natural(candidate,formation,policy)
 				_check(not base.is_empty() and result == base, "exact mechanics "+candidate+" / "+str(formation)+" / "+policy)
 				if not base.is_empty() and result == base:
 					matched += 1
-	_check(cases == 16 and matched == 12, "all natural comparisons")
-	_check(natural_miss and natural_intercept, "actual miss and interception exercised")
+	# Replay the same proven miss on the original plate and all three alternatives.
+	var split := await _natural("base",0,"split_hunt")
+	_check(not split.is_empty() and split.misses > 0 and not split.paths.is_empty()
+		and split.paths[0].status == "miss" and split.paths[0].marked == "knight","actual opening miss")
+	for variant in ["a","b","c"]:
+		var replay := await _natural(variant,0,"split_hunt")
+		_check(not split.is_empty() and replay == split,"exact split Hunt mechanics "+variant)
+		if not split.is_empty() and replay == split:
+			matched += 1
+	_check(cases == 20 and matched == 15, "all natural comparisons")
+	_check(natural_intercept, "actual interception exercised")
 	print("DIVERSITY17_RESULT "+JSON.stringify({"checks":checks,"failures":failures,"cases":cases,"matched":matched}))
 	quit(0 if failures == 0 else 1)
