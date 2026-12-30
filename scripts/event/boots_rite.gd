@@ -38,13 +38,18 @@ func _cue(key: String, clip: String, db: float, pitch: float) -> void:
 	var sound := host.get_node_or_null("/root/SoundDirector")
 	if sound!=null: sound.play_scene_cue(host,clip,db,pitch)
 
-func _reach(h: int, goal: Vector3, t: float, start:=.192, release:=1.053, curl:=.421) -> void:
-	var w := smoothstep(start-.177,start,t)*(1.-smoothstep(release,release+.177,t))
+func _reach(h: int, goal: Vector3, t: float, start:=.192, release:=1.053, curl:=.421, purse:=false) -> void:
+	# Clear the boot shaft on the way in. The purse has already travelled
+	# back outside the rim on release, so let the hand follow a lower arc.
+	var returning_purse := purse and t>release
+	var withdraw := .236 if returning_purse else .177
+	var w := smoothstep(start-.177,start,t)*(1.-smoothstep(release,release+withdraw,t))
 	if w<=0.: return
 	# Climb beside the outer edge first, then cross the rim. GRASP blends
 	# the wrist by w, so the apex must arrive before the midpoint of the reach.
 	var side := 2.*h-1.
-	var arc := Vector3(.673*side,.686 if h==0 else 1.312,0.)*sin(w*PI)
+	var lift := .686 if h==0 else (1.02 if returning_purse else 1.312)
+	var arc := Vector3(.673*side,lift,0.)*sin(w*PI)
 	hands.reach(h,w,goal+arc,curl,.89,.213)
 	if w>.999:
 		targets[h] = goal
@@ -89,7 +94,7 @@ func _pay(t: float) -> void:
 	bag.rotation.z = .135*pour*sin(31.*t)
 	kit.mouth.scale.x = .61+.47*pour
 	kit.mouth.scale.z = .61+.47*pour
-	_reach(1,bag.to_global(Vector3.UP*.016),t,.188,1.076,.476)
+	_reach(1,bag.to_global(Vector3.UP*.016),t,.188,1.076,.476,true)
 	# Six landing spots. Each coin follows the mouth up to release, then a
 	# ballistic path to its own stack. Absolute time keeps late frames safe.
 	for i in kit.coins.size():

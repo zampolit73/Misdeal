@@ -71,7 +71,10 @@ func _cue(key: String, sound: String, level: float, pitch: float) -> void:
 
 func _reach(h: int, weight: float, target: Vector3, squeeze: float, roll: float) -> void:
 	if weight<=0.: return
-	var arc := Vector3.UP*(0.227*sin(PI*weight))
+	# Ease off the nib once it is seated. The pen is clear of the page
+	# on the return, so it does not need a second full-height lift.
+	var lift := .106 if h==1 and slot!=3 and signed_to>=1.0 else .227
+	var arc := Vector3.UP*(lift*sin(PI*weight))
 	hands.reach(h,weight,target+arc,squeeze,0.932+0.061*roll,roll)
 	if weight>0.999:
 		samples[h] += 1
@@ -98,7 +101,7 @@ func _write(t: float) -> void:
 	var support := kit.book.to_global(Vector3(-1.321,0.047,-1.328))
 	var weight := smoothstep(0.025,0.239,t)*(1.-smoothstep(1.042,1.273,t))
 	_reach(0,weight,support,0.34,0.233)
-	var pinch := smoothstep(0.,0.188,t)*(1.-smoothstep(1.161,1.298,t))
+	var pinch := smoothstep(0.,0.188,t)*(1.-smoothstep(1.158,1.315,t))
 	var target := kit.quill.to_global(BINDING.GRIP+Vector3(0.016,0.008,0.023))
 	_reach(1,pinch,target,0.68+0.071*sin(13.*t),0.322)
 	if t>=0.201: _cue("lift","metal",-23.,1.364)
