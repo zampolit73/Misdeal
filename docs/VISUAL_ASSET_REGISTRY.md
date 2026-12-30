@@ -1,3 +1,5 @@
+**WIZARD 2.0 · III · 2026-12-30 · study only.** [Mantle, hood, clasp binding and cloth response](qa/WIZARD_2_MANTLE.md). Project-authored changes in `scripts/qa/keeper_tailor.gd`, `dealer_body.gd`, `dealer_drape.gd` and `dealer_fabric.gd`. Existing GLB, three hood guides, two shoulder panels and a damped collar span. No new external assets. Pending owner review.
+
 **WIZARD 2.0 · II · 2026-12-30 · study only.** [Beard, moustache, brows and recorded comparisons](qa/WIZARD_2_BEARD.md). Project-authored bind-space edits in `scripts/qa/keeper_groom.gd`, ribbon generation, response and light in `scripts/qa/dealer_body.gd`. Same GLB, jaw and topology as stage I. No new external assets. Pending owner review.
 
 **WIZARD 2.0 · I · 2026-12-30 · study only.** [Source, hashes and reproduction](qa/WIZARD_2_FACE.md). Project-authored Blender corrections, teeth, tongue, gum surfaces, skinning and shading over the pinned CC0-based face. Source tools/table_3d/keeper_face.py, generated scripts/qa/keeper_face.tres. No external import. Awaiting owner review.
