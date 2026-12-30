@@ -56,6 +56,7 @@ func _record(tag: String, movie: bool) -> void:
 	var event: Node
 	var first := -1
 	var frame := -1
+	var spills := 0
 	var chosen := 80 if movie else 32
 	var count := 3
 	var full := (1<<count)-1
@@ -104,9 +105,23 @@ func _record(tag: String, movie: bool) -> void:
 			var up := key.duplicate() as InputEventKey
 			up.pressed = false
 			get_viewport().push_input(up,true)
+		if index>chosen and index<chosen+32 and tag=="repair":
+			var prop: RefCounted = props.footwear
+			# The old stack met the first fingertip but let the rest of the
+			# hand cross the shaft. Check every pad in both shaft interiors.
+			for finger in 5:
+				var pad: Vector3 = prop.kit.pairs[1].to_local(prop.hands.pad(1,finger))
+				for side: int in [-1,1]:
+					if pad.y<1.08 and Vector2(pad.x-.344*side,pad.z+.068-.028*side).length()<.24: return fail("hand through boot")
+			var falling := false
+			for coin in prop.kit.coins:
+				if coin.visible and coin.position.y>.13: falling = true
+			if falling and prop.kit.purse.visible: spills += 1
 		if index==chosen+48:
 			var presentation: RefCounted = props.footwear
 			if presentation.outcome!=tag or not presentation.scene.visible: return fail("wrong pose")
+			if presentation.kit.purse.visible: return fail("purse left behind")
+			if tag=="repair" and spills<6: return fail("no shower")
 			if presentation.lowest<-.0001: return fail("sole below table")
 			for piece in presentation.kit.coins:
 				if piece.visible!=(tag=="repair"): return fail("coins")

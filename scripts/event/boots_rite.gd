@@ -74,25 +74,37 @@ func _take(k: int,t: float) -> void:
 	_reach(k,kit.ties[k].to_global(Vector3.UP*.137),t,.196+.021*k,1.063,.46)
 
 func _pay(t: float) -> void:
-	# The right hand brings the stack down. Five loose coins peel away
-	# at contact. All positions are absolute so a missed frame costs nothing.
-	var lower := smoothstep(.228,.592,t)
-	var base := Vector3(.274,.51,-.221).lerp(Vector3(.171,0.,.064),lower)
+	# Come around the inside of the tall shaft before moving forward.
+	# Keep the wrist above its rim while the mouth is over the table.
+	var bag := kit.purse
+	var out := smoothstep(.202,.441,t)*(1.-smoothstep(.842,1.061,t))
+	var high := smoothstep(.193,.314,t)*(1.-smoothstep(.968,1.072,t))
+	var pour := smoothstep(.39,.486,t)*(1.-smoothstep(.786,.862,t))
+	bag.visible = t>=.18 and t<=1.08
+	bag.position = Vector3(lerpf(.90,.114,smoothstep(0.,.64,out)),.867+.492*high,lerpf(-.92,.02,smoothstep(.52,1.,out)))
+	bag.rotation.z = .135*pour*sin(31.*t)
+	kit.mouth.scale.x = .61+.47*pour
+	kit.mouth.scale.z = .61+.47*pour
+	_reach(1,bag.to_global(Vector3.UP*.016),t,.188,1.076,.476)
+	# Six landing spots. Each coin follows the mouth up to release, then a
+	# ballistic path to its own stack. Absolute time keeps late frames safe.
 	for i in kit.coins.size():
 		var coin := kit.coins[i]
-		coin.visible = t>=.19
-		coin.position = base+Vector3(.006*sin(4.*i),.016+.032*i,.007*cos(3.*i))
-		if i>=13:
-			var j := i-13
-			var spill := smoothstep(.50+.034*j,.783+.039*j,t)
-			var end := Vector3(.172+.313*cos(.12+.726*j),.017,.074+.386*sin(.12+.726*j))
-			coin.position = coin.position.lerp(end,spill)
-			coin.position.y += .086*sin(spill*PI)
-			coin.rotation.x = TAU*spill
-	var top := lerpf(.576,.416,smoothstep(.5,.686,t))
-	_reach(1,scene.to_global(base+Vector3.UP*top),t,.19,.906,.343)
-	if t>.588: _cue("count","coins",-15.,1.04)
-	if t>.838: _cue("loose","coins",-20.,1.27)
+		var release := .461+.018*i
+		coin.visible = t>=release
+		if not coin.visible: continue
+		var flight := clampf((t-release)/.223,0.,1.)
+		var twist := .135*sin(31.*release)
+		var start := Vector3(.114+.54*sin(twist),1.359-.54*cos(twist),.02)
+		var dest := Vector3(-.129+.263*(i%3),.016+.035*floorf(i/6.),-.102+.321*(i%2))
+		dest.x += .011*cos(i*4.32)
+		dest.z += .015*sin(i*4.32)
+		coin.position = start.lerp(dest,flight)
+		coin.position.y = lerpf(start.y,dest.y,flight*flight)
+		coin.rotation.x = PI*flight*(1. if i%2==0 else -1.)
+		coin.rotation.y = i*2.37
+	if t>.677: _cue("count","coins",-15.,1.04)
+	if t>.866: _cue("loose","coins",-20.,1.27)
 
 func advance(age: float,t: float) -> void:
 	holding.fill(false)
@@ -126,5 +138,5 @@ func advance(age: float,t: float) -> void:
 		_:
 			_pose(0,Vector3.ZERO,0.,-.26,0.,fill)
 			_pose(1,Vector3.ZERO,0.,.182,0.,fill)
-	kit.lamp.position.x = -.22-.559*up if outcome=="repair" else -.22+.897*up
-	kit.lamp.light_energy = fill*(.683+.038*sin(13.1*age)+.022*cos(19.*age))
+	kit.lamp.position.x = -.22-.28*up if outcome=="repair" else -.22+.897*up
+	kit.lamp.light_energy = fill*(.553+.038*sin(13.1*age)+.022*cos(19.*age))

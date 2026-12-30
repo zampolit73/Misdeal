@@ -7,6 +7,8 @@ const LOOP := [Vector3(0,.779,-.067),Vector3(0,1.211,-.067)]
 var host: Node3D
 var pairs: Array[Node3D] = []
 var ties: Array[Node3D] = []
+var purse: Node3D
+var mouth: Node3D
 var coins: Array[Node3D] = []
 var soles: Array[PackedVector3Array] = []
 var lamp := OmniLight3D.new()
@@ -34,16 +36,16 @@ func _finish(hex: String, metal: float, glow: float, pitch:=2.7) -> StandardMate
 
 func _init(parent: Node3D, stage: Node3D, light: Node3D, heavy: Node3D) -> void:
 	host = parent
-	chestnut = _finish("b76a39",.025,.21)
+	chestnut = _finish("965330",.025,.21)
 	oxblood = _finish("59251d",.025,.178)
 	strap = _finish("854029",.014,.142)
-	rawhide = _finish("ce8445",.048,.25)
+	rawhide = _finish("ae733d",.048,.25)
 	lining = _finish("251516",.051,.059)
 	brass = _finish("e8ad51",.66,.31,1.45)
 	stud = _finish("d3cbb7",.74,.215)
 	iron = _finish("666267",.61,.18)
 	thread = _finish("f0c485",.017,.26)
-	gold = _finish("ffbe47",.65,.44,1.6)
+	gold = _finish("eeb452",.65,.44,1.6)
 	pairs.assign([light,heavy])
 	for k in 2:
 		stage.add_child(pairs[k])
@@ -54,17 +56,39 @@ func _init(parent: Node3D, stage: Node3D, light: Node3D, heavy: Node3D) -> void:
 			var tip := Vector3(.083*side,0,0)
 			host._bar(ties[k],tip,Vector3.UP*.112,.029,rawhide if k==0 else strap)
 		host._bar(ties[k],Vector3(-.088,.112,0),Vector3(.088,.112,0),.042,brass)
+	_moneybag(stage)
 	# These eighteen pieces only enter the scene after the payment is confirmed.
 	for i in 18:
-		var coin: Node3D = host._disc(stage,.113,.031,gold,Vector3.ZERO,16)
-		host._rim(coin,.085,.008,brass,Vector3.UP*.015)
-		host._block(coin,Vector3(.047,.007,.083),Vector3.UP*.017,rawhide).rotation.y = .64
+		var coin: Node3D = host._disc(stage,.097,.029,gold,Vector3.ZERO,16)
+		host._rim(coin,.078,.006,brass,Vector3.UP*.015)
+		host._block(coin,Vector3(.047,.005,.083),Vector3.UP*.015,rawhide).rotation.y = .64
 		coin.hide()
 		coins.append(coin)
 	stage.add_child(lamp)
-	lamp.light_color = Color("ffbf83")
+	lamp.light_color = Color("ffca9c")
 	lamp.omni_range = 3.38
 	lamp.position = Vector3(-.19,1.45,.91)
+
+# Suspended from its bottom loop, with a flexible neck and brass draw ring.
+func _moneybag(stage: Node3D) -> void:
+	purse = host._pivot(stage,Vector3.ZERO)
+	purse.hide()
+	var ferrule: Node3D = host._rim(purse,.071,.018,brass,Vector3(0,-.067,0))
+	ferrule.rotation.x = PI*.5
+	_loft(purse,[_ring(Vector4(.104,-.499,-.102,.102),1,true),
+		_ring(Vector4(.191,-.411,-.168,.168),1,true),
+		_ring(Vector4(.211,-.258,-.198,.198),1,true),
+		_ring(Vector4(.142,-.152,-.148,.148),1,true),
+		_ring(Vector4(.039,-.117,-.049,.049),1,true)],oxblood)
+	host._rim(purse,.062,.023,rawhide,Vector3(0,-.137,0))
+	for side: int in [-1,1]:
+		host._bar(purse,Vector3(.087*side,-.16,.106),Vector3(.127*side,-.29,.167),.012,rawhide)
+		host._bar(purse,Vector3(.127*side,-.29,.167),Vector3(.074*side,-.463,.114),.012,rawhide)
+	host._disc(purse,.056,.018,brass,Vector3(0,-.318,.196),8).rotation.x = PI*.5
+	mouth = host._pivot(purse,Vector3(0,-.496,0))
+	host._rim(mouth,.108,.016,brass,Vector3.ZERO)
+	host._rim(mouth,.121,.014,strap,Vector3.DOWN*.042)
+	purse.position = Vector3(.9,.867,-.92)
 
 # A four-component section gives radius, height, heel and toe. The two
 # lasts are mirrored at the arch. The front of the toe turns up off the table.
