@@ -9,6 +9,7 @@ var state: Node
 var session: Node
 var save: GDScript
 var entries := {}
+var mode := 0
 var offset := 0.0
 var checks := 0
 var failures := 0
@@ -223,9 +224,13 @@ func _opening(b: Control, policy: String) -> void:
 			var upper: bool = other.position.y < b.kennels_tactics.hounds[0].position.y
 			var region: Rect2 = actor.placement_regions[0]
 			var edge := region.position.y+actor.body_radius if upper else region.end.y-actor.body_radius
-			desired = Vector2(500.0-offset-42.0*i,edge+23.0*i if upper else edge-23.0*i)
+			desired = Vector2(offset if i==0 else 440.0-50.0*(i-1),edge+23.0*i if upper else edge-23.0*i)
 			var order := PRESETS.step("hunt","farthest")
 			order.target = weakref(other)
+			if (mode==1 and i==0) or (mode==2 and i!=0) or mode==3:
+				order.target=weakref(b.kennels_tactics.handler)
+			if mode==4 and i!=0:
+				order.target=weakref(b.kennels_tactics.hounds[0])
 			controller.plans[actor.visual_role].orders.assign([order])
 		actor.position = actor._clamp_to_placement_regions(desired)
 		_check(actor.placement_enabled and actor.position == desired,"legal actual opening "+actor.visual_role)
@@ -273,7 +278,7 @@ func _natural(candidate: String,formation: int,party: Array,policy: String) -> D
 		"warnings":h.warnings,"launches":h.launches,"contacts":h.contacts,"misses":h.misses,"cancellations":h.cancellations,"interrupted":h.interrupted,"intercepts":h.intercepts,
 		"lunge_hits":h.lunge_hits,"lunge_damage":h.lunge_damage,"ordinary_hits":h.ordinary_hits,"ordinary_damage":h.ordinary_damage,"paths":h.paths.duplicate(true)}
 	rows.append(row)
-	print("KENNELTEST ",offset," ",party," ",formation," ",h.misses," ",h.contacts," ",h.warnings," ",h.intercepts)
+	pass
 	await _back()
 	return row
 
@@ -294,10 +299,14 @@ func _run() -> void:
 		quit(1)
 		return
 
-	for party in [["knight"],["knight","ranger"],["knight","mage"],["knight","ranger","mage"],["mage"],["ranger"],["ranger","mage"]]:
-		for x in [0,20,40,60,80,100,120,150,180,210]:
-			offset=x
-			var row=await _natural("b",0,party,"flank")
-			if row.misses>0: print("KENNELMISS ",JSON.stringify(row))
+	for party in [["knight","ranger","mage"],["knight","ranger"],["knight","mage"],["knight"]]:
+		for formation in [0,1]:
+			for k in range(5 if party.size()>1 else 2):
+				mode=k
+				for x in [490,495,500,505,510,513]:
+					offset=x
+					var row=await _natural("b",formation,party,"flank")
+					if row.misses>0: print("KENNELMISS ",x," ",k," ",party," ",formation," ",JSON.stringify(row.paths))
+			print("STUDIED ",party," ",formation," ",failures)
 	print("END ",failures)
 	quit()
