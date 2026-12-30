@@ -171,7 +171,9 @@ void fragment(){
 		p+=vec2(23.0,29.0)*ridge;
 		float stalks=area(p,vec2(258.0,369.0),vec2(377.0,62.0))
 			+area(p,vec2(1134.0,302.0),vec2(99.0,28.0));
-		p.x+=stalks*(gust*2.6+1.5*sin(0.042*p.x+0.067*p.y+2.41*t));
+		// The landscape uses inverse sampling. Subtract the wind offset
+		// so the ears, sail and flag travel with the 3D curtains.
+		p.x+=stalks*(-gust*2.6+1.5*sin(0.042*p.x+0.067*p.y+2.41*t));
 		p.y+=0.65*stalks*cos(0.046*p.x+2.3*t);
 		// A gust moves across the furrows before it catches the ears.
 		float wave=sin(0.069*p.x+0.131*p.y-3.04*t+0.87*gust);
@@ -204,7 +206,7 @@ void fragment(){
 		p.x+=tip*2.34*sin(0.137*p.x-4.2*t);
 		// The foot of the sail stays on deck and the hull stays rigid.
 		float sail=area(p,vec2(248.0,246.0),vec2(86.0,112.0));
-		p.x+=sail*(5.6*gust+1.9*sin(0.063*p.y+1.73*t));
+		p.x+=sail*(-5.6*gust+1.9*sin(0.063*p.y+1.73*t));
 		float arc=sin(0.055*p.x-2.3*t+0.011*p.y);
 		shade+=sail*(0.047+0.090*arc+0.028*sin(0.133*p.x-3.1*t));
 		water=smoothstep(409.0,426.0,p.y)*(1.0-smoothstep(443.0,540.0,p.y))
@@ -230,7 +232,7 @@ void fragment(){
 	}else{
 		// The watch standard is stitched to the lintel.
 		float hem=smoothstep(61.0,184.0,p.y)*area(p,vec2(1096,133),vec2(22,62));
-		p.x+=hem*(4.2*gust+2.45*sin(0.091*p.y-3.32*t));
+		p.x+=hem*(-4.2*gust+2.45*sin(0.091*p.y-3.32*t));
 		float fire=area(p,vec2(321.0,333.0),vec2(44.0,40.0));
 		float torch=area(p,vec2(1068.0,348.0),vec2(28.0,38.0));
 		p.y+=torch*2.3*sin(13.9*t+0.23*p.x);
