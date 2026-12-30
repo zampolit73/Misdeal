@@ -70,6 +70,7 @@ const LAST_BELL_PLATE_PATH := "res://assets/pixel/battle/arenas/last_bell_v1.web
 const IRON_WALL_PLATE_PATH := "res://assets/pixel/battle/arenas/iron_wall_v1.webp"
 const GATE_ENCOUNTER := "ossuary_gate"
 const GATE_PLATE_PATH := "res://assets/pixel/battle/arenas/ossuary_gate_v2.webp"
+const WAGER_MOTION := preload("res://scripts/battle/wager_motion.gd")
 const WAGER_ENCOUNTER := "death_wager"
 const WAGER_PLATE_PATH := "res://assets/pixel/battle/arenas/death_wager_v1.webp"
 const OSSUARY_PARAPET_ENCOUNTERS := [GATE_ENCOUNTER, WAGER_ENCOUNTER]
@@ -112,6 +113,7 @@ const ARENA_PATHS := {
 
 var arena_id := ARENA_CRYPT
 var runtime_textures: Dictionary = {}
+var wager_gallery: WAGER_MOTION
 var _ossuary_parapet: Polygon2D
 var grave_bell: BELL_SWING
 var pasture: PASTURE_MOTION
@@ -171,6 +173,7 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 		has_encounter_plate = texture != null
 	if not has_encounter_plate:
 		texture = _get_runtime_texture(arena_id)
+	_mount_gallery(has_encounter_plate and encounter_plate_path == WAGER_PLATE_PATH)
 	# These floor replacements retain the original lighting anchors.
 	var use_original_mask := not has_encounter_plate or encounter_plate_path in [
 		AMBUSH_PLATE_PATH, GATE_PLATE_PATH, IRON_WALL_PLATE_PATH,
@@ -181,6 +184,17 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 	_configure_living_arena()
 	# Gate V2 retains the original foreground silhouette. Wager only needs it on fallback.
 	_configure_ossuary_parapet(encounter_id if use_original_mask else "")
+
+
+func _mount_gallery(active: bool) -> void:
+	if wager_gallery != null:
+		wager_gallery.free()
+		wager_gallery = null
+	if active:
+		wager_gallery = WAGER_MOTION.new()
+		wager_gallery.name = "WagerGallery"
+		add_child(wager_gallery)
+		wager_gallery.mount(self)
 
 
 func _configure_ossuary_parapet(encounter_id: String) -> void:
@@ -455,6 +469,8 @@ func set_living_enabled(enabled: bool) -> void:
 		procession.sync_motion(enabled, living_finished or living_paused)
 	if grave_bell != null:
 		grave_bell.sync_motion(enabled, living_finished or living_paused)
+	if wager_gallery != null:
+		wager_gallery.sync_motion(enabled, living_finished or living_paused)
 	var use_living := enabled and not (arena_id == ARENA_COURT_OF_THE_MUTE and court_qa_show_legacy)
 	material = living_material if use_living else null
 	set_process(material != null and not living_finished and not living_paused)
@@ -464,6 +480,8 @@ func set_living_paused(paused: bool) -> void:
 	set_living_enabled(living_enabled)
 
 func cue_living_reaction(cue: StringName) -> void:
+	if wager_gallery != null and cue == &"start" and not living_finished and not living_paused:
+		wager_gallery.place_bet()
 	if living_finished or living_material == null or cue != _reaction_cue:
 		return
 	_reaction_age = 0.0
@@ -485,6 +503,8 @@ func finish_living_arena(won: bool = false) -> void:
 		procession.sync_motion(living_enabled, true)
 	if grave_bell != null:
 		grave_bell.sync_motion(living_enabled, true)
+	if wager_gallery != null:
+		wager_gallery.sync_motion(living_enabled, true)
 	set_process(false)
 
 func advance_living(delta: float) -> void:
