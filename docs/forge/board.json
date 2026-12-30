@@ -1740,11 +1740,11 @@
     },
     {
       "id": "CARDS71",
-      "status": "review",
+      "status": "accepted",
       "stream": "table",
       "role": "technical-artist",
       "goal": "Проверить живые иллюстрации Костяного дозора, Кошеля мертвеца и Шепчущего колодца на реальных картах.",
-      "next": "Зафиксировать одобренную версию после проверки автоматического журнала.",
+      "next": "Завершено",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -1754,17 +1754,6 @@
       ],
       "source": "docs/forge/ART_BIBLE.md",
       "source_revision": "47940a0e096f7708b1db5ca08ff899c0d2193dcd",
-      "owner": "work-cards71-30dec",
-      "paths": [
-        "scripts/table/table.gd",
-        "scripts/table/living_illustration.gd",
-        "scripts/table/living_illustration.gd.uid",
-        "shaders/living_illustration.gdshader",
-        "shaders/living_illustration.gdshader.uid",
-        "scripts/dev/cards71_capture.gd",
-        "scripts/dev/cards71_capture.gd.uid",
-        "docs/qa/CARDS_71.md"
-      ],
       "revision": "f05d85afc0dcf4981b692d7ab4c72212fa1c7465",
       "stage": "engine_integrated",
       "checks": {
@@ -1789,15 +1778,16 @@
           "evidence": "Владелец Misdeal 31.12.2026 подтвердил перенос всей версии, включая исходную тройку. «Давай переноси CARDS 7.2 в мейн».",
           "by": "work-cards71-30dec"
         }
-      }
+      },
+      "accepted_by": "work-cards71-30dec"
     },
     {
       "id": "CARDS72",
-      "status": "review",
+      "status": "accepted",
       "stream": "table",
       "role": "technical-artist",
       "goal": "Продолжить CARDS71 в той же ветке. Анимировать все иллюстрации I акта. Проверить три группы, отдельно XIII и тестовую псарню.",
-      "next": "Зафиксировать одобренную версию после проверки автоматического журнала.",
+      "next": "Завершено",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -1807,20 +1797,6 @@
       ],
       "source": "docs/qa/CARDS_71.md",
       "source_revision": "96e1c0adbe6bdb8a96f63e1b3a83e4914fef1eb0",
-      "owner": "work-cards71-30dec",
-      "paths": [
-        "shaders/living_ink.gdshaderinc",
-        "shaders/living_ink.gdshaderinc.uid",
-        "shaders/living_road.gdshader",
-        "shaders/living_road.gdshader.uid",
-        "shaders/living_vows.gdshader",
-        "shaders/living_vows.gdshader.uid",
-        "shaders/living_siege.gdshader",
-        "shaders/living_siege.gdshader.uid",
-        "scripts/dev/cards72_capture.gd",
-        "scripts/dev/cards72_capture.gd.uid",
-        "docs/qa/CARDS_72.md"
-      ],
       "revision": "f05d85afc0dcf4981b692d7ab4c72212fa1c7465",
       "stage": "engine_integrated",
       "checks": {
@@ -1845,7 +1821,8 @@
           "evidence": "Владелец Misdeal 31.12.2026 подтвердил перенос всей версии, включая исходную тройку. «Давай переноси CARDS 7.2 в мейн».",
           "by": "work-cards71-30dec"
         }
-      }
+      },
+      "accepted_by": "work-cards71-30dec"
     },
     {
       "id": "CARDS80",
