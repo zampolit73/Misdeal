@@ -123,10 +123,21 @@ func run() -> void:
 	move(2)
 	for i in 10: await tick()
 	snap("overload")
+	state.last_battle_won = true
+	current_scene = scene
 	var last := sheet.get_node("Option2") as Button
 	last.pressed.emit()
 	for i in 6: await tick()
 	print("CLAIM ",state.hero_upgrade_ids)
 	assert(state.hero_upgrade_ids.size()==1 and state.has_hero_upgrade("mage_overload"))
+	for i in 132:
+		await tick()
+		if current_scene != null and current_scene != scene: break
+	assert(current_scene != null and current_scene != scene)
+	print("ROUTE ", current_scene.scene_file_path)
+	assert(current_scene.scene_file_path == "res://scenes/table/table.tscn")
+	for i in 28: await tick()
+	current_scene.queue_free()
+	for i in 6: await tick()
 	print("SPREAD_PASS")
 	quit()

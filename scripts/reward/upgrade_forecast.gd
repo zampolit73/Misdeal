@@ -25,7 +25,6 @@ var _time := 0.0
 var _light: GradientTexture2D
 var _buttons: Array[Button] = []
 var _wax: Dictionary = {}
-var _pivot := 0.0
 var _locked := false
 var _reveal: Tween
 
@@ -92,7 +91,6 @@ func _select(index: int) -> void:
 	if index == _shown: return
 	if is_instance_valid(_slip): _slip.hide()
 	_shown = index
-	_pivot = _buttons[index].get_rect().get_center().x
 	_slip = _panels[index]
 	_slip.show()
 	if _reveal: _reveal.kill()
@@ -111,6 +109,7 @@ func sync_lock(locked: bool, picked: int) -> void:
 
 func _number(value: float, digits: int, percent: bool) -> String:
 	var n := String.num(value * (100.0 if percent else 1.0), digits).replace(".",",")
+	if n.ends_with(",0"): n = n.trim_suffix(",0")
 	return n+"%" if percent else n
 
 func _make_slip(upgrade: HeroUpgradeData, before: Dictionary, after: Dictionary) -> Panel:
@@ -190,11 +189,6 @@ func _draw() -> void:
 		var phase: float = _time*6.7+pos.x
 		var size_px := 128.0+11.0*sin(phase)+8.0*cos(phase*1.42)
 		var span := Vector2(size_px,size_px*1.22)
-		draw_texture_rect(_light,Rect2(pos-span*0.5,span),false,Color(1,1,1,0.47))
+		draw_texture_rect(_light,Rect2(pos-span*0.5,span),false,Color(1,1,1,0.61))
 	var glint := 0.65+0.26*cos(_time*2.9)
 	draw_texture_rect(_light,Rect2(290,369,42,42),false,Color(1.0,0.44,0.25,glint))
-	if _shown<0: return
-	var pin := Vector2(_pivot,178)
-	draw_texture_rect(_light,Rect2(pin-Vector2(43,20),Vector2(86,40)),false,Color(1,0.93,0.62,glint))
-	draw_colored_polygon(PackedVector2Array([pin+Vector2(-9,-6),pin+Vector2(9,-6),pin+Vector2(0,5)]), Color("4b2115"))
-	draw_colored_polygon(PackedVector2Array([pin+Vector2(-6,-5),pin+Vector2(6,-5),pin+Vector2(0,2)]), Color("fbd696"))

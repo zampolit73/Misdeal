@@ -7,8 +7,8 @@ const FORECAST := preload("res://scripts/reward/upgrade_forecast.gd")
 var _forecast: FORECAST
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
 const PRINTED := preload("res://scripts/ui/tarot_printed_face.gd")
-const PRINTED_POSITIVE := Color("#344129")
-const PRINTED_NEGATIVE := Color("#732d31")
+const PRINTED_POSITIVE := Color("#22341a")
+const PRINTED_NEGATIVE := Color("#661916")
 const PRINTED_DISABLED := Color("#63503d")
 const UI := preload("res://scripts/ui/wizard_reliquary.gd")
 const ART := "res://assets/pixel/ui/reward_development_v1/"
@@ -34,8 +34,21 @@ func build(offers: Array[Dictionary], title: String, stage: String, hint: String
 	_line(design.title, title, light)
 	_line(design.stage, stage, light)
 	_quote = _line(design.wizard_line, "", light)
-	_stats = _line(design.run_stats, "", light)
-	_line(design.footer, hint, light)
+	var strip := Panel.new()
+	strip.name = "RewardRegister"
+	strip.mouse_filter = MOUSE_FILTER_IGNORE
+	strip.add_theme_stylebox_override("panel",FORECAST.PANEL._material(false))
+	UI.put(self,strip,Rect2(354,633,899,72))
+	_stats = _line(design.run_stats, "", Color("f6cf92"))
+	_stats.position = Vector2(376,642)
+	_stats.size = Vector2(855,25)
+	var help := _line(design.footer, hint, Color("eddcc3"))
+	help.position = Vector2(370,667)
+	help.size = Vector2(867,26)
+	help.add_theme_font_size_override("font_size",16)
+	strip.z_index = 31
+	_stats.z_index = 32
+	help.z_index = 32
 	var slots: Array = design.layout_by_offer_count.get(str(offers.size()), [])
 	for slot: Dictionary in design.slots:
 		var position_in_offer := slots.find(slot.index)
@@ -129,6 +142,7 @@ func _build_effect(button: Button, area: Rect2, effect: String, slot: Dictionary
 		if _printed_pilot:
 			ink = PRINTED_NEGATIVE if penalty else PRINTED_POSITIVE
 		var label := UNIFIED.label(button, "Effect%d" % i, "", Rect2(area.position + Vector2(0, i * row_height), Vector2(area.size.x, row_height)), font_size, ink)
+		label.add_theme_constant_override("outline_size",0)
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.text = line
 
@@ -150,7 +164,7 @@ func set_locked(locked: bool, index: int = -1) -> void:
 
 func update_text(quote: String, stats: String) -> void:
 	_fit_line(_quote, LAYOUT.data.wizard_line, quote)
-	_fit_line(_stats, LAYOUT.data.run_stats, stats)
+	_fit_line(_stats, {"font_size":17,"min_font_size":13}, stats)
 
 
 func _line(region: Dictionary, value: String, color: Color) -> Label:
