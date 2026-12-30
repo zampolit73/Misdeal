@@ -95,7 +95,7 @@ func _mount(event: Control) -> void:
 	var quote := surface.get_node("WizardLine") as Label
 	var body := surface.get_node("Description") as Label
 	# Clear the cup and both flames while the player reads the price.
-	var lift := 38 if id in ["chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card","blood_ledger","broken_crown","ash_rest","jack","rattling_bridge"] else (32 if id=="black_altar" else 0)
+	var lift := 38 if id in ["chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card","blood_ledger","broken_crown","ash_rest","jack","rattling_bridge","banner_seamstress"] else (32 if id=="black_altar" else 0)
 	_place(title, Rect2(256,204-lift,768,34), 25)
 	_place(quote, Rect2(145,238-lift,990,24), 18)
 	_place(body, Rect2(123,262-lift,1034,44), 16)
@@ -288,6 +288,9 @@ func _resolve(index: int, event: Control, footer: Panel) -> void:
 	reaction = 2 if kind == "МОНЕТА" else (1 if kind == "КРОВЬ" else 3)
 	if id == "whispering_well":
 		reaction = index + 1
+	elif id=="banner_seamstress":
+		prop.banner.outcome = RunState.get_event_outcome(id)
+		reaction = {"bandages":1,"standard":2,"passed":3}.get(prop.banner.outcome,3)
 	elif id=="rattling_bridge":
 		prop.span.confirm(event.presentation_action,event.presentation_roll_success,RunState.gold-opening_gold)
 		reaction = {"recruit":2,"win":2,"abandon":3,"careful":3}.get(prop.span.outcome,1)
@@ -365,10 +368,10 @@ func _resolve(index: int, event: Control, footer: Panel) -> void:
 	stage.body_study.react_to(["","smirk","respect","disappointment"][reaction])
 	# Leave room for the achievement toast when it arrives.
 	var voice := footer.get_parent().get_node("WizardLine") as Label
-	if id in ["whispering_well","black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card","blood_ledger","broken_crown","ash_rest","jack","rattling_bridge"]:
+	if id in ["whispering_well","black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card","blood_ledger","broken_crown","ash_rest","jack","rattling_bridge","banner_seamstress"]:
 		var description := footer.get_parent().get_node("Description") as Label
 		description.create_tween().tween_property(description,"modulate:a",0.0,0.21)
-	if id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card","blood_ledger","broken_crown","ash_rest","jack","rattling_bridge"]:
+	if id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card","blood_ledger","broken_crown","ash_rest","jack","rattling_bridge","banner_seamstress"]:
 		var heading := footer.get_parent().get_node("Title") as Label
 		heading.create_tween().tween_property(heading,"modulate:a",0.0,0.19)
 	voice.create_tween().tween_property(voice,"modulate:a",0.0,0.22)
@@ -421,6 +424,8 @@ func _process(delta: float) -> void:
 			prop_age = maxf(prop_age,minf(ACT_ONE.SETTLE if prop is ACT_ONE else PROPS.READY[prop.story],after*4.6))
 		prop.advance(prop_age,after,selected,reaction,delta)
 	deal.advance(age,after)
+	if id=="banner_seamstress" and prop.visible:
+		prop.banner.trace()
 	if id=="whispering_well" and prop.visible:
 		# Sample the final hand pose after both the prop and card solvers.
 		prop.ground.trace(prop.grip,prop.scenery,prop_age,prop.after)
@@ -430,9 +435,9 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	# Feather the type over the cloak without obscuring the dealer's face.
 	var shade := 1.0
-	if id in ["whispering_well","black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card","blood_ledger","broken_crown","ash_rest","jack","rattling_bridge"]:
+	if id in ["whispering_well","black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card","blood_ledger","broken_crown","ash_rest","jack","rattling_bridge","banner_seamstress"]:
 		shade -= 0.87*smoothstep(0.0,0.25,after)
-	var top := 154 if id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card","blood_ledger","broken_crown","ash_rest","jack","rattling_bridge"] else 172
-	var depth := 116 if id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card","blood_ledger","broken_crown","ash_rest","jack","rattling_bridge"] else 155
+	var top := 154 if id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card","blood_ledger","broken_crown","ash_rest","jack","rattling_bridge","banner_seamstress"] else 172
+	var depth := 116 if id in ["black_altar","chained_prisoner","last_camp","lost_purse","moon_seal","echo_crypt","faceless_card","blood_ledger","broken_crown","ash_rest","jack","rattling_bridge","banner_seamstress"] else 155
 	for j in 28:
 		draw_rect(Rect2(119+j*6,top+j*1.35,1042-j*12,depth-j*2.7), Color(0.04,0.02,0.018,0.040*shade))

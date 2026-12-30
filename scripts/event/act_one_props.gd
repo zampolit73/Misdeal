@@ -38,6 +38,8 @@ const JACK := preload("res://scripts/event/jack_rite.gd")
 var bond: JACK
 const BRIDGE := preload("res://scripts/event/bridge_rite.gd")
 var span: BRIDGE
+const BANNER_RITE := preload("res://scripts/event/banner_rite.gd")
+var banner: BANNER_RITE
 var fire := _metal("ff923a",2.0)
 var gold := _metal("e9ab55",0.48)
 var flint := _metal("615851",0.08)
@@ -56,6 +58,10 @@ func install(id: String, kind: int, available: bool, portrait: Texture2D) -> voi
 	story = kind
 	rescue = available
 	grip = GRASP.new(get_parent().body_study)
+	if key=="banner_seamstress":
+		banner = BANNER_RITE.new(self,grip,assembly,mechanism,detail)
+		parts.append(assembly)
+		return
 	if key=="rattling_bridge":
 		span = BRIDGE.new(self,grip,assembly,mechanism,detail,rescue)
 		parts.append(assembly)
@@ -264,20 +270,6 @@ func _build() -> void:
 		"last_signal":
 			_brazier(true)
 			light.light_color = Color("ff7538")
-		"banner_seamstress":
-			_bar(assembly,Vector3(-1.07,0.145,-0.39),Vector3(1.07,0.145,-0.39),0.058,leather)
-			for k: int in [-1,1]: _stone(assembly,Vector3(k*1.07,0.145,-0.39),0.092,brass)
-			for i in 13:
-				var fold := _pivot(mechanism,Vector3((i-6)*0.136,0.137,-0.4))
-				pieces.append(fold)
-				var length := 1.01-absf(i-6)*0.04+0.053*sin(i*2.7)
-				_block(fold,Vector3(0.146,0.019,length),Vector3(0,0,length*0.5),oxblood if i%3 else wine)
-				_block(fold,Vector3(0.14,0.012,0.05),Vector3(0,0.024,length-0.108),gold)
-				if i>=2 and i<=10:
-					_block(fold,Vector3(0.14,0.012,0.087),Vector3(0,0.027,0.27+absf(i-6)*0.08),ivory)
-			_bar(detail,Vector3(-0.39,0.03,0),Vector3(0.39,0.03,0),0.019,iron)
-			_rim(detail,0.05,0.011,brass,Vector3(0.39,0.03,0))
-			handle = Vector3(-1.07,0.237,-0.39)
 		"borrowed_boots":
 			for side: int in [-1,1]:
 				var boot := _pivot(assembly,Vector3(side*0.39,0,-0.17))
@@ -414,13 +406,6 @@ func _respond(x: float, pulse: float) -> void:
 				mechanism.position.x = -0.5*x
 				handle = mechanism.position+Vector3(-0.76,0.20,0)
 			elif choice==0: mechanism.rotation.y = 0.17*pulse
-		"banner_seamstress":
-			for i in pieces.size():
-				pieces[i].rotation.x = -0.09-0.046*sin(i*1.7+age*2)-0.25*pulse
-				if choice==0: pieces[i].position.x = (i-6)*(0.136+0.035*x)
-			detail.position = Vector3(-0.41+0.91*x,0.29+0.14*pulse,0.12)
-			detail.rotation.y = 0.5+0.35*sin(x*PI*4.0)
-			if choice==1: mechanism.rotation.x = -0.22*x
 		"borrowed_boots":
 			if choice in [0,1]:
 				var boot := pieces[choice]
@@ -506,6 +491,11 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	age = t
 	after = minf(elapsed,t-SETTLE) if selected>=0 else -1.0
 	choice = selected if after>=0.0 else -1
+	if banner!=null:
+		banner.advance(age,elapsed if selected>=0 else -1.)
+		contact = banner.contact
+		get_parent().call("_update_contact")
+		return
 	if span!=null:
 		span.advance(age,elapsed if selected>=0 else -1.)
 		contact = span.contact
@@ -553,7 +543,7 @@ func advance(t: float, elapsed: float, selected: int, _payment: int, _dt: float)
 	var release_weight := smoothstep(1.08,1.32,after)
 	var x := smoothstep(0.0,0.73,after)
 	var pulse := sin(PI*x)
-	var hand := 0 if key in ["banner_seamstress","gravedigger_shop","unsent_letters","last_signal"] else 1
+	var hand := 0 if key in ["gravedigger_shop","unsent_letters","last_signal"] else 1
 	var side := 2.0*hand-1.0
 	var intent := -1.0 if refused else (0.65 if choice==1 else 1.0)
 	var carry := 1.0-enter+lift
@@ -609,7 +599,6 @@ func _support(hand: int, reach: float, pulse: float, carry: float) -> void:
 		"gravedigger_shop":
 			hold = Vector3(0.79,0.35,0.11)
 		"curse_forge": hold = Vector3(-0.52,0.419,0.18)
-		"banner_seamstress": hold = detail.transform*Vector3(0.34,0.04,0)
 		"bone_tax","false_weights": hold = mechanism.transform*(pieces[0].transform*Vector3(-0.284,-0.396,0.073))
 		"unsent_letters": hold = Vector3(0.59,0.197,-0.22)
 		"candle_seller": hold = Vector3(-0.79,0.11,0.08)
@@ -675,14 +664,6 @@ func _embellish() -> void:
 			for j in 3:
 				var log_piece := _disc(mechanism,0.055,0.744,oak,Vector3(0,0.283+0.032*j,0),8)
 				log_piece.rotation = Vector3(0.06,j*1.21,PI/2)
-		"banner_seamstress":
-			for i in pieces.size():
-				var fold := pieces[i]
-				var length := 1.01-absf(i-6)*0.04+0.053*sin(i*2.7)
-				for j in 3:
-					var tail := 0.082+0.04*cos(i*1.7+j)
-					_bar(fold,Vector3((j-1)*0.045,0,length),Vector3((j-1)*0.046,-0.02,length+tail),0.009,trim)
-				_rim(fold,0.07,0.009,trim,Vector3.ZERO).rotation.z = PI/2
 		"borrowed_boots":
 			for boot in pieces:
 				for j in 4:
@@ -757,11 +738,6 @@ func _secondary(x: float, pulse: float, carry: float) -> void:
 	match key:
 		"gravedigger_shop":
 			hinges[0].rotation.x = -mechanism.rotation.x-0.27*recoil
-		"banner_seamstress":
-			for i in pieces.size():
-				pieces[i].position.y = 0.137+0.028*sin(2.12*i+age*2.1)+0.061*sin(i*1.35-elapsed*11.0)*pulse
-				pieces[i].rotation.z = 0.21*cos(i*1.45+age*1.4)
-			detail.position.y += sin(22.0*x)*0.091*pulse
 		"borrowed_boots":
 			for j in 2:
 				pieces[j].rotation.y = (2*j-1)*(0.29+0.15*carry)+recoil*(0.51 if j==choice else 0.053)

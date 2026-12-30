@@ -84,7 +84,7 @@ func _record(tag: String, movie: bool) -> void:
 			if cards.any(func(b: Button) -> bool: return b.disabled): return fail("locked option")
 			cards[slot].grab_focus()
 		if index==chosen:
-			if RunState.has_event_outcome(BANNER): return fail("spoiler")
+			if not props.banner.outcome.is_empty() or props.banner.kit.cloth.cut>0. or RunState.has_event_outcome(BANNER): return fail("spoiler")
 			if not event.presentation_action.is_empty() or RunState.gold!=cash: return fail("early result")
 			if not cards[slot].has_focus() or deal.delivered!=full or (movie and deal.dealt_touch!=full): return fail("deal or focus")
 			shot(tag+"_open")
@@ -102,7 +102,22 @@ func _record(tag: String, movie: bool) -> void:
 			var up := key.duplicate() as InputEventKey
 			up.pressed = false
 			get_viewport().push_input(up,true)
+		if index==chosen+48:
+			var presentation: RefCounted = props.banner
+			var fabric: RefCounted = presentation.kit.cloth
+			if presentation.outcome!=tag or not presentation.scene.visible: return fail("wrong pose")
+			if fabric.low<0. or fabric.joint_error>.001: return fail("cloth penetration or split")
+			if tag=="bandages":
+				if fabric.drop<1. or fabric.cut<1. or presentation.scissor_error>.002 or fabric.scroll.y>.12: return fail("cut")
+			elif fabric.cut!=0.: return fail("unexpected cut")
+			if (tag=="standard")!=(presentation.peak>.95): return fail("hoist")
+			if (tag=="passed")!=(presentation.unrolled>1.1): return fail("dressing")
 		if index==chosen+78:
+			var rite: RefCounted = props.banner
+			print("HAND ",tag," ",rite.samples," ",rite.grip_error," HEM ",rite.kit.cloth.low," SEAM ",rite.kit.cloth.joint_error)
+			for h in 2:
+				if rite.samples[h]<15 or rite.grip_error[h]>.055: return fail("hand slip")
+			if rite.scene.visible or rite.ash.ash.visible or rite.shadow.visible or rite.roll_shadow.visible or rite.kit.light.light_energy>.001: return fail("residue")
 			if deal.pressed_mask!=rest or deal.collected!=rest or deal.taken_touch!=rest or deal.chosen!=slot or deal.contact_error>0.012 or deal.press_error>9.0: return fail("pickup")
 			for n in count:
 				if cards[n].get_node("TablePrint").visible!=(n==slot): return fail("wrong choice")
