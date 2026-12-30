@@ -179,6 +179,36 @@ func _run() -> void:
 		_check(field.texture.get_image().get_data() == pasture.get_data(), "Pasture V1 campaign pixels %d" % formation)
 		_check(field.material == null, "No graveyard light mask on the pasture")
 		_check(shepherd.shepherd_whistle_controller != null, "Whistle still bound")
+		var wind: Node2D = field.pasture
+		var whistle: BoneShepherdWhistleController = shepherd.shepherd_whistle_controller
+		_check(is_instance_valid(wind) and wind.whistle == whistle, "Pasture reads its own live encounter")
+		if is_instance_valid(wind) and whistle != null:
+			field.set_living_paused(true)
+			_check(not wind.is_processing() and wind.visible, "Pause holds the pasture")
+			field.set_living_paused(false)
+			field.set_living_enabled(false)
+			_check(not wind.visible and not wind.is_processing(), "Motion off leaves the original pixels")
+			field.set_living_enabled(true)
+			_check(wind.visible and wind.is_processing(), "Wind resumes")
+			whistle.start_whistle()
+			whistle.advance_battle(whistle.data.initial_delay)
+			whistle.advance_battle(whistle.data.warning_seconds * 0.5)
+			wind._process(0.01)
+			_check(is_equal_approx(wind.warning, 0.5) and wind.swing < 0.0, "Warning alone cannot strike the bell")
+			if formation == 0:
+				whistle.stop_whistle()
+				wind._process(0.5)
+				_check(wind.warning == 0.0 and wind.swing < 0.0, "Interrupted warning fades without a strike")
+			else:
+				whistle.advance_battle(whistle.data.warning_seconds)
+				wind._process(0.01)
+				_check(whistle.rush_count == 1 and wind.swing == 0.0, "Committed rush triggers the swing")
+				wind._process(0.1)
+				_check(wind.swing > 0.0, "A single rush never retriggers each frame")
+			field.finish_living_arena()
+			_check(not wind.is_processing(), "Result freezes the field")
+			field.set_arena_id("graveyard", "graveyard_ambush")
+			_check(not is_instance_valid(wind) and field.pasture == null, "No pasture effects leak onto Ambush")
 		await _release(shepherd)
 
 	for id in ["threadbare_theatre", "firing_square", "court_of_the_mute"]:
