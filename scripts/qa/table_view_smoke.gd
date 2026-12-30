@@ -123,7 +123,19 @@ func _check() -> void:
 	assert(ids == RunState.current_offer_ids and table.can_open_table_modal())
 	_check_counters(table)
 	_check_hall(table)
+	# The next scene frees the deal. History must outlive both table views.
+	var purse: Button = table.offer_buttons[0]
+	var live: Texture2D = purse.get_node("Art").texture
+	const JOURNEY := preload("res://scripts/table/journey_thread.gd")
+	var record := JOURNEY.snapshot(RunState, 1, 1, "lost_purse")
+	JOURNEY.enter(RunState, purse, record)
+	assert(purse.get_node("OpeningIllustration").texture == live)
+	var archived: Texture2D = RunState.get_meta(JOURNEY.KEY).art
+	RunState.remove_meta(JOURNEY.KEY)
+	assert(archived != null and not archived is ViewportTexture)
+	assert(archived == (live.get_meta(&"journey_source") if live is ViewportTexture else live))
 	await _ux_encounters()
+	assert(archived.get_size() == Vector2(448, 274))
 	await _road()
 	print("F5_TABLE_PASS")
 	get_tree().quit()
