@@ -58,6 +58,9 @@ func _filter_maps(meshes: Array[Node]) -> void:
 
 # Match the seven-sided sweeps in dealer_body.py by bind position.
 # The export may reorder vertices or split normals between triangles.
+const Groom := preload("res://scripts/qa/keeper_groom.gd")
+
+
 func _lock_station(guide: int, station: int) -> Vector3:
 	var u := guide/22.0
 	var t := station/15.0
@@ -79,6 +82,8 @@ func _shape_locks() -> void:
 		var finish := source.surface_get_material(surface)
 		if finish != null and finish.resource_name in ["IronGrey","Charcoal","Silver"]:
 			rings += _taper_rings(data)
+		if finish != null and finish.resource_name in ["IronGrey","Charcoal","Silver","Filament"]:
+			Groom.fit(data,head,beard,brows,finish.resource_name=="Filament")
 		shaped.add_surface_from_arrays(source.surface_get_primitive_type(surface),data)
 		shaped.surface_set_material(surface,finish)
 		shaped.surface_set_name(surface,source.surface_get_name(surface))
@@ -1479,37 +1484,26 @@ void vertex(){
 		*smoothstep(1.759,1.825,y)*(1.0-smoothstep(1.868,1.924,y));
 	VERTEX.z-=0.037*part;
 	VERTEX.y-=0.018*part;
-	// Turn the lower edge down around each corner. Reduce the skirt
-	// during a grin so the lift is still readable from the play camera.
-	float skirt=hair_weight*front*smoothstep(0.066,0.115,ax)*(1.0-smoothstep(0.14,0.19,ax))
-		*smoothstep(1.682,1.729,y)*(1.0-smoothstep(1.748,1.797,y));
-	VERTEX.y-=0.016*skirt*(1.0-0.28*grin);
-	VERTEX.z+=0.008*skirt;
-	float sweep=smoothstep(0.08,0.15,ax)*(1.0-smoothstep(0.19,0.24,ax))
-		*smoothstep(1.54,1.66,y)*(1.0-smoothstep(1.78,1.83,y));
-	VERTEX.y+=hair_weight*sweep*(0.012*grin-0.003*mouth.z);
-	float free_end=hair_weight*(1.0-smoothstep(1.15,1.71,y));
-	float group=sin(26.0*x+3.4*y);
-	// Stagger the lower locks and their fine tips in the same bind space.
-	float fringe=free_end*(1.0-smoothstep(1.19,1.48,y));
-	VERTEX.y+=fringe*(0.022*sin(51.0*x+0.63)+0.012*sin(87.0*x-0.41));
-	VERTEX.x+=fringe*(0.012*sin(17.0*y+26.0*x)+0.048*x);
-	VERTEX.x+=free_end*(follow_through.x*(0.86+0.14*group)+0.009*group+0.005*sin(13.0*y-19.0*x));
-	// Break up the lower mass into a pair of unequal swept locks.
-	// All three hair passes evaluate the same rest-space deformation.
-	float cleft_axis=x+0.019*sin(7.1*y+0.34);
-	float parting=clamp(cleft_axis*25.0,-1.0,1.0);
-	float combed=sin(39.0*cleft_axis+2.1*y);
-	VERTEX.x+=free_end*(0.011*parting-0.008+0.007*combed);
-	VERTEX.y+=fringe*(0.022*(1.0-abs(parting))+0.018*parting-0.010);
-	VERTEX.z+=free_end*(follow_through.y+0.008*group+0.009*combed);
+	// The lip corners carry the moustache, with less travel at the return.
+	float sweep=smoothstep(0.035,0.12,ax)*(1.0-smoothstep(0.171,0.23,ax))
+		*smoothstep(1.55,1.69,y)*(1.0-smoothstep(1.78,1.83,y));
+	VERTEX.y+=hair_weight*sweep*(0.008+0.011*grin-0.004*mouth.z);
+	float free_end=hair_weight*(1.0-smoothstep(1.10,1.69,y));
+	// A longer fall to the left carries more inertia. The return to the
+	// collar damps the shorter tips, including during an abrupt discard.
+	float wing=smoothstep(-0.097,0.054,x+0.017*sin(10.1*y-0.31));
+	float group=sin(31.0*x+4.8*y);
+	float lag=free_end*(1.25-0.56*wing+0.14*group);
+	VERTEX.x+=lag*follow_through.x;
+	VERTEX.z+=lag*(follow_through.y+0.006*group*phoneme.x);
+	VERTEX.y-=lag*follow_through.y*(0.62-0.91*wing);
 	// Soft wrap proxy derived from the raised diagonal edge of _wrap_point.
 	// Project only trailing tips near the clavicle. Keep the roots anchored.
 	float clearance=0.722+0.171*smoothstep(0.021,0.226,abs(VERTEX.x));
 	float edge_y=1.082+0.139*VERTEX.x+0.74*abs(VERTEX.x);
 	float touch=free_end*(1.0-smoothstep(edge_y-0.042,edge_y+0.078,VERTEX.y));
 	VERTEX.z+=touch*clamp(clearance-VERTEX.z,0.0,0.046);
-	VERTEX.x+=free_end*(0.012*group*phoneme.x+0.005*sin(y*29.0+x*11.0));
+	VERTEX.x+=free_end*0.006*group*phoneme.x;
 	VERTEX.z+=hair_weight*upper_roll*lip*0.006*phoneme.y;
 
 	VERTEX.y+=front*(lift+squeeze-0.008*crease-0.009*jaw*muscle.z);
@@ -1539,8 +1533,8 @@ func _chin_bundles() -> ArrayMesh:
 		var depth := rng.randf_range(-0.008,0.010)
 		for station: int in range(10):
 			var t := station/9.0
-			var x := u*(0.118+0.026*t)+turn*t+0.005*t*sin(arc+7.0*t)+0.009*sin(t*PI)*u
-			var y := start-length*t
+			var x := u*(0.118+0.026*t)+turn*t+0.004*t*sin(arc+7.0*t)+0.021*sin(t*PI)*u+0.009*t*t*sin(8.0*u)
+			var y := start-length*t-0.011*(1.0-side)*cos(9.0*u)
 			var z := 0.785-0.032*side*side+0.116*sin(1.83*t)+depth+0.006*sin(arc+5.0*t)
 			var radius := width*(0.075+0.925*smoothstep(0.0,0.31,t))*(1.0-0.97*t*t)
 			var follow := smoothstep(0.04,0.66,t)
@@ -1551,7 +1545,7 @@ func _chin_bundles() -> ArrayMesh:
 				brush.set_normal(Vector3(u*0.47,-0.16,1.0).normalized())
 				brush.set_uv(Vector2(tone,t))
 				brush.set_uv2(Vector2(0.5+point.x,1.0-point.y/3.0))
-				brush.add_vertex(point)
+				brush.add_vertex(Groom.fall(point))
 			if station>0:
 				var a := strand*20+(station-1)*2
 				for offset: int in [0,2,1,1,2,3]:
@@ -1566,7 +1560,12 @@ func _add_hair_vertex(brush: SurfaceTool, point: Vector3, normal: Vector3, joint
 	brush.set_normal(normal.normalized())
 	brush.set_uv(Vector2(tone,t))
 	brush.set_uv2(Vector2(0.5+point.x,1.0-point.y/3.0))
-	brush.add_vertex(point)
+	if joint==head:
+		brush.add_vertex(Groom.whisker(point))
+	elif joint==beard:
+		brush.add_vertex(Groom.fall(point))
+	else:
+		brush.add_vertex(Groom.arch(point))
 
 # Follow the moustache guides in tools/table_3d/dealer_body.py. Keep
 # these on Head like their opaque cores, including during the discard.
@@ -1577,9 +1576,9 @@ func _sweep_whiskers(brush: SurfaceTool, rng: RandomNumberGenerator, first: int)
 			var guide := roundi(u*16.0)
 			var phase := rng.randf_range(0.0,TAU)
 			var width := rng.randf_range(0.00065,0.00162)
-			var tone := rng.randf_range(0.035,0.78)
+			var tone := rng.randf_range(0.08,0.90)
 			var depth := rng.randf_range(0.004,0.018)
-			var finish := rng.randf_range(0.81,1.094)
+			var finish := rng.randf_range(0.84,1.015)
 			for station: int in range(15):
 				var f := station/14.0
 				# Start some fibres closer to the parting and let the
@@ -1589,8 +1588,9 @@ func _sweep_whiskers(brush: SurfaceTool, rng: RandomNumberGenerator, first: int)
 				var y := 1.841-0.074*u-0.032*t-0.151*pow(t,2.8)+0.009*cos(7*t+2*u)
 				y += 0.005*side+0.006*sin(5*guide+5*t)+0.005*sin(phase+7*t)
 				var fringe := smoothstep(0.67,1.0,u)*smoothstep(0.28,0.56,t)*(1.0-smoothstep(0.70,0.94,t))
-				y -= fringe*(0.015+0.012*sin(phase))
-				x += 0.012*sin(phase+4.1*f)*f*f
+				y -= fringe*(0.008+0.008*sin(phase))
+				y += 0.030*smoothstep(0.83,1.03,t)*(0.45+0.55*cos(phase))
+				x += 0.009*sin(phase+4.1*f)*f*f+0.019*f*f*f
 				var z := 0.827+0.037*sin(t*PI)-0.051*t+0.014*u+0.009*cos(guide*3)+0.044*pow(t,4)
 				z += depth+0.004*sin(phase+9*t)
 				var radius := width*smoothstep(-0.05,0.19,f)*(1.0-0.97*f*f)
@@ -1621,7 +1621,7 @@ func _feather_roots(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) 
 			# cross the next lock at mid-length without new vertices.
 			var flowing := strand%3==1 or strand==8
 			if flowing:
-				length = 0.57+0.18*cos(guide*3.7+strand)
+				length = 0.71+0.16*cos(guide*3.7+strand)
 				root = 0.025+0.021*sin(guide*2.6+strand)
 			var tone := rng.randf_range(0.02,0.75)
 			var width := rng.randf_range(0.0007,0.0018)
@@ -1636,8 +1636,8 @@ func _feather_roots(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) 
 				var z := 0.849-0.167*u*u+0.057*t+0.018*cos(7*t+guide)+0.020*sin(PI*t*1.3+u*5)
 				z += depth-0.048*pow(maxf(0,1-t*7),2)
 				if flowing:
-					x += 0.031*sin(guide*2.1)*sin(PI*f)+0.006*sin(8.0*f+strand)
-					z += 0.014*sin(PI*f)
+					x += 0.014*sin(guide*0.68)*sin(PI*f)+0.004*sin(8.0*f+strand)
+					z += 0.021*sin(PI*f)
 				var radius := width*(0.12+0.88*smoothstep(0,0.31,f))*(1.0-0.97*f*f)
 				for edge: int in [-1,1]:
 					var point := Vector3(x+edge*radius,y,z)
@@ -1657,7 +1657,7 @@ func _feather_ends(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) -
 		var start := 1.68+0.285*u*u+0.006*cos(guide*4)
 		var end := 1.082+0.196*pow(absf(u),1.85)+0.037*sin(7*guide)+0.023*cos(1.7*guide)
 		var bend := rng.randf_range(-0.026,0.026)+0.022*u
-		var reach := rng.randf_range(0.019,0.063)
+		var reach := rng.randf_range(0.017,0.046)
 		for strand: int in range(7):
 			var loose := strand==0
 			var spread := rng.randf_range(-0.014,0.014)
@@ -1680,7 +1680,7 @@ func _feather_ends(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) -
 				x += f*f*(0.013*sin(guide*2.3)+0.006*sin(7.0*f+strand))
 				x += bend*f+spread*(0.5+sin(PI*f))+0.017*u*sin(PI*f)
 				if loose:
-					x += 0.032*sin(PI*f)*signf(u)
+					x += 0.026*sin(PI*f)*signf(u)
 				var y := lerpf(start,end,t)-length*f*f
 				var z := 0.849-0.167*u*u+0.057*t+0.018*cos(7*t+guide)+0.020*sin(PI*t*1.3+u*5)
 				z += 0.016*sin(PI*f)+spread*f
@@ -1715,21 +1715,21 @@ func _brow_fibres() -> ArrayMesh:
 		for strand: int in range(118):
 			var root := 0.037+0.171*pow((strand+rng.randf())/118.0,1.19)
 			var turn := smoothstep(0.032,0.11,root)
-			var span := rng.randf_range(0.024,0.057)*(0.63+0.37*turn)
+			var span := rng.randf_range(0.027,0.064)*(0.63+0.37*turn)
 			var height := rng.randf_range(-0.011,0.014)
 			var bend := rng.randf_range(-0.003,0.009)
 			var tone := rng.randf_range(0.05,0.81) if strand%9 else 0.98
-			var width := rng.randf_range(0.00049,0.00107)
+			var width := rng.randf_range(0.00052,0.00126)
 			var depth := rng.randf_range(0.003,0.011)
 			for j: int in range(8):
 				var f := j/7.0
 				var x := root+span*f*(0.62+0.38*(turn+(1.0-turn)*f))
 				var q := (x-0.043)/0.208
 				var y := 2.079+height+0.031*sin(q*2.65)-0.019*q*q+side*0.004
-				y += bend*sin(PI*f)+(0.012-0.018*turn)*(f-0.45)
+				y += bend*sin(PI*f)+(0.017-0.023*turn)*(f-0.45)
 				# Sparse wiry guard hairs emerge above the swept brow.
 				if strand%9==0:
-					y += 0.012*sin(PI*f*0.83)-0.007*turn*f*f
+					y += 0.016*sin(PI*f*0.83)-0.009*turn*f*f
 					x += 0.009*f*turn
 				var z := 0.789-0.135*q*q+0.026*sin(PI*q)-0.025*q+depth+0.005*sin(PI*f)
 				var w := width*(0.16+0.84*smoothstep(0,0.25,f))*(1.0-0.94*f*f)
@@ -2193,8 +2193,8 @@ void fragment(){
 	vec3 silver=mix(texel,grey,0.83)*vec3(1.02,1.035,1.10);
 	// A few long grizzled streaks follow the direction of growth. Fade
 	// to the mapped colour once the strands become subpixel.
-	float flow_x=x+0.012*sin(y*18.0+x*21.0)+0.007*sin(x*27.0-y*12.0);
-	float flow_y=y+0.064*sin(9.2*abs(x))+0.054*abs(x);
+	float flow_x=x+0.013*sin(y*13.0+x*19.0)+0.005*sin(x*22.0-y*11.0);
+	float flow_y=y+0.024*ax+0.144*pow(min(1.0,ax*5.14),3.2);
 	float root=mix(flow_x,flow_y,upper);
 	float fiber=sin(root*801.0)+0.64*sin(root*447.0+sin(x*22.0+y*17.0));
 	silver*=1.0+0.073*fiber*coarse*(1.0-smoothstep(0.0012,0.005,fwidth(root)));
@@ -2248,8 +2248,8 @@ void fragment(){
 	glint+=depth*vec3(0.093,0.096,0.105)*silver_lock*(0.28+tips)*(0.42+0.58*salt);
 	hair*=mix(vec3(0.87,0.82,0.76),vec3(1.13,1.19,1.28),silver_lock);
 	float root_shadow=coarse*(1.0-upper)*smoothstep(1.36,1.72,y);
-	hair*=1.0-0.25*root_shadow;
-	glint*=1.0-0.34*root_shadow;
+	hair*=1.0-0.18*root_shadow;
+	glint*=1.0-0.22*root_shadow;
 	// Flatten large painted white wedges underneath the fine geometry.
 	// Combine two non-harmonic combs only where they resolve on screen.
 	float comb_coord=flow_x+0.004*sin(117.0*flow_x+6.0*y);
@@ -2292,33 +2292,31 @@ void fragment(){
 	vec3 cold_fill=sunrise.x>0.0?vec3(0.121,0.109,0.090):vec3(0.053,0.097,0.154);
 	scatter+=face_gate*veil*ao*(cold_fill*window_side*(0.27+roll_light)*(0.40+0.79*malar_light)
 		+vec3(0.077,0.036,0.018)*malar_light*warm);
-	// Broad locks survive at table distance. Attenuate subpixel filaments.
-	float lock_axis=flow_x-0.018*sin(8.3*y+0.52);
-	float grey_sweep=wrinkle(lock_axis+0.119-0.056*(y-1.38),0.045)
-		+0.78*wrinkle(lock_axis-0.148+0.067*(y-1.53),0.031);
-	float break_line=wrinkle(lock_axis+0.004,0.018);
-	float lock_rim=clamp((ax-0.088)*4.7,0.0,1.0);
-	float ribbon=dense*depth*(0.4+0.6*smoothstep(1.01,1.55,y))*(0.63+0.29*waves+0.08*filtered*variation);
-	float grayness=0.29+0.77*grey_sweep+0.45*lock_rim;
-	// Fine pale hairs cross dark cores without tracing their polygon edges.
-	float wispy=filtered*(0.5+0.5*sin(676.0*comb_coord+sin(14.0*y+flow_x*64.0)));
-	float patina=dense*depth*wispy*wispy*(1.0-lip_shadow);
-	glint+=patina*(0.41+0.59*grey_sweep)*vec3(0.063,0.073,0.085);
-	vec3 edge_tint=mix(vec3(0.214,0.172,0.133),vec3(0.15,0.191,0.254),window_side);
-	hair*=1.0-dense*(0.19*break_line+0.10*(1.0-waves));
-	glint*=1.0-dense*(0.25*break_line+0.15*(1.0-waves));
-	glint+=ribbon*edge_tint*grayness*(0.63+0.27*silk_lobe)*(1.0-0.75*lip_shadow);
-	glint+=upper*coarse*depth*edge_tint*(0.16+0.32*flank)*(0.7+0.3*waves);
-	// Cool silver ridges, warm recesses. Taper each group towards
-	// its root and let the two cheeks grey at different heights.
-	float stream=comb_coord+0.006*sin(17.0*y+43.0*x);
-	float striation=sin(186.0*stream+1.1*sin(59.0*stream));
-	float part=dense*depth*(1.0-lip_shadow)*smoothstep(1.025,1.315,y);
-	float flank_silver=wrinkle(ax-0.204+0.023*sin(12.0*y+3.0*x),0.034)*smoothstep(1.39,1.67,y);
-	float silver_streak=part*(0.55+0.45*striation)*(grey_sweep+flank_silver);
-	hair*=1.0+part*(0.22*striation-0.075);
-	glint*=1.0+part*(0.29*striation-0.13);
-	glint+=edge_tint*(0.74*silver_streak+0.29*part*filtered*wispy*wispy);
+	// Temple grey and a split silver fall. Use bind coordinates for colour,
+	// so the directional light break follows the lock through the full turn.
+	float fall_axis=x+0.021+0.017*sin(10.1*y-0.31);
+	float left_lock=wrinkle(fall_axis+0.101+0.046*(1.40-y),0.044);
+	float right_lock=wrinkle(fall_axis-0.164+0.095*(1.5-y),0.032);
+	float temples=wrinkle(ax-0.214+0.016*sin(14.0*y+5.0*x),0.056)*smoothstep(1.37,1.76,y);
+	float grey_mass=dense*max(temples, max(left_lock,0.86*right_lock));
+	float hairline=dense*wrinkle(fall_axis,0.035);
+	float crest=0.5+0.5*sin(151.0*flow_x+1.4*sin(64.0*flow_x+2.5*y));
+	float lock_grain=0.54+0.24*crest+0.22*filtered*sin(741.0*comb_coord+1.53*waves);
+	vec3 silver_key=mix(vec3(0.30,0.237,0.191),vec3(0.195,0.252,0.34),window_side);
+	if(sunrise.x>0.0){
+		silver_key=mix(vec3(0.23,0.264,0.31),vec3(0.326,0.273,0.19),window_side);
+	}
+	float plane_light=depth*(0.63+0.37*silk_lobe)*(1.0-0.83*lip_shadow);
+	float veil_edge=grey_mass*(0.53+0.47*lock_grain)+0.24*dense*(1.0+waves);
+	float split=1.0-0.39*hairline-0.17*dense*(1.0-crest);
+	hair=hair*split+silver_key*plane_light*0.48*veil_edge;
+	glint=glint*split+silver_key*plane_light*(veil_edge+0.37*dense*lock_grain);
+	// A less reflective root over the mouth. The handle turns into
+	// light at mid-length and sinks into the sideburn at the tip.
+	float handle=upper*coarse*smoothstep(0.007,0.098,ax);
+	glint+=silver_key*depth*handle*(0.5+0.56*salt+0.27*silk_lobe);
+	float brow_grey=locks*smoothstep(2.055,2.092,y)*smoothstep(0.054,0.154,ax);
+	glint+=silver_key*brow_grey*depth*(0.23+0.25*salt);
 	vec3 under=mix(pigment.rgb*veil,mix(diffuse,hair,locks),painted);
 	ALBEDO=mix(under,pigment.rgb*0.71,shine);
 	EMISSION=mix(scatter,glint,locks)*painted+pigment.rgb*shine*(0.30+0.21*shine);
@@ -2496,7 +2494,7 @@ void fragment(){
 	float brow=smoothstep(1.96,2.044,y);
 	float silver=smoothstep(0.05,0.98,UV.x);
 	float root=smoothstep(0.0,0.33,UV.y);
-	float strand=(0.135+silver*0.343)*(0.63+0.37*root)*(1.0-0.38*brow);
+	float strand=(0.173+silver*0.457)*(0.63+0.37*root)*(1.0-0.29*brow);
 	float edge=smoothstep(0.06,0.27,x);
 	vec3 tint=mix(vec3(1.0,0.88,0.75),vec3(0.71,0.83,1.0),edge);
 	// Integrate the projected width of the tapered tips over the opaque
@@ -2506,7 +2504,7 @@ void fragment(){
 	float distant=smoothstep(0.0031,0.0077,footprint);
 	float taper=(0.23+0.77*min(1.0,UV.y*6.0))*(1.0-0.97*UV.y*UV.y);
 	float coverage=clamp(0.00285*taper/max(footprint,0.0001),0.0,1.0);
-	ALPHA=coverage*(0.86-0.36*distant)*mix(0.67,1.0,brow);
+	ALPHA=coverage*(0.73-0.31*distant)*mix(0.67,1.0,brow);
 	// Give the finer hairs a soft belly and let the tips recede.
 	strand*=mix(0.70+0.21*sin(3.14159*UV.y),1.0,brow);
 	strand=mix(strand,0.33*(1.0-0.54*brow),0.39*distant);
@@ -2519,7 +2517,7 @@ void fragment(){
 	float filament=sin(6.28*UV.y+19.0*UV.x+3.8*x);
 	float glancing=smoothstep(0.36,0.98,filament)*silver*root;
 	strand*=1.05+0.38*silver_tip+0.48*glancing*(1.0-distant);
-	strand*=1.0+0.40*brow*silver*root;
+	strand*=1.0+0.47*brow*silver*root;
 	tint=mix(tint,vec3(0.86,0.89,0.98),silver_tip*0.42);
 	if(sunrise.x>0.0){
 		tint=mix(vec3(0.92,0.94,0.99),vec3(1.15,0.96,0.74),edge);

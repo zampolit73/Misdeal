@@ -14,6 +14,7 @@ func run() -> void:
 	ink.shader = Shader.new()
 	ink.shader.code = "shader_type spatial; uniform sampler2D portrait;"
 	actor.reveal_head(ink)
+	_check_groom(actor)
 	var inside := rig.get_node("OralCavity") as MeshInstance3D
 	assert(inside!=null and inside.mesh.get_surface_count()==1)
 	var jaw: int = actor.performance.jaw
@@ -76,3 +77,36 @@ func run() -> void:
 	print("WIZARD_2_ARTICULATION_PASS ",actor.EXPRESSION_KEYS.size())
 	actor.free()
 	quit()
+
+
+func _check_groom(actor) -> void:
+	var surface: ArrayMesh = actor.portrait.mesh
+	var handles := 0
+	var point_count := 0
+	for s in surface.get_surface_count():
+		var material := surface.surface_get_material(s).resource_name
+		if material not in ["IronGrey","Charcoal","Silver","Filament"]:
+			continue
+		var data := surface.surface_get_arrays(s)
+		var vertices: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+		var rest: PackedVector2Array = data[Mesh.ARRAY_TEX_UV2]
+		var joints: PackedInt32Array = data[Mesh.ARRAY_BONES]
+		for i in vertices.size():
+			assert(vertices[i].is_finite())
+			var xy := Vector2(rest[i].x-0.5,3.0*(1.0-rest[i].y))
+			var delta := Vector2(vertices[i].x,vertices[i].y)-xy
+			assert(delta.length()<0.17)
+			if joints[4*i]==actor.head and xy.y<1.89 and material=="Filament":
+				if absf(xy.x)<0.037:
+					assert(delta.length()<0.0001)
+				if delta.length()>0.0001:
+					handles+=1
+		point_count+=vertices.size()
+	assert(handles>2400 and handles<3536)
+	for node in ["ChinBundles","BrowFibres"]:
+		var patch := actor.rig.get_node(node) as MeshInstance3D
+		var v: PackedVector3Array = patch.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		assert(v.size()==(18642 if node=="ChinBundles" else 4272))
+		for point in v:
+			assert(point.is_finite())
+	print("WIZARD_2_GROOM_PASS hair=",point_count," swept=",handles)
