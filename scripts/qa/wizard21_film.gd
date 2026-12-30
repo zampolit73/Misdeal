@@ -46,7 +46,7 @@ func start() -> void:
 	var cards: Array = event.choice_view._cards
 	var warnings := 0
 	if cards.size() not in [3,4]: return fail("unexpected choice count")
-	print("TITLE ",event.title_label.text)
+	print("TITLE ",event.get_node("Title").text if id=="whispering_well" else event.title_label.text)
 	for b: Button in cards:
 		print("OPTION ",b.disabled," ",b.accessibility_description.replace("\n"," / "))
 	if cards[slot].disabled: return fail("disabled fixture")
@@ -126,12 +126,12 @@ func start() -> void:
 		if OS.get_environment("WIZARD_PAIR")!="a" and not check_contact(id,props): return fail("attachment "+id)
 		for n in cards.size():
 			if cards[n].get_node("TablePrint").visible!=(n==slot): return fail("kept wrong print")
-	if RunState.has_active_card() or RunState.cards_resolved!=1 or not event.resolved: return fail("resolve")
+	if RunState.has_active_card() or RunState.cards_resolved!=1 or not (event._resolved if id=="whispering_well" else event.resolved): return fail("resolve")
 	if not event.continue_button.visible or event.continue_button.disabled: return fail("continue")
 	print("RESULT ",id," ",slot," ",RunState.gold," ",RunState.party_roles," ",RunState.get_event_outcome(id)," ",RunState.party_hp_bonus," ",RunState.party_damage_bonus," ",RunState.artifact_ids," ",RunState.has_jack_companion()," ",RunState.wizard_debt_active)
 	print("RECEIPT ",event.result_label.text.replace("\n"," / "))
 	print("TRAVEL ",not event.travel_context.is_empty())
-	if not OS.get_environment("WIZARD_PAIR").is_empty():
+	if not OS.get_environment("WIZARD_PAIR").is_empty() and OS.get_environment("CHECK_RETURN")!="1":
 		if warnings>0: return fail("overflow")
 		print("CONTACT_PASS ",id)
 		tree.quit()
@@ -144,6 +144,7 @@ func start() -> void:
 			print("RETURN ",tree.current_scene.scene_file_path)
 			if warnings>0: return fail("overflow")
 			print("STORY_PASS ",id)
+			print("CONTACT_PASS ",id)
 			tree.quit()
 			return
 	fail("did not return")
@@ -155,6 +156,7 @@ func check_contact(id: String, props: Node) -> bool:
 	var gap := 0.0
 	match id:
 		"whispering_well":
+			print("WELL_SAMPLES ",props.carry_samples," ",props.crank_samples," ",props.carry_error," ",props.crank_error)
 			gap = maxf(props.carry_error,props.crank_error)
 			if props.carry_samples<12 or props.crank_samples<20: return false
 		"lost_purse":

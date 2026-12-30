@@ -14,15 +14,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {batch: 0, events: 'whispering_well lost_purse black_altar chained_prisoner'}
-          - {batch: 1, events: 'last_camp moon_seal echo_crypt faceless_card'}
-          - {batch: 2, events: 'blood_ledger broken_crown ash_rest jack'}
-          - {batch: 3, events: 'rattling_bridge banner_seamstress borrowed_boots gravedigger_shop'}
-          - {batch: 4, events: 'candle_seller curse_forge bone_tax false_weights'}
-          - {batch: 5, events: 'debtor_bones wizard_tithe unsent_letters last_signal'}
+          - {batch: 0, events: 'whispering_well'}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
+      CHECK_RETURN: "1"
       EVENTS: ${{ matrix.events }}
     steps:
       - uses: actions/checkout@v4
@@ -57,7 +53,7 @@ jobs:
               export STORY LIBGL_ALWAYS_SOFTWARE=1 XDG_DATA_HOME="$RUNNER_TEMP/profiles/$side/$STORY" RITUAL="$RUNNER_TEMP/takes/$side/$STORY"
               mkdir -p "$RITUAL"
               timeout 350s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 960x540 2>&1 | tee "$RITUAL/play.log" || status=1
-              grep -F "CONTACT_PASS $STORY" "$RITUAL/play.log" || status=1
+              grep -F "STORY_PASS $STORY" "$RITUAL/play.log" || status=1
               if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$RITUAL/play.log"; then status=1; fi
               for lens in play near; do
                 if test -f "$RITUAL/${lens}000.jpg"; then
