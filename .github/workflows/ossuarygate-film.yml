@@ -1,0 +1,174 @@
+name: Ossuary Gate native recording
+on:
+  push:
+    branches: ['qa/ossuarygate-film-*']
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare recorder
+        run: |
+          cat >scripts/dev/ossuarygate_review.gd <<'GDSCRIPT'
+          extends SceneTree
+          ## Native A/B recorder. Run unchanged against base and candidate in separate worktrees.
+          const BACKDROP := preload("res://scripts/battle/authored_backdrop.gd")
+          const CARD := "ossuary_gate"
+          var dst: String
+          var trace: FileAccess
+          var frame := 0
+          var last_event := -1000
+          
+          func _initialize() -> void:
+          	_run.call_deferred()
+          
+          func _run() -> void:
+          	var args := OS.get_cmdline_user_args()
+          	if args.is_empty() or not args[0].is_absolute_path():
+          		quit(1)
+          		return
+          	dst = args[0]
+          	if not OS.get_user_data_dir().simplify_path().begins_with(dst.path_join("profile").simplify_path()+"/"):
+          		quit(1)
+          		return
+          	root.size = Vector2i(1280,720)
+          	trace = FileAccess.open(dst.path_join("fight.jsonl"),FileAccess.WRITE)
+          	var plate := BACKDROP.new()
+          	plate.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+          	plate.size = Vector2(1280,720)
+          	root.add_child(plate)
+          	plate.set_arena_id("ossuary",CARD)
+          	for i in range(480):
+          		if i == 96:
+          			plate.cue_living_reaction(&"start")
+          		if i == 272 and plate.has_method("on_ossuary_heal"):
+          			plate.call("on_ossuary_heal",null,null,5.0)
+          		await RenderingServer.frame_post_draw
+          		if i in [18,89,96,113,148,188,226,271,294,310,356,415,464]:
+          			root.get_texture().get_image().save_png(dst.path_join("hall_%d.png"%i))
+          	plate.set_living_paused(true)
+          	for i in range(8):
+          		await RenderingServer.frame_post_draw
+          		if i in [1,7]:
+          			root.get_texture().get_image().save_png(dst.path_join("pause_%d.png"%i))
+          	plate.set_living_enabled(false)
+          	await RenderingServer.frame_post_draw
+          	root.get_texture().get_image().save_png(dst.path_join("static.png"))
+          	plate.queue_free()
+          	for i in range(5):
+          		await process_frame
+          	if not await _fight(0) or not await _fight(1):
+          		push_error("VAULT incomplete fight")
+          		quit(3)
+          		return
+          	trace.close()
+          	print("VAULT_PASS")
+          	quit()
+          
+          func _fight(formation: int) -> bool:
+          	seed(713)
+          	var state := root.get_node("RunState")
+          	state.reset_run()
+          	state.choose_protagonist("ranger")
+          	state.recruit_companion("knight", "Ossuary visibility")
+          	state.recruit_companion("mage", "Ossuary visibility")
+          	state.active_card_id = "jack"
+          	state.gold = maxi(state.gold, state.JACK_RESCUE_PRICE)
+          	if not state.resolve_jack_event("recruited") or not state.has_jack_companion():
+          		return false
+          	state.active_card_id = CARD
+          	state.select_encounter("res://resources/encounters/ossuary_gate.tres")
+          	state.combat_formation_by_card[CARD] = formation
+          	seed(713)
+          	var b := (load("res://scenes/battle/battle.tscn") as PackedScene).instantiate() as Control
+          	root.add_child(b)
+          	await process_frame
+          	if not b.combat_audio.enable_qa_recording_clock(60):
+          		return false
+          	var plan: Node = b.combat_plan_controller
+          	plan.PRESETS.apply(plan.plans,"assault")
+          	for u: BattleUnit in b.units:
+          		if u.team == 1 and u.visual_role == "grave_bellkeeper":
+          			u.diagnostic_heal.connect(_log_bell)
+          	if b.units.size() != 8:
+          		return false
+          	var last := []
+          	last_event = -1000
+          	for f in range(4200):
+          		await process_frame
+          		frame = Engine.get_process_frames()
+          		if f == 144:
+          			print("VAULT start ",formation," ",frame)
+          			plan.start_planned_battle()
+          		await RenderingServer.frame_post_draw
+          		var row := [formation,frame,b.combat_live,b.battle_finished]
+          		for u: BattleUnit in b.units:
+          			var target := u.target.visual_role if is_instance_valid(u.target) else ""
+          			row.append([u.visual_role,u.position.x,u.position.y,u.hp,u.alive,u.frame_state,target])
+          		var counts := [int(b.battle_wave_index),bool(b.wave_intermission),bool(b.combat_live)]
+          		if counts != last:
+          			last_event = frame
+          			last = counts
+          			print("VAULT phase ",formation," ",frame," ",counts)
+          		row.append([b._jack_occlusion.ratio,b._jack_occlusion.active,counts])
+          		trace.store_line(JSON.stringify(row))
+          		if f in [35,120] or frame-last_event in [0,24,64,96,142,175,202,240,300,420,540,660,780]:
+          			print("VAULT sample ",formation," ",frame," ")
+          			root.get_texture().get_image().save_png(dst.path_join("fight_%d_%d.png"%[formation,frame]))
+          		if b.battle_finished: break
+          	print("VAULT end ",formation," ",frame," won ",state.last_battle_won)
+          	var ok: bool = b.enemy_formation_variant==formation and b.battle_finished and b.battle_wave_index == 1 and state.has_jack_companion()
+          	b.queue_free()
+          	for i in range(8):
+          		await process_frame
+          	return ok
+          
+          
+          func _log_bell(_unit: BattleUnit, target: BattleUnit, amount: float) -> void:
+          	print("VAULT heal ",Engine.get_process_frames()," ",target.visual_role," ",amount)
+          GDSCRIPT
+      - name: Install verified engine
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import art
+        run: |
+          set -eu
+          mkdir -p /tmp/shots/profile
+          git rev-parse HEAD >/tmp/shots/revision.txt
+          if ! command -v ffmpeg || ! command -v xvfb-run; then sudo apt-get update -qq && sudo apt-get install -y -qq xvfb ffmpeg; fi
+          export XDG_DATA_HOME=/tmp/shots/profile
+          timeout 850 /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --import --quit >/tmp/shots/import.log 2>&1
+          if grep -E 'SCRIPT ERROR|Failed to load script|Parse Error' /tmp/shots/import.log; then exit 1; fi
+      - name: Film real game and full party with Jack
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME=/tmp/shots/profile LIBGL_ALWAYS_SOFTWARE=1
+          timeout 1200 xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX +render -noreset' /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --path . --audio-driver Dummy --windowed --resolution 1280x720 --rendering-method gl_compatibility --write-movie /tmp/ossuarygate.avi --fixed-fps 60 --script res://scripts/dev/ossuarygate_review.gd -- /tmp/shots 2>&1 | tee /tmp/shots/record.log
+          grep -F VAULT_PASS /tmp/shots/record.log
+          if grep -E 'SCRIPT ERROR|Shader compilation failed|SHADER ERROR|Parse Error' /tmp/shots/record.log; then exit 1; fi
+      - name: Master
+        run: |
+          ffmpeg -loglevel error -i /tmp/ossuarygate.avi -c:v libx264 -threads 3 -preset veryfast -crf 13 -pix_fmt yuv420p -c:a flac /tmp/shots/master.mkv
+          sha256sum /tmp/shots/fight.jsonl
+      - name: Confirm arena motion lifecycle
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME=/tmp/arena-scale
+          timeout 250 /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --fixed-fps 60 --script res://scripts/dev/arena_scale_pass_smoke.gd 2>&1 | tee /tmp/shots/scale.log
+          grep -F 'ARENA_SCALE_PASS:' /tmp/shots/scale.log
+          if grep -E 'SCRIPT ERROR|^ERROR:' /tmp/shots/scale.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ossuarygate-native
+          path: |
+            /tmp/shots/*.png
+            /tmp/shots/*.mkv
+            /tmp/shots/*.txt
+            /tmp/shots/*.jsonl
+            /tmp/shots/*.log
+          retention-days: 7
