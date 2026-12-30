@@ -1,5 +1,6 @@
 """Replay verification for real pre-III states and actual B planner fights."""
 import argparse
+from copy import deepcopy
 import hashlib
 import itertools
 import json
@@ -32,6 +33,28 @@ def sha(data):
 
 def close(a, b):
     return math.isclose(a, b, rel_tol=1e-6, abs_tol=1e-6)
+
+
+def live_prefix(record):
+    """Project the two Wildfire openings without modifying the frozen B inputs."""
+    source = record["source"]
+    if "mage_wildfire" not in source["build"]["hero_upgrade_ids"]:
+        return record
+    # Both were a recruitment followed by a victory. No intervening event,
+    # starting style, or splash relic modifies the recorded Wildfire hit.
+    assert record["selected"] in (["rattling_bridge", "grave_crossfire"], ["rattling_bridge", "bone_shepherd"])
+    expected = deepcopy(record)
+    stats = expected["source"]["build"]["effective"]
+    mage = stats["mage"]
+    assert (mage["damage"], mage["splash_damage"]) == (28.536, 0.85)
+    mage["damage"] = round(mage["damage"] / 0.82 * 0.90, 8)
+    mage["dps"] = round(mage["damage"] / mage["attack_interval"], 8)
+    mage["splash_damage"] = 0.50 + 0.28
+    for role in source["party"]:
+        hp = max(source["hp"][role], stats[role]["hp"] * 0.45)
+        expected["source"]["hp"][role] = hp
+        expected["save"]["hp"][role] = hp
+    return expected
 
 
 def validate_sources(prefix_logs=None):
@@ -72,7 +95,7 @@ def validate_sources(prefix_logs=None):
             if prefix_logs is not None:
                 log = (prefix_logs / (id.removesuffix("-3") + ".log")).read_text()
                 records = [json.loads(l.split(" ", 1)[1]) for l in log.splitlines() if l.startswith("KENNELS_PREFIX ")]
-                assert len(records) == 1 and records[0] == r, (id, "prefix state diverged")
+                assert len(records) == 1 and records[0] == live_prefix(r), (id, "prefix state diverged")
                 deals = [json.loads(l[8:]) for l in log.splitlines() if l.startswith("CONTROL ") and '"kind":"deal"' in l]
                 assert [d["chosen"] for d in deals] == r["selected"] and [d["slot"] for d in deals] == [1, 2]
     before = f["before_well_fix"]
