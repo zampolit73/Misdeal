@@ -5,7 +5,7 @@ var scene: Control
 var sheet: Control
 
 func _initialize() -> void:
-	create_timer(42).timeout.connect(func(): quit(1))
+	create_timer(65).timeout.connect(func(): quit(1))
 	call_deferred("run")
 
 func tick() -> void:
@@ -136,8 +136,19 @@ func run() -> void:
 	assert(current_scene != null and current_scene != scene)
 	print("ROUTE ", current_scene.scene_file_path)
 	assert(current_scene.scene_file_path == "res://scenes/table/table.tscn")
-	for i in 28: await tick()
-	current_scene.queue_free()
-	for i in 6: await tick()
+	# Allow the table transition and its entry audio to finish before teardown.
+	for i in 130:
+		await tick()
+		if i > 44 and current_scene.call("can_open_table_modal"): break
+	assert(current_scene.call("can_open_table_modal"))
+	assert(state.hero_upgrade_ids.size()==1 and state.has_hero_upgrade("mage_overload"))
+	snap("return")
+	print("TABLE_READY")
+	call_deferred("finish_capture")
+
+func finish_capture() -> void:
+	for i in 36: await tick()
+	unload_current_scene()
+	for i in 36: await tick()
 	print("SPREAD_PASS")
 	quit()

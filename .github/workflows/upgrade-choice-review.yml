@@ -19,9 +19,10 @@ jobs:
           export XDG_DATA_HOME=/tmp/choice-player LIBGL_ALWAYS_SOFTWARE=1
           mkdir -p /tmp/vellum /tmp/folio
           if ! command -v xvfb-run >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y xvfb libgl1-mesa-dri; fi
-          timeout 415s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --path . --windowed --fixed-fps 24 --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/upgrade_choice_review.gd 2>&1 | tee /tmp/vellum/choice.log
+          timeout 415s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --verbose --path . --windowed --fixed-fps 24 --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/upgrade_choice_review.gd 2>&1 | tee /tmp/vellum/choice.log
+          sha256sum /tmp/vellum/*.jpg > /tmp/vellum/frames.log
           grep SPREAD_PASS /tmp/vellum/choice.log
-          if grep -E 'SCRIPT ERROR|SHADER ERROR|Assertion failed|Parse Error' /tmp/vellum/choice.log; then exit 1; fi
+          if grep -E 'SCRIPT ERROR|SHADER ERROR|Assertion failed|Parse Error|resources still in use|ObjectDB instances were leaked' /tmp/vellum/choice.log; then exit 1; fi
       - name: Verify project inventory
         if: always()
         run: |
@@ -34,5 +35,8 @@ jobs:
         if: always()
         with:
           name: reward
-          path: /tmp/vellum/
+          path: |
+            /tmp/vellum/*.log
+            /tmp/vellum/*.png
+            /tmp/vellum/*.json
           retention-days: 7
