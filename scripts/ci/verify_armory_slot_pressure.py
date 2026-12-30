@@ -18,6 +18,32 @@ def assert_equal(actual, expected, label):
     if actual != expected:
         raise AssertionError(f"{label} differs from committed evidence")
 
+def current_evidence(name):
+    """Keep the archived 4.7 run intact. Only #171 Hunt outcomes changed."""
+    expected = read(BASE / name)
+    armory = name == "cases.json"
+    updates = read(BASE / "hunt171.json")[Path(name).stem]
+    allowed = {"end_hp", "seconds", "hp_loss"}
+    if armory:
+        allowed.update({"event_count", "cancellations", "warnings", "normal_hits",
+                        "ledger_sha256", "motion_sha256", "recovery_damage", "normal_damage"})
+        expected["summary"].update(caption_rects=570422, checks=387062)
+    else:
+        allowed.update({"win", "downed"})
+    assert len(updates) == (60 if armory else 8)
+    for row in expected["cases"]:
+        if row["policy"] != "spread_hunt":
+            continue
+        key = row["profile"]
+        if armory:
+            key += f'/{row["formation"]}/{row["candidate"]}'
+        delta = updates.pop(key)
+        assert delta and delta.keys() <= allowed, (key, delta.keys() - allowed)
+        row.update(delta)
+    assert not updates, updates.keys()
+    return expected
+
+
 def main():
     if len(sys.argv) != 3:
         raise SystemExit("usage: verify_armory_slot_pressure.py CASES.json REFERENCE.json")
@@ -67,7 +93,7 @@ def main():
             return {u["role"]: [u[k] for k in fields] for u in row["start"] if u["team"] == 0}
         assert_equal(stats(r), stats(b), profile + " native player stats")
     for actual, name in [(matrix, "cases.json"), (reference, "reference.json")]:
-        expected = read(BASE / name)
+        expected = current_evidence(name)
         assert_equal(actual["summary"], expected["summary"], name + " summary")
         for i, (row, historic) in enumerate(zip(actual["cases"], expected["cases"], strict=True)):
             assert_equal(row, historic, f"{name} row {i}")

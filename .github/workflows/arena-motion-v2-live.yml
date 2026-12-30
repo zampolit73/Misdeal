@@ -3,7 +3,7 @@ name: QC-17 Production arena motion V2
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'qa/act1-arena-checks-1230']
     paths:
       - '.github/workflows/natural-combat-av.yml'
       - 'scripts/dev/natural_combat_av_capture.gd'

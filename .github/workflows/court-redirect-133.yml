@@ -2,7 +2,7 @@ name: Court fixed QA Hub 13.3
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'qa/court-redirect-133']
+    branches: [main, 'qa/act1-arena-checks-1230', 'qa/court-redirect-133']
     paths:
       - '.github/workflows/court-redirect-133.yml'
       - 'scripts/dev/qa_hub_catalog.gd'

@@ -1,10 +1,10 @@
 extends Node
-## F6 only: exact legal 13.1/13.2 fixtures, live effects, real controls.
+## F6 only: legal redirect and retention controls, live effects, real controls.
 ## No auto-start, timer changes, forced targets, damage, VFX, or player save changes.
 const CASES := {
-	"positive": {"tactic":"assault","y":0.0,"title":"Суд Безмолвных · смена цели",
+	"positive": {"tactic":"assault","knight_x":0.845,"y":0.0,"title":"Суд Безмолвных · смена цели",
 		"desc":"Маг впереди, Рыцарь сзади. Оба пристава сначала преследуют Мага, затем по приговору меняют цель на Рыцаря."},
-	"negative": {"tactic":"hunt","y":1.0,"title":"Суд Безмолвных · без смены цели",
+	"negative": {"tactic":"hunt","knight_x":0.8,"y":1.0,"title":"Суд Безмолвных · без смены цели",
 		"desc":"Контрольный бой: обратная высота расстановки и охота Рыцаря на Писаря. Метка Мага не должна менять цель приставов."}
 }
 var case_id := ""
@@ -54,7 +54,7 @@ func setup(b: Control, key: String) -> bool:
 			return false
 		var region: Rect2 = u.placement_regions[0]
 		var margin := Vector2(u.body_radius,u.body_radius)
-		var frac := Vector2(1.0,front_y) if u.visual_role==front else Vector2(0.845,1.0-front_y)
+		var frac := Vector2(1.0,front_y) if u.visual_role==front else Vector2(CASES[key].knight_x,1.0-front_y)
 		var p := region.position+margin+(region.size-2.0*margin)*frac
 		if not u._clamp_to_placement_regions(p).is_equal_approx(p):
 			return false

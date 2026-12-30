@@ -7,6 +7,11 @@ RECOVERY = {"road_scout": [3,4,5], "road_trapper": [3,4,5],
             "road_firepot": [3,4,5], "road_banner": [3,4,5], "road_cutthroat": [4,5]}
 
 
+# Southern Road 2.84 changed the late patrol shield from 85/9 to 101/13.
+# Full native trace, same normalization. See docs/qa/arena_checks_1230.md.
+FIREPOT_SOLO_284 = "39aec185dc46333bf56caa2fc0d0ba25c3ccd404f0799ab5c687c248dfaf3c75"
+
+
 def fingerprint(rows):
     # Same normalization as the independently archived 10.2/10.3 pair.
     ids, result = {}, []
@@ -57,7 +62,8 @@ def verify_enemy103_live(rows, route, native, result, coverage):
         assert coverage["source_cels"][state] == expected["source_cels"][state], (role,state,coverage)
     assert json.loads(json.dumps(coverage["special_controller"])) == expected["special_controller"], coverage
     actual_hash = fingerprint(rows)
-    assert actual_hash == baseline["expected_retained_gameplay_sha256"], (route,actual_hash)
+    expected_hash = FIREPOT_SOLO_284 if route == "firepot_solo" else baseline["expected_retained_gameplay_sha256"]
+    assert actual_hash == expected_hash, (route,actual_hash)
     assert not any(r["type"] == "cue" and r["disposition"] in ("unknown","missing_stream") for r in rows)
     previous = {}
     seq = RECOVERY[role]
