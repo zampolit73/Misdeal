@@ -26,7 +26,6 @@ jobs:
     timeout-minutes: 21
     env:
       EVENTS: ${{ matrix.events }}
-      TAKE: after
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/forge-import
@@ -66,7 +65,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: after-${{ matrix.batch }}
+          name: final-${{ matrix.batch }}
           retention-days: 7
           compression-level: 0
           path: ${{ runner.temp }}/takes/
@@ -98,6 +97,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: anatomy-checks
+          name: final-checks
           path: ${{ runner.temp }}/evidence
           retention-days: 7

@@ -13,16 +13,21 @@ const MIN_SPAN := 0.84
 const MAX_SPAN := UPPER + FOREARM - 0.022
 
 var _bones: Array[int] = []
-var _source: Array[Transform3D] = []
+var _positions: Array[Vector3] = []
+var _rotations: Array[Quaternion] = []
 
 
 # Restore the unmodified input before the next base animation, including
 # frames which skip the event or return to the ordinary table.
 func restore(rig: Skeleton3D) -> void:
 	for k in _bones.size():
-		rig.set_bone_pose(_bones[k],_source[k])
+		# Avoid repeated transform decomposition. Tiny round-off errors
+		# in scale would accumulate over a long decision screen.
+		rig.set_bone_pose_position(_bones[k],_positions[k])
+		rig.set_bone_pose_rotation(_bones[k],_rotations[k])
 	_bones.clear()
-	_source.clear()
+	_positions.clear()
+	_rotations.clear()
 
 
 func solve(rig: Skeleton3D, elbows: Array[int], wrists: Array[int]) -> void:
@@ -33,7 +38,8 @@ func solve(rig: Skeleton3D, elbows: Array[int], wrists: Array[int]) -> void:
 		var shoulder := rig.get_bone_parent(elbow)
 		for bone: int in [shoulder,elbow,wrist]:
 			_bones.append(bone)
-			_source.append(rig.get_bone_pose(bone))
+			_positions.append(rig.get_bone_pose_position(bone))
+			_rotations.append(rig.get_bone_pose_rotation(bone))
 		_fit(rig,shoulder,elbow,wrist,2.0*hand-1.0)
 
 
@@ -56,6 +62,7 @@ func _fit(rig: Skeleton3D, shoulder: int, elbow: int, wrist: int, side: float) -
 	# previous elbow onto the plane can reverse it near a folded pose.
 	var outside := Vector3(side*sin(FLARE),-cos(FLARE),0.0)
 	var pole := Quaternion(Vector3.BACK,axis)*outside
+	pole = pole.slide(axis).normalized()
 	var along := (UPPER*UPPER-FOREARM*FOREARM+length*length)/(2.0*length)
 	var height := sqrt(maxf(0.0,UPPER*UPPER-along*along))
 	var joint := rig.to_local(root+along*axis+height*pole)
@@ -66,7 +73,7 @@ func _fit(rig: Skeleton3D, shoulder: int, elbow: int, wrist: int, side: float) -
 	var a := Quaternion(upper_bind,arm.normalized())
 	var b := Quaternion(lower_bind,fore.normalized())
 	rig.set_bone_pose_rotation(shoulder,(chest.basis.get_rotation_quaternion().inverse()*a).normalized())
-	rig.set_bone_pose_position(elbow,upper_bind*arm.length())
+	rig.set_bone_pose_position(elbow,a.inverse()*arm)
 	rig.set_bone_pose_rotation(elbow,(a.inverse()*b).normalized())
-	rig.set_bone_pose_position(wrist,lower_bind*fore.length())
+	rig.set_bone_pose_position(wrist,b.inverse()*fore)
 	rig.set_bone_pose_rotation(wrist,(b.inverse()*palm.basis.get_rotation_quaternion()).normalized())
