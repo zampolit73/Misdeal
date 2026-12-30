@@ -1737,6 +1737,34 @@
         }
       },
       "accepted_by": "relicfinish"
+    },
+    {
+      "id": "CARDS71",
+      "status": "in_progress",
+      "stream": "table",
+      "role": "technical-artist",
+      "goal": "Проверить живые иллюстрации Костяного дозора, Кошеля мертвеца и Шепчущего колодца на реальных картах.",
+      "next": "Для сравнения использовать ветку art/cards-71-three-omens. Решение по переносу в main после видео.",
+      "priority": 2,
+      "needs": [],
+      "gates": [
+        "visual",
+        "native",
+        "owner"
+      ],
+      "source": "docs/forge/ART_BIBLE.md",
+      "source_revision": "47940a0e096f7708b1db5ca08ff899c0d2193dcd",
+      "owner": "work-cards71-30dec",
+      "paths": [
+        "scripts/table/table.gd",
+        "scripts/table/living_illustration.gd",
+        "scripts/table/living_illustration.gd.uid",
+        "shaders/living_illustration.gdshader",
+        "shaders/living_illustration.gdshader.uid",
+        "scripts/dev/cards71_capture.gd",
+        "scripts/dev/cards71_capture.gd.uid",
+        "docs/qa/CARDS_71.md"
+      ]
     }
   ]
 }
