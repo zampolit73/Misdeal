@@ -1674,7 +1674,6 @@ func _finish(message: String, batch_03_action: String = "") -> void:
 	var lost_wager := is_same(presentation_roll_success, false) and active_card.card_id in ["debtor_bones", "rattling_bridge"]
 	if lost_wager:
 		delta = CHOICE_COPY.wager_receipt(_entry_build, after, active_card.card_id == "debtor_bones")
-		result_label.tooltip_text = message + "\n" + delta
 	if not delta.is_empty():
 		result_label.text += "\n" + delta
 	SoundDirector.play_event_result(_entry_gold, _entry_hp, _entry_relics)
@@ -1717,6 +1716,13 @@ func _return_to_table() -> void:
 	continue_button.disabled = true
 	if _ledger_relic_found:
 		get_tree().root.set_meta(HUD.LEDGER_RELIC_MARK, true)
+	# Consume this batch of confirmation input before mounting the next
+	# scene. A second Enter in the same frame must not skip an unseen road.
+	_open_road.call_deferred()
+
+func _open_road() -> void:
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
 	SCENE_ROUTER.after_resolution(self, travel_context)
 
 func _configure_final_five() -> void:

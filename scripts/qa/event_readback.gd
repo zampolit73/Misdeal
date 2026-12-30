@@ -10,6 +10,7 @@ const BRIDGE := "rattling_bridge"
 const TABLE := "res://scenes/table/table.tscn"
 var sample := OS.get_environment("SAMPLE")
 var fast := sample=="chain"
+var baseline := OS.get_environment("EDITION") == "baseline"
 var clock := 0
 
 func _frames(count: int) -> void:
@@ -113,16 +114,16 @@ func _one(id: String, slot: int) -> void:
 	else:
 		await _frames(61)
 	pick.grab_focus()
-	await _frames(5)
+	await _frames(5 if fast else 40)
 	if not pick.has_focus() or pick.disabled: return fail("unavailable")
 	_mark(id+"_choice")
 	print("COPY ",id," ",pick.accessibility_description.replace("\n"," / "))
 	var face := pick.get_node("TablePrint/Effect") as Label
-	if id in [DICE, BRIDGE] and slot == 0:
+	if not baseline and id in [DICE, BRIDGE] and slot == 0:
 		if face.text.count("50%") != 2: return fail("odds")
 		if pick.accessibility_description.count("→") != RunState.party_roles.size(): return fail("missing hero")
 		if sample == "loss" and not face.text.contains("−33 макс. HP"): return fail("unscaled HP")
-	if id == BOOK and slot == 1 and not face.text.contains("до награды"): return fail("ambiguous price")
+	if not baseline and id == BOOK and slot == 1 and not face.text.contains("до награды"): return fail("ambiguous price")
 	for b: Button in cards:
 		var page := b.get_node("TablePrint") as Control
 		for field in page.get_children():
@@ -133,9 +134,9 @@ func _one(id: String, slot: int) -> void:
 		if not is_instance_valid(event.choice_view._active_reader): return fail("reader did not open")
 		var body: RichTextLabel = event.choice_view._active_reader.lore_body
 		print("READER ", body.get_content_height(), " / ", body.size.y, " px")
-		if body.get_content_height() > body.size.y: return fail("reader needs scrolling")
+		if not baseline and body.get_content_height() > body.size.y: return fail("reader needs scrolling")
 		_mark(id+"_read")
-		await _frames(5 if fast else 20)
+		await _frames(5 if fast else 57)
 		_key(KEY_ESCAPE)
 		await _frames(4)
 		if not pick.has_focus() or is_instance_valid(event.choice_view._active_reader): return fail("lost selection")
@@ -158,13 +159,14 @@ func _one(id: String, slot: int) -> void:
 	print("PAID ",id," ",paid.slice(0,7))
 	print("RECEIPT ",id," ",event.result_label.text.replace("\n"," / "))
 	var result: Label = event.result_label
-	if result.get_visible_line_count() < result.get_line_count(): return fail("receipt clipped")
-	if sample == "loss" and not result.text.contains("330 → 297"): return fail("forecast mismatch")
-	if sample == "win" and not result.text.contains("60 → 105"): return fail("missing balance")
-	if sample == "trio" and result.text.count("→") != 6: return fail("incomplete receipt")
+	if not baseline:
+		if result.get_visible_line_count() < result.get_line_count(): return fail("receipt clipped")
+		if sample == "loss" and not result.text.contains("330 → 297"): return fail("forecast mismatch")
+		if sample == "win" and not result.text.contains("60 → 105"): return fail("missing balance")
+		if sample == "trio" and result.text.count("→") != 6: return fail("incomplete receipt")
 	if id == BRIDGE:
 		if RunState.gold != before[1] or RunState.party_hp_bonus != before[2]-20.0 or RunState.party_damage_bonus != before[3]: return fail("bridge price")
-		if result.text.count("→") != 1 or result.text.contains("Урон"): return fail("bridge receipt")
+		if not baseline and (result.text.count("→") != 1 or result.text.contains("Урон")): return fail("bridge receipt")
 	if id==DICE:
 		if RunState.gold!=before[1]+(15 if fast else (45 if sample=="win" else 0)): return fail("payout")
 		if not fast and sample!="win" and (RunState.party_hp_bonus!=before[2]-15. or RunState.party_damage_bonus!=before[3]-1.): return fail("curse")
@@ -173,10 +175,13 @@ func _one(id: String, slot: int) -> void:
 		await _frames(21)
 		_mark(id+"_act")
 		await _frames(56)
-		if table.get_node("KeeperDeal").chosen!=slot: return fail("kept wrong tarot")
+		var deal := table.get_node_or_null("DealerHall/KeeperDeal")
+		if deal == null or deal.get("chosen") != slot: return fail("kept wrong tarot")
 	_mark(id+"_result")
 	if not camera.global_transform.is_equal_approx(pose) or lens!=camera.fov: return fail("camera")
 	if SLOT.instance().read_slot(RunState).is_empty(): return fail("no save")
+	if not fast: await _frames(11)
+	var departure := clock
 	_key(KEY_ENTER)
 	if fast: _key(KEY_ENTER)
 	var saw_road := false
@@ -184,12 +189,15 @@ func _one(id: String, slot: int) -> void:
 		await _frames(1)
 		if i==24:
 			saw_road = tree.root.find_children("*","Node",true,false).any(func(n: Node) -> bool: return n.scene_file_path=="res://scenes/travel/travel_transition.tscn")
-			if not saw_road: return fail("road missing")
+			if not saw_road and not (baseline and fast): return fail("road missing")
 		if i==38:
 			_mark(id+"_road")
 			if fast: _key(KEY_SPACE)
 		if not is_instance_valid(event):
-			if not saw_road: return fail("road skipped")
+			if not saw_road:
+				if not (baseline and fast): return fail("road skipped")
+				print("BASELINE_DUPLICATE_ENTER_SKIP ",id)
+			print("RETURN_FRAMES ", id, " ",clock-departure," road=",saw_road)
 			await _frames(25)
 			if tree.current_scene==null or tree.current_scene.scene_file_path!=TABLE or _stats()!=paid: return fail("payment changed on return")
 			_mark(id+"_return")
