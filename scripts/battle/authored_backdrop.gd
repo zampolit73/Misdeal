@@ -2,6 +2,7 @@ extends TextureRect
 
 const LIVING_PROFILE := preload("res://scripts/battle/living_arena_profile.gd")
 const LIVING_SHADER := preload("res://shaders/living_arena.gdshader")
+const SQUARE_SHADER := preload("res://shaders/firing_square.gdshader")
 var living_enabled := true
 var living_motion_v5 := false
 var living_paused := false
@@ -284,6 +285,8 @@ func _configure_living_arena() -> void:
 		var profile: Dictionary = LIVING_PROFILE.PROFILES[living_profile_id]
 		living_material = ShaderMaterial.new()
 		living_material.shader = LIVING_SHADER
+		if living_profile_id == ARENA_FIRING_SQUARE and texture != null and texture == runtime_textures.get(FIRING_SQUARE_PLATE_PATH):
+			living_material.shader = SQUARE_SHADER
 		living_material.set_shader_parameter("reaction_strength", 0.0)
 		living_material.set_shader_parameter("source_plate", texture)
 		living_material.set_shader_parameter("region_mask", LIVING_PROFILE.mask_for(living_profile_id))
@@ -391,7 +394,16 @@ func set_living_phase_two(active: bool) -> void:
 	if _living_reacts_to_phase and not living_finished:
 		_living_phase_target = 1.0 if active else 0.0
 
+func on_square_release(archer: BattleUnit, _target: BattleUnit) -> void:
+	if not living_enabled or living_finished or living_paused or living_material == null or living_material.shader != SQUARE_SHADER:
+		return
+	var side := &"left_shot" if archer.position.x < BACKDROP_SIZE.x * 0.5 else &"right_shot"
+	living_material.set_shader_parameter(side, living_elapsed)
+
+
 func start_living_wave_two() -> void:
+	if not living_finished and living_material != null and living_material.shader == SQUARE_SHADER:
+		living_material.set_shader_parameter("crossfire_start", living_elapsed)
 	if _living_reacts_to_wave and not living_finished:
 		_living_wave_age = 0.0
 

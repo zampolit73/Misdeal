@@ -163,3 +163,42 @@ func test_wave_two_cannot_be_skipped_before_first_wave_victory() -> void:
 	assert_eq(battle.get("battle_wave_index"), 1)
 	assert_eq(_units_by_team(battle, 1).size(), 3)
 	assert_false(battle.get("combat_started"))
+
+
+func test_square_wind_follows_real_flanks_and_the_backdrop_clock() -> void:
+	var battle := _boot(3)
+	var view: TextureRect = battle.battle_backdrop
+	var surface: ShaderMaterial = view.material
+	assert_eq(surface.shader.resource_path,"res://shaders/firing_square.gdshader")
+	var hero := _units_by_team(battle,0)[0]
+	for enemy in _units_by_team(battle,1):
+		assert_eq(enemy.diagnostic_attack.is_connected(view.on_square_release),enemy.visual_role=="bone_archer")
+	_clear_wave_one(battle)
+	await battle._start_second_wave()
+	var flank := _units_by_team(battle,1)
+	assert_eq(flank.size(),2)
+	assert_gte(float(surface.get_shader_parameter("crossfire_start")),0.0)
+	view.advance_living(0.2)
+	flank[0].diagnostic_attack.emit(flank[0],hero)
+	var left: float = view.living_elapsed
+	assert_eq(surface.get_shader_parameter("left_shot"),left)
+	view.advance_living(0.25)
+	flank[1].diagnostic_attack.emit(flank[1],hero)
+	assert_eq(surface.get_shader_parameter("left_shot"),left)
+	assert_eq(surface.get_shader_parameter("right_shot"),view.living_elapsed)
+	var now: float = view.living_elapsed
+	view.set_living_paused(true)
+	view.advance_living(1.0)
+	flank[0].diagnostic_attack.emit(flank[0],hero)
+	assert_eq(view.living_elapsed,now)
+	assert_eq(surface.get_shader_parameter("left_shot"),left)
+	view.set_living_paused(false)
+	view.set_living_enabled(false)
+	assert_null(view.material)
+	view.set_living_enabled(true)
+	assert_same(view.material,surface)
+	view.finish_living_arena(true)
+	view.advance_living(1.0)
+	assert_eq(view.living_elapsed,now)
+	view.set_arena_id("firing_square")
+	assert_ne(view.material.shader,surface.shader,"The old fallback painting has different anchors")
