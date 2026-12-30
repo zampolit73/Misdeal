@@ -38,7 +38,6 @@ jobs:
           name: firepot-history
           path: ${{ runner.temp }}/old/
   armory:
-  pressure:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
