@@ -148,6 +148,53 @@ func _check_last_bell(formation: int) -> void:
 	await _release(battle)
 
 
+func _check_ossuary_echo(formation: int) -> void:
+	var battle := _battle("ossuary_gate", formation)
+	await process_frame
+	var view: TextureRect = battle.battle_backdrop
+	var vigil: Node2D = view.ossuary_vigil
+	var bell: BattleUnit
+	for actor: BattleUnit in battle.units:
+		if actor.team == 1 and actor.visual_role == "grave_bellkeeper":
+			bell = actor
+	_check(battle.enemy_formation_variant == formation and is_instance_valid(vigil) and is_instance_valid(bell), "Gate choir and keeper")
+	if not is_instance_valid(vigil) or not is_instance_valid(bell):
+		await _release(battle)
+		return
+	view.cue_living_reaction(&"start")
+	view.advance_living(1.2)
+	bell.diagnostic_heal.emit(bell, null, 0.0)
+	_check(vigil.age < 0.0, "Start and zero heal keep sockets dark")
+	bell.diagnostic_heal.emit(bell, null, 7.0)
+	view.advance_living(0.42)
+	bell.diagnostic_heal.emit(bell, null, 4.0)
+	_check(is_equal_approx(vigil.age, 0.42), "A group heal rings once")
+	view.set_living_paused(true)
+	var clock: float = vigil.elapsed
+	view.advance_living(1.1)
+	_check(vigil.elapsed == clock and is_equal_approx(vigil.age, 0.42), "Freeze choir and hanging fires")
+	view.set_living_paused(false)
+	view.advance_living(3.3)
+	_check(vigil.age < 0.0, "Light leaves the stone")
+	view.set_living_enabled(false)
+	bell.diagnostic_heal.emit(bell, null, 5.0)
+	_check(not vigil.visible and view.material == null and vigil.age < 0.0, "Static V2")
+	view.set_living_enabled(true)
+	bell.diagnostic_heal.emit(bell, null, 8.0)
+	_check(vigil.visible and vigil.age == 0.0, "Second independent strike")
+	view.finish_living_arena(true)
+	clock = vigil.elapsed
+	view.advance_living(1.2)
+	_check(vigil.elapsed == clock, "Victory stops the lamps")
+	view.set_arena_id("ossuary", "death_wager")
+	_check(not is_instance_valid(vigil) and view.ossuary_vigil == null, "No choir at the betting table")
+	view.set_arena_id("ossuary", "")
+	_check(view.ossuary_vigil == null, "Generic ossuary has no choir")
+	view.set_arena_id("ossuary", "ossuary_gate")
+	_check(view.ossuary_vigil != null and view.ossuary_vigil.age < 0.0, "Gate reload starts dark")
+	await _release(battle)
+
+
 func _check_iron_wall(formation: int) -> void:
 	var battle := _battle("iron_wall", formation)
 	await process_frame
@@ -192,6 +239,7 @@ func _run() -> void:
 		await _check_grave_bell(formation)
 		await _check_last_bell(formation)
 		await _check_iron_wall(formation)
+		await _check_ossuary_echo(formation)
 	var approved := "res://assets/pixel/battle/arenas/scale_v3/"
 	_party("res://resources/encounters/cursed_armory.tres")
 	state.active_card_id = "cursed_armory"
