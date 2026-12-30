@@ -1,0 +1,66 @@
+name: WIZARD 2.1 · Act I hands
+on:
+  push:
+    branches: ['study/wizard-2-1-event-hands']
+    paths:
+      - '.github/workflows/wizard21-film.yml'
+      - 'scripts/qa/wizard21_film.gd'
+      - 'scripts/event/*.gd'
+permissions:
+  contents: read
+jobs:
+  hands:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {batch: 0, events: 'whispering_well lost_purse black_altar chained_prisoner'}
+          - {batch: 1, events: 'last_camp moon_seal echo_crypt faceless_card'}
+          - {batch: 2, events: 'blood_ledger broken_crown ash_rest jack'}
+          - {batch: 3, events: 'rattling_bridge banner_seamstress borrowed_boots gravedigger_shop'}
+          - {batch: 4, events: 'candle_seller curse_forge bone_tax false_weights'}
+          - {batch: 5, events: 'debtor_bones wizard_tithe unsent_letters last_signal'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EVENTS: ${{ matrix.events }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: smart
+      - name: Capture the live offer, choice, hands and return
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! (command -v ffmpeg && command -v xvfb-run); then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg xvfb libgl1-mesa-dri
+          fi
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          sed -i '/^AchievementNotice=/a EventFilm="*res://scripts/qa/wizard21_film.gd"' project.godot
+          mkdir -p "$RUNNER_TEMP/takes"
+          echo "$GITHUB_SHA" > "$RUNNER_TEMP/takes/source.txt"
+          status=0
+          for STORY in $EVENTS; do
+            export STORY LIBGL_ALWAYS_SOFTWARE=1 XDG_DATA_HOME="$RUNNER_TEMP/profiles/$STORY" RITUAL="$RUNNER_TEMP/takes/$STORY"
+            mkdir -p "$RITUAL"
+            timeout 350s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 960x540 2>&1 | tee "$RITUAL/play.log" || status=1
+            grep -F "STORY_PASS $STORY" "$RITUAL/play.log" || status=1
+            if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$RITUAL/play.log"; then status=1; fi
+            for lens in play near; do
+              if test -f "$RITUAL/${lens}000.jpg"; then
+                ffmpeg -v error -y -framerate 24 -i "$RITUAL/$lens%03d.jpg" -an -vf 'scale=in_range=full:out_range=limited,format=yuv420p' -c:v libx264 -crf 14 -preset veryfast "$RITUAL/$lens.mp4"
+                rm "$RITUAL"/"$lens"*.jpg
+              else
+                status=1
+              fi
+            done
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hands-${{ matrix.batch }}
+          retention-days: 7
+          path: ${{ runner.temp }}/takes/
