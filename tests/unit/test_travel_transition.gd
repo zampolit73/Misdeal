@@ -62,10 +62,21 @@ func test_event_travel_route_applies_outcome_once_then_navigates_once() -> void:
 	var probe:=NavigationProbe.new()
 	probe.name="SceneTransition"
 	get_tree().root.add_child(probe)
-	scene._return_to_table()
-	scene._return_to_table()
-	var view:=get_tree().root.get_node("TravelTransition")
-	view.finish()
+	# Both confirmations belong to the result. The next scene must not
+	# receive the second one as a skip before its first frame.
+	scene.continue_button.pressed.emit()
+	scene.continue_button.pressed.emit()
+	assert_true(scene.continue_button.disabled)
+	assert_true(probe.paths.is_empty())
+	assert_false(get_tree().root.has_node("TravelTransition"))
+	await get_tree().process_frame
+	var roads := get_tree().root.get_children().filter(func(node: Node) -> bool:
+		return node.scene_file_path == "res://scenes/travel/travel_transition.tscn")
+	assert_eq(roads.size(), 1)
+	assert_true(probe.paths.is_empty())
+	for view in roads:
+		assert_false(view.done)
+		view.finish()
 	await get_tree().process_frame
 	assert_eq(probe.paths,["res://scenes/table/table.tscn"])
 	assert_eq(RunState.cards_resolved,1)

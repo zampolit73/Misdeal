@@ -155,7 +155,8 @@ func _run() -> void:
 	variant = args[1] if args.size() > 1 else "baseline"
 	var modes: Array = ["assault","spread","staged","focus","clear_then_focus"]
 	if args.size() > 2: modes = args[2].split(",")
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(WARDEN_FIXTURES))
+	var fixture_path := args[3] if args.size() > 3 else WARDEN_FIXTURES
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(fixture_path))
 	if not data is Dictionary or not data.has(fixture_id):
 		quit(2)
 		return

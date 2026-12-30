@@ -90,3 +90,49 @@ func test_contractor_unlocks_bridge_after_restore_without_review_favors(choice =
 	assert_eq(result.is_empty(), choice == "pass")
 	assert_eq(road.facts.has("bridge_repaired"), choice != "pass")
 	assert_eq(RunState.gold, balance, "crew does not charge a second time")
+
+func test_road_firing_lines_and_reserves_scale_without_buffing_ambushes() -> void:
+	var battle := preload("res://scripts/dev/act2_deck_battle.gd").new()
+	var shooter := preload("res://resources/units/road_deserter_crossbow.tres")
+	for row in [
+		["act2_water_gate", 2, 250.0, 1.60, 8.0],
+		["act2_white_dust", 1, 295.0, 1.45, 11.0],
+		["act2_pine_marks", 1, 295.0, 1.45, 11.0],
+		["act2_three_stone_knocks", 2, 295.0, 1.45, 11.0],
+		["act2_false_pass", 1, 250.0, 1.60, 14.0],
+		["act2_signal_horn", 2, 340.0, 1.30, 14.0],
+		["act2_two_captains_yard", 2, 340.0, 1.30, 14.0],
+		["act2_sealed_granary", 1, 250.0, 1.60, 15.0],
+		["act2_two_uniforms", 1, 250.0, 1.60, 15.0],
+	]:
+		road.setup(713)
+		_card(row[0])
+		battle.road_card = road.combat_card()
+		battle.battle_wave_index = row[1]
+		var local := battle._patrol_unit_data(shooter)
+		assert_eq(local.attack_range, row[2], row[0])
+		assert_almost_eq(local.attack_interval, row[3], 0.001, row[0])
+		assert_eq(local.damage, row[4], row[0])
+	assert_eq(shooter.attack_range, 250.0)
+	assert_eq(shooter.attack_interval, 1.6)
+	battle.free()
+
+func test_stopping_horn_weakens_only_garts_second_wave_shooter() -> void:
+	var battle := preload("res://scripts/dev/act2_deck_battle.gd").new()
+	var shooter := preload("res://resources/units/road_deserter_crossbow.tres")
+	road.active = RUN.BOSS
+	for stopped in [true, false]:
+		road.facts = {"horn_stopped": true} if stopped else {}
+		battle.road_card = road.combat_card()
+		for wave in [1, 2]:
+			battle.battle_wave_index = wave
+			var local := battle._patrol_unit_data(shooter)
+			var weakened: bool = stopped and wave == 2
+			assert_eq(local.max_hp, 37.0 if weakened else 57.0)
+			assert_eq(local.damage, 8.0 if weakened else 10.0)
+			assert_eq(local.attack_range, shooter.attack_range)
+			assert_eq(local.attack_interval, shooter.attack_interval)
+			assert_eq(battle._patrol_unit_data(preload("res://resources/units/gart.tres")).max_hp, 390.0)
+	assert_eq(shooter.max_hp, 88.0)
+	assert_false(RUN.BOSS.has("late_escort"))
+	battle.free()

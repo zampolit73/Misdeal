@@ -6,6 +6,17 @@ const SLOT_FIXTURE := "res://docs/qa/combat_diversity_47/profiles.json"
 const SLOT_POLICIES := ["packed","spread_assault","spread_hunt"]
 var pre_slot: Dictionary
 
+var _slot_wildfire := preload("res://scripts/dev/armory_slot_wildfire.gd").new()
+
+func _initialize() -> void:
+	if not _slot_wildfire.begin():
+		quit(1)
+		return
+	super._initialize()
+
+func _finalize() -> void:
+	_slot_wildfire.restore()
+
 func _check(ok: bool, description: String) -> void:
 	checks += 1
 	if not ok:

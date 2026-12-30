@@ -1130,7 +1130,11 @@ func record_battle_health(role: String, remaining_hp: float) -> void:
 
 func heal_party_after_victory() -> void:
 	for role in party_roles:
-		change_hero_hp(role, get_hero_max_hp(role) * VICTORY_HEAL_FRACTION)
+		# Surviving on a sliver of HP must never leave a hero worse off
+		# than being downed. Apply the same floor only on a won fight.
+		var maximum := get_hero_max_hp(role)
+		var recovered := maxf(get_hero_current_hp(role), maximum * DOWNED_HP_FRACTION)
+		hero_current_hp[role] = minf(recovered + maximum * VICTORY_HEAL_FRACTION, maximum)
 
 func get_available_hero_upgrade_ids_for_role(role: String) -> Array[String]:
 	var available: Array[String] = []

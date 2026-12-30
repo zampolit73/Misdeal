@@ -184,6 +184,10 @@ func _one(id: String, slot: int) -> void:
 	var departure := clock
 	_key(KEY_ENTER)
 	if fast: _key(KEY_ENTER)
+	if not baseline:
+		if not event.returning or not event.continue_button.disabled: return fail("result still interactive")
+		if tree.root.has_node("TravelTransition"): return fail("road received confirmation input")
+		print("CONFIRM_LOCKED ",id," ",clock)
 	var saw_road := false
 	for i in 290:
 		await _frames(1)

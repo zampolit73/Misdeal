@@ -7,6 +7,9 @@ const RIVER := preload("res://scripts/event/act2_red_sails_rules.gd")
 const GART_BREAD := preload("res://scripts/event/act2_gart_bread.gd")
 const BOSS_ID := "act2_gart_xiii"
 const ACT_LENGTH := 12
+# Base stats of the second-wave shooter, before party scaling.
+const HORN_HP_PENALTY := 20
+const HORN_DAMAGE_PENALTY := 2
 # Bounded candidate: existing early choices affect later purchases.
 # No new option, flag, asset, save field, ending or combat modifier.
 const ROAD_FAVORS := {

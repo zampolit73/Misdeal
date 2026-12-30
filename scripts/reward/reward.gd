@@ -54,7 +54,7 @@ const UPGRADE_EFFECT_CARD_COPY := {
 	"ranger_beast_trail": "+35% ДВИЖ. · −10% ИНТЕРВАЛ АТАК\n−15 HP",
 	"mage_glass_heart": "+65% УРОН\n−35 HP",
 	"mage_overload": "−35% ИНТЕРВАЛ АТАК · −12% УРОН\n−15% ДВИЖ.",
-	"mage_wildfire": "+ШИР. ВЗРЫВ · +ПОБОЧ. УРОН\n−18% ОСН. УРОН",
+	"mage_wildfire": "+75 К РАДИУСУ · СИЛЬНЕЕ ВЗРЫВ\n−10% ОСН. УРОН",
 }
 
 @onready var title_label: Label = $Title
@@ -939,7 +939,7 @@ func _get_upgrade_quick_effect(upgrade_id: String) -> String:
 		"mage_overload":
 			return "−35% ИНТЕРВАЛ АТАК  •  −12% УРОН  •  −15% ДВИЖЕНИЕ"
 		"mage_wildfire":
-			return "+ШИРОКИЙ ВЗРЫВ  •  +ПОБОЧНЫЙ УРОН  •  −18% ОСНОВНОЙ УРОН"
+			return "+75 К РАДИУСУ  •  ВЗРЫВ БЬЁТ СИЛЬНЕЕ  •  −10% ОСНОВНОЙ УРОН"
 		_:
 			return "ПЕРЕПИСЫВАЕТ БИЛД ГЕРОЯ"
 

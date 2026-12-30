@@ -233,25 +233,38 @@ func _get_placement_regions() -> Array[Rect2]:
 		return [PLAYER_PLACEMENT_BOUNDS.intersection(_get_combat_bounds())]
 	return super._get_placement_regions()
 
-func _spawn_unit(data: UnitData, team: int, spawn_position: Vector2, name_override: String = "") -> void:
-	# Garrison encounters explicitly retain authored shield/crossbow stats.
-	# Road patrols keep their existing lighter tier-specific values.
-	if team == 1 and not road_card.fight.get("native", false) and not road_card.fight.get("garrison", false) and data.visual_role in ["royal_deserter_shield", "road_deserter_crossbow"]:
-		var source_id := data.resource_path.get_file().get_basename()
-		data = data.duplicate() as UnitData
-		data.set_meta("archive_enemy_id", source_id)
-		var tier := int(road_card.tier)
-		var ranged := data.visual_role == "road_deserter_crossbow"
-		# Patrols ramp up after the first chapter. Keep Gart's escort
-		# on its own curve so the boss and escort do not scale twice.
-		var escort: bool = road_card.id == RUN.BOSS_ID
-		data.max_hp = (41.0 if ranged else 69.0) + (8.0 if escort else 16.0) * tier
-		data.damage = (8.0 if ranged else 7.0) + (1.0 if escort else 3.0) * tier
-		if ranged and not escort and road_card.get("alerted",false):
+func _patrol_unit_data(data: UnitData) -> UnitData:
+	# Native and garrison encounters retain authored stats.
+	if road_card.fight.get("native", false) or road_card.fight.get("garrison", false):
+		return data
+	if data.visual_role not in ["royal_deserter_shield", "road_deserter_crossbow"]:
+		return data
+	var source_id := data.resource_path.get_file().get_basename()
+	data = data.duplicate() as UnitData
+	data.set_meta("archive_enemy_id", source_id)
+	var tier := int(road_card.tier)
+	var ranged := data.visual_role == "road_deserter_crossbow"
+	# Patrols ramp up after the first chapter. Keep Gart's escort
+	# on its own curve so the boss and escort do not scale twice.
+	var escort: bool = road_card.id == RUN.BOSS_ID
+	data.max_hp = (41.0 if ranged else 69.0) + (8.0 if escort else 16.0) * tier
+	data.damage = (8.0 if ranged else 7.0) + (1.0 if escort else 3.0) * tier
+	if ranged and not escort:
+		# A firing line or a fresh reserve can cover more of the approach.
+		# Lone shooters in ambushes keep their short-range cadence.
+		if road_card.id in DOUBLE_CROSSBOW or battle_wave_index == 2:
+			data.attack_range += 45.0 * tier
+			data.attack_interval -= 0.15 * tier
+		if road_card.get("alerted", false):
 			data.damage += 2.0
-		if ranged and escort and battle_wave_index == 2 and road_card.get("late_escort",false):
-			data.damage -= 2.0
-			data.max_hp -= 14.0
+	if ranged and escort and battle_wave_index == 2 and road_card.get("late_escort", false):
+		data.damage -= RUN.HORN_DAMAGE_PENALTY
+		data.max_hp -= RUN.HORN_HP_PENALTY
+	return data
+
+func _spawn_unit(data: UnitData, team: int, spawn_position: Vector2, name_override: String = "") -> void:
+	if team == 1:
+		data = _patrol_unit_data(data)
 	super._spawn_unit(data, team, spawn_position, name_override)
 	if team == 1 and data.visual_role == "gart":
 		gart_actor = units.back()

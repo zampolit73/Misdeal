@@ -6,8 +6,8 @@
 script = ExtResource("1_upgrade")
 upgrade_id = "mage_wildfire"
 title = "ПОЖАР"
-description = "Основной удар Мага слабее на 18%, зато взрыв становится намного шире и наносит больше побочного урона."
+description = "Основной удар Мага слабее на 10%. Радиус взрыва увеличивается на 75, доля урона по соседним целям растёт с 50% до 78% без других усилений."
 target_role = "mage"
-damage_multiplier = 0.82
+damage_multiplier = 0.9
 splash_radius_bonus = 75.0
-splash_damage_bonus = 0.35
+splash_damage_bonus = 0.28
