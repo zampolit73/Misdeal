@@ -17,14 +17,20 @@ jobs:
             cases: full1 full2 full3
             batch: baseline
           - size: 1280x720
-            cases: skip fast images
+            cases: skip fast
             batch: options
           - size: 1280x720
-            cases: long1 long2 longshot
+            cases: long1 long2
             batch: branch
           - size: 960x540
             cases: small smallshot
             batch: compact
+          - size: 1280x720
+            cases: images longshot
+            batch: evidence
+          - size: 1280x720
+            cases: classic1 classic2
+            batch: classic
     env:
       SIZE: ${{ matrix.size }}
       CASES: ${{ matrix.cases }}
@@ -49,8 +55,10 @@ jobs:
             case $item in *shot|images) UX_SHOTS=1;; esac
             mkdir -p "$UX_OUT"
             log="$UX_OUT/play.log"
+            args=()
+            if [[ $item == classic* ]]; then args=(-- --table-2d); fi
             echo "Case $item"
-            timeout 310 xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' "$g" --path . --windowed --resolution "$SIZE" --audio-driver Dummy --rendering-method gl_compatibility --max-fps 60 2>&1 | tee "$log" || failed=1
+            timeout 310 xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' "$g" --path . --windowed --resolution "$SIZE" --audio-driver Dummy --rendering-method gl_compatibility --max-fps 60 "${args[@]}" 2>&1 | tee "$log" || failed=1
             grep -q '"tag":"done"' "$log" || failed=1
             if grep -E 'SCRIPT ERROR|^ERROR:|Parse Error' "$log"; then failed=1; fi
           done

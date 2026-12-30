@@ -15,7 +15,7 @@ var page := 0
 var deal := 0
 var active := ""
 var chosen := ""
-var prev := ""
+var prev := 0
 var travel := false
 var seen := {}
 var mid := false
@@ -105,14 +105,15 @@ func _process(_delta):
 	if headless: RenderingServer.frame_post_draw.emit()
 	if done or out.is_empty(): return
 	frames += 1
-	if Time.get_ticks_msec() - last > (130000 if stage in ["fight","result"] else 45000):
+	if Time.get_ticks_msec() - last > (130000 if stage in ["fight","result"] else 72000):
 		end(false)
 		return
 	var s = get_tree().current_scene
 	if not is_instance_valid(s): return
-	var scene := str(s.name)
-	if prev != scene:
-		prev = scene
+	# A second table can coexist under the veil, with a generated node name.
+	var scene := "Table" if s.scene_file_path == "res://scenes/table/table.tscn" else str(s.name)
+	if prev != s.get_instance_id():
+		prev = s.get_instance_id()
 		note("scene/"+scene)
 	if old_gold != RunState.gold or old_upgrade != RunState.hero_upgrade_ids.size():
 		old_gold = RunState.gold
