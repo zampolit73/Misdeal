@@ -61,6 +61,18 @@ jobs:
               fi
             done
           done
+          # Exercise read and lock as well as the ordinary release recording.
+          if [[ " $EVENTS " == *" unsent_letters "* ]]; then
+            for LETTER_CHOICE in 1 2; do
+              export STORY=unsent_letters LETTER_CHOICE LIBGL_ALWAYS_SOFTWARE=1
+              export XDG_DATA_HOME="$RUNNER_TEMP/profiles/mail$LETTER_CHOICE" RITUAL="$dir/mail$LETTER_CHOICE"
+              mkdir -p "$RITUAL"
+              CHECK_ONLY=1 timeout 240s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 960x540 2>&1 | tee "$RITUAL/play.log" || status=1
+              grep -F "STORY_PASS $STORY" "$RITUAL/play.log" || status=1
+              if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$RITUAL/play.log"; then status=1; fi
+              if test -f "$RITUAL/motion.tsv"; then mv "$RITUAL/motion.tsv" "$RITUAL/alternate.tsv"; fi
+            done
+          fi
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
