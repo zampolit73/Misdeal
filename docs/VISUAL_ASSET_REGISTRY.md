@@ -1,3 +1,5 @@
+**WIZARD 2.0 · II · 2026-12-30 · study only.** [Beard, moustache, brows and recorded comparisons](qa/WIZARD_2_BEARD.md). Project-authored bind-space edits in `scripts/qa/keeper_groom.gd`, ribbon generation, response and light in `scripts/qa/dealer_body.gd`. Same GLB, jaw and topology as stage I. No new external assets. Pending owner review.
+
 **WIZARD 2.0 · I · 2026-12-30 · study only.** [Source, hashes and reproduction](qa/WIZARD_2_FACE.md). Project-authored Blender corrections, teeth, tongue, gum surfaces, skinning and shading over the pinned CC0-based face. Source tools/table_3d/keeper_face.py, generated scripts/qa/keeper_face.tres. No external import. Awaiting owner review.
 
 **Rattling Bridge · 2026-12-29.** Original runtime geometry and motion in `scripts/event/bridge_kit.gd` and `scripts/event/bridge_rite.gd`, based on the approved in-project bridge illustration. Existing finish, ash, coin dies, hand rig and sound cues. No new external assets.
