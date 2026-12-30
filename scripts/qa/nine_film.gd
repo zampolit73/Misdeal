@@ -155,6 +155,15 @@ func _record(take: int,tag: String) -> void:
 			up.pressed = false
 			get_viewport().push_input(up,true)
 		if index==chosen+17: shot("impact")
+		if index==chosen+27 and (story=="unsent_letters" and tag=="read" or story=="wizard_tithe" and tag=="refuse"):
+			# Verify both printed faces at the peak of the gesture. The film
+			# catches inverted sheets even if the reward itself was correct.
+			var page: Node3D = props.cabinet.letter if tag=="read" else props.cabinet.contract
+			var to_eye := page.global_position.direction_to(camera.global_position)
+			var facing := page.global_basis.y.normalized().dot(to_eye)
+			print("READ_FACE ",story," ",facing)
+			if not page.is_visible_in_tree() or facing<.8: return fail("paper turned away")
+			shot("reading")
 		if index==chosen+48:
 			shot("settled")
 			var show: RefCounted = props.cabinet

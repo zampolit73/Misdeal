@@ -48,6 +48,12 @@ func build() -> void:
 	rod(march,Vector3(0.,0.,-.172),Vector3(0.,0.,.232),.024,red)
 	flap = joint(letter,Vector3(0,.037,-.292))
 	box(flap,Vector3(0.,.0,.271),Vector3(1.238,.032,.547),bone)
+	# The inside of the folded page carries the march order and a tally.
+	for j in 4:
+		var width: float = [.738,.591,.783,.471][j]
+		box(flap,Vector3(-.505+.5*width,-.019,.137+j*.092),Vector3(width,.009,.017),hide)
+	for j in 3:
+		rod(flap,Vector3(.334+.067*j,-.022,.166),Vector3(.351+.067*j,-.022,.402),.013,red)
 	for s: int in SIDES:
 		rod(flap,Vector3(.589*s,.023,.016),Vector3(0.,.023,.334),.013,flax)
 	seal(flap,Vector3(0,.027,.341),.114,red)
@@ -115,10 +121,12 @@ func pose() -> void:
 		cue("wings","paper",.911,-12.,1.13)
 		cue("wings2","paper",1.211,-16.,1.32)
 	elif read:
-		letter.position = PAPER+Vector3(.862,.336,.284)*show
-		letter.rotation.x = -1.079*show
+		# Clear the rim before turning the inked face toward the camera.
+		letter.position = PAPER+Vector3(.862,.438,.284)*show
+		letter.position.y += .178*sin(PI*show)
+		letter.rotation.x = .961*show
 		flap.rotation.x = -2.895*show
-		hold(1,letter,Vector3(.56,.066,.164),.386,.405,1.124)
+		hold(1,letter,Vector3(.561,.059,-.023),.386,.405,1.124)
 		cue("open","paper",.558,-10.,.83)
 		cue("fold","paper",1.389,-15.,.76)
 	else:

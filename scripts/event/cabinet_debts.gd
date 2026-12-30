@@ -159,7 +159,13 @@ func _collector() -> void:
 	rim(left,Vector3(-.398,.631,0),.187,.041,gilt).rotation.x = PI*.5
 	seal(left,Vector3(0,.632,.392),.112,red).rotation.x = PI*.5
 	blood = disk(left,Vector3.UP*.756,.349,.021,red)
-	contract = joint(stage,Vector3(.012,.061,.124))
+	# Leather writing board. Both rollers rest on its upper face at y=.080.
+	box(stage,Vector3(.012,.04,.124),Vector3(1.735,.080,1.023),hide)
+	box(stage,Vector3(.012,.045,.632),Vector3(1.62,.012,.014),brass)
+	for s: int in SIDES:
+		box(stage,Vector3(.012+s*.786,.081,.124),Vector3(.039,.009,.986),brass)
+		gem(stage,Vector3(.012+s*.785,.08,.587),.025,gilt)
+	contract = joint(stage,Vector3(.012,.121,.124))
 	box(contract,Vector3.ZERO,Vector3(1.47,.063,.833),bone)
 	for s: int in SIDES:
 		rod(contract,Vector3(-.739,.036,.377*s),Vector3(.739,.036,.377*s),.077,flax)
@@ -167,7 +173,7 @@ func _collector() -> void:
 			box(contract,Vector3(.39*s,.038,.117*j-.216),Vector3(.384-.055*(j%3),.01,.023),hide)
 	seal_head = seal(contract,Vector3.UP*.056,.208,red)
 	for j in 9:
-		var link := rim(contract,Vector3(.142*(j-4),.116,.052),.085,.019,steel)
+		var link := rim(contract,Vector3(.142*(j-4),.116,.205+.076*cos((j-4)*.68)),.085,.019,steel)
 		link.scale.x = 1.37
 		link.rotation.x = j%2*1.19
 		knots.append(link)
@@ -187,7 +193,7 @@ func _collect() -> void:
 	var raise_by := beat(.279,.516,1.018)
 	left.rotation.z = -.155*raise_by
 	left.position.y = .075*raise_by
-	var aim := Vector3(.088,.219,.189)
+	var aim := Vector3(.012,.219,.124)
 	right.position = Vector3(1.343,.133,0).lerp(aim,pull)
 	right.position.y += .557*pull-.537*strike
 	right.rotation.z = -.169*pull*(1.-strike)
@@ -196,8 +202,12 @@ func _collect() -> void:
 	blood.visible = outcome=="blood"
 	blood.scale = Vector3.ONE*maxf(.001,smoothstep(.236,.564,t))
 	blood.position.y = .763-.18*lock
-	contract.rotation.x = -.698*lock if refusal else 0.
-	contract.position.y = .122+.235*lock if refusal else .121
+	# The seal faces the reader. Pivot around the near roll after the press
+	# clears it so the scroll rests on the same point as it rises.
+	var angle := .824*smoothstep(.729,1.053,t) if refusal else 0.
+	contract.rotation.x = angle
+	contract.position.y = .121+.377*sin(angle)+.036*(1.-cos(angle))
+	contract.position.z = .124+.377*(1.-cos(angle))-.036*sin(angle)
 	for i in knots.size():
 		var s := -1 if i<4 else 1
 		var link := knots[i]
