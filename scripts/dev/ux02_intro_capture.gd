@@ -63,7 +63,9 @@ func _run() -> void:
 		return
 	var intro := current_scene as Control
 	var back := intro.get_node("BackButton") as Button
+	var back_rect := back.get_global_rect()
 	var next := intro.get_node("NextButton") as Button
+	var next_rect := next.get_global_rect()
 	_check(back.disabled and next.has_focus(), "first frame initial focus and disabled Back")
 	if args[1] == "skip":
 		_key(KEY_ESCAPE)
@@ -86,6 +88,16 @@ func _run() -> void:
 			_check(not back.disabled, "Back enabled")
 			_check(Rect2(Vector2.ZERO, Vector2(1280, 720)).encloses(next.get_global_rect()), "Next safe area")
 			_check(not back.get_global_rect().intersects(next.get_global_rect()), "separate hitboxes")
+			_check(back.get_global_rect() == back_rect and next.get_global_rect() == next_rect, "stable navigation on page %d" % (index + 1))
+			if index == 3:
+				_click(Vector2((back_rect.end.x + next_rect.position.x) / 2.0, back_rect.get_center().y))
+				_check(not intro.get("transitioning"), "gap is not a background click")
+				_click(back_rect.get_center())
+				await create_timer(0.5).timeout
+				_check(intro.get("frame_index") == 2, "old Back position goes to page 3")
+				_click(next_rect.get_center())
+				await create_timer(0.5).timeout
+				_check(intro.get("frame_index") == 3, "page 4 restored")
 			await _save(args[0], "frame_%02d" % (index + 1))
 			if index < 5:
 				_key(KEY_RIGHT)

@@ -1,5 +1,6 @@
 extends Control
 
+const HEALTH := preload("res://scripts/ui/health_display.gd")
 const UI_MOTION := preload("res://scripts/ui/ui_motion.gd")
 
 const MISDEAL_UI_KIT := preload("res://scripts/ui/misdeal_ui_kit.gd")
@@ -228,9 +229,9 @@ func _build_stats_text(stats: Dictionary, role: String) -> String:
 	var health := RunState.get_hero_current_hp(role)
 	var maximum := float(stats["hp"])
 	var health_color := "#e27b72" if health < maximum else "#f1e7d5"
-	lines.append("[color=#d9c6aa]ЗДОРОВЬЕ           [/color] [color=%s]%d / %d[/color]" % [health_color, ceili(health), ceili(maximum)])
+	lines.append("[color=#d9c6aa]ЗДОРОВЬЕ           [/color] [color=%s]%d / %d[/color]" % [health_color, HEALTH.points(health), HEALTH.points(maximum)])
 	if health < maximum:
-		lines.append("[color=#e27b72]Ранения · −%d HP[/color]" % (ceili(maximum) - ceili(health)))
+		lines.append("[color=#e27b72]Ранения · −%d HP[/color]" % (HEALTH.points(maximum) - HEALTH.points(health)))
 	lines.append(_stat_line("УРОН", float(stats["damage"]), float(stats["base_damage"]), 1, true))
 	lines.append(_stat_line("АТАК / СЕК", float(stats["attack_rate"]), float(stats["base_attack_rate"]), 2, true))
 	lines.append(_stat_line("ДАЛЬНОСТЬ", float(stats["attack_range"]), float(stats["base_attack_range"]), 0, true))

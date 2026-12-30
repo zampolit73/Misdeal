@@ -1,6 +1,7 @@
 extends Node2D
 ## Attached to the existing Fate button, including Act II's shared table.
 ## Presentation only. No slot writes, deals, modal overlays or input capture.
+const HEALTH := preload("res://scripts/ui/health_display.gd")
 const FONT := preload("res://scripts/battle/planning/battle_plan_skin.gd")
 const GOLD := Color("f6cf87")
 const INK := Color("150e0bef")
@@ -17,7 +18,7 @@ var adverse := false
 static func snapshot(state: Node, act: int, slot: int, id: String) -> Dictionary:
 	var hp := 0
 	for role in state.party_roles:
-		hp += ceili(state.get_hero_current_hp(role))
+		hp += HEALTH.points(state.get_hero_current_hp(role))
 	return {"act":act, "slot":slot, "id":id, "gold":state.gold, "hp":hp,
 		"party":state.party_roles.size(), "items":state.artifact_ids.duplicate(),
 		"skills":state.hero_upgrade_ids.duplicate(), "scar":state.rescue_scar_roles.size(),

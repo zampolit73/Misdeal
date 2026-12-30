@@ -51,6 +51,8 @@ func _verify() -> void:
 			source.load_webp_from_buffer(FileAccess.get_file_as_bytes(expected_path))
 			valid = valid and portrait.texture.get_image().get_data() == source.get_data()
 		valid = valid and b.has_node("ChosenSeal") and not b.get_node("ChosenSeal").visible
+		var badge := b.get_node("ChosenSeal") as Label
+		valid = valid and portrait.get_rect().encloses(badge.get_rect())
 		var stats := b.get_node("Stats") as Label
 		var unit: Resource = load(["res://resources/units/knight.tres", "res://resources/units/ranger.tres", "res://resources/units/mage.tres"][i]) as Resource
 		valid = valid and b.custom_minimum_size == Vector2(282, 308)

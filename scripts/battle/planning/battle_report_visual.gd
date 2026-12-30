@@ -1,5 +1,6 @@
 extends CanvasLayer
 ## Read-only campaign report. Only the campaign adapter owns combat history.
+const HEALTH := preload("res://scripts/ui/health_display.gd")
 const SKIN := preload("res://scripts/battle/planning/battle_plan_skin.gd")
 const SUMMARY := preload("res://scripts/battle/planning/battle_report_summary.gd")
 const PLATE := "res://assets/pixel/ui/combat_report_v1/report_plate.webp"
@@ -201,7 +202,7 @@ func _overview(logs: Dictionary, won: bool, health: Dictionary) -> void:
 			_rule(y - 10)
 		_line("Name_" + role, ROLE_NAMES.get(role, role), Rect2(8, y, 192, 37), 24, true)
 		if not hp.is_empty():
-			_line("HP_" + role, "%d / %d HP" % [ceili(hp.hp), ceili(hp.cap)], Rect2(8, y + 37, 192, 32), 20)
+			_line("HP_" + role, "%d / %d HP" % [HEALTH.points(hp.hp), HEALTH.points(hp.cap)], Rect2(8, y + 37, 192, 32), 20)
 		_line("Event_" + role, lines[0], Rect2(210, y, 616, 37), 22, true, Color("742918") if i < roles.size() - active.size() else INK)
 		_line("Detail_" + role, lines[1], Rect2(210, y + 37, 616, 34), 21)
 

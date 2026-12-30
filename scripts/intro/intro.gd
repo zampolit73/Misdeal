@@ -73,7 +73,10 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not transitioning and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		_advance()
+		# A near miss between Back and Next must not advance the story.
+		var nav := back_button.get_global_rect().merge(next_button.get_global_rect())
+		if not nav.grow(8.0).has_point(event.position) and not skip_button.get_global_rect().grow(8.0).has_point(event.position):
+			_advance()
 		get_viewport().set_input_as_handled()
 
 
@@ -149,8 +152,9 @@ func _show_frame(index: int) -> void:
 	var progress := "%d/%d" % [index + 1, FRAMES.size()]
 	next_button.text = ("%s · Выбрать героя" if final_frame else "%s · Далее") % progress
 	next_button.tooltip_text = "Выбрать героя · → / Enter / Пробел" if final_frame else "Следующий кадр · → / Enter / Пробел"
-	back_button.position.y = 73.0 if index == 3 else 674.0
-	next_button.position.y = back_button.position.y
+	# Frame four has six printed cards right up to the bottom edge.
+	# Keep the controls stationary and crop only the dark ceiling.
+	frame_rect.position.y = -54.0 if index == 3 else 0.0
 	var back_had_focus := back_button.has_focus()
 	back_button.disabled = index == 0
 	if back_button.disabled and back_had_focus:
