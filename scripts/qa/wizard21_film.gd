@@ -146,6 +146,10 @@ func start() -> void:
 	event.continue_button.pressed.emit()
 	for i in 440:
 		await _frame()
+		# SceneTransition waits for real frame_post_draw notifications.
+		# The verification pass has no movie, but must still present its fades.
+		if not capture and i%8==0:
+			RenderingServer.force_draw(true,1.0/24.0)
 		if not is_instance_valid(event) and tree.current_scene!=null:
 			if tree.current_scene.scene_file_path!="res://scenes/table/table.tscn": return fail("return route")
 			print("RETURN ",tree.current_scene.scene_file_path)

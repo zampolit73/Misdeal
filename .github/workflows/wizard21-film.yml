@@ -11,9 +11,17 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 24
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {batch: 1, events: 'whispering_well lost_purse black_altar chained_prisoner last_camp moon_seal echo_crypt faceless_card'}
+          - {batch: 2, events: 'blood_ledger broken_crown ash_rest jack rattling_bridge banner_seamstress borrowed_boots gravedigger_shop'}
+          - {batch: 3, events: 'candle_seller curse_forge bone_tax false_weights debtor_bones wizard_tithe unsent_letters last_signal'}
     env:
-      EVENTS: 'whispering_well lost_purse black_altar chained_prisoner last_camp moon_seal echo_crypt faceless_card blood_ledger broken_crown ash_rest jack rattling_bridge banner_seamstress borrowed_boots gravedigger_shop candle_seller curse_forge bone_tax false_weights debtor_bones wizard_tithe unsent_letters last_signal'
+      EVENTS: ${{ matrix.events }}
+      SECTION: ${{ matrix.batch }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/forge-import
@@ -27,8 +35,10 @@ jobs:
           dir="$RUNNER_TEMP/proof"
           mkdir -p "$dir"
           echo "$GITHUB_SHA" > "$dir/source.txt"
-          timeout 150s "$godot" --headless --path . --script res://scripts/qa/wizard21_cards.gd 2>&1 | tee "$dir/cards.log"
-          grep -F "CHOICES 56 FAILED 0" "$dir/cards.log"
+          if test "$SECTION" = 1; then
+            timeout 150s "$godot" --headless --path . --script res://scripts/qa/wizard21_cards.gd 2>&1 | tee "$dir/cards.log"
+            grep -F "CHOICES 56 FAILED 0" "$dir/cards.log"
+          fi
           sed -i '/^AchievementNotice=/a EventFilm="*res://scripts/qa/wizard21_film.gd"' project.godot
           # Stock table presentation requires a display. Skip rasterization only in this check.
           if ! command -v xvfb-run; then
@@ -39,14 +49,14 @@ jobs:
           for STORY in $EVENTS; do
             export STORY XDG_DATA_HOME="$RUNNER_TEMP/profiles/$STORY" RITUAL="$dir/$STORY"
             mkdir -p "$RITUAL"
-            timeout 75s xvfb-run -a "$godot" --disable-render-loop --audio-driver Dummy --path . --fixed-fps 24 --resolution 960x540 2>&1 | tee "$RITUAL/play.log"
+            timeout 115s xvfb-run -a "$godot" --disable-render-loop --audio-driver Dummy --path . --fixed-fps 24 --resolution 960x540 2>&1 | tee "$RITUAL/play.log"
             grep -Fx "STORY_PASS $STORY" "$RITUAL/play.log"
           done
           if grep -rE 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$dir" --include='*.log'; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: check-returns
+          name: check-returns-${{ matrix.batch }}
           retention-days: 7
           path: ${{ runner.temp }}/proof/
   hands:
