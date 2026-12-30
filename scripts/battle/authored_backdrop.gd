@@ -1,5 +1,6 @@
 extends TextureRect
 
+const IRON_WORKS := preload("res://scripts/battle/iron_wall_works.gd")
 const THEATRE_LOFT := preload("res://scripts/battle/theatre_loft.gd")
 const LIVING_PROFILE := preload("res://scripts/battle/living_arena_profile.gd")
 const LIVING_SHADER := preload("res://shaders/living_arena.gdshader")
@@ -12,6 +13,7 @@ var living_paused := false
 var living_finished := false
 var living_elapsed := 0.0
 var living_material: ShaderMaterial
+var iron_works: IRON_WORKS
 var theatre_loft: THEATRE_LOFT
 var living_profile_id := ""
 var living_phase_mix := 0.0
@@ -177,6 +179,14 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 		has_encounter_plate = texture != null
 	if not has_encounter_plate:
 		texture = _get_runtime_texture(arena_id)
+	if iron_works != null:
+		iron_works.free()
+		iron_works = null
+	if has_encounter_plate and encounter_plate_path == IRON_WALL_PLATE_PATH:
+		iron_works = IRON_WORKS.new()
+		iron_works.name = "IronWallWorks"
+		add_child(iron_works)
+		iron_works.mount(self)
 	if theatre_loft != null:
 		theatre_loft.free()
 		theatre_loft = null
@@ -486,6 +496,8 @@ func on_square_release(archer: BattleUnit, _target: BattleUnit) -> void:
 
 
 func start_living_wave_two() -> void:
+	if iron_works != null and not living_finished and not living_paused:
+		iron_works.release_gate()
 	if not living_finished and living_material != null and living_material.shader == SQUARE_SHADER:
 		living_material.set_shader_parameter("crossfire_start", living_elapsed)
 	if _living_reacts_to_wave and not living_finished:
@@ -493,6 +505,8 @@ func start_living_wave_two() -> void:
 
 func set_living_enabled(enabled: bool) -> void:
 	living_enabled = enabled
+	if iron_works != null:
+		iron_works.enable_motion(enabled)
 	if last_tower != null:
 		last_tower.sync_motion(enabled, living_finished or living_paused)
 	if pasture != null:
@@ -548,6 +562,8 @@ func finish_living_arena(won: bool = false) -> void:
 func advance_living(delta: float) -> void:
 	if not living_enabled or living_paused or living_finished or material == null: return
 	if is_inside_tree() and get_tree().paused: return
+	if iron_works != null:
+		iron_works.advance(maxf(0.0,delta))
 	if theatre_loft != null:
 		theatre_loft.advance(maxf(0.0, delta))
 	living_elapsed += maxf(0.0, delta)
