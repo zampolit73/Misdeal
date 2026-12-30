@@ -173,6 +173,8 @@ func _build_card(button: Button, index: int, width: int) -> bool:
 	if button.disabled:
 		accent = accent.lerp(UNIFIED.MUTED, 0.65)
 	var reader_copy := "%s\n%s\n%s" % [action, cost, detail]
+	if kind == "РИСК" and not button.has_meta("event_cost"):
+		reader_copy = action + "\n" + detail
 	if ledger_pilot and button.has_meta("event_hp_projection"):
 		reader_copy = "%s\n%s\n%s\n%s" % [action, cost, button.get_meta("event_hp_projection"), detail]
 	if not restriction.is_empty():
@@ -521,7 +523,21 @@ func _open_choice_reader(button: Button) -> void:
 	_active_reader.lore_body.add_theme_font_override("normal_font", SKIN.EVENT_STORY)
 	_active_reader.present(action, "РЕШЕНИЕ · " + String(button.get_meta("event_kind", "ВЫБОР")),
 		button.accessibility_description.trim_prefix(action + "\n"), (button.get_node("ChoiceArt") as TextureRect).texture)
+	if ledger_pilot or button.get_meta("event_kind", "") == "РИСК":
+		_fit_decision_reader(_active_reader.lore_body)
 	_active_reader.closed.connect(func() -> void: _active_reader = null)
+
+
+## Keep the full price and the reward together. Preserve the scroll controls
+## for longer descriptions and never shrink past the readable size.
+static func _fit_decision_reader(body: RichTextLabel) -> void:
+	if body.get_content_height() <= body.size.y:
+		return
+	body.add_theme_constant_override("line_separation", 1)
+	var point := body.get_theme_font_size("normal_font_size")
+	while point > 19 and body.get_content_height() > body.size.y:
+		point -= 1
+		body.add_theme_font_size_override("normal_font_size", point)
 
 
 func _open_reader(title: String) -> void:

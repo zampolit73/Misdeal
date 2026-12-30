@@ -6,6 +6,7 @@ const SLOT := preload("res://scripts/core/run_save_service.gd")
 const BUILD := preload("res://scripts/ui/run_build_feedback.gd")
 const DICE := "debtor_bones"
 const BOOK := "blood_ledger"
+const BRIDGE := "rattling_bridge"
 const TABLE := "res://scenes/table/table.tscn"
 var sample := OS.get_environment("SAMPLE")
 var fast := sample=="chain"
@@ -36,7 +37,7 @@ func start() -> void:
 	await tree.process_frame
 	seed(781)
 	RunState.reset_run()
-	RunState.choose_protagonist("knight")
+	RunState.choose_protagonist("ranger" if sample == "bridge" else "knight")
 	if sample in ["trio","ledger"]:
 		RunState.recruit_companion("ranger","QA")
 		RunState.recruit_companion("mage","QA")
@@ -45,6 +46,7 @@ func start() -> void:
 		RunState.record_castle_fact(RunState.CASTLE_FACT_CONFLICT,"echo_crypt")
 		RunState.add_rescue_scar("mage")
 	var first := BOOK if sample=="ledger" else DICE
+	if sample == "bridge": first = BRIDGE
 	RunState.gold = 60
 	RunState.current_offer_ids.assign([first,"ash_rest"])
 	if fast:
@@ -115,6 +117,12 @@ func _one(id: String, slot: int) -> void:
 	if not pick.has_focus() or pick.disabled: return fail("unavailable")
 	_mark(id+"_choice")
 	print("COPY ",id," ",pick.accessibility_description.replace("\n"," / "))
+	var face := pick.get_node("TablePrint/Effect") as Label
+	if id in [DICE, BRIDGE] and slot == 0:
+		if face.text.count("50%") != 2: return fail("odds")
+		if pick.accessibility_description.count("→") != RunState.party_roles.size(): return fail("missing hero")
+		if sample == "loss" and not face.text.contains("−33 макс. HP"): return fail("unscaled HP")
+	if id == BOOK and slot == 1 and not face.text.contains("до награды"): return fail("ambiguous price")
 	for b: Button in cards:
 		var page := b.get_node("TablePrint") as Control
 		for field in page.get_children():
@@ -123,6 +131,9 @@ func _one(id: String, slot: int) -> void:
 		_key(KEY_F)
 		await _frames(7)
 		if not is_instance_valid(event.choice_view._active_reader): return fail("reader did not open")
+		var body: RichTextLabel = event.choice_view._active_reader.lore_body
+		print("READER ", body.get_content_height(), " / ", body.size.y, " px")
+		if body.get_content_height() > body.size.y: return fail("reader needs scrolling")
 		_mark(id+"_read")
 		await _frames(5 if fast else 20)
 		_key(KEY_ESCAPE)
@@ -130,7 +141,7 @@ func _one(id: String, slot: int) -> void:
 		if not pick.has_focus() or is_instance_valid(event.choice_view._active_reader): return fail("lost selection")
 		print("FOCUS_OK ",id," ",slot)
 	if _stats()!=before or event.resolved: return fail("inspection changed run")
-	if id==DICE and slot==0:
+	if id in [DICE, BRIDGE] and slot==0:
 		for n in range(715,800):
 			seed(n)
 			if (randf()<.5)==(sample=="win"):
@@ -146,6 +157,14 @@ func _one(id: String, slot: int) -> void:
 	var paid := _stats()
 	print("PAID ",id," ",paid.slice(0,7))
 	print("RECEIPT ",id," ",event.result_label.text.replace("\n"," / "))
+	var result: Label = event.result_label
+	if result.get_visible_line_count() < result.get_line_count(): return fail("receipt clipped")
+	if sample == "loss" and not result.text.contains("330 → 297"): return fail("forecast mismatch")
+	if sample == "win" and not result.text.contains("60 → 105"): return fail("missing balance")
+	if sample == "trio" and result.text.count("→") != 6: return fail("incomplete receipt")
+	if id == BRIDGE:
+		if RunState.gold != before[1] or RunState.party_hp_bonus != before[2]-20.0 or RunState.party_damage_bonus != before[3]: return fail("bridge price")
+		if result.text.count("→") != 1 or result.text.contains("Урон"): return fail("bridge receipt")
 	if id==DICE:
 		if RunState.gold!=before[1]+(15 if fast else (45 if sample=="win" else 0)): return fail("payout")
 		if not fast and sample!="win" and (RunState.party_hp_bonus!=before[2]-15. or RunState.party_damage_bonus!=before[3]-1.): return fail("curse")

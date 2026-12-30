@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sample: [loss, win, trio, ledger, chain]
+        sample: [loss, win, trio, ledger, chain, bridge]
     env:
       SAMPLE: ${{ matrix.sample }}
     steps:

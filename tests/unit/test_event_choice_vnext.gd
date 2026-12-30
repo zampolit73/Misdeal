@@ -459,3 +459,133 @@ func test_blocked_hover_cannot_accept_a_different_choice() -> void:
 	assert_true(event.get_node("EventContext/Hint").visible)
 	assert_eq(event.get_node("EventContext/Hint").text, "Недостаточно золота")
 	event.queue_free()
+
+
+func _seed_roll(wins: bool) -> void:
+	for n in range(715, 800):
+		seed(n)
+		if (randf() < 0.5) == wins:
+			seed(n)
+			return
+	fail_test("No matching deterministic roll")
+
+
+func test_bones_print_real_risk_and_charge_only_once() -> void:
+	_reset("debtor_bones", 60)
+	var event := _open(ACT)
+	var roll := _card(event, "Panel/Choices/ChoiceA")
+	assert_eq(_text(roll, "Cost"), "Без платы")
+	assert_eq(_text(roll, "Outcome").count("50%"), 2)
+	assert_string_contains(_text(roll, "Outcome"), "−33 макс. HP")
+	assert_string_contains(roll.accessibility_description, "330 → 297")
+	assert_string_contains(roll.accessibility_description, "базовому урону")
+	assert_null(event.get("presentation_roll_success"))
+	assert_eq(RunState.cards_resolved, 0)
+	assert_almost_eq(RunState.get_hero_max_hp("knight"), 330.0, 0.001)
+	_seed_roll(false)
+	roll.pressed.emit()
+	roll.pressed.emit()
+	assert_eq(RunState.cards_resolved, 1)
+	assert_eq(RunState.gold, 60)
+	assert_almost_eq(RunState.get_hero_max_hp("knight"), 297.0, 0.001)
+	assert_almost_eq(RunState.party_damage_bonus, -1.0, 0.001)
+	var receipt := event.get_node("Panel/Result") as Label
+	assert_string_contains(receipt.text, "330 → 297")
+	assert_string_contains(receipt.text, "Урон")
+	assert_eq(receipt.text.count("→"), 2)
+
+
+func test_wager_wins_and_capped_hp_do_not_invent_a_loss() -> void:
+	for id in ["debtor_bones", "rattling_bridge"]:
+		_reset(id, 60, "ranger")
+		RunState.party_hp_bonus = -200.0
+		var event := _open(ACT)
+		var roll := _card(event, "Panel/Choices/ChoiceA")
+		assert_string_contains(_text(roll, "Outcome"), "без потерь")
+		assert_string_contains(roll.accessibility_description, "20 → 20")
+		_seed_roll(true)
+		roll.pressed.emit()
+		roll.pressed.emit()
+		var total := 105 if id == "debtor_bones" else 85
+		assert_eq(RunState.gold, total)
+		assert_eq(RunState.cards_resolved, 1)
+		assert_almost_eq(RunState.party_hp_bonus, -200.0, 0.001)
+		var receipt := event.get_node("Panel/Result") as Label
+		assert_string_contains(receipt.text, "60 → %d" % total)
+		assert_false(receipt.text.contains("Проклятие"))
+		event.queue_free()
+
+
+func test_bones_and_bridge_results_show_all_party_members() -> void:
+	for id in ["debtor_bones", "rattling_bridge"]:
+		_reset(id, 60)
+		RunState.recruit_companion("ranger", "QA")
+		RunState.recruit_companion("mage", "QA")
+		RunState.add_next_extra_hero_upgrade("ranger")
+		var event := _open(ACT)
+		var roll := _card(event, "Panel/Choices/ChoiceA")
+		var projection := RunState.preview_max_hp_changes(-15.0 if id == "debtor_bones" else -20.0)
+		_seed_roll(false)
+		roll.pressed.emit()
+		var receipt := event.get_node("Panel/Result") as Label
+		for role in RunState.party_roles:
+			var hero := RunState.get_hero_unit_data(role).unit_name
+			assert_string_contains(roll.accessibility_description, hero)
+			assert_string_contains(receipt.text, hero)
+			assert_almost_eq(RunState.get_hero_max_hp(role), float(projection[role].after), 0.001)
+		assert_eq(receipt.text.count("→"), 6 if id == "debtor_bones" else 3)
+		assert_eq(receipt.text.contains("Урон"), id == "debtor_bones")
+		assert_eq(RunState.gold, 60)
+		event.queue_free()
+
+
+func test_bridge_first_meeting_is_still_a_rescue() -> void:
+	_reset("rattling_bridge", 60)
+	var event := _open(ACT)
+	var help := _card(event, "Panel/Choices/ChoiceA")
+	assert_false(help.accessibility_description.contains("50%"))
+	help.pressed.emit()
+	assert_true(RunState.is_role_in_party("ranger"))
+	assert_true(RunState.has_rescue_scar("ranger"))
+	assert_null(event.get("presentation_roll_success"))
+	assert_eq(RunState.gold, 60)
+
+
+func test_book_shows_discount_scar_and_name_before_confirming() -> void:
+	_reset("blood_ledger", 35)
+	RunState.recruit_companion("ranger", "QA")
+	RunState.recruit_companion("mage", "QA")
+	var lesson := RunState.add_next_extra_hero_upgrade("ranger")
+	RunState.record_castle_fact(RunState.CASTLE_FACT_CONFLICT, "echo_crypt")
+	RunState.add_rescue_scar("mage")
+	var event := _open(ACT)
+	var gold := _card(event, "Panel/Choices/ChoiceA")
+	var blood := _card(event, "Panel/Choices/ChoiceB")
+	var erase := _card(event, "Panel/Choices/ChoiceC")
+	assert_false(gold.disabled)
+	assert_string_contains(gold.accessibility_description, "35 золота")
+	assert_string_contains(gold.accessibility_description, "отстающего героя")
+	assert_false(_text(gold, "Outcome").contains("отстающего"))
+	assert_string_contains(_text(blood, "Outcome"), "до награды")
+	assert_string_contains(blood.accessibility_description, "уменьшает цену")
+	assert_eq(_text(blood, "Cost").count("→"), 3)
+	assert_string_contains(_text(erase, "Outcome"), RunState.get_hero_upgrade(lesson).title)
+	assert_string_contains(_text(erase, "Outcome"), "+70")
+	erase.pressed.emit()
+	assert_false(RunState.hero_upgrade_ids.has(lesson))
+	assert_eq(RunState.gold, 105)
+
+
+func test_book_exhausted_artifacts_print_the_actual_lesson() -> void:
+	_reset("blood_ledger", 0)
+	for id in RunState.get_available_artifact_ids():
+		RunState.add_artifact(id)
+	var event := _open(ACT)
+	var blood := _card(event, "Panel/Choices/ChoiceB")
+	var lesson := String(blood.get_meta("choice_upgrade_id", ""))
+	assert_false(lesson.is_empty())
+	assert_string_contains(blood.accessibility_description, "Реликвий больше нет")
+	assert_string_contains(_text(blood, "Outcome"), RunState.get_hero_upgrade(lesson).title)
+	blood.pressed.emit()
+	assert_true(RunState.hero_upgrade_ids.has(lesson))
+	assert_almost_eq(RunState.party_hp_bonus, -25.0, 0.001)

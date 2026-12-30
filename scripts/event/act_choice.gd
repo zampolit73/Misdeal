@@ -16,6 +16,11 @@ const APPROVED_EVENT_CHOICE_ART := preload("res://scripts/ui/approved_event_choi
 const CHOICE_VIEW := preload("res://scripts/ui/event_choice_presentation.gd")
 const CHOICE_COPY := preload("res://scripts/event/event_choice_copy.gd")
 const HUD := preload("res://scripts/ui/hud_visual_v2.gd")
+const DICE_PRIZE := 45
+const DICE_CURSE_HP := -15.0
+const DICE_CURSE_DAMAGE := -1.0
+const BRIDGE_PRIZE := 25
+const BRIDGE_FALL_HP := -20.0
 const LOST_PURSE_GOLD := {"safe": 15, "greedy": 35, "all_in": 55}
 const LOST_PURSE_HP_COST := {"greedy": -10.0, "all_in": -25.0}
 const EVENT_SCENE_ART_PATHS := {
@@ -743,7 +748,8 @@ func _configure_chained_prisoner() -> void:
 	choice_c.pressed.connect(_resolve_chained_prisoner.bind("loot"))
 
 func _configure_debtor_bones() -> void:
-	choice_a.text = "БРОСИТЬ КОСТИ\n\n50%: +45 золота\n50%: проклятие"
+	choice_a.text = "БРОСИТЬ КОСТИ"
+	CHOICE_COPY.wager(choice_a, DICE_PRIZE, DICE_CURSE_HP, DICE_CURSE_DAMAGE)
 	choice_b.text = "ВЗЯТЬ МЕЛОЧЬ\n\nГарантированно +15 золота"
 	choice_c.text = "РАЗБИТЬ КОСТИ\n\n+25 золота"
 	CHOICE_COPY.max_hp(choice_c, -10.0)
@@ -818,21 +824,33 @@ func _configure_blood_ledger() -> void:
 	var gold_price: int = RunState.get_blood_ledger_gold_price()
 	if RunState.has_castle_fact(RunState.CASTLE_FACT_CONFLICT):
 		description_label.text += "\n" + CASTLE_MEMORY_TEXT.blood_ledger_observation(RunState.protagonist_role)
-	_set_least_developed_upgrade_button(choice_a, "ПОДПИСАТЬ ЗОЛОТОМ — %d" % gold_price, "Книга усилит самого отстающего героя.")
+	_set_least_developed_upgrade_button(choice_a, "ПОДПИСАТЬ ЗОЛОТОМ — %d" % gold_price)
+	if not choice_a.disabled:
+		var lesson := choice_a.text.get_slice("\n\n", 1)
+		choice_a.set_meta("event_body", lesson)
+		choice_a.set_meta("event_outcome", lesson + "\nКнига усилит самого отстающего героя.")
 	choice_a.disabled = choice_a.disabled or RunState.gold < gold_price
 	CHOICE_COPY.gold(choice_a, gold_price)
 
 	var blood_cost: int = 10 if RunState.has_rescue_scar("mage") else 25
-	if RunState.get_available_artifact_ids().is_empty():
-		_set_least_developed_upgrade_button(choice_b, "ПОДПИСАТЬ КРОВЬЮ", "Реликвий больше нет — книга предложит развитие.")
-		CHOICE_COPY.max_hp(choice_b, -float(blood_cost), "", true)
+	var extra_lesson := RunState.get_available_artifact_ids().is_empty()
+	if extra_lesson:
+		_set_least_developed_upgrade_button(choice_b, "ПОДПИСАТЬ КРОВЬЮ")
 	else:
 		choice_b.text = "ПОДПИСАТЬ КРОВЬЮ\n\nСлучайная реликвия"
-		CHOICE_COPY.max_hp(choice_b, -float(blood_cost), "", true)
+	CHOICE_COPY.max_hp(choice_b, -float(blood_cost), "", true)
 	if choice_b.has_meta("event_hp_projection"):
 		var projection := String(choice_b.get_meta("event_hp_projection"))
-		var detail := String(choice_b.get_meta("event_outcome", ""))
-		choice_b.set_meta("event_outcome", detail.trim_prefix(projection).strip_edges())
+		var detail := String(choice_b.get_meta("event_outcome", "")).trim_prefix(projection).strip_edges()
+		# The printed tarot omits the original CostHeader. Keep the time of
+		# payment visible even when the reward itself changes maximum HP.
+		choice_b.set_meta("event_body", "Макс. HP до награды\n" + detail)
+		if extra_lesson:
+			choice_b.set_meta("event_cost", "Макс. HP до развития")
+			detail = "Реликвий больше нет. Книга даст развитие.\n" + detail
+		if RunState.has_rescue_scar("mage"):
+			detail += "\nШёпот под кожей уменьшает цену."
+		choice_b.set_meta("event_outcome", detail)
 
 	if RunState.has_rescue_scar("mage"):
 		wizard_line.text = "— Книга уже слышит ШЁПОТ ПОД КОЖЕЙ. На этот раз крови ей нужно меньше."
@@ -845,7 +863,8 @@ func _configure_blood_ledger() -> void:
 		CHOICE_COPY.restrict(choice_c, "У отряда пока нет развития")
 	else:
 		var last_upgrade := RunState.get_hero_upgrade(last_upgrade_id)
-		choice_c.text = "ВЫЧЕРКНУТЬ: %s\n\n+70 золота. Исчезнет последнее развитие." % last_upgrade.title
+		var hero := _get_role_label(last_upgrade.target_role).capitalize()
+		choice_c.text = "ВЫЧЕРКНУТЬ ИМЯ\n\n+70 золота\n%s потеряет «%s»." % [hero, last_upgrade.title]
 
 	leave_button.text = "ЗАКРЫТЬ КНИГУ"
 
@@ -911,7 +930,8 @@ func _configure_rattling_bridge() -> void:
 		choice_c.pressed.connect(_resolve_rattling_bridge.bind("abandon"))
 		return
 
-	choice_a.text = "ПЕРЕБЕЖАТЬ\n\n50%: +25 золота\n50%: -20 здоровья"
+	choice_a.text = "ПЕРЕБЕЖАТЬ"
+	CHOICE_COPY.wager(choice_a, BRIDGE_PRIZE, BRIDGE_FALL_HP)
 	choice_b.text = "СОБРАТЬ МОНЕТЫ С ПЕРИЛ\n\n+15 золота"
 	CHOICE_COPY.max_hp(choice_b, -5.0)
 	choice_c.text = "ИДТИ МЕДЛЕННО\n\nБез награды и без риска"
@@ -1188,12 +1208,12 @@ func _resolve_debtor_bones(choice: String) -> void:
 			RunState.set_event_outcome("debtor_bones", "gamble")
 			presentation_roll_success = randf() < 0.5
 			if presentation_roll_success:
-				RunState.gold += 45
-				_finish("Кости падают удачно. Получено 45 золота.")
+				RunState.gold += DICE_PRIZE
+				_finish("Выигрыш. +%d золота.  Кошель %d → %d." % [DICE_PRIZE, _entry_gold, RunState.gold])
 			else:
-				RunState.party_hp_bonus -= 15.0
-				RunState.party_damage_bonus -= 1.0
-				_finish("Кости помнят старого должника. Здоровье -15, урон отряда -1.")
+				RunState.party_hp_bonus += DICE_CURSE_HP
+				RunState.party_damage_bonus += DICE_CURSE_DAMAGE
+				_finish("Проклятие до конца забега. Кости помнят старого должника.")
 		"safe":
 			RunState.gold += 15
 			RunState.set_event_outcome("debtor_bones", "safe")
@@ -1400,11 +1420,11 @@ func _resolve_rattling_bridge(choice: String) -> void:
 		"rush":
 			presentation_roll_success = randf() < 0.5
 			if presentation_roll_success:
-				RunState.gold += 25
-				_finish("Мост выдерживает. Между костями нашлось 25 золота.")
+				RunState.gold += BRIDGE_PRIZE
+				_finish("Мост выдержал. +%d золота.  Кошель %d → %d." % [BRIDGE_PRIZE, _entry_gold, RunState.gold])
 			else:
-				RunState.party_hp_bonus -= 20.0
-				_finish("Мост кусается за ноги. Здоровье отряда -20.")
+				RunState.party_hp_bonus += BRIDGE_FALL_HP
+				_finish("Доски подломились. За переправу пришлось заплатить кровью.")
 		"scavenge":
 			RunState.gold += 15
 			RunState.party_hp_bonus -= 5.0
@@ -1651,10 +1671,15 @@ func _finish(message: String, batch_03_action: String = "") -> void:
 	if not delta.is_empty():
 		result_label.tooltip_text = message + "\n" + BUILD_FEEDBACK.changes(_entry_build, after)
 		result_label.mouse_filter = Control.MOUSE_FILTER_PASS
+	var lost_wager := is_same(presentation_roll_success, false) and active_card.card_id in ["debtor_bones", "rattling_bridge"]
+	if lost_wager:
+		delta = CHOICE_COPY.wager_receipt(_entry_build, after, active_card.card_id == "debtor_bones")
+		result_label.tooltip_text = message + "\n" + delta
+	if not delta.is_empty():
 		result_label.text += "\n" + delta
 	SoundDirector.play_event_result(_entry_gold, _entry_hp, _entry_relics)
 	_refresh_run_labels()
-	choice_view.show_result(continue_button)
+	choice_view.show_result(continue_button, lost_wager)
 	if _save_pending:
 		continue_button.disabled = true
 		var dialog := SYSTEM_DIALOG.new()

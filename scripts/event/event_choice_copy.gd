@@ -26,6 +26,53 @@ static func gold(button: Button, price: int) -> void:
 		restrict(button, "Недостаточно золота")
 
 
+## A possible curse is never the price of pressing the button. The compact
+## print and the inspection panel use the same projected, capped HP values.
+static func wager(button: Button, prize: int, hp_delta: float, damage_delta := 0.0) -> void:
+	var changes := RunState.preview_max_hp_changes(hp_delta)
+	var rows := PackedStringArray()
+	var losses := PackedStringArray()
+	for role in changes:
+		var before: float = changes[role].before
+		var after: float = changes[role].after
+		var name_text: String = RunState.get_hero_unit_data(role).unit_name
+		rows.append("%s  %s → %s" % [name_text, _hp_number(before), _hp_number(after)])
+		losses.append(_hp_number(before - after))
+	var hp_text := "Макс. HP по героям"
+	if not losses.is_empty() and losses.count(losses[0]) == losses.size():
+		hp_text = "Макс. HP без потерь" if losses[0] == "0" else "−%s макс. HP" % losses[0]
+		if losses.size() > 1 and losses[0] != "0":
+			hp_text += " каждому"
+	var curse := damage_delta < 0.0
+	var odds := "50%% · +%d золота\n50%% · %s" % [prize, "Проклятие" if curse else "Срыв"]
+	var body := odds + "\n" + hp_text
+	var detail := odds
+	if curse:
+		var damage := "−%s к базовому урону" % _hp_number(absf(damage_delta))
+		body += "\n" + damage
+		detail += " до конца забега\n%s каждого героя" % damage
+	detail += ("\nМакс. HP при проклятии\n" if curse else "\nМакс. HP при срыве\n") + "\n".join(rows)
+	button.set_meta("event_body", body)
+	button.set_meta("event_outcome", detail)
+	button.set_meta("event_kind", "РИСК")
+
+
+## Collapse only like stats, never the heroes. The receipt is built from the
+## two real snapshots, even when a floor prevents part of the curse.
+static func wager_receipt(before: Dictionary, after: Dictionary, include_damage: bool) -> String:
+	var lines := PackedStringArray()
+	var stats := ["hp", "damage"] if include_damage else ["hp"]
+	for stat in stats:
+		var heroes := PackedStringArray()
+		for role in after:
+			if not before.has(role):
+				continue
+			heroes.append("%s %s → %s" % [after[role].unit_name, _hp_number(before[role][stat]), _hp_number(after[role][stat])])
+		if not heroes.is_empty():
+			lines.append(("Макс. HP" if stat == "hp" else "Урон") + "    " + "    ·    ".join(heroes))
+	return "\n".join(lines)
+
+
 ## Do not expose an unscaled party bonus as the player's HP loss.
 ## If a random relic follows, the numbers describe the price BEFORE that reward.
 static func max_hp(button: Button, raw_delta: float, upgrade_id: String = "", before_random_reward: bool = false, keep_cost: bool = false) -> void:
