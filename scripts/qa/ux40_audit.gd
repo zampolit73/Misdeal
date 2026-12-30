@@ -237,9 +237,8 @@ func _process(_delta):
 				seen.mid = true
 				snap("battle")
 				note("status",{"debt":RunState.wizard_debt_active,"caption":s.status_label.text})
-				if accept:
-					end(RunState.wizard_debt_active and "Ставка сделана" in s.status_label.text)
-					return
+				if accept and not (RunState.wizard_debt_active and "Ставка сделана" in s.status_label.text):
+					push_error("Accepted wager was not shown")
 			if s.battle_finished:
 				if not seen.has("finish"):
 					seen.finish = true
