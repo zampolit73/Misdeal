@@ -1,0 +1,167 @@
+extends "res://scripts/qa/ritual_film.gd"
+## CI only. A separate player profile per take. Drive the live table,
+## keyboard, event and return rather than directly calling the prop.
+const SHOTS := {
+	"gravedigger_shop": ["knight","ranger","mage","leave"],
+	"candle_seller": ["knight","ranger","mage","leave"],
+	"curse_forge": ["dead_mans_shield","blind_quiver","cracked_focus","leave"],
+	"bone_tax": ["gold","blood","scar","force"],
+	"false_weights": ["fair","silence","passed"],
+	"debtor_bones": ["gamble_success","gamble_failure","safe","break","leave"],
+	"wizard_tithe": ["gold","blood","refuse"],
+	"unsent_letters": ["release","read","passed"],
+	"last_signal": ["truth","salvage","passed"],
+}
+var story := ""
+var digest := HashingContext.new()
+
+func start() -> void:
+	await tree.process_frame
+	story = OS.get_environment("STORY")
+	var take := OS.get_environment("TAKE").to_int()
+	if not SHOTS.has(story) or take<0 or take>=SHOTS[story].size(): return fail("unknown shot")
+	await _record(take,SHOTS[story][take])
+	if failed: return
+	print("NINE_PASS ",story," ",take)
+	tree.quit()
+
+func _roll(tag: String) -> void:
+	# Choose a reproducible RNG seed. Let the event itself roll once.
+	for i in range(715,800):
+		seed(i)
+		if not tag.begins_with("gamble_") or (randf()<.5)==(tag=="gamble_success"):
+			seed(i)
+			return
+	fail("seed")
+
+func _record(take: int,tag: String) -> void:
+	var slot := take
+	var count: int = SHOTS[story].size()
+	if story=="bone_tax":
+		slot = [0,1,1,2][take]
+		count = 3
+	if story=="debtor_bones":
+		slot = maxi(take-1,0)
+		count = 4
+	seed(781)
+	RunState.reset_run()
+	RunState.choose_protagonist("knight")
+	if story in ["gravedigger_shop","candle_seller","curse_forge"] and tag!="leave":
+		RunState.recruit_companion("ranger","Table fixture")
+		RunState.recruit_companion("mage","Table fixture")
+	if tag=="scar": RunState.add_rescue_scar("knight")
+	if story=="last_signal" and tag!="passed": RunState.activate_wizard_debt()
+	if story=="gravedigger_shop" and take<2: RunState.set_event_outcome("lost_purse",["safe","greedy"][take])
+	if story=="wizard_tithe" and tag=="gold": RunState.set_event_outcome("debtor_bones","safe")
+	if story=="bone_tax" and tag=="gold": RunState.record_castle_fact(RunState.CASTLE_FACT_RATIONS,"false_weights")
+	var party := RunState.party_roles.duplicate()
+	var cash := 60
+	if tag in ["leave","blood","passed","refuse"]: cash = 0
+	RunState.gold = cash
+	var hp := RunState.party_hp_bonus
+	var damage := RunState.party_damage_bonus
+	var items := RunState.artifact_ids.size()
+	var skills := RunState.hero_upgrade_ids.size()
+	RunState.current_offer_ids.assign([story,"broken_crown"])
+	tree.change_scene_to_file("res://scenes/table/table.tscn")
+	await tree.scene_changed
+	var table := tree.current_scene
+	get_viewport().warp_mouse(Vector2(24,407))
+	for i in 45:
+		await tree.process_frame
+		if i>15 and table.can_open_table_modal(): break
+	if not table.can_open_table_modal(): return fail("locked")
+	var hall := table.get_node("DealerHall")
+	var camera: Camera3D = hall.camera
+	var pose := camera.global_transform
+	var lens := camera.fov
+	print("BEFORE ",tag," ",pose," ",lens)
+	var button: Button = table.offer_buttons[0]
+	if button.get_meta("card_id","")!=story: return fail("wrong offer")
+	button.pressed.emit()
+	var event: Node
+	var first := -1
+	var frame := -1
+	var chosen := 80
+	var full := (1<<count)-1
+	var rest := full^(1<<slot)
+	for i in 215:
+		await RenderingServer.frame_post_draw
+		frame = i
+		if i==0: shot("first")
+		if event==null:
+			event = table.get_node_or_null("TableEncounter")
+			if event==null: continue
+			first = i
+		var index := i-first
+		if index>0 and (hall!=table.get_node("DealerHall") or not camera.global_transform.is_equal_approx(pose) or not is_equal_approx(camera.fov,lens)): return fail("camera drift")
+		var cards: Array = event.choice_view._cards
+		var deal := hall.get_node("KeeperDeal")
+		var props := hall.get_node("RitualProps")
+		if index==58:
+			if cards.size()!=count or cards[slot].disabled: return fail("unavailable %s %s %s"%[story,slot,cards.size()])
+			if cash==0 and story!="debtor_bones" and story!="curse_forge" and not cards[0].disabled: return fail("cost")
+			if story in ["gravedigger_shop","candle_seller","curse_forge"] and tag=="leave" and (not cards[1].disabled or not cards[2].disabled): return fail("missing party")
+			cards[slot].grab_focus()
+		if index==chosen:
+			if RunState.has_event_outcome(story) or RunState.gold!=cash: return fail("premature choice")
+			if not cards[slot].has_focus() or deal.delivered!=full or deal.dealt_touch!=full: return fail("deal or focus")
+			shot("open")
+			for b in cards:
+				var page := b.get_node("TablePrint") as Control
+				if not page.is_visible_in_tree() or not Rect2(0,0,1280,720).encloses(page.get_global_rect()): return fail("tarot bounds")
+				for line in page.get_children():
+					if line is Label and line.get_line_count()*line.get_line_height()>line.size.y: print("OVERFLOW ",line.text)
+			print("IN EVENT ",tag," ",i," ",camera.global_transform)
+			_roll(tag)
+			var key := InputEventKey.new()
+			key.keycode = KEY_ENTER
+			key.pressed = true
+			get_viewport().push_input(key,true)
+			var up := key.duplicate() as InputEventKey
+			up.pressed = false
+			get_viewport().push_input(up,true)
+		if index==chosen+17: shot("impact")
+		if index==chosen+48: shot("settled")
+		if index==chosen+78:
+			if deal.pressed_mask!=rest or deal.collected!=rest or deal.taken_touch!=rest or deal.chosen!=slot or deal.contact_error>0.012 or deal.press_error>9.0: return fail("pickup")
+			for n in count:
+				if cards[n].get_node("TablePrint").visible!=(n==slot): return fail("wrong choice")
+			if props.contact<=0.: print("MISSING_CONTACT")
+			print("KEPT ",tag," ",slot," RETURNED ",deal.collected)
+			break
+	if event==null or not event.resolved or RunState.has_active_card() or RunState.cards_resolved!=1: return fail("resolution")
+	if RunState.party_roles!=party: return fail("party")
+	if not event.continue_button.visible or event.continue_button.disabled or event.travel_context.is_empty(): return fail("continue")
+	var action: String = event.travel_context.get("visual_action","")
+	print("RESULT ",tag," ",action," ",RunState.gold," ",RunState.party_hp_bonus-hp," ",RunState.party_damage_bonus-damage," ",RunState.party_roles," ",RunState.artifact_ids," ",RunState.hero_upgrade_ids," ",RunState.wizard_debt_active," ",RunState.defiance_order_ready)
+	print("RECEIPT ",event.result_label.text.replace("\n"," / "))
+	if action!=tag: return fail("action "+action+" expected "+tag)
+	if story=="curse_forge" and tag!="leave" and (not RunState.has_artifact(tag) or RunState.artifact_ids.size()!=items+1): return fail("relic")
+	var learned := (story in ["gravedigger_shop","candle_seller"] and tag!="leave") or tag=="force"
+	if RunState.hero_upgrade_ids.size()!=skills+int(learned): return fail("lesson")
+	if story=="wizard_tithe" and RunState.wizard_debt_active!=(tag=="refuse"): return fail("debt")
+	if story=="unsent_letters" and RunState.defiance_order_ready!=(tag=="release"): return fail("order")
+	if story=="last_signal" and RunState.wizard_debt_active!=(tag=="salvage"): return fail("signal")
+	digest.start(HashingContext.HASH_SHA256)
+	event.continue_button.pressed.emit()
+	var saw := false
+	for i in 400:
+		await RenderingServer.frame_post_draw
+		frame += 1
+		if i>=8: digest.update(get_viewport().get_texture().get_image().get_data())
+		if i==60: shot("road")
+		if i==23:
+			saw = tree.root.find_children("*","Node",true,false).any(func(n: Node) -> bool: return n.scene_file_path=="res://scenes/travel/travel_transition.tscn")
+			if not saw: return fail("missing live travel")
+		if not is_instance_valid(event):
+			if not saw: return fail("travel skipped")
+			for tail in 22:
+				await RenderingServer.frame_post_draw
+				frame += 1
+				if tail==21: shot("return")
+			if tree.current_scene.scene_file_path!="res://scenes/table/table.tscn": return fail("return")
+			print("TRAVEL ",i-7," ",digest.finish().hex_encode())
+			print("RETURN ",tree.current_scene.scene_file_path," ",frame)
+			return
+	fail("route timeout")

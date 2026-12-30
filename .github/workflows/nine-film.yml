@@ -1,0 +1,72 @@
+name: Act I nine encounters playback
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/event/cabinet_*.gd'
+      - 'scripts/qa/nine_film.gd'
+      - '.github/workflows/nine-film.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  film:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {story: gravedigger_shop, takes: "0 1", first: 0}
+          - {story: gravedigger_shop, takes: "2 3", first: 2}
+          - {story: candle_seller, takes: "0 1", first: 0}
+          - {story: candle_seller, takes: "2 3", first: 2}
+          - {story: curse_forge, takes: "0 1", first: 0}
+          - {story: curse_forge, takes: "2 3", first: 2}
+          - {story: bone_tax, takes: "0 1", first: 0}
+          - {story: bone_tax, takes: "2 3", first: 2}
+          - {story: false_weights, takes: "0 1", first: 0}
+          - {story: false_weights, takes: "2", first: 2}
+          - {story: debtor_bones, takes: "0 1 2", first: 0}
+          - {story: debtor_bones, takes: "3 4", first: 3}
+          - {story: wizard_tithe, takes: "0 1", first: 0}
+          - {story: wizard_tithe, takes: "2", first: 2}
+          - {story: unsent_letters, takes: "0 1", first: 0}
+          - {story: unsent_letters, takes: "2", first: 2}
+          - {story: last_signal, takes: "0 1", first: 0}
+          - {story: last_signal, takes: "2", first: 2}
+    runs-on: ubuntu-latest
+    env:
+      STORY: ${{ matrix.story }}
+      TAKES: ${{ matrix.takes }}
+    timeout-minutes: 38
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          if ! command -v xvfb-run >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y xvfb libgl1-mesa-dri
+          fi
+      - run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/player" RITUAL="$RUNNER_TEMP/film"
+          mkdir -p "$RITUAL"
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          sed -i '/^AchievementNotice=/a EventFilm="*res://scripts/qa/nine_film.gd"' project.godot
+          "$godot" --headless --path . --editor --import --quit >/tmp/import.log 2>&1
+          grep -E "SCRIPT ERROR|Parse Error|Failed to load script" /tmp/import.log | head -40 || :
+          status=0
+          for TAKE in $TAKES; do
+            export TAKE
+            export XDG_DATA_HOME="$RUNNER_TEMP/player-$TAKE" RITUAL="$RUNNER_TEMP/film/$TAKE"
+            mkdir -p "$RITUAL"
+            LIBGL_ALWAYS_SOFTWARE=1 timeout 700s xvfb-run -a "$godot" --path . --write-movie "$RITUAL/live.avi" --fixed-fps 24 --audio-driver Dummy --resolution 1280x720 2>&1 | tee "$RITUAL/record.log" || status=1
+            grep NINE_PASS "$RITUAL/record.log" || status=1
+            if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$RITUAL/record.log"; then status=1; fi
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          retention-days: 5
+          name: shot-${{ matrix.story }}-${{ matrix.first }}
+          path: ${{ runner.temp }}/film/
