@@ -323,9 +323,11 @@ func _road_stops(deck: Control) -> void:
 	await _key()
 	assert(not dealer.visible and not view._landscape.visible)
 	var frozen: float = world.traffic.visit_time
+	var lantern_angle: float = world.pavilion.lamp.rotation.z
 	await get_tree().process_frame
 	await get_tree().process_frame
 	assert(world.traffic.visit_time == frozen)
+	assert(world.pavilion.lamp.rotation.z == lantern_angle)
 	await _key()
 	assert(dealer.visible and view.country == world and world.chapter == 3)
 	deck.route = live
@@ -360,6 +362,8 @@ func _road_stops(deck: Control) -> void:
 	world.hours = 5.0
 	var start: float = world.hours
 	var fields := 0.0
+	var face: ShaderMaterial = dealer.body_study.face_layers.back()
+	var cloak: ShaderMaterial = world._curtain.front()
 	for place in 4:
 		world.visit(1+4*place)
 		# Use the existing offer focus while the HUD is hidden. Sample both
@@ -374,6 +378,22 @@ func _road_stops(deck: Control) -> void:
 			assert(is_equal_approx(crowd.age,world.finish.get_shader_parameter("passage")))
 			assert(is_equal_approx(crowd.visit_time,world.finish.get_shader_parameter("visit_time")))
 			assert(is_equal_approx(crowd.shower,world.finish.get_shader_parameter("shower")))
+			var west: Vector3 = face.get_shader_parameter("road_west")
+			var east: Vector3 = face.get_shader_parameter("road_east")
+			assert(west.is_finite() and west.x>0.0 and east.is_finite() and east.x>0.0)
+			assert(west.is_equal_approx(cloak.get_shader_parameter("road_west")))
+			assert(east.is_equal_approx(cloak.get_shader_parameter("road_east")))
+			assert(is_equal_approx(world.pavilion.wetness,world.platform.get_shader_parameter("wetness")))
+			assert(absf(world.pavilion.lamp.rotation.z)<0.32)
+			if place!=1:
+				assert(is_zero_approx(world.pavilion.wetness))
+			if frame==47:
+				if place==1:
+					assert(west.z>west.x and world.pavilion.wetness>0.22 and world.pavilion.wetness<crowd.shower)
+				elif place==2:
+					assert(crowd.fair_light>0.20 and west.x>west.z)
+				elif place==3:
+					assert(west.z>west.x and east.x>east.z)
 			if place != 1 or frame < 10:
 				assert(is_zero_approx(crowd.shower))
 			elif frame == 47:

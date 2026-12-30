@@ -41,6 +41,7 @@ var _arrival := 0.0
 var age := 0.0
 var visit_time := 0.0
 var shower := 0.0
+var fair_light := 0.0
 
 
 func _prepare(place: int) -> void:
@@ -127,6 +128,10 @@ func project_point(pixel: Vector2, distance: float) -> Vector2:
 	return CENTER + Vector2(point.x,-point.y)*FOCAL/(-point.z)
 
 
+func storm_wind(wind: float) -> float:
+	return lerpf(wind,-1.14+0.26*wind,shower)
+
+
 func sample(place: int, hours: float, wind: float, hang: float) -> void:
 	var frame := floori(24.0*hours)
 	if frame==_frame and place==stop:
@@ -140,10 +145,14 @@ func sample(place: int, hours: float, wind: float, hang: float) -> void:
 	age = passage(visit_time,place)
 	var squall := fposmod(visit_time,27.0)
 	shower = smoothstep(0.55,2.4,squall)*(1.0-smoothstep(5.6,9.3,squall)) if place==1 else 0.0
+	fair_light = 0.0
+	if place==2:
+		for i in 3:
+			fair_light += _burn(i,hours)/3.0
 	_frame = frame
 	time = hours
 	stop = place
-	breeze = wind
+	breeze = storm_wind(wind)
 	_lamp = hang
 	queue_redraw()
 
@@ -329,6 +338,11 @@ func _bunting() -> void:
 		draw_line(cord[i-1],cord[i],dyes[i%3].lightened(0.18),1.2,true)
 
 
+func _burn(index: int, clock: float) -> float:
+	var wick := smoothstep(0.6,1.34,visit_time-1.54*index)
+	return wick*(0.95+0.065*sin(clock*9.3+index)+0.045*cos(clock*12.7-index))
+
+
 func _fair_lights() -> void:
 	# The far end is tied to the flagstaff. The three lanterns catch in
 	# succession and stay lit when the stall reopens on the next passage.
@@ -347,9 +361,7 @@ func _fair_lights() -> void:
 		var scale_px := (1.0-0.14*i)*_view.basis.x.length()
 		var angle := 0.094*breeze+0.104*sin(time*(2.95+i*0.22)+i*1.6)
 		draw_set_transform(hook*unit,angle,unit*scale_px)
-		var wick := smoothstep(0.6,1.34,visit_time-1.54*i)
-		var burn := wick*(0.95+0.065*sin(time*9.3+i)+0.045*cos(time*12.7-i))
-		_fair_lantern(burn)
+		_fair_lantern(_burn(i,time))
 
 
 func _fair_lantern(burn: float) -> void:
@@ -589,13 +601,17 @@ func _smoke(origin: Vector2, tone: Color) -> void:
 
 func _atmosphere() -> void:
 	var power := 0.92+0.05*sin(time*6.8)+0.03*cos(time*14.7)
-	var halo := project_point(Vector2(141+_lamp*115,207),13.32)
+	var halo := project_point(Vector2(141+sin(_lamp)*115,207),13.32)
 	_glow(halo,70.0,Color(1,0.52,0.13,(0.11+0.068*stop)*power))
+	if stop==1:
+		_runoff()
+	if stop==0 or stop==3:
+		_windborne()
 	if stop<3:
 		for i in 3:
 			var top := project_point(Vector2(950+36*i+7*breeze,157),105.0)
 			var end := top+Vector2(-172+14*i,294)
-			var beam := Color(1,0.84,0.55,0.069*power)
+			var beam := Color(1,0.84,0.55,0.069*power*(1.0-shower))
 			draw_polygon(PackedVector2Array([top,top+Vector2(12,0),end+Vector2(44,0),end]),
 				PackedColorArray([beam,beam,Color(beam,0),Color(beam,0)]))
 	for i in 67:
@@ -603,7 +619,43 @@ func _atmosphere() -> void:
 		var x := fposmod(a*117.2+time*7.3+7*breeze+9*sin(time+a),1280)
 		var y := 172+fposmod(a*47.2-time*3.8+11*sin(1.34*time+a),329)
 		var glow := (0.24+0.17*sin(a+time*1.31))*power
-		_glow(project_point(Vector2(x,y),14.0),0.84+0.63*absf(sin(a*3.41)),Color(1,0.82,0.53,glow*1.3))
+		_glow(project_point(Vector2(x,y),14.0),0.84+0.63*absf(sin(a*3.41)),Color(1,0.82,0.53,glow*1.3*(1.0-shower)))
+
+
+func _runoff() -> void:
+	# Release from low scallops behind the braid, then accelerate under
+	# gravity. Keep the short trails in the openings, away from the dealer.
+	if shower<=0.0:
+		return
+	for i in 16:
+		var root: Vector2 = [Vector2(215,151),Vector2(375,138),Vector2(903,138),Vector2(1066,150)][i%4]
+		var fall := fposmod(visit_time+i*0.261,0.84+0.08*sin(3.21*i))
+		var distance := 545.0*fall*fall
+		var p := root+Vector2(8.0*sin(4.8*i)-43.0*fall*fall,distance)
+		var tip := project_point(p,12.94)
+		var fade := shower*(1.0-smoothstep(184.0,275.0,distance))
+		_dash(tip,tip+Vector2(1.2*fall,-1.6-17*fall),Color(0.72,0.86,1,0.54*fade),1.38)
+		_dash(tip,tip+Vector2(0,-2.7),Color(0.97,0.99,1,0.86*fade),2.1)
+
+
+func _windborne() -> void:
+	# Chaff tumbles down through the openings. Ash rises on the updraft
+	# from the two braziers. Both remain behind the table and its HUD.
+	var ash := stop==3
+	for i in 32:
+		var seed := 4.67*i
+		var u := fposmod(visit_time*(0.18+0.05*sin(seed))+0.386*i,1.0)
+		var x := 175.0+935.0*(i%2)+80.0*sin(seed)+62.0*(u-0.5)
+		x += 17.0*sin(10*u+seed)+14*breeze
+		var y := (390.0-252*u if ash else 150.0+256*u)+14.0*cos(14*u+seed)
+		var point := project_point(Vector2(x,y),12.7)
+		var angle := seed+u*(12+6*cos(seed))
+		var shaft := Vector2.from_angle(angle)*(2.4+1.7*sin(seed+u*12))
+		var alpha := sin(PI*u)*(0.62+0.32*cos(angle))
+		var color := Color("bea69a") if ash else Color("ffd382")
+		if ash and i%3==0:
+			color = Color("ff8635")
+		_dash(point-shaft,point+shaft,Color(color,alpha),1.3+0.84*cos(angle))
 
 
 # A ferryman leaves the wharf by lantern light. The water is still visible

@@ -1398,6 +1398,13 @@ void fragment(){
 # offsets on both layers, including at the join above the lip.
 const FACE_MOTION := """
 uniform vec4 muscle;
+// Zero in the hall. The sides of the opening illuminate the skin and
+// the individual beard hairs together without changing the pupil response.
+uniform vec3 road_west;
+uniform vec3 road_east;
+vec3 road_bounce(float x, float facing){
+	return mix(road_west,road_east,smoothstep(-0.23,0.23,x+0.105*facing));
+}
 uniform vec3 sunrise;
 uniform vec3 mouth;
 uniform float gaze_shift;
@@ -2680,6 +2687,11 @@ void fragment(){
 		SPECULAR=0.10;
 		ROUGHNESS=0.38;
 	}
+	if(road_west.r>0.0 && cornea<0.5 && eye_shell<0.5){
+		vec3 return_light=road_bounce(x,n.x);
+		ALBEDO*=return_light;
+		EMISSION*=mix(vec3(1.0),return_light,0.67+0.33*visor);
+	}
 }
 """
 	var wisps := ShaderMaterial.new()
@@ -2732,6 +2744,11 @@ void fragment(){
 	}
 	ALBEDO=tint*strand*(0.39+0.14*rim);
 	EMISSION=tint*strand*(0.44+0.12*side*root+0.09*rim);
+	if(road_west.r>0.0){
+		vec3 return_light=road_bounce(x,NORMAL.x);
+		ALBEDO*=return_light;
+		EMISSION*=return_light;
+	}
 	SPECULAR=0.0;
 	ROUGHNESS=1.0;
 }

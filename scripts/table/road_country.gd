@@ -24,6 +24,7 @@ var _stage: Node3D
 var _rest_view: Transform3D
 var _last_view := Transform3D.IDENTITY
 var _curtain: Array[ShaderMaterial] = []
+var _edge: OmniLight3D
 
 
 static func chapter_for(slot: int) -> int:
@@ -32,6 +33,7 @@ static func chapter_for(slot: int) -> int:
 
 func install(dealer: Node3D, sky: TextureRect, silk: Texture2D) -> void:
 	_stage = dealer
+	_edge = dealer.get_node("CostumeEdge")
 	name = "SouthernRoad"
 	pavilion.name = "Pavilion"
 	add_child(pavilion)
@@ -49,7 +51,7 @@ func install(dealer: Node3D, sky: TextureRect, silk: Texture2D) -> void:
 		if part is MeshInstance3D and part.name in [&"Cowl",&"Mantlet",&"SleeveL",&"SleeveR"]:
 			for i in part.mesh.get_surface_count():
 				var cloth := part.get_surface_override_material(i) as ShaderMaterial
-				if cloth != null and cloth.get_shader_parameter("sunrise") != null:
+				if cloth != null and cloth.get_shader_parameter("sunrise") != null and not _curtain.has(cloth):
 					_curtain.append(cloth)
 	finish.shader = Shader.new()
 	finish.shader.code = """
@@ -354,6 +356,13 @@ uniform vec3 floor_light = vec3(1.0);
 uniform float daylight;
 uniform float wick;
 uniform float draught;
+uniform float wetness;
+uniform float lamp_angle;
+uniform float fair_light;
+uniform float firelight;
+uniform float moonlight;
+uniform float mill_angle;
+uniform bool harvest;
 varying vec3 point;
 void vertex(){
 	point=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
@@ -387,9 +396,18 @@ void fragment(){
 	float bars=0.60+0.40*smoothstep(0.01,0.12,abs(opening-3.86));
 	float side=point.x<0.0?0.56:1.0;
 	vec3 spill=mix(vec3(0.28,0.57,1.09),vec3(1.15,0.63,0.26),daylight);
-	float pool=exp(-1.23*dot(p-vec2(-4.52,1.3),p-vec2(-4.52,1.3)));
-	vec3 lamp=vec3(0.91,0.42,0.12)*wick*pool;
-	ALBEDO=timber*(floor_light+spill*shaft*bars*side*0.73+lamp*0.65)*illumination;
+	vec2 gap=p-vec2(-4.52+1.85*sin(lamp_angle),1.3);
+	float pool=exp(-1.23*dot(gap,gap));
+	vec3 lamp=vec3(0.91,0.42,0.12)*wick*pool*(0.65+0.84*fair_light);
+	float blade=abs(sin(2.0*mill_angle+0.73*p.x-0.34*p.y));
+	float cast=harvest ? 1.0-step(0.0,p.x)*(1.0-smoothstep(0.1,0.49,blade))*0.54 : 1.0;
+	vec3 light=floor_light+spill*shaft*bars*side*0.73*cast+lamp;
+	light+=firelight*vec3(0.78,0.23,0.025)*smoothstep(2.8,5.1,x);
+	light+=moonlight*vec3(0.12,0.26,0.44)*shaft;
+	float damp=wetness*smoothstep(3.3,5.2,x);
+	float streak=pow(max(0.0,cos(18.0*p.y+4.0*p.x+sin(19.0*p.x)+draught*2.7)),5.0);
+	light=mix(light,vec3(0.41,0.54,0.78),damp*0.72);
+	ALBEDO=(timber*light+damp*vec3(0.036,0.082,0.138)*(0.32+streak)*bars)*illumination;
 }
 """
 	platform.set_shader_parameter("oak",FLOOR)
@@ -416,8 +434,10 @@ func visit(slot: int) -> void:
 	if next == chapter:
 		return
 	chapter = next
+	pavilion.wetness = 0.0
 	_sky.texture = load(HORIZONS[chapter])
 	platform.set_shader_parameter("floor_light",GRADE[chapter])
+	platform.set_shader_parameter("harvest",chapter==0)
 	platform.set_shader_parameter("daylight",1.0 if chapter<3 else 0.0)
 	pavilion.harvest.visible = chapter==0
 	pavilion.finish.set_shader_parameter("weather",GRADE[chapter])
@@ -425,29 +445,86 @@ func visit(slot: int) -> void:
 	finish.set_shader_parameter("stop_id",chapter)
 	_stage._window_key.light_color = LOW_SUN[chapter]
 	_stage.get_world_3d().environment.ambient_light_color = CANOPY[chapter]
-	_stage.get_node("CostumeEdge").light_color = LOW_SUN[chapter]
 	advance(0.0)
 
 
 func advance(delta: float) -> void:
 	hours += delta
 	var breeze := 0.64*sin(hours*1.36)+0.27*sin(hours*2.73)+0.19*cos(hours*0.55)
+	# The sail and the pavilion receive the same squall. Its direction
+	# matches the slant of the rain. Cloth retains its own inertia.
+	var wind := 0.72+0.57*pow(maxf(0.0,sin(0.87*hours+0.2)),3.0)
+	breeze *= wind
+	traffic.sample(chapter,hours,breeze,pavilion.lamp.rotation.z)
+	breeze = traffic.storm_wind(breeze)
 	var sunlight := 0.75+0.18*cos(hours*0.37)+0.07*sin(hours*0.93)
 	pavilion.finish.set_shader_parameter("sunlight",sunlight)
-	pavilion.advance(delta,hours,breeze)
+	pavilion.advance(delta,hours,breeze,traffic.shower)
 	platform.set_shader_parameter("wick",0.92+0.05*sin(hours*6.8)+0.03*cos(hours*14.7))
 	platform.set_shader_parameter("draught",breeze)
 	finish.set_shader_parameter("hours",hours)
 	finish.set_shader_parameter("gust",breeze)
 	finish.set_shader_parameter("cloud",sunlight)
-	traffic.sample(chapter,hours,breeze,pavilion.lamp.rotation.z)
 	finish.set_shader_parameter("passage",traffic.age)
 	finish.set_shader_parameter("visit_time",traffic.visit_time)
 	finish.set_shader_parameter("shower",traffic.shower)
+	_openings(sunlight,breeze)
+
+
+func _openings(sunlight: float, breeze: float) -> void:
+	var t := traffic.visit_time
+	var fair := traffic.fair_light
+	var rain := traffic.shower
+	var flame := 0.0
+	var moon := 0.0
+	var water := 0.0
+	var mill := pavilion.rotor.rotation.z if chapter==0 else 0.0
+	var west := Vector3.ONE
+	var east := Vector3.ONE
+	var power := sunlight
+	match chapter:
+		0:
+			var blade := smoothstep(0.06,0.48,absf(sin(2.0*mill+0.52)))
+			power *= 0.38+0.62*blade
+			west = Vector3(0.90,0.97,1.10)
+			east = Vector3(0.85,0.76,0.68)+power*Vector3(0.79,0.42,0.17)
+		1:
+			water = 0.48+0.42*rain+0.10*sin(2.2*t)
+			west = Vector3(1.23,0.95,0.81).lerp(Vector3(0.66,0.88,1.20),rain)
+			east = Vector3(0.86,1.04,1.23)+Vector3(-0.20,-0.15,0.03)*rain
+			power *= 1.0-0.65*rain
+		2:
+			west = Vector3(0.90,0.74,0.75)+Vector3(0.81,0.34,0.055)*fair
+			east = Vector3(0.77,0.79,1.07)+Vector3(0.27,0.09,0.04)*sunlight
+		3:
+			# The silver cloud crosses the lunar disc during the same interval
+			# as the moving sample in the landscape shader.
+			var drift := fposmod(t,24.0)
+			moon = 1.0-0.56*smoothstep(3.2,5.6,drift)*(1.0-smoothstep(7.6,10.2,drift))
+			flame = 0.66+0.16*sin(6.3*hours)+0.11*sin(2.8*hours)+0.07*sin(11*hours)
+			west = Vector3(0.46,0.58,0.82)+Vector3(0.21,0.44,0.75)*moon
+			east = Vector3(0.71,0.58,0.60)+Vector3(1.27,0.39,0.07)*flame
+			power = moon*0.48
 	_stage._window_key.light_energy = (2.12+0.66*sunlight)*(0.71 if chapter==3 else 1.0)
+	_edge.light_color = LOW_SUN[chapter].lerp(Color("90d4ff"),rain)
+	_edge.light_energy = 1.65+2.36*power+0.48*flame
+	# Keep the warm return under the tied curtain. F4 freezes both receivers.
+	for mat in [platform,pavilion.finish]:
+		mat.set_shader_parameter("fair_light",fair)
+		mat.set_shader_parameter("firelight",flame)
+		mat.set_shader_parameter("moonlight",moon)
+	platform.set_shader_parameter("mill_angle",mill)
+	platform.set_shader_parameter("wetness",pavilion.wetness)
+	platform.set_shader_parameter("lamp_angle",pavilion.lamp.rotation.z)
 	var light: Vector3 = GRADE[chapter]
 	var incident := Vector4(light.x,light.y,light.z,0.85+sunlight*0.15)
 	_stage.set_road_light(incident,breeze)
+	for layer: ShaderMaterial in _stage.body_study.face_layers:
+		layer.set_shader_parameter("road_west",west)
+		layer.set_shader_parameter("road_east",east)
 	for surface in _curtain:
+		surface.set_shader_parameter("road_west",west)
+		surface.set_shader_parameter("road_east",east)
+		surface.set_shader_parameter("water_light",Vector2(water,t))
 		surface.set_shader_parameter("canopy_light",incident)
 		surface.set_shader_parameter("valance",breeze)

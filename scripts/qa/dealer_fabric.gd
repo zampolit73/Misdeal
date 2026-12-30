@@ -35,6 +35,9 @@ varying float gathering;
 uniform vec3 sunrise;
 uniform vec4 canopy_light;
 uniform float valance;
+uniform vec3 road_west;
+uniform vec3 road_east;
+uniform vec2 water_light;
 varying float pleat_height;
 // The exported strip has 64 stations from shoulder to inner cuff. Mask
 // both sides of each welt before changing its silhouette. UV.y is already
@@ -690,6 +693,23 @@ void fragment(){
 		float boundary=pos.x+0.32*pos.y+0.14*sin(5.1*pos.z+valance)+0.135*valance;
 		float shade=smoothstep(1.67,2.14,boundary);
 		vec3 tone=mix(vec3(0.943),vec3(1.07,1.033,0.98),shade)*canopy_light.rgb*canopy_light.a;
+		if(road_west.r>0.0){
+			float side_light=smoothstep(-0.95,0.95,pos.x+0.45*world_n.x);
+			vec3 reflection=mix(road_west,road_east,side_light);
+			tone*=mix(vec3(1.0),reflection,0.48+0.43*abs(world_n.x));
+			// A narrow edge on the raised weave follows the actual folds.
+			float rim=pow(1.0-clamp(abs(dot(NORMAL,VIEW)),0.0,1.0),2.0);
+			EMISSION+=max(reflection-vec3(0.93),vec3(0.0))*rim*0.23;
+			if(water_light.x>0.0){
+				// Shallow ripples refract the quay light upwards under the sleeves.
+				float phase=water_light.y;
+				float a=pos.y*17.0+sin(4.2*pos.x+phase*1.6)+2.6*pos.z;
+				float b=sin(3.8*pos.x-1.3*phase)+cos(8.0*pos.z+phase);
+				float glint_band=pow(max(0.0,cos(a+phase*2.2+0.89*b)),5.0);
+				float low=clamp(0.54-0.52*world_n.y,0.0,1.0);
+				EMISSION+=vec3(0.041,0.139,0.235)*water_light.x*low*(0.22+glint_band)*(sleeve+0.33*shoulder);
+			}
+		}
 		EMISSION*=tone;
 		ALBEDO*=tone;
 	}
