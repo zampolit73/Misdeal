@@ -98,11 +98,62 @@ func _check_grave_bell(formation: int) -> void:
 	await _release(battle)
 
 
+func _check_last_bell(formation: int) -> void:
+	var battle := _battle("last_bell", formation)
+	await process_frame
+	var view: TextureRect = battle.battle_backdrop
+	var tower: Node2D = view.last_tower
+	var keepers: Array[BattleUnit] = []
+	for actor: BattleUnit in battle.units:
+		if actor.visual_role == "grave_bellkeeper":
+			keepers.append(actor)
+	_check(is_instance_valid(tower) and keepers.size() == 2, "Two keepers under the Last Bell")
+	if not is_instance_valid(tower) or keepers.size() != 2:
+		await _release(battle)
+		return
+	var first := keepers[0]
+	var second := keepers[1]
+	var x0 := first.position.x
+	var x1 := second.position.x
+	var a: Vector2 = battle._caption_shift(first)
+	var b: Vector2 = battle._caption_shift(second)
+	_check(is_equal_approx(x0,1040.0 if formation == 0 else 1030.0), "Back caster stays on authored x")
+	_check(is_equal_approx(x1,1040.0 if formation == 0 else 1110.0), "Front caster stays on authored x")
+	_check(x1 + b.x - x0 - a.x >= 140.0 if formation == 0 else (a == b and a == Vector2.ZERO), "Only aligned keepers split visually")
+	battle.combat_elapsed = 1.5
+	battle._project_bellkeepers()
+	_check(battle._caption_shift(first) == Vector2.ZERO and battle._caption_shift(second) == Vector2.ZERO, "Combat returns to live hit positions")
+	_check(first.position.x == x0 and second.position.x == x1, "Presentation never moves bodies")
+	first.diagnostic_heal.emit(first,second,0.0)
+	_check(tower.age < 0.0, "No motion on empty heal")
+	first.diagnostic_heal.emit(first,second,8.0)
+	tower._process(0.22)
+	second.diagnostic_heal.emit(second,first,6.0)
+	_check(is_equal_approx(tower.age,0.22) and tower.flight > 0.0, "Simultaneous heals give one response")
+	view.set_living_paused(true)
+	_check(not tower.is_processing() and tower.visible, "Last Bell pause")
+	view.set_living_paused(false)
+	tower._process(6.0)
+	second.diagnostic_heal.emit(second,first,7.0)
+	_check(tower.age == 0.0 and tower.flight < 0.0, "Both keepers ring, flock leaves once")
+	view.set_living_enabled(false)
+	first.diagnostic_heal.emit(first,second,8.0)
+	_check(not tower.visible and tower.age < 0.0, "Disabled tower ignores heals")
+	view.set_living_enabled(true)
+	view.finish_living_arena()
+	second.diagnostic_heal.emit(second,first,8.0)
+	_check(not tower.is_processing() and tower.age < 0.0, "Results suppress a late strike")
+	view.set_arena_id("graveyard","grave_bell")
+	_check(not is_instance_valid(tower) and view.last_tower == null, "Separate cemetery bell restored")
+	await _release(battle)
+
+
 func _run() -> void:
 	state = root.get_node("RunState")
 	scene = load("res://scenes/battle/battle.tscn") as PackedScene
 	for formation in [0, 1]:
 		await _check_grave_bell(formation)
+		await _check_last_bell(formation)
 	var approved := "res://assets/pixel/battle/arenas/scale_v3/"
 	_party("res://resources/encounters/cursed_armory.tres")
 	state.active_card_id = "cursed_armory"

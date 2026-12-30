@@ -394,6 +394,7 @@ func _spawn_encounter() -> void:
 
 		_spawn_unit(enemy_data, 1, enemy_spawn_positions[index], enemy_name)
 
+	_setup_bellkeepers()
 	_setup_bone_shepherd_whistle()
 	_setup_funeral_procession_rite()
 	_setup_defiled_laboratory_hazards()
@@ -401,6 +402,41 @@ func _spawn_encounter() -> void:
 	_setup_black_crossing_surge()
 	_setup_black_lantern_light()
 	_setup_court_verdict()
+
+
+# The first formation projects both enemy bells onto the same column.
+# Present them in separate lanes during planning. Never move combat bodies.
+var _bell_lanes: Dictionary = {}
+
+
+func _setup_bellkeepers() -> void:
+	if encounter.encounter_id != "last_bell":
+		return
+	for actor: BattleUnit in units:
+		if actor.team != 1 or actor.visual_role != "grave_bellkeeper":
+			continue
+		actor.diagnostic_heal.connect(battle_backdrop.on_last_bell_heal)
+		if enemy_formation_variant == 0:
+			_bell_lanes[actor] = -71.0 if _bell_lanes.is_empty() else 71.0
+	_project_bellkeepers()
+
+
+func _project_bellkeepers() -> void:
+	if _bell_lanes.is_empty():
+		return
+	for actor: BattleUnit in _bell_lanes:
+		if not is_instance_valid(actor):
+			continue
+		var pose := actor.transform
+		pose.origin += _bell_lane(actor)
+		RenderingServer.canvas_item_set_transform(actor.get_canvas_item(), pose)
+	if combat_elapsed >= 1.4:
+		_bell_lanes.clear()
+
+
+func _bell_lane(actor: BattleUnit) -> Vector2:
+	var settle := 1.0 - smoothstep(0.0,1.4,combat_elapsed)
+	return Vector2(float(_bell_lanes.get(actor,0.0)) * settle, 0.0)
 
 
 func _setup_court_verdict() -> void:
@@ -1548,9 +1584,10 @@ func _joined_enemy_readout(unit: BattleUnit, occupied: Array[Rect2]) -> Rect2:
 
 # Canvas-only movement needs the same collision lanes as the rendered art.
 func _caption_shift(_unit: BattleUnit) -> Vector2:
-	return Vector2.ZERO
+	return _bell_lane(_unit) if _bell_lanes.has(_unit) else Vector2.ZERO
 
 func _layout_unit_captions() -> void:
+	_project_bellkeepers()
 	if is_instance_valid(_ritual_stage) and _ritual_stage.layout():
 		return
 	var visible_units: Array[BattleUnit] = []
