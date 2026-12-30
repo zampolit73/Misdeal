@@ -849,6 +849,9 @@ func _check() -> void:
 		_fail("pile geometry at 01_offer")
 		return
 	var suite := OS.get_environment("MISDEAL_TABLE_SUITE")
+	if suite=="wizard4":
+		await _performance_reel(table.get_node("DealerHall"))
+		return
 	if suite=="wizard3":
 		await _costume_reel(table.get_node("DealerHall"))
 		return
@@ -1120,6 +1123,87 @@ func _costume_reel(stage: Node) -> void:
 		_fail("costume changed offer")
 		return
 	print("COSTUME_PASS frames=336 ",offer)
+	get_tree().current_scene.queue_free()
+	_bindings.clear()
+	await get_tree().process_frame
+	get_tree().quit()
+
+# Paired stage IV capture. No changes to the offer, profile or player camera.
+# A normal focus pass precedes isolated responses on the same live rig.
+func _performance_reel(stage: Node) -> void:
+	var actor = stage.body_study
+	var cam: Camera3D = stage.camera
+	var rig: Skeleton3D = actor.rig
+	var offer := RunState.current_offer_ids.duplicate()
+	var record := FileAccess.open(evidence.path_join("inputs.tsv"),FileAccess.WRITE)
+	var motion := FileAccess.open(evidence.path_join("motion.tsv"),FileAccess.WRITE)
+	const DT := 1.0/24.0
+	var cue := "offer"
+	for tick in range(492):
+		if tick==12:
+			table.offer_buttons[0].grab_focus()
+		if tick==56:
+			table.offer_buttons[1].grab_focus()
+		if tick==108:
+			table.offer_buttons[1].release_focus()
+		if tick==144:
+			stage.set_process(false)
+			for item in table.get_children():
+				if item is CanvasItem:
+					item.hide()
+			actor.say("")
+			actor.respond(0.0)
+			actor.act(4.0,true,false)
+			stage.clock = 8.32
+			stage.inspected = 1
+			cue = "combat"
+			cam.position = Vector3(0.0,3.43,2.75)
+			cam.look_at(Vector3(0.0,3.21,-2.19))
+			cam.fov = 38.5
+		if tick==180:
+			stage.inspected = -1
+		if tick==216:
+			cue = "smirk"
+			actor.react_to(cue)
+			cam.position = Vector3(-0.23,3.60,2.70)
+			cam.look_at(Vector3(0.0,3.54,-2.19))
+			cam.fov = 26.5
+		if tick==276:
+			cue = "victory"
+			actor.respond(-1.0)
+		if tick==348 or tick==420:
+			cue = "contempt"
+			actor.respond(1.0)
+			if tick==348:
+				cam.position = Vector3(1.87,3.19,1.35)
+				cam.look_at(Vector3(2.84,1.55,-1.09))
+				cam.fov = 36.0
+			else:
+				cam.position = Vector3(0.0,3.53,3.98)
+				cam.look_at(Vector3(0.0,2.79,-2.19))
+				cam.fov = 42.0
+		if tick>=144:
+			stage.clock += DT
+			actor.act(DT,stage.inspected>=0,stage.inspected==1)
+			stage._animate_dealer(DT)
+		await RenderingServer.frame_post_draw
+		var shot := get_viewport().get_texture().get_image()
+		var file := "take_%03d.webp" % tick
+		if shot==null or shot.save_webp(evidence.path_join(file),true,0.975)!=OK:
+			_fail(file)
+			return
+		if tick in [0,24,71,126,162,198,231,249,289,321,368,392,445,491]:
+			shot.save_png(evidence.path_join("still_%03d.png" % tick))
+		record.store_line(str(tick,"\t",cam.global_transform,"\t",cam.fov,"\t",cue,"\t",stage.inspected,"\t",stage.clock,"\t",stage.gaze_yaw,"\t",stage.eye_yaw))
+		motion.store_line(str(tick,"\t",rig.get_bone_global_pose(actor.head),"\t",rig.get_bone_global_pose(actor.wrists[0]),"\t",rig.get_bone_global_pose(actor.wrists[1]),"\t",actor.expression,"\t",actor.mouth_pose,"\t",actor.contact_residual))
+		if tick%48==0:
+			print("ACTING_FRAME ",tick)
+	record.close()
+	motion.close()
+	if RunState.current_offer_ids!=offer or stage.selected!=-1:
+		_fail("animation consumed the offer")
+		return
+	print("ACTING_PASS frames=492 ",offer)
 	get_tree().current_scene.queue_free()
 	_bindings.clear()
 	await get_tree().process_frame

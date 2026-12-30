@@ -1,4 +1,4 @@
-name: Wizard 2.0 costume study
+name: Wizard 2.0 acting study
 on:
   push:
     branches: [study/wizard-2-face-01]
@@ -20,7 +20,7 @@ jobs:
         run: |
           mkdir -p evidence
           git rev-parse HEAD > evidence/source.txt
-          sha256sum tools/table_3d/body.glb scripts/qa/dealer_body.gd scripts/qa/dealer_fabric.gd scripts/qa/dealer_drape.gd scripts/qa/table_3d_session.gd >> evidence/source.txt
+          sha256sum tools/table_3d/body.glb scripts/qa/dealer_body.gd scripts/qa/dealer_hands.gd scripts/qa/dealer_fabric.gd scripts/qa/dealer_drape.gd scripts/qa/table_3d_session.gd >> evidence/source.txt
       - uses: actions/upload-artifact@v4
         if: "${{ !hashFiles('scripts/qa/keeper_face.gd') }}"
         with:
@@ -44,13 +44,14 @@ jobs:
           grep -Fq "DEALER_MOTION fps=120" evidence/drape.log
           timeout 45s "$godot" --headless --path . --script res://tools/qa/check_wizard_face.gd 2>&1 | tee evidence/face.log
           grep -Fq 'WIZARD_2_ARTICULATION_PASS 13' evidence/face.log
-      - name: Record play, turn and shoulder release
+      - name: Record play, attention, reactions and ring hand
         run: |
           set -euo pipefail
-          export MISDEAL_LIVE_TABLE_QA="$PWD/evidence" MISDEAL_TABLE_SUITE=wizard3
+          export MISDEAL_LIVE_TABLE_QA="$PWD/evidence" MISDEAL_TABLE_SUITE=wizard4
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
           LIBGL_ALWAYS_SOFTWARE=1 timeout 760s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 1280x720 res://scenes/qa/table_3d_run.tscn 2>&1 | tee evidence/native.log
-          grep -q COSTUME_PASS evidence/native.log
+          grep -q 'ACTING_PASS frames=492' evidence/native.log
+          test "$(wc -l <evidence/inputs.tsv)" = 492
           if grep -Eq '^ERROR:|SCRIPT ERROR|LIVE_TABLE_FAIL|Shader compilation failed' evidence/*.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
