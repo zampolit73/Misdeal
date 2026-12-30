@@ -30,11 +30,16 @@ jobs:
           timeout 150s "$godot" --headless --path . --script res://scripts/qa/wizard21_cards.gd 2>&1 | tee "$dir/cards.log"
           grep -F "CHOICES 56 FAILED 0" "$dir/cards.log"
           sed -i '/^AchievementNotice=/a EventFilm="*res://scripts/qa/wizard21_film.gd"' project.godot
-          export CHECK_ONLY=1
+          # Stock table presentation requires a display. Skip rasterization only in this check.
+          if ! command -v xvfb-run; then
+            sudo apt-get update -qq
+            sudo apt-get install -y xvfb libgl1-mesa-dri
+          fi
+          export CHECK_ONLY=1 LIBGL_ALWAYS_SOFTWARE=1
           for STORY in $EVENTS; do
             export STORY XDG_DATA_HOME="$RUNNER_TEMP/profiles/$STORY" RITUAL="$dir/$STORY"
             mkdir -p "$RITUAL"
-            timeout 60s "$godot" --headless --path . --fixed-fps 24 --resolution 960x540 2>&1 | tee "$RITUAL/play.log"
+            timeout 75s xvfb-run -a "$godot" --disable-render-loop --audio-driver Dummy --path . --fixed-fps 24 --resolution 960x540 2>&1 | tee "$RITUAL/play.log"
             grep -Fx "STORY_PASS $STORY" "$RITUAL/play.log"
           done
           if grep -rE 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$dir" --include='*.log'; then exit 1; fi

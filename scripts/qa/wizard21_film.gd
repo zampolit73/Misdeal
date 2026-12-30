@@ -36,7 +36,8 @@ func start() -> void:
 		await tree.process_frame
 		if i>15 and table.can_open_table_modal(): break
 	if not table.can_open_table_modal(): return fail("table locked")
-	var stage := table.get_node("DealerHall")
+	var stage := table.get_node_or_null("DealerHall")
+	if stage==null: return fail("3D table requires a display")
 	var camera: Camera3D = stage.camera
 	var pose := camera.global_transform
 	var lens := camera.fov
