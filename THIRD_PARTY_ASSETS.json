@@ -1444,6 +1444,27 @@
   ],
   "new_resources": [
     {
+      "id": "cards72-living-illustrations",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project",
+      "revision": "9c747489f27c2ae58922b45396727f66d8deaf2e",
+      "obtained_on": "2026-12-31",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "source_url": "https://github.com/zampolit73/Misdeal/tree/9c747489f27c2ae58922b45396727f66d8deaf2e/shaders",
+      "rights_review": "Original Misdeal shader code for joint and cloth motion, metal, droplets, atmospheric light, sparks and the coin. The 48 existing act I illustration textures come from CardArtCatalog. No third-party artwork, code, libraries or sound added.",
+      "evidence": "docs/qa/CARDS_72.md",
+      "files": {
+        "shaders/living_illustration.gdshader": "143f0e9ed8518f82e59dedac2630a3792eb4938e773c22a9d40c5fa3542cf615",
+        "shaders/living_ink.gdshaderinc": "4e9142a3624253ae8998f40e092f2fad8f3e22e9c5b96aeb4f08bd2a701ab926",
+        "shaders/living_road.gdshader": "7eb06bfe11d45b224615ba87ee782e90c0c7eff8d4df596774e7547a961932ba",
+        "shaders/living_siege.gdshader": "95ac42a6369b8e4ebe278bbeacfdf437bac11fee044439d1d14e21edfc67ba7a",
+        "shaders/living_vows.gdshader": "63ffa0384e6d1b873f27a686772627270fd199d6517129084cf45664f10f8052"
+      }
+    },
+    {
       "id": "seamstress-weave-shader",
       "status": "verified",
       "origin": "original",
@@ -7684,6 +7705,22 @@
       "rights_review": "Original procedural shader code in PR #181. Samples only the existing V1 source plate. This entry covers shader code only. The plate keeps its separate provenance and release review.",
       "files": {
         "shaders/theatre_loft.gdshader": "846f07b2c72d3c497d76e7fb0c3cf17401f22ac6dfb46545cde8c4d44c4df9f1"
+      }
+    },
+    {
+      "id": "arena-v3-ossuary-vigil-shader",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal / zampolit73",
+      "revision": "62b078d12a40bb588cc9f5375a21ad88b51d3183",
+      "obtained_on": "2026-12-31",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/VISUAL_ASSET_REGISTRY.md",
+      "rights_review": "Existing Misdeal code for the three lamps and stone choir, checked against the Ossuary Gate V3 entry. Samples the existing arena image. This entry covers only the shader. Image provenance remains separate.",
+      "files": {
+        "shaders/ossuary_vigil.gdshader": "f054baf56b842ac6180808c84c3721ebf3fe776d118a274032c656db80002d23"
       }
     },
     {

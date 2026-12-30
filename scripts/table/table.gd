@@ -16,6 +16,7 @@ const CARD_DS3_SKIN := preload("res://scripts/ui/card_ds3_skin.gd")
 const CARD_LORE_INSPECT_SCENE := preload("res://scenes/table/card_lore_inspect.tscn")
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
 const CARD_LIFT := preload("res://scripts/table/table_card_lift.gd")
+const LIVING_ILLUSTRATION := preload("res://scripts/table/living_illustration.gd")
 const NAVIGATION := preload("res://scripts/table/table_navigation_v5.gd")
 const FIRST_DEAL_LINE := "Одну карту проживёшь. Другую я сброшу. ПКМ — подробности."
 const FIRST_HELD_LINE := "Эту карту я верну через две раздачи. Выбирай другую."
@@ -415,6 +416,7 @@ func _refresh_table(show_memory: bool = true) -> void:
 	for index in range(offer_buttons.size()):
 		var button := offer_buttons[index]
 		if index >= offers.size():
+			LIVING_ILLUSTRATION.clear_offer(self, button)
 			button.visible = false
 			continue
 
@@ -542,6 +544,7 @@ func _setup_offer_button(button: Button, card: RunCardData) -> void:
 			art.texture = texture
 
 	_apply_card_style(button, card)
+	LIVING_ILLUSTRATION.bind_offer(self, button, art, card.card_id)
 	CARD_DS3_SKIN.update_printed_footer(button)
 	CARD_DS3_SKIN.update_table_type(button, card.type_label)
 	CARD_DS3_SKIN.update_table_roman(button, 13 if card.card_id == RunState.BOSS_CARD_ID else RunState.cards_resolved + 1)

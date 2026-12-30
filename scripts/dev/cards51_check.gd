@@ -39,6 +39,8 @@ func _check() -> void:
 
 func _check_road_titles(pilot: bool) -> int:
 	var deck = load("res://scripts/dev/act2_southern_road_deck.gd").new()
+	# Detached fixture skips the deck's _ready. Victory previews use RunState.
+	deck.state = root.get_node("RunState")
 	deck.screen = Control.new()
 	root.add_child(deck.screen)
 	var records: Array = deck.RUN.CATALOG.data.duplicate()
@@ -54,9 +56,14 @@ func _check_road_titles(pilot: bool) -> int:
 		if copy.get_visible_line_count() != copy.get_line_count() or copy.get_line_count() > 3:
 			push_error("Body overflow: " + original)
 			failures += 1
-		if title.uppercase != pilot or title.text != original or data.title != original or lines > 2 or lines != title.get_visible_line_count() or point < 15:
+		if card.has_node("PrintedOfferRule") != pilot or title.uppercase or title.text != original or data.title != original or lines > 2 or lines != title.get_visible_line_count() or point < 15:
 			push_error("Heading overflow or mutation: " + original)
 			failures += 1
+		if data.has("fight") and data.id != deck.RUN.BOSS_ID:
+			var expected := "ЗА ПОБЕДУ +%d%% HP" % roundi(deck.state.VICTORY_HEAL_FRACTION * 100)
+			if card.get_node("Hint").text != expected:
+				push_error("Incorrect first victory preview: " + original)
+				failures += 1
 		print("ROAD ", data.id, " ", point, "px ", lines, " lines ", original)
 		card.free()
 	deck.screen.free()
