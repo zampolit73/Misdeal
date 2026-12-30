@@ -1,0 +1,56 @@
+name: Wizard 2.0 face study
+on:
+  push:
+    branches: [study/wizard-2-face-01]
+    paths:
+      - '.github/workflows/wizard-face-study.yml'
+      - 'scripts/qa/**'
+      - 'tools/table_3d/**'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Record input revision
+        run: |
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source.txt
+          sha256sum tools/table_3d/body.glb scripts/qa/dealer_body.gd >> evidence/source.txt
+      - uses: actions/upload-artifact@v4
+        if: "${{ !hashFiles('scripts/qa/keeper_face.gd') }}"
+        with:
+          name: face-source
+          path: |
+            tools/table_3d/body.glb
+            scripts/qa/keeper_cast.tres
+            scripts/qa/keeper_xiii.tres
+          retention-days: 2
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Check import and neutral supports
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 300s "$godot" --headless --path . --editor --import --quit > evidence/import.log 2>&1 || { tail -80 evidence/import.log; exit 1; }
+          if grep -E 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log; then exit 1; fi
+          "$godot" --headless --path . --script res://tools/table_3d/check_drape.gd 2>&1 | tee evidence/drape.log
+          grep -Fq "DEALER_MOTION fps=120" evidence/drape.log
+      - name: Paired acting capture
+        run: |
+          set -euo pipefail
+          export MISDEAL_LIVE_TABLE_QA="$PWD/evidence" MISDEAL_TABLE_SUITE=wizard2
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 570s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 1280x720 res://scenes/qa/table_3d_run.tscn 2>&1 | tee evidence/native.log
+          grep -q WIZARD2_PASS evidence/native.log
+          if grep -Eq '^ERROR:|SCRIPT ERROR|LIVE_TABLE_FAIL|Shader compilation failed' evidence/*.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: keeper-film
+          path: evidence/
+          compression-level: 0
+          retention-days: 14

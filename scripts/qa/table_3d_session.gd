@@ -849,6 +849,9 @@ func _check() -> void:
 		_fail("pile geometry at 01_offer")
 		return
 	var suite := OS.get_environment("MISDEAL_TABLE_SUITE")
+	if suite=="wizard2":
+		await _wizard_reel(table.get_node("DealerHall"))
+		return
 	var preview := suite in ["hall","dealer","watch"]
 	if preview and DisplayServer.get_name()=="headless":
 		_fail("native preview required")
@@ -983,4 +986,65 @@ func _check() -> void:
 	# Let pending timers from the battle and table release their references.
 	for i: int in range(48):
 		await get_tree().process_frame
+	get_tree().quit()
+
+# Branch-only inspection. Real first deal, then controlled acting on its live rig.
+func _wizard_reel(stage: Node) -> void:
+	var actor = stage.body_study
+	var cam: Camera3D = stage.camera
+	var offer := RunState.current_offer_ids.duplicate()
+	var log_file := FileAccess.open(evidence.path_join("performance.tsv"),FileAccess.WRITE)
+	for tick in range(264):
+		if tick==12:
+			table.offer_buttons[0].grab_focus()
+		if tick==54:
+			table.offer_buttons[1].grab_focus()
+		if tick==89:
+			table.offer_buttons[1].release_focus()
+		if tick==108:
+			stage.set_process(false)
+			for item in table.get_children():
+				if item is CanvasItem:
+					item.hide()
+			actor.say("")
+			actor.act(3.0,true,false)
+			actor.say(table.wizard_line.text)
+			actor.react_to("suspicion")
+		if tick>=108:
+			var t := tick-108
+			if t==49:
+				actor.react_to("smirk")
+			if t==98:
+				actor.say("")
+				actor.react_to("fury")
+			if t==132:
+				actor.react_to("contempt")
+			var u := smoothstep(0.0,154.0,float(t))
+			var yaw := -0.126*sin(TAU*float(t)/149.0)
+			actor.act(1.0/24.0,true,false)
+			actor.aim(yaw,-0.018+0.038*sin(float(t)/13.0))
+			actor.pose(3.10+float(t)/24.0,-1,0.0)
+			cam.position = Vector3(lerpf(-0.84,0.72,u),3.60,2.70)
+			cam.look_at(Vector3(0,3.56+0.034*u,-2.19))
+			cam.fov = 25.0-4.5*u
+		await RenderingServer.frame_post_draw
+		var frame := get_viewport().get_texture().get_image()
+		var file := "take_%03d.webp" % tick
+		if frame.save_webp(evidence.path_join(file),false,0.97)!=OK:
+			_fail(file)
+			return
+		if tick in [0,31,88,108,123,147,173,186,217,258]:
+			frame.save_png(evidence.path_join("still_%03d.png" % tick))
+		log_file.store_line(str(tick,"\t",cam.global_transform,"\t",cam.fov,"\t",actor.rig.get_bone_global_pose(actor.head),"\t",actor.rig.get_bone_global_pose(actor.wrists[0]),"\t",actor.rig.get_bone_global_pose(actor.wrists[1])))
+		if tick%24==0:
+			print("WIZARD2_FRAME ",tick)
+	log_file.close()
+	await _acting_sheet(stage,cam)
+	if RunState.current_offer_ids!=offer:
+		_fail("dealer changed offer")
+		return
+	print("WIZARD2_PASS ",offer)
+	get_tree().current_scene.queue_free()
+	_bindings.clear()
+	await get_tree().process_frame
 	get_tree().quit()
