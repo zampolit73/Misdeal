@@ -122,10 +122,17 @@ func solve(rig: Skeleton3D, elbows: Array[int], wrists: Array[int], head := -1,
 		_load(rig,elbows,palms,head,WEIGHT[story],age,after)
 	for hand in 2:
 		var elbow := elbows[hand]
-		_fit(rig,rig.get_bone_parent(elbow),elbow,wrists[hand],2.0*hand-1.0,palms[hand])
+		var flare := FLARE
+		if story=="borrowed_boots" and hand==1:
+			# Open the elbow as the tall pair appears. The hanging sleeve
+			# needs room above the cuff even when the fingers are clear.
+			var ready := smoothstep(.32,.93,age)*(1.-smoothstep(1.21,1.68,after))
+			var lift := smoothstep(0.,.321,after)*(1.-smoothstep(.941,1.295,after))
+			flare += .33*ready+.61*lift
+		_fit(rig,rig.get_bone_parent(elbow),elbow,wrists[hand],2.0*hand-1.0,palms[hand],flare)
 
 
-func _fit(rig: Skeleton3D, shoulder: int, elbow: int, wrist: int, side: float, palm: Transform3D) -> void:
+func _fit(rig: Skeleton3D, shoulder: int, elbow: int, wrist: int, side: float, palm: Transform3D, flare: float) -> void:
 	var chest := rig.get_bone_global_pose(rig.get_bone_parent(shoulder))
 	var root := rig.to_global(rig.get_bone_global_pose(shoulder).origin)
 	var end := rig.to_global(palm.origin)
@@ -141,7 +148,7 @@ func _fit(rig: Skeleton3D, shoulder: int, elbow: int, wrist: int, side: float, p
 
 	# Rotate one anatomical bend plane along the reach. Re-projecting the
 	# previous elbow onto the plane can reverse it near a folded pose.
-	var outside := Vector3(side*sin(FLARE),-cos(FLARE),0.0)
+	var outside := Vector3(side*sin(flare),-cos(flare),0.0)
 	var pole := Quaternion(Vector3.BACK,axis)*outside
 	pole = pole.slide(axis).normalized()
 	var along := (UPPER*UPPER-FOREARM*FOREARM+length*length)/(2.0*length)
