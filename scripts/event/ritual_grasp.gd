@@ -87,14 +87,21 @@ func _task(h: int) -> int:
 	if story=="rattling_bridge" and choice>0 and h==1: return Grip.PINCH
 	if story=="borrowed_boots" and choice!=0: return Grip.HOOK
 	if story=="whispering_well" and since_choice<0.0: return Grip.HANDLE
-	if story=="debtor_bones" and since_choice>.54: return Grip.HANDLE
 	if story=="curse_forge" and choice==3: return Grip.BRACE
 	return TASKS[story][h]
 
 
+# Ease from the pinch to the rim while the hand is in the air.
+# Choices that only use the cups start in the handle pose.
+func _rim_weight(hand: int) -> float:
+	if choice==0: return smoothstep(.366+.027*hand,.701,since_choice)
+	if choice==2: return smoothstep(.653,.927,since_choice)
+	return 1.
+
+
 # The proximal joint lifts slightly to clear the page. For a pinch, fold
 # the two distal links back towards the thumb instead of closing a flat fan.
-func _fingers(hand: int, task: int, w: float, pressure: float, roll: float, side: float) -> void:
+func _fingers(hand: int, task: int, w: float, pressure: float, roll: float, side: float, blend := 1.0) -> void:
 	var precision := task==Grip.QUILL or task==Grip.PINCH
 	var broad := task==Grip.BRACE or task==Grip.PAPER
 	var loaded := task==Grip.HANDLE
@@ -132,9 +139,9 @@ func _fingers(hand: int, task: int, w: float, pressure: float, roll: float, side
 			base = -.063-.085*late
 			spread *= .43
 		base -= opening*(.08+.13*late)
-		_turn(body.digits[i],Quaternion(Vector3.UP,spread)*Quaternion(Vector3.RIGHT,base),load)
-		_turn(fingers.middle[i],Quaternion(Vector3.RIGHT,curl),load)
-		_turn(fingers.tips[i],Quaternion(Vector3.RIGHT,curl*(.62+.06*late)),load)
+		_turn(body.digits[i],Quaternion(Vector3.UP,spread)*Quaternion(Vector3.RIGHT,base),load*blend)
+		_turn(fingers.middle[i],Quaternion(Vector3.RIGHT,curl),load*blend)
+		_turn(fingers.tips[i],Quaternion(Vector3.RIGHT,curl*(.62+.06*late)),load*blend)
 	var thumb: int = fingers.thumbs[hand]
 	var oppose := Quaternion(Vector3.UP,side*(.16+.45*pressure+.16*roll))*Quaternion(Vector3.RIGHT,-.17*pressure)
 	if precision or loaded:
@@ -145,7 +152,7 @@ func _fingers(hand: int, task: int, w: float, pressure: float, roll: float, side
 		var delta := Quaternion(axis.normalized(),direction.normalized())
 		var limit := 1.12 if precision else .73
 		oppose = Quaternion.IDENTITY.slerp(delta,minf(1.0,limit/maxf(delta.get_angle(),.001)))
-	_turn(thumb,oppose,smoothstep(0.,.87,w))
+	_turn(thumb,oppose,smoothstep(0.,.87,w)*blend)
 
 
 func reach(hand: int, weight: float, aim: Vector3, close: float, yaw: float, roll := 0.0, paper := false) -> void:
@@ -154,7 +161,12 @@ func reach(hand: int, weight: float, aim: Vector3, close: float, yaw: float, rol
 	var task := Grip.PAPER if paper else _task(hand)
 	var pressure := clampf(close,0.,1.)
 	var arc := sin(PI*weight)
+	var wrap := _rim_weight(hand) if story=="debtor_bones" else 0.
+	if wrap>=1.: task = Grip.HANDLE
 	_fingers(hand,task,weight,pressure,roll,side)
+	if wrap>0. and wrap<1.:
+		# Interpolate the finger rotations, not the index target.
+		_fingers(hand,Grip.HANDLE,weight,pressure,roll,side,wrap)
 	var wrist: int = body.wrists[hand]
 	var prior := rig.get_bone_global_pose(wrist)
 	var bank := .11+.09*roll
@@ -163,8 +175,8 @@ func reach(hand: int, weight: float, aim: Vector3, close: float, yaw: float, rol
 		bank = .36
 		pitch = .26
 	elif task==Grip.PINCH:
-		bank = .225
-		pitch = .17
+		bank = lerpf(.225,.197+.067*pressure,wrap)
+		pitch = lerpf(.17,.126,wrap)
 	elif task==Grip.HANDLE:
 		bank = .197+.067*pressure
 		pitch = .126

@@ -19,6 +19,11 @@ func start() -> void:
 	if id=="unsent_letters" and OS.has_environment("LETTER_CHOICE"):
 		slot = int(OS.get_environment("LETTER_CHOICE"))
 		if slot<0 or slot>2: return fail("invalid letter slot")
+	# Slots 1..3 use the other cards. Case 4 replays the same wager
+	# with a winning RNG seed through the ordinary keyboard path.
+	var dice_case := int(OS.get_environment("DICE_CASE")) if id=="debtor_bones" else 0
+	if dice_case<0 or dice_case>4: return fail("invalid dice fixture")
+	if dice_case>0: slot = dice_case%4
 	print("STORY ",id," live=",live)
 	RunState.reset_run()
 	seed(781)
@@ -136,7 +141,7 @@ func start() -> void:
 						warnings += 1
 		if i==76:
 			if not cards[slot].has_focus(): return fail("focus")
-			seed(715)
+			seed(718 if dice_case==4 else 715)
 			var key := InputEventKey.new()
 			key.keycode = KEY_ENTER
 			key.pressed = true
@@ -159,6 +164,11 @@ func start() -> void:
 			if cards[n].get_node("TablePrint").visible!=(n==slot): return fail("kept wrong print")
 	if RunState.has_active_card() or RunState.cards_resolved!=1 or not (event._resolved if id=="whispering_well" else event.resolved): return fail("resolve")
 	if not event.continue_button.visible or event.continue_button.disabled: return fail("continue")
+	if id=="debtor_bones":
+		var action: String = props.cabinet.outcome
+		print("DICE_ACTION ",action)
+		if slot==0 and action!=("gamble_success" if dice_case==4 else "gamble_failure"):
+			return fail("wrong roll")
 	print("RESULT ",id," ",slot," ",RunState.gold," ",RunState.party_roles," ",RunState.get_event_outcome(id)," ",RunState.party_hp_bonus," ",RunState.party_damage_bonus," ",RunState.artifact_ids," ",RunState.has_jack_companion()," ",RunState.wizard_debt_active)
 	print("RECEIPT ",event.result_label.text.replace("\n"," / "))
 	print("TRAVEL ",not event.travel_context.is_empty())

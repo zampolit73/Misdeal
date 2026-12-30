@@ -26,6 +26,9 @@ jobs:
     timeout-minutes: 21
     env:
       EVENTS: ${{ matrix.events }}
+      # Keep the complete route audit. For a [dice] commit only the
+      # requested scene also needs both encoders and camera readbacks.
+      FILM_ONLY: ${{ contains(github.event.head_commit.message, '[dice]') && 'debtor_bones' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/forge-import
@@ -49,9 +52,12 @@ jobs:
           for STORY in $EVENTS; do
             export STORY LIBGL_ALWAYS_SOFTWARE=1 XDG_DATA_HOME="$RUNNER_TEMP/profiles/$STORY" RITUAL="$dir/$STORY"
             mkdir -p "$RITUAL"
+            export CHECK_ONLY=0
+            if [[ -n "$FILM_ONLY" && "$STORY" != "$FILM_ONLY" ]]; then export CHECK_ONLY=1; fi
             timeout 350s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 960x540 2>&1 | tee "$RITUAL/play.log" || status=1
             grep -F "STORY_PASS $STORY" "$RITUAL/play.log" || status=1
             if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$RITUAL/play.log"; then status=1; fi
+            if [[ "$CHECK_ONLY" == 1 ]]; then continue; fi
             for lens in play near; do
               if test -f "$RITUAL/${lens}113.jpg"; then
                 "$encoder" -v error -y -framerate 24 -i "$RITUAL/$lens%03d.jpg" -an -vf 'scale=in_range=full:out_range=limited,format=yuv420p' -c:v libx264 -crf 14 -preset veryfast "$RITUAL/$lens.mp4"
@@ -66,6 +72,17 @@ jobs:
             for LETTER_CHOICE in 1 2; do
               export STORY=unsent_letters LETTER_CHOICE LIBGL_ALWAYS_SOFTWARE=1
               export XDG_DATA_HOME="$RUNNER_TEMP/profiles/mail$LETTER_CHOICE" RITUAL="$dir/mail$LETTER_CHOICE"
+              mkdir -p "$RITUAL"
+              CHECK_ONLY=1 timeout 240s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 960x540 2>&1 | tee "$RITUAL/play.log" || status=1
+              grep -F "STORY_PASS $STORY" "$RITUAL/play.log" || status=1
+              if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$RITUAL/play.log"; then status=1; fi
+              if test -f "$RITUAL/motion.tsv"; then mv "$RITUAL/motion.tsv" "$RITUAL/alternate.tsv"; fi
+            done
+          fi
+          if [[ " $EVENTS " == *" debtor_bones "* ]]; then
+            for DICE_CASE in 1 2 3 4; do
+              export STORY=debtor_bones DICE_CASE LIBGL_ALWAYS_SOFTWARE=1
+              export XDG_DATA_HOME="$RUNNER_TEMP/profiles/dice$DICE_CASE" RITUAL="$dir/dice$DICE_CASE"
               mkdir -p "$RITUAL"
               CHECK_ONLY=1 timeout 240s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 960x540 2>&1 | tee "$RITUAL/play.log" || status=1
               grep -F "STORY_PASS $STORY" "$RITUAL/play.log" || status=1
