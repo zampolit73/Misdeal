@@ -149,13 +149,21 @@ void fragment(){
 	float shade=0.0;
 	float reflection=0.0;
 	if(stop_id==0){
+		// Reframe the whole far ridge above the line of dialogue. Join
+		// the road gradually across the slopes, never within the sun.
+		float ridge=smoothstep(633.0,802.0,p.x)*(1.0-smoothstep(202.0,340.0,p.y));
+		p+=vec2(23.0,29.0)*ridge;
 		float stalks=area(p,vec2(258.0,369.0),vec2(377.0,62.0))
 			+area(p,vec2(1134.0,302.0),vec2(99.0,28.0));
 		p.x+=stalks*(gust*2.6+1.5*sin(0.042*p.x+0.067*p.y+2.41*t));
 		p.y+=0.65*stalks*cos(0.046*p.x+2.3*t);
 		float run=0.026*p.x+0.092*p.y-1.39*t+0.52*gust;
 		shade=stalks*(0.05+0.045*sin(run)+0.021*sin(1.93*run));
-		glow=area(p,vec2(978.0,212.0),vec2(141.0,76.0))*0.17;
+		vec2 sun=(p-vec2(978.0,212.0))/vec2(95.0,62.0);
+		glow=0.24*exp(-dot(sun,sun));
+		// Wind runs down the rows before it reaches the close ears.
+		float band=sin(0.013*p.x+0.038*p.y-1.12*t+0.45*gust);
+		shade+=stalks*0.12*smoothstep(-0.3,1.0,band);
 	}else if(stop_id==1){
 		// The foot of the sail stays on deck and the hull stays rigid.
 		float sail=area(p,vec2(248.0,246.0),vec2(86.0,112.0));
@@ -169,6 +177,10 @@ void fragment(){
 		reflection=channel*smoothstep(0.88,1.61,ripple);
 		p.x+=water*(1.95*sin(0.61*p.y+1.54*t)+1.08*cos(0.3*p.y-1.45*t));
 		p.y+=water*1.32*sin(0.28*p.y+0.07*p.x+1.07*t);
+		// The red sail catches the last warm light. The water stays cool.
+		glow=0.11*sail*(0.7+0.3*sin(0.065*p.x+0.031*p.y+1.52*t));
+		reflection+=water*area(p,vec2(193.0,427.0),vec2(60.0,42.0))
+			*smoothstep(0.8,1.55,ripple);
 	}else if(stop_id==2){
 		float canopy=area(p,vec2(236.0,296.0),vec2(190.0,40.0));
 		p.y+=canopy*gust*1.65;
@@ -186,6 +198,12 @@ void fragment(){
 	}
 	vec3 ink=texture(TEXTURE,clamp(p/vec2(1280.0,720.0),vec2(0.001),vec2(0.999))).rgb;
 	if(stop_id==3){
+		// Reframe the existing moon and its cloud bank in the left opening.
+		// No offsets on the cart, fire, rampart or the passing guards.
+		float opening=area(p,vec2(345.0,135.0),vec2(167.0,127.0));
+		vec2 sky_uv=vec2(p.x+93.0,86.0+(p.y-147.0)*0.865);
+		vec3 night=texture(TEXTURE,clamp(sky_uv/vec2(1280.0,720.0),vec2(0.001),vec2(0.999))).rgb;
+		ink=mix(ink,night,opening);
 		ink=pennant(ink,p,vec2(824.0,211.0),vec2(22,95));
 		ink=pennant(ink,p,vec2(1086.0,197.0),vec2(25,100));
 	}
@@ -194,13 +212,29 @@ void fragment(){
 		ink=pennant(ink,p,vec2(799.0,272.0),vec2(16,31));
 	}
 	float grey=dot(ink,vec3(0.23,0.64,0.13));
-	ink=mix(ink,vec3(grey),0.22);
+	ink=mix(ink,vec3(grey),0.15);
 	float haze=area(anchor,vec2(800.0,242.0),vec2(1000,110));
 	ink=mix(ink,stop_id==3?vec3(0.22,0.26,0.36):vec3(0.81,0.68,0.62),0.105*haze);
 	ink*=mix(0.90,0.63,near_field)*(0.94+0.06*cloud);
 	ink*=1.0-shade;
 	ink+=vec3(0.99,0.59,0.29)*(glow+reflection*grey*0.48);
 	ink+=vec3(0.044,0.079,0.10)*water*grey*sin(p.y*0.71+t*1.85);
+	// Keep the light in the openings, falling off below the canopy
+	// and at the sill. The sky and the people stay behind the dealer.
+	float side=min(anchor.x,1280.0-anchor.x);
+	float reveal=smoothstep(79.0,241.0,side);
+	float shelter=1.0-smoothstep(305.0,460.0,anchor.y);
+	ink*=0.71+0.20*reveal+0.09*shelter;
+	if(stop_id==1){
+		ink+=vec3(0.024,0.064,0.094)*smoothstep(361.0,420.0,p.y);
+	}else if(stop_id==2){
+		float light=area(p,vec2(1154.0,242.0),vec2(55.0,76.0));
+		ink+=vec3(0.22,0.101,0.027)*light*(0.9+0.1*sin(5.3*t));
+	}else if(stop_id==3){
+		ink*=vec3(0.87,0.96,1.08)+vec3(0.16,0.055,0.0)*smoothstep(0.12,0.42,ink.r-ink.b);
+		vec2 moon=(p-vec2(303.0,147.0))/vec2(86.0,99.0);
+		ink+=vec3(0.073,0.127,0.18)*exp(-dot(moon,moon))*(0.58+0.42*cloud);
+	}
 	COLOR=vec4(ink,1.0);
 }
 """
@@ -236,6 +270,9 @@ shader_type spatial;
 render_mode unshaded;
 uniform sampler2D oak : source_color, filter_linear_mipmap, repeat_enable;
 uniform vec3 floor_light = vec3(1.0);
+uniform float daylight;
+uniform float wick;
+uniform float draught;
 varying vec3 point;
 void vertex(){
 	point=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
@@ -262,7 +299,16 @@ void fragment(){
 		timber+=vec3(0.15,0.082,0.035)*bevel;
 		illumination=(0.51+0.64*cap)*(1.0-0.46*smoothstep(5.7,6.5,x));
 	}
-	ALBEDO=timber*floor_light*illumination;
+	// Raking light falls through the two openings onto the oak. Measure
+	// in world space so the bands stay on the planks during a camera lean.
+	float opening=x-0.62*p.y-0.053*draught;
+	float shaft=smoothstep(3.13,3.56,opening)*(1.0-smoothstep(4.03,4.63,opening));
+	float bars=0.60+0.40*smoothstep(0.01,0.12,abs(opening-3.86));
+	float side=point.x<0.0?0.56:1.0;
+	vec3 spill=mix(vec3(0.28,0.57,1.09),vec3(1.15,0.63,0.26),daylight);
+	float pool=exp(-1.23*dot(p-vec2(-4.52,1.3),p-vec2(-4.52,1.3)));
+	vec3 lamp=vec3(0.91,0.42,0.12)*wick*pool;
+	ALBEDO=timber*(floor_light+spill*shaft*bars*side*0.73+lamp*0.65)*illumination;
 }
 """
 	platform.set_shader_parameter("oak",FLOOR)
@@ -291,6 +337,7 @@ func visit(slot: int) -> void:
 	chapter = next
 	_sky.texture = load(HORIZONS[chapter])
 	platform.set_shader_parameter("floor_light",GRADE[chapter])
+	platform.set_shader_parameter("daylight",1.0 if chapter<3 else 0.0)
 	pavilion.harvest.visible = chapter==0
 	pavilion.finish.set_shader_parameter("weather",GRADE[chapter])
 	pavilion.finish.set_shader_parameter("dusk",chapter/3.0)
@@ -307,6 +354,8 @@ func advance(delta: float) -> void:
 	var sunlight := 0.75+0.18*cos(hours*0.37)+0.07*sin(hours*0.93)
 	pavilion.finish.set_shader_parameter("sunlight",sunlight)
 	pavilion.advance(delta,hours,breeze)
+	platform.set_shader_parameter("wick",0.92+0.05*sin(hours*6.8)+0.03*cos(hours*14.7))
+	platform.set_shader_parameter("draught",breeze)
 	finish.set_shader_parameter("hours",hours)
 	finish.set_shader_parameter("gust",breeze)
 	finish.set_shader_parameter("cloud",sunlight)

@@ -376,8 +376,20 @@ func _road_stops(deck: Control) -> void:
 				var luma := patch.get_pixel(0,0).get_luminance()
 				if place == 0:
 					fields = luma
+				# A support used to bisect both landmarks in the left opening.
+				# Check a small area of the rendered sail and moon, allowing for
+				# wind, changing clouds and subpixel camera movement.
+				if place == 1:
+					var sail := shot.get_region(Rect2i(288,230,19,19))
+					sail.resize(1,1,Image.INTERPOLATE_LANCZOS)
+					var red := sail.get_pixel(0,0)
+					assert(red.r > 0.50 and red.r > red.g + 0.18)
 				if place == 3:
 					assert(fields-luma>0.12)
+					var moon := shot.get_region(Rect2i(294,164,19,19))
+					moon.resize(1,1,Image.INTERPOLATE_LANCZOS)
+					var blue := moon.get_pixel(0,0)
+					assert(blue.b > 0.68 and blue.b > blue.r + 0.10)
 				var hood := shot.get_region(Rect2i(611,61,56,29))
 				hood.resize(1,1,Image.INTERPOLATE_LANCZOS)
 				var pile := hood.get_pixel(0,0)

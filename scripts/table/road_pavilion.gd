@@ -9,7 +9,7 @@ const OUTLINE := [Vector2(0,170),Vector2(96,135),Vector2(151,139),Vector2(191,15
 const SKIRT := [Vector2(-22,233),Vector2(4,221),Vector2(52,181),Vector2(97,130),
 	Vector2(147,85),Vector2(184,77),Vector2(216,73),Vector2(308,87),
 	Vector2(436,102),Vector2(535,118),Vector2(562,78),Vector2(590,34),Vector2(608,0)]
-const ARCH := [145.0,244.0,352.0,435.0,546.0,640.0,739.0,845.0,982.0,1094.0]
+const ARCH := [212.0,351.0,480.0,798.0,906.0,1082.0]
 var finish := ShaderMaterial.new()
 var rotor: MeshInstance3D
 var lamp: MeshInstance3D
@@ -75,6 +75,17 @@ void vertex(){
 		VERTEX.z+=flex*(6.5*wind+4.1*billow+2.8*curl);
 		ridge=sin(phase)+0.17*flex*curl;
 		edge_distance=(1.0-COLOR.r)*(97.0+39.0*drop);
+	}else if(kind==6.0 && UV.y*720.0>188.0){
+		float tip=1.0-smoothstep(191.0,215.0,UV.y*720.0);
+		VERTEX.x+=tip*(1.7*sin(8.0*hours)+1.1*cos(15.0*hours)-2.7*sway.y);
+		VERTEX.y+=tip*(1.55*sin(10.7*hours)+cos(17.1*hours));
+	}else if(kind==9.0 && flex>0.0){
+		// The heavy braid follows the air under the curtain. Its origin
+		// stays fixed at the clasp even when the loose end swings.
+		float wrack=UV.x<0.5?sway.y:sway.z;
+		float swing=3.7*wrack+1.14*sin(hours*2.14+UV.x*3.0);
+		VERTEX.x+=swing*flex;
+		VERTEX.y+=0.005*flex*swing*swing;
 	}else if(kind==4.0){
 		VERTEX.x+=flex*(sway.x*4.2+2.7*sin(x*0.036+hours*2.5+0.03*VERTEX.z));
 	}
@@ -129,7 +140,7 @@ void fragment(){
 		vec2 lamp_gap=(p-vec2(141.0+115.0*swing,208.0))/vec2(109.0,132.0);
 		float wick=0.94+0.036*sin(6.8*hours)+0.024*cos(14.7*hours);
 		float bounce=exp(-dot(lamp_gap,lamp_gap))*wick*(0.65+0.6*dusk);
-		c+=vec3(0.19,0.079,0.022)*bounce*(0.23+0.77*sheen);
+		c+=vec3(0.24,0.093,0.024)*bounce*(0.23+0.77*sheen);
 		if(k>1.5){
 			float tie_shade=1.0-0.43*exp(-0.0021*(p.y-198.0)*(p.y-198.0));
 			float facing=dot(n,normalize(vec3(p.x<640.0?0.84:-0.84,0.22,0.42)));
@@ -139,7 +150,7 @@ void fragment(){
 			float roll=0.5+0.5*sin(0.024*p.y-0.009*local.z+1.7*sway.x);
 			float back=exposed*thin*(0.36+0.64*roll)*smoothstep(199.0,247.0,p.y);
 			c+=transmitted*direct*back*(0.56+0.44*rim);
-			c+=vec3(0.035,0.066,0.134)*(1.0-day)*exposed*rim;
+			c+=vec3(0.072,0.144,0.31)*(1.0-day)*exposed*(0.13+0.87*rim);
 			c*=tie_shade*(0.59+0.49*lap);
 			c+=vec3(0.097,0.029,0.014)*rim*(0.31+0.69*lap);
 			// Worn piping follows the moving selvedge, not the screen.
@@ -159,18 +170,26 @@ void fragment(){
 		vec2 wood_uv=vec2((p.x+0.9*knot)/218.0,p.y/520.0);
 		vec3 oak=texture(boards,wood_uv).rgb;
 		c*=0.89+0.082*grain+0.10*dust;
+		if(p.x<120.0 || p.x>1160.0){
+			c*=0.60+0.40*smoothstep(132.0,262.0,p.y);
+		}
 		c*=vec3(0.47,0.44,0.46)+vec3(1.38,2.12,2.38)*oak;
-		c*=1.0-0.44*exp(-0.008*(p.y-207.0)*(p.y-207.0));
+		c*=1.0-0.44*exp(-0.005*(p.y-276.0)*(p.y-276.0));
 		c*=1.0-0.32*smoothstep(0.84,1.0,grain)*smoothstep(0.05,0.65,knot);
 	}else if(k>8.5 && k<9.5){
-		c*=0.76+0.18*dust+0.08*sin(p.y*2.53+p.x*0.7);
+		c*=0.78+0.14*dust+0.12*sin(p.y*1.74+p.x*0.7);
 	}else if(k>5.5 && k<6.5){
 		// The flame is recessed between the cage ribs. Cool streaks read as glass.
-		vec2 q=(p-vec2(141.0,208.0))/vec2(13.5,18.0);
+		vec2 q=(p-vec2(141.0,208.0))/vec2(10.0,18.0);
 		float flicker=0.94+0.025*sin(6.8*hours)+0.025*cos(14.7*hours);
 		float flame=exp(-5.0*dot(q-vec2(0.034*sin(8.0*hours),0.09),q-vec2(0.034*sin(8.0*hours),0.09)));
-		c=vec3(0.21,0.108,0.066)+vec3(1.0,0.56,0.16)*(0.89-0.54*length(q))*flicker;
+		c=vec3(0.56,0.21,0.066)+vec3(1.0,0.56,0.16)*(0.89-0.54*length(q))*flicker;
 		c+=flame*vec3(0.96,0.89,0.84)+vec3(0.19,0.21,0.24)*pow(abs(sin(p.x*0.39+q.y*0.35)),26.0);
+	}else if(k>4.5 && k<5.5){
+		// Keep dark oxidised faces between narrow turned highlights.
+		float grit=0.9+0.10*dust+0.055*sin(p.y*2.1);
+		float heat=exp(-0.00084*dot(p-vec2(141.0,208.0),p-vec2(141.0,208.0)));
+		c=c*grit+vec3(0.115,0.043,0.012)*heat;
 	}else if(k>7.5 && k<8.5){
 		c*=0.79+0.24*dust+0.085*sin(1.18*p.y);
 	}else{
@@ -186,7 +205,7 @@ void fragment(){
 		}
 	}
 	float lantern=exp(-0.00036*dot(p-vec2(141.0,208.0),p-vec2(141.0,208.0)));
-	ALBEDO=c*mix(weather,vec3(1.0),lantern)+lantern*vec3(0.128,0.061,0.015)*(0.55+dusk);
+	ALBEDO=c*mix(weather,vec3(1.0),lantern)+lantern*vec3(0.084,0.036,0.009)*(0.55+dusk);
 }
 """
 	finish.set_shader_parameter("silk",silk)
@@ -229,13 +248,15 @@ func _drape() -> void:
 	_j.begin()
 	for x: float in ARCH:
 		var head := Vector3(x,_hem(x)-6.0,0)
-		_j.rod(head,head+Vector3(0,10,0),1.5,1.2,Jig.TASSEL,Color("d48a3e"),6,0,0.33)
-		_j.rod(head+Vector3(0,9,0),head+Vector3(0,14,0),3.1,2.6,Jig.TASSEL,Color("bb7332"),8,0.33,0.45)
-		for i in 10:
-			var spread := (i-4.5)*1.13
-			var tone := Color("b97637") if i%3==1 else Color("70311c")
-			_j.rod(head+Vector3(spread*0.41,14,0),head+Vector3(spread,29+_rng.randf_range(-2,1),0),
-				0.98,0.67,Jig.TASSEL,tone,3,0.45,1.0)
+		_j.rod(head,head+Vector3(0,9,0),1.2,1.2,Jig.TASSEL,Color("a06432"),6,0,0.32)
+		_j.rod(head+Vector3(0,8,0),head+Vector3(0,12,0),1.7,4.4,Jig.TASSEL,Color("d8a665"),8,0.3,0.45)
+		_j.rod(head+Vector3(0,12,0),head+Vector3(0,17,0),4.4,2.4,Jig.TASSEL,Color("86421d"),8,0.45,0.57)
+		_j.rod(head+Vector3(0,17,0),head+Vector3(0,26,0),2.4,5.8,Jig.TASSEL,Color("892d1a"),8,0.57,0.94)
+		for i in 7:
+			var spread := (i-3)*1.78
+			var tone := Color("d09a50") if i%3==1 else Color("812a19")
+			_j.rod(head+Vector3(spread*0.41,17,2),head+Vector3(spread,28+_rng.randf_range(-1.4,1),4),
+				0.76,0.88,Jig.TASSEL,tone,4,0.57,1.0)
 	_j.finish(self,"WeightedTassels",12.62,finish)
 	_j.begin()
 	for side: int in [0,1]:
@@ -278,23 +299,42 @@ func _wing(y: float,t: float,side: int) -> Vector3:
 	return Vector3(x if side==0 else 1280.0-x,y,z)
 
 
+func _brace(x: float, inward: float) -> void:
+	# The curved knee carries the roof out to the edge posts. Its inlay
+	# follows the inner radius, leaving the boat and the beacon unobstructed.
+	var bronze := Color("ad7340")
+	var dark := Color("351c19")
+	var foot := Vector3(x,255,0)
+	var last := foot
+	for i in range(1,21):
+		var t := i*PI/40.0
+		var p := foot+Vector3(inward*128.0*(1.0-cos(t)),-137.0*sin(t),0)
+		_j.rod(last,p,10.8,10.8,Jig.TIMBER,dark,8)
+		for offset: float in [-4.0,4.0]:
+			var bead := Vector3(inward*offset,offset,10.7)
+			_j.rod(last+bead,p+bead,0.98,0.98,Jig.METAL,bronze,5)
+		last = p
+	_j.rod(foot+Vector3(0,-63,-7),foot+Vector3(inward*68,-141,-7),5.0,8.0,Jig.TIMBER,dark,6)
+	for y: float in [241.0,254.0,296.0,423.0]:
+		_j.rod(Vector3(x,y,0),Vector3(x,y+4,0),16.9,17.3,Jig.METAL,bronze,10)
+		_j.rod(Vector3(x,y+4,0),Vector3(x,y+7,0),17.3,15.8,Jig.METAL,dark,10)
+
+
 func _frame() -> void:
 	_j.begin()
-	for x: float in [71.0,306.0,1202.0]:
-		var rear := x==306
-		var width := 26.0 if rear else 30.0
-		_j.post(Vector3(x,36,0),width,407 if rear else 514,Color("513024"),-2.2)
-		for sign_x: float in [-1.0,1.0]:
-			_j.rod(Vector3(x,206,-14),Vector3(x+sign_x*93,89,-14),8.0,10.0,Jig.TIMBER,Color("46271d"))
-		_strap(x-0.8,178.0,width)
-		_strap(x-1.1,219.0,width)
-		_wrap(Vector3(x,198,3),width*0.62,3,2.8)
-		_j.post(Vector3(x-2,420 if rear else 513,5),width*1.18,27,Color("382320"))
+	for x: float in [93.0,1187.0]:
+		_j.post(Vector3(x,47,0),30,408,Color("513024"),-1.3)
+		_brace(x,1.0 if x<640.0 else -1.0)
+		_strap(x-0.8,257.0,30)
+		_strap(x-1.1,286.0,30)
+		_wrap(Vector3(x,268,3),17.5,3,2.5)
+		_j.post(Vector3(x-1,414,5),34,36,Color("382320"))
 	_j.finish(self,"BracedOak",13.76,finish)
 	_j.begin()
 	for x: float in [49.0,1230.0]:
 		_wrap(Vector3(x,183,0),34,4,3.3)
 		var s := 1.0 if x<640 else -1.0
+		_tie_end(Vector3(x+8*s,201,13),s)
 		for i in 30:
 			var t := i/30.0
 			var u := (i+1)/30.0
@@ -306,6 +346,31 @@ func _frame() -> void:
 	for x: float in [49.0,1230.0]:
 		_clasp(Vector2(x,194.0))
 	_j.finish(self,"TieClasps",7.36,finish)
+
+
+func _tie_end(pin: Vector3, side: float) -> void:
+	# Two plaited cords carry a single weighted silk brush.
+	var tip := pin+Vector3(8*side,65,5)
+	for strand in 2:
+		var last := pin
+		for i in range(1,25):
+			var u := i/24.0
+			var twist := 8.0*PI*u+PI*strand
+			var p := pin.lerp(tip,u)+Vector3(1.65*sin(twist)+side*4.0*sin(PI*u),0,1.7*cos(twist))
+			_j.rod(last,p,2.0,2.0,Jig.ROPE,Color("925328") if strand else Color("c08b49"),
+				5,(i-1)/36.0,i/36.0)
+			last = p
+	_j.rod(tip,tip+Vector3(0,7,0),3.0,8.0,Jig.ROPE,Color("cb954f"),10,0.67,0.73)
+	_j.rod(tip+Vector3(0,7,0),tip+Vector3(0,16,0),8.0,4.1,Jig.ROPE,Color("762918"),10,0.73,0.79)
+	var knot := tip+Vector3(0,16,0)
+	_j.rod(knot,knot+Vector3(0,4,0),5.6,5.7,Jig.ROPE,Color("ecc176"),10,0.79,0.82)
+	_j.rod(knot+Vector3(0,4,0),knot+Vector3(0,33,0),4.7,11.4,Jig.ROPE,Color("702316"),12,0.82,1.0)
+	for i in 13:
+		var t := (i-6)/6.0
+		var front := sqrt(1.0-t*t)
+		var start := knot+Vector3(t*4.6,4,front*5.0)
+		var end := knot+Vector3(t*11.4,35.0+1.83*sin(i*4.2),front*12.0)
+		_j.rod(start,end,0.76,1.25,Jig.ROPE,Color("d29141") if i%3==0 else Color("952b1a"),4,0.82,1.0)
 
 
 func _clasp(center: Vector2) -> void:
@@ -361,40 +426,66 @@ func _wrap(p: Vector3,r: float,count: int,thickness: float) -> void:
 				last = pos
 
 func _lantern() -> void:
-	var iron := Color("3e2420")
-	var edge := Color("be8548")
+	# A single pivot carries the hanging chain, pierced cap, light and glass.
+	var brass := Color("996236")
+	var high := Color("ce9d54")
+	var iron := Color("27191b")
+	var bronze := Color("653b22")
 	_j.begin(Vector2(141,93))
-	for j in 12:
-		var y := 95.0+j*6
-		var span := 2.5 if j%2 else 1.0
+	for j in 11:
+		var y := 95.0+j*5
+		var span := 2.7 if j%2 else 1.1
 		for side: int in [-1,1]:
-			_j.rod(Vector3(141,y,0),Vector3(141+side*span,y+3,0),0.94,0.92,Jig.METAL,iron,4)
-			_j.rod(Vector3(141+side*span,y+3,0),Vector3(141,y+6,0),0.92,0.92,Jig.METAL,edge,4)
-	_j.rod(Vector3(141,165,0),Vector3(141,172,0),3,5,Jig.METAL,edge)
-	_j.rod(Vector3(141,171,0),Vector3(141,186,0),5,24,Jig.METAL,iron,8)
-	_j.rod(Vector3(141,194,0),Vector3(141,224,0),3.6,9,Jig.LENS,Color.WHITE,8)
-	for i in 6:
-		var a := Vector3(cos(TAU*i/6.0),0,sin(TAU*i/6.0))
-		_j.rod(Vector3(141,171,0)+a*5,Vector3(141,186,0)+a*24,0.84,1.0,Jig.METAL,edge,4)
-		_j.rod(Vector3(141,189,0)+a*17,Vector3(141,227,0)+a*15,1.9,1.9,Jig.METAL,iron,5)
-	for y: float in [186.0,223.0]:
-		_j.rod(Vector3(141,y,0),Vector3(141,y+5,0),22,20,Jig.METAL,iron,8)
-		_j.rod(Vector3(141,y+1,0),Vector3(141,y+2.1,0),22.5,22.5,Jig.METAL,edge,8)
-	_j.rod(Vector3(141,228,0),Vector3(141,236,0),20,2,Jig.METAL,iron,8)
+			var mid := Vector3(141+side*span,y+2.5,0)
+			_j.rod(Vector3(141,y-0.6,0),mid,1.04,1.0,Jig.METAL,bronze,5)
+			_j.rod(mid,Vector3(141,y+5.6,0),1.0,1.04,Jig.METAL,brass,5)
+	# Turned finials and an open smoke vent above a flared, ribbed roof.
+	_band(149,155,2.1,6.4,brass)
+	_band(155,158,7,6,high)
+	_band(158,164,5,10,iron)
+	_band(164,166,11,11,brass)
+	_band(166,172,9,16,bronze)
+	_band(172,181,16,26,iron)
+	_band(181,183,27,27,brass)
+	_band(183,188,26,21,iron)
+	_band(187,189,22,22,high)
+	_band(227,230,20,24,brass)
+	_band(230,235,24,21,iron)
+	_band(235,237,23,21,high)
+	_band(237,244,20,9,bronze)
+	_band(244,247,10,6,brass)
+	_band(247,254,4,1,high)
+	for i in 8:
+		var a := TAU*i/8.0
+		var spoke := Vector3(cos(a),0,sin(a))
+		var next := Vector3(cos(a+PI/4),0,sin(a+PI/4))
+		var half := (spoke+next)*0.5
+		_j.rod(Vector3(141,165,0)+spoke*10,Vector3(141,181,0)+spoke*27,0.85,1.1,Jig.METAL,brass,5)
+		_j.rod(Vector3(141,174,0)+half*19,Vector3(141,179,0)+half*25,1.6,0.35,Jig.LENS,Color.WHITE,5)
+		var top := Vector3(141,188,0)+spoke*21.2
+		var foot := Vector3(141,228,0)+spoke*19.0
+		_j.rod(top,foot,1.58,1.35,Jig.METAL,iron,6)
+		_j.rod(top+spoke*1.2,foot+spoke,0.64,0.61,Jig.METAL,brass,5)
+		for rib in [spoke,next]:
+			# Leave a clear pane through the middle of the cage.
+			_j.rod(Vector3(141,198,0)+rib*21,Vector3(141,189,0)+half*22,1.15,0.75,Jig.METAL,bronze,5)
+			_j.rod(Vector3(141,221,0)+rib*20,Vector3(141,228,0)+half*21,0.96,1.02,Jig.METAL,brass,5)
+		_j.rod(Vector3(141,237,0)+spoke*21,Vector3(141,244,0)+spoke*9,1.1,0.7,Jig.METAL,brass,5)
+	_band(215,224,2.2,7.5,bronze)
+	_band(224,228,8,9,iron)
+	_band(191,207,0.3,5.3,Color.WHITE,Jig.LENS)
+	_band(207,216,5.3,1.4,Color.WHITE,Jig.LENS)
 	lamp = _j.finish(self,"HangingLantern",13.32,finish)
-	# A separate, closed glass shell with a flame behind it. The six faces
-	# share the cage transform, including its pivot at the chain.
 	var pane := MeshInstance3D.new()
 	var glass := CylinderMesh.new()
-	glass.radial_segments = 6
+	glass.radial_segments = 8
 	glass.rings = 0
-	glass.top_radius = 16.9
-	glass.bottom_radius = 14.9
-	glass.height = 35
+	glass.top_radius = 20.7
+	glass.bottom_radius = 18.6
+	glass.height = 40
 	pane.name = "SeededGlass"
 	pane.mesh = glass
 	pane.position.y = -115
-	pane.rotation.y = PI/6
 	pane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var amber := ShaderMaterial.new()
 	amber.shader = Shader.new()
@@ -403,13 +494,21 @@ shader_type spatial;
 render_mode cull_back, unshaded, blend_mix;
 void fragment(){
 	float edge=pow(1.0-abs(dot(NORMAL,VIEW)),2.0);
-	float catchlight=pow(abs(sin(51.0*UV.x+0.17*UV.y)),31.0);
-	ALBEDO=vec3(0.90,0.39,0.085)+catchlight*vec3(0.12,0.39,0.38);
-	ALPHA=0.29+edge*0.51+0.21*catchlight;
+	float lead=fract(UV.x*8.0);
+	float glint=1.0-smoothstep(0.01,0.11,abs(lead-0.19-0.08*UV.y));
+	float grime=smoothstep(0.22,0.49,abs(UV.y-0.51));
+	float glow=(1.0-grime)*(1.0-edge);
+	ALBEDO=mix(vec3(0.52,0.17,0.048),vec3(1.0,0.52,0.11),glow)
+		+vec3(0.32,0.35,0.29)*glint;
+	ALPHA=0.24+0.30*edge+0.17*glint+0.23*grime;
 }
 """
 	pane.material_override = amber
 	lamp.add_child(pane)
+
+
+func _band(y: float, end: float, r: float, radius: float, tone: Color, kind := Jig.METAL) -> void:
+	_j.rod(Vector3(141,y,0),Vector3(141,end,0),r,radius,kind,tone,8)
 
 
 func _windmill() -> void:
@@ -442,6 +541,12 @@ func _windmill() -> void:
 		for j in 9:
 			var start := hub+axis*(16+3.75*j)
 			_j.rod(start,start+cross*9.5,0.61,0.61,Jig.TIMBER,beam,4)
+			if j<8:
+				var selvage := 8.4+0.48*sin(j*2.3+i)
+				var cloth := start+cross*0.75+Vector3(0,0,-0.82)
+				var linen := Color("c89a69") if j%3 else Color("dbb07c")
+				_j.quad(cloth,cloth+axis*3.75,cloth+axis*3.75+cross*selvage,
+					cloth+cross*selvage,Jig.WALL,linen)
 	_j.rod(hub,hub+Vector3(0,0,3),3.4,3.0,Jig.METAL,Color("37202a"))
 	rotor = _j.finish(harvest,"Sails",19.85,finish)
 

@@ -87,11 +87,14 @@ func _draw() -> void:
 			_fields()
 		1:
 			_smoke(Vector2(1118,223),Color(0.83,0.73,0.70,0.12))
+			_reflections()
 			_wharf()
 		2:
+			_bunting()
 			_market()
 		3:
 			_smoke(Vector2(321,334),Color(0.41,0.38,0.42,0.18))
+			_cinders()
 			_checkpoint()
 	draw_set_transform(Vector2.ZERO)
 
@@ -151,6 +154,62 @@ func _wharf() -> void:
 	var window := 0.5+0.5*cos((x-1080.0)*0.126)
 	_actor(MEDIC,Vector2(x,sill),26.0,-1,age*0.86,true,
 		Color(1.01+0.40*window,1.02+0.21*window,1.0),8.0)
+
+
+func _reflections() -> void:
+	# Keep short, broken highlights below the boat and lit quay windows.
+	# The water following the wharf is on its middle depth plane.
+	for window: Vector2 in [Vector2(190,415),Vector2(1062,384),Vector2(1125,384)]:
+		var left := window.x < CENTER.x
+		for i in 11:
+			var phase := i*3.72+window.x
+			var age := fposmod(time*0.64+0.37*i+phase,1.0)
+			var glint := sin(PI*age)
+			var span := (2.0+3.5*absf(sin(phase)))*glint
+			var point := window+Vector2(9.0*sin(phase+time)+4.0*sin(21.0*age),age*41.0)
+			var base := project_point(point,18.0 if left else 36.0)
+			draw_line(base-Vector2(span,0),base+Vector2(span,0),
+				Color(1.0,0.73,0.41,0.64*glint),1.15,true)
+
+
+func _bunting() -> void:
+	# One end is tied under the painted red flag, the other is outside
+	# the opening. The line sags with weight and the loose points flutter.
+	var start := project_point(Vector2(40,170),18.0)
+	var end := project_point(Vector2(329,257),18.0)
+	var sag := Vector2(0,27.0+1.4*breeze)
+	# Contiguous triangles let the canvas batch the whole string. Interleaving
+	# individual Polygon2D fills with the cord would break the batch per flag.
+	var cord := PackedVector2Array()
+	for i in 21:
+		var u := i/20.0
+		cord.append(start.lerp(end,u)+sag*(4.0*u*(1.0-u)))
+	draw_polyline(cord,Color("442421"),1.45,true)
+	var dyes := [Color("852e28"),Color("bd8e49"),Color("384451")]
+	for i in range(1,21,2):
+		var phase := i*0.79+time*2.3
+		var color: Color = dyes[i%3]
+		var tip := cord[i]+Vector2(breeze*6.4+3.6*sin(phase),15.0+3.0*sin(i)+1.9*cos(phase))
+		var peak := cord[i-1].lerp(cord[i],0.55)
+		var shade := color.darkened(0.25+0.11*sin(phase))
+		draw_primitive([cord[i-1],peak,tip],[color,color,color],[])
+		draw_primitive([peak,cord[i],tip],[shade,shade,shade],[])
+	for i in range(1,21,2):
+		draw_line(cord[i-1],cord[i],dyes[i%3].lightened(0.18),1.2,true)
+
+
+func _cinders() -> void:
+	# The brazier sits behind the left hand and in front of the gate.
+	# Reduce the rise before the dialogue line, even on the strongest gust.
+	for i in 22:
+		var phase := i*4.87
+		var age := fposmod(time*(0.48+0.15*cos(phase))+i*0.618,1.0)
+		var travel := 68.0+23.0*sin(phase)
+		var x := 321.0+12.0*sin(phase)+age*(26.0+18.0*breeze+8.0*cos(phase+time*3.7))
+		var tip := project_point(Vector2(x,345.0-travel*age),18.0)
+		var light := sin(PI*age)*(0.76+0.24*sin(11.0*time+phase))
+		draw_line(tip,tip+Vector2(-1.0-breeze,2.7-1.7*age),
+			Color(1.0,0.52+0.31*light,0.16,light),1.35,true)
 
 
 func _market() -> void:
@@ -213,10 +272,10 @@ func _smoke(origin: Vector2, tone: Color) -> void:
 
 
 func _atmosphere() -> void:
-	var power := 0.84+0.16*sin(time*0.64)
+	var power := 0.92+0.05*sin(time*6.8)+0.03*cos(time*14.7)
 	var halo := project_point(Vector2(141+_lamp*115,207),13.32)
 	for i in 12:
-		draw_circle(halo,52-i*3.1,Color(1,0.56,0.15,(0.013+0.004*stop)*power))
+		draw_circle(halo,69-i*4.9,Color(1,0.52,0.13,(0.009+0.006*stop)*power))
 	if stop<3:
 		for i in 3:
 			var top := project_point(Vector2(950+36*i+7*breeze,157),105.0)
