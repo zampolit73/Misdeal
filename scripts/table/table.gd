@@ -416,6 +416,7 @@ func _refresh_table(show_memory: bool = true) -> void:
 	for index in range(offer_buttons.size()):
 		var button := offer_buttons[index]
 		if index >= offers.size():
+			LIVING_ILLUSTRATION.clear_offer(self, button)
 			button.visible = false
 			continue
 

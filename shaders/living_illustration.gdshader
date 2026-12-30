@@ -91,29 +91,107 @@ vec3 glint(vec2 d, float phase) {
 	return vec3(1.,.87,.52)*f*(shine+.23*exp(-.011*dot(d,d)));
 }
 
+// Shorten the distal phalanx into the palm. Separate delays carry the
+// gesture from the middle finger across the last two knuckles.
+vec2 curl(vec2 p, vec2 joint, vec2 tip, float bend, float width) {
+	vec2 shaft = tip - joint;
+	float u = clamp(dot(p - joint, shaft) / dot(shaft, shaft), 0., 1.);
+	float influence = 1. - smoothstep(width * .51, width, distance(p, joint + shaft * u));
+	return shaft * (.172 * bend * u * u * influence) + flex(p, joint, tip, -.091 * bend, width);
+}
+
+// A struck coin rolls across the sloping cache, bounces once on its rim,
+// then drops out of frame. Its face, knurled edge and shadow share one arc.
+vec3 sovereign(vec3 ink, vec2 p, float time, float force) {
+	float u = clamp((time - .88) / 1.32, 0., 1.);
+	if (u > 0. && u < 1. && p.y > 166.) {
+		float x = 183. + 136. * (1.32 * u - .32 * u * u);
+		float ground = 213. + 57. * u + 33. * u * u;
+		float flight = min(1., u / .48);
+		float bounce = clamp((u - .48) / .34, 0., 1.);
+		float h = 4. * (22. * flight * (1.-flight) + 8. * bounce * (1.-bounce));
+		float alpha = smoothstep(0., .085, u) * (.75 + .25 * force);
+		ink *= 1. - alpha * (.79 - .019*h) * patch(p, vec2(x+3.,ground), vec2(21.+h*.2,6.));
+		vec2 d = p - vec2(x, ground - h - 11.);
+		float angle = u * 12. + 1.5;
+		float face = .21 + .6 * abs(cos(1.5*angle));
+		vec2 local = vec2(d.x - .24 * d.y * cos(angle), d.y);
+		vec2 unit = local / vec2(12. * face, 12.);
+		float r = length(unit);
+		float rim = length(vec2(max(0., abs(local.x) - 2.6), d.y*face)) / (12.*face);
+		float theta = atan(unit.y, unit.x+.0001) - angle;
+		float design = abs(r - (.49+.11*cos(theta*6.)));
+		float metal = .17 + .27 * smoothstep(.08,.95,unit.y+.45*unit.x+.36);
+		metal += .47 * (1.-smoothstep(.02,.105,design)) + .56 * smoothstep(.69,.87,r);
+		metal += .7 * exp(-25.*abs(dot(unit,vec2(.6,.8))-.84*cos(angle*1.7)));
+		metal *= 1. - .61*smoothstep(.88,1.,r);
+		metal += .18 * cos(21.*theta)*smoothstep(.85,1.,r);
+		vec3 gold = vec3(1.,.57,.17)*max(.09,metal) + vec3(.3,.49,.59)*max(0.,metal-.83);
+		ink = mix(ink,gold,alpha*(1.-smoothstep(.95,1.045,rim)));
+		ink += alpha*glint(d-vec2(-3.,-8.),u*2.+.06);
+	}
+	return ink;
+}
+
+// Tapered knuckles separate the moving digits from the static coins. Sample
+// a dark section of the lower pile only where the old silhouette is exposed.
+float segment(vec2 p, vec2 a, vec2 b, float r0, float r1) {
+	vec2 ab = b-a;
+	float h = clamp(dot(p-a,ab)/dot(ab,ab),0.,1.);
+	return length(p-mix(a,b,h))-mix(r0,r1,h);
+}
+
+float digits(vec2 p) {
+	float a = min(segment(p,vec2(155.,110.),vec2(146.,135.),11.,10.),
+		segment(p,vec2(146.,135.),vec2(136.,168.),10.,5.));
+	float b = min(segment(p,vec2(189.,113.),vec2(188.,151.),12.,11.),
+		min(segment(p,vec2(188.,151.),vec2(181.,174.),11.,10.),
+		segment(p,vec2(181.,174.),vec2(170.,193.),10.,5.)));
+	float c = min(segment(p,vec2(213.,120.),vec2(231.,149.),11.,10.),
+		min(segment(p,vec2(231.,149.),vec2(226.,177.),10.,9.),
+		segment(p,vec2(226.,177.),vec2(211.,203.),9.,5.)));
+	float d = segment(p,vec2(234.,139.),vec2(253.,166.),8.,7.);
+	return 1. - smoothstep(-1.2,2.7,min(min(a,b),min(c,d)));
+}
+
 vec3 purse(sampler2D source, vec2 p, float t, float power) {
-	float grip = pow(.5+.5*sin(t*2.04-.85),3.);
-	float echo = pow(.5+.5*sin(t*2.04-1.22),4.);
+	float clock = mod(t,3.97);
+	float windup = smoothstep(.08,.45,clock)*(1.-smoothstep(.45,.76,clock));
+	float grip = smoothstep(.42,.86,clock)*(1.-smoothstep(1.22,1.94,clock));
+	float echo = smoothstep(.61,1.03,clock)*(1.-smoothstep(1.31,2.12,clock));
+	float curl_a = (grip - .28*windup) * power;
+	float curl_b = (echo - .19*windup) * power;
 	vec2 q = p;
-	q += flex(q,vec2(192.,125.),vec2(170.,192.),-.064*grip*power,22.);
-	q += flex(q,vec2(182.,165.),vec2(166.,192.),-.079*echo*power,18.);
-	q += flex(q,vec2(232.,154.),vec2(208.,207.),-.087*echo*power,23.);
-	q += flex(q,vec2(150.,118.),vec2(138.,169.),-.058*grip*power,17.);
-	// Keep the round rims below the fingertips rigid.
-	q = mix(q,p,smoothstep(192.,202.,p.y)*patch(p,vec2(168.,213.),vec2(41.,32.)));
+	// Pull through the wrist first. The bracelet and central pile stay put.
+	q += vec2(4.6,3.2)*patch(p,vec2(187.,127.),vec2(99.,78.))*curl_a;
+	q += curl(q,vec2(154.,102.),vec2(136.,167.),curl_a,21.);
+	q += curl(q,vec2(193.,122.),vec2(170.,193.),curl_a,27.);
+	q += flex(q,vec2(184.,161.),vec2(168.,193.),-.115*curl_b,22.);
+	q += curl(q,vec2(233.,148.),vec2(211.,208.),curl_b,24.);
+	q += flex(q,vec2(242.,143.),vec2(267.,180.),.091*curl_b,15.);
+
 	float pool = smoothstep(259.,351.,p.x)*smoothstep(160.,195.,p.y)*(1.-smoothstep(222.,257.,p.y));
 	q.x += pool*power*(sin(p.y*.79+3.9*t)+.42*sin(p.y*1.9+t))*2.8;
 	q += tilt*vec2(12.,6.)*(1.-smoothstep(60.,135.,p.y))*smoothstep(190.,325.,p.x);
 	vec3 ink = texture(source,q/SIZE).rgb;
+	if (p.x > 96. && p.x < 290. && p.y > 103. && p.y < 240.) {
+		float split = smoothstep(104.,136.,p.y);
+		vec3 ground = texture(source,p/SIZE).rgb;
+		vec3 under = .37*texture(source,(vec2(107.,202.)+mod(p-vec2(124.,99.),vec2(129.,42.)))/SIZE).rgb;
+		float reveal = smoothstep(.5,5.,distance(p,q));
+		ground = mix(ground,under,digits(p)*reveal);
+		ink = mix(ink,mix(ground,ink,digits(q)),split);
+	}
 	ink += vec3(.32,.126,.03)*pool*(.46+.53*sin(p.y*1.6+t*3.7+sin(p.x*.069)))*power;
 	float coins = patch(p,vec2(165.,216.),vec2(171.,84.));
 	float ray = 1.-smoothstep(0.,38.,abs(p.x-.45*(p.y-210.)-mix(25.,310.,fract(t*.255))));
-	ink *= 1.+power*coins*(.57*ray*smoothstep(.25,.79,ink.r)-.26*grip*patch(p,vec2(179.,188.),vec2(74.,31.)));
+	ink *= 1.+power*coins*(.67*ray*smoothstep(.25,.79,ink.r)-.43*grip*patch(p,vec2(179.,188.),vec2(74.,31.)));
+	ink += vec3(1.,.54,.19)*curl_a*patch(q,vec2(190.,149.),vec2(94.,53.))*smoothstep(.24,.83,ink.r)*.39;
 	float cycle = t*.255;
 	ink += power*(glint(p-vec2(111.,158.),cycle+.116)+glint(p-vec2(130.,211.),cycle+.144)
 		+glint(p-vec2(186.,235.),cycle-.034)+glint(p-vec2(247.,215.),cycle-.269)
 		+glint(p-vec2(271.,252.),cycle-.34)+glint(p-vec2(310.,231.),cycle-.472));
-	return ink;
+	return sovereign(ink,p,clock,power);
 }
 
 vec3 well(sampler2D source, vec2 p, float t, float power) {
