@@ -1,0 +1,48 @@
+name: Upgrade choice review
+on:
+  push:
+    branches: ['preview/reward-spread-b9c8d047']
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 21
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: visual
+      - name: Record the real combat reward
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME=/tmp/choice-player LIBGL_ALWAYS_SOFTWARE=1
+          mkdir -p /tmp/vellum /tmp/folio
+          if ! command -v xvfb-run >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y xvfb libgl1-mesa-dri; fi
+          timeout 415s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --path . --windowed --fixed-fps 24 --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/upgrade_choice_review.gd 2>&1 | tee /tmp/vellum/choice.log
+          grep SPREAD_PASS /tmp/vellum/choice.log
+          if grep -E 'SCRIPT ERROR|SHADER ERROR|Assertion failed|Parse Error' /tmp/vellum/choice.log; then exit 1; fi
+      - name: Verify integrated dossier
+        if: always()
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME=/tmp/dossier-player LIBGL_ALWAYS_SOFTWARE=1
+          timeout 415s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --path . --windowed --fixed-fps 24 --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/living_dossier_review.gd 2>&1 | tee /tmp/folio/review.log
+          grep FOLIO_PASS /tmp/folio/review.log
+          if grep -E 'SCRIPT ERROR|SHADER ERROR|Assertion failed|Parse Error' /tmp/folio/review.log; then exit 1; fi
+          mkdir -p /tmp/vellum/dossier
+          cp /tmp/folio/*.{png,json,log} /tmp/vellum/dossier/
+      - name: Verify project inventory
+        if: always()
+        run: |
+          set -eo pipefail
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git fetch --no-tags --unshallow --filter=blob:none origin "$GITHUB_SHA"
+          python3 scripts/dev/check_licenses.py --inventory | tee /tmp/vellum/inventory.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reward
+          path: /tmp/vellum/
+          retention-days: 7
