@@ -849,6 +849,9 @@ func _check() -> void:
 		_fail("pile geometry at 01_offer")
 		return
 	var suite := OS.get_environment("MISDEAL_TABLE_SUITE")
+	if suite=="wizard3":
+		await _costume_reel(table.get_node("DealerHall"))
+		return
 	if suite=="wizard2":
 		await _wizard_reel(table.get_node("DealerHall"))
 		return
@@ -1044,6 +1047,79 @@ func _wizard_reel(stage: Node) -> void:
 		_fail("dealer changed offer")
 		return
 	print("WIZARD2_PASS ",offer)
+	get_tree().current_scene.queue_free()
+	_bindings.clear()
+	await get_tree().process_frame
+	get_tree().quit()
+
+# Branch-only study. Same physical turn and discard for both revisions.
+# Keep the first shot on the play camera. All cuts after that affect QA only.
+func _costume_reel(stage: Node) -> void:
+	var actor = stage.body_study
+	var cam: Camera3D = stage.camera
+	var offer := RunState.current_offer_ids.duplicate()
+	var log_file := FileAccess.open(evidence.path_join("performance.tsv"),FileAccess.WRITE)
+	var cloth := FileAccess.open(evidence.path_join("cloth.tsv"),FileAccess.WRITE)
+	for tick in range(336):
+		if tick==12:
+			table.offer_buttons[0].grab_focus()
+		if tick==54:
+			table.offer_buttons[1].grab_focus()
+		if tick==89:
+			table.offer_buttons[1].release_focus()
+		if tick==96:
+			stage.set_process(false)
+			for item in table.get_children():
+				if item is CanvasItem:
+					item.hide()
+			actor.say("")
+			actor.act(3.0,true,false)
+			actor.react_to("suspicion")
+		if tick>=96:
+			var t := tick-96
+			var pick := 1 if t<48 else 0
+			var start := 8 if t<48 else (55 if t<96 else (110 if t<168 else 182))
+			var p := clampf(float(t-start)/30.0,0.0,1.0)
+			var beat := maxf(0.0,sin(PI*p))
+			var yaw := 0.153*(smoothstep(1.0,17.0,t)-2.0*smoothstep(39.0,63.0,t)+smoothstep(77.0,96.0,t))
+			if tick>=192:
+				var k := float((tick-192)%72)
+				yaw = 0.15*(smoothstep(0.0,14.0,k)-2.0*smoothstep(19.0,37.0,k)+smoothstep(49.0,71.0,k))
+			actor.act(1.0/24.0,true,false)
+			actor.aim(yaw,0.064*beat-0.014)
+			actor.pose(5.1+t/24.0,pick,beat,p)
+			stage._update_contact()
+			if tick<192:
+				cam.position = Vector3(0,3.43,2.75)
+				cam.look_at(Vector3(0,3.16,-2.19))
+				cam.fov = 37.0
+			elif tick<264:
+				cam.position = Vector3(-1.55,4.23,2.39)
+				cam.look_at(Vector3(-0.18,3.94,-2.19))
+				cam.fov = 23.5
+			else:
+				cam.position = Vector3(2.15,3.53,1.95)
+				cam.look_at(Vector3(1.15,2.70,-2.17))
+				cam.fov = 24.5
+		await RenderingServer.frame_post_draw
+		var image := get_viewport().get_texture().get_image()
+		var file := "take_%03d.webp" % tick
+		if image==null or image.save_webp(evidence.path_join(file),true,0.975)!=OK:
+			_fail(file)
+			return
+		if tick in [0,31,88,96,119,166,192,220,248,264,293,319,335]:
+			image.save_png(evidence.path_join("still_%03d.png" % tick))
+		var skeleton: Skeleton3D = actor.rig
+		log_file.store_line(str(tick,"\t",cam.global_transform,"\t",cam.fov,"\t",skeleton.get_bone_global_pose(actor.head),"\t",skeleton.get_bone_global_pose(actor.wrists[0]),"\t",skeleton.get_bone_global_pose(actor.wrists[1])))
+		cloth.store_line(str(tick,"\t",actor.hood_angles,"\t",actor.compression,"\t",actor.drape.delta_bind[11],"\t",actor.drape.delta_bind[26],"\t",actor.contact_residual))
+		if tick%24==0:
+			print("COSTUME_FRAME ",tick)
+	log_file.close()
+	cloth.close()
+	if RunState.current_offer_ids!=offer:
+		_fail("costume changed offer")
+		return
+	print("COSTUME_PASS frames=336 ",offer)
 	get_tree().current_scene.queue_free()
 	_bindings.clear()
 	await get_tree().process_frame
