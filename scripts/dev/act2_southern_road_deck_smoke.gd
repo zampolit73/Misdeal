@@ -111,12 +111,12 @@ func _run() -> void:
 			boss_art = load("res://assets/pixel/act2_southern_road/cards/act2_gart_xiii.webp") as Texture2D
 			_check(boss_art != null and boss_art.get_size() == Vector2(1254, 627), "approved XIII imports")
 			var boss_offer := host.screen.get_node("Offer_" + RUN.BOSS_ID) as Button
-			_check(boss_offer.get_node("Art").texture == boss_art and boss_offer.get_node("DS3Roman").text == "XIII" and boss_offer.get_node("Type").text == "БОСС", "actual XIII uses approved face and boss label")
+			_check(_bound_source(boss_offer, boss_art) and boss_offer.get_node("DS3Roman").text == "XIII" and boss_offer.get_node("Type").text == "БОСС", "actual XIII uses approved face and boss label")
 			_check_printed_offer(host, boss_offer, card)
 			_check(boss_offer.position.is_equal_approx(Vector2(640 - offer_size.x / 2, 329)), "XIII centered in original slot")
 			_check(host._inspect_card(boss_offer, card, "БОСС"), "actual XIII reader opens")
 			var boss_reader: Control = host.screen.get_node("JourneyCardReader")
-			_check(boss_reader.lore_art.texture == boss_art and not host.choose_card(card.id), "XIII reader retains exact art and prevents premature choice")
+			_check(boss_reader.lore_art.texture == boss_offer.get_node("Art").texture and not host.choose_card(card.id), "XIII reader retains exact art and prevents premature choice")
 			boss_reader.close()
 			await process_frame
 			await process_frame
@@ -268,11 +268,11 @@ func _verify_table(host: Control) -> void:
 				_check(native_card.art_path == card.art_path, "shared Red Sails card resource path: " + card.id)
 		_check(approved != null and approved.get_size() == expected_size, "approved art imports: " + card.id)
 		var offer: Button = host._offer_card(card, Vector2(15, 235), 1)
-		_check(approved != null and offer.get_node("Art").texture == approved, "approved offer face: " + card.id)
+		_check(approved != null and _bound_source(offer, approved), "approved offer face: " + card.id)
 		_check_printed_offer(host, offer, card)
 		_check(host._inspect_card(offer, card, "ЮЖНАЯ ДОРОГА"), "reader opens: " + card.id)
 		reader = host.screen.get_node("JourneyCardReader")
-		_check(approved != null and reader.lore_art.texture == approved, "approved reader art: " + card.id)
+		_check(approved != null and reader.lore_art.texture == offer.get_node("Art").texture, "approved reader art: " + card.id)
 		if card.has("fight") and card.id != RUN.BOSS_ID:
 			_check(reader.lore_kind.text.contains("+5%") and reader.lore_body.text.contains("45%"), "recovery rule: " + card.id)
 		reader.close()
@@ -295,6 +295,13 @@ func _verify_table(host: Control) -> void:
 		var preview: String = host.PRINTED_PREVIEWS.for_card(RUN.BOSS, facts)
 		_check(preview.contains("арбалетчик") == wave.has("Арбалетчик") and preview.contains("один") == (wave.size() == 1), "boss preview matches actual reserve")
 		boss.free()
+
+func _bound_source(slot: Button, original: Texture2D) -> bool:
+	var art := slot.get_node("Art") as TextureRect
+	var surface := slot.get_node_or_null("SouthernPrint") as SubViewport
+	if not pilot or DisplayServer.get_name() == "headless" or OS.get_environment("MISDEAL_CARDS80") == "0":
+		return surface == null and art.texture == original
+	return surface != null and surface.get_node("Ink").texture == original and art.texture == surface.get_texture()
 
 func _check_printed_offer(host: Control, offer: Button, card: Dictionary) -> void:
 	var printed := preload("res://scripts/ui/tarot_printed_face.gd")
