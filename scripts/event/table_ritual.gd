@@ -96,6 +96,9 @@ func _mount(event: Control) -> void:
 	var body := surface.get_node("Description") as Label
 	# Clear the cup and both flames while the player reads the price.
 	var lift := 38 if id not in ["whispering_well","black_altar"] else (32 if id=="black_altar" else 0)
+	if id in ACT_ONE.FINALE:
+		# The upper edge of the balance and the lit wicks must clear both lines.
+		lift = 63
 	_place(title, Rect2(256,204-lift,768,34), 25)
 	_place(quote, Rect2(145,238-lift,990,24), 18)
 	_place(body, Rect2(123,262-lift,1034,44), 16)

@@ -5,7 +5,7 @@ var scrolls: Array[Node3D] = []
 var candles: Array[Node3D] = []
 var flames: Array[Node3D] = []
 var handles: Array[Node3D] = []
-var heights := [.56,.72,.49]
+var heights := [.463,.532,.384]
 var bell: Node3D
 var clasp: Node3D
 var change: Array[Node3D] = []
@@ -170,7 +170,7 @@ func _snuff(idx: int) -> void:
 		flames[i].position.y = .234+h*.98
 		flames[i].visible = i!=idx or t<.526
 		flames[i].rotation.z = .108*sin(age*9.+i)-.46*beat(.28,.548,1.17)
-		flames[i].scale.y = 1.+.119*sin(age*17.+4.*i)
+		flames[i].scale.y = .93+.102*sin(age*17.+4.*i)
 	hold(0,handles[0],Vector3(0.,0.,-.156))
 	if take:
 		hold(1,bell,Vector3(.54,.409,0),.48)

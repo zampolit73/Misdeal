@@ -36,6 +36,26 @@ func _roll(tag: String) -> void:
 			return
 	fail("seed")
 
+func _reading_gap(event: Node, camera: Camera3D, show: RefCounted) -> float:
+	# Compare the projected, visible meshes and the description in the
+	# same UI coordinates even when the hall uses a smaller viewport.
+	var surface: Node = event.get_node("Panel") if event.has_node("Panel") else event
+	var label := surface.get_node("Description") as Label
+	var canvas_h := label.get_viewport_rect().size.y
+	var scale_y := canvas_h/camera.get_viewport().get_visible_rect().size.y
+	var top := canvas_h
+	var count_visible := 0
+	for piece: MeshInstance3D in show.ash.faces:
+		if not piece.is_visible_in_tree(): continue
+		count_visible += 1
+		var box := piece.get_aabb()
+		var pose := piece.global_transform
+		for i in 8:
+			var world := pose*box.get_endpoint(i)
+			top = minf(top, camera.unproject_position(world).y*scale_y)
+	if count_visible==0: return -1.
+	return top-label.get_global_rect().end.y
+
 func _record(take: int,tag: String) -> void:
 	var slot := take
 	var count: int = SHOTS[story].size()
@@ -116,6 +136,9 @@ func _record(take: int,tag: String) -> void:
 			if props.cabinet.outcome!="" or props.cabinet.payment!=0: return fail("prop spoiler")
 			if RunState.has_event_outcome(story) or RunState.gold!=cash: return fail("premature choice")
 			if not cards[slot].has_focus() or deal.delivered!=full or (not fast and deal.dealt_touch!=full): return fail("deal or focus")
+			var gap := _reading_gap(event,camera,props.cabinet)
+			print("READING_GAP ",tag," ",gap)
+			if gap<1.: return fail("item covers rules")
 			shot("open")
 			for b in cards:
 				var page := b.get_node("TablePrint") as Control
