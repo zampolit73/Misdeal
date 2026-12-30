@@ -250,6 +250,12 @@ func _process(_delta: float) -> void:
 	# As a child we run after the dealer has applied the current card focus.
 	# Leave the animation clock with RoadPresentation, including the F4 pause.
 	var pose: Transform3D = _rest_view.affine_inverse() * _stage.camera.transform
+	# Scale the incoming ray, not the coordinates of the painted panorama.
+	# A narrower lens otherwise stretches the last texel beyond the trees.
+	# The inverse transform projects the travellers through the same lens.
+	var cone := Traffic.FOCAL * tan(deg_to_rad(_stage.camera.fov * 0.5)) / 360.0
+	pose.basis.x *= cone
+	pose.basis.y *= cone
 	if not pose.is_equal_approx(_last_view):
 		_follow_camera(pose)
 

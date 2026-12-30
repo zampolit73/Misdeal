@@ -432,6 +432,13 @@ func _road_portrait(deck: Control) -> void:
 		cam.fov = 17.5
 		cam.rotate_object_local(Vector3.RIGHT,0.239)
 		await RenderingServer.frame_post_draw
+		if i in [18,47]:
+			# Both shoulders should see the same narrow cone as the portrait.
+			# Using the seated 45-degree projection exposed the panorama edge.
+			var axes: Basis = deck.road_view.country.finish.get_shader_parameter("view_axes")
+			var ratio := tan(deg_to_rad(cam.fov*0.5))/tan(PI/8.0)
+			assert(is_equal_approx(axes.x.length(),ratio) and is_equal_approx(axes.y.length(),ratio))
+			assert(is_equal_approx(axes.z.length(),1.0))
 		var img := get_viewport().get_texture().get_image()
 		assert(img.save_webp(target.path_join("road_face_%03d.webp" % i),true,0.96) == OK)
 	print("ROAD_PORTRAIT_PASS frames=72 fps=24")
