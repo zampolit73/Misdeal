@@ -1444,6 +1444,91 @@
   ],
   "new_resources": [
     {
+      "id": "seamstress-weave-shader",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project",
+      "revision": "5ce9c3c0f65f17721353bd7bc1d28481f48403c7",
+      "obtained_on": "2026-12-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "source_url": "https://github.com/zampolit73/Misdeal/blob/5ce9c3c0f65f17721353bd7bc1d28481f48403c7/shaders/banner_weave.gdshader",
+      "rights_review": "Seamstress standard originally added in 239b15212939b9261c700dd5bc304471aa7639ab. The project cloth shader draws the worn sun, weave, edge and reverse on the existing thread map and follows the in-game standard. See Seamstress in the visual registry. Checked the source patch, runtime texture inputs and exact file hash. Godot shader source only. No new external resource, shader include or library. Existing source artwork retains its own provenance.",
+      "evidence": "docs/VISUAL_ASSET_REGISTRY.md",
+      "files": {
+        "shaders/banner_weave.gdshader": "049a0550b21f10ac1058af528190ca99f9410073a040ed831a84b8115b00efc7"
+      }
+    },
+    {
+      "id": "bone-shepherd-v2-shader",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project",
+      "revision": "93daef1cf4f0de2533bd95499cdd06a7270c1c6a",
+      "obtained_on": "2026-12-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "source_url": "https://github.com/zampolit73/Misdeal/blob/93daef1cf4f0de2533bd95499cdd06a7270c1c6a/shaders/bone_shepherd.gdshader",
+      "rights_review": "PR #178. Authored regions for the lantern, stream, bell, fog and sky on the existing bone_shepherd_v1 plate. Uses the encounter clock and existing warning state. Checked the source patch, runtime texture inputs and exact file hash. Godot shader source only. No new external resource, shader include or library. Existing source artwork retains its own provenance.",
+      "evidence": "docs/qa/arena_scale_pass/bone_shepherd_v2.md",
+      "files": {
+        "shaders/bone_shepherd.gdshader": "e65fa0b4419388364e9fede5c4c882fb317e3fc138029c9ff64457959973f509"
+      }
+    },
+    {
+      "id": "court-of-the-mute-v2-shader",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project",
+      "revision": "ae0be62dbd0415c44cf95d2514968a0c441c44ba",
+      "obtained_on": "2026-12-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "source_url": "https://github.com/zampolit73/Misdeal/blob/ae0be62dbd0415c44cf95d2514968a0c441c44ba/shaders/court_of_the_mute.gdshader",
+      "rights_review": "PR #177. Inlay, standards, scales and fire in the existing D271 throne room, driven by the verdict. Uses the project hall and region mask. Checked the source patch, runtime texture inputs and exact file hash. Godot shader source only. No new external resource, shader include or library. Existing source artwork retains its own provenance.",
+      "evidence": "docs/qa/arena_scale_pass/court_of_the_mute_v2.md",
+      "files": {
+        "shaders/court_of_the_mute.gdshader": "23db187d28a25e4f10df909c43f1fab1387b654ff1ef5a478b9b74745ceaf536"
+      }
+    },
+    {
+      "id": "death-wager-v2-shader",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project",
+      "revision": "4080b4f6d5c8ca7a6f4ae8b009307810cb561914",
+      "obtained_on": "2026-12-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "source_url": "https://github.com/zampolit73/Misdeal/blob/4080b4f6d5c8ca7a6f4ae8b009307810cb561914/shaders/death_wager.gdshader",
+      "rights_review": "PR #179. The clocked coin, spectators and balances are local procedural geometry and sample the approved Death Wager plate. See Death Wager V2 in the visual registry. Checked the source patch, runtime texture inputs and exact file hash. Godot shader source only. No new external resource, shader include or library. Existing source artwork retains its own provenance.",
+      "evidence": "docs/qa/arena_scale_pass/death_wager_v2.md",
+      "files": {
+        "shaders/death_wager.gdshader": "31b8cff9a6408c5acbe55928069405b9f8706132de2f3cb1c9c498332290c631"
+      }
+    },
+    {
+      "id": "firing-square-v2-shader",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project",
+      "revision": "ed0404a2a8f0f8476b762a743c304932579d3379",
+      "obtained_on": "2026-12-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "source_url": "https://github.com/zampolit73/Misdeal/blob/ed0404a2a8f0f8476b762a743c304932579d3379/shaders/firing_square.gdshader",
+      "rights_review": "PR #175. The project shader deforms the original firing_square_v1 courtyard and uses its existing region mask for the hanging cage, standards, fire and paving. Checked the source patch, runtime texture inputs and exact file hash. Godot shader source only. No new external resource, shader include or library. Existing source artwork retains its own provenance.",
+      "evidence": "docs/qa/arena_scale_pass/firing_square_v2.md",
+      "files": {
+        "shaders/firing_square.gdshader": "db685edb9ee9107101b50e853bbdf09d74ff70f41ccc7a7452a8565738c18cbb"
+      }
+    },
+    {
       "id": "wizard-2-keeper-goldwork",
       "status": "verified",
       "origin": "generated",
