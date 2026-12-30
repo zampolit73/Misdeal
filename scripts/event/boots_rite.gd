@@ -41,7 +41,11 @@ func _cue(key: String, clip: String, db: float, pitch: float) -> void:
 func _reach(h: int, goal: Vector3, t: float, start:=.192, release:=1.053, curl:=.421) -> void:
 	var w := smoothstep(start-.177,start,t)*(1.-smoothstep(release,release+.177,t))
 	if w<=0.: return
-	hands.reach(h,w,goal+Vector3.UP*.243*sin(w*PI),curl,.89,.213)
+	# Climb beside the outer edge first, then cross the rim. GRASP blends
+	# the wrist by w, so the apex must arrive before the midpoint of the reach.
+	var side := 2.*h-1.
+	var arc := Vector3(.673*side,.686 if h==0 else 1.312,0.)*sin(w*PI)
+	hands.reach(h,w,goal+arc,curl,.89,.213)
 	if w>.999:
 		targets[h] = goal
 		holding[h] = true
@@ -78,7 +82,7 @@ func _pay(t: float) -> void:
 	# Keep the wrist above its rim while the mouth is over the table.
 	var bag := kit.purse
 	var out := smoothstep(.202,.441,t)*(1.-smoothstep(.842,1.061,t))
-	var high := smoothstep(.193,.314,t)*(1.-smoothstep(.968,1.072,t))
+	var high := smoothstep(.171,.299,t)*(1.-smoothstep(.971,1.088,t))
 	var pour := smoothstep(.39,.486,t)*(1.-smoothstep(.786,.862,t))
 	bag.visible = t>=.18 and t<=1.08
 	bag.position = Vector3(lerpf(.90,.114,smoothstep(0.,.64,out)),.867+.492*high,lerpf(-.92,.02,smoothstep(.52,1.,out)))
@@ -130,9 +134,10 @@ func advance(age: float,t: float) -> void:
 		"passed":
 			for k in 2:
 				var pull := smoothstep(.252,.534,t-.114*k)
-				var draw := smoothstep(.57,.939,t-.079*k)
+				var draw := smoothstep(.437,.946,t-.061*k)
 				var side := 2.*k-1.
-				_pose(k,Vector3(-.189*side,0.,-.251)*draw,0.,side*lerpf(.26-.078*k,.091,draw),pull*(.684-.976*draw),fill)
+				# Leave the pairs beside the spread, clear of the mantle.
+				_pose(k,Vector3(.356*side,0.,.168)*draw,0.,side*lerpf(.26-.078*k,.091,draw),pull*(.684-.976*draw),fill)
 				_take(k,t)
 				if t>.41+.14*k: _cue("cinch"+str(k),"paper",-14.,.691+.106*k)
 		_:

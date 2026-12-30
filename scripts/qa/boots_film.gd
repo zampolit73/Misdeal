@@ -112,7 +112,7 @@ func _record(tag: String, movie: bool) -> void:
 			for finger in 5:
 				var pad: Vector3 = prop.kit.pairs[1].to_local(prop.hands.pad(1,finger))
 				for side: int in [-1,1]:
-					if pad.y<1.08 and Vector2(pad.x-.344*side,pad.z+.068-.028*side).length()<.24: return fail("hand through boot")
+					if pad.y<1.08 and Vector2(pad.x-.344*side,pad.z+.068-.028*side).length()<.24: return fail("hand through boot %d %d %s"%[index-chosen,finger,pad])
 			var falling := false
 			for coin in prop.kit.coins:
 				if coin.visible and coin.position.y>.13: falling = true
@@ -129,7 +129,10 @@ func _record(tag: String, movie: bool) -> void:
 			for k in 2:
 				var advanced: bool = presentation.kit.pairs[k].position.z>0.
 				if advanced!=(slot==k): return fail("pair moved")
-				if tag=="passed" and presentation.kit.ties[k].scale.y>.72: return fail("loose tie")
+				if tag=="passed":
+					var seat: Vector3 = presentation.kit.pairs[k].position
+					if absf(seat.x)<1.5 or seat.z<-.1: return fail("mantle clearance")
+					if presentation.kit.ties[k].scale.y>.72: return fail("loose tie")
 		if index==chosen+78:
 			var rite: RefCounted = props.footwear
 			print("HAND ",tag," ",rite.samples," ",rite.grip_error," SOLE ",rite.lowest)
