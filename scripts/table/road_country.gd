@@ -58,6 +58,7 @@ render_mode unshaded;
 uniform int stop_id;
 uniform float hours;
 uniform float gust;
+uniform float passage;
 uniform mat3 view_axes;
 uniform vec3 eye;
 uniform float focal;
@@ -157,17 +158,34 @@ void fragment(){
 			+area(p,vec2(1134.0,302.0),vec2(99.0,28.0));
 		p.x+=stalks*(gust*2.6+1.5*sin(0.042*p.x+0.067*p.y+2.41*t));
 		p.y+=0.65*stalks*cos(0.046*p.x+2.3*t);
+		// A gust moves across the furrows before it catches the ears.
+		float wave=sin(0.069*p.x+0.131*p.y-3.04*t+0.87*gust);
+		float steppe=stalks*0.5*(1.0+sin(0.017*p.x+0.045*p.y-1.75*t));
+		p.x+=steppe*2.1*wave;
+		p.y+=steppe*1.2*cos(0.044*p.x-2.34*t);
 		float run=0.026*p.x+0.092*p.y-1.39*t+0.52*gust;
 		shade=stalks*(0.05+0.045*sin(run)+0.021*sin(1.93*run));
 		vec2 sun=(p-vec2(978.0,212.0))/vec2(95.0,62.0);
 		glow=0.24*exp(-dot(sun,sun));
 		// Wind runs down the rows before it reaches the close ears.
 		float band=sin(0.013*p.x+0.038*p.y-1.12*t+0.45*gust);
-		shade+=stalks*0.12*smoothstep(-0.3,1.0,band);
+		shade+=steppe*(0.077*wave-0.05)+stalks*0.12*smoothstep(-0.3,1.0,band);
 	}else if(stop_id==1){
+		// The moored boat settles on a long swell. Keep the stone quay
+		// and trees still, with the flag free to stream from its fixed halyard.
+		float roll=0.012*sin(1.68*t)+0.005*sin(2.56*t+1.0);
+		float heave=2.3*sin(1.68*t+0.8)+0.72*sin(3.43*t);
+		float boat_mask=(1.0-smoothstep(336.0,406.0,p.x))*(1.0-smoothstep(403.0,421.0,p.y));
+		vec2 offset=p-vec2(217.0,398.0);
+		p+=boat_mask*(vec2(-offset.y,offset.x)*roll+vec2(1.7*sin(t*1.19),heave));
+		float tip=smoothstep(252.0,337.0,p.x)*area(p,vec2(300.0,144.0),vec2(79.0,37.0));
+		p.y+=tip*(7.4*sin(0.071*p.x-5.8*t)+4.3*gust);
+		p.x+=tip*2.34*sin(0.137*p.x-4.2*t);
 		// The foot of the sail stays on deck and the hull stays rigid.
 		float sail=area(p,vec2(248.0,246.0),vec2(86.0,112.0));
-		p.x+=sail*(2.65*gust+sin(0.063*p.y+1.73*t));
+		p.x+=sail*(5.6*gust+1.9*sin(0.063*p.y+1.73*t));
+		float arc=sin(0.055*p.x-2.3*t+0.011*p.y);
+		shade+=sail*(0.047+0.090*arc+0.028*sin(0.133*p.x-3.1*t));
 		water=smoothstep(409.0,426.0,p.y)*(1.0-smoothstep(443.0,540.0,p.y))
 			*(1.0-smoothstep(825.0,984.0,p.x));
 		// Windows on the quay reflect in a second stretch of water.
@@ -189,6 +207,9 @@ void fragment(){
 		glow+=area(p,vec2(199.0,367.0),vec2(74.0,52.0))*(0.098+0.028*sin(3.3*t));
 		glow+=(0.11+0.032*sin(4.0*t))*area(p,vec2(1017.0,218.0),vec2(93.0,104.0));
 	}else{
+		// The watch standard is stitched to the lintel.
+		float hem=smoothstep(61.0,184.0,p.y)*area(p,vec2(1096,133),vec2(22,62));
+		p.x+=hem*(4.2*gust+2.45*sin(0.091*p.y-3.32*t));
 		float fire=area(p,vec2(321.0,333.0),vec2(44.0,40.0));
 		float torch=area(p,vec2(1068.0,348.0),vec2(28.0,38.0));
 		p.y+=torch*2.3*sin(13.9*t+0.23*p.x);
@@ -227,7 +248,24 @@ void fragment(){
 	ink*=0.71+0.20*reveal+0.09*shelter;
 	if(stop_id==1){
 		ink+=vec3(0.024,0.064,0.094)*smoothstep(361.0,420.0,p.y);
+		// The attic light follows the boat. A shadow crosses the ground floor.
+		float crossing=passage;
+		float arriving=smoothstep(1.25,1.82,crossing)*(1.0-smoothstep(8.5,9.7,crossing));
+		float lamp=area(p,vec2(1079.0,276.0),vec2(14.0,17.0));
+		float inner=area(p,vec2(1079.0,276.0),vec2(6.0,8.0));
+		ink+=vec3(0.95,0.51,0.115)*arriving*(0.25*lamp+inner*0.46);
+		float window_mask=area(p,vec2(1085.0,309.0),vec2(48.0,23.0));
+		float walk=area(p,vec2(1013.0+crossing*17.0,309.0),vec2(6.5,17.5));
+		ink*=1.0-0.56*window_mask*walk;
+		float cabin=area(p,vec2(172.0,365.0),vec2(37.0,18.0));
+		ink+=vec3(0.15,0.085,0.034)*cabin*(0.96+0.17*sin(t*4.72));
 	}else if(stop_id==2){
+		float closing=smoothstep(5.2,7.0,passage)*(1.0-smoothstep(15.0,17.8,passage));
+		float stall=area(p,vec2(173,329),vec2(136,74));
+		ink*=1.0-stall*closing*0.48;
+		float dusk=area(p,vec2(991,200),vec2(134,34));
+		float windows=smoothstep(0.49,0.86,ink.r)*smoothstep(0.14,0.51,ink.r-ink.b);
+		ink+=vec3(0.39,0.21,0.06)*dusk*windows*(0.55+0.45*sin(p.x*0.048-t*1.32));
 		float light=area(p,vec2(1154.0,242.0),vec2(55.0,76.0));
 		ink+=vec3(0.22,0.101,0.027)*light*(0.9+0.1*sin(5.3*t));
 	}else if(stop_id==3){
@@ -366,6 +404,7 @@ func advance(delta: float) -> void:
 	finish.set_shader_parameter("gust",breeze)
 	finish.set_shader_parameter("cloud",sunlight)
 	traffic.sample(chapter,hours,breeze,pavilion.lamp.rotation.z)
+	finish.set_shader_parameter("passage",traffic.age)
 	_stage._window_key.light_energy = (2.12+0.66*sunlight)*(0.71 if chapter==3 else 1.0)
 	var light: Vector3 = GRADE[chapter]
 	var incident := Vector4(light.x,light.y,light.z,0.85+sunlight*0.15)

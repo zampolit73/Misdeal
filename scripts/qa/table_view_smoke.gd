@@ -192,7 +192,9 @@ func _road() -> void:
 	assert(not table.has_node("HudPanel/HallDecor"))
 	assert(glass.scale == Vector2.ONE and table.get_node("SquadButton").modulate.a == 1.0)
 	var frozen: float = view.country.hours
+	var paused_traffic: float = view.country.traffic.age
 	await _shot("Misdeal_Road_2D")
+	assert(paused_traffic == view.country.traffic.age)
 	assert(frozen == view.country.hours and not view._landscape.visible)
 	await _key()
 	assert(dealer.visible and view.stage == dealer and not deck._offer_paint.visible)
@@ -283,7 +285,16 @@ func _road_stops(deck: Control) -> void:
 	deck.route = fixture
 	for i in range(1,14):
 		if i in [1,4,5,8,9,12,13]:
+			var arrival: float = world.traffic._arrival
+			var clock: float = world.traffic.age
 			deck._show_offers()
+			# Deals within one view and F4 must not replay a crossing.
+			if i in [4,8,12]:
+				assert(arrival == world.traffic._arrival and clock == world.traffic.age)
+			if i in [5,9,13]:
+				assert(is_zero_approx(world.traffic.age))
+			assert(world.traffic.mouse_filter == Control.MOUSE_FILTER_IGNORE)
+			assert(world.traffic._props.size() == (2 if i in [9,12] else 4))
 			assert(view.stage == dealer and view.slot == i)
 			assert(world.chapter == (0 if i<=4 else (1 if i<=8 else (2 if i<=12 else 3))))
 			assert(world.pavilion.harvest.visible == (i<=4))
@@ -353,6 +364,9 @@ func _road_stops(deck: Control) -> void:
 			var sun: float = world.pavilion.finish.get_shader_parameter("sunlight")
 			assert(sun>0.49 and is_equal_approx(sun,world.finish.get_shader_parameter("cloud")))
 			assert(crowd.stop == place)
+			assert(is_equal_approx(crowd.age,world.finish.get_shader_parameter("passage")))
+			if frame == 33:
+				print("ROAD_ACTIVITY place=",place," age=",crowd.age," draws=",Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
 			var train: Vector2 = world.pavilion.finish.get_shader_parameter("train")
 			assert(train.is_finite() and train.length() < 2.0)
 			excursion = maxf(excursion,train.distance_to(initial_train))

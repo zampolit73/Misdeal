@@ -23,7 +23,67 @@ var _cels := {}
 var _seller: Texture2D
 
 
+const Carriers := preload("res://scripts/table/road_travellers.gd")
+const TRAVEL := "res://assets/pixel/travel/act2_batch"
+const HARVEST := {
+	"driver":"6/flag/carter_reins", "grain":"3/share/grain",
+	"cart":"2/bed/cart", "farmer":"3/share/carter_carry",
+}
+const FERRY := {
+	"boat":"2/fish/boat", "hull_front":"2/fish/hull_front",
+	"rower_0":"2/fish/rower_0", "rower_1":"2/fish/rower_1",
+}
+const STALL := {"food":"4/market/merchant_food","gear":"4/market/merchant_gear"}
+var _team := Carriers.new(self)
+var _props := {}
+var _mist: GradientTexture2D
+var _arrival := 0.0
+var age := 0.0
+
+
+func _prepare(place: int) -> void:
+	# Raw WebPs are already in Travel's export family. Decode once per
+	# visit and retain only small mipmapped copies for the current stop.
+	_props.clear()
+	var set_art: Dictionary = [HARVEST,FERRY,STALL,HARVEST][place]
+	for key in set_art:
+		var path := TRAVEL+String(set_art[key])+".webp"
+		var image := Image.new()
+		if not FileAccess.file_exists(path) or image.load_webp_from_buffer(FileAccess.get_file_as_bytes(path)) != OK:
+			push_warning("Missing roadside art: "+path)
+			_props.clear()
+			return
+		var ratio := minf(1.0,256.0/maxi(image.get_width(),image.get_height()))
+		if ratio<1.0 and key not in ["driver","cart","rower_0","rower_1"]:
+			image.resize(roundi(image.get_width()*ratio),roundi(image.get_height()*ratio),Image.INTERPOLATE_BILINEAR)
+		_props[key] = _filtered(image)
+
+
+static func passage(elapsed: float, place: int) -> float:
+	# An immediate arrival, then variable intervals. Seekable with no RNG,
+	# timers or deferred work. A new deal in this chapter keeps the clock.
+	var span := 34.0+place*1.25
+	var trip := floori(elapsed/span)
+	var offset := 0.0 if trip==0 else 5.5+5.5*sin(2.38*trip+place)
+	return elapsed-trip*span-offset
+
+
+func _glow(center: Vector2, radius: float, color: Color) -> void:
+	draw_texture_rect(_mist,Rect2(center-Vector2.ONE*radius,Vector2.ONE*radius*2.0),false,color)
+
+
+func _dash(a: Vector2, b: Vector2, color: Color, width: float) -> void:
+	var edge := (b-a).normalized().orthogonal()*(width*0.5)
+	draw_primitive([a-edge,b-edge,b+edge,a+edge],[color,color,color,color],[])
+
+
 func _ready() -> void:
+	_mist = GradientTexture2D.new()
+	_mist.gradient = Gradient.new()
+	_mist.gradient.colors = PackedColorArray([Color.WHITE,Color(1,1,1,0)])
+	_mist.fill = GradientTexture2D.FILL_RADIAL
+	_mist.fill_from = Vector2(0.5,0.5)
+	_mist.fill_to = Vector2(1.0,0.5)
 	# Keep mip chains local to these small silhouettes. Never filter across
 	# cell boundaries or modify the atlas used by the battle renderer.
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
@@ -69,6 +129,10 @@ func sample(place: int, hours: float, wind: float, hang: float) -> void:
 	var frame := floori(24.0*hours)
 	if frame==_frame and place==stop:
 		return
+	if _frame<0 or stop!=place:
+		_arrival = hours
+		_prepare(place)
+	age = passage(maxf(0.0,hours-_arrival),place)
 	_frame = frame
 	time = hours
 	stop = place
@@ -89,6 +153,7 @@ func _draw() -> void:
 			_smoke(Vector2(1118,223),Color(0.83,0.73,0.70,0.12))
 			_reflections()
 			_wharf()
+			_ferry_life()
 		2:
 			_bunting()
 			_market()
@@ -129,30 +194,69 @@ func _actor(role: String, foot: Vector2, height: float, facing: int, cycle: floa
 		Rect2(0,0,96,visible_rows),LIGHT[stop]*light)
 
 
+func _convoy(t: float, mounted: bool) -> void:
+	if t<0.0 or t>10.0 or _props.is_empty():
+		return
+	# The road curves towards the viewer. Its projected speed grows
+	# in proportion to the team. Distance drives both contact and tread.
+	var gate := stop==3
+	var speed := 71.0 if mounted else 59.0
+	var distance := t*speed
+	var start := 0.54 if gate else 0.47
+	var growth := 0.00125
+	var scale_px := start+growth*distance
+	var travel := distance*(start+scale_px)*0.5
+	var x := (935.0 if gate else 868.0)+travel
+	if x>1320.0:
+		return
+	var y := 324.0+0.231*travel+0.00048*travel*travel
+	var tone := Color(1.18,0.99,0.83)
+	if gate:
+		y = 397+0.078*travel+0.00048*travel*travel
+		var fire := exp(-pow((x-1070.0)/58.0,2.0))
+		tone = Color(0.79+0.56*fire,0.77+0.27*fire,0.91, smoothstep(0.0,0.80,t))
+	var unit := size/Vector2(1280,720)
+	_team.horse(_ground_point(Vector2(x,y))*unit,unit*scale_px,distance,mounted,_props,tone)
+	if not gate:
+		var run := t*80.0
+		var ahead := 0.68*run+18.0
+		var foot := Vector2(868+ahead,327+0.219*ahead+0.00052*ahead*ahead)
+		if foot.x<1220:
+			_team.dog(_ground_point(foot)*unit,unit*(0.82+run*0.00085),run,Color(1.18,1.04,0.90))
+
+
 func _fields() -> void:
-	# Out of the bend, down the rutted road, then behind the table rim.
-	# The lateral speed grows with apparent height as the company approaches.
+	# The distant grain porter is knee-deep in the ears by the farmhouse.
+	if not _props.is_empty() and age>=0.0 and age<15.0:
+		var unit := size/Vector2(1280,720)
+		var base := _ground_point(Vector2(386-23*age,315+0.72*sin(11.0*age)))
+		draw_set_transform(base*unit,0.026*sin(5.5*age),Vector2(-1,1)*unit)
+		var farmer: Texture2D = _props.farmer
+		draw_texture_rect_region(farmer,Rect2(-10,-27,20,27),
+			Rect2(Vector2.ZERO,farmer.get_size()*Vector2(1,0.68)),Color(1.24,1.05,0.87))
+	_convoy(age,false)
+	# The foot party follows the wain after the shafts have cleared.
 	for i in range(2,-1,-1):
-		var age := fposmod(time-2.35-i*1.38,18.0)
-		if age>8.0:
+		var delay := age-8.4-i*1.36
+		if delay<0 or delay>8.0:
 			continue
-		var u := age/8.0
+		var u := delay/8.0
 		var foot := Vector2(946,349).bezier_interpolate(Vector2(958,351),
 			Vector2(1013,385),Vector2(1035,430),u)
 		var opacity := smoothstep(0.0,0.14,u)*(1.0-smoothstep(0.84,1.0,u))
 		var sun := 0.91+0.08*sin(0.078*foot.x+time)
 		_actor([MEDIC,STANDARD,TRAPPER][i],foot,24.0+26.0*u,1,
-			age*0.76+0.28*i,true,Color(1.18,sun+0.13,sun,opacity))
+			delay*0.76+0.28*i,true,Color(1.18,sun+0.13,sun,opacity))
 
 
 func _wharf() -> void:
 	# The quay rail crosses in front of the porters' shins.
 	_actor(TRAPPER,Vector2(1128,341),28.0,-1,time*0.59,false,Color(1.17,1.04,0.95),9.0)
-	var age := fposmod(time,22.0)
-	var x := 1244.0-20.5*age
+	var walk := fposmod(time,22.0)
+	var x := 1244.0-20.5*walk
 	var sill := 343.0-0.026*(x-956.0)
 	var window := 0.5+0.5*cos((x-1080.0)*0.126)
-	_actor(MEDIC,Vector2(x,sill),26.0,-1,age*0.86,true,
+	_actor(MEDIC,Vector2(x,sill),26.0,-1,walk*0.86,true,
 		Color(1.01+0.40*window,1.02+0.21*window,1.0),8.0)
 
 
@@ -163,13 +267,13 @@ func _reflections() -> void:
 		var left := window.x < CENTER.x
 		for i in 11:
 			var phase := i*3.72+window.x
-			var age := fposmod(time*0.64+0.37*i+phase,1.0)
-			var glint := sin(PI*age)
+			var life := fposmod(time*0.64+0.37*i+phase,1.0)
+			var glint := sin(PI*life)
 			var span := (2.0+3.5*absf(sin(phase)))*glint
-			var point := window+Vector2(9.0*sin(phase+time)+4.0*sin(21.0*age),age*41.0)
+			var point := window+Vector2(9.0*sin(phase+time)+4.0*sin(21.0*life),life*41.0)
 			var base := project_point(point,18.0 if left else 36.0)
-			draw_line(base-Vector2(span,0),base+Vector2(span,0),
-				Color(1.0,0.73,0.41,0.64*glint),1.15,true)
+			_dash(base-Vector2(span,0),base+Vector2(span,0),
+				Color(1.0,0.73,0.41,0.64*glint),1.15)
 
 
 func _bunting() -> void:
@@ -203,31 +307,89 @@ func _cinders() -> void:
 	# Reduce the rise before the dialogue line, even on the strongest gust.
 	for i in 22:
 		var phase := i*4.87
-		var age := fposmod(time*(0.48+0.15*cos(phase))+i*0.618,1.0)
+		var life := fposmod(time*(0.48+0.15*cos(phase))+i*0.618,1.0)
 		var travel := 68.0+23.0*sin(phase)
-		var x := 321.0+12.0*sin(phase)+age*(26.0+18.0*breeze+8.0*cos(phase+time*3.7))
-		var tip := project_point(Vector2(x,345.0-travel*age),18.0)
-		var light := sin(PI*age)*(0.76+0.24*sin(11.0*time+phase))
-		draw_line(tip,tip+Vector2(-1.0-breeze,2.7-1.7*age),
+		var x := 321.0+12.0*sin(phase)+life*(26.0+18.0*breeze+8.0*cos(phase+time*3.7))
+		var tip := project_point(Vector2(x,345.0-travel*life),18.0)
+		var light := sin(PI*life)*(0.76+0.24*sin(11.0*time+phase))
+		draw_line(tip,tip+Vector2(-1.0-breeze,2.7-1.7*life),
 			Color(1.0,0.52+0.31*light,0.16,light),1.35,true)
 
 
 func _market() -> void:
-	# The copperware counter hides the lower part of the shopkeeper.
 	var unit := size/Vector2(1280,720)
-	var counter := _ground_point(Vector2(218,437))
-	draw_set_transform(counter*unit,0.009*sin(1.87*time),unit)
-	var height := 67.0+0.65*sin(2.4*time)
+	var close := smoothstep(5.2,7.0,age)*(1.0-smoothstep(15.0,17.8,age))
+	# A departing customer turns towards the scales. Mirror all three
+	# poses about the merchant's back, not the centre of each crop.
+	var dip := maxf(0.0,1.0-absf(age-2.03)*4.0)+maxf(0.0,1.0-absf(age-3.85)*4.0)
+	var counter := _ground_point(Vector2(231,363+dip*4.2+0.62*sin(2.4*time)+close*21))
 	if _seller != null:
-		var width := 109.0*_seller.get_width()/_seller.get_height()
-		draw_texture_rect_region(_seller,Rect2(-width*0.5,-height,width,height),
-			Rect2(0,0,_seller.get_width(),_seller.get_height()*0.61),Color(1.24,0.99,0.80))
+		var pose: Texture2D = _seller
+		if not _props.is_empty() and age>=2.03 and age<5.6:
+			pose = _props.food if age<3.85 else _props.gear
+		var width := 114.0*pose.get_width()/pose.get_height()
+		draw_set_transform(counter*unit,-0.012*sin(1.87*time),Vector2(-1,1)*unit)
+		draw_texture_rect(pose,Rect2(0,0,width,114),false,Color(1.24,1.0,0.82))
 	else:
-		_actor(TRAPPER,Vector2(218,476),104.0,1,time*0.69,false,Color.WHITE,39.0)
-	# People pass in front of the goods, below the pitched awnings.
-	var x := 486.0-34.0*fposmod(time,16.0)
-	_actor(MEDIC,Vector2(x,486),81.0,-1,time*0.67,true,Color(0.98,0.91,0.88))
-	_actor(TRAPPER,Vector2(1122,483),76.0,-1,time*0.64,false,Color(1.13,1.04,0.96))
+		_actor(TRAPPER,Vector2(202,465),104.0,-1,time*0.69,false,Color.WHITE,39.0)
+	if age>=0.0 and age<6.3:
+		var arrival := smoothstep(0.0,2.15,age)
+		var departure := smoothstep(3.94,6.3,age)
+		var x := 52.0+76.0*(arrival-departure)
+		var walking := age<2.15 or age>3.94
+		_actor(MEDIC,Vector2(x,453),78,1 if age<3.94 else -1,
+			age*0.78,walking,Color(1.0,0.91,0.88))
+	# A striped blind drops under its own weight behind the outer rail.
+	if close>0.0:
+		_blind(close,unit)
+	var walk := smoothstep(1.2,6.9,age)
+	if age>=0 and age<7.0:
+		_actor(TRAPPER,Vector2(1053+163*walk,464+5*walk),73,1,time*0.69,walk>0.0,Color(1.16,1.04,0.97))
+
+
+# Use the very same strip of weathered canvas as the open canopy. The
+# source points run along the painted seam in the 1280 x 720 panorama.
+const SEAM := [Vector2(77,234),Vector2(115,249),Vector2(148,258),
+	Vector2(181,265),Vector2(214,271),Vector2(243,274),Vector2(266,276)]
+
+
+func _blind(drop: float, unit: Vector2) -> void:
+	var sky := get_parent() as TextureRect
+	if sky == null or sky.texture == null:
+		return
+	draw_set_transform(Vector2.ZERO,0,unit)
+	var hem := PackedVector2Array()
+	var last := Vector2.ZERO
+	var last_uv := Vector2.ZERO
+	var travel := Vector2(1.35,1.0)*drop*38.0/Vector2(1280,720)
+	var dark := Color("5b4650")
+	var amber := Color("daa46c")
+	for i in SEAM.size():
+		var p: Vector2 = SEAM[i]
+		var uv := (p-Vector2(3,5))/Vector2(1280,720)
+		var top := _ground_point(Vector2(p.x,118.0+0.88*p.y))
+		var bow := 3.3*sin(i+time*1.77)+5.0*sin(i*0.55)
+		var end := top+Vector2(1.6*breeze,116+bow)*drop
+		if i>0:
+			var mid := (last+top)*0.5
+			var foot := (hem[i-1]+end)*0.5+Vector2(1,3)*drop
+			var center := (last_uv+uv)*0.5
+			draw_primitive([last,mid,foot,hem[i-1]],[dark,dark,amber,Color("865c44")],
+				[last_uv,center,center-travel,last_uv-travel],sky.texture)
+			draw_primitive([mid,top,end,foot],[dark,dark,Color("73524a"),amber],
+				[center,uv,uv-travel,center-travel],sky.texture)
+		last = top
+		last_uv = uv
+		hem.append(end)
+	for i in range(1,hem.size()):
+		var end := hem[i]
+		var start := hem[i-1]
+		var mid := (start+end)*0.5+Vector2(1,3)*drop
+		_dash(start,mid,Color("361c18"),4.4)
+		_dash(mid,end,Color("361c18"),4.4)
+		_dash(start,mid,Color("b6753a"),1.4)
+		_dash(mid,end,Color("d09954"),1.45)
+		_dash(end,end+Vector2(0,3.8*drop),Color("b47736"),2.1)
 
 
 func _checkpoint() -> void:
@@ -235,22 +397,24 @@ func _checkpoint() -> void:
 	# into the brazier's light and passes in front of the right guard.
 	var fire := 0.78+0.14*sin(8.7*time)+0.08*sin(13.9*time)
 	_actor(SPEAR,Vector2(967,397),41.0,1,time*0.61,false,Color(1.32,1.07,0.89))
-	_actor(GUARD,Vector2(1033,404),47.0,-1,time*0.72+0.45,false,
+	_actor(GUARD,Vector2(1020,396),47.0,-1,time*0.72+0.45,false,
 		Color(1.0+0.86*fire,0.94+0.37*fire,0.89))
+	_convoy(age-2.65,false)
+	_convoy(age,true)
 	for i in range(1,-1,-1):
-		var age := fposmod(time-10.24-1.72*i,16.0)
-		if age>8.0:
+		var delay := age-12.1-2.15*i
+		if delay<0 or delay>8.0:
 			continue
-		var u := age/8.0
+		var u := delay/8.0
 		var foot := Vector2(985+196*u,397+28*u+62*u*u)
 		var torch := fire*(1.0-smoothstep(0.0,67.0,absf(foot.x-1068.0)))
 		_actor(STANDARD if i==0 else SPEAR,foot,35+38*u,1,
-			age*0.82+0.3*i,true,Color(1.29+0.76*torch,1.02+0.34*torch,0.93,smoothstep(0.0,0.08,u)*(1.0-smoothstep(0.90,1.0,u))))
+			delay*0.82+0.3*i,true,Color(1.29+0.76*torch,1.02+0.34*torch,0.93,smoothstep(0.0,0.08,u)*(1.0-smoothstep(0.90,1.0,u))))
 
 
 func _birds() -> void:
 	var flight := fmod(time+4,31.0)
-	if flight>16 or stop==3:
+	if flight>16 or stop==3 or stop==1:
 		return
 	for i in 6:
 		var x := flight*86.0-23*i
@@ -268,14 +432,13 @@ func _smoke(origin: Vector2, tone: Color) -> void:
 	for i in 23:
 		var u := fmod(time*0.10+i/23.0,1.0)
 		var p := origin+Vector2(u*(43+11*breeze+9*sin(15*u+time)), -u*96)
-		draw_circle(p,2.2+13*u,Color(tone,tone.a*(1-u)),true,-1,true)
+		_glow(p,3.5+18*u,Color(tone,tone.a*1.56*(1-u)))
 
 
 func _atmosphere() -> void:
 	var power := 0.92+0.05*sin(time*6.8)+0.03*cos(time*14.7)
 	var halo := project_point(Vector2(141+_lamp*115,207),13.32)
-	for i in 12:
-		draw_circle(halo,69-i*4.9,Color(1,0.52,0.13,(0.009+0.006*stop)*power))
+	_glow(halo,70.0,Color(1,0.52,0.13,(0.11+0.068*stop)*power))
 	if stop<3:
 		for i in 3:
 			var top := project_point(Vector2(950+36*i+7*breeze,157),105.0)
@@ -288,4 +451,170 @@ func _atmosphere() -> void:
 		var x := fposmod(a*117.2+time*7.3+7*breeze+9*sin(time+a),1280)
 		var y := 172+fposmod(a*47.2-time*3.8+11*sin(1.34*time+a),329)
 		var glow := (0.24+0.17*sin(a+time*1.31))*power
-		draw_circle(project_point(Vector2(x,y),14.0),0.46+0.48*absf(sin(a*3.41)),Color(1,0.82,0.53,glow),true,-1,true)
+		_glow(project_point(Vector2(x,y),14.0),0.84+0.63*absf(sin(a*3.41)),Color(1,0.82,0.53,glow*1.3))
+
+
+# A ferryman leaves the wharf by lantern light. The water is still visible
+# under the pier in the gap between the folio and the curtain.
+func _ferry_life() -> void:
+	var unit := size / Vector2(1280,720)
+	draw_set_transform(Vector2.ZERO,0,unit)
+	_lift_off(unit)
+	draw_set_transform(Vector2.ZERO,0,unit)
+	if age<0.0 or age>12.0 or _props.is_empty():
+		return
+	var phase := TAU*age/1.92
+	# Boat advances left fastest on the drive. The blade is moving aft
+	# relative to the hull at that point in the stroke.
+	var pos := Vector2(1233.0-32.0*age+2.25*cos(phase),406.0+0.65*age)
+	var bob := 1.15*sin(2.05*age)+0.61*sin(phase-0.62)
+	var rock := 0.016*cos(phase)+0.009*sin(1.97*age)
+	var pixel := project_point(pos,36.0/(1.0+smoothstep(376.0,484.0,pos.y)))
+	var zoom := (1.0+age*0.004)*_view.basis.x.length()
+	var root := pixel+Vector2(0,bob)
+	var intensity := 0.91+0.055*sin(time*12.14)+0.035*cos(16.68*time)
+	var lamp := root+Vector2(-42,-30).rotated(rock)*zoom
+	draw_set_transform(pixel*unit,0,unit*Vector2(60,4.6))
+	draw_circle(Vector2.ZERO,1.07,Color(0.035,0.078,0.10,0.58))
+	draw_set_transform(Vector2.ZERO,0,unit)
+	# Broken reflected light, warped by the wake instead of a solid ellipse.
+	for n in 19:
+		var r := float(n)
+		var q := Vector2(lamp.x+2.7*sin(r*7.1+time*2.8)+0.23*r*cos(phase+r),pixel.y+1.6*r+1.0)
+		var span := 1.5+4.2*pow(absf(sin(r*12.7+phase)),3.0)
+		_dash(q-Vector2(span,0),q+Vector2(span,0),Color(1.0,0.63,0.23,0.88*intensity*(1-r/19.0)),1.3)
+	for n in 23:
+		var u := fposmod(age*0.64+n*0.618,1.0)
+		var origin := pixel+Vector2(49.0+u*83.0,0.24*n-1.5+4.0*sin(n*6.9+age)*u)
+		var reflect := Color(0.86,0.82,0.68,0.52*(1.0-u)*sin(PI*u))
+		_dash(origin,origin+Vector2(6+3*sin(n*2.1),0.8),reflect,1.14)
+	# Rear gunwale, boatman, oarlock and near planking are separate layers.
+	draw_set_transform(root*unit,rock,unit*zoom)
+	var bounds := Rect2(-61,-21.4,122,23.7)
+	draw_texture_rect(_props.boat,bounds,false,Color(0.72,0.69,0.82))
+	var grip := _scull(phase)
+	_lantern(intensity)
+	draw_texture_rect(_props.hull_front,bounds,false,Color(0.80,0.71,0.74))
+	draw_line(Vector2(-53,-4),Vector2(-6,-3),Color(0.90,0.48,0.16,0.31),1.3,true)
+	var pin := Vector2(7,-9.4)
+	var stroke := pin-grip
+	var tip := pin+1.70*stroke
+	var shaft := stroke.normalized()
+	var cross := Vector2(-shaft.y,shaft.x)
+	var blade := lerpf(0.85,2.1,smoothstep(-0.55,0.58,sin(phase)))
+	draw_line(grip-shaft*1.9,tip,Color("281a17"),2.6,true)
+	draw_line(grip,tip,Color("a16c45"),1.3,true)
+	draw_colored_polygon([tip-shaft*8.2,tip-cross*blade,tip+shaft*2.5,tip+cross*blade],Color("603826"))
+	draw_line(tip-shaft*7.9,tip+cross*blade,Color("ca9354"),0.8,true)
+	draw_circle(pin,1.77,Color("c89258"))
+	draw_set_transform(Vector2.ZERO,0,unit)
+	var impact := root+tip.rotated(rock)*zoom
+	var wet := smoothstep(1.8,8.5,impact.y-pixel.y)
+	for n in 7:
+		var f := fposmod(phase*0.84+n*0.313,1.0)
+		var drop := impact+Vector2((n-2)*2.1*f,-0.65-14*f*(1-f))
+		_dash(drop,drop+Vector2(0.64,0.72),Color(1.0,0.92,0.74,wet*(1-f)*0.83),1.0)
+	for n in 3:
+		var radius := 3.0+fposmod(phase*0.83+n*0.333,1.0)*8.7
+		draw_set_transform((impact+Vector2(2,n*0.8))*unit,0,unit*Vector2(1,0.22))
+		draw_arc(Vector2.ZERO,radius,0.22,3.4,12,Color(0.79,0.83,0.81,wet*0.70),2.7,true)
+	draw_set_transform(Vector2.ZERO,0,unit)
+	for n in 14:
+		var u := fposmod(n*0.37+age*1.4,1.0)
+		var dot := root+Vector2(-59.5+u*33,-5.6*pow(1-u,2)+0.9*sin(n*3.1)+0.9)
+		_dash(dot,dot+Vector2(2.9,0.8),Color(0.76,0.82,0.83,0.64*(1-u)),1.18)
+	_glow(lamp,19.0,Color(1,0.51,0.087,0.55*intensity))
+
+
+func _lantern(light: float) -> void:
+	draw_line(Vector2(-47,-14),Vector2(-47,-36),Color("39231e"),1.8,true)
+	draw_line(Vector2(-47,-36),Vector2(-42,-36),Color("805031"),1.45,true)
+	draw_line(Vector2(-42,-36),Vector2(-42,-31),Color("2c1814"),1.0,true)
+	draw_rect(Rect2(-45.0,-34.0,6,8),Color("321916"))
+	draw_rect(Rect2(-44,-33,4.0,5.4),Color(1.0,0.73*light,0.28))
+	draw_line(Vector2(-42.0,-32),Vector2(-42.0,-28),Color(1.0,0.96,0.71),1.7,true)
+	draw_line(Vector2(-46,-34),Vector2(-38,-34),Color("c58241"),1.2,true)
+
+
+# Articulated, textured limbs pivot about the hips, shoulder and elbow.
+# Rig coordinates are in source pixels. The seat stays fixed in the hull.
+func _cut(tex: Texture2D, contour: PackedVector2Array, source: Vector2,
+		target: Vector2, scale_factor: float, angle: float, light: Color) -> void:
+	var points := PackedVector2Array()
+	var uv := PackedVector2Array()
+	for p in contour:
+		points.append(target+(p-source).rotated(angle)*scale_factor)
+		uv.append(p/tex.get_size())
+	draw_polygon(points,[light],uv,tex)
+
+
+func _scull(phase: float) -> Vector2:
+	var reach := cos(phase)
+	var lean := 0.26*cos(phase+0.18)-0.12
+	var hip := Vector2(-13.8,-17.4)
+	var pin := Vector2(7,-9.4)
+	var grip := pin+Vector2(8.0*reach,-9.1-3.6*sin(phase))
+	var tone := Color(0.98,0.86,0.85)
+	var body: Texture2D = _props.rower_0
+	_cut(_props.rower_1,[Vector2(0,221),Vector2(193,221),Vector2(296,276),Vector2(346,473),Vector2(0,458)],
+		Vector2(117,228),hip,0.102,0.0,tone)
+	_cut(body,[Vector2(0,0),Vector2(244,0),Vector2(244,101),Vector2(193,112),Vector2(176,199),Vector2(180,242),Vector2(0,248)],
+		Vector2(112,224),hip,0.116,lean,tone)
+	var shoulder := hip+Vector2(23,-99).rotated(lean)*0.116
+	var delta := grip-shoulder
+	var a := 10.7
+	var b := 14.3
+	var inner := acos(clampf((a*a+delta.length_squared()-b*b)/(2.0*a*delta.length()),-1,1))
+	var elbow := shoulder+Vector2.RIGHT.rotated(delta.angle()+inner)*a
+	_cut(body,[Vector2(107,93),Vector2(159,90),Vector2(228,157),Vector2(213,210),Vector2(145,182),Vector2(100,153)],
+		Vector2(135,125),shoulder,a/87.0,(elbow-shoulder).angle()-0.63,tone)
+	_cut(body,[Vector2(193,144),Vector2(297,150),Vector2(318,147),Vector2(358,157),Vector2(355,187),Vector2(320,203),Vector2(190,207)],
+		Vector2(202,177),elbow,(elbow.distance_to(grip))/133.0,(grip-elbow).angle(),tone)
+	return grip
+
+
+# The skiff flushes three gulls off the far rail. Rear wing, body and
+# near wing turn separately. Offset their takeoff, not the whole animation.
+func _lift_off(unit: Vector2) -> void:
+	for n: int in [1,2,0]:
+		var elapsed := age-(1.55+0.34*n)
+		if elapsed>9.6:
+			continue
+		var u := clampf(elapsed/9.6,0.0,1.0)
+		var start := Vector2(1065+n*26,329-n*0.68)
+		# Sprint along the rail, climb behind the shoulder, then cross the
+		# left opening well above the lettering.
+		var x := start.x-1290.0*(u*0.46+0.54*u*u)
+		var climb := 111.0*(1.0-exp(-5.8*u))+45.0*smoothstep(0.26,0.50,u)
+		var y := start.y-climb+sin(TAU*u*2.1+1.7*n)*7.0*smoothstep(0.03,0.45,u)
+		var lift := smoothstep(0.0,0.32,elapsed)
+		var flap := 19.5*elapsed-5.4*maxf(0.0,elapsed-1.0)+2.24*n
+		var glide := smoothstep(0.0,0.56,sin(elapsed*2.74))*smoothstep(0.8,1.6,elapsed)
+		var span := (0.82+lift*(0.50+0.29*sin(u*PI)+0.086*n))*_view.basis.x.length()
+		var base := project_point(Vector2(x,y),36.0)
+		draw_set_transform(base*unit,lift*(0.12+0.26*exp(-9*u)-0.105*sin(27*u)),unit*span)
+		if lift<0.01:
+			draw_line(Vector2(-0.9,0),Vector2(-0.9,-2.1),Color("583727"),0.85,true)
+		var bank := (0.66*sin(u*15.1+n*0.4)+0.26)*lift
+		_wing(-1.0,flap,bank,lift,glide)
+		_dash(Vector2(-3,-2.6),Vector2(6,-2.4),Color("625352"),2.4)
+		_dash(Vector2(-4,-3.4),Vector2(5.5,-3.0),Color("eacda6"),1.5)
+		draw_circle(Vector2(-3.6,-3.6),1.58,Color("f5d8ae"),true,-1,true)
+		draw_line(Vector2(-4.5,-3.8),Vector2(-6.7,-3.4),Color("a95a32"),0.97,true)
+		_wing(1.0,flap,bank,lift,glide)
+
+
+func _wing(side: float,flap: float,bank: float,lift: float,glide: float) -> void:
+	if lift<=0.0:
+		return
+	var spread := lerpf(sin(flap),0.24,glide)
+	var wrist := lerpf(sin(flap-0.85),0.04,glide)
+	var base := Vector2(-1.7,-3.0)
+	var bend := base+Vector2(1.9+side*3,-(5.3*spread+1.6+2.2*bank*side))*lift
+	var tip := bend+Vector2(3.1+side*3.1,-(5.7*wrist+1.5*side*bank-0.52))*lift
+	var color := Color("77605b") if side<0 else Color("f2d4b0").darkened(0.23*(1-spread))
+	var elbow := bend+Vector2(2.1,0.9)*lift
+	draw_primitive([base,bend,elbow,base+Vector2(4.35,0.2)], [color,color,color,color],[])
+	var dark := Color("443b40")
+	draw_primitive([bend,tip,elbow],[color,dark,color],[])
+	draw_line(bend.lerp(tip,0.51),tip,dark,0.95,true)
