@@ -2,6 +2,7 @@ extends RefCounted
 
 # D285: variant 3 ("dossier/card hybrid") is a layout/style overlay only.
 # All displayed game values still originate from RunState / existing dossier.
+const HEALTH := preload("res://scripts/ui/health_display.gd")
 const WEBP_TEXTURE := preload("res://scripts/ui/runtime_webp_texture.gd")
 const MISDEAL_DS3 := preload("res://scripts/ui/misdeal_ds3.gd")
 const PORTRAITS := {
@@ -264,7 +265,7 @@ static func refresh_details(scene: Control, role: String, has_role: bool) -> voi
 		var stats := RunState.get_effective_hero_stats(role)
 		var current := RunState.get_hero_current_hp(role)
 		panel.text = _compact_stats(stats, current)
-		panel.tooltip_text = "Раны: −%d HP" % (ceili(float(stats.hp)) - ceili(current))
+		panel.tooltip_text = "Раны: −%d HP" % (HEALTH.points(float(stats.hp)) - HEALTH.points(current))
 	else:
 		description.text = RunState.get_companion_fate_note(role)
 		description.add_theme_color_override("font_color", FADED)
@@ -332,9 +333,9 @@ static func _compact_stats(stats: Dictionary, health: float) -> String:
 		specs.append(["РАДИУС", "splash_radius", "base_splash_radius", 0])
 		specs.append(["ПОБОЧН. %", "splash_damage", "base_splash_damage", 0])
 	var lines: Array[String] = ["[table=3]"]
-	var wound := ceili(float(stats.hp)) - ceili(health)
+	var wound := HEALTH.points(float(stats.hp)) - HEALTH.points(health)
 	var health_color := "#ec897c" if wound > 0 else "#f0e2ce"
-	lines.append("[cell][color=#d0bfa4]ЗДОРОВЬЕ[/color][/cell][cell][color=%s]%d[/color][/cell][cell][color=#c6ac8d]/ %d[/color][/cell]" % [health_color, ceili(health), ceili(float(stats.hp))])
+	lines.append("[cell][color=#d0bfa4]ЗДОРОВЬЕ[/color][/cell][cell][color=%s]%d[/color][/cell][cell][color=#c6ac8d]/ %d[/color][/cell]" % [health_color, HEALTH.points(health), HEALTH.points(float(stats.hp))])
 	for spec in specs:
 		var value := float(stats.get(spec[1], 0.0))
 		var base := float(stats.get(spec[2], 0.0))

@@ -1,5 +1,6 @@
 extends Control
 
+const HEALTH := preload("res://scripts/ui/health_display.gd")
 const RUN_SAVE := preload("res://scripts/core/run_save_service.gd")
 const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
 signal combat_beginning
@@ -1271,7 +1272,7 @@ func _on_fight_pressed() -> void:
 		_set_status("НЕПОВИНОВЕНИЕ — вы держите удар, но отвечаете слабее.")
 		_show_wizard_line("Сопротивляйся. Мне даже любопытно, сколько это продлится.", true)
 	else:
-		_set_status("Ставка сделана. Назад пути нет.")
+		_set_status("Ставка сделана. Назад пути нет." if RunState.wizard_debt_active else "Приказы отданы. Назад пути нет.")
 		_show_wizard_line(_get_combat_start_wizard_line())
 	_arena_ambience = SoundDirector.start_arena_ambience(self, encounter.arena_id)
 	_play_battle_audio("boss_entrance" if _is_boss_encounter() else "start")
@@ -2099,7 +2100,7 @@ func _finish_battle(player_won: bool) -> void:
 		var entering := {}
 		for unit in units:
 			if unit.team == 0 and unit.visual_role != "jack":
-				entering[unit.visual_role] = ceili(RunState.get_hero_current_hp(unit.visual_role))
+				entering[unit.visual_role] = HEALTH.points(RunState.get_hero_current_hp(unit.visual_role))
 				RunState.record_battle_health(unit.visual_role, unit.hp if unit.alive else 0.0)
 		RunState.heal_party_after_victory()
 		var side_objective_reward_text := _claim_side_objective_reward()

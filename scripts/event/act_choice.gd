@@ -1654,6 +1654,7 @@ func _finish(message: String, batch_03_action: String = "") -> void:
 		result_label.text += "\n" + delta
 	SoundDirector.play_event_result(_entry_gold, _entry_hp, _entry_relics)
 	_refresh_run_labels()
+	continue_button.text = "В ПУТЬ" if SCENE_ROUTER.shows_travel(travel_context) else "К СТОЛУ"
 	choice_view.show_result(continue_button)
 	if _save_pending:
 		continue_button.disabled = true

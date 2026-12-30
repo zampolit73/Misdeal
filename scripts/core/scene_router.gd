@@ -45,14 +45,21 @@ static func _get_transition(context: Node) -> Node:
 	return transition
 
 
-static func after_resolution(context: Node, travel_context: Dictionary) -> void:
+static func shows_travel(travel_context: Dictionary) -> bool:
 	const CATALOG = preload("res://scripts/travel/travel_catalog.gd")
+	const CHROME = preload("res://scripts/travel/travel_chrome.gd")
+	if travel_context.is_empty() or not CATALOG.is_enabled():
+		return false
+	var id := str(travel_context.get("resolved_card_id", ""))
+	var action := str(travel_context.get("visual_action", travel_context.get("outcome_id", "")))
+	return CHROME.should_show(id, action)
+
+
+static func after_resolution(context: Node, travel_context: Dictionary) -> void:
 	if context.has_meta("travel_navigation_started"): return
 	context.set_meta("travel_navigation_started",true)
 	const CHROME = preload("res://scripts/travel/travel_chrome.gd")
-	var id := str(travel_context.get("resolved_card_id", ""))
-	var action := str(travel_context.get("visual_action", travel_context.get("outcome_id", "")))
-	if travel_context.is_empty() or not CATALOG.is_enabled() or not CHROME.should_show(id, action):
+	if not shows_travel(travel_context):
 		change_to(context,"res://scenes/table/table.tscn")
 		return
 	var tree := context.get_tree()

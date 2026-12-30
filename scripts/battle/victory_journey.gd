@@ -1,5 +1,6 @@
 extends RefCounted
 ## Read-only victory presentation. The battle owns saves and both live buttons.
+const HEALTH := preload("res://scripts/ui/health_display.gd")
 const RESULT := preload("res://scripts/battle/battle_result_visual.gd")
 const SKIN := preload("res://scripts/battle/planning/battle_plan_skin.gd")
 const ROAD := preload("res://scripts/travel/travel_catalog.gd").DEFAULT_LOCATION
@@ -56,8 +57,8 @@ static func present(battle: Control, review: Button, facts: Dictionary) -> void:
 		_line(page, ROLES.get(role, role), y, 21, RESULT.COPY)
 		_bar(page, Rect2(204, y+10, 151, 6), Color("#4d3029"))
 		_bar(page, Rect2(204, y+10, 151 * clampf(hp/maxf(1,cap),0,1), 6), Color("#c59455"))
-		var before := int(facts.get("before",{}).get(role,ceili(hp)))
-		var health := _line(page, "%d  →  %d / %d" % [before,ceili(hp),ceili(cap)], y, 19, RESULT.NEGATIVE if role in wounded else RESULT.BONE)
+		var before := int(facts.get("before",{}).get(role,HEALTH.points(hp)))
+		var health := _line(page, "%d  →  %d / %d" % [before,HEALTH.points(hp),HEALTH.points(cap)], y, 19, RESULT.NEGATIVE if role in wounded else RESULT.BONE)
 		health.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		y += 43
 	var answer := party_line(RunState.party_roles, wounded, RunState.has_jack_companion(), facts.slot, battle.first_fall)

@@ -69,7 +69,7 @@ static func prepare(button: Button) -> void:
 	chosen.text = "ВЫБРАН"
 	chosen.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(chosen)
-	_label(chosen, Rect2(73, -12, 136, 28), 16, BONE)
+	_label(chosen, Rect2(73, 155, 136, 28), 16, BONE)
 	var badge := StyleBoxTexture.new()
 	badge.texture = RIBBON
 	chosen.add_theme_stylebox_override("normal", badge)

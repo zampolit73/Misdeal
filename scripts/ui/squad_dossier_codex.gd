@@ -2,6 +2,7 @@ extends RefCounted
 
 # Selected open-book direction. Art contains no UI values or controls.
 # All state and input remain in squad_status and the existing dossier helpers.
+const HEALTH := preload("res://scripts/ui/health_display.gd")
 const BOOK_PATH := "res://assets/pixel/ui/squad_dossier_codex/book.webp"
 const BASE_DOSSIER := preload("res://scripts/ui/squad_dossier_v3.gd")
 const ART := preload("res://scripts/ui/squad_dossier_d413.gd")
@@ -322,7 +323,7 @@ static func _stats(data: Dictionary, health: float) -> String:
 		return ""
 	var hp := float(data.hp)
 	var lines: Array[String] = ["[table=3]"]
-	lines.append(_row("Здоровье", "heart", "%d/%d" % [ceili(health), ceili(hp)], _number(float(data.get("base_hp", hp)), 0), "#ec897c" if health < hp else "#f1dfbe"))
+	lines.append(_row("Здоровье", "heart", "%d/%d" % [HEALTH.points(health), HEALTH.points(hp)], _number(float(data.get("base_hp", hp)), 0), "#ec897c" if health < hp else "#f1dfbe"))
 	var specs := [
 		["Урон", "swords", "damage", 1],
 		["Атак / сек", "cadence", "attack_rate", 2],
