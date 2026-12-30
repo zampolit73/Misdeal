@@ -473,10 +473,6 @@ func start_living_wave_two() -> void:
 
 func set_living_enabled(enabled: bool) -> void:
 	living_enabled = enabled
-	if theatre_loft != null:
-		theatre_loft.visible = enabled
-		if is_instance_valid(theatre_loft.controller):
-			theatre_loft.controller.queue_redraw()
 	if pasture != null:
 		pasture.sync_motion(enabled, living_finished or living_paused)
 	if procession != null:
@@ -485,6 +481,10 @@ func set_living_enabled(enabled: bool) -> void:
 		grave_bell.sync_motion(enabled, living_finished or living_paused)
 	if wager_gallery != null:
 		wager_gallery.sync_motion(enabled, living_finished or living_paused)
+	if theatre_loft != null:
+		theatre_loft.visible = enabled
+		if is_instance_valid(theatre_loft.controller):
+			theatre_loft.controller.queue_redraw()
 	var use_living := enabled and not (arena_id == ARENA_COURT_OF_THE_MUTE and court_qa_show_legacy)
 	material = living_material if use_living else null
 	set_process(material != null and not living_finished and not living_paused)
