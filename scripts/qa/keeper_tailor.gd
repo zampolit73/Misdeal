@@ -61,9 +61,49 @@ static func shape_shell(data: Array) -> void:
 			var relief := (0.037*tuck+0.025*return_fold)*smoothstep(0.36,1.06,a)
 			relief -= 0.024*flank*smoothstep(1.08,1.52,a)
 			q += shell*radial*relief
+			# WIZARD 2.1. Take in the free side panels, not the crown,
+			# the embroidered dart, the neck seam or the rolled opening.
+			var cheek := smoothstep(0.44,1.07,a)*(1.0-smoothstep(1.40,1.94,a))
+			var cut := cheek*smoothstep(1.70,1.99,p.y)*(1.0-smoothstep(2.37,2.61,q.y))
+			cut *= smoothstep(-0.95,-0.61,v)*(1.0-smoothstep(0.02,0.62,v))
+			q.x -= signf(p.x)*0.040*cut
 			points[idx] = q
 	data[Mesh.ARRAY_VERTEX] = points
 	_normals(data)
+
+
+# The red facing and the gold piping have different UV scales but share
+# exact positions along the turned edges. Work in bind space once, before
+# assigning the cloth guides. Keep the outer rail and lining anchors fixed.
+static func narrow_facing(face: Array, piping: Array) -> void:
+	var uv: PackedVector2Array = face[Mesh.ARRAY_TEX_UV]
+	var p: PackedVector3Array = face[Mesh.ARRAY_VERTEX]
+	var rail := {}
+	for i in p.size():
+		if is_equal_approx(uv[i].y,1.0):
+			rail[uv[i].x] = p[i]
+	var seam := {}
+	for i in p.size():
+		if not rail.has(uv[i].x):
+			push_warning("Missing station on the hood facing")
+			return
+		var anchor: Vector3 = rail[uv[i].x]
+		var v := uv[i].y
+		# Fade down into the untouched collar. On the folded underside
+		# V runs back from 3 to 2 at the join to the dark lining.
+		var cut := 0.23*smoothstep(1.49,1.86,anchor.y)
+		if v>1.5:
+			cut *= smoothstep(2.0,3.0,v)
+		var before := p[i]
+		p[i] = before.lerp(anchor,cut)
+		seam[before] = p[i]
+	var trim: PackedVector3Array = piping[Mesh.ARRAY_VERTEX]
+	for i in trim.size():
+		trim[i] = seam.get(trim[i],trim[i])
+	face[Mesh.ARRAY_VERTEX] = p
+	piping[Mesh.ARRAY_VERTEX] = trim
+	# Retain the authored smoothing across the split material edges.
+	# The two narrow rails change width, with almost no change of tilt.
 
 
 static func _ridge(x: float, width: float) -> float:

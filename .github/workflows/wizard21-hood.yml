@@ -1,0 +1,77 @@
+name: WIZARD 2.1 · Hood fitting
+on:
+  push:
+    branches: ['study/wizard-2-1-hood']
+    paths:
+      - '.github/workflows/wizard21-hood.yml'
+      - 'scripts/qa/wizard21_hood.gd'
+      - 'scripts/qa/keeper_tailor.gd'
+      - 'scripts/qa/dealer_body.gd'
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        take: [before, after, checks]
+    env:
+      TAKE: ${{ matrix.take }}
+      BASE: 57d804f3a57e854b508ad94930339ca29cfbf4ea
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 12
+      - name: Select costume
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/takes"
+          ref="$GITHUB_SHA"
+          if test "$TAKE" = before; then
+            ref="$BASE"
+            git restore --source="$BASE" -- scripts/qa/keeper_tailor.gd scripts/qa/dealer_body.gd
+          fi
+          echo "$ref" > "$RUNNER_TEMP/takes/source.txt"
+          git hash-object scripts/qa/{keeper_tailor,dealer_body}.gd >> "$RUNNER_TEMP/takes/source.txt"
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: smart
+      - name: Film the table and portrait
+        if: matrix.take != 'checks'
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/view" HOOD_OUT="$RUNNER_TEMP/takes"
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          sed -i '/^AchievementNotice=/a HoodFilm="*res://scripts/qa/wizard21_hood.gd"' project.godot
+          timeout 600s xvfb-run -a "$godot" --path . --fixed-fps 24 --resolution 1280x720 --audio-driver Dummy 2>&1 | tee "$HOOD_OUT/film.log"
+          grep -Fq HOOD_PASS "$HOOD_OUT/film.log"
+          if grep -Eq '^ERROR:|SCRIPT ERROR|SHADER ERROR|Shader compilation failed' "$HOOD_OUT/film.log"; then exit 1; fi
+      - name: Verify costume, face, acting and the standard player route
+        if: matrix.take == 'checks'
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          dir="$RUNNER_TEMP/takes"
+          for script in tools/table_3d/check_drape.gd tools/qa/check_wizard_face.gd tools/qa/check_wizard_acting.gd; do
+            timeout 130s "$godot" --headless --path . --script "res://$script" 2>&1 | tee "$dir/$(basename "$script" .gd).log"
+          done
+          export XDG_DATA_HOME="$RUNNER_TEMP/f5-player" MISDEAL_F5_EVIDENCE="$RUNNER_TEMP/f5-images"
+          mkdir -p "$MISDEAL_F5_EVIDENCE"
+          sed -i '/^AchievementNotice=/a F5Smoke="*res://scripts/qa/table_view_smoke.gd"' project.godot
+          timeout 600s xvfb-run -a "$godot" --path . --fixed-fps 24 --resolution 1280x720 --audio-driver Dummy 2>&1 | tee "$dir/player.log"
+          grep -Fq F5_TABLE_PASS "$dir/player.log"
+          if grep -Eq '^ERROR:|SCRIPT ERROR|SHADER ERROR|Shader compilation failed' "$dir"/*.log; then exit 1; fi
+          find "$MISDEAL_F5_EVIDENCE" -maxdepth 1 -name '*.png' | sort | head -n 5 | xargs -r -I{} cp {} "$dir/" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hood-${{ matrix.take }}
+          path: ${{ runner.temp }}/takes
+          retention-days: 7
+          compression-level: 0

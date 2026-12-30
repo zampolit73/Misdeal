@@ -486,6 +486,15 @@ func _fit_garment(part: MeshInstance3D, mantle: bool, sleeve: bool = false) -> v
 		elif label=="Midnight":
 			Tailor.shape_shell(data)
 		pieces.append(data)
+	if part.name==&"Cowl":
+		var facing := -1
+		var piping := -1
+		for i in pieces.size():
+			match source.surface_get_material(i).resource_name:
+				"Oxblood": facing = i
+				"Burnished": piping = i
+		if facing>=0 and piping>=0:
+			Tailor.narrow_facing(pieces[facing],pieces[piping])
 	if sleeve:
 		_sleeve_normals(pieces)
 		print("DEALER_TAILOR ",part.name," ",rings.size())
