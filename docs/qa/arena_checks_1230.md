@@ -66,8 +66,13 @@ A cancellation or interruption cannot count as a miss. There are 82 natural
 battles and 1500 checks including the separate boundary tests.
 
 The [first rerun](https://github.com/zampolit73/Misdeal/actions/runs/52690297254)
-passed the 82 fights and exposed the same missing miss in the next art check.
+passed the 82 fights and exposed the same coverage gap in the next art check.
 Guard Kennels 1.7 reuses the 1.6 opening for the original 16 trio cases
 and four additional split Hunt cases. Compare the full simulation, including
 path records, against the base on each of the three plates. Require a real
 first miss for the duo and an interception for the trio.
+
+Guard Kennels 2.7 uses the same forty historical openings and the additional
+control in all three variants. The individual cooldown starts only after
+the first lunge. Both variants with lunges must miss on that first path.
+The expanded totals cover 41 triples (123 battles).
