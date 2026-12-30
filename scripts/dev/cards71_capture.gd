@@ -93,9 +93,12 @@ func _run() -> void:
 				_check(slot.get_node("TableCardLift").elevation > .3, "focus lift")
 		_check(state.current_offer_ids == PAIRS[pair] and state.active_card_id == "", "passive display")
 		print("CARDS71_PAIR ",pair," ", root.size," ",count)
-	first_inspect(table, state)
+	var inspect := table.get_node("Cards/BonePatrolCard") as Button
+	inspect.emit_signal("inspect_requested")
+	_check(state.active_card_id == "", "no choice on inspect")
 	await create_timer(.36).timeout
 	_check(table.has_table_modal(), "reader")
+	_check(table.card_lore_inspect.lore_art.texture == inspect.get_node("Art").texture, "same reader print")
 	_save(root.get_texture().get_image(), "reader")
 	table.close_table_modal()
 	await create_timer(.36).timeout
@@ -107,11 +110,15 @@ func _run() -> void:
 	_check(table.find_children("LivingPrint_*","SubViewport",true,false).is_empty(), "no stale views")
 	for slot: Button in table.offer_buttons:
 		_check(not slot.get_node("Art").texture is ViewportTexture,"stock restored")
+	# The last redeal queues sound and completion timers. Let the real
+	# transition finish before destroying the disposable profile.
+	for frame in 90:
+		if table.can_open_table_modal():
+			break
+		await process_frame
+	_check(table.can_open_table_modal(), "final deal complete")
+	unload_current_scene()
+	await process_frame
+	await process_frame
 	print("CARDS71_RESULT ", "FAIL" if failed else "PASS"," live=",live)
 	quit(1 if failed else 0)
-
-
-func first_inspect(table: Control, state: Node) -> void:
-	var slot := table.get_node("Cards/BonePatrolCard") as Button
-	slot.emit_signal("inspect_requested")
-	_check(state.active_card_id == "", "no choice on inspect")

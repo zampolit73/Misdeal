@@ -60,7 +60,8 @@ func _run() -> void:
 	_check(line.text == table.get("default_wizard_line"), "visible first instructions")
 	_check(line.get_visible_line_count() == line.get_line_count(), "first line fits")
 	_check(hold_a.tooltip_text.contains("выбрать другую") and hold_b.tooltip_text == hold_a.tooltip_text, "hold guidance")
-	_check((table.get_node("FateSpreadButton") as Button).tooltip_text.contains("отвергнутые"), "Fate guidance")
+	var spread_tip := (table.get_node("FateSpreadButton") as Button).tooltip_text
+	_check(spread_tip.contains("0 / 12") and spread_tip.contains("XIII") and spread_tip.contains("R  ·  Открыть расклад"), "Fate guidance")
 	_check((table.get_node("SquadButton") as Button).tooltip_text.contains("здоровье"), "Squad guidance")
 	_check((table.get_node("ArchiveGrimoire") as Button).tooltip_text.contains("записи партий"), "Archive guidance")
 	_check((table.get_node("MemoryTable/MemoryWindow") as Button).tooltip_text.contains("фрагменты"), "Memory guidance")
@@ -78,7 +79,9 @@ func _run() -> void:
 	await create_timer(1.0).timeout
 	_check(state.get("held_card_id") == offer_ids[0] and state.get("fate_hold_used"), "real hold")
 	_check(state.get("current_offer_ids") == offer_ids and state.get("rejected_card_ids") == before and state.get("active_card_id") == "", "hold does not choose")
-	_check(line.text.contains("Выбирай другую") and table.get("default_wizard_line") == line.text, "held guidance replaces first instructions")
+	var held = state.call("get_card", offer_ids[0])
+	var consequence := "Выбирай другую" if held.resolution_type == "combat" else "Обязательный бой придётся переждать"
+	_check(line.text.contains("через две раздачи") and line.text.contains(consequence) and line.text == table.get("default_wizard_line"), "held guidance replaces first instructions")
 	_check(line.get_visible_line_count() == line.get_line_count(), "held line fits")
 	_check(hold_a.disabled and not hold_b.visible, "hold once")
 	await _capture(out, "held")
@@ -95,5 +98,8 @@ func _run() -> void:
 	_check(state.get("active_card_id") == offer_ids[1] and state.get("held_card_id") == offer_ids[0], "choose other, preserve held card")
 	_check(not state.get("rejected_card_ids").has(offer_ids[0]), "held card not discarded")
 	await _capture(out, "chosen_scene")
+	unload_current_scene()
+	await process_frame
+	await process_frame
 	print("UX04_RESULT: %d/%d checks, %d failures" % [checks - failures, checks, failures])
 	quit(0 if failures == 0 else 1)

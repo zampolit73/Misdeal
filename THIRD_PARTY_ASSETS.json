@@ -1444,6 +1444,23 @@
   ],
   "new_resources": [
     {
+      "id": "cards71-living-illustrations",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project",
+      "revision": "3cb523f12ed8c36729ae1c3d914be59cb4f5f291",
+      "obtained_on": "2026-12-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "source_url": "https://github.com/zampolit73/Misdeal/blob/3cb523f12ed8c36729ae1c3d914be59cb4f5f291/shaders/living_illustration.gdshader",
+      "rights_review": "Original Godot code for locally masked motion, wind, reflected light and ripples on three existing Misdeal illustrations. No external artwork, shader code or dependencies. Pilot only. The original WebP files and existing artwork declarations are unchanged.",
+      "evidence": "docs/qa/CARDS_71.md",
+      "files": {
+        "shaders/living_illustration.gdshader": "d1b392ab88c8dada87b48bbd675079e5e26c0e44b094bd6c25469a1080edd63e"
+      }
+    },
+    {
       "id": "seamstress-weave-shader",
       "status": "verified",
       "origin": "original",
