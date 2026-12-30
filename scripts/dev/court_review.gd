@@ -124,6 +124,8 @@ func _fight(b: Control, key: String) -> bool:
 		await process_frame
 		if not is_instance_valid(b): break
 		frame = Engine.get_process_frames()
+		# Sample the phase, seal and both targets on the same rendered frame.
+		await RenderingServer.frame_post_draw
 		var mark: BattleUnit=court.marked_hero
 		if court.phase=="active" and old_phase=="warning" and is_instance_valid(mark) and mark.alive:
 			for guard: BattleUnit in court.bailiffs:
@@ -137,7 +139,6 @@ func _fight(b: Control, key: String) -> bool:
 		for guard: BattleUnit in court.bailiffs:
 			if guard.alive and is_instance_valid(guard.target) and guard.target.alive:
 				old[guard.get_instance_id()]=guard.target
-		await RenderingServer.frame_post_draw
 		var role := mark.visual_role if is_instance_valid(mark) else ""
 		if old_phase!=court.phase:
 			print("COURT phase ",key," ",frame," ",court.phase," ",role," redirected ",court.bailiff_redirects)
