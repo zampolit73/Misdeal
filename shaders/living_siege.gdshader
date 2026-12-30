@@ -17,6 +17,15 @@ vec3 shaft(vec2 p, vec2 from, vec2 to, float phase, vec3 color) {
 	return color*(trail*.88+.45*tail+head) + glow(d,color,6.,.51);
 }
 
+// A rigid cutout is needed here: broken windows must stay vertical as the
+// rim moves. The two small strips exposed at the edge borrow adjacent stone.
+float bronze(vec2 p) {
+	float half_width = 19. + 9.*smoothstep(23.,74.,p.y) + 13.*smoothstep(63.,88.,p.y);
+	float side = abs(p.x-242.);
+	float rim = 89.+14.*sqrt(max(0.,1.-side*side/1681.));
+	return (1.-smoothstep(half_width-.9,half_width+.9,side)) * pulse(p.y,11.,18.,rim-1.2,rim+1.);
+}
+
 vec3 scene(sampler2D source, vec2 p, float t, float k) {
 	vec2 q = p;
 	vec3 light = vec3(0.);
@@ -94,9 +103,21 @@ vec3 scene(sampler2D source, vec2 p, float t, float k) {
 		light += flame(p-vec2(18.,80.),.91,t)+flame(p-vec2(436.,84.),.91,t+2.);
 		light += strike(p-vec2(310.,244.),u-.83,HONEY)*.62;
 	} else if (subject == 7) { // Gallows Volley. The empty noose swings between the archers.
-		q += hinge(p,vec2(274.,48.),vec2(272.,84.),vec2(38.,51.),.32*k*sin(t*3.61));
-		q += hinge(p,vec2(109.,111.),vec2(113.,105.),vec2(47.,87.),.087*k*wind);
+		// Only carry the dark rope across the open sky, never the upright.
+		vec2 pin = vec2(274.,48.);
+		vec2 loop = pin+turn(p-pin,-.224*k*sin(t*3.61));
+		q += hinge(p,vec2(109.,111.),vec2(113.,105.),vec2(47.,87.),.063*k*wind);
 		ink = sample_print(source,q);
+		if (p.x>244. && p.x<299. && p.y>46. && p.y<121.) {
+			float width = 5.+5.6*smoothstep(67.,88.,p.y);
+			float matte = pulse(p.y,47.,56.,113.,117.)*(1.-smoothstep(width-1.,width+2.,abs(p.x-274.)));
+			vec3 sky = sample_print(source,vec2(250.+(p.x-262.)*.35,p.y));
+			ink = mix(ink,sky,matte);
+			vec3 rope = sample_print(source,loop);
+			float cord = 1.-smoothstep(.08,.218,rope.b);
+			cord *= pulse(loop.y,47.,53.,112.,116.)*(1.-smoothstep(9.5,12.,abs(loop.x-274.)));
+			ink = mix(ink,rope,cord);
+		}
 		light = shaft(p,vec2(137.,92.),vec2(503.,38.),t*.44+.05,vec3(.97,.82,.57));
 		light += shaft(p,vec2(421.,160.),vec2(490.,198.),t*.44+.32,HONEY)*.6;
 		light += eyes(p-vec2(235.5,133.),4.9,HONEY,.28+.24*slow);
@@ -134,19 +155,27 @@ vec3 scene(sampler2D source, vec2 p, float t, float k) {
 	} else if (subject == 11) { // Iron Wall. Shields close with two slightly offset beats.
 		float left = pulse(u,.13,.33,.62,.88);
 		float right = pulse(u,.21,.4,.66,.91);
-		q.x += 12.*k*(right*band(p-vec2(357.,142.),vec2(76.,105.))-left*band(p-vec2(160.,142.),vec2(76.,105.)));
+		float high = pulse(p.y,42.,81.,184.,221.);
+		q.x += 8.*k*high*(right*pulse(p.x,282.,320.,380.,399.)-left*pulse(p.x,85.,117.,190.,214.));
 		ink = sample_print(source,q);
 		light = glimmer(ink,q,vec2(164.,139.),vec2(47.,87.),u+.14,HONEY);
 		light += glimmer(ink,q,vec2(362.,140.),vec2(46.,83.),u+.01,HONEY);
 		light += flame(p-vec2(15.,103.),.98,t)+flame(p-vec2(432.,103.),.97,t+1.);
 		light += shaft(p,vec2(255.,75.),vec2(194.,324.),u-.38,vec3(1.,.81,.62));
 	} else if (subject == 12) { // Last Bell. Small bells answer the large one in sequence.
-		q += hinge(p,vec2(241.,-3.),vec2(242.,45.),vec2(63.,78.),.142*k*slow);
-		q += hinge(p,vec2(146.,55.),vec2(122.,32.),vec2(46.,41.),.35*k*sin(4.3*t-.4));
-		q += hinge(p,vec2(310.,54.),vec2(332.,32.),vec2(42.,42.),-.33*k*sin(4.3*t-1.54));
+		q += hinge(p,vec2(133.,52.),vec2(116.,28.),vec2(25.,28.),.166*k*sin(4.3*t-.4));
+		q += hinge(p,vec2(317.,56.),vec2(337.,31.),vec2(25.,27.),-.173*k*sin(4.3*t-1.54));
 		ink = sample_print(source,q);
-		light = glow(q-vec2(117.,33.),HONEY,19.,.72*pow(abs(sin(t*4.3-.5)),6.));
-		light += glow(q-vec2(337.,34.),HONEY,19.,.72*pow(abs(sin(t*4.3-1.64)),6.));
+		if (p.x>186. && p.x<298. && p.y<116.) {
+			vec2 pin = vec2(242.,11.);
+			q = pin+turn(p-pin,-.094*k*slow);
+			vec2 edge = vec2(p.x+sign(p.x-242.)*14.,p.y);
+			if (p.y>92.) { edge = vec2(p.x,108.+(p.y-96.)*.46); }
+			vec3 behind = mix(ink,sample_print(source,edge),bronze(p));
+			ink = mix(behind,sample_print(source,q),bronze(q));
+		}
+		light = glow(q-vec2(114.,27.),HONEY,19.,.72*pow(abs(sin(t*4.3-.5)),6.));
+		light += glow(q-vec2(337.,28.),HONEY,19.,.72*pow(abs(sin(t*4.3-1.64)),6.));
 		light += glimmer(ink,q,vec2(240.,59.),vec2(61.,64.),t*.45,HONEY);
 		light += flame(p-vec2(62.,72.),.64,t);
 		ink = breath(ink,p,vec2(219.,194.),vec2(169.,39.),vec3(.68,.76,.83),t,k);

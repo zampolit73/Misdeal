@@ -145,13 +145,15 @@ vec3 scene(sampler2D source, vec2 p, float t, float k) {
 		light += wink(q-vec2(258.,39.),u-.14)*.83;
 	} else if (subject == 11) { // False Weights. A pinned beam, free-hanging cords and pans.
 		float tilt_beam = (.84*sin(2.41*t)+.16*wind)*k;
-		vec2 pin = vec2(254.,100.);
-		q += hinge(p,pin,pin,vec2(84.,27.),.178*tilt_beam);
-		q += scales(p,vec2(201.,91.),vec2(201.,167.),vec2(44.,95.),-9.6*tilt_beam,t);
-		q += scales(p,vec2(303.,83.),vec2(306.,151.),vec2(45.,93.),9.6*tilt_beam,t-.41);
-		// Carry both cords with the ends of the beam, clear of the centre post.
-		q.y += 9.6*tilt_beam*pulse(p.y,105.,115.,130.,162.)*band(p-vec2(201.,128.),vec2(32.,67.));
-		q.y -= 9.6*tilt_beam*pulse(p.y,95.,104.,119.,151.)*band(p-vec2(305.,120.),vec2(32.,62.));
+		// The beam, both suspensions and both pans share one displacement
+		// at the bearings. The central brass pillar stays vertical.
+		float dx = p.x-254.;
+		float axis = 101.-.133*dx;
+		float above = pulse(p.y-axis,-34.,-13.,12.,28.);
+		float across = pulse(p.x,172.,195.,311.,335.);
+		float pans = pulse(abs(dx),17.,31.,78.,94.) * pulse(p.y-axis,-4.,13.,82.,100.);
+		float travel = mix(clamp(dx,-52.,52.),sign(dx)*52.,smoothstep(4.,35.,p.y-axis));
+		q.y -= .134*tilt_beam*travel*max(above*across,pans);
 		ink = sample_print(source,q);
 		light = light_at(p-vec2(42.,178.),39.,t)+glimmer(ink,q,vec2(257.,151.),vec2(101.,48.),t*.41,HONEY);
 		light += wink(q-vec2(300.,148.),t*.38)*.71;
