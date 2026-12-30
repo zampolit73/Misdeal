@@ -58,6 +58,7 @@ func _filter_maps(meshes: Array[Node]) -> void:
 
 # Match the seven-sided sweeps in dealer_body.py by bind position.
 # The export may reorder vertices or split normals between triangles.
+const Tailor := preload("res://scripts/qa/keeper_tailor.gd")
 const Groom := preload("res://scripts/qa/keeper_groom.gd")
 
 
@@ -446,6 +447,11 @@ func _fit_garment(part: MeshInstance3D, mantle: bool, sleeve: bool = false) -> v
 	var pieces: Array[Array] = []
 	for surface: int in range(source.get_surface_count()):
 		var data := source.surface_get_arrays(surface)
+		var label := source.surface_get_material(surface).resource_name
+		if mantle and label in Tailor.METAL:
+			Tailor.seat_pin(data)
+			pieces.append(data)
+			continue
 		if sleeve:
 			var raw: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
 			for i in range(raw.size()):
@@ -470,6 +476,13 @@ func _fit_garment(part: MeshInstance3D, mantle: bool, sleeve: bool = false) -> v
 			points[i] = q
 		data[Mesh.ARRAY_VERTEX] = points
 		data[Mesh.ARRAY_NORMAL] = normals
+		if mantle:
+			for j in points.size():
+				points[j] = Tailor.panel(points[j])
+			data[Mesh.ARRAY_VERTEX] = points
+			Tailor._normals(data)
+		elif label=="Midnight":
+			Tailor.shape_shell(data)
 		pieces.append(data)
 	if sleeve:
 		_sleeve_normals(pieces)
@@ -483,6 +496,7 @@ func _fit_garment(part: MeshInstance3D, mantle: bool, sleeve: bool = false) -> v
 
 # Three damped cloth guides share the head pivot, but rotate relative to
 # Chest. The scalp stays on Head and the lower return rests on the mantle.
+var collar_material: ShaderMaterial
 var hood_guides: Array[int] = []
 var hood_target := Vector2.ZERO
 var hood_last := -INF
@@ -552,6 +566,8 @@ func _carry(time: float, breath: float, selected: int, beat: float) -> void:
 		_offset(rig.get_bone_parent(elbows[i]),shoulder_shift[i])
 	var frame := rig.get_bone_pose(chest)*rig.get_bone_rest(chest).affine_inverse()
 	drape.advance(rig,frame,shoulder_shift,dt)
+	if collar_material!=null:
+		collar_material.set_shader_parameter("sling_motion",drape.sling)
 
 func deal_corner(age: float) -> Vector3:
 	# Track the fitted left wrist until release, then use the same fully
@@ -802,12 +818,15 @@ func _settle_hood(time: float) -> void:
 		var side := 0.0 if i==0 else (-1.0 if i==1 else 1.0)
 		var goal := hood_target*(0.92 if i==0 else 0.60)
 		# The lower lobes ride the shoulders. The crown stays close to the skull.
-		var carry := 0.24 if i==0 else 0.68
+		var carry := 0.30 if i==0 else 0.77
 		goal -= Vector2(torso_speed.x,torso_speed.z)*carry*0.31
 		if i>0:
-			goal.y -= shoulder_shift[i-1].y*0.32
+			goal.y -= shoulder_shift[i-1].y*0.38
+			# The lifted sleeve pulls the back pleat before the return
+			# brushes the cheek. The opening remains on the head weights.
+			goal.x += side*shoulder_shift[i-1].z*0.42
 		# Let the shoulder folds settle a little later than the crown.
-		var freq := 22.0 if i==0 else 12.1+side*0.85
+		var freq := 19.0 if i==0 else 10.1+side*0.71
 		var angle: Vector2 = hood_angles[i]
 		var speed: Vector2 = hood_speed[i]
 		if dt<0.0 or dt>0.25:
@@ -815,7 +834,7 @@ func _settle_hood(time: float) -> void:
 			speed = Vector2.ZERO
 		elif dt>0.0:
 			# Analytic underdamped response. Preserve momentum on a reversal.
-			var decay_rate := freq*(0.79 if i==0 else 0.56)
+			var decay_rate := freq*(0.82 if i==0 else 0.66)
 			var omega := sqrt(freq*freq-decay_rate*decay_rate)
 			var decay := exp(-decay_rate*dt)
 			var offset := angle-goal
@@ -828,10 +847,10 @@ func _settle_hood(time: float) -> void:
 		var drag := (angle-hood_target).limit_length(0.083 if i==0 else 0.135)
 		var turn := hood_target+drag
 		var joint := hood_guides[i]
-		var sag := 0.013 if i==0 else 0.021
+		var sag := 0.012 if i==0 else 0.024
 		var lift := clampf(side*drag.x*0.21,-0.024,0.024)
 		if i>0:
-			lift += 0.44*shoulder_shift[i-1].y
+			lift += 0.52*shoulder_shift[i-1].y
 		rig.set_bone_pose_position(joint,rig.get_bone_pose_position(head)+Vector3(0,lift-sag,0.014))
 		rig.set_bone_pose_scale(joint,rig.get_bone_pose_scale(head))
 		rig.set_bone_pose_rotation(joint,Quaternion(Vector3.UP,turn.x)*Quaternion(Vector3.RIGHT,turn.y))
@@ -1268,7 +1287,8 @@ void fragment(){
 	float glint=pow(max(0.0,dot(r,normalize(vec3(-0.81,0.57,0.22)))),8.0);
 	EMISSION=vec3(0.391,0.245,0.12)*(0.118+0.89*key*COLOR.g+0.22*COLOR.a)
 		+vec3(0.30,0.26,0.205)*rim*COLOR.b+vec3(1.10,0.82,0.48)*glint*COLOR.g;
-	EMISSION*=1.0-0.77*tarnish;
+	EMISSION*=1.0-0.66*tarnish;
+	EMISSION+=vec3(0.175,0.081,0.028)*(0.49+0.51*key)*(1.0-0.55*tarnish);
 }
 """
 	for mesh: MeshInstance3D in meshes:
@@ -1812,7 +1832,7 @@ func _wrap_point(u: float, v: float) -> Vector3:
 	# The cloth hangs lower away from both pins. Carry the diagonal
 	# through the middle fold while leaving the lip under the jaw fitted.
 	var sling := exp(-pow((u+0.19-0.17*v)*2.05,2.0))
-	y -= sling*smoothstep(0.04,0.84,v)*0.149
+	y -= sling*smoothstep(0.04,0.84,v)*0.174
 	# Bias cut. Carry the left return across the chest before letting
 	# it roll under the higher, weight-bearing fold on the right.
 	y += (0.044-0.127*v)*sin(3.6*u+0.84)*fall
@@ -1822,6 +1842,9 @@ func _wrap_point(u: float, v: float) -> Vector3:
 	var bias_pull := sin(PI*v)*exp(-pow((u+0.42-0.22*v)*3.4,2.0))
 	y -= 0.074*bias_pull
 	y -= 0.071*exp(-pow((u+0.30)*3.5,2.0))*(1.0-v)
+	# Deeper crossed return. Keep the centre clear of the longest lock.
+	var lapel := smoothstep(0.14,0.45,a)*(1.0-smoothstep(0.70,1.0,a))
+	y += lapel*(0.068+0.033*u)*(1.0-smoothstep(0.12,0.77,v))
 	var x := u*(0.70+0.13*v)+0.048*(1.0-a*a)*v
 	var t := v+0.101*sin(4.3*u+1.97*v)*sin(PI*v)+0.052*u*sin(PI*v)
 	var folds := 0.087*exp(-pow((t-0.18-0.06*u)/0.113,2.0))
@@ -1834,6 +1857,7 @@ func _wrap_point(u: float, v: float) -> Vector3:
 	var z := 0.933-0.040*v-0.68*smoothstep(0.64,0.98,a)
 	z -= 0.238*(1.0-smoothstep(0.06,0.34,a))*(1.0-smoothstep(0.28,0.57,v))
 	z += 0.046*bias_pull-0.022*sin(PI*v)*exp(-pow((u-0.38+0.31*v)*6.2,2.0))
+	z += lapel*0.041*exp(-pow((v-0.21+0.068*u)/0.13,2.0))
 	z += folds*(0.56+0.44*fall)-0.108*exp(-v*35.0)-0.092*exp((v-1.0)*34.0)
 	z += 0.012*sin(16*u+5*v)*sin(PI*v)+0.008*sin(28*u-9*v)
 	return Vector3(x,y,z)
@@ -1882,6 +1906,16 @@ shader_type spatial;
 render_mode cull_disabled;
 uniform sampler2D jacquard_map : source_color,hint_default_black,filter_linear_mipmap,repeat_enable;
 uniform vec3 sunrise;
+uniform vec3 sling_motion;
+void vertex(){
+	// Only the free span below the beard can swing. Both clasp seats
+	// and the rolled neckline remain attached to their weighted bones.
+	float bias=UV.x*2.0-1.0;
+	float free_span=(1.0-smoothstep(0.43,0.93,abs(bias)))*smoothstep(0.095,0.68,UV.y);
+	float underfold=sin(3.141593*UV.y);
+	VERTEX+=free_span*sling_motion;
+	VERTEX.z+=free_span*underfold*(sling_motion.y*0.81-0.49*sling_motion.x*bias);
+}
 void fragment(){
 	vec3 n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
 	float amber=max(0.0,dot(n,normalize(vec3(-0.82,0.83,0.45))));
@@ -1896,7 +1930,7 @@ void fragment(){
 	float valley=0.66+0.098*(2.0*UV.x-1.0);
 	shade*=0.48+0.52*smoothstep(0.0,0.20,min(abs(fold-0.30),abs(fold-valley)));
 	float yarn=sin(920.0*UV.x+5.0*sin(11.0*UV.y))*(1.0-smoothstep(0.001,0.006,fwidth(UV.x)));
-	vec3 dye=mix(vec3(0.062,0.054,0.073),vec3(0.13,0.023,0.022),selvage);
+	vec3 dye=mix(vec3(0.046,0.040,0.082),vec3(0.13,0.023,0.022),selvage);
 	vec3 light=vec3(0.16,0.083,0.045)*amber+vec3(0.064,0.087,0.138)*sky;
 	if(sunrise.x>0.0){
 		light=vec3(0.072,0.083,0.109)*amber+vec3(0.19,0.114,0.067)*smoothstep(-0.56,0.65,dot(n,sunrise));
@@ -1958,7 +1992,20 @@ void fragment(){
 	float plush=smoothstep(0.05,0.78,velvet)*(1.0-selvage);
 	ALBEDO=mix(ALBEDO*vec3(0.89,0.85,0.98),gilt*shade,0.40*piping);
 	EMISSION+=shade*(gilt*glimmer*piping*(0.20+0.61*amber+0.36*sky)+plush*sheen*0.76);
-	ROUGHNESS=0.88-0.14*worn-0.085*fiber-0.16*piping;
+	// Wine silk shows between the two wraps. A narrow pair of broken
+	// cords is sewn into its turned edge. It follows the moving UVs.
+	float reveal=1.0-smoothstep(0.182,0.206+footprint,UV.y);
+	float braid_line=1.0-smoothstep(0.001,0.007+footprint,abs(UV.y-0.168));
+	float repeat_x=58.0*UV.x+0.113*sin(UV.x*19.0);
+	float stitch_width=clamp(fwidth(repeat_x)+9.0*footprint,0.027,1.0);
+	float lozenge=abs(fract(repeat_x)-0.5)*2.0+abs(UV.y-0.123)*22.0;
+	float figure=1.0-smoothstep(0.036,0.121+stitch_width,abs(lozenge-0.72));
+	float gold_mask=braid_line*min(1.0,0.013/footprint)+0.63*figure*(1.0-smoothstep(0.26,0.97,stitch_width));
+	float oxblood=smoothstep(0.047,0.11,UV.y)*reveal;
+	ALBEDO=mix(ALBEDO,vec3(0.19,0.025,0.03)*nap*shade,0.72*oxblood);
+	EMISSION*=vec3(0.84,0.86,1.0)*(1.0-0.54*oxblood);
+	EMISSION+=shade*(wine*0.76*oxblood+gold_mask*gilt*(0.55+0.64*amber+0.42*sky));
+	ROUGHNESS=0.88-0.14*worn-0.085*fiber-0.16*piping-0.11*gold_mask;
 	SPECULAR=0.085;
 }
 """
@@ -1969,6 +2016,7 @@ void fragment(){
 			velvet.set_shader_parameter("jacquard_map",cloth.albedo_texture)
 			break
 	velvet.set_shader_parameter("sunrise",morning_sun)
+	collar_material = velvet
 	wrap.material_override = velvet
 	rig.add_child(wrap)
 

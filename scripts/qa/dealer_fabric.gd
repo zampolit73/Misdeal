@@ -137,6 +137,36 @@ float field(vec2 p){
 	return mix(mix(grain(q),grain(q+vec2(1,0)),f.x),
 		mix(grain(q+vec2(0,1)),grain(q+vec2(1)),f.x),f.y);
 }
+// Integrated coverage of a thread. Keep highlights in the pile when the
+// warp becomes subpixel. Distance and width are local to each pattern.
+float stitch_line(float d,float w){
+	float aa=max(0.0002,0.52*fwidth(d));
+	return (1.0-smoothstep(max(w-aa,0.0),w+aa,abs(d)))*min(1.0,w/aa);
+}
+// The raised dart above the brow runs through one split lozenge. The two
+// side branches of the device turn into the cords around the hood.
+vec3 orphrey(vec2 uv){
+	float u=abs(uv.x);
+	float v=-uv.y;
+	float y=v-0.676-0.15*u;
+	float diamond=u/0.208+abs(y)/0.197;
+	float ground=1.0-smoothstep(0.97,1.08,diamond);
+	float edge=stitch_line(diamond-1.0,0.046);
+	float gap=smoothstep(0.13,0.22,abs(y)*5.0+0.32*u);
+	float broken=stitch_line(diamond-0.67,0.043)*gap;
+	float barber=stitch_line(u-0.007,0.0042)*smoothstep(0.47,0.67,diamond);
+	float lancet=stitch_line(u,0.010)*(1.0-smoothstep(0.57,0.65,diamond));
+	float bud=1.0-smoothstep(0.16,0.26,diamond);
+	float shoulders=stitch_line(y+0.080+0.10*sin(5.4*u),0.0071)
+		*smoothstep(0.10,0.20,u)*(1.0-smoothstep(0.32,0.71,u));
+	float line=stitch_line(v-0.828,0.008)+0.64*stitch_line(v-0.786,0.004);
+	float taper=smoothstep(0.095,0.30,u)*(1.0-smoothstep(1.63,2.21,u));
+	float wear=0.8+0.2*sin(12.0*u+7.0*v);
+	float seam=barber*(1.0-smoothstep(0.60,0.91,v))*(1.0-smoothstep(0.12,0.31,uv.y));
+	float gold=edge+0.63*broken+0.48*seam+0.59*shoulders+0.55*taper*line;
+	float inset=smoothstep(0.755,0.797,v)*(1.0-smoothstep(0.832,0.868,v))*taper;
+	return vec3(max(ground,0.79*inset),min(1.0,gold*wear+0.69*lancet),bud);
+}
 void fragment(){
 	// Each trim panel occupies its own full-width strip. Body cloth UVs retain
 	// their repeat counts from the GLB. Restore a 0..1 range for sleeve gathers.
@@ -304,16 +334,6 @@ void fragment(){
 		*(0.48*cord+0.39*bound+0.18*lining+0.086*band);
 	EMISSION=lighting+ALBEDO*(0.085+0.07*border+0.12*COLOR.a)+rim*(1.0-0.52*border)*hollow
 		+silk*vec3(0.39,0.223,0.114)*lift*braid_light+vec3(0.034,0.013,0.010)*lamp*tuft;
-	// A split diamond on the central dart echoes the garnet pins and
-	// D416's red brow embroidery. UV.x is zero on the modelled seam.
-	vec2 crest_uv=vec2(2.72*UV.x,4.5*(UV.y+0.705));
-	float kite=abs(crest_uv.x)+abs(crest_uv.y);
-	float pixel=min(0.54,fwidth(kite));
-	float band_width=0.046+0.52*pixel;
-	float crest_thread=1.0-smoothstep(0.012,band_width,min(abs(kite-1.0),abs(kite-0.67)));
-	crest_thread+=0.66*(1.0-smoothstep(0.045,0.25+pixel,kite));
-	float dart=1.0-smoothstep(0.003,0.013+0.4*pixel,abs(crest_uv.x));
-	dart*=smoothstep(0.91,1.18,abs(crest_uv.y));
 	// Keep the face framing in oxblood. Below it, use midnight velvet
 	// and a restrained antique thread on the existing woven borders.
 	float coat=1.0-hood;
@@ -373,9 +393,6 @@ void fragment(){
 	float seam_mask=band*(1.0-smoothstep(0.008,0.022+0.56*footprint,seam_dist))*min(1.0,0.035/footprint);
 	EMISSION*=1.0-0.36*rubbed*(gilt+0.38*bound);
 	EMISSION+=seam_mask*dash*vec3(0.52,0.319,0.162)*(0.47+0.68*lamp+0.25*moon)*(0.82+0.23*nap);
-	float sewn=(crest_thread+0.32*dart)*hood*(1.0-border)*min(1.0,0.095/band_width);
-	EMISSION+=sewn*vec3(0.20,0.049,0.035)*(0.26+0.64*lamp+0.33*moon)*tuft*hollow;
-
 	// Both cape leaves have a continuous warp and the same 0..1 weft.
 	// Embroider the last quarter of each leaf above the actual rolled edge.
 	// Resolve the split lozenges where possible, retain the braid at distance.
@@ -383,7 +400,7 @@ void fragment(){
 		float crosswise=UV.y;
 		float fy=clamp(fwidth(crosswise),0.002,0.24);
 		float ribbon=1.0-smoothstep(0.074,0.089+0.42*fy,abs(crosswise-0.161));
-		float along_warp=UV.x*2.46;
+		float along_warp=UV.x*1.81;
 		float across=(crosswise-0.161)/0.079;
 		float step_width=max(0.01,fwidth(along_warp));
 		float diamonds=abs(fract(along_warp)-0.5)*2.0;
@@ -398,13 +415,13 @@ void fragment(){
 		float knot=mix(0.135,0.69*line+0.23*barbs+0.72*eye,resolved);
 		float metal_yarn=clamp(fillet+0.80*knot*ribbon,0.0,1.0);
 		float bounce=(0.20+0.44*lamp+0.21*window_wrap+0.41*shine+0.34*sky_shine);
-		float relief_light=clamp(hollow*(0.60+0.51*tuft)*(0.75+0.37*damask_lift),0.24,1.1);
-		vec3 madder=vec3(0.255,0.038,0.048)*(0.58+0.60*damask_lift);
+		float relief_light=clamp(hollow*(0.76+0.51*tuft)*(0.85+0.37*damask_lift),0.32,1.14);
+		vec3 madder=vec3(0.362,0.052,0.046)*(0.58+0.60*damask_lift);
 		vec3 bullion=vec3(0.77,0.512,0.241)*(0.85+0.29*nap-0.22*rubbed);
 		ALBEDO=mix(ALBEDO*vec3(0.88,0.83,0.95),madder*0.46,0.78*ribbon);
-		ALBEDO+=0.29*bullion*metal_yarn;
+		ALBEDO+=0.42*bullion*metal_yarn;
 		EMISSION*=vec3(0.84,0.77,0.91)*(1.0-0.57*ribbon);
-		EMISSION+=(0.83*madder*ribbon+bullion*metal_yarn)*bounce*relief_light;
+		EMISSION+=(1.17*madder*ribbon+1.28*bullion*metal_yarn)*bounce*relief_light;
 		EMISSION+=vec3(0.068,0.032,0.026)*damask_lift*relief_light*(1.0-ribbon);
 		ROUGHNESS=mix(ROUGHNESS,0.47,metal_yarn);
 	}
@@ -571,8 +588,58 @@ void fragment(){
 		float cap_light=0.44+0.49*plush+0.32*damask_lift;
 		vec3 nap_tone=mix(vec3(0.126,0.069,0.046),vec3(0.069,0.112,0.186),window_wrap);
 		if(sunrise.x>0.0){nap_tone=mix(vec3(0.075,0.099,0.137),vec3(0.182,0.111,0.051),sun_roll);}
-		EMISSION*=vec3(0.74,0.85,1.03)*nap_gain;
+		EMISSION*=vec3(0.80,0.85,1.03)*nap_gain;
 		EMISSION+=nap_tone*hollow*cap_light*smoothstep(0.20,0.36,UV.y)*nap_gain;
+	}
+	if(hood>0.5 || shoulder>0.5){
+		// Two dyes in a single weave. The brushed highlights move with
+		// the body rather than the camera. Leave the face lining dark.
+		float skimming=pow(1.0-facing,1.44);
+		float face_key=0.27+0.61*lamp+0.28*window_wrap+0.20*sun_roll;
+		float yarn_flash=0.37*shine+0.21*sky_shine+0.21*gold_flash;
+		vec3 copper=mix(vec3(0.57,0.268,0.085),vec3(0.76,0.514,0.264),0.35+0.51*nap);
+		vec3 claret=vec3(0.208,0.031,0.043)*(0.67+0.48*tuft);
+		float patina=(0.75+0.37*tuft-0.19*rubbed)*nap_gain;
+		float reflectance=clamp((face_key+yarn_flash)*patina,0.20,1.13);
+		if(border<0.5){
+			// Cast shadow underneath the long fold, with a small return
+			// along its raised edge. Both use the pattern of the actual cut.
+			float bias_line=UV.y+0.43-0.125*UV.x+0.10*sin(3.14*abs(UV.x)+0.18);
+			float creasing=ridge(bias_line/0.123)+0.62*ridge((bias_line+0.28-0.06*UV.x)/0.107);
+			creasing*=hood*(1.0-smoothstep(1.27,1.93,abs(UV.x)))*smoothstep(-1.0,-0.77,UV.y);
+			float side_return=0.82+0.28*creasing+0.14*plush;
+			vec3 nap_dye=mix(vec3(0.055,0.045,0.091),vec3(0.09,0.105,0.185),window_wrap);
+			vec3 velvet_edge=mix(vec3(0.174,0.083,0.050),vec3(0.052,0.102,0.22),window_wrap);
+			if(sunrise.x>0.0){
+				velvet_edge=mix(vec3(0.056,0.085,0.155),vec3(0.205,0.123,0.072),sun_roll);
+			}
+			float knot_shadow=0.64+0.36*smoothstep(0.16,0.85,UV.y);
+			float lay=side_return*mix(1.0,knot_shadow,shoulder);
+			ALBEDO=ALBEDO*vec3(0.64,0.72,0.86)*lay+nap_dye*hollow*(0.31+0.17*petal);
+			EMISSION=EMISSION*vec3(0.70,0.76,0.91)*lay;
+			EMISSION+=hollow*patina*(velvet_edge*(0.57*skimming+0.48*max(0.0,creasing))
+				+nap_dye*(0.18+0.27*petal)*lay);
+			if(hood>0.5){
+				vec3 work=orphrey(UV);
+				float metallic=work.y*reflectance;
+				vec3 padded=claret*work.x;
+				ALBEDO=ALBEDO*(1.0-0.50*work.x)+padded*0.57+0.42*copper*metallic;
+				EMISSION=EMISSION*(1.0-0.44*work.x)+padded*0.43*face_key;
+				EMISSION+=hollow*(copper*metallic*0.81+vec3(0.44,0.091,0.020)*work.z*reflectance);
+				ROUGHNESS=mix(ROUGHNESS,0.54,work.y);
+			}
+		}else if(lining<0.5){
+			// Old red facing, outlined in twisted brass. Smooth to the
+			// average thread coverage on the play camera.
+			float weight=0.46+0.43*curve;
+			float wrapped=clamp(0.61*gilt+0.54*bound+0.30*cord,0.0,1.0);
+			float braid_key=(0.54+0.46*weight)*reflectance;
+			float fillet=stitch_line(abs(UV.y-0.5)-0.414,0.022);
+			vec3 relief_color=copper*(wrapped+0.4*fillet)*braid_key;
+			ALBEDO=0.68*ALBEDO+0.42*claret*weight+0.41*relief_color;
+			EMISSION=0.77*EMISSION+hollow*(0.66*claret*face_key*weight+0.84*relief_color);
+			ROUGHNESS=mix(ROUGHNESS,0.49,wrapped);
+		}
 	}
 	if(canopy_light.a>0.0){
 		float boundary=pos.x+0.32*pos.y+0.14*sin(5.1*pos.z+valance)+0.135*valance;
