@@ -7620,6 +7620,39 @@
         "assets/story/a1v2/provenance.json": "7aaee4b1afdf169609dd5e02416e7d4ab71a0809d2ca5fb6fb2886d52a1ea40f",
         "assets/story/a1v2/regions.png": "1b3bfc018a771a618eb3a8d04898e6216b1d65353276dc37bf23d7cfd37302a5"
       }
+    },
+    {
+      "id": "squad-codex-live-generated",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Folio preview on 8bf78e88",
+      "obtained_on": "2026-12-31",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/squad_dossier_codex/living.md",
+      "rights_review": "Generated for this prototype from the Misdeal dossier concept using the project's own screen; no external samples. Provenance recorded; tool rights and commercial release remain subject to review.",
+      "files": {
+        "assets/pixel/ui/squad_dossier_codex/living.webp": "0b8a2b4326e428b2e66f975f683fc35b93092e5872665015619abf29bbc749ce"
+      }
+    },
+    {
+      "id": "squad-codex-live-original",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / Codex",
+      "revision": "Folio preview on 8bf78e88",
+      "obtained_on": "2026-12-31",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/squad_dossier_codex/living.md",
+      "rights_review": "Written from scratch for this project, no third-party shader or texture code.",
+      "files": {
+        "shaders/folio_edges.gdshader": "29a31cfdde85eb9f2f3cd81ae22896dbfc953a98bcbbf82326bb08e10193ffb5",
+        "shaders/folio_leaf.gdshader": "1c9e0a6ebd9b4ac20b7aa1ee6f7cd966207fc0bdbaaca84e2d8298111127167a"
+      }
     }
   ],
   "release": {
