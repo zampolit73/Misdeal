@@ -1444,6 +1444,26 @@
   ],
   "new_resources": [
     {
+      "id": "cards80-southern-illustrations",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project",
+      "revision": "787d4ab19fc42809d07b88595ce475410e993af2",
+      "obtained_on": "2026-12-31",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "source_url": "https://github.com/zampolit73/Misdeal/tree/787d4ab19fc42809d07b88595ce475410e993af2/shaders",
+      "rights_review": "Original Godot shader code adds local movement, wind, water and light to existing Southern Road card illustrations. Reuses the Misdeal living ink include. No additional images, audio, external libraries or runtime downloads.",
+      "evidence": "docs/qa/CARDS_80.md",
+      "files": {
+        "shaders/southern_motion.gdshaderinc": "345363cc0c0113dfc8d80cd6a3fbad2d99a323f25bf0836db59ebb680b7d36d2",
+        "shaders/southern_fields.gdshader": "d93dd71ef6f1e8a0bdfba9f5c3bdf144daf754372e06fdb858c6d73cf7e4dc30",
+        "shaders/southern_river.gdshader": "5e2da69bdea892e64e9b441406bba49b75cc225a7e3ee335f652a23c8940dc53",
+        "shaders/southern_town.gdshader": "779207231b06fcc1154116a1b3245b7ddb29a73ca79b5f97ddbcb6d6a4e42d4e"
+      }
+    },
+    {
       "id": "cards72-living-illustrations",
       "status": "verified",
       "origin": "original",
