@@ -9,6 +9,10 @@ func _run() -> void:
 		quit(1)
 		return
 	var rig := b.rig
+	if not _crown(rig.get_node("Cowl")):
+		push_error("Hood centreline, trim or crown volume")
+		quit(1)
+		return
 	if not _pins(rig.get_node("Mantlet")):
 		push_error("Inconsistent pin or stone binding")
 		quit(1)
@@ -100,3 +104,34 @@ func _pins(part: MeshInstance3D) -> bool:
 			if entry!=refs.get_or_add(sign_x,entry):
 				return false
 	return count==3 and refs.size()==2
+
+
+# The crest, brow binding and centre of the embroidered panel must line
+# up in the rest frame. Check the width high up on both sides as well.
+func _crown(part: MeshInstance3D) -> bool:
+	var checked := false
+	for surface in part.mesh.get_surface_count():
+		var data := part.mesh.surface_get_arrays(surface)
+		var p: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+		var tip := p[0]
+		for v in p:
+			if v.y>tip.y:
+				tip = v
+		if absf(tip.x)>0.005:
+			return false
+		if part.mesh.surface_get_material(surface).resource_name!="Midnight":
+			continue
+		var uv: PackedVector2Array = data[Mesh.ARRAY_TEX_UV]
+		var span := Vector2.ZERO
+		var seam := 0
+		for i in p.size():
+			if is_zero_approx(uv[i].x):
+				seam += 1
+				if absf(p[i].x)>0.005:
+					return false
+			if p[i].y>2.64:
+				span.x = minf(span.x,p[i].x)
+				span.y = maxf(span.y,p[i].x)
+		print("HOOD_CROWN seam=",seam," peak=",tip," span=",span)
+		checked = seam>0 and tip.y>2.73 and span.x< -0.28 and span.y>0.28 and absf(span.x+span.y)<0.02
+	return checked

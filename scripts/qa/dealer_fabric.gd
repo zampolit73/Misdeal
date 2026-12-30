@@ -607,6 +607,7 @@ void fragment(){
 			float bias_line=UV.y+0.43-0.125*UV.x+0.10*sin(3.14*abs(UV.x)+0.18);
 			float creasing=ridge(bias_line/0.123)+0.62*ridge((bias_line+0.28-0.06*UV.x)/0.107);
 			creasing*=hood*(1.0-smoothstep(1.27,1.93,abs(UV.x)))*smoothstep(-1.0,-0.77,UV.y);
+			creasing*=smoothstep(0.36,1.06,abs(UV.x));
 			float side_return=0.82+0.28*creasing+0.14*plush;
 			vec3 nap_dye=mix(vec3(0.055,0.045,0.091),vec3(0.09,0.105,0.185),window_wrap);
 			vec3 velvet_edge=mix(vec3(0.174,0.083,0.050),vec3(0.052,0.102,0.22),window_wrap);

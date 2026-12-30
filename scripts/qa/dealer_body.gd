@@ -147,16 +147,15 @@ func _taper_rings(data: Array) -> int:
 func _hood_cut(p: Vector3) -> Vector3:
 	if p.y<=1.52:
 		return p
-	# Keep the load-bearing collar. Above it, cut a single raised crown
-	# and carry the bias of the cloth back from a near-centred face seam.
+	# Keep the face binding and the back seam on the same centreline.
+	# Apply the same cut to the shell, its inner return and the piping.
 	var hood := smoothstep(1.86,2.235,p.y)
 	var crown := smoothstep(2.18,2.63,p.y)
 	var forward := smoothstep(0.48,1.0,p.z)
-	var spine := exp(-pow((p.x+0.013)*4.7,2.0))
+	var spine := exp(-pow(p.x*4.7,2.0))
 	var arch := p
-	arch.x += 0.002*forward-0.042*crown*(1.0-forward)
 	arch.x -= signf(p.x)*smoothstep(0.21,0.59,absf(p.x))*(0.056+0.021*forward)
-	arch.y += 0.032*crown*spine-0.052*crown+0.024*p.x
+	arch.y += 0.032*crown*spine-0.052*crown+0.024*p.x*(1.0-hood)
 	arch.y -= forward*(0.023+0.035*spine)
 	arch.z += forward*(0.084+0.044*spine)-0.055*crown
 	var q := arch if hood>=1.0 else _collar_cut(p).lerp(arch,hood)

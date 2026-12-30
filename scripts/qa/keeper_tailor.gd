@@ -36,19 +36,29 @@ static func shape_shell(data: Array) -> void:
 			var across := 0.31*(original[order[j-1]]+original[order[j+1]])
 			across += 0.19*(original[order[j-2]]+original[order[j+2]])
 			var q := p.lerp(across,0.92*blend)
+			# Balance opposing stations only on the upper shell. The rim
+			# and the rear join stay welded to the other material strips.
+			var other: Vector3 = original[order[order.size()-1-j]]
+			other.x = -other.x
+			var top := shell*(1.0-smoothstep(0.60,1.12,a))
+			q = q.lerp(other,0.5*top)
+
+			# Keep the dart upright. Ease the cloth out above the temples
+			# so the crown has a continuous arch on both sides of the stitch.
+			var span := shell*(1.0-smoothstep(0.55,1.09,a))
+			var loft := span*smoothstep(-0.89,-0.49,v)*(1.0-smoothstep(0.01,0.56,v))
+			var arc := smoothstep(0.0,0.49,a)
+			q.y += loft*(0.066+0.044*arc)
+			q.x += loft*0.036*sin(3.36*u)
+			q.z += loft*0.021
+
+			# Pleats still pull independently below the crown.
 			var bias := v+0.43-0.125*u+0.10*sin(3.14*a+0.18)
 			var tuck := _ridge(bias,0.123)
 			var return_fold := _ridge(bias+0.28-0.06*u,0.107)
 			var side := 2.0*smoothstep(-0.39,0.39,u)-1.0
 			var radial := Vector3(side*flank,1.0-flank,0.42).normalized()
-			# A folded crown pulled towards the left back seam, two unequal
-			# diagonal pleats from the dart and a soft roll beside the band.
-			var apex := (1.0-smoothstep(0.05,0.94,a))*(1.0-smoothstep(0.08,0.52,v))
-			var lean := apex*smoothstep(-0.89,-0.26,v)
-			q.x -= 0.087*lean*shell
-			q.y += 0.039*lean*shell
-			var brow := exp(-pow((a-0.048)/0.17,2.0))*exp(-pow((v+0.63)/0.28,2.0))
-			var relief := 0.037*tuck+0.025*return_fold+0.021*brow
+			var relief := (0.037*tuck+0.025*return_fold)*smoothstep(0.36,1.06,a)
 			relief -= 0.024*flank*smoothstep(1.08,1.52,a)
 			q += shell*radial*relief
 			points[idx] = q
