@@ -85,6 +85,7 @@ func _record(tag: String, movie: bool) -> void:
 			if cards[0].disabled!=(cash<18) or cards[1].disabled or cards[2].disabled: return fail("affordability")
 			cards[slot].grab_focus()
 		if index==chosen:
+			if props.footwear.outcome!="" or props.footwear.kit.coins[0].visible: return fail("premature prop")
 			if RunState.has_event_outcome(BOOTS): return fail("spoiler")
 			if not event.presentation_action.is_empty() or RunState.gold!=cash: return fail("early result")
 			if not cards[slot].has_focus() or deal.delivered!=full or (movie and deal.dealt_touch!=full): return fail("deal or focus")
@@ -103,7 +104,24 @@ func _record(tag: String, movie: bool) -> void:
 			var up := key.duplicate() as InputEventKey
 			up.pressed = false
 			get_viewport().push_input(up,true)
+		if index==chosen+48:
+			var presentation: RefCounted = props.footwear
+			if presentation.outcome!=tag or not presentation.scene.visible: return fail("wrong pose")
+			if presentation.lowest<-.0001: return fail("sole below table")
+			for piece in presentation.kit.coins:
+				if piece.visible!=(tag=="repair"): return fail("coins")
+			if (tag=="hobnails")!=(presentation.peak>.95): return fail("studs")
+			for k in 2:
+				var advanced: bool = presentation.kit.pairs[k].position.z>0.
+				if advanced!=(slot==k): return fail("pair moved")
+				if tag=="passed" and presentation.kit.ties[k].scale.y>.72: return fail("loose tie")
 		if index==chosen+78:
+			var rite: RefCounted = props.footwear
+			print("HAND ",tag," ",rite.samples," ",rite.grip_error," SOLE ",rite.lowest)
+			for h in 2:
+				if rite.samples[h]<15 or rite.grip_error[h]>.055: return fail("hand slip")
+				if rite.shadows[h].visible: return fail("shadow")
+			if rite.scene.visible or rite.ash.ash.visible or rite.kit.lamp.light_energy>.001: return fail("residue")
 			if deal.pressed_mask!=rest or deal.collected!=rest or deal.taken_touch!=rest or deal.chosen!=slot or deal.contact_error>0.012 or deal.press_error>9.0: return fail("pickup")
 			for n in count:
 				if cards[n].get_node("TablePrint").visible!=(n==slot): return fail("wrong choice")
