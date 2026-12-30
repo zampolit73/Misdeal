@@ -26,7 +26,9 @@ static func snapshot(state: Node, act: int, slot: int, id: String) -> Dictionary
 static func enter(state: Node, source: Button, prior: Dictionary) -> void:
 	var image := source.get_node_or_null("Art") as TextureRect
 	if image == null or image.texture == null: return
-	prior.art = image.texture
+	# The live texture is owned by this offer. Only its source survives a
+	# trip through a battle or an event. Never store a freed viewport in RunState.
+	prior.art = image.texture.get_meta(&"journey_source", null) if image.texture is ViewportTexture else image.texture
 	prior.session = state.get_meta("battle_plan_drafts", {})
 	state.set_meta(KEY, prior)
 	# Open the illustration inside the running choice animation. Its own
