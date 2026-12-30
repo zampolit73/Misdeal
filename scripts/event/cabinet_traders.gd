@@ -173,7 +173,9 @@ func _snuff(idx: int) -> void:
 		# offsets have zero velocity relative to the socket or stand.
 		var bow := 4.*carry*(1.-carry)
 		bell.position.y += (.53 if idx!=2 else .417)*bow
-		bell.position.z += .422*bow
+		# The return starts lower once the selected taper has melted.
+		# Give the untouched wax on the centre candle extra clearance.
+		bell.position.z += (.422+(.135*spent if idx==0 else 0.))*bow
 	for i in 3:
 		var h := float(heights[i])*(1.-.912*spent if i==idx else 1.)
 		candles[i].scale.y = h
