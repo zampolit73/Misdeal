@@ -170,6 +170,8 @@ func _dice_hand(k: int, die: Node3D, cup: Node3D, split: bool) -> void:
 		return
 	var start := die.to_global(DIE_PAD) if split else stage.to_global(Vector3(s*DIE_HALF_SPAN,.413,0.)+DIE_PAD)
 	var u := clampf((t-release)/(catch_at-release),0.,1.)
+	# Lead the arc just enough for the palm to clear the spinning corners.
+	if wager: u += .30*u*(1.-u)
 	var travel := smoothstep(0.,1.,u)
 	# The arc has zero slope at both contacts.
 	var lift := 16.*u*u*(1.-u)*(1.-u)
