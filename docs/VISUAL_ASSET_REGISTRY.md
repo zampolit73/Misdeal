@@ -1,3 +1,5 @@
+**WIZARD 2.0 · I · 2026-12-30 · study only.** [Source, hashes and reproduction](qa/WIZARD_2_FACE.md). Project-authored Blender corrections, teeth, tongue, gum surfaces, skinning and shading over the pinned CC0-based face. Source tools/table_3d/keeper_face.py, generated scripts/qa/keeper_face.tres. No external import. Awaiting owner review.
+
 **Rattling Bridge · 2026-12-29.** Original runtime geometry and motion in `scripts/event/bridge_kit.gd` and `scripts/event/bridge_rite.gd`, based on the approved in-project bridge illustration. Existing finish, ash, coin dies, hand rig and sound cues. No new external assets.
 
 **Grave Bell V2.1 · 2026-12-29.** [Source and motion review](qa/arena_scale_pass/grave_bell_v21.md). `assets/pixel/battle/arenas/grave_bell_v21.webp` preserves the original cemetery and takes the paving from V2. Keep `qa_art_correction_84/grave_bell_b.webp` as the source of the suspended bronze. Owner approved V2.1 on 2026-12-29 for both Grave Bell formations.
