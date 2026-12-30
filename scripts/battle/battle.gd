@@ -154,6 +154,7 @@ var warden_intro: WARDEN_INTRO
 const READABILITY := preload("res://scripts/battle/combat_readability_preview.gd")
 var combat_readability_preview := false
 var _readability_fx: READABILITY
+var _knight_contact: BattleUnit.KNIGHT_CONTACT
 var _ritual_stage: Node2D
 
 func _ready() -> void:
@@ -1843,7 +1844,32 @@ func _setup_readability_preview() -> void:
 	units_layer.add_child(_readability_fx)
 
 
+# F6 Iron Wall only. The recorder uses a separate disposable user profile.
+func preview_knight_vfx(mode: int) -> bool:
+	if not OS.is_debug_build() or encounter == null or encounter.encounter_id != "iron_wall" or mode not in [0,1,2,3]:
+		return false
+	if not has_node("/root/QAHubSession") and not OS.get_cmdline_args().has("res://scripts/dev/knight_vfx_review.gd"):
+		return false
+	for actor: BattleUnit in units:
+		if actor.team == 0 and actor.visual_role == "knight":
+			if not is_instance_valid(_knight_contact):
+				_knight_contact = BattleUnit.KNIGHT_CONTACT.new()
+				units_layer.add_child(_knight_contact)
+			_knight_contact.clear()
+			_knight_contact.level = mode
+			actor.knight_preview = _knight_contact if mode > 0 else null
+			return true
+	return false
+
+
 func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V \
+			and not battle_finished and has_node("/root/QAHubSession") and encounter.encounter_id == "iron_wall":
+		var mode := (_knight_contact.level + 1) % 4 if is_instance_valid(_knight_contact) else 1
+		if preview_knight_vfx(mode):
+			print("Iron Wall VFX 2.1 • ", ["Original", "A", "B", "C"][mode])
+			get_viewport().set_input_as_handled()
+		return
 	if combat_readability_preview and is_instance_valid(_readability_fx) and not battle_finished and event is InputEventKey \
 			and event.pressed and not event.echo and event.keycode == KEY_V:
 		_readability_fx.set_preview(not _readability_fx.enabled)
