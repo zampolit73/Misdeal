@@ -1,6 +1,6 @@
 # Misdeal — project state
 
-**CARDS 7.1 · 30 декабря 2026 · просмотр в отдельной ветке.** В [трёх картах первого акта](qa/CARDS_71.md) движение продолжается при осмотре, а при подъёме усиливается. Сборка для сравнения находится в `art/cards-71-three-omens`. Владелец ещё не оценил пилот. Код основной ветки не менялся.
+**CARDS 7.2 · 31 декабря 2026 · просмотр в отдельной ветке.** В [первом акте](qa/CARDS_72.md) ожили 24 события, 22 обычных боя и Надзиратель XIII. «Караульная псарня» проверена отдельно и остаётся вне колоды. В «Кошеле мертвеца» пальцы сжимаются по очереди и задевают монету. Показ за столом и в окне подробностей доступен в ветке `art/cards-71-three-omens`. Сравнения готовы для оценки владельца. В основной ветке эта версия отсутствует.
 
 **BALANCE 1.1 · 30 декабря 2026.** В обычной кампании II акта усилены пять волн на дороге и первая волна XIII для группы. Вход из первого акта и формат сохранений прежние. [Контрольные забеги и границы проверки](qa/act12_balance_20261230.md#balance-11). Следующий шаг — проверить с игроками, когда они замечают стрелков и меняют приказ.
 
@@ -236,7 +236,7 @@ Use GitHub main and the same revision's coordination summary for Work, Claude an
 
 ## Campaign and persistence
 
-- **Act I:** 45 ordinary registered cards plus Bone Warden XIII. The run resolves 12 cards before XIII. The ordinary pool has context gates, including Ranger for Jack. Cinematic Travel V5 covers 24 Act I event locations with approved sources and configured fallback.
+- **Act I:** 46 ordinary cards in `RunState.ACT1_CARD_IDS` plus Bone Warden XIII. The separate `cursed_kennels` resource is for QA only. The run resolves 12 cards before XIII. The ordinary pool has context gates, including Ranger for Jack. Cinematic Travel V5 covers 24 Act I event locations with approved sources and configured fallback.
 - **Act II:** Southern Road has 45 ordinary cards plus Gart XIII, 22 battle encounters including XIII, and 24 Travel locations with 63 outcomes. It uses the common campaign UI with act-specific content and rules. The player provisionally accepted the overall Travel presentation. Jack carries through state, comic and battle, with II Travel representation still open. [Act II catalog and design](ACT2_SOUTHERN_ROAD.md) · [Travel review](qa/TRAVEL_I_II_NATIVE_REVIEW.md).
 - **Акт II · Жизнь на Южной дороге · 30 декабря 2026.** В [четырёх видах за столом](ACT2_SOUTHERN_ROAD.md) проходят обоз с собакой, рыбак с фонарём, последний покупатель и конный сопровождающий. Переправу внедрили по согласованному прототипу. Новая раздача в пределах одного вида сохраняет движение. F4 ставит его на паузу. В F5 добавлены проверки фаз, набора изображений и возврата к столу. Сверить с игроком видимость обоза за свечами и момент закрытия лавки.
 - **Сценарий · 22 декабря 2026.** Для продолжения истории см. [Волшебник, игрок и герой](CAMPAIGN_STORY_BIBLE.md), [акт III «Великая охота»](ACT3_GREAT_HUNT.md) и [обе фазы XIII](ACT3_FOREST_KING.md). Происхождение подаренных лет открыто. В этой редакции добавлены только сценарные материалы. Игровой переход II → III не добавлен.

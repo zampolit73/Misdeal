@@ -98,6 +98,12 @@ func _run() -> void:
 	_check(state.get("active_card_id") == offer_ids[1] and state.get("held_card_id") == offer_ids[0], "choose other, preserve held card")
 	_check(not state.get("rejected_card_ids").has(offer_ids[0]), "held card not discarded")
 	await _capture(out, "chosen_scene")
+	# Leave frame_post_draw before releasing the last card touch and scene audio.
+	await process_frame
+	current_scene.process_mode = Node.PROCESS_MODE_DISABLED
+	var voices: Array[AudioStreamPlayer] = []
+	voices.assign(current_scene.find_children("*", "AudioStreamPlayer", true, false))
+	await root.get_node("SoundDirector").release_for_exit(voices)
 	unload_current_scene()
 	await process_frame
 	await process_frame

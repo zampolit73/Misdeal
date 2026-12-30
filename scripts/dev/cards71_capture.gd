@@ -108,12 +108,12 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	# Both targets now have their own animation. Never keep a previous print.
-	var views := table.find_children("LivingPrint_*","SubViewport",true,false)
+	var views: Array[Node] = table.find_children("LivingPrint_*", "SubViewport", true, false)
 	_check(views.size() == (2 if live else 0), "replacement views")
 	for slot: Button in table.offer_buttons:
-		var view := table.get_node_or_null("LivingPrint_" + String(slot.name))
+		var view: Node = table.get_node_or_null("LivingPrint_" + String(slot.name))
 		if live:
-			_check(view != null and view._id == slot.get_meta("card_id"), "fresh subject")
+			_check(view is SubViewport and view.get("_id") == slot.get_meta("card_id"), "fresh subject")
 		_check((slot.get_node("Art").texture is ViewportTexture) == live, "replacement texture")
 	# The last redeal queues sound and completion timers. Let the real
 	# transition finish before destroying the disposable profile.
