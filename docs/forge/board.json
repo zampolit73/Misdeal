@@ -1796,6 +1796,41 @@
         "scripts/dev/cards72_capture.gd.uid",
         "docs/qa/CARDS_72.md"
       ]
+    },
+    {
+      "id": "CARDS80",
+      "status": "in_progress",
+      "stream": "table",
+      "role": "technical-artist",
+      "goal": "Оживить 45 карт Южной дороги и Гарта XIII. Сохранить рисунки, правила, чтение и ввод.",
+      "next": "Раздельная проверка карт трёх участков дороги, затем Гарт XIII, сравнение в art/cards-80-southern-road.",
+      "priority": 2,
+      "needs": [],
+      "gates": [
+        "visual",
+        "native",
+        "owner"
+      ],
+      "source": "docs/ACT2_SOUTHERN_ROAD.md",
+      "source_revision": "6a0faa4f0fdff5a0317086ae1f0ffbfc78070b03",
+      "owner": "work-cards80-31dec",
+      "paths": [
+        "scripts/dev/act2_southern_road_deck.gd",
+        "scripts/dev/act2_southern_road_deck_smoke.gd",
+        "scripts/dev/cards80_capture.gd",
+        "scripts/dev/cards80_capture.gd.uid",
+        "scripts/table/southern_print.gd",
+        "scripts/table/southern_print.gd.uid",
+        "shaders/southern_motion.gdshaderinc",
+        "shaders/southern_motion.gdshaderinc.uid",
+        "shaders/southern_fields.gdshader",
+        "shaders/southern_fields.gdshader.uid",
+        "shaders/southern_river.gdshader",
+        "shaders/southern_river.gdshader.uid",
+        "shaders/southern_town.gdshader",
+        "shaders/southern_town.gdshader.uid",
+        "docs/qa/CARDS_80.md"
+      ]
     }
   ]
 }
