@@ -11,6 +11,10 @@ on:
       - 'scripts/qa/table_3d_stage.gd'
       - 'tools/table_3d/body.glb'
       - 'scripts/qa/dealer_body.gd'
+      - 'scripts/qa/table_3d_prototype.gd'
+      - 'scripts/qa/keeper_*'
+      - 'assets/table_3d/keeper_goldwork.svg*'
+      - 'tools/qa/check_wizard_*.gd'
       - 'scripts/qa/dealer_hands.gd'
       - 'scripts/qa/dealer_drape.gd'
       - 'tools/table_3d/check_drape.gd'
@@ -66,6 +70,20 @@ jobs:
           /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tools/table_3d/check_drape.gd 2>&1 | tee evidence/drape.log
           grep -Fq "DEALER_MOTION fps=120" evidence/drape.log
           if grep -Eq '^ERROR:|SCRIPT ERROR' evidence/drape.log; then exit 1; fi
+      - name: Check Keeper articulation, hair, gaze and interrupted hand gestures
+        if: matrix.size == '1280x720'
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          for test in face acting; do
+            log="evidence/wizard_${test}.log"
+            timeout 60s "$godot" --headless --path . --script "res://tools/qa/check_wizard_${test}.gd" 2>&1 | tee "$log"
+            if grep -Eq '^ERROR:|SCRIPT ERROR' "$log"; then exit 1; fi
+          done
+          grep -Fq 'WIZARD_2_GROOM_PASS' evidence/wizard_face.log
+          grep -Fq 'WIZARD_2_ARTICULATION_PASS 13' evidence/wizard_face.log
+          grep -Fq 'KEEPER_ACTING_PASS' evidence/wizard_acting.log
       - name: Verify Table state, event resolution, checkpoint and combat
         shell: bash
         run: |

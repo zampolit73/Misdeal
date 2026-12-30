@@ -1444,6 +1444,22 @@
   ],
   "new_resources": [
     {
+      "id": "wizard-2-keeper-goldwork",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project, Codex-assisted",
+      "revision": "WIZARD 2.0 / goldwork 1",
+      "obtained_on": "2026-12-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original numeric mask authored in SVG path data for Misdeal from the existing project lozenge and the owner's request for textile detail. No traced, imported or third-party motifs, fonts or textures. Source provenance verified. The project owner approved all four stages for main on 2026-12-30.",
+      "evidence": "docs/qa/WIZARD_2.md",
+      "files": {
+        "assets/table_3d/keeper_goldwork.svg": "2583d0b4c27435f34852493bc68c9bfeac712bb3c35a041087d5cf002ac20a0d"
+      }
+    },
+    {
       "id": "act1-skeleton-d420-v3",
       "status": "verified",
       "origin": "generated",

@@ -1,6 +1,7 @@
 extends RefCounted
 ## Shared UV-space nap for the Blender costume. The material follows skin
 ## deformation. The key uses its own visual layer so it cannot relight cards.
+const GOLDWORK := preload("res://assets/table_3d/keeper_goldwork.svg")
 const COSTUME_LAYER := 1 << 12
 const TONES := {
 	"Midnight": Color("0f1117"),
@@ -18,6 +19,8 @@ uniform vec4 dye : source_color;
 uniform vec2 repeat_scale;
 uniform sampler2D damask : source_color, filter_linear_mipmap;
 uniform sampler2D brocade : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+// Linear masks: raised copper, pale silk, cut into the velvet.
+uniform sampler2D goldwork : filter_linear_mipmap_anisotropic, repeat_disable;
 uniform float border;
 uniform float sleeve;
 uniform float hood;
@@ -136,6 +139,29 @@ float field(vec2 p){
 	f=f*f*(3.0-2.0*f);
 	return mix(mix(grain(q),grain(q+vec2(1,0)),f.x),
 		mix(grain(q+vec2(0,1)),grain(q+vec2(1)),f.x),f.y);
+}
+// Integrated coverage of a thread. Keep highlights in the pile when the
+// warp becomes subpixel. Distance and width are local to each pattern.
+float stitch_line(float d,float w){
+	float aa=max(0.0002,0.52*fwidth(d));
+	return (1.0-smoothstep(max(w-aa,0.0),w+aa,abs(d)))*min(1.0,w/aa);
+}
+// Half of the original split lozenge. Sample the continuous pattern
+// piece, not a projected decal. Ignore the binding strip below v=0.9.
+vec3 couching(vec2 uv){
+	vec2 st=vec2(abs(uv.x),-uv.y);
+	vec2 atlas=(st*1000.0+vec2(16.0,-256.0))/vec2(1024.0,768.0);
+	vec3 yarn=texture(goldwork,atlas,-0.25).rgb;
+	return yarn*(1.0-smoothstep(0.878,0.903,st.y))*(1.0-smoothstep(0.81,0.97,st.x));
+}
+// Integrate each diagonal of the broken twill separately. At table
+// distance the wool keeps its brushed patches but loses the fine ribs.
+float twill(vec2 uv,float tuft){
+	vec2 bias=uv*vec2(44.0,52.0)+vec2(0.31,-0.49)*tuft;
+	float fold=abs(fract(bias.x/6.0)-0.5)*6.0;
+	float weft=bias.y+0.73*fold;
+	float band=1.0-smoothstep(0.18,0.51,dot(fwidth(bias),vec2(0.73,1.0)));
+	return sin(6.283185*weft)*band;
 }
 void fragment(){
 	// Each trim panel occupies its own full-width strip. Body cloth UVs retain
@@ -304,16 +330,6 @@ void fragment(){
 		*(0.48*cord+0.39*bound+0.18*lining+0.086*band);
 	EMISSION=lighting+ALBEDO*(0.085+0.07*border+0.12*COLOR.a)+rim*(1.0-0.52*border)*hollow
 		+silk*vec3(0.39,0.223,0.114)*lift*braid_light+vec3(0.034,0.013,0.010)*lamp*tuft;
-	// A split diamond on the central dart echoes the garnet pins and
-	// D416's red brow embroidery. UV.x is zero on the modelled seam.
-	vec2 crest_uv=vec2(2.72*UV.x,4.5*(UV.y+0.705));
-	float kite=abs(crest_uv.x)+abs(crest_uv.y);
-	float pixel=min(0.54,fwidth(kite));
-	float band_width=0.046+0.52*pixel;
-	float crest_thread=1.0-smoothstep(0.012,band_width,min(abs(kite-1.0),abs(kite-0.67)));
-	crest_thread+=0.66*(1.0-smoothstep(0.045,0.25+pixel,kite));
-	float dart=1.0-smoothstep(0.003,0.013+0.4*pixel,abs(crest_uv.x));
-	dart*=smoothstep(0.91,1.18,abs(crest_uv.y));
 	// Keep the face framing in oxblood. Below it, use midnight velvet
 	// and a restrained antique thread on the existing woven borders.
 	float coat=1.0-hood;
@@ -373,9 +389,6 @@ void fragment(){
 	float seam_mask=band*(1.0-smoothstep(0.008,0.022+0.56*footprint,seam_dist))*min(1.0,0.035/footprint);
 	EMISSION*=1.0-0.36*rubbed*(gilt+0.38*bound);
 	EMISSION+=seam_mask*dash*vec3(0.52,0.319,0.162)*(0.47+0.68*lamp+0.25*moon)*(0.82+0.23*nap);
-	float sewn=(crest_thread+0.32*dart)*hood*(1.0-border)*min(1.0,0.095/band_width);
-	EMISSION+=sewn*vec3(0.20,0.049,0.035)*(0.26+0.64*lamp+0.33*moon)*tuft*hollow;
-
 	// Both cape leaves have a continuous warp and the same 0..1 weft.
 	// Embroider the last quarter of each leaf above the actual rolled edge.
 	// Resolve the split lozenges where possible, retain the braid at distance.
@@ -383,7 +396,7 @@ void fragment(){
 		float crosswise=UV.y;
 		float fy=clamp(fwidth(crosswise),0.002,0.24);
 		float ribbon=1.0-smoothstep(0.074,0.089+0.42*fy,abs(crosswise-0.161));
-		float along_warp=UV.x*2.46;
+		float along_warp=UV.x*1.81;
 		float across=(crosswise-0.161)/0.079;
 		float step_width=max(0.01,fwidth(along_warp));
 		float diamonds=abs(fract(along_warp)-0.5)*2.0;
@@ -396,15 +409,15 @@ void fragment(){
 		fillet*=min(1.0,0.026/fy);
 		float resolved=1.0-smoothstep(0.12,0.43,step_width+fy*1.32);
 		float knot=mix(0.135,0.69*line+0.23*barbs+0.72*eye,resolved);
-		float metal_yarn=clamp(fillet+0.80*knot*ribbon,0.0,1.0);
+		float metal_yarn=clamp(fillet+1.12*knot*ribbon,0.0,1.0);
 		float bounce=(0.20+0.44*lamp+0.21*window_wrap+0.41*shine+0.34*sky_shine);
-		float relief_light=clamp(hollow*(0.60+0.51*tuft)*(0.75+0.37*damask_lift),0.24,1.1);
-		vec3 madder=vec3(0.255,0.038,0.048)*(0.58+0.60*damask_lift);
+		float relief_light=clamp(hollow*(0.76+0.51*tuft)*(0.85+0.37*damask_lift),0.32,1.14);
+		vec3 madder=vec3(0.362,0.052,0.046)*(0.58+0.60*damask_lift);
 		vec3 bullion=vec3(0.77,0.512,0.241)*(0.85+0.29*nap-0.22*rubbed);
 		ALBEDO=mix(ALBEDO*vec3(0.88,0.83,0.95),madder*0.46,0.78*ribbon);
-		ALBEDO+=0.29*bullion*metal_yarn;
+		ALBEDO+=0.42*bullion*metal_yarn;
 		EMISSION*=vec3(0.84,0.77,0.91)*(1.0-0.57*ribbon);
-		EMISSION+=(0.83*madder*ribbon+bullion*metal_yarn)*bounce*relief_light;
+		EMISSION+=(1.19*madder*ribbon+1.66*bullion*metal_yarn)*bounce*relief_light;
 		EMISSION+=vec3(0.068,0.032,0.026)*damask_lift*relief_light*(1.0-ribbon);
 		ROUGHNESS=mix(ROUGHNESS,0.47,metal_yarn);
 	}
@@ -507,7 +520,10 @@ void fragment(){
 			vec3 pile_light=mix(vec3(0.142,0.096,0.062),nap_sky,0.65*window_wrap);
 			EMISSION+=ridge_lit*pile_light*(0.50+0.36*lamp+0.28*plush)*nap_gain*hollow;
 			EMISSION*=1.0-0.29*max(0.0,-gathering);
-			ALBEDO+=antique*bullion*0.31;
+			// A short diagonal pile below the raised cords.
+			float twill_rib=twill(UV*vec2(0.67,0.95),mottling)*(1.0-inset);
+			ALBEDO=ALBEDO*(1.0+0.14*twill_rib)+antique*bullion*0.31;
+			EMISSION*=1.0+0.11*twill_rib;
 			float height_bias=corded-0.54*valley+0.30*sprig+0.19*bloom;
 			vec2 ridge_slope=vec2(-dFdx(height_bias),dFdy(height_bias));
 			NORMAL=normalize(NORMAL+vec3(clamp(ridge_slope,vec2(-0.2),vec2(0.2)),0.0)*detail);
@@ -571,8 +587,104 @@ void fragment(){
 		float cap_light=0.44+0.49*plush+0.32*damask_lift;
 		vec3 nap_tone=mix(vec3(0.126,0.069,0.046),vec3(0.069,0.112,0.186),window_wrap);
 		if(sunrise.x>0.0){nap_tone=mix(vec3(0.075,0.099,0.137),vec3(0.182,0.111,0.051),sun_roll);}
-		EMISSION*=vec3(0.74,0.85,1.03)*nap_gain;
+		EMISSION*=vec3(0.80,0.85,1.03)*nap_gain;
 		EMISSION+=nap_tone*hollow*cap_light*smoothstep(0.20,0.36,UV.y)*nap_gain;
+	}
+	if(hood>0.5 || shoulder>0.5){
+		// Two dyes in a single weave. The brushed highlights move with
+		// the body rather than the camera. Leave the face lining dark.
+		float skimming=pow(1.0-facing,1.44);
+		float face_key=0.27+0.61*lamp+0.28*window_wrap+0.20*sun_roll;
+		float yarn_flash=0.37*shine+0.21*sky_shine+0.21*gold_flash;
+		vec3 copper=mix(vec3(0.57,0.268,0.085),vec3(0.76,0.514,0.264),0.35+0.51*nap);
+		vec3 claret=vec3(0.208,0.031,0.043)*(0.67+0.48*tuft);
+		float patina=(0.75+0.37*tuft-0.19*rubbed)*nap_gain;
+		float reflectance=clamp((face_key+yarn_flash)*patina,0.20,1.13);
+		if(border<0.5){
+			// Cast shadow underneath the long fold, with a small return
+			// along its raised edge. Both use the pattern of the actual cut.
+			float bias_line=UV.y+0.43-0.125*UV.x+0.10*sin(3.14*abs(UV.x)+0.18);
+			float creasing=ridge(bias_line/0.123)+0.62*ridge((bias_line+0.28-0.06*UV.x)/0.107);
+			creasing*=hood*(1.0-smoothstep(1.27,1.93,abs(UV.x)))*smoothstep(-1.0,-0.77,UV.y);
+			creasing*=smoothstep(0.36,1.06,abs(UV.x));
+			float side_return=0.82+0.28*creasing+0.14*plush;
+			vec3 nap_dye=mix(vec3(0.055,0.045,0.091),vec3(0.09,0.105,0.185),window_wrap);
+			vec3 velvet_edge=mix(vec3(0.174,0.083,0.050),vec3(0.052,0.102,0.22),window_wrap);
+			if(sunrise.x>0.0){
+				velvet_edge=mix(vec3(0.056,0.085,0.155),vec3(0.205,0.123,0.072),sun_roll);
+			}
+			float knot_shadow=0.64+0.36*smoothstep(0.16,0.85,UV.y);
+			float lay=side_return*mix(1.0,knot_shadow,shoulder);
+			ALBEDO=ALBEDO*vec3(0.64,0.72,0.86)*lay+nap_dye*hollow*(0.31+0.17*petal);
+			EMISSION=EMISSION*vec3(0.70,0.76,0.91)*lay;
+			EMISSION+=hollow*patina*(velvet_edge*(0.57*skimming+0.48*max(0.0,creasing))
+				+nap_dye*(0.18+0.27*petal)*lay);
+			// Turn the collar and cowl in opposite directions on the loom.
+			vec2 cut_uv=mix(UV.yx*vec2(0.73,0.57),UV,hood);
+			float rib=twill(cut_uv,mottling);
+			float plush_grain=1.0+0.145*rib+0.26*brushed;
+			ALBEDO*=plush_grain;
+			EMISSION=EMISSION*plush_grain+hollow*nap_dye*(0.18+0.24*petal)*lay;
+			ROUGHNESS=clamp(ROUGHNESS-0.084*rib-0.10*brushed,0.37,1.0);
+			if(hood>0.5){
+				float crest_u=abs(UV.x);
+				float crest_v=-UV.y;
+				float crest_y=crest_v-0.676-0.15*crest_u;
+				float crest_diamond=crest_u/0.208+abs(crest_y)/0.197;
+				float crest_bed=1.0-smoothstep(0.97,1.08,crest_diamond);
+				float crest_taper=smoothstep(0.095,0.30,crest_u)*(1.0-smoothstep(1.63,2.21,crest_u));
+				float crest_ribbon=smoothstep(0.755,0.797,crest_v)*(1.0-smoothstep(0.832,0.868,crest_v))*crest_taper;
+				float crest_braid=stitch_line(crest_v-0.840,0.006)+0.74*stitch_line(crest_v-0.778,0.004);
+				float crest_stitch=35.0*crest_u+5.2*crest_v;
+				float crest_dash_lod=1.0-smoothstep(0.18,0.53,fwidth(crest_stitch));
+				float crest_laid=0.59+0.39*cos(6.283185*crest_stitch)*crest_dash_lod;
+				crest_braid+=stitch_line(crest_v-0.809,0.007)*crest_laid;
+				float crest_spine=stitch_line(crest_u-0.009,0.0046)*(1.0-smoothstep(0.46,0.52,crest_v));
+				float crest_seam=crest_spine*smoothstep(0.023,0.32,crest_v);
+				vec3 thread_mask=couching(UV);
+				float crest_medal=1.0-smoothstep(0.19,0.255,crest_diamond);
+				float crest_silk=max(crest_bed,crest_ribbon);
+				float brass_weight=clamp(thread_mask.r+0.57*crest_braid*crest_taper+0.72*crest_seam,0.0,1.0);
+				float crest_recess=thread_mask.b*(1.0-0.89*crest_medal);
+				// The needle enters at the darker edge. Slope and silk grain
+				// modulate both the diffuse response and the glancing glint.
+				float crest_raised=brass_weight-0.36*crest_recess;
+				vec2 crest_slope=clamp(vec2(-dFdx(crest_raised),dFdy(crest_raised)),vec2(-0.56),vec2(0.56));
+				NORMAL=normalize(NORMAL+vec3(0.35*crest_slope,0.0));
+				float crest_glint=clamp(0.84+0.39*crest_slope.y-0.25*crest_slope.x+0.18*rib+0.29*brushed,0.36,1.38);
+				float metallic=reflectance*crest_glint;
+				vec3 yarn_color=brass_weight*copper+thread_mask.g*vec3(0.35,0.31,0.22);
+				vec3 crest_ruby=vec3(0.37,0.028,0.041)*crest_medal*(0.61+0.42*smoothstep(-0.031,0.024,crest_y));
+				crest_ruby+=vec3(0.50,0.24,0.103)*crest_medal*stitch_line(crest_y-0.45*crest_u+0.012,0.005);
+				vec3 crest_padded=claret*crest_silk*(0.90+0.57*crest_bed+0.15*rib)+crest_ruby;
+				float hollow_cut=(1.0-0.45*crest_silk)*(1.0-0.54*crest_recess);
+				ALBEDO=ALBEDO*hollow_cut+crest_padded*0.61+0.57*yarn_color*crest_glint;
+				EMISSION=EMISSION*hollow_cut+crest_padded*0.59*face_key;
+				EMISSION+=hollow*yarn_color*(0.095+0.94*metallic);
+				ROUGHNESS=mix(ROUGHNESS,0.43,brass_weight);
+				if(sunrise.x>0.0){
+					// The pavilion throws a warm cast onto the top of the hood.
+					// Sky reflected into the nap fills the shadows. The raised
+					// metal thread catches more of it than the recessed silk.
+					vec3 sky_dye=vec3(0.76,1.02,1.18);
+					float skylight_fill=(0.48+0.52*hollow)*(0.74+0.26*damask_lift);
+					ALBEDO*=sky_dye;
+					EMISSION=EMISSION*sky_dye+vec3(0.003,0.024,0.066)*skylight_fill;
+					EMISSION+=vec3(0.011,0.127,0.214)*brass_weight*metallic*skylight_fill;
+				}
+			}
+		}else if(lining<0.5){
+			// Old red facing, outlined in twisted brass. Smooth to the
+			// average thread coverage on the play camera.
+			float weight=0.46+0.43*curve;
+			float wrapped=clamp(0.61*gilt+0.54*bound+0.30*cord,0.0,1.0);
+			float braid_key=(0.54+0.46*weight)*reflectance;
+			float fillet=stitch_line(abs(UV.y-0.5)-0.414,0.022);
+			vec3 relief_color=copper*(wrapped+0.4*fillet)*braid_key;
+			ALBEDO=0.68*ALBEDO+0.42*claret*weight+0.41*relief_color;
+			EMISSION=0.77*EMISSION+hollow*(0.66*claret*face_key*weight+0.84*relief_color);
+			ROUGHNESS=mix(ROUGHNESS,0.49,wrapped);
+		}
 	}
 	if(canopy_light.a>0.0){
 		float boundary=pos.x+0.32*pos.y+0.14*sin(5.1*pos.z+valance)+0.135*valance;
@@ -610,6 +722,7 @@ void fragment(){
 				mat.shader = fabric
 				mat.set_shader_parameter("sunrise",morning_sun)
 				mat.set_shader_parameter("damask",cloth_map)
+				mat.set_shader_parameter("goldwork",GOLDWORK)
 				mat.set_shader_parameter("brocade",base.albedo_texture if base.albedo_texture != null else cloth_map)
 				var border := base.resource_name in ["Madder", "Oxblood"]
 				mat.set_shader_parameter("border",1.0 if border else 0.0)
