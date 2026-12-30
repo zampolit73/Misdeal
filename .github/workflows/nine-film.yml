@@ -63,6 +63,13 @@ jobs:
             grep NINE_PASS "$RITUAL/record.log" || status=1
             if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$RITUAL/record.log"; then status=1; fi
           done
+          if [[ " $TAKES " == *" 0 "* ]]; then
+            export TAKE=0 QUICK=1 RITUAL="$RUNNER_TEMP/film/quick" XDG_DATA_HOME="$RUNNER_TEMP/fast"
+            mkdir -p "$RITUAL"
+            LIBGL_ALWAYS_SOFTWARE=1 timeout 355s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 960x540 2>&1 | tee "$RITUAL/record.log" || status=1
+            grep NINE_PASS "$RITUAL/record.log" || status=1
+            if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$RITUAL/record.log"; then status=1; fi
+          fi
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()

@@ -12,11 +12,13 @@ const SHOTS := {
 	"unsent_letters": ["release","read","passed"],
 	"last_signal": ["truth","salvage","passed"],
 }
+var fast := false
 var story := ""
 var digest := HashingContext.new()
 
 func start() -> void:
 	await tree.process_frame
+	fast = OS.get_environment("QUICK")=="1"
 	story = OS.get_environment("STORY")
 	var take := OS.get_environment("TAKE").to_int()
 	if not SHOTS.has(story) or take<0 or take>=SHOTS[story].size(): return fail("unknown shot")
@@ -82,7 +84,7 @@ func _record(take: int,tag: String) -> void:
 	var event: Node
 	var first := -1
 	var frame := -1
-	var chosen := 80
+	var chosen := 32 if fast else 80
 	var full := (1<<count)-1
 	var rest := full^(1<<slot)
 	for i in 215:
@@ -98,20 +100,28 @@ func _record(take: int,tag: String) -> void:
 		var cards: Array = event.choice_view._cards
 		var deal := hall.get_node("KeeperDeal")
 		var props := hall.get_node("RitualProps")
-		if index==58:
+		if fast and index==14:
+			var jump := InputEventAction.new()
+			jump.action = &"ui_right"
+			jump.pressed = true
+			get_viewport().push_input(jump,true)
+			jump.pressed = false
+			get_viewport().push_input(jump,true)
+		if index==(21 if fast else 58):
 			if cards.size()!=count or cards[slot].disabled: return fail("unavailable %s %s %s"%[story,slot,cards.size()])
 			if cash==0 and story!="debtor_bones" and story!="curse_forge" and not cards[0].disabled: return fail("cost")
 			if story in ["gravedigger_shop","candle_seller","curse_forge"] and tag=="leave" and (not cards[1].disabled or not cards[2].disabled): return fail("missing party")
 			cards[slot].grab_focus()
 		if index==chosen:
+			if props.cabinet.outcome!="" or props.cabinet.payment!=0: return fail("prop spoiler")
 			if RunState.has_event_outcome(story) or RunState.gold!=cash: return fail("premature choice")
-			if not cards[slot].has_focus() or deal.delivered!=full or deal.dealt_touch!=full: return fail("deal or focus")
+			if not cards[slot].has_focus() or deal.delivered!=full or (not fast and deal.dealt_touch!=full): return fail("deal or focus")
 			shot("open")
 			for b in cards:
 				var page := b.get_node("TablePrint") as Control
 				if not page.is_visible_in_tree() or not Rect2(0,0,1280,720).encloses(page.get_global_rect()): return fail("tarot bounds")
 				for line in page.get_children():
-					if line is Label and line.get_line_count()*line.get_line_height()>line.size.y: print("OVERFLOW ",line.text)
+					if line is Label and line.get_line_count()*line.get_line_height()>line.size.y: return fail("OVERFLOW "+line.text)
 			print("IN EVENT ",tag," ",i," ",camera.global_transform)
 			_roll(tag)
 			var key := InputEventKey.new()
@@ -122,12 +132,45 @@ func _record(take: int,tag: String) -> void:
 			up.pressed = false
 			get_viewport().push_input(up,true)
 		if index==chosen+17: shot("impact")
-		if index==chosen+48: shot("settled")
+		if index==chosen+48:
+			shot("settled")
+			var show: RefCounted = props.cabinet
+			if not show.stage.is_visible_in_tree() or show.outcome!=tag: return fail("staging "+show.outcome+" expected "+tag)
+			if show.payment!=maxi(0,cash-RunState.gold): return fail("charge")
+			match story:
+				"gravedigger_shop":
+					for n in 3:
+						if (show.scrolls[n].position.x>1.4)!=(take==n): return fail("wrong scroll")
+				"candle_seller":
+					for n in 3:
+						if show.flames[n].visible==(take==n): return fail("wrong taper")
+				"curse_forge":
+					for n in 3:
+						if show.relics[n].visible!=(take==n): return fail("wrong relic")
+				"bone_tax":
+					if show.broken!=(tag=="force") or show.pass_mark.visible!=(tag=="scar") or show.liquid.visible!=(tag=="blood"): return fail("gate")
+				"false_weights":
+					if (show.weight.position.x< -1.8)!=(tag=="fair"): return fail("weight")
+				"debtor_bones":
+					if show.cracked!=(tag=="break") or show.wager!=tag.begins_with("gamble"): return fail("dice")
+				"wizard_tithe":
+					if show.knots[0].visible!=(tag=="refuse"): return fail("chain")
+				"unsent_letters":
+					if show.letter.visible==(tag=="release"): return fail("mail")
+				"last_signal":
+					if show.torn!=(tag=="truth") or (show.cup.position.x>1.)!=(tag=="salvage"): return fail("beacon")
 		if index==chosen+78:
 			if deal.pressed_mask!=rest or deal.collected!=rest or deal.taken_touch!=rest or deal.chosen!=slot or deal.contact_error>0.012 or deal.press_error>9.0: return fail("pickup")
 			for n in count:
 				if cards[n].get_node("TablePrint").visible!=(n==slot): return fail("wrong choice")
-			if props.contact<=0.: print("MISSING_CONTACT")
+			var rite: RefCounted = props.cabinet
+			print("GRIP ",tag," ",rite.samples," ",rite.grip_error)
+			if props.contact<=0.: return fail("missing contact")
+			for h in 2:
+				if rite.samples[h]<10 or rite.grip_error[h]>.055: return fail("hand slip")
+			for pool in rite.shadows:
+				if pool.visible: return fail("shadow")
+			if rite.stage.visible or rite.ash.ash.visible or rite.lamp.light_energy>.001: return fail("residue")
 			print("KEPT ",tag," ",slot," RETURNED ",deal.collected)
 			break
 	if event==null or not event.resolved or RunState.has_active_card() or RunState.cards_resolved!=1: return fail("resolution")
@@ -143,6 +186,9 @@ func _record(take: int,tag: String) -> void:
 	if story=="wizard_tithe" and RunState.wizard_debt_active!=(tag=="refuse"): return fail("debt")
 	if story=="unsent_letters" and RunState.defiance_order_ready!=(tag=="release"): return fail("order")
 	if story=="last_signal" and RunState.wizard_debt_active!=(tag=="salvage"): return fail("signal")
+	if tag=="read" and not RunState.has_castle_fact(RunState.CASTLE_FACT_MARCH): return fail("march")
+	if tag=="fair" and not RunState.has_castle_fact(RunState.CASTLE_FACT_RATIONS): return fail("rations")
+	if fast: return
 	digest.start(HashingContext.HASH_SHA256)
 	event.continue_button.pressed.emit()
 	var saw := false
