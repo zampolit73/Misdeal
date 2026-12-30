@@ -1,5 +1,6 @@
 extends TextureRect
 
+const VIGIL := preload("res://scripts/battle/ossuary_vigil.gd")
 const IRON_WORKS := preload("res://scripts/battle/iron_wall_works.gd")
 const THEATRE_LOFT := preload("res://scripts/battle/theatre_loft.gd")
 const LIVING_PROFILE := preload("res://scripts/battle/living_arena_profile.gd")
@@ -14,6 +15,7 @@ var living_finished := false
 var living_elapsed := 0.0
 var living_material: ShaderMaterial
 var iron_works: IRON_WORKS
+var ossuary_vigil: VIGIL
 var theatre_loft: THEATRE_LOFT
 var living_profile_id := ""
 var living_phase_mix := 0.0
@@ -179,6 +181,14 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 		has_encounter_plate = texture != null
 	if not has_encounter_plate:
 		texture = _get_runtime_texture(arena_id)
+	if ossuary_vigil != null:
+		ossuary_vigil.free()
+		ossuary_vigil = null
+	if has_encounter_plate and encounter_plate_path == GATE_PLATE_PATH:
+		ossuary_vigil = VIGIL.new()
+		ossuary_vigil.name = "OssuaryVigil"
+		add_child(ossuary_vigil)
+		ossuary_vigil.mount(self)
 	if iron_works != null:
 		iron_works.free()
 		iron_works = null
@@ -276,6 +286,11 @@ func _mount_last_tower() -> void:
 	last_tower.name = "LastBellTower"
 	add_child(last_tower)
 	last_tower.mount(self)
+
+
+func on_ossuary_heal(_source: BattleUnit, _recipient: BattleUnit, amount: float) -> void:
+	if ossuary_vigil != null and amount > 0.0 and living_enabled and not living_paused and not living_finished:
+		ossuary_vigil.answer()
 
 
 func on_last_bell_heal(_source: BattleUnit, _recipient: BattleUnit, amount: float) -> void:
@@ -507,6 +522,8 @@ func set_living_enabled(enabled: bool) -> void:
 	living_enabled = enabled
 	if iron_works != null:
 		iron_works.enable_motion(enabled)
+	if ossuary_vigil != null:
+		ossuary_vigil.enable_motion(enabled)
 	if last_tower != null:
 		last_tower.sync_motion(enabled, living_finished or living_paused)
 	if pasture != null:
@@ -564,6 +581,8 @@ func advance_living(delta: float) -> void:
 	if is_inside_tree() and get_tree().paused: return
 	if iron_works != null:
 		iron_works.advance(maxf(0.0,delta))
+	if ossuary_vigil != null:
+		ossuary_vigil.advance(maxf(0.0, delta))
 	if theatre_loft != null:
 		theatre_loft.advance(maxf(0.0, delta))
 	living_elapsed += maxf(0.0, delta)

@@ -755,6 +755,8 @@ func _spawn_unit(
 	unit.died.connect(_on_unit_died)
 	if team == 1 and encounter.encounter_id == "grave_bell" and unit.visual_role == "grave_bellkeeper":
 		unit.diagnostic_heal.connect(battle_backdrop.on_grave_bell_heal)
+	if team == 1 and encounter.encounter_id == "ossuary_gate" and unit.visual_role == "grave_bellkeeper":
+		unit.diagnostic_heal.connect(battle_backdrop.on_ossuary_heal)
 	if team == 1 and encounter.encounter_id == "firing_square" and unit.visual_role == "bone_archer":
 		unit.diagnostic_attack.connect(battle_backdrop.on_square_release)
 	unit.health_critical.connect(_on_unit_health_critical)
