@@ -67,8 +67,8 @@ func _cut(t: float, progress: float) -> void:
 	var hinge := kit.cloth.edge()+Vector3(.221,0,0)
 	kit.tool.position = KIT.REST.lerp(hinge,pick)+Vector3.BACK*.255*sin(PI*pick)
 	kit.tool.rotation.z = -.152*(1.-pick)
-	if pick>.999:
-		scissor_error = maxf(scissor_error,(kit.tool.transform*Vector3.LEFT*.221).distance_to(kit.cloth.edge()))
+	if t>=.331 and t<=.91:
+		scissor_error = maxf(scissor_error,(kit.tool.transform*(Vector3.LEFT*.221)).distance_to(kit.cloth.edge()))
 	for i in 2:
 		kit.blades[i].rotation.z = (2.*i-1.)*(.084+.212*pick*(1.-squeeze))
 	_reach(0,kit.rail.to_global(Vector3(-1.563,.061,.027)),t)

@@ -31,11 +31,13 @@ func _init(parent: Node3D, root: Node3D, bar: Node3D) -> void:
 	for side in 2:
 		var nx: int = columns[side]
 		var uv := PackedVector2Array()
+		var print_uv := PackedVector2Array()
 		var indices := PackedInt32Array()
 		for j in ROWS+1:
 			for i in nx+1:
 				var u := lerpf(0. if side==0 else SEAM,SEAM if side==0 else 1.,float(i)/nx)
 				uv.append(Vector2(u,float(j)/ROWS))
+				print_uv.append(Vector2(WIDTH*(u-.5),_length(u)*float(j)/ROWS-.354))
 				if j==ROWS or i==nx: continue
 				var a := j*(nx+1)+i
 				var b := a+nx+1
@@ -43,6 +45,7 @@ func _init(parent: Node3D, root: Node3D, bar: Node3D) -> void:
 		var data := []
 		data.resize(Mesh.ARRAY_MAX)
 		data[Mesh.ARRAY_TEX_UV] = uv
+		data[Mesh.ARRAY_TEX_UV2] = print_uv
 		data[Mesh.ARRAY_INDEX] = indices
 		buffers.append(data)
 		var surface := ArrayMesh.new()
@@ -51,7 +54,7 @@ func _init(parent: Node3D, root: Node3D, bar: Node3D) -> void:
 		sheet.custom_aabb = AABB(Vector3(-1.7,-.2,-.7),Vector3(3.4,2.1,2.))
 
 func _length(u: float) -> float:
-	var rag := .057*sin(279.*u)+.031*sin(73.*u+.53)
+	var rag := .044*sin(279.*u)+.027*sin(73.*u+.53)
 	return lerpf(.824-.386*absf(u-.5)*2.+rag,.695,smoothstep(.708,SEAM,u))
 
 func fabric(u: float,v: float) -> Vector3:
@@ -85,6 +88,7 @@ func _peel(u: float,v: float) -> Vector3:
 func advance(t: float,amount: float,raised: float,progress: float) -> void:
 	material.set_shader_parameter("fill",amount)
 	cut = progress
+	material.set_shader_parameter("unstitched",cut)
 	drop = pow(clampf((t-.91)/.259,0.,1.),2.) if cut>=1. else 0.
 	release = smoothstep(1.169,1.31,t) if cut>=1. else 0.
 	# Only deform while an object is moving. The resting sheet and the

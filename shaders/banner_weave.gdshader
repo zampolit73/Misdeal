@@ -4,6 +4,7 @@ render_mode cull_disabled;
 // A worn sun and a long lower arm, following the same warp as the hem.
 uniform sampler2D thread_map : source_color, filter_linear_mipmap, repeat_enable;
 uniform float fill = 1.0;
+uniform float unstitched = 0.0;
 varying float height;
 void vertex() {
 	height = VERTEX.y;
@@ -13,7 +14,7 @@ float stroke(float d, float r) {
 	return 1.0-smoothstep(r-aa,r+aa,abs(d));
 }
 void fragment() {
-	vec2 p = (UV-vec2(0.5,0.403))*vec2(2.24,0.79);
+	vec2 p = UV2;
 	float grime = texture(thread_map, UV*vec2(3.8,1.63)).r;
 	float nap = texture(thread_map, UV*vec2(1.37,3.64)).g;
 	float radius = length(p);
@@ -34,11 +35,17 @@ void fragment() {
 	vec3 dye = mix(vec3(0.065,0.004,0.007),vec3(0.55,0.034,0.021),worn);
 	dye *= 0.64+0.36*smoothstep(0.0,0.095,1.0-UV.y);
 	vec3 yarn = mix(dye,vec3(0.98,0.58,0.176)*(0.48+0.5*worn),gold);
+	// Expose the paler warp inside the detached roll. Keep the two
+	// narrow red selvedges and the antique gold side stitching.
+	float linen = step(0.835,UV.x)*smoothstep(0.0,0.14,unstitched+UV.y-1.0);
+	linen *= smoothstep(0.84,0.854,UV.x)*(1.0-smoothstep(0.978,0.996,UV.x));
+	linen *= 1.0-0.51*stroke(UV.x-0.952,0.005);
+	yarn = mix(yarn,vec3(0.89,0.676,0.411)*(0.39+worn*0.57),linen);
 	float edge = fill*1.94-0.22-height+0.09*(grime-0.8);
 	if (edge<0.0) discard;
 	if (!FRONT_FACING) NORMAL=-NORMAL;
 	ALBEDO = yarn;
 	METALLIC = 0.38*gold;
 	ROUGHNESS = 0.9-0.31*gold;
-	EMISSION = yarn*(0.145+0.28*gold)+vec3(1.0,0.38,0.063)*exp(-17.0*edge)*0.7;
+	EMISSION = yarn*(0.14+0.206*gold+0.206*linen)+vec3(1.0,0.38,0.063)*exp(-17.0*edge)*0.7;
 }

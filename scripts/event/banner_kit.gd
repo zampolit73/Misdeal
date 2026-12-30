@@ -6,7 +6,7 @@ const CLOTH := preload("res://scripts/event/banner_cloth.gd")
 const REST := Vector3(1.28,.515,.314)
 const ROLL := Vector3(1.726,.193,.68)
 const LOOP := Vector3(.438,.06,0)
-const WRIST := Vector3(-1.691,.355,.413)
+const WRIST := Vector3(-1.691,.336,.413)
 var host: Node3D
 var root: Node3D
 var rail: Node3D
@@ -55,7 +55,7 @@ func _init(parent: Node3D, stage: Node3D, bar: Node3D, scissors: Node3D) -> void
 	red = _finish("912e1e",.017,.233)
 	black = _finish("1d1416",.15,.068)
 	ivory = _finish("c5a076",.039,.248,2.7)
-	flax = _finish("e1cba8",.01,.274,3.4)
+	flax = _finish("d9bb94",.01,.274,3.4)
 	flax.albedo_texture = CRAFT.vellum
 	worn = _finish("aa885d",.014,.149,3.08)
 	binding = _finish("70372b",.01,.215)
@@ -146,11 +146,12 @@ func _captain() -> void:
 
 func _roll(p: Vector3, radius: float) -> Node3D:
 	var reel: Node3D = host._pivot(root,p)
-	var tube: Node3D = host._disc(reel,radius,.495,flax,Vector3.ZERO,28)
+	var tube: Node3D = host._disc(reel,radius,.495,worn,Vector3.ZERO,28)
 	tube.rotation.x = PI*.5
 	for j in 5:
-		host._rim(tube,radius*(.18+j*.187),.011,worn if j%2 else flax,Vector3.UP*.248)
-	host._disc(tube,.034,.014,black,Vector3.UP*.249)
+		var curl: Node3D = host._rim(tube,radius*(.18+j*.177),.011,flax if j%3 else worn,Vector3(.004*cos(j),.248,.008*sin(j)))
+		curl.scale.z = .92+.05*cos(j*1.9)
+	host._disc(tube,.024,.014,hide,Vector3.UP*.249)
 	for j in 3:
 		host._rim(tube,radius,.014,binding,Vector3.UP*(.024*j-.047)).rotation.z = .059*j
 	host._stone(reel,Vector3(0,radius,-.017),.042,worn)
@@ -163,7 +164,7 @@ func _stock() -> void:
 	linen_roll = _roll(ROLL,.181)
 
 func _candle() -> void:
-	var stand: Node3D = host._pivot(root,Vector3(-2.261,0,-.228))
+	var stand: Node3D = host._pivot(root,Vector3(-2.695,0,-.169))
 	host._disc(stand,.239,.094,black,Vector3.UP*.054)
 	host._rim(stand,.217,.026,brass,Vector3.UP*.109)
 	host._disc(stand,.119,.649,ivory,Vector3.UP*.419)
