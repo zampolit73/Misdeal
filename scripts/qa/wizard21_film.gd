@@ -2,6 +2,13 @@ extends "res://scripts/qa/act_one_film.gd"
 ## Study only. Render a second viewpoint of the same world on the same tick.
 ## The production camera, keyboard input, receipts and Travel remain live.
 
+func _frame() -> void:
+	if OS.get_environment("CHECK_ONLY")=="1":
+		await tree.process_frame
+	else:
+		await RenderingServer.frame_post_draw
+
+
 func start() -> void:
 	await tree.process_frame
 	var id := OS.get_environment("STORY")
@@ -38,7 +45,7 @@ func start() -> void:
 	button.pressed.emit()
 	var event: Node
 	for i in 100:
-		await RenderingServer.frame_post_draw
+		await _frame()
 		event = table.get_node_or_null("TableEncounter")
 		if event!=null: break
 	if event==null: return fail("no event "+id)
@@ -68,6 +75,10 @@ func start() -> void:
 	macro.current = true
 	var begin := 0 if id in ["whispering_well","jack","blood_ledger","debtor_bones"] else 42
 	var props := stage.get_node("RitualProps")
+	if OS.get_environment("WIZARD_PAIR")!="a":
+		if props.grip.TASKS.size()!=LIVE.EVENTS.size(): return fail("unexpected grip inventory")
+		for story_id in LIVE.EVENTS:
+			if not props.grip.TASKS.has(story_id) or props.grip.TASKS[story_id].size()!=2: return fail("missing hand pair")
 	var path := FileAccess.open(out.path_join("motion.tsv"),FileAccess.WRITE)
 	var board := get_viewport()
 	var capture := OS.get_environment("CHECK_ONLY")!="1"
@@ -75,7 +86,7 @@ func start() -> void:
 	for i in 156:
 		var film := capture and i>=begin
 		if film: close.render_target_update_mode = SubViewport.UPDATE_ONCE
-		await RenderingServer.frame_post_draw
+		await _frame()
 		if live and (not camera.global_transform.is_equal_approx(pose) or not is_equal_approx(camera.fov,lens)):
 			return fail("camera drift")
 		if film:
@@ -131,20 +142,14 @@ func start() -> void:
 	print("RESULT ",id," ",slot," ",RunState.gold," ",RunState.party_roles," ",RunState.get_event_outcome(id)," ",RunState.party_hp_bonus," ",RunState.party_damage_bonus," ",RunState.artifact_ids," ",RunState.has_jack_companion()," ",RunState.wizard_debt_active)
 	print("RECEIPT ",event.result_label.text.replace("\n"," / "))
 	print("TRAVEL ",not event.travel_context.is_empty())
-	if not OS.get_environment("WIZARD_PAIR").is_empty() and OS.get_environment("CHECK_RETURN")!="1":
-		if warnings>0: return fail("overflow")
-		print("CONTACT_PASS ",id)
-		tree.quit()
-		return
 	event.continue_button.pressed.emit()
 	for i in 440:
-		await RenderingServer.frame_post_draw
+		await _frame()
 		if not is_instance_valid(event) and tree.current_scene!=null:
 			if tree.current_scene.scene_file_path!="res://scenes/table/table.tscn": return fail("return route")
 			print("RETURN ",tree.current_scene.scene_file_path)
 			if warnings>0: return fail("overflow")
 			print("STORY_PASS ",id)
-			print("CONTACT_PASS ",id)
 			tree.quit()
 			return
 	fail("did not return")

@@ -4,22 +4,61 @@ on:
     branches: ['study/wizard-2-1-event-hands']
     paths:
       - '.github/workflows/wizard21-film.yml'
-      - 'scripts/qa/wizard21_film.gd'
+      - 'scripts/qa/wizard21_*.gd'
       - 'scripts/event/*.gd'
 permissions:
   contents: read
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    env:
+      EVENTS: 'whispering_well lost_purse black_altar chained_prisoner last_camp moon_seal echo_crypt faceless_card blood_ledger broken_crown ash_rest jack rattling_bridge banner_seamstress borrowed_boots gravedigger_shop candle_seller curse_forge bone_tax false_weights debtor_bones wizard_tithe unsent_letters last_signal'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: smart
+      - name: Check the cards and the 24 live returns
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          dir="$RUNNER_TEMP/proof"
+          mkdir -p "$dir"
+          echo "$GITHUB_SHA" > "$dir/source.txt"
+          timeout 150s "$godot" --headless --path . --script res://scripts/qa/wizard21_cards.gd 2>&1 | tee "$dir/cards.log"
+          grep -F "CHOICES 56 FAILED 0" "$dir/cards.log"
+          sed -i '/^AchievementNotice=/a EventFilm="*res://scripts/qa/wizard21_film.gd"' project.godot
+          export CHECK_ONLY=1
+          for STORY in $EVENTS; do
+            export STORY XDG_DATA_HOME="$RUNNER_TEMP/profiles/$STORY" RITUAL="$dir/$STORY"
+            mkdir -p "$RITUAL"
+            timeout 60s "$godot" --headless --path . --fixed-fps 24 --resolution 960x540 2>&1 | tee "$RITUAL/play.log"
+            grep -Fx "STORY_PASS $STORY" "$RITUAL/play.log"
+          done
+          if grep -rE 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$dir" --include='*.log'; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: check-returns
+          retention-days: 7
+          path: ${{ runner.temp }}/proof/
   hands:
+    if: contains(github.event.head_commit.message, '[film]')
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {batch: 2, events: 'blood_ledger'}
-          - {batch: 3, events: 'borrowed_boots'}
+          - {batch: 0, events: 'whispering_well lost_purse black_altar chained_prisoner'}
+          - {batch: 1, events: 'last_camp moon_seal echo_crypt faceless_card'}
+          - {batch: 2, events: 'blood_ledger broken_crown ash_rest jack'}
+          - {batch: 3, events: 'rattling_bridge banner_seamstress borrowed_boots gravedigger_shop'}
+          - {batch: 4, events: 'candle_seller curse_forge bone_tax false_weights'}
+          - {batch: 5, events: 'debtor_bones wizard_tithe unsent_letters last_signal'}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      CHECK_RETURN: "1"
       EVENTS: ${{ matrix.events }}
     steps:
       - uses: actions/checkout@v4
@@ -44,6 +83,7 @@ jobs:
           # Both passes use the same driver and a separate, empty player profile.
           status=0
           baseline=feca0817d48862566b2dedeeb0db93676e642cca
+          git cat-file -e "$baseline^{commit}" || git fetch --depth=1 --no-tags origin "$baseline"
           for side in a b; do
             rev="$GITHUB_SHA"
             if test "$side" = a; then rev="$baseline"; fi
