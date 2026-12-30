@@ -145,6 +145,10 @@ Runtime masks only. The well plate supplies the stone, the gift outcome supplies
 
 [Five approved V3 sheets](qa/RITUAL_D420_30_REVIEW.md) adopted from 97dc3242. Masters 54355c88, D420 originals 97e6f59d. [SHA-256 per role](qa/sprite_review/ritual_d420_30_comparison.json). Only walk and attack rows changed.
 
+## Iron Wall V2 · 2026-12-30
+
+The new moving grate, chain, bellows and the view of the inner wall are procedural. All texture samples come from the [approved Iron Wall V1](qa/arena_scale_pass/production.md) at `assets/pixel/battle/arenas/iron_wall_v1.webp` (Git blob 8739d71b247e007aa54cf452453fe097f2d8cf21). No new external media, rights or export dependency. The same release review applies.
+
 ## Theatre loft · 2026-12-30
 
 Original procedural cord, brass fittings and wooden control bars in `theatre_loft.gd` and `thread_tether.gd`. The shader uses only the [existing stage V1](qa/arena_scale_pass/production.md) from 5feb8ae336eab520dae563cb032a54ef6808056d, Git blob `b01a3fb67b4e7b57697fdcf5db40bcdac3430c7a`. Same provenance and release gate. No new image, font or sound.

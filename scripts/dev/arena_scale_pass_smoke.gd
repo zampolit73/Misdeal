@@ -148,12 +148,50 @@ func _check_last_bell(formation: int) -> void:
 	await _release(battle)
 
 
+func _check_iron_wall(formation: int) -> void:
+	var battle := _battle("iron_wall", formation)
+	await process_frame
+	var view: TextureRect = battle.battle_backdrop
+	var works: Node2D = view.iron_works
+	_check(battle.enemy_formation_variant == formation and works != null, "Iron Wall encounter only")
+	if not is_instance_valid(works):
+		await _release(battle)
+		return
+	_check(view.texture == view.runtime_textures.get("res://assets/pixel/battle/arenas/iron_wall_v1.webp") and view.living_profile_id == "iron_wall", "Original paving and flame mask")
+	view.advance_living(6.0)
+	_check(works.age < 0.0 and not works.released, "No timed release in first wave")
+	view.cue_living_reaction(&"wave")
+	_check(not works.released, "Fire reaction alone does not raise the gate")
+	view.start_living_wave_two()
+	view.advance_living(1.7)
+	view.start_living_wave_two()
+	_check(works.released and is_equal_approx(works.age,1.7), "One lift per battle")
+	view.set_living_paused(true)
+	var clock: float = works.elapsed
+	view.advance_living(1.1)
+	_check(clock == works.elapsed and is_equal_approx(works.age,1.7), "Bellows and gate freeze together")
+	view.set_living_paused(false)
+	view.advance_living(3.4)
+	_check(works.age < 0.0, "Grate settled after the drop")
+	view.set_living_enabled(false)
+	_check(not works.visible and view.material == null, "Static original wall")
+	view.set_living_enabled(true)
+	view.finish_living_arena(true)
+	clock = works.elapsed
+	view.advance_living(1.0)
+	_check(clock == works.elapsed and works.visible, "No result animation leak")
+	view.set_arena_id("iron_wall","")
+	_check(not is_instance_valid(works) and view.iron_works == null, "Shared wall fallback has no machinery")
+	await _release(battle)
+
+
 func _run() -> void:
 	state = root.get_node("RunState")
 	scene = load("res://scenes/battle/battle.tscn") as PackedScene
 	for formation in [0, 1]:
 		await _check_grave_bell(formation)
 		await _check_last_bell(formation)
+		await _check_iron_wall(formation)
 	var approved := "res://assets/pixel/battle/arenas/scale_v3/"
 	_party("res://resources/encounters/cursed_armory.tres")
 	state.active_card_id = "cursed_armory"
@@ -161,6 +199,7 @@ func _run() -> void:
 	root.add_child(armory)
 	await process_frame
 	var forge: TextureRect = armory.battle_backdrop
+	_check(forge.get_node_or_null("IronWallWorks") == null, "Cursed Armory never receives Iron Wall machinery")
 	_check(armory.directional_ready and forge.texture.resource_path == approved + "armory.webp", "Campaign loads Armory V3")
 	var fire := forge.material as ShaderMaterial
 	_check(fire != null and fire.get_shader_parameter("fire_offset_y") == 25.0, "Fire follows the new grate")
