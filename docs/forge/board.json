@@ -1744,7 +1744,7 @@
       "stream": "table",
       "role": "technical-artist",
       "goal": "Проверить живые иллюстрации Костяного дозора, Кошеля мертвеца и Шепчущего колодца на реальных картах.",
-      "next": "Ветка art/cards-71-three-omens · сравнить обе раздачи и три крупных плана с владельцем. Анимация 3cb523f1. В main без решения не переносить. Повторная проверка описана в docs/qa/CARDS_71.md.",
+      "next": "В этой же ветке доработать кисть и монету. Остальные иллюстрации и контроль полного списка в CARDS72. В main по отдельному решению.",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -1764,6 +1764,37 @@
         "scripts/dev/cards71_capture.gd",
         "scripts/dev/cards71_capture.gd.uid",
         "docs/qa/CARDS_71.md"
+      ]
+    },
+    {
+      "id": "CARDS72",
+      "status": "in_progress",
+      "stream": "table",
+      "role": "technical-artist",
+      "goal": "Продолжить CARDS71 в той же ветке. Анимировать все иллюстрации I акта. Проверить три группы, отдельно XIII и тестовую псарню.",
+      "next": "Поднять читаемость кошеля, сравнить исходные рисунки с живыми в Godot.",
+      "priority": 2,
+      "needs": [],
+      "gates": [
+        "visual",
+        "native",
+        "owner"
+      ],
+      "source": "docs/qa/CARDS_71.md",
+      "source_revision": "96e1c0adbe6bdb8a96f63e1b3a83e4914fef1eb0",
+      "owner": "work-cards71-30dec",
+      "paths": [
+        "shaders/living_ink.gdshaderinc",
+        "shaders/living_ink.gdshaderinc.uid",
+        "shaders/living_road.gdshader",
+        "shaders/living_road.gdshader.uid",
+        "shaders/living_vows.gdshader",
+        "shaders/living_vows.gdshader.uid",
+        "shaders/living_siege.gdshader",
+        "shaders/living_siege.gdshader.uid",
+        "scripts/dev/cards72_capture.gd",
+        "scripts/dev/cards72_capture.gd.uid",
+        "docs/qa/CARDS_72.md"
       ]
     }
   ]
