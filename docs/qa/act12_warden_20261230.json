@@ -1,0 +1,919 @@
+{
+  "trio1": {
+    "protagonist": "knight",
+    "run": "knight-29003-recruit",
+    "first": {
+      "boss": false,
+      "build": {
+        "artifact_ids": [
+          "ash_grimoire",
+          "vanguard_spurs",
+          "dead_mans_shield"
+        ],
+        "event_outcomes": {
+          "echo_crypt": "opened",
+          "last_signal": "salvage",
+          "whispering_well": "rescue_blood",
+          "wizard_tithe": "gold"
+        },
+        "hero_fates": {
+          "knight": "protagonist",
+          "mage": "joined",
+          "ranger": "joined"
+        },
+        "hero_upgrade_ids": [
+          "knight_cleaver",
+          "knight_iron_oath",
+          "knight_executioner",
+          "ranger_arrowstorm"
+        ],
+        "last_deal_hp_penalty": 0.0,
+        "oath_rank": 0,
+        "party_damage_bonus": 0.0,
+        "party_hp_bonus": -15.0,
+        "reckoning_profile": "scarred",
+        "rescue_scar_roles": [
+          "mage",
+          "ranger"
+        ],
+        "starting_style": "",
+        "wizard_debt_active": false,
+        "wizard_mark_danger_active": false,
+        "wizard_memory_counts": {
+          "companion_recruited": 2,
+          "defiance_ready": 1,
+          "rescue_scar": 2,
+          "wager_decline": 2,
+          "wizard_mark_accept": 1,
+          "wizard_mark_decline": 1
+        },
+        "wizard_wagers_accepted": 0
+      },
+      "card": "bone_warden",
+      "failed": false,
+      "gold": 47,
+      "hp": {
+        "knight": 232.0,
+        "mage": 78.0,
+        "ranger": 76.5
+      },
+      "party": [
+        "knight",
+        "mage",
+        "ranger"
+      ],
+      "slot": 12
+    }
+  },
+  "trio2": {
+    "protagonist": "mage",
+    "run": "mage-29002-baseline",
+    "first": {
+      "boss": false,
+      "build": {
+        "artifact_ids": [
+          "blind_quiver",
+          "watchful_eye",
+          "cracked_focus",
+          "broken_crown"
+        ],
+        "event_outcomes": {
+          "banner_seamstress": "bandages",
+          "black_altar": "ranger",
+          "broken_crown": "wear",
+          "gravedigger_shop": "bought",
+          "last_signal": "salvage",
+          "lost_purse": "safe"
+        },
+        "hero_fates": {
+          "knight": "joined",
+          "mage": "protagonist",
+          "ranger": "joined"
+        },
+        "hero_upgrade_ids": [
+          "mage_glass_heart",
+          "ranger_arrowstorm",
+          "mage_overload",
+          "ranger_beast_trail",
+          "mage_wildfire"
+        ],
+        "last_deal_hp_penalty": 0.0,
+        "oath_rank": 0,
+        "party_damage_bonus": -0.5,
+        "party_hp_bonus": -3.0,
+        "reckoning_profile": "riskbound",
+        "rescue_scar_roles": [
+          "ranger"
+        ],
+        "starting_style": "",
+        "wizard_debt_active": false,
+        "wizard_mark_danger_active": false,
+        "wizard_memory_counts": {
+          "companion_recruited": 2,
+          "defiance_ready": 1,
+          "rescue_scar": 1,
+          "wager_decline": 2,
+          "wizard_mark_accept": 2
+        },
+        "wizard_wagers_accepted": 0
+      },
+      "card": "bone_warden",
+      "failed": false,
+      "gold": 27,
+      "hp": {
+        "knight": 164.4,
+        "mage": 30.4,
+        "ranger": 74.4
+      },
+      "party": [
+        "mage",
+        "ranger",
+        "knight"
+      ],
+      "slot": 12
+    }
+  },
+  "trio3": {
+    "protagonist": "mage",
+    "run": "mage-29003-baseline",
+    "first": {
+      "boss": false,
+      "build": {
+        "artifact_ids": [
+          "blind_quiver"
+        ],
+        "event_outcomes": {
+          "gravedigger_shop": "bought",
+          "jack": "passed",
+          "last_signal": "salvage",
+          "whispering_well": "gift_upgrade",
+          "wizard_tithe": "blood"
+        },
+        "hero_fates": {
+          "knight": "joined",
+          "mage": "protagonist",
+          "ranger": "joined"
+        },
+        "hero_upgrade_ids": [
+          "mage_glass_heart",
+          "mage_wildfire",
+          "mage_overload",
+          "ranger_arrowstorm",
+          "ranger_longshot"
+        ],
+        "last_deal_hp_penalty": 0.0,
+        "oath_rank": 0,
+        "party_damage_bonus": 0.0,
+        "party_hp_bonus": -35.0,
+        "reckoning_profile": "",
+        "rescue_scar_roles": [
+          "ranger"
+        ],
+        "starting_style": "",
+        "wizard_debt_active": false,
+        "wizard_mark_danger_active": false,
+        "wizard_memory_counts": {
+          "companion_recruited": 2,
+          "defiance_ready": 1,
+          "rescue_scar": 1,
+          "wager_decline": 2,
+          "wizard_mark_accept": 1,
+          "wizard_mark_decline": 1
+        },
+        "wizard_wagers_accepted": 0
+      },
+      "card": "bone_warden",
+      "failed": false,
+      "gold": 2,
+      "hp": {
+        "knight": 138.0,
+        "mage": 20.0,
+        "ranger": 66.0
+      },
+      "party": [
+        "mage",
+        "ranger",
+        "knight"
+      ],
+      "slot": 12
+    }
+  },
+  "trio4": {
+    "protagonist": "ranger",
+    "run": "ranger-29003-baseline",
+    "first": {
+      "boss": false,
+      "build": {
+        "artifact_ids": [
+          "sanguine_whetstone",
+          "blind_quiver",
+          "broken_crown"
+        ],
+        "event_outcomes": {
+          "black_altar": "mage",
+          "blood_ledger": "gold",
+          "broken_crown": "wear",
+          "debtor_bones": "gamble",
+          "gravedigger_shop": "bought",
+          "whispering_well": "rescue_blood"
+        },
+        "hero_fates": {
+          "knight": "joined",
+          "mage": "joined",
+          "ranger": "protagonist"
+        },
+        "hero_upgrade_ids": [
+          "ranger_longshot",
+          "ranger_arrowstorm",
+          "ranger_beast_trail",
+          "mage_glass_heart",
+          "mage_overload",
+          "mage_wildfire"
+        ],
+        "last_deal_hp_penalty": 0.0,
+        "oath_rank": 0,
+        "party_damage_bonus": 0.0,
+        "party_hp_bonus": -20.0,
+        "reckoning_profile": "scarred",
+        "rescue_scar_roles": [
+          "mage",
+          "knight"
+        ],
+        "starting_style": "",
+        "wizard_debt_active": false,
+        "wizard_mark_danger_active": false,
+        "wizard_memory_counts": {
+          "companion_recruited": 2,
+          "defiance_ready": 1,
+          "rescue_scar": 2,
+          "wager_decline": 2,
+          "wizard_mark_accept": 2
+        },
+        "wizard_wagers_accepted": 0
+      },
+      "card": "bone_warden",
+      "failed": false,
+      "gold": 20,
+      "hp": {
+        "knight": 144.0,
+        "mage": 20.0,
+        "ranger": 32.0
+      },
+      "party": [
+        "ranger",
+        "mage",
+        "knight"
+      ],
+      "slot": 12
+    }
+  },
+  "trio5": {
+    "protagonist": "ranger",
+    "run": "ranger-29003-recruit",
+    "first": {
+      "boss": false,
+      "build": {
+        "artifact_ids": [
+          "usurer_key",
+          "vanguard_spurs",
+          "dead_mans_shield"
+        ],
+        "event_outcomes": {
+          "black_altar": "knight",
+          "debtor_bones": "gamble",
+          "last_signal": "salvage",
+          "whispering_well": "rescue_blood",
+          "wizard_tithe": "blood"
+        },
+        "hero_fates": {
+          "knight": "joined",
+          "mage": "joined",
+          "ranger": "protagonist"
+        },
+        "hero_upgrade_ids": [
+          "ranger_longshot",
+          "ranger_beast_trail",
+          "knight_cleaver",
+          "ranger_arrowstorm",
+          "knight_executioner"
+        ],
+        "last_deal_hp_penalty": 0.0,
+        "oath_rank": 0,
+        "party_damage_bonus": 0.0,
+        "party_hp_bonus": -40.0,
+        "reckoning_profile": "scarred",
+        "rescue_scar_roles": [
+          "mage",
+          "knight"
+        ],
+        "starting_style": "",
+        "wizard_debt_active": false,
+        "wizard_mark_danger_active": false,
+        "wizard_memory_counts": {
+          "companion_recruited": 2,
+          "defiance_ready": 1,
+          "rescue_scar": 2,
+          "wager_decline": 2,
+          "wizard_mark_accept": 1,
+          "wizard_mark_decline": 1
+        },
+        "wizard_wagers_accepted": 0
+      },
+      "card": "bone_warden",
+      "failed": false,
+      "gold": 22,
+      "hp": {
+        "knight": 127.8,
+        "mage": 48.0,
+        "ranger": 20.0
+      },
+      "party": [
+        "ranger",
+        "mage",
+        "knight"
+      ],
+      "slot": 12
+    }
+  },
+  "trio6": {
+    "protagonist": "mage",
+    "run": "mage-29004-baseline",
+    "first": {
+      "boss": false,
+      "build": {
+        "artifact_ids": [
+          "marked_coin",
+          "blind_quiver",
+          "broken_crown",
+          "ash_grimoire"
+        ],
+        "event_outcomes": {
+          "black_altar": "ranger",
+          "blood_ledger": "blood",
+          "broken_crown": "wear",
+          "whispering_well": "pay_relic"
+        },
+        "hero_fates": {
+          "knight": "joined",
+          "mage": "protagonist",
+          "ranger": "joined"
+        },
+        "hero_upgrade_ids": [
+          "mage_glass_heart",
+          "ranger_arrowstorm",
+          "mage_wildfire",
+          "mage_overload"
+        ],
+        "last_deal_hp_penalty": 0.0,
+        "oath_rank": 0,
+        "party_damage_bonus": 0.0,
+        "party_hp_bonus": -40.0,
+        "reckoning_profile": "scarred",
+        "rescue_scar_roles": [
+          "ranger",
+          "knight"
+        ],
+        "starting_style": "",
+        "wizard_debt_active": false,
+        "wizard_mark_danger_active": false,
+        "wizard_memory_counts": {
+          "companion_recruited": 2,
+          "defiance_ready": 2,
+          "rescue_scar": 2,
+          "wager_decline": 2,
+          "wizard_mark_decline": 2
+        },
+        "wizard_wagers_accepted": 0
+      },
+      "card": "bone_warden",
+      "failed": false,
+      "gold": 0,
+      "hp": {
+        "knight": 120.0,
+        "mage": 20.0,
+        "ranger": 48.0
+      },
+      "party": [
+        "mage",
+        "ranger",
+        "knight"
+      ],
+      "slot": 12
+    }
+  },
+  "trio7": {
+    "protagonist": "ranger",
+    "run": "ranger-29003-recruit",
+    "first": {
+      "boss": false,
+      "build": {
+        "artifact_ids": [
+          "usurer_key",
+          "vanguard_spurs",
+          "dead_mans_shield",
+          "broken_crown"
+        ],
+        "event_outcomes": {
+          "black_altar": "knight",
+          "blood_ledger": "gold",
+          "broken_crown": "wear",
+          "debtor_bones": "gamble",
+          "whispering_well": "rescue_blood"
+        },
+        "hero_fates": {
+          "knight": "joined",
+          "mage": "joined",
+          "ranger": "protagonist"
+        },
+        "hero_upgrade_ids": [
+          "ranger_longshot",
+          "ranger_beast_trail",
+          "knight_cleaver",
+          "ranger_arrowstorm",
+          "mage_glass_heart",
+          "knight_executioner"
+        ],
+        "last_deal_hp_penalty": 0.0,
+        "oath_rank": 0,
+        "party_damage_bonus": 0.0,
+        "party_hp_bonus": -20.0,
+        "reckoning_profile": "scarred",
+        "rescue_scar_roles": [
+          "mage",
+          "knight"
+        ],
+        "starting_style": "",
+        "wizard_debt_active": false,
+        "wizard_mark_danger_active": false,
+        "wizard_memory_counts": {
+          "companion_recruited": 2,
+          "defiance_ready": 1,
+          "rescue_scar": 2,
+          "wager_decline": 2,
+          "wizard_mark_accept": 2
+        },
+        "wizard_wagers_accepted": 0
+      },
+      "card": "bone_warden",
+      "failed": false,
+      "gold": 0,
+      "hp": {
+        "knight": 132.6,
+        "mage": 20.0,
+        "ranger": 32.0
+      },
+      "party": [
+        "ranger",
+        "mage",
+        "knight"
+      ],
+      "slot": 12
+    }
+  },
+  "trio8": {
+    "protagonist": "ranger",
+    "run": "ranger-29004-baseline",
+    "first": {
+      "boss": false,
+      "build": {
+        "artifact_ids": [
+          "dead_mans_shield",
+          "hollow_fletching",
+          "broken_crown"
+        ],
+        "event_outcomes": {
+          "broken_crown": "wear",
+          "whispering_well": "rescue_gold"
+        },
+        "hero_fates": {
+          "knight": "joined",
+          "mage": "joined",
+          "ranger": "protagonist"
+        },
+        "hero_upgrade_ids": [
+          "ranger_beast_trail",
+          "ranger_arrowstorm",
+          "ranger_longshot",
+          "mage_glass_heart",
+          "knight_cleaver"
+        ],
+        "last_deal_hp_penalty": 0.0,
+        "oath_rank": 0,
+        "party_damage_bonus": 0.0,
+        "party_hp_bonus": 0.0,
+        "reckoning_profile": "",
+        "rescue_scar_roles": [
+          "knight"
+        ],
+        "starting_style": "",
+        "wizard_debt_active": false,
+        "wizard_mark_danger_active": false,
+        "wizard_memory_counts": {
+          "companion_recruited": 2,
+          "defiance_ready": 2,
+          "greed": 1,
+          "rescue_scar": 1,
+          "wager_decline": 2,
+          "wizard_mark_decline": 2
+        },
+        "wizard_wagers_accepted": 0
+      },
+      "card": "bone_warden",
+      "failed": false,
+      "gold": 60,
+      "hp": {
+        "knight": 189.0,
+        "mage": 42.0,
+        "ranger": 68.0
+      },
+      "party": [
+        "ranger",
+        "mage",
+        "knight"
+      ],
+      "slot": 12
+    }
+  },
+  "trio9": {
+    "protagonist": "mage",
+    "run": "mage-29004-recruit",
+    "first": {
+      "boss": false,
+      "build": {
+        "artifact_ids": [
+          "blind_quiver",
+          "sanguine_whetstone",
+          "iron_rosary"
+        ],
+        "event_outcomes": {
+          "debtor_bones": "gamble",
+          "gravedigger_shop": "bought",
+          "jack": "recruited",
+          "wizard_tithe": "gold"
+        },
+        "hero_fates": {
+          "knight": "joined",
+          "mage": "protagonist",
+          "ranger": "joined"
+        },
+        "hero_upgrade_ids": [
+          "mage_overload",
+          "ranger_arrowstorm",
+          "ranger_beast_trail",
+          "mage_wildfire",
+          "mage_glass_heart"
+        ],
+        "last_deal_hp_penalty": 0.0,
+        "oath_rank": 0,
+        "party_damage_bonus": 0.0,
+        "party_hp_bonus": 0.0,
+        "reckoning_profile": "",
+        "rescue_scar_roles": [
+          "ranger"
+        ],
+        "starting_style": "",
+        "wizard_debt_active": false,
+        "wizard_mark_danger_active": false,
+        "wizard_memory_counts": {
+          "companion_recruited": 2,
+          "defiance_ready": 1,
+          "greed": 1,
+          "rescue_scar": 1,
+          "wager_decline": 2,
+          "wizard_mark_accept": 1,
+          "wizard_mark_decline": 1
+        },
+        "wizard_wagers_accepted": 0
+      },
+      "card": "bone_warden",
+      "failed": false,
+      "gold": 5,
+      "hp": {
+        "knight": 180.0,
+        "mage": 46.0,
+        "ranger": 90.0
+      },
+      "party": [
+        "mage",
+        "ranger",
+        "knight"
+      ],
+      "slot": 12
+    }
+  },
+  "retry1": {
+    "protagonist": "knight",
+    "run": "knight-29002-risk",
+    "first": {
+      "boss": false,
+      "build": {
+        "artifact_ids": [
+          "usurer_key",
+          "vanguard_spurs",
+          "watch_bell"
+        ],
+        "event_outcomes": {
+          "lost_purse": "safe"
+        },
+        "hero_fates": {
+          "knight": "protagonist",
+          "mage": "unknown",
+          "ranger": "unknown"
+        },
+        "hero_upgrade_ids": [
+          "knight_iron_oath",
+          "knight_executioner",
+          "knight_cleaver"
+        ],
+        "last_deal_hp_penalty": 0.0,
+        "oath_rank": 0,
+        "party_damage_bonus": 0.0,
+        "party_hp_bonus": 0.0,
+        "reckoning_profile": "",
+        "rescue_scar_roles": [],
+        "starting_style": "",
+        "wizard_debt_active": false,
+        "wizard_mark_danger_active": false,
+        "wizard_memory_counts": {
+          "battle_defeat": 1,
+          "defiance_ready": 1,
+          "greed": 1,
+          "last_deal_accept": 1,
+          "solo_endurance": 1,
+          "wager_decline": 2,
+          "wizard_mark_accept": 1,
+          "wizard_mark_decline": 1
+        },
+        "wizard_wagers_accepted": 0
+      },
+      "card": "bone_warden",
+      "failed": false,
+      "gold": 155,
+      "hp": {
+        "knight": 375.15
+      },
+      "party": [
+        "knight"
+      ],
+      "slot": 12
+    }
+  },
+  "retry2": {
+    "protagonist": "mage",
+    "run": "mage-29003-baseline",
+    "first": {
+      "boss": false,
+      "build": {
+        "artifact_ids": [],
+        "event_outcomes": {
+          "gravedigger_shop": "bought",
+          "jack": "passed",
+          "last_signal": "salvage",
+          "whispering_well": "gift_upgrade",
+          "wizard_tithe": "blood"
+        },
+        "hero_fates": {
+          "knight": "joined",
+          "mage": "protagonist",
+          "ranger": "joined"
+        },
+        "hero_upgrade_ids": [
+          "mage_glass_heart",
+          "mage_wildfire",
+          "mage_overload",
+          "ranger_arrowstorm",
+          "ranger_longshot"
+        ],
+        "last_deal_hp_penalty": 0.0,
+        "oath_rank": 0,
+        "party_damage_bonus": 0.0,
+        "party_hp_bonus": -35.0,
+        "reckoning_profile": "",
+        "rescue_scar_roles": [
+          "ranger"
+        ],
+        "starting_style": "",
+        "wizard_debt_active": false,
+        "wizard_mark_danger_active": false,
+        "wizard_memory_counts": {
+          "battle_defeat": 1,
+          "companion_recruited": 2,
+          "defiance_ready": 1,
+          "last_deal_accept": 1,
+          "rescue_scar": 1,
+          "wager_decline": 2,
+          "wizard_mark_accept": 1,
+          "wizard_mark_decline": 1
+        },
+        "wizard_wagers_accepted": 0
+      },
+      "card": "bone_warden",
+      "failed": false,
+      "gold": 2,
+      "hp": {
+        "knight": 138.0,
+        "mage": 20.0,
+        "ranger": 66.0
+      },
+      "party": [
+        "mage",
+        "ranger",
+        "knight"
+      ],
+      "slot": 12
+    }
+  },
+  "retry3": {
+    "protagonist": "mage",
+    "run": "mage-29004-baseline",
+    "first": {
+      "boss": false,
+      "build": {
+        "artifact_ids": [
+          "marked_coin",
+          "broken_crown",
+          "ash_grimoire"
+        ],
+        "event_outcomes": {
+          "black_altar": "ranger",
+          "blood_ledger": "blood",
+          "broken_crown": "wear",
+          "whispering_well": "pay_relic"
+        },
+        "hero_fates": {
+          "knight": "joined",
+          "mage": "protagonist",
+          "ranger": "joined"
+        },
+        "hero_upgrade_ids": [
+          "mage_glass_heart",
+          "ranger_arrowstorm",
+          "mage_wildfire",
+          "mage_overload"
+        ],
+        "last_deal_hp_penalty": 0.0,
+        "oath_rank": 0,
+        "party_damage_bonus": 0.0,
+        "party_hp_bonus": -40.0,
+        "reckoning_profile": "scarred",
+        "rescue_scar_roles": [
+          "ranger",
+          "knight"
+        ],
+        "starting_style": "",
+        "wizard_debt_active": false,
+        "wizard_mark_danger_active": false,
+        "wizard_memory_counts": {
+          "battle_defeat": 1,
+          "companion_recruited": 2,
+          "defiance_ready": 2,
+          "last_deal_accept": 1,
+          "rescue_scar": 2,
+          "wager_decline": 2,
+          "wizard_mark_decline": 2
+        },
+        "wizard_wagers_accepted": 0
+      },
+      "card": "bone_warden",
+      "failed": false,
+      "gold": 0,
+      "hp": {
+        "knight": 120.0,
+        "mage": 20.0,
+        "ranger": 48.0
+      },
+      "party": [
+        "mage",
+        "ranger",
+        "knight"
+      ],
+      "slot": 12
+    }
+  },
+  "retry4": {
+    "protagonist": "mage",
+    "run": "mage-29004-recruit",
+    "first": {
+      "boss": false,
+      "build": {
+        "artifact_ids": [
+          "sanguine_whetstone",
+          "iron_rosary"
+        ],
+        "event_outcomes": {
+          "debtor_bones": "gamble",
+          "gravedigger_shop": "bought",
+          "jack": "recruited",
+          "wizard_tithe": "gold"
+        },
+        "hero_fates": {
+          "knight": "joined",
+          "mage": "protagonist",
+          "ranger": "joined"
+        },
+        "hero_upgrade_ids": [
+          "mage_overload",
+          "ranger_arrowstorm",
+          "ranger_beast_trail",
+          "mage_wildfire",
+          "mage_glass_heart"
+        ],
+        "last_deal_hp_penalty": 0.0,
+        "oath_rank": 0,
+        "party_damage_bonus": 0.0,
+        "party_hp_bonus": 0.0,
+        "reckoning_profile": "",
+        "rescue_scar_roles": [
+          "ranger"
+        ],
+        "starting_style": "",
+        "wizard_debt_active": false,
+        "wizard_mark_danger_active": false,
+        "wizard_memory_counts": {
+          "battle_defeat": 1,
+          "companion_recruited": 2,
+          "defiance_ready": 1,
+          "greed": 1,
+          "last_deal_accept": 1,
+          "rescue_scar": 1,
+          "wager_decline": 2,
+          "wizard_mark_accept": 1,
+          "wizard_mark_decline": 1
+        },
+        "wizard_wagers_accepted": 0
+      },
+      "card": "bone_warden",
+      "failed": false,
+      "gold": 5,
+      "hp": {
+        "knight": 180.0,
+        "mage": 46.0,
+        "ranger": 90.0
+      },
+      "party": [
+        "mage",
+        "ranger",
+        "knight"
+      ],
+      "slot": 12
+    }
+  },
+  "retry5": {
+    "protagonist": "ranger",
+    "run": "ranger-29004-risk",
+    "first": {
+      "boss": false,
+      "build": {
+        "artifact_ids": [
+          "watch_bell"
+        ],
+        "event_outcomes": {
+          "black_altar": "rescue_gold",
+          "false_weights": "fair"
+        },
+        "hero_fates": {
+          "knight": "unknown",
+          "mage": "joined",
+          "ranger": "protagonist"
+        },
+        "hero_upgrade_ids": [
+          "ranger_beast_trail",
+          "ranger_longshot",
+          "ranger_arrowstorm"
+        ],
+        "last_deal_hp_penalty": 0.0,
+        "oath_rank": 0,
+        "party_damage_bonus": 0.0,
+        "party_hp_bonus": 16.0,
+        "reckoning_profile": "",
+        "rescue_scar_roles": [],
+        "starting_style": "",
+        "wizard_debt_active": false,
+        "wizard_mark_danger_active": false,
+        "wizard_memory_counts": {
+          "battle_defeat": 1,
+          "companion_recruited": 1,
+          "defiance_ready": 1,
+          "greed": 1,
+          "last_deal_accept": 1,
+          "wager_decline": 2,
+          "wizard_mark_accept": 1,
+          "wizard_mark_decline": 1
+        },
+        "wizard_wagers_accepted": 0
+      },
+      "card": "bone_warden",
+      "failed": false,
+      "gold": 143,
+      "hp": {
+        "mage": 122.4,
+        "ranger": 136.5
+      },
+      "party": [
+        "ranger",
+        "mage"
+      ],
+      "slot": 12
+    }
+  }
+}

@@ -610,7 +610,13 @@ func _get_party_spawn_positions() -> Array[Vector2]:
 						return positions
 					return [Vector2(205, 190), Vector2(445, 350)]
 				_:
-					return [Vector2(190, 175), Vector2(340, 265), Vector2(500, 350)]
+					var formation: Array[Vector2] = [Vector2(190, 175), Vector2(340, 265), Vector2(500, 350)]
+					# Cover rescue scars without swapping the two ranged lanes
+					# or changing the party order used by the rest of the run.
+					if not RunState.rescue_scar_roles.is_empty() and "knight" in RunState.party_roles:
+						var front: Vector2 = formation.pop_back()
+						formation.insert(RunState.party_roles.find("knight"), front)
+					return formation
 		_:
 			match RunState.get_party_size():
 				1:
@@ -1158,7 +1164,7 @@ func _get_boss_phase_two_reinforcements() -> Array[Dictionary]:
 			]
 		"scarred":
 			return [
-				{"path": "res://resources/units/grave_bellkeeper.tres", "name": "Могильный исповедник", "position": Vector2(1050, 245)}
+				{"path": "res://resources/units/grave_bellkeeper.tres", "name": "Могильный исповедник", "position": Vector2(1050, 245), "max_hp": 120.0}
 			]
 		"riskbound":
 			return [
@@ -1210,7 +1216,7 @@ func _on_boss_enraged(_unit: BattleUnit) -> void:
 
 	var plan: Array[Dictionary] = _get_boss_phase_two_reinforcements()
 	for entry in plan:
-		var reinforcement_data := load(String(entry.get("path", ""))) as UnitData
+		var reinforcement_data := _boss_reinforcement_data(entry)
 		if reinforcement_data == null:
 			continue
 		var reinforcement_name: String = String(entry.get("name", reinforcement_data.unit_name))
@@ -1218,6 +1224,16 @@ func _on_boss_enraged(_unit: BattleUnit) -> void:
 			reinforcement_name = reinforcement_data.unit_name
 		var reinforcement_position: Vector2 = entry.get("position", Vector2(1040, 245))
 		_spawn_unit(reinforcement_data, 1, reinforcement_position, reinforcement_name)
+
+func _boss_reinforcement_data(entry: Dictionary) -> UnitData:
+	var data := load(String(entry.path)) as UnitData
+	if data != null and entry.has("max_hp"):
+		# The summoned confessor is exposed. Keep regular bellkeepers intact.
+		var source_id := ARCHIVE.enemy_resource_id(data)
+		data = data.duplicate() as UnitData
+		data.set_meta("archive_enemy_id", source_id)
+		data.max_hp = entry.max_hp
+	return data
 
 func _show_boss_phase_flash() -> void:
 	# A persistent phase readout belongs in the existing upper HUD. Do not

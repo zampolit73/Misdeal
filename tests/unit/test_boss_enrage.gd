@@ -148,3 +148,52 @@ func test_warden_duo_places_knight_in_front_independent_of_party_order() -> void
 	assert_eq(battle._get_party_spawn_positions(), [Vector2(200, 205), Vector2(435, 340)])
 	RunState.party_roles.assign(previous)
 	battle.free()
+
+func test_warden_covers_rescue_scars_and_preserves_both_ranged_lanes() -> void:
+	var battle = preload("res://scenes/battle/battle.tscn").instantiate()
+	battle.encounter = load("res://resources/encounters/bone_warden.tres")
+	var previous := RunState.party_roles.duplicate()
+	var scars := RunState.rescue_scar_roles.duplicate()
+	for roles in [
+		["knight", "ranger", "mage"], ["knight", "mage", "ranger"],
+		["ranger", "knight", "mage"], ["mage", "knight", "ranger"],
+		["ranger", "mage", "knight"], ["mage", "ranger", "knight"],
+	]:
+		RunState.party_roles.assign(roles)
+		for count in [1, 2]:
+			RunState.rescue_scar_roles.assign(roles.slice(1, 1 + count))
+			var slots: Array[Vector2] = battle._get_party_spawn_positions()
+			var front: Vector2 = battle._project_spawn_on_floor(slots[roles.find("knight")])
+			assert_true(battle._get_placement_regions()[0].has_point(front))
+			var last_x := 0.0
+			for i in roles.size():
+				if roles[i] == "knight":
+					continue
+				var rear: Vector2 = battle._project_spawn_on_floor(slots[i])
+				assert_true(battle._get_placement_regions()[0].has_point(rear))
+				assert_gt(front.x, rear.x)
+				assert_gt(rear.x, last_x)
+				assert_gt(front.distance_to(rear), WARDEN.splash_radius)
+				last_x = rear.x
+			assert_eq(RunState.party_roles, roles)
+	RunState.party_roles.assign(previous)
+	RunState.rescue_scar_roles.assign(scars)
+	battle.free()
+
+func test_scarred_confessor_is_a_local_variant_of_the_bellkeeper() -> void:
+	var battle = preload("res://scenes/battle/battle.tscn").instantiate()
+	var scars := RunState.rescue_scar_roles.duplicate()
+	var roles := RunState.party_roles.duplicate()
+	RunState.party_roles.assign(["mage", "knight", "ranger"])
+	RunState.rescue_scar_roles.assign(["knight", "ranger"])
+	var plan: Array[Dictionary] = battle._get_boss_phase_two_reinforcements()
+	var base := preload("res://resources/units/grave_bellkeeper.tres")
+	var summoned: UnitData = battle._boss_reinforcement_data(plan[0])
+	assert_eq(summoned.max_hp, 120.0)
+	assert_eq(summoned.support_heal_amount, base.support_heal_amount)
+	assert_eq(summoned.support_heal_interval, base.support_heal_interval)
+	assert_eq(summoned.get_meta("archive_enemy_id"), "grave_bellkeeper")
+	assert_eq(base.max_hp, 140.0)
+	RunState.party_roles.assign(roles)
+	RunState.rescue_scar_roles.assign(scars)
+	battle.free()

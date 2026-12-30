@@ -51,6 +51,20 @@ func test_victory_heals_each_hero_by_one_quarter_of_max_hp() -> void:
 	assert_almost_eq(RunState.get_hero_current_hp("mage"), mage_max * 0.45, 0.01)
 
 
+func test_victory_never_rewards_falling_over_surviving_at_low_hp() -> void:
+	var maximum := RunState.get_hero_max_hp("knight")
+	var previous := 0.0
+	for fraction in [0.0, 0.001, 0.19, 0.20, 0.21, 0.75, 1.0]:
+		RunState.record_battle_health("knight", maximum * fraction)
+		if fraction > 0.0:
+			assert_almost_eq(RunState.get_hero_current_hp("knight"), maximum * fraction, 0.001)
+		RunState.heal_party_after_victory()
+		var actual := RunState.get_hero_current_hp("knight")
+		assert_almost_eq(actual, maximum * clampf(fraction + 0.25, 0.45, 1.0), 0.001)
+		assert_gte(actual, previous)
+		previous = actual
+
+
 func test_rest_applies_once_and_does_not_resolve_a_fate_card() -> void:
 	RunState.record_battle_health("knight", 64.0)
 	_resolve_at(4)

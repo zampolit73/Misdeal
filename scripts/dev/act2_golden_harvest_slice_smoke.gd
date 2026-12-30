@@ -91,8 +91,8 @@ func _run() -> void:
 		for actor in battle.units:
 			if actor.team == 0 and actor.visual_role != "jack":
 				var maximum: float = state.get_hero_max_hp(actor.visual_role)
-				var recorded: float = actor.hp if actor.alive and actor.hp > 0.0 else maximum * state.DOWNED_HP_FRACTION
-				expected_hp[actor.visual_role] = minf(minf(recorded, maximum)+maximum*state.VICTORY_HEAL_FRACTION,maximum)
+				var remaining: float = actor.hp if actor.alive else 0.0
+				expected_hp[actor.visual_role] = clampf(remaining + maximum * 0.25, maximum * 0.45, maximum)
 		var old_gold: int = state.gold
 		await create_timer(0.35,true,false,true).timeout
 		if spec[2] == "":

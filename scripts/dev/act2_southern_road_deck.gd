@@ -544,7 +544,7 @@ func _card_description(data: Dictionary) -> String:
 	if route.road_favors_enabled and data.id == "act2_watchtower_whistle":
 		return data.description + " Если свисток прозвучит, базовый урон стрелков у пропуска и во дворе вырастет на 2."
 	if route.road_favors_enabled and data.id == "act2_signal_horn" and not route.facts.has("deserters_left"):
-		return data.description + " Без сигнала у стрелка Гарта снизятся базовые здоровье (−14) и урон (−2)."
+		return data.description + " Без сигнала у стрелка второй волны Гарта −%d к базовому здоровью и −%d к урону." % [RUN.HORN_HP_PENALTY, RUN.HORN_DAMAGE_PENALTY]
 	return data.description
 
 func _inspect_card(button: Button, data: Dictionary, kind: String) -> bool:
