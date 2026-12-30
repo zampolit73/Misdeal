@@ -1487,7 +1487,7 @@ void vertex(){
 	// The lip corners carry the moustache, with less travel at the return.
 	float sweep=smoothstep(0.035,0.12,ax)*(1.0-smoothstep(0.171,0.23,ax))
 		*smoothstep(1.55,1.69,y)*(1.0-smoothstep(1.78,1.83,y));
-	VERTEX.y+=hair_weight*sweep*(0.008+0.011*grin-0.004*mouth.z);
+	VERTEX.y+=hair_weight*sweep*(-0.002+0.004*grin-0.004*mouth.z);
 	float free_end=hair_weight*(1.0-smoothstep(1.10,1.69,y));
 	// A longer fall to the left carries more inertia. The return to the
 	// collar damps the shorter tips, including during an abrupt discard.
@@ -1589,8 +1589,8 @@ func _sweep_whiskers(brush: SurfaceTool, rng: RandomNumberGenerator, first: int)
 				y += 0.005*side+0.006*sin(5*guide+5*t)+0.005*sin(phase+7*t)
 				var fringe := smoothstep(0.67,1.0,u)*smoothstep(0.28,0.56,t)*(1.0-smoothstep(0.70,0.94,t))
 				y -= fringe*(0.008+0.008*sin(phase))
-				y += 0.030*smoothstep(0.83,1.03,t)*(0.45+0.55*cos(phase))
-				x += 0.009*sin(phase+4.1*f)*f*f+0.019*f*f*f
+				y += 0.018*smoothstep(0.83,1.03,t)*(0.45+0.55*cos(phase))
+				x += 0.009*sin(phase+4.1*f)*f*f+0.012*f*f*f
 				var z := 0.827+0.037*sin(t*PI)-0.051*t+0.014*u+0.009*cos(guide*3)+0.044*pow(t,4)
 				z += depth+0.004*sin(phase+9*t)
 				var radius := width*smoothstep(-0.05,0.19,f)*(1.0-0.97*f*f)
@@ -1638,6 +1638,18 @@ func _feather_roots(brush: SurfaceTool, rng: RandomNumberGenerator, first: int) 
 				if flowing:
 					x += 0.014*sin(guide*0.68)*sin(PI*f)+0.004*sin(8.0*f+strand)
 					z += 0.021*sin(PI*f)
+				# Shorter chin sweeps bridge the cheek and the side of the mouth.
+				# Bury the roots under the moustache and follow the beard joint.
+				if absi(guide)>=6 and absi(guide)<=12 and not flowing:
+					var rank := (absi(guide)-6+strand/9.0)/7.0
+					var side := signf(u)
+					var fall := 0.188+0.032*cos(strand+guide)
+					x = side*(0.084+0.075*rank+0.023*f+0.009*sin(5.6*f+rank))+offset*0.27
+					y = 1.778-0.021*rank-fall*f+root*0.29
+					z = 0.789+0.080*f+depth-0.033*rank+0.019*sin(PI*f)
+					width = 0.0026+0.0009*cos(guide+strand)
+					if station==0:
+						tone *= 0.57
 				var radius := width*(0.12+0.88*smoothstep(0,0.31,f))*(1.0-0.97*f*f)
 				for edge: int in [-1,1]:
 					var point := Vector3(x+edge*radius,y,z)
@@ -2298,8 +2310,12 @@ void fragment(){
 	float left_lock=wrinkle(fall_axis+0.101+0.046*(1.40-y),0.044);
 	float right_lock=wrinkle(fall_axis-0.164+0.095*(1.5-y),0.032);
 	float temples=wrinkle(ax-0.214+0.016*sin(14.0*y+5.0*x),0.056)*smoothstep(1.37,1.76,y);
-	float grey_mass=dense*max(temples, max(left_lock,0.86*right_lock));
-	float hairline=dense*wrinkle(fall_axis,0.035);
+	// Break the broad streak into fine warm and cool groups. Reduce
+	// coverage over the cheek roots without lightening the hood cavity.
+	float tips_fade=smoothstep(0.98,1.23,y);
+	float temple_fade=1.0-0.68*smoothstep(1.61,1.87,y);
+	float grey_mass=dense*max(0.61*temples,max(0.93*left_lock,0.88*right_lock));
+	float hairline=dense*wrinkle(fall_axis,0.025);
 	float crest=0.5+0.5*sin(151.0*flow_x+1.4*sin(64.0*flow_x+2.5*y));
 	float lock_grain=0.54+0.24*crest+0.22*filtered*sin(741.0*comb_coord+1.53*waves);
 	vec3 silver_key=mix(vec3(0.30,0.237,0.191),vec3(0.195,0.252,0.34),window_side);
@@ -2307,14 +2323,16 @@ void fragment(){
 		silver_key=mix(vec3(0.23,0.264,0.31),vec3(0.326,0.273,0.19),window_side);
 	}
 	float plane_light=depth*(0.63+0.37*silk_lobe)*(1.0-0.83*lip_shadow);
-	float veil_edge=grey_mass*(0.53+0.47*lock_grain)+0.24*dense*(1.0+waves);
-	float split=1.0-0.39*hairline-0.17*dense*(1.0-crest);
+	float veil_edge=grey_mass*(0.34+0.54*lock_grain)+0.20*dense*(1.0+waves);
+	float cross_grain=filtered*(0.55*sin(477.0*flow_x+0.5*waves)+0.45*sin(693.0*flow_x-0.48*y));
+	veil_edge*=tips_fade*temple_fade*(0.80+0.23*crest+0.15*cross_grain);
+	float split=1.0-0.18*hairline-0.18*dense*(1.0-crest);
 	hair=hair*split+silver_key*plane_light*0.48*veil_edge;
-	glint=glint*split+silver_key*plane_light*(veil_edge+0.37*dense*lock_grain);
+	glint=glint*split+silver_key*plane_light*(veil_edge+0.26*dense*lock_grain*temple_fade);
 	// A less reflective root over the mouth. The handle turns into
 	// light at mid-length and sinks into the sideburn at the tip.
 	float handle=upper*coarse*smoothstep(0.007,0.098,ax);
-	glint+=silver_key*depth*handle*(0.5+0.56*salt+0.27*silk_lobe);
+	glint+=silver_key*depth*handle*(0.37+0.48*salt+0.17*silk_lobe);
 	float brow_grey=locks*smoothstep(2.055,2.092,y)*smoothstep(0.054,0.154,ax);
 	glint+=silver_key*brow_grey*depth*(0.23+0.25*salt);
 	vec3 under=mix(pigment.rgb*veil,mix(diffuse,hair,locks),painted);
@@ -2494,7 +2512,7 @@ void fragment(){
 	float brow=smoothstep(1.96,2.044,y);
 	float silver=smoothstep(0.05,0.98,UV.x);
 	float root=smoothstep(0.0,0.33,UV.y);
-	float strand=(0.173+silver*0.457)*(0.63+0.37*root)*(1.0-0.29*brow);
+	float strand=(0.141+silver*0.416)*(0.63+0.37*root)*(1.0-0.29*brow);
 	float edge=smoothstep(0.06,0.27,x);
 	vec3 tint=mix(vec3(1.0,0.88,0.75),vec3(0.71,0.83,1.0),edge);
 	// Integrate the projected width of the tapered tips over the opaque

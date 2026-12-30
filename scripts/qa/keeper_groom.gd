@@ -36,11 +36,11 @@ static func whisker(p: Vector3) -> Vector3:
 	var tip := smoothstep(0.124,0.214,a)
 	var roll := sin(PI*turn)
 	var side := signf(p.x)
-	var lift := 0.021*roll+tip*(0.078-0.012*side)
+	var lift := 0.008*roll+tip*(0.041-0.009*side)
 	var crest := smoothstep(1.655,1.78,p.y)
-	p.x += side*(0.041*turn+0.009*roll+0.013*tip*crest)
-	p.y += lift+0.013*turn*(1.0-crest)
-	p.z += 0.012*roll+0.048*turn-0.022*tip
+	p.x += side*(0.032*turn+0.005*roll+0.011*tip*crest)
+	p.y += lift+0.009*turn*(1.0-crest)
+	p.z += 0.010*roll+0.043*turn-0.015*tip
 	return p
 
 
@@ -60,11 +60,11 @@ static func fall(p: Vector3) -> Vector3:
 	var curl := t*t
 	var flare := sin(t*PI)
 	var side := signf(p.x)
-	p.x += wing*(0.043*flare+0.022*curl)+0.016*side*cheek
-	p.x += t*(0.018*wave+0.009*crest)-0.045*curl
-	p.y += curl*(0.042*wing-0.017+0.095*(1.0-wing*wing)+0.058*outer)
+	p.x += wing*(0.027*flare+0.017*curl)+0.016*side*cheek
+	p.x += t*(0.018*wave+0.007*crest)-0.034*curl
+	p.y += curl*(0.035*wing-0.015+0.034*(1.0-wing*wing)+0.047*outer)
 	p.y += 0.016*flare*crest-0.011*cheek
-	p.z += 0.031*cheek+0.022*flare+0.018*t*(crest+0.8*wave)
+	p.z += 0.019*cheek+0.021*flare+0.010*t*(crest+0.8*wave)
 	return p
 
 
