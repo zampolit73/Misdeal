@@ -1,0 +1,63 @@
+name: UX40 first reward audit
+on:
+  push:
+    branches: [qa/ux40-first-reward-7f56441]
+    paths: ['.github/workflows/ux40-audit.yml', 'scripts/qa/ux40_audit.gd']
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - size: 1280x720
+            cases: full1 full2 full3
+            batch: baseline
+          - size: 1280x720
+            cases: skip fast images
+            batch: options
+          - size: 1280x720
+            cases: long1 long2 longshot
+            batch: branch
+          - size: 960x540
+            cases: small smallshot
+            batch: compact
+    env:
+      SIZE: ${{ matrix.size }}
+      CASES: ${{ matrix.cases }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Start the actual client per profile, no fixed frame rate
+        run: |
+          set -eo pipefail
+          g=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-ux-XXXXXX) LIBGL_ALWAYS_SOFTWARE=1
+          dir="$RUNNER_TEMP/ux"
+          mkdir -p "$dir"
+          git rev-parse HEAD > "$dir/source.txt"
+          "$g" --headless --editor --import --quit > /tmp/import.log 2>&1
+          printf '[autoload]\nUX40="*res://scripts/qa/ux40_audit.gd"\n' > override.cfg
+          failed=0
+          for item in $CASES; do
+            export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-ux-XXXXXX)
+            export UX_OUT="$dir/$item" UX_SEED=2 UX_ROLE=ranger UX_SKIP=0 UX_JUMP=0 UX_SHOTS=0
+            case $item in long*) UX_SEED=12;; skip) UX_SKIP=1;; fast) UX_SKIP=1; UX_JUMP=1;; esac
+            case $item in *shot|images) UX_SHOTS=1;; esac
+            mkdir -p "$UX_OUT"
+            log="$UX_OUT/play.log"
+            echo "Case $item"
+            timeout 310 xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' "$g" --path . --windowed --resolution "$SIZE" --audio-driver Dummy --rendering-method gl_compatibility --max-fps 60 2>&1 | tee "$log" || failed=1
+            grep -q '"tag":"done"' "$log" || failed=1
+            if grep -E 'SCRIPT ERROR|^ERROR:|Parse Error' "$log"; then failed=1; fi
+          done
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ux40-${{ matrix.batch }}
+          path: ${{ runner.temp }}/ux
+          retention-days: 14
