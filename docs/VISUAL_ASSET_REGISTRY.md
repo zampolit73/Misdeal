@@ -145,6 +145,10 @@ Runtime masks only. The well plate supplies the stone, the gift outcome supplies
 
 [Five approved V3 sheets](qa/RITUAL_D420_30_REVIEW.md) adopted from 97dc3242. Masters 54355c88, D420 originals 97e6f59d. [SHA-256 per role](qa/sprite_review/ritual_d420_30_comparison.json). Only walk and attack rows changed.
 
+## Theatre loft · 2026-12-30
+
+Original procedural cord, brass fittings and wooden control bars in `theatre_loft.gd` and `thread_tether.gd`. The shader uses only the [existing stage V1](qa/arena_scale_pass/production.md) from 5feb8ae336eab520dae563cb032a54ef6808056d, Git blob `b01a3fb67b4e7b57697fdcf5db40bcdac3430c7a`. Same provenance and release gate. No new image, font or sound.
+
 ## Act I · Court and Puppets · 2026-12-15
 
 [Five approved V3 sheets](qa/COURT_D420_30_REVIEW.md) adopted from 48004ce5. Masters 8689c08d, D420 originals d72e300c. [SHA-256 per role](qa/sprite_review/court_d420_30_comparison.json). Only rows 1 and 2 changed in the 96 px grid.

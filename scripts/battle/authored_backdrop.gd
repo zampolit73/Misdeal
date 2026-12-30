@@ -1,5 +1,6 @@
 extends TextureRect
 
+const THEATRE_LOFT := preload("res://scripts/battle/theatre_loft.gd")
 const LIVING_PROFILE := preload("res://scripts/battle/living_arena_profile.gd")
 const LIVING_SHADER := preload("res://shaders/living_arena.gdshader")
 const SQUARE_SHADER := preload("res://shaders/firing_square.gdshader")
@@ -11,6 +12,7 @@ var living_paused := false
 var living_finished := false
 var living_elapsed := 0.0
 var living_material: ShaderMaterial
+var theatre_loft: THEATRE_LOFT
 var living_profile_id := ""
 var living_phase_mix := 0.0
 var _living_phase_target := 0.0
@@ -175,6 +177,14 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 		has_encounter_plate = texture != null
 	if not has_encounter_plate:
 		texture = _get_runtime_texture(arena_id)
+	if theatre_loft != null:
+		theatre_loft.free()
+		theatre_loft = null
+	if has_encounter_plate and encounter_plate_path == THEATRE_PLATE_PATH:
+		theatre_loft = THEATRE_LOFT.new()
+		theatre_loft.name = "TheatreLoft"
+		add_child(theatre_loft)
+		theatre_loft.mount(self)
 	_mount_gallery(has_encounter_plate and encounter_plate_path == WAGER_PLATE_PATH)
 	# These floor replacements retain the original lighting anchors.
 	var use_original_mask := not has_encounter_plate or encounter_plate_path in [
@@ -493,6 +503,10 @@ func set_living_enabled(enabled: bool) -> void:
 		grave_bell.sync_motion(enabled, living_finished or living_paused)
 	if wager_gallery != null:
 		wager_gallery.sync_motion(enabled, living_finished or living_paused)
+	if theatre_loft != null:
+		theatre_loft.visible = enabled
+		if is_instance_valid(theatre_loft.controller):
+			theatre_loft.controller.queue_redraw()
 	var use_living := enabled and not (arena_id == ARENA_COURT_OF_THE_MUTE and court_qa_show_legacy)
 	material = living_material if use_living else null
 	set_process(material != null and not living_finished and not living_paused)
@@ -534,6 +548,8 @@ func finish_living_arena(won: bool = false) -> void:
 func advance_living(delta: float) -> void:
 	if not living_enabled or living_paused or living_finished or material == null: return
 	if is_inside_tree() and get_tree().paused: return
+	if theatre_loft != null:
+		theatre_loft.advance(maxf(0.0, delta))
 	living_elapsed += maxf(0.0, delta)
 	living_material.set_shader_parameter("elapsed", living_elapsed)
 	if living_material.shader == COURT_SHADER:
