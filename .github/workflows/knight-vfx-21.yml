@@ -1,0 +1,60 @@
+name: Knight VFX • Iron Wall native takes
+on:
+  push:
+    branches: ['visual/combat/knight-vfx-21']
+    paths:
+      - 'scripts/battle/**'
+      - 'scripts/dev/knight_vfx_review.gd'
+      - '.github/workflows/knight-vfx-21.yml'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [0]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: visual
+      - name: Capture both waves at 60 Hz on an isolated profile
+        env:
+          MODE: ${{ matrix.mode }}
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg || ! command -v xvfb-run; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg xvfb libgl1-mesa-dri
+          fi
+          out="$RUNNER_TEMP/take"
+          export XDG_DATA_HOME="$out/profile"
+          mkdir -p "$XDG_DATA_HOME"
+          git rev-parse HEAD > "$out/revision.txt"
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 900s xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" \
+            "$godot" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility \
+            --write-movie "$RUNNER_TEMP/wall.avi" --fixed-fps 60 --audio-driver Dummy \
+            --script res://scripts/dev/knight_vfx_review.gd -- "$out" "$MODE" 1 2>&1 | tee "$out/capture.log"
+          grep -F "VFX21_PASS $MODE 1" "$out/capture.log"
+          if grep -Ei 'SCRIPT ERROR|SHADER ERROR|^ERROR:|Assertion failed' "$out/capture.log"; then exit 1; fi
+          ffmpeg -v error -i "$RUNNER_TEMP/wall.avi" -c:v libx264 -preset veryfast -crf 14 -threads 3 \
+            -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$out/wall.mp4"
+          (cd "$out" && sha256sum combat.jsonl wall.mp4 > sums.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iron-wall-${{ matrix.mode }}
+          path: |
+            ${{ runner.temp }}/take/*.log
+            ${{ runner.temp }}/take/*.txt
+            ${{ runner.temp }}/take/*.jsonl
+            ${{ runner.temp }}/take/*.mp4
+          retention-days: 5
+          compression-level: 0
