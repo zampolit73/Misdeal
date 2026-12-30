@@ -154,16 +154,26 @@ func _stall() -> void:
 	shadow(REST.x,.031,.896,.89)
 	embers()
 
+# Short acceleration and braking, with a steady sweep between the wicks.
+func _sweep(start: float, finish_time: float) -> float:
+	var u := clampf((t-start)/(finish_time-start),0.,1.)
+	const RAMP := .215
+	if u<RAMP: return u*u/(2.*RAMP*(1.-RAMP))
+	if u>1.-RAMP: return 1.-(1.-u)*(1.-u)/(2.*RAMP*(1.-RAMP))
+	return (u-.5*RAMP)/(1.-RAMP)
+
 func _snuff(idx: int) -> void:
 	var take := idx>=0
-	var carry := smoothstep(.213,.534,t)*(1.-smoothstep(.751,1.056,t)) if take else 0.
+	var carry := _sweep(.184,.526)*(1.-_sweep(.696,1.076)) if take else 0.
 	var spent := smoothstep(.51,.912,t) if take else 0.
 	var target := Vector3((idx-1)*.794,.405+float(heights[maxi(0,idx)])*(1.-.855*spent),0.)
-	var lift := smoothstep(.216,.327,t)*(1.-smoothstep(.422,.54,t))+smoothstep(.751,.83,t)*(1.-smoothstep(.884,1.061,t))
 	bell.position = REST.lerp(target,carry)
 	if take:
-		bell.position.y += (.56 if idx!=2 else .417)*lift
-		bell.position.z += .451*sin(PI*carry)
+		# A single sweep around the other wicks. At either end both
+		# offsets have zero velocity relative to the socket or stand.
+		var bow := 4.*carry*(1.-carry)
+		bell.position.y += (.53 if idx!=2 else .417)*bow
+		bell.position.z += .422*bow
 	for i in 3:
 		var h := float(heights[i])*(1.-.912*spent if i==idx else 1.)
 		candles[i].scale.y = h
@@ -173,7 +183,7 @@ func _snuff(idx: int) -> void:
 		flames[i].scale.y = .93+.102*sin(age*17.+4.*i)
 	hold(0,handles[0],Vector3(0.,0.,-.156))
 	if take:
-		hold(1,bell,Vector3(.54,.409,0),.48)
+		hold(1,bell,Vector3(.54,.409,0),.48,.184,1.076,.184,.234,true)
 		burst_note(idx)
 		burst(target,.542,.58)
 		cue("brass","metal",.506,-18.,1.367)

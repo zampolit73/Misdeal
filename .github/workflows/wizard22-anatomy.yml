@@ -14,21 +14,22 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {batch: 0, events: 'whispering_well lost_purse black_altar'}
-          - {batch: 1, events: 'chained_prisoner last_camp moon_seal'}
-          - {batch: 2, events: 'echo_crypt faceless_card blood_ledger'}
-          - {batch: 3, events: 'broken_crown ash_rest jack'}
-          - {batch: 4, events: 'rattling_bridge banner_seamstress borrowed_boots'}
-          - {batch: 5, events: 'gravedigger_shop candle_seller curse_forge'}
-          - {batch: 6, events: 'bone_tax false_weights debtor_bones'}
-          - {batch: 7, events: 'wizard_tithe unsent_letters last_signal'}
+          - {batch: 0, events: 'whispering_well lost_purse black_altar', grips: 'borrowed_boots:1 borrowed_boots:2'}
+          - {batch: 1, events: 'chained_prisoner last_camp moon_seal', grips: 'candle_seller:1 candle_seller:2'}
+          - {batch: 2, events: 'echo_crypt faceless_card blood_ledger', grips: 'candle_seller:3'}
+          - {batch: 3, events: 'broken_crown ash_rest jack', grips: 'curse_forge:1 curse_forge:2'}
+          - {batch: 4, events: 'borrowed_boots rattling_bridge banner_seamstress'}
+          - {batch: 5, events: 'candle_seller gravedigger_shop false_weights'}
+          - {batch: 6, events: 'curse_forge bone_tax debtor_bones'}
+          - {batch: 7, events: 'wizard_tithe unsent_letters last_signal', grips: 'curse_forge:3'}
     runs-on: ubuntu-latest
     timeout-minutes: 21
     env:
       EVENTS: ${{ matrix.events }}
-      # Keep the complete route audit. For a [dice] commit only the
-      # requested scene also needs both encoders and camera readbacks.
-      FILM_ONLY: ${{ contains(github.event.head_commit.message, '[dice]') && 'debtor_bones' || '' }}
+      GRIP_STUDY: ${{ contains(github.event.head_commit.message, '[grips]') }}
+      EXTRA: ${{ matrix.grips || '' }}
+      # Always check all 24 routes. Select the takes needing camera readback.
+      FILM_ONLY: ${{ contains(github.event.head_commit.message, '[grips]') && 'borrowed_boots candle_seller curse_forge' || (contains(github.event.head_commit.message, '[dice]') && 'debtor_bones' || '') }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/forge-import
@@ -49,15 +50,26 @@ jobs:
           fi
           sed -i '/^AchievementNotice=/a AnatomyFilm="*res://scripts/qa/wizard22_film.gd"' project.godot
           status=0
-          for STORY in $EVENTS; do
-            export STORY LIBGL_ALWAYS_SOFTWARE=1 XDG_DATA_HOME="$RUNNER_TEMP/profiles/$STORY" RITUAL="$dir/$STORY"
+          if [[ "$GRIP_STUDY" == true ]]; then EVENTS="$EVENTS $EXTRA"; fi
+          for take in $EVENTS; do
+            export STORY="${take%%:*}" LIBGL_ALWAYS_SOFTWARE=1
+            name="${take/:/_}"
+            export XDG_DATA_HOME="$RUNNER_TEMP/profiles/$name" RITUAL="$dir/$name"
             mkdir -p "$RITUAL"
+            unset GRIP_SLOT
             export CHECK_ONLY=0
-            if [[ -n "$FILM_ONLY" && "$STORY" != "$FILM_ONLY" ]]; then export CHECK_ONLY=1; fi
+            if [[ "$take" == *:* ]]; then
+              export GRIP_SLOT="${take#*:}" CHECK_ONLY=1
+            elif [[ -n "$FILM_ONLY" && " $FILM_ONLY " != *" $STORY "* ]]; then
+              export CHECK_ONLY=1
+            fi
             timeout 350s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 960x540 2>&1 | tee "$RITUAL/play.log" || status=1
             grep -F "STORY_PASS $STORY" "$RITUAL/play.log" || status=1
             if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$RITUAL/play.log"; then status=1; fi
-            if [[ "$CHECK_ONLY" == 1 ]]; then continue; fi
+            if [[ "$CHECK_ONLY" == 1 ]]; then
+              if [[ -n "${GRIP_SLOT:-}" ]]; then mv "$RITUAL/motion.tsv" "$RITUAL/alternate.tsv"; fi
+              continue
+            fi
             for lens in play near; do
               if test -f "$RITUAL/${lens}113.jpg"; then
                 "$encoder" -v error -y -framerate 24 -i "$RITUAL/$lens%03d.jpg" -an -vf 'scale=in_range=full:out_range=limited,format=yuv420p' -c:v libx264 -crf 14 -preset veryfast "$RITUAL/$lens.mp4"
@@ -68,7 +80,7 @@ jobs:
             done
           done
           # Exercise read and lock as well as the ordinary release recording.
-          if [[ " $EVENTS " == *" unsent_letters "* ]]; then
+          if [[ " $EVENTS " == *" unsent_letters "* && "$GRIP_STUDY" != true ]]; then
             for LETTER_CHOICE in 1 2; do
               export STORY=unsent_letters LETTER_CHOICE LIBGL_ALWAYS_SOFTWARE=1
               export XDG_DATA_HOME="$RUNNER_TEMP/profiles/mail$LETTER_CHOICE" RITUAL="$dir/mail$LETTER_CHOICE"
@@ -79,7 +91,7 @@ jobs:
               if test -f "$RITUAL/motion.tsv"; then mv "$RITUAL/motion.tsv" "$RITUAL/alternate.tsv"; fi
             done
           fi
-          if [[ " $EVENTS " == *" debtor_bones "* ]]; then
+          if [[ " $EVENTS " == *" debtor_bones "* && "$GRIP_STUDY" != true ]]; then
             for DICE_CASE in 1 2 3 4; do
               export STORY=debtor_bones DICE_CASE LIBGL_ALWAYS_SOFTWARE=1
               export XDG_DATA_HOME="$RUNNER_TEMP/profiles/dice$DICE_CASE" RITUAL="$dir/dice$DICE_CASE"

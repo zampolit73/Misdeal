@@ -16,6 +16,11 @@ func start() -> void:
 	if not live or LIVE.EVENTS.size()!=24: return fail("incomplete Act I inventory")
 	var slot := int({"whispering_well":1,"lost_purse":1,"blood_ledger":0,
 		"banner_seamstress":0,"broken_crown":1,"echo_crypt":1,"last_signal":1}.get(id,0))
+	if OS.has_environment("GRIP_SLOT"):
+		if id not in ["borrowed_boots","candle_seller","curse_forge"]: return fail("wrong grip fixture")
+		slot = int(OS.get_environment("GRIP_SLOT"))
+		if slot<1 or slot>(2 if id=="borrowed_boots" else 3): return fail("invalid grip slot")
+		print("GRIP_SLOT ",id," ",slot)
 	if id=="unsent_letters" and OS.has_environment("LETTER_CHOICE"):
 		slot = int(OS.get_environment("LETTER_CHOICE"))
 		if slot<0 or slot>2: return fail("invalid letter slot")
