@@ -1,4 +1,6 @@
-# Firing Square V2 · candidate for review
+# Firing Square V2 · approved 2026-12-30
+
+Owner-approved in [PR #175](https://github.com/zampolit73/Misdeal/pull/175), merged as ed0404a2.
 
 Gameplay base 149d232a, followed by the Kennels-only QA fix 243c74ba.
 The new visual is scoped to the production Firing Square encounter and
