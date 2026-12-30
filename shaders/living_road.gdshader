@@ -99,7 +99,7 @@ vec3 scene(sampler2D source, vec2 p, float t, float k) {
 		q.y += 2.85*sin(t*3.25)*k*mask_at(p-vec2(134.,143.),vec2(55.,44.));
 		q += hinge(q,vec2(152.,119.),vec2(158.,128.),vec2(25.,19.),.28*k*sin(3.81*t));
 		float blink = pulse(u,.6,.636,.65,.68);
-		q.y += (q.y-57.)*blink*2.4*mask_at(q-vec2(157.,57.),vec2(8.,5.));
+		q.y += (q.y-54.)*blink*2.4*mask_at(q-vec2(155.,54.),vec2(8.,5.));
 		ink = sample_print(source,q);
 		light = light_at(p-vec2(57.,145.),45.,t)+wink(q-vec2(157.,128.),t*.277+.12)*.61;
 		ink = breath(ink,p,vec2(327.,106.),vec2(141.,52.),vec3(.62,.72,.79),t*.88,k);

@@ -83,7 +83,7 @@ vec3 scene(sampler2D source, vec2 p, float t, float k) {
 		q += vec2(0.,3.9*slow)*k*mask_at(p-vec2(224.,114.),vec2(29.,37.));
 		ink = sample_print(source,q);
 		light = glimmer(ink,q,vec2(223.,68.),vec2(183.,26.),t*.32,vec3(1.,.8,.47));
-		light += eyes(q-vec2(220.,111.),5.,HONEY,.31+.33*slow);
+		light += eyes(q-vec2(224.6,109.4),4.5,HONEY,.31+.33*slow);
 		light += flame(p-vec2(13.,75.),.57,t)+flame(p-vec2(432.,77.),.65,t+.43);
 		ink = breath(ink,p,vec2(225.,165.),vec2(216.,45.),vec3(.7,.61,.52),t,.5*k);
 	} else if (subject == 6) { // Curse Forge. Follow the contact from the smith's elbow to the blade.

@@ -31,7 +31,7 @@ vec3 scene(sampler2D source, vec2 p, float t, float k) {
 		ink = sample_print(source,q);
 		light = strike(p-vec2(65.,174.),u-.485,HONEY);
 		light += glow(p-vec2(70.,173.),HONEY,80.,.43*pulse(u,.47,.49,.52,.7));
-		light += eyes(q-vec2(231.,104.),9.,CARMINE,.25+.3*abs(wind));
+		light += eyes(q-vec2(234.,99.),8.,CARMINE,.25+.3*abs(wind));
 	} else if (subject == 1) { // Bone Ritual. Power runs from the outer ring inward.
 		float summon = pulse(u,.06,.34,.53,.86);
 		q += hinge(p,vec2(207.,111.),vec2(239.,88.),vec2(48.,53.),-.24*summon*k);
@@ -61,7 +61,7 @@ vec3 scene(sampler2D source, vec2 p, float t, float k) {
 		q.y += 3.6*wind*k*mask_at(p-vec2(235.,56.),vec2(80.,69.));
 		ink = sample_print(source,q);
 		light = glimmer(ink,q,vec2(232.,181.),vec2(58.,55.),t*.51,ICE);
-		light += eyes(q-vec2(251.,26.),5.,CARMINE,.45+.3*slow);
+		light += eyes(q-vec2(256.5,28.7),3.1,CARMINE,.33+.26*slow);
 		light += flame(p-vec2(110.,72.),.63,t)+flame(p-vec2(417.,105.),.62,t+.43);
 		ink = breath(ink,p,vec2(221.,238.),vec2(218.,30.),vec3(.58,.48,.46),t*1.37,k);
 	} else if (subject == 4) { // Cursed Armory. Steel rises and takes the furnace light.
@@ -80,7 +80,7 @@ vec3 scene(sampler2D source, vec2 p, float t, float k) {
 		q.x += k*demand*5.*(mask_at(p-vec2(121.,75.),vec2(47.,31.))-mask_at(p-vec2(333.,83.),vec2(54.,31.)));
 		ink = sample_print(source,q);
 		light = flame(p-vec2(25.,89.),.65,t)+flame(p-vec2(435.,90.),.62,t+.39);
-		light += eyes(q-vec2(229.,63.),5.,CARMINE,.16+.91*demand);
+		light += eyes(q-vec2(230.,57.4),3.7,CARMINE,.15+.69*demand);
 		light += glimmer(ink,q,vec2(270.,185.),vec2(44.,52.),u+.11,ICE);
 		ink = breath(ink,p,vec2(222.,217.),vec2(184.,47.),vec3(.44,.53,.61),t,k*.7);
 	} else if (subject == 6) { // Firing Square. Staggered release, four straight shafts.
@@ -99,7 +99,7 @@ vec3 scene(sampler2D source, vec2 p, float t, float k) {
 		ink = sample_print(source,q);
 		light = shaft(p,vec2(137.,92.),vec2(503.,38.),t*.44+.05,vec3(.97,.82,.57));
 		light += shaft(p,vec2(421.,160.),vec2(490.,198.),t*.44+.32,HONEY)*.6;
-		light += eyes(p-vec2(231.,144.),7.,HONEY,.28+.24*slow);
+		light += eyes(p-vec2(235.5,133.),4.9,HONEY,.28+.24*slow);
 		ink = breath(ink,p,vec2(211.,72.),vec2(201.,60.),vec3(.4,.47,.52),t,k*.62);
 	} else if (subject == 8) { // Grave Bell. Bell swings, tongue lags, clapper meets the rim.
 		float a = 3.36*t+.16*sin(1.68*t);
@@ -127,8 +127,8 @@ vec3 scene(sampler2D source, vec2 p, float t, float k) {
 		q += hinge(q,vec2(67.,148.),vec2(42.,164.),vec2(53.,69.),.21*k*step_in);
 		q += vec2(4.,5.)*slow*k*mask_at(p-vec2(317.,159.),vec2(69.,88.));
 		ink = sample_print(source,q);
-		light = eyes(q-vec2(136.,88.),7.,CARMINE,.2+step_in*.78);
-		light += eyes(q-vec2(314.,132.),5.,HONEY,.33+.31*slow);
+		light = eyes(q-vec2(137.5,88.4),6.7,CARMINE,.2+step_in*.66);
+		light += eyes(q-vec2(318.8,134.9),4.4,HONEY,.33+.31*slow);
 		light += glimmer(ink,q,vec2(39.,162.),vec2(53.,46.),t*.48,ICE);
 		ink = breath(ink,p,vec2(235.,203.),vec2(194.,52.),vec3(.53,.66,.78),t,k);
 	} else if (subject == 11) { // Iron Wall. Shields close with two slightly offset beats.
@@ -169,7 +169,7 @@ vec3 scene(sampler2D source, vec2 p, float t, float k) {
 		ink = sample_print(source,q);
 		light = glow(q-vec2(328.,55.),CARMINE,56.,1.11*call)+glow(q-vec2(328.,55.),HONEY,17.,call);
 		light += cinders(q-vec2(329.,62.),t,.81,CARMINE);
-		light += eyes(q-vec2(255.,71.),6.,CARMINE,.44+echo);
+		light += eyes(q-vec2(259.6,63.),4.55,CARMINE,.38+.69*echo);
 		light += glimmer(ink,q,vec2(124.,107.),vec2(66.,56.),u+.08,HONEY);
 		light += (flame(p-vec2(33.,137.),.98,t)+flame(p-vec2(419.,139.),.92,t+.74))*(.54+.84*echo);
 		ink *= 1.+k*.42*echo*mask_at(p-vec2(233.,145.),vec2(186.,128.));

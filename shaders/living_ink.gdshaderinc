@@ -147,7 +147,7 @@ vec3 glimmer(vec3 ink, vec2 p, vec2 mid, vec2 size, float cycle, vec3 hue) {
 
 vec3 eyes(vec2 d, float separation, vec3 hue, float strength) {
 	vec2 q = vec2(abs(d.x)-separation,d.y);
-	return strength*(glow(q,hue,7.,.67)+glow(q,vec3(1.,.84,.44),2.65,.84));
+	return strength*(glow(q,hue,5.2,.56)+glow(q,vec3(1.,.74,.33),2.2,.78));
 }
 
 // Small physical changes in viewing angle affect distant fog, never the frame.
