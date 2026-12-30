@@ -5,6 +5,40 @@ var body: Node3D
 var rig: Skeleton3D
 var fingers: RefCounted
 
+
+# Indexed by the two on-screen hands. The action is still owned by each
+# individual scene. These are poses for the material under the fingers.
+enum Grip { BRACE, PINCH, HOOK, HANDLE, QUILL, PAPER }
+const TASKS := {
+	"whispering_well": [Grip.HANDLE, Grip.PINCH],
+	"lost_purse": [Grip.HOOK, Grip.PINCH],
+	"black_altar": [Grip.BRACE, Grip.PINCH],
+	"chained_prisoner": [Grip.HANDLE, Grip.PINCH],
+	"last_camp": [Grip.BRACE, Grip.HOOK],
+	"moon_seal": [Grip.HOOK, Grip.PINCH],
+	"echo_crypt": [Grip.HANDLE, Grip.HANDLE],
+	"faceless_card": [Grip.PINCH, Grip.PINCH],
+	"blood_ledger": [Grip.BRACE, Grip.QUILL],
+	"broken_crown": [Grip.HOOK, Grip.HOOK],
+	"ash_rest": [Grip.BRACE, Grip.PINCH],
+	"jack": [Grip.BRACE, Grip.HOOK],
+	"rattling_bridge": [Grip.HANDLE, Grip.HANDLE],
+	"banner_seamstress": [Grip.BRACE, Grip.HOOK],
+	"borrowed_boots": [Grip.PINCH, Grip.HOOK],
+	"gravedigger_shop": [Grip.BRACE, Grip.HOOK],
+	"candle_seller": [Grip.HANDLE, Grip.HOOK],
+	"curse_forge": [Grip.BRACE, Grip.HANDLE],
+	"bone_tax": [Grip.HOOK, Grip.HANDLE],
+	"false_weights": [Grip.PINCH, Grip.HANDLE],
+	"debtor_bones": [Grip.PINCH, Grip.PINCH],
+	"wizard_tithe": [Grip.HOOK, Grip.HANDLE],
+	"unsent_letters": [Grip.BRACE, Grip.PINCH],
+	"last_signal": [Grip.HOOK, Grip.HOOK],
+}
+var story := ""
+var choice := -1
+var since_choice := -1.0
+
 func _init(dealer: Node3D) -> void:
 	body = dealer
 	rig = dealer.rig
@@ -27,41 +61,162 @@ func _turn(bone: int, rotation: Quaternion, weight: float) -> void:
 	rig.set_bone_pose_rotation(bone,from.slerp(rotation,weight).normalized())
 
 
-func reach(hand: int, weight: float, aim: Vector3, close: float, yaw: float, roll := 0.0) -> void:
-	if weight <= 0.0:
-		return
-	var side := hand*2.0-1.0
+# Approach the work before the actual reach. Both sides prepare, including
+# when the player has not decided yet. No clue about a hidden outcome.
+# The ordinary dealer pose is rebuilt every tick. No history or delayed input.
+func prepare(age: float, after: float, selected: int) -> void:
+	choice = selected
+	since_choice = after
+	for h in 2:
+		var side := 2.0*h-1.0
+		var ready := smoothstep(.19+.055*h,.82+.075*h,age)*(1.0-smoothstep(1.19,1.68,after))
+		if ready<=0.0: continue
+		var wrist := rig.get_bone_global_pose(body.wrists[h])
+		var reach_in := .36 if story in ["broken_crown","whispering_well","echo_crypt"] else .46
+		var offset := Vector3(-side*reach_in,.029,-.12-.09*h)*ready
+		offset.y += .105*sin(PI*ready)
+		var turn := Quaternion(Vector3.UP,-side*.19*ready)*wrist.basis.get_rotation_quaternion()
+		_arm(h,wrist.origin+rig.global_transform.basis.inverse()*offset,turn.normalized(),.04*ready)
+
+
+func _task(h: int) -> int:
+	if not TASKS.has(story): return Grip.HOOK
+	if story=="blood_ledger" and choice==3: return Grip.HOOK
+	if story=="jack" and h==1 and choice==2: return Grip.PINCH
+	if story=="banner_seamstress" and choice==1: return Grip.HANDLE
+	if story=="rattling_bridge" and choice>0 and h==1: return Grip.PINCH
+	if story=="borrowed_boots" and choice!=0: return Grip.HOOK
+	if story=="whispering_well" and since_choice<0.0: return Grip.HANDLE
+	if story=="debtor_bones" and since_choice>.54: return Grip.HANDLE
+	if story=="curse_forge" and choice==3: return Grip.BRACE
+	return TASKS[story][h]
+
+
+# The proximal joint lifts slightly to clear the page. For a pinch, fold
+# the two distal links back towards the thumb instead of closing a flat fan.
+func _fingers(hand: int, task: int, w: float, pressure: float, roll: float, side: float) -> void:
+	var precision := task==Grip.QUILL or task==Grip.PINCH
+	var broad := task==Grip.BRACE or task==Grip.PAPER
+	var loaded := task==Grip.HANDLE
+	var opening := sin(PI*w)
 	for k in 4:
 		var i := hand*4+k
-		var curl := 0.08+close*0.69 if k==0 else 0.35+0.055*k+0.51*close
-		# Give the trailing fingers clearance over the rolling stock.
-		if k>0:
-			curl += roll*(0.14-0.045*k)
-			# Stagger closure on approach and release without moving the index anchor.
-			curl *= 0.79+0.21*smoothstep(k*0.064,0.83,weight)
-			curl += 0.062*sin(PI*weight)*k/3.0
-		var lift := roll*0.084*k+curl*0.52+(0.055 if k>0 else 0.0)
-		var fan := side*((0.038-close*0.13) if k==0 else (k-2.0)*0.043)
-		_turn(body.digits[i],Quaternion(Vector3.UP,fan)*Quaternion(Vector3.RIGHT,-lift),weight)
-		_turn(fingers.middle[i],Quaternion(Vector3.RIGHT,curl),weight)
-		_turn(fingers.tips[i],Quaternion(Vector3.RIGHT,curl*(0.55+0.024*k)),weight)
-	_turn(fingers.thumbs[hand],Quaternion(Vector3.UP,side*(0.68*close+0.12*roll+0.064*roll*sin(PI*weight)))*Quaternion(Vector3.RIGHT,-0.23*close-0.17*roll),weight)
+		var late := float(k)/3.0
+		var load := w if k==0 else smoothstep(.06*late,.77+.21*late,w)
+		var curl := .49+.29*late+.41*pressure
+		var base := -.23-.045*late
+		var spread := side*(k-1.5)*(.057+.05*opening)
+		if k==0:
+			if precision:
+				curl = (.94 if task==Grip.QUILL else .76)+.24*pressure
+				base = .04+.065*pressure
+				spread = -side*.158
+			elif broad:
+				curl = .10+.26*pressure
+				base = -.022-.073*pressure
+			else:
+				curl = .41+.51*pressure
+				base = -.068 if loaded else -.105
+		elif broad:
+			curl = .20+.18*late+.30*pressure
+			base = -.16-.091*late-.062*roll
+			if task==Grip.PAPER:
+				curl += .32*roll+.08*late
+				base -= .14*roll
+		elif precision:
+			curl += .14+.065*late
+			base = -.109 if k==1 else -.069-.07*late
+			spread *= .58
+		elif loaded:
+			curl += .17
+			base = -.063-.085*late
+			spread *= .43
+		base -= opening*(.08+.13*late)
+		_turn(body.digits[i],Quaternion(Vector3.UP,spread)*Quaternion(Vector3.RIGHT,base),load)
+		_turn(fingers.middle[i],Quaternion(Vector3.RIGHT,curl),load)
+		_turn(fingers.tips[i],Quaternion(Vector3.RIGHT,curl*(.62+.06*late)),load)
+	var thumb: int = fingers.thumbs[hand]
+	var oppose := Quaternion(Vector3.UP,side*(.16+.45*pressure+.16*roll))*Quaternion(Vector3.RIGHT,-.17*pressure)
+	if precision or loaded:
+		var wrist := rig.get_bone_global_pose(body.wrists[hand])
+		var target := wrist.affine_inverse()*rig.to_local(pad(hand))
+		var axis: Vector3 = fingers.thumb_pads[hand]
+		var direction := target-rig.get_bone_pose_position(thumb)
+		var delta := Quaternion(axis.normalized(),direction.normalized())
+		var limit := 1.12 if precision else .73
+		oppose = Quaternion.IDENTITY.slerp(delta,minf(1.0,limit/maxf(delta.get_angle(),.001)))
+	_turn(thumb,oppose,smoothstep(0.,.87,w))
+
+
+func reach(hand: int, weight: float, aim: Vector3, close: float, yaw: float, roll := 0.0, paper := false) -> void:
+	if weight<=0.0: return
+	var side := hand*2.0-1.0
+	var task := Grip.PAPER if paper else _task(hand)
+	var pressure := clampf(close,0.,1.)
+	var arc := sin(PI*weight)
+	_fingers(hand,task,weight,pressure,roll,side)
 	var wrist: int = body.wrists[hand]
 	var prior := rig.get_bone_global_pose(wrist)
-	var angle := Quaternion(Vector3.UP,-side*yaw)*Quaternion(Vector3.BACK,-side*(0.09*close+0.095*roll))
-	var turn := prior.basis.get_rotation_quaternion().slerp(angle,weight).normalized()
+	var bank := .11+.09*roll
+	var pitch := .087
+	if task==Grip.QUILL:
+		bank = .36
+		pitch = .26
+	elif task==Grip.PINCH:
+		bank = .225
+		pitch = .17
+	elif task==Grip.HANDLE:
+		bank = .197+.067*pressure
+		pitch = .126
+	elif task==Grip.PAPER:
+		bank = .049+.243*roll
+		pitch = .054+.18*roll
+	elif task==Grip.BRACE:
+		bank = .042
+		pitch = .06
+	# Open the elbow first and roll through the wrist. The contact itself
+	# is evaluated from the fitted index pad, even during a pen stroke.
+	var angle := Quaternion(Vector3.UP,-side*yaw)*Quaternion(Vector3.RIGHT,pitch-.16*arc)*Quaternion(Vector3.BACK,side*bank)
 	var relative := prior.affine_inverse()*rig.global_transform.affine_inverse()
-	var goal := prior.origin.lerp(rig.to_local(aim)-angle*(relative*pad(hand)),weight)
+	var fingertip := relative*pad(hand)
+	var target := rig.to_local(aim)
+	angle = _align(hand,target,fingertip,angle)
+	var turn := prior.basis.get_rotation_quaternion().slerp(angle,weight).normalized()
+	var goal := prior.origin.lerp(target-angle*fingertip,weight)
+	goal += Vector3(side*.076,.051,-.087)*arc
 	# Roll may put a neighbouring fingertip below the index. Clear the
 	# actual fitted pads before solving, including the opposing thumb.
 	var floor_y := rig.to_local(Vector3(0,1.108,0)).y
 	for finger in 5:
 		var offset := turn*(relative*pad(hand,finger))
 		goal.y = maxf(goal.y,floor_y-offset.y)
-	_arm(hand,goal,turn)
+	_arm(hand,goal,turn,weight*(.08+.12*arc))
 
 
-func _arm(hand: int, goal: Vector3, turn: Quaternion) -> void:
+# Long reaches: turn the palm towards the object before the elbow locks.
+# The shoulder, wrist and index form a triangle. Only rotate the minimum
+# arc needed to keep the wrist inside the arm's reach, with some slack.
+func _align(h: int, point: Vector3, tip: Vector3, angle: Quaternion) -> Quaternion:
+	var elbow: int = body.elbows[h]
+	var upper := rig.get_bone_pose_position(elbow).length()
+	var lower := rig.get_bone_pose_position(body.wrists[h]).length()
+	var axis := point-rig.get_bone_global_pose(rig.get_bone_parent(elbow)).origin
+	var distance := axis.length()
+	var length := tip.length()
+	var radius := upper+lower-.034
+	if distance+length<=radius or distance*length<.00001: return angle
+	var reach := (distance*distance+length*length-radius*radius)/(2.*distance*length)
+	var forward := angle*tip
+	var bend := forward.angle_to(axis)
+	var trim := bend-acos(clampf(reach,-1.,1.))
+	if trim<=-.09 or bend<.001: return angle
+	# Continuous slope through the limit avoids a snap when the arm extends.
+	if trim<.09: trim = (trim+.09)*(trim+.09)/.36
+	var align := Quaternion(forward.normalized(),axis.normalized())
+	return (Quaternion.IDENTITY.slerp(align,clampf(trim/bend,0.,1.))*angle).normalized()
+
+
+func _arm(hand: int, goal: Vector3, turn: Quaternion, flare: float) -> void:
 	var elbow: int = body.elbows[hand]
 	var wrist: int = body.wrists[hand]
 	var shoulder := rig.get_bone_parent(elbow)
@@ -73,7 +228,10 @@ func _arm(hand: int, goal: Vector3, turn: Quaternion) -> void:
 	goal = root+axis*distance
 	var along := (upper.length_squared()-lower.length_squared()+distance*distance)/(2.0*distance)
 	var bend := sqrt(maxf(0.0,upper.length_squared()-along*along))
-	var pole := (rig.get_bone_global_pose(elbow).origin-root).slide(axis).normalized()
+	var outside := Vector3(2.0*hand-1.0,.35,-.15)
+	var pole := (rig.get_bone_global_pose(elbow).origin-root+outside*flare).slide(axis)
+	if pole.length_squared()<0.000001: pole = outside.slide(axis)
+	pole = pole.normalized()
 	var joint := root+axis*along+pole*bend
 	var a := Quaternion(upper.normalized(),(joint-root).normalized())
 	var b := Quaternion(lower.normalized(),(goal-joint).normalized())

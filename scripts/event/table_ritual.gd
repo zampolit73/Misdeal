@@ -143,6 +143,7 @@ func _mount(event: Control) -> void:
 	prop.name = "RitualProps"
 	stage.add_child(prop)
 	prop.install(id, EVENTS.find(id), available, cards[0].get_node("ChoiceArt").texture)
+	prop.grip.story = id
 	prop.hide()
 	deal = DEAL.new()
 	deal.name = "KeeperDeal"
@@ -448,6 +449,7 @@ func _process(delta: float) -> void:
 		prop_age += delta
 		if after>=0.0:
 			prop_age = maxf(prop_age,minf(ACT_ONE.SETTLE if prop is ACT_ONE else PROPS.READY[prop.story],after*4.6))
+		prop.grip.prepare(prop_age,after,selected)
 		prop.advance(prop_age,after,selected,reaction,delta)
 	deal.advance(age,after)
 	if id in ACT_ONE.FINALE and prop.visible:

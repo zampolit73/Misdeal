@@ -273,7 +273,7 @@ func _stroke(i: int, h: int, t: float, taking: bool) -> void:
 		aim.y += 0.19*sin(PI*let_go)
 		pressure *= weight*weight
 	if weight>0.0:
-		grip.reach(h,weight,aim,pressure,yaw,arch)
+		grip.reach(h,weight,aim,pressure,yaw,arch,true)
 	if taking and t<PULL:
 		if t>=PRESS and faces[i].visible and not leaves[i].visible:
 			var error := camera.unproject_position(grip.pad(h)).distance_to(_margin(i,h))

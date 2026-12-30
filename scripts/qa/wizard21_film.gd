@@ -120,8 +120,7 @@ func start() -> void:
 		print("CONTACT ",deal.rolled_out," ",deal.pressed_mask," ",deal.rolled_in," ",deal.contact_error," ",props.contact)
 		if deal.rolled_out!=full or deal.rolled_in!=rest or deal.pressed_mask!=rest or deal.collected!=rest or deal.chosen!=slot or deal.contact_error>0.012 or deal.press_error>9.0: return fail("deal")
 		if props.contact<=0.0: return fail("missing prop contact")
-		if id in LIVE.ACT_ONE.FINALE:
-			print("TARGET ",props.cabinet.grip_error," samples ",props.cabinet.samples)
+		if not check_contact(id,props): return fail("attachment "+id)
 		for n in cards.size():
 			if cards[n].get_node("TablePrint").visible!=(n==slot): return fail("kept wrong print")
 	if RunState.has_active_card() or RunState.cards_resolved!=1 or not event.resolved: return fail("resolve")
@@ -140,3 +139,37 @@ func start() -> void:
 			tree.quit()
 			return
 	fail("did not return")
+
+
+# Keep the scene tolerances used by the dedicated playback tests.
+func check_contact(id: String, props: Node) -> bool:
+	var limit := .055
+	var gap := 0.0
+	match id:
+		"whispering_well":
+			gap = maxf(props.carry_error,props.crank_error)
+			if props.carry_samples<12 or props.crank_samples<20: return false
+		"lost_purse":
+			gap = maxf(props.purse.error.x,props.purse.error.y)
+			limit = .06
+		"black_altar":
+			gap = props.rite.hand_error
+			limit = .065
+		"chained_prisoner":
+			gap = props.irons.grip_error
+			limit = .085
+			if props.irons.key_error>.042: return false
+		"last_camp":
+			gap = maxf(props.hearth.grip_error.x,props.hearth.grip_error.y)
+			limit = .065
+		_:
+			var keys := ["lunar","crypt","faceless","ledger","crown","embers","bond","span","banner","footwear"]
+			var index := LIVE.ACT_ONE.IDS.find(id)
+			if index<0: return false
+			var action: RefCounted = props.get(keys[index] if index<keys.size() else "cabinet")
+			gap = maxf(action.grip_error[0],action.grip_error[1])
+			print("CONTACT_SAMPLES ",action.samples)
+			if mini(action.samples[0],action.samples[1])<=0: return false
+			if id=="blood_ledger" and (action.trace_error>.003 or action.trace_samples<7): return false
+	print("ANCHOR ",id," ",gap," limit=",limit)
+	return is_finite(gap) and gap<=limit

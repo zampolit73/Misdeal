@@ -120,7 +120,10 @@ func hold(h: int, part: Node3D, offset: Vector3, curl:=.398, start:=.194, releas
 	var w := smoothstep(start-.18,start,t)*(1.-smoothstep(release,release+.174,t))
 	if w<=0.: return
 	var goal := part.to_global(offset)
-	var arc := Vector3(.546*(2*h-1),.805,0.)*sin(PI*w)
+	# Pass around the rim, then settle vertically. A lighter return avoids
+	# snapping back to the same high arc before the card pickup.
+	var lift := .47 if t<start else .36
+	var arc := Vector3(.255*(2*h-1),lift,-.09)*sin(PI*w)
 	hands.reach(h,w,goal+arc,curl,.89,.216)
 	if w>.999:
 		targets[h] = goal
