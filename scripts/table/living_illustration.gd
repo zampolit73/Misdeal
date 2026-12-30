@@ -101,6 +101,7 @@ static func bind_offer(host: Control, slot: Button, art: TextureRect, id: String
 	print_view.configure(slot, art.texture, id)
 	host.add_child(print_view)
 	art.texture = print_view.get_texture()
+	art.texture.set_meta(&"journey_source", print_view._picture.texture)
 
 
 func configure(slot: Button, source: Texture2D, id: String) -> void:

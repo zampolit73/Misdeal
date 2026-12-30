@@ -70,7 +70,9 @@ static func attach(slot: Button) -> void:
 	surface.name = "SouthernPrint"
 	surface._configure(slot.get_node("PhysicalCardLift"), art.texture, SUBJECTS[id])
 	slot.add_child(surface)
+	var original := art.texture
 	art.texture = surface.get_texture()
+	art.texture.set_meta(&"journey_source", original)
 
 func _configure(lift: Node, source: Texture2D, subject: Array) -> void:
 	_lift = lift

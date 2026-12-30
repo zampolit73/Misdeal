@@ -102,6 +102,7 @@ func _run() -> void:
 			if live:
 				var surface := slot.get_node_or_null("SouthernPrint") as SubViewport
 				_check(surface != null and surface.get_node("Ink").texture == source and art.texture == surface.get_texture(), "source " + c.id)
+				_check(art.texture.get_meta(&"journey_source") == source, c.id + " history art")
 				_check(absf(art.texture.get_size().aspect()-source.get_size().aspect()) < .003, "aspect")
 			else:
 				_check(art.texture == source, "original")
