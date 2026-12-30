@@ -470,6 +470,7 @@ func _animate_dealer(delta: float) -> void:
 		head_joint.rotation.y = gaze_yaw
 		head_joint.rotation.x = pitch
 	elif body_study != null:
+		body_study.acting.focus_on(focus if selected<0 else -1,delta)
 		body_study.aim(gaze_yaw, pitch, eye_yaw)
 	if body_study != null:
 		body_study.pose(clock, selected, beat, clampf(gesture_age / 1.24, 0.0, 1.0))

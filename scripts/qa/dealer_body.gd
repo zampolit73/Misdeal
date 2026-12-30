@@ -26,6 +26,9 @@ var expression := Vector4.ZERO
 var digits: Array[int] = []
 var hands := preload("res://scripts/qa/dealer_hands.gd").new()
 var portrait: MeshInstance3D
+var acting := preload("res://scripts/qa/keeper_acting.gd").new()
+var _signet_lift := Vector3.ZERO
+var _signet_turn := 0.0
 var performance := preload("res://scripts/qa/keeper_face.gd").new()
 
 # Runtime glTF images may arrive without a mip chain. Generate it once per
@@ -535,11 +538,19 @@ func _carry(time: float, breath: float, selected: int, beat: float) -> void:
 	var goal := Vector3(0.044*drive,0.013*breath-0.025*beat,0.029*breath+0.056*absf(drive)+0.098*beat)
 	goal.z += (0.042*vigil+0.049*scrutiny-0.026*mood)*(1.0-beat)
 	goal.y -= 0.011*scrutiny
+	# The player owns the card as soon as a choice is committed. The
+	# existing cloth integrator settles the old weight over the new pose.
+	var attend := 1.0 if selected<0 else 0.0
+	goal += attend*(acting.body+Vector3(0.090*acting.inclination,-0.025*acting.study,0.102*acting.study+0.078*acting.challenge))
+	goal.y += 0.013*breath
+	goal.z += 0.027*breath+0.018*acting.speech_accent
 	var rest_weight := smoothstep(1.7,4.9,idle_age)*(1.0-beat)
 	goal.x += rest_weight*(0.016*sin(time*0.423)+0.009*sin(time*0.217+0.64))
 	goal.z += 0.012*_residue.z-0.009*_residue.w+rest_weight*0.009*cos(time*0.311)
 	var reach := Vector2(beat if selected==1 else 0.0,beat if selected==0 else 0.0)
-	var lift := reach*0.072+Vector2(-1.0,1.0)*drive*0.034+Vector2.ONE*breath*0.020
+	var lift := reach*0.072+Vector2(-1.0,1.0)*drive*0.034+Vector2.ONE*breath*0.033
+	var counter := 0.030*acting.inclination+acting.shoulders
+	lift += Vector2(-counter,counter+_signet_lift.y*0.34)*attend
 	lift += Vector2(-1.0,1.0)*rest_weight*0.008*sin(0.49*time+0.51)
 	if dt<0.0 or dt>0.25:
 		torso = goal
@@ -593,6 +604,8 @@ func _brace(i: int, sweep: float) -> Vector2:
 	var caress := maxf(hands.outcome,0.0)*(1.0-sweep)*(1.0-hands.hush)
 	if i==1:
 		target += Vector3(-0.062,0.0,0.035)*caress*sin(hands.stroke*TAU)
+		target += _signet_lift
+		wrist_turn = wrist_turn*Quaternion(Vector3.BACK,-_signet_turn)*Quaternion(Vector3.RIGHT,-0.55*_signet_turn)
 	var root := rig.get_bone_pose(chest)*rig.get_bone_pose_position(shoulder)
 	var axis := target-root
 	var distance := maxf(0.001,axis.length())
@@ -810,7 +823,7 @@ func _bind_hood(part: MeshInstance3D) -> void:
 	part.mesh = shaped
 	print("DEALER_HOOD_GUIDES ",hood_guides.size()," surfaces ",shaped.get_surface_count())
 
-func _settle_hood(time: float) -> void:
+func _settle_hood(time: float, roll: float = 0.0) -> void:
 	var dt := time-hood_last
 	hood_last = time
 	for i: int in range(hood_guides.size()):
@@ -852,7 +865,10 @@ func _settle_hood(time: float) -> void:
 			lift += 0.52*shoulder_shift[i-1].y
 		rig.set_bone_pose_position(joint,rig.get_bone_pose_position(head)+Vector3(0,lift-sag,0.014))
 		rig.set_bone_pose_scale(joint,rig.get_bone_pose_scale(head))
-		rig.set_bone_pose_rotation(joint,Quaternion(Vector3.UP,turn.x)*Quaternion(Vector3.RIGHT,turn.y))
+		# The crown tips with the skull. Leave the two ends on the
+		# shoulders and let the existing contact pass seat the hem.
+		var follow_roll := Quaternion(Vector3.BACK,roll*(0.97 if i==0 else 0.49))
+		rig.set_bone_pose_rotation(joint,Quaternion(Vector3.UP,turn.x)*Quaternion(Vector3.RIGHT,turn.y)*follow_roll)
 
 	_contact_hood(dt)
 
@@ -2810,6 +2826,7 @@ func set_viseme(opening: float, rounding: float) -> void:
 	_viseme = Vector2(clampf(opening,0.0,1.0),clampf(rounding,0.0,1.0))
 
 func react_to(cue: String) -> void:
+	acting.cue = cue if EXPRESSION_KEYS.has(cue) else "calm"
 	_hand_cue = -1.0 if cue=="fury" else (1.0 if cue=="smirk" else 0.0)
 	_accent = 0.0
 	_intent = EXPRESSION_KEYS.get(cue,Vector4.ZERO)
@@ -2871,6 +2888,7 @@ func act(delta: float, occupied: bool, danger: bool) -> void:
 	_line_age += delta
 	_reaction_age += delta
 	_danger_age = minf(1.6,_danger_age+delta) if danger else 0.0
+	acting.advance(delta,_reaction_age,danger,_line_age,_syllables,_recorded)
 	var target := smoothstep(0.09,0.32,_danger_age)*(1.0-smoothstep(0.71,1.57,_danger_age))
 	suspicion = lerpf(suspicion,target,1.0-exp(-13.0*delta))
 	mood = _accent*smoothstep(0.08,0.34,_reaction_age)*(1.0-smoothstep(1.08,1.98,_reaction_age))
@@ -2911,9 +2929,14 @@ func act(delta: float, occupied: bool, danger: bool) -> void:
 
 
 func aim(yaw: float, pitch: float, focus_yaw: float = INF) -> void:
-	hood_target = Vector2(yaw,pitch)
-	head_follow = clampf(yaw / 0.17,-1.0,1.0)
-	glance = clampf((yaw if is_inf(focus_yaw) else focus_yaw) * 8.0,-1.0,1.0)
+	# A glance back to the player leads the chin. Leave the original
+	# input yaw untouched so the same button still drives both cameras.
+	var direct := not is_inf(focus_yaw)
+	var follow := yaw*(1.0-0.94*acting.head_return) if direct else yaw
+	var eye := focus_yaw*(1.0-acting.eye_return) if direct else yaw
+	hood_target = Vector2(follow,pitch)
+	head_follow = clampf(follow / 0.17,-1.0,1.0)
+	glance = clampf(eye*8.0+acting.eyes.x,-1.0,1.0)
 	rig.set_bone_pose_rotation(head, Quaternion(Vector3.UP, yaw) * Quaternion(Vector3.RIGHT, pitch))
 
 func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> void:
@@ -2929,18 +2952,34 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	var blink := smoothstep(-0.087,-0.014,phase_eye)*(1.0-smoothstep(0.027,0.166,phase_eye))
 	blink *= 1.0-0.37*smoothstep(5.8,5.92,cycle)*(1.0-smoothstep(6.21,6.44,cycle))
 	var air := time*1.412+0.34*sin(time*0.319)+0.17*sin(time*0.127)
-	var breath := (0.71*sin(air)+0.21*sin(air*0.797+0.82)-0.08*sin(air*2.0))*(1.0-0.24*voice.x)
+	var breath := acting.breathe(air,voice.x)
+	# Move a spontaneous blink away from the held stare. The scored
+	# release still closes sclera, lash and pupil together.
+	var still := maxf(acting.stillness,acting.challenge)
+	blink = maxf(acting.blink,blink*(1.0-smoothstep(0.21,0.87,still)))
+	# A pick may interrupt the signet in mid-air. Ease its residual
+	# height out over the beginning of the 1.24 s dismissal.
+	var free := 1.0 if selected<0 else 1.0-smoothstep(0.0,0.17,progress)
+	var hand_free := free*(1.0-hands.hush)*(1.0-hands.grip)
+	_signet_lift = acting.hand*hand_free
+	_signet_turn = acting.roll*hand_free
+	hands.presentation = acting.finger*hand_free
+	hands.question = acting.challenge*hand_free
 	# The gaze leads the decision. Neck pitches at commitment and the
 	# hood follows on its own springs. Do not accumulate corrections.
 	var look := smoothstep(0.03,0.26,progress)*(1.0-smoothstep(0.35,0.81,progress)) if selected>=0 else 0.0
 	var recovery := smoothstep(0.39,0.64,progress)*(1.0-smoothstep(0.69,0.97,progress)) if selected>=0 else 0.0
 	var nod := 0.036*look-0.012*recovery+0.025*scrutiny-0.015*mood
 	var tilt := 0.023*mood-0.014*suspicion+0.011*head_follow+0.006*breath
+	nod += acting.head.y+free*(0.072*acting.study-0.046*acting.head_return)
+	nod += 0.023*acting.speech_accent-0.011*breath
+	tilt += acting.head.z-free*(0.085*acting.inclination+0.038*acting.challenge)
 	var rest_aim := hood_target
-	hood_target += Vector2(0.009*mood+0.005*breath,nod+0.006*breath)
+	hood_target += Vector2(0.009*mood+0.005*breath+acting.head.x,nod+0.006*breath)
+	hood_target.y = clampf(hood_target.y,-0.153,0.213)
 	rig.set_bone_pose_rotation(head,Quaternion(Vector3.UP,hood_target.x)*Quaternion(Vector3.RIGHT,hood_target.y)*Quaternion(Vector3.BACK,tilt))
 	_carry(time,breath,selected,beat)
-	_settle_hood(time)
+	_settle_hood(time,tilt)
 	hood_target = rest_aim
 	var return_gaze := smoothstep(0.30,0.39,fposmod(time,4.8))*(1.0-smoothstep(0.53,0.62,fposmod(time,4.8)))
 	var glance_down := absf(glance)
@@ -3003,6 +3042,18 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	mouth_pose.y-=0.15*sneer+0.24*anger
 	mouth_pose.z+=0.26*anger
 	appraisal+=Vector2(0.35*query,-0.38*query)
+	# The zygomatic lift narrows the same eye as the curling lip.
+	# Keep the lip seal during consonants and bound the brow attachment.
+	var doubt := acting.challenge*free
+	var asymmetry := acting.brow+Vector2(0.58,-0.32)*doubt
+	appraisal = (appraisal+asymmetry*(1.0-blink)).clamp(Vector2(-0.63,-0.63),Vector2(1.12,1.12))
+	var grin := acting.cheek*(1.0-0.64*voice.x)
+	mouth_pose.x = clampf(mouth_pose.x+grin.x,-0.40,1.10)
+	mouth_pose.y = clampf(mouth_pose.y+grin.y-0.12*doubt,-0.40,1.02)
+	mouth_pose.z = clampf(mouth_pose.z+(acting.press+0.30*doubt)*(1.0-voice.x),0.0,1.0)
+	expression.x = clampf(expression.x+0.78*grin.x+0.17*doubt,-0.28,1.0)
+	expression.y = clampf(expression.y+0.60*grin.y+0.32*doubt,-0.28,1.0)
+	expression.z = clampf(expression.z+0.22*doubt+0.29*acting.press,0.0,1.0)
 	var speech: Vector2 = performance.articulate(rig,time,voice,_contact,morning_sun.x>0.0)
 	for layer in face_layers:
 		layer.set_shader_parameter("hearth",hearth)
@@ -3020,6 +3071,7 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		var gather := mouth_pose[i]+0.24*maxf(0.0,mood)*(1.0+0.42*side)
 		var squint := 0.006*gather+0.005*anger+0.004*maxf(0.0,-appraisal[i]) + 0.0015*glance_down + 0.0012*maxf(0.0,-side*head_follow) + 0.002*beat
 		# Lid and lash move together. The sclera closes toward the lower rim.
+		squint = clampf(squint+0.0047*doubt*float(i)+0.005*maxf(0.0,grin[i]),-0.002,0.011)
 		_offset(lids[i],Vector3(0,-0.044*blink-squint*(1.0-blink),0.007*blink))
 		_offset(eyes[i],Vector3(0,-0.017*blink,0))
 		rig.set_bone_pose_scale(eyes[i],Vector3(1.0,1.0-0.985*blink,1.0))
@@ -3032,9 +3084,12 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		var near := (1.0-blink)*glance_down
 		gaze_x += -side*0.0015*near+0.00052*sin(time*3.13+side*0.52)
 		gaze_y += 0.00047*cos(time*2.26+side*0.37)
+		gaze_y += acting.eyes.y+free*(0.0034*acting.eye_return-0.0024*acting.study)
+		gaze_y = clampf(gaze_y,-0.008,0.007)
 		var recession := (gaze_x*gaze_x+gaze_y*gaze_y)/(2.0*0.082)
 		_offset(irises[i],Vector3(gaze_x,gaze_y,0.003-0.0015*side*glance-recession))
 		var arch := 0.033*appraisal[i]-0.011*anger+0.008*sneer*side-0.005*appraisal[1-i]+0.012*gather-0.006*mouth_pose[1-i]+0.040*raised-0.011*attended-0.012*beat+0.005*breath*side-0.004*blink
+		arch = clampf(arch,-0.038,0.057)
 		_offset(brows[i],Vector3(-side*(0.009*pressure+0.008*anger),arch,0.004*raised))
 	# Chin first, then a pendular return at the free end.
 	var trailing := -0.042*lag-0.43*tilt-0.021*torso_speed.x

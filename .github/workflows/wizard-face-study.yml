@@ -20,7 +20,7 @@ jobs:
         run: |
           mkdir -p evidence
           git rev-parse HEAD > evidence/source.txt
-          sha256sum tools/table_3d/body.glb scripts/qa/dealer_body.gd scripts/qa/dealer_hands.gd scripts/qa/dealer_fabric.gd scripts/qa/dealer_drape.gd scripts/qa/table_3d_session.gd >> evidence/source.txt
+          sha256sum tools/table_3d/body.glb scripts/qa/dealer_body.gd scripts/qa/dealer_hands.gd scripts/qa/keeper_acting.gd scripts/qa/table_3d_prototype.gd scripts/qa/dealer_fabric.gd scripts/qa/dealer_drape.gd scripts/qa/table_3d_session.gd >> evidence/source.txt
       - uses: actions/upload-artifact@v4
         if: "${{ !hashFiles('scripts/qa/keeper_face.gd') }}"
         with:
@@ -44,6 +44,8 @@ jobs:
           grep -Fq "DEALER_MOTION fps=120" evidence/drape.log
           timeout 45s "$godot" --headless --path . --script res://tools/qa/check_wizard_face.gd 2>&1 | tee evidence/face.log
           grep -Fq 'WIZARD_2_ARTICULATION_PASS 13' evidence/face.log
+          timeout 60s "$godot" --headless --path . --script res://tools/qa/check_wizard_acting.gd 2>&1 | tee evidence/acting.log
+          grep -Fq 'KEEPER_ACTING_PASS' evidence/acting.log
       - name: Record play, attention, reactions and ring hand
         run: |
           set -euo pipefail

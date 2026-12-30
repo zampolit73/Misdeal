@@ -12,6 +12,8 @@ var grip := 0.0
 var carry := 0.0
 var hush := 0.0
 var outcome := 0.0
+var presentation := Vector2.ZERO
+var question := 0.0
 var stroke := 0.0
 var settings: Array[int] = []
 
@@ -341,6 +343,16 @@ func pose(skel: Skeleton3D, digits: Array[int], time: float, pause: float, selec
 			lift += 0.474*tense+0.043*caress+0.028*drag
 			fold += 0.79*tense+0.063*caress+0.054*drag
 			fan += side*(0.026*drag-0.012*tense*(finger-1.5))
+			if hand==1:
+				# Keep the wrist on its own IK target. The index with the
+				# seal unfolds first, while the outer pair keeps a soft curl.
+				var offer := presentation.x
+				var unfold := presentation.y
+				var hint := question*(1.0 if finger==0 else (0.24 if finger==1 else 0.0))
+				lift += 0.31*hint+offer*(0.105+0.14*lead)+unfold*(0.23-0.18*lead)
+				fold += 0.20*hint+offer*(0.19+0.23*lead)+unfold*(0.19*lead-0.12)
+				fold = maxf(0.0,fold)
+				fan += (finger-1.4)*0.022*unfold
 			var target := Vector3(lift,fold,fan).lerp(Vector3(0.006,0.0,0.0),hush)
 			var value := flex[index].lerp(target,blend)
 			if hold>0.0:
