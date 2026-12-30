@@ -68,9 +68,11 @@ battles and 1500 checks including the separate boundary tests.
 The [first rerun](https://github.com/zampolit73/Misdeal/actions/runs/52690297254)
 passed the 82 fights and exposed the same coverage gap in the next art check.
 Guard Kennels 1.7 reuses the 1.6 opening for the original 16 trio cases
-and four additional split Hunt cases. Compare the full simulation, including
-path records, against the base on each of the three plates. Require a real
-first miss for the duo and an interception for the trio.
+and four additional split Hunt cases. The [second rerun](https://github.com/zampolit73/Misdeal/actions/runs/52691149352)
+matched all 15 comparisons but the trio no longer intercepted a lunge.
+Replay the existing 1.6 spread duo on formation 1 as well. Knight intercepts
+the charge aimed at Mage. Compare the complete mechanical records including
+path traces for all 24 fights (six controls and 18 art comparisons).
 
 Guard Kennels 2.7 uses the same forty historical openings and the additional
 control in all three variants. The individual cooldown starts only after

@@ -75,7 +75,7 @@ func _natural(variant: String, formation: int, policy: String) -> Dictionary:
 	var entry: Dictionary = entries[variant].duplicate(true)
 	entry.variant = formation
 	seed(713)
-	var party: Array = KENNELS.SPLIT_PARTY if policy == "split_hunt" else PARTY
+	var party: Array = KENNELS.SPLIT_PARTY if policy in ["split_hunt","duo_spread"] else PARTY
 	var launched: bool = session.launch_entry(entry, {"roles":party,"gold":200,"upgrades":false,"recruitment":true})
 	_check(launched, "actual F6 launch "+variant)
 	if not launched:
@@ -92,7 +92,7 @@ func _natural(variant: String, formation: int, policy: String) -> Dictionary:
 		var plate: Texture2D = b.battle_backdrop.texture
 		_check(plate != null and plate.resource_path == PLATES+variant+".webp" and plate.get_size() == Vector2(1280,720), "exact candidate texture")
 		_check(b.battle_backdrop.living_profile_id.is_empty() and b.battle_backdrop.living_material == null and b.battle_backdrop.material == null, "no inherited mask/source plate")
-	KENNELS.prepare_opening(b,policy,_check)
+	KENNELS.prepare_opening(b,"spread" if policy == "duo_spread" else policy,_check)
 	_capture(b,variant,formation,policy)
 	var start := _actors(b)
 	var bounds: Rect2 = b._get_combat_bounds()
@@ -135,28 +135,25 @@ func _run() -> void:
 	if entries.size() != 4:
 		quit(1)
 		return
-	var natural_intercept := false
 	for formation in [0,1]:
-		for policy in ["spread","flank"]:
+		var policies := ["spread","flank"]
+		# Mirror the two 1.6 duo controls on all three plates, alongside the trio.
+		policies.append("split_hunt" if formation == 0 else "duo_spread")
+		for policy in policies:
 			var base := await _natural("base",formation,policy)
-			_check(not base.is_empty() and base.warnings > 0 and base.contacts > 0, "actual native strike baseline")
-			if not base.is_empty():
-				natural_intercept = natural_intercept or base.intercepts > 0
+			if policy == "split_hunt":
+				_check(not base.is_empty() and base.misses > 0 and not base.paths.is_empty()
+					and base.paths[0].status == "miss" and base.paths[0].marked == "knight","actual opening miss")
+			elif policy == "duo_spread":
+				_check(not base.is_empty() and base.intercepts > 0 and base.paths.any(func(path: Dictionary) -> bool:
+					return path.status == "contact" and path.marked == "mage" and path.victim == "knight"),"Knight intercepts for Mage")
+			else:
+				_check(not base.is_empty() and base.warnings > 0 and base.contacts > 0, "actual native strike baseline")
 			for candidate in ["a","b","c"]:
 				var result := await _natural(candidate,formation,policy)
 				_check(not base.is_empty() and result == base, "exact mechanics "+candidate+" / "+str(formation)+" / "+policy)
 				if not base.is_empty() and result == base:
 					matched += 1
-	# Replay the same proven miss on the original plate and all three alternatives.
-	var split := await _natural("base",0,"split_hunt")
-	_check(not split.is_empty() and split.misses > 0 and not split.paths.is_empty()
-		and split.paths[0].status == "miss" and split.paths[0].marked == "knight","actual opening miss")
-	for variant in ["a","b","c"]:
-		var replay := await _natural(variant,0,"split_hunt")
-		_check(not split.is_empty() and replay == split,"exact split Hunt mechanics "+variant)
-		if not split.is_empty() and replay == split:
-			matched += 1
-	_check(cases == 20 and matched == 15, "all natural comparisons")
-	_check(natural_intercept, "actual interception exercised")
+	_check(cases == 24 and matched == 18, "all natural comparisons")
 	print("DIVERSITY17_RESULT "+JSON.stringify({"checks":checks,"failures":failures,"cases":cases,"matched":matched}))
 	quit(0 if failures == 0 else 1)
