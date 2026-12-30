@@ -39,6 +39,8 @@ var _props := {}
 var _mist: GradientTexture2D
 var _arrival := 0.0
 var age := 0.0
+var visit_time := 0.0
+var shower := 0.0
 
 
 func _prepare(place: int) -> void:
@@ -132,7 +134,12 @@ func sample(place: int, hours: float, wind: float, hang: float) -> void:
 	if _frame<0 or stop!=place:
 		_arrival = hours
 		_prepare(place)
-	age = passage(maxf(0.0,hours-_arrival),place)
+	# The weather and watch continue through the quiet intervals between
+	# convoys. They share the visit clock, never the gameplay random stream.
+	visit_time = maxf(0.0,hours-_arrival)
+	age = passage(visit_time,place)
+	var squall := fposmod(visit_time,27.0)
+	shower = smoothstep(0.55,2.4,squall)*(1.0-smoothstep(5.6,9.3,squall)) if place==1 else 0.0
 	_frame = frame
 	time = hours
 	stop = place
@@ -144,10 +151,10 @@ func sample(place: int, hours: float, wind: float, hang: float) -> void:
 func _draw() -> void:
 	draw_set_transform(Vector2.ZERO,0,size/Vector2(1280,720))
 	_atmosphere()
-	_birds()
 	match stop:
 		0:
 			_smoke(Vector2(241,250),Color(0.91,0.84,0.78,0.13))
+			_birds()
 			_fields()
 		1:
 			_smoke(Vector2(1118,223),Color(0.83,0.73,0.70,0.12))
@@ -156,10 +163,13 @@ func _draw() -> void:
 			_ferry_life()
 		2:
 			_bunting()
+			_birds()
+			_fair_lights()
 			_market()
 		3:
 			_smoke(Vector2(321,334),Color(0.41,0.38,0.42,0.18))
 			_cinders()
+			_wall_watch()
 			_checkpoint()
 	draw_set_transform(Vector2.ZERO)
 
@@ -178,8 +188,6 @@ func _actor(role: String, foot: Vector2, height: float, facing: int, cycle: floa
 		walk: bool, light: Color, rail: float = 0.0) -> void:
 	if not _cels.has(role) or light.a <= 0.001:
 		return
-	var cells: Array[Texture2D] = _cels[role]["walk" if walk else "idle"]
-	var frame := floori(fposmod(cycle,1.0)*cells.size()) % cells.size()
 	# The 96px Act II sheets have the same support line at row 93.
 	var scale_px := height/78.0
 	var unit := size/Vector2(1280,720)
@@ -190,8 +198,13 @@ func _actor(role: String, foot: Vector2, height: float, facing: int, cycle: floa
 		draw_circle(Vector2.ZERO,0.92,Color(0.08,0.035,0.05,0.52*light.a))
 	draw_set_transform(base*unit,0,Vector2(facing,1)*unit*scale_px)
 	var visible_rows := minf(96.0,93.0-rail/scale_px) if rail>0.0 else 96.0
-	draw_texture_rect_region(cells[frame],Rect2(-48,-93,96,visible_rows),
+	draw_texture_rect_region(_pose(role,walk,cycle),Rect2(-48,-93,96,visible_rows),
 		Rect2(0,0,96,visible_rows),LIGHT[stop]*light)
+
+
+func _pose(role: String, walk: bool, cycle: float) -> Texture2D:
+	var cells: Array[Texture2D] = _cels[role]["walk" if walk else "idle"]
+	return cells[floori(fposmod(cycle,1.0)*cells.size()) % cells.size()]
 
 
 func _convoy(t: float, mounted: bool) -> void:
@@ -274,6 +287,20 @@ func _reflections() -> void:
 			var base := project_point(point,18.0 if left else 36.0)
 			_dash(base-Vector2(span,0),base+Vector2(span,0),
 				Color(1.0,0.73,0.41,0.64*glint),1.15)
+	# Raindrops break the two strips of open water, clear of the gunwale.
+	if shower>0.0:
+		for i in 22:
+			var period := visit_time*(1.22+0.21*sin(i))+i*0.618
+			var life := fposmod(period,1.0)
+			var seed := floorf(period)*7.3+i*21.37
+			var x := 147+48*sin(seed) if i%2==0 else 1142+34*sin(seed)
+			var hit := project_point(Vector2(x,430+11*cos(seed*3.7)),18.0)
+			var radius := 1.0+life*9.0
+			var glint := Color(0.82,0.88,1.0,shower*0.69*(1.0-life))
+			_dash(hit-Vector2(radius,0),hit+Vector2(0,radius*0.19),glint,1.1)
+			_dash(hit+Vector2(0,radius*0.19),hit+Vector2(radius,0),glint,1.1)
+			if life<0.27:
+				_dash(hit,hit+Vector2(1.3,-4.0*sin(11.6*life)),glint,1.1)
 
 
 func _bunting() -> void:
@@ -300,6 +327,51 @@ func _bunting() -> void:
 		draw_primitive([peak,cord[i],tip],[shade,shade,shade],[])
 	for i in range(1,21,2):
 		draw_line(cord[i-1],cord[i],dyes[i%3].lightened(0.18),1.2,true)
+
+
+func _fair_lights() -> void:
+	# The far end is tied to the flagstaff. The three lanterns catch in
+	# succession and stay lit when the stall reopens on the next passage.
+	var unit := size/Vector2(1280,720)
+	var first := _ground_point(Vector2(64,224))
+	var last := _ground_point(Vector2(316,262))
+	var previous := first
+	for i in range(1,21):
+		var u := i/20.0
+		var point := first.lerp(last,u)+Vector2(0,(74+3*breeze)*u*(1-u))
+		_dash(previous,point,Color("361e21"),1.85)
+		previous = point
+	for i in 3:
+		var u := 0.4+0.21*i
+		var hook := first.lerp(last,u)+Vector2(0,(74+3*breeze)*u*(1-u))
+		var scale_px := (1.0-0.14*i)*_view.basis.x.length()
+		var angle := 0.094*breeze+0.104*sin(time*(2.95+i*0.22)+i*1.6)
+		draw_set_transform(hook*unit,angle,unit*scale_px)
+		var wick := smoothstep(0.6,1.34,visit_time-1.54*i)
+		var burn := wick*(0.95+0.065*sin(time*9.3+i)+0.045*cos(time*12.7-i))
+		_fair_lantern(burn)
+
+
+func _fair_lantern(burn: float) -> void:
+	var iron := Color("321d19")
+	var brass := Color("966338").lerp(Color("f6aa45"),burn)
+	var glass := Color("773924").lerp(Color("fc8c22"),burn)
+	var heart := Color("ae6940").lerp(Color("fff5a4"),burn)
+	_glow(Vector2(0,26),49,Color(1,0.45,0.08,0.34*burn))
+	_dash(Vector2.ZERO,Vector2(0,13),iron,1.85)
+	_dash(Vector2(-3,9),Vector2(3,9),brass,2.8)
+	for side: float in [-1.0,1.0]:
+		var a := Vector2(side*9.2,15)
+		var b := Vector2(side*6.3,31)
+		draw_primitive([a,b,Vector2(0,33),Vector2(0,17)],[iron,glass,heart,glass],[])
+		draw_primitive([Vector2(0,10),Vector2(0,17),a,Vector2(side*2,10)],[brass,iron,iron,brass],[])
+		_dash(a,b,iron,2.25)
+		_dash(Vector2(0,17),a,brass,1.2)
+		_dash(b,Vector2(0,33),iron,3.2)
+		_dash(b*Vector2(0.4,1),Vector2(a.x*0.42,16.7),iron,1.1)
+	_dash(Vector2(0,31),Vector2(0,21),heart,3.0)
+	_dash(Vector2(-2,35),Vector2(2,35),brass,2.5)
+	_glow(Vector2(0,25),15,Color(1.0,0.66,0.13,0.46*burn))
 
 
 func _cinders() -> void:
@@ -412,19 +484,99 @@ func _checkpoint() -> void:
 			delay*0.82+0.3*i,true,Color(1.29+0.76*torch,1.02+0.34*torch,0.93,smoothstep(0.0,0.08,u)*(1.0-smoothstep(0.90,1.0,u))))
 
 
-func _birds() -> void:
-	var flight := fmod(time+4,31.0)
-	if flight>16 or stop==3 or stop==1:
+# Left edges and heights of the painted stone in seated-view coordinates.
+# Clip to each gap so the guard's belt is visible between the merlons.
+const PARAPET := [Vector2(922,202),Vector2(939,212),Vector2(943,201),
+	Vector2(954,211),Vector2(958,199),Vector2(975,209),Vector2(980,197),
+	Vector2(1001,207),Vector2(1007,194),Vector2(1026,204),Vector2(1032,192),Vector2(1042,192)]
+
+
+func _wall_watch() -> void:
+	# Walk from tower to tower with a short lookout pause. The march and
+	# bob both follow distance so the torch settles when the sentry stops.
+	var t := fposmod(visit_time,19.0)-0.35
+	if t<0.0 or t>9.0 or not _cels.has(GUARD):
 		return
-	for i in 6:
-		var x := flight*86.0-23*i
-		var y := 199+21*cos(i*3.6)+9*sin(i*4+time*1.4)
-		var tip := 3.7*sin(time*8+i*4.1)
-		var center := project_point(Vector2(x,y),70.0)
-		for s in [-1,1]:
-			var wrist := center+Vector2(s*2,-1.5)
-			draw_line(center,wrist,Color("51373a"),1.27,true)
-			draw_line(wrist,center+Vector2(s*4.7,tip),Color("51373a"),1.08,true)
+	var stride := t-clampf(t-2.75,0.0,1.9)
+	var distance := stride*17.5
+	var x := 1044.0-distance
+	var y := 193.0+0.088*distance
+	var fade := smoothstep(0.0,0.93,t)*(1.0-smoothstep(7.6,9.0,t))
+	var walk := t<2.75 or t>4.65
+	var unit := size/Vector2(1280,720)
+	var foot := Vector2(x,y+15)
+	var cel := _pose(GUARD,walk,stride if walk else t*0.6)
+	var scale_px := 36.0/78.0
+	draw_set_transform(project_point(foot,36.0)*unit,0,Vector2(-1,1)*unit*scale_px*_view.basis.x.length())
+	for i in PARAPET.size()-1:
+		var left := clampf(48+(x-PARAPET[i+1].x)/scale_px,0,96)
+		var right := clampf(48+(x-PARAPET[i].x)/scale_px,0,96)
+		if right>left:
+			var rows: float = 93+(PARAPET[i].y-foot.y)/scale_px
+			var region := Rect2(left,0,right-left,rows)
+			draw_texture_rect_region(cel,Rect2(left-48,-93,right-left,rows),region,Color(1.05,0.94,1.09,fade))
+	var lift := 4.7*smoothstep(2.54,3.75,t)*(1.0-smoothstep(4.1,5.07,t))
+	var torch := project_point(Vector2(x-12,y-20-lift+sin(TAU*stride*2)),36.0)
+	draw_set_transform(torch*unit,0,unit*_view.basis.x.length())
+	var flicker := 0.87+0.08*sin(8.4*time)+0.05*cos(13.5*time)
+	var light := flicker*fade
+	_glow(Vector2(1,13),46.0,Color(1,0.39,0.04,0.28*light))
+	_glow(Vector2(0,-4),19.0,Color(1,0.49,0.07,0.57*light))
+	var wood := Color(0.18,0.093,0.05,fade)
+	_dash(Vector2(6,16+lift),Vector2.ZERO,wood,2)
+	_dash(Vector2(-1.9,0),Vector2(2.8,-1),wood,3.6)
+	var tip := Vector2(-3.5*breeze+sin(18*time),-14*flicker)
+	var tongue := Vector2(2*breeze,-5)
+	var amber := Color(1,0.41,0.04,fade)
+	var hot := Color(1,0.99,0.72,fade)
+	draw_primitive([Vector2(-3,-3),tip,tongue+Vector2(2,0),Vector2(0,-1)],[amber,amber,amber,hot],[])
+	draw_primitive([Vector2(-2,-2),tongue+Vector2(0,-3),Vector2(1,-2)],[hot,amber,hot],[])
+	for i in 5:
+		var f := fposmod(time*0.84+i*0.39,1.0)
+		var ember := tip+Vector2((12*breeze+5*sin(i+time*5))*f,-15*f)
+		_dash(ember,ember+Vector2(0.9,1.7),Color(amber,fade*(1-f)),1.0)
+
+
+func _birds() -> void:
+	# The flock flushes from the grain, banks in the gap by the farm,
+	# then recedes over the ridge. Only distant birds pass over the fair.
+	var flight := fposmod(visit_time,23.0 if stop==0 else 31.0)
+	if flight>12.0:
+		return
+	for i in (7 if stop==0 else 4):
+		var t := flight-0.44-i*0.19
+		if t<0.0:
+			continue
+		var phase := i*2.41
+		var turn := smoothstep(0.6,2.2,t) if stop==0 else 1.0
+		var x := 271+42*cos(phase)-74*t+211*maxf(t-1.0,0.0)*smoothstep(0.8,2.8,t)
+		if stop==2:
+			x = t*136+32*sin(phase)
+		if x>1310:
+			continue
+		var y := 181+15*sin(phase)+6*cos(t*2.2+phase)
+		if stop==0:
+			y += 144*exp(-1.46*t)+6*sin(phase+3.8*t)
+		var far := smoothstep(1.2,5.8,t) if stop==0 else 1.0
+		var at := project_point(Vector2(x,y),lerpf(26,105,far))
+		var span := (1.0+0.12*cos(phase)-0.50*far)*_view.basis.x.length()
+		var stroke := t*(20+sin(phase))+phase-5.6*maxf(t-1.4,0)
+		var glide := smoothstep(0.3,0.8,sin(phase+t*2.43))*turn
+		var body := Color("271d23").lerp(Color("503640"),far)
+		body.a = smoothstep(0.0,0.19,t)
+		var bank := (turn-0.5)*2.0
+		var head := at+Vector2(6.5*bank,-1.0)*span
+		_dash(at-Vector2(5*bank,-1)*span,head,body,3.1*span)
+		_dash(head,head+Vector2(2.5*bank,0.7)*span,body,1.1*span)
+		for side: float in [-1.0,1.0]:
+			var reach := side*(1.0-0.37*absf(bank))
+			var lift := lerpf(sin(stroke),0.08,glide)+side*0.38*sin(t*2.1+phase)
+			var elbow := at+span*Vector2(8.0*reach,-2.4-5.7*lift)
+			var tip := elbow+span*Vector2(8*reach-3*bank,1.5-6.3*lerpf(sin(stroke-0.88),0.2,glide))
+			var edge := elbow+Vector2(-2.1*bank,2.8)*span
+			draw_primitive([at,elbow,edge,at+Vector2(0,span*1.5)],[body,body,body,body],[])
+			# Keep a four-point fan throughout the flock to stay in one batch.
+			draw_primitive([elbow,tip,tip.lerp(edge,0.45)+Vector2(0,span),edge],[body,body,body,body],[])
 
 
 func _smoke(origin: Vector2, tone: Color) -> void:

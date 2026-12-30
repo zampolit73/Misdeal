@@ -59,6 +59,8 @@ uniform int stop_id;
 uniform float hours;
 uniform float gust;
 uniform float passage;
+uniform float visit_time;
+uniform float shower;
 uniform mat3 view_axes;
 uniform vec3 eye;
 uniform float focal;
@@ -129,6 +131,19 @@ vec3 pennant(vec3 under,vec2 p,vec2 origin,vec2 size){
 	}
 	return under;
 }
+// Each falling cell carries one tapered streak. Shear the trajectory in
+// road space, before isolating cells, so drops never hop between columns.
+float rain(vec2 p, float fall, float wind, vec2 grid){
+	vec2 q=vec2(p.x+p.y*wind,p.y-fall)/grid;
+	vec2 cell=floor(q);
+	vec3 h=fract(cell.xyx*vec3(0.1031,0.1030,0.0973));
+	h+=dot(h,h.yzx+33.33);
+	vec2 seed=fract((h.xx+h.yz)*h.zy);
+	vec2 d=(fract(q)-mix(vec2(0.13),vec2(0.87),seed))*grid;
+	float head=1.0-smoothstep(0.0,1.15,abs(d.x));
+	float tail=1.0-smoothstep(0.0,grid.y*0.13,abs(d.y));
+	return head*tail*(0.3+0.7*seed.y);
+}
 void fragment(){
 	vec2 p=project_road(SCREEN_UV*vec2(1280.0,720.0));
 	float t=hours;
@@ -142,8 +157,6 @@ void fragment(){
 		p.y=(p.y-top-(720.0-top-720.0*scale_y)*perspective)/scale_y;
 	}
 	float near_field=smoothstep(281.0,641.0,p.y);
-	float air=1.0-smoothstep(119.0,206.0,p.y);
-	p.x+=air*5.3*sin(0.093*t);
 	vec2 anchor=p;
 	float water=0.0;
 	float glow=0.0;
@@ -170,6 +183,12 @@ void fragment(){
 		// Wind runs down the rows before it reaches the close ears.
 		float band=sin(0.013*p.x+0.038*p.y-1.12*t+0.45*gust);
 		shade+=steppe*(0.077*wave-0.05)+stalks*0.12*smoothstep(-0.3,1.0,band);
+		// A break in the clouds sweeps the far hill and the near crop.
+		float land=area(anchor,vec2(1012,263),vec2(163,64))+stalks;
+		float gap=sin(0.012*anchor.x+0.024*anchor.y-visit_time*0.84);
+		float light=smoothstep(-0.25,0.64,gap);
+		shade+=land*(0.17-0.22*light);
+		glow+=land*0.067*light;
 	}else if(stop_id==1){
 		// The moored boat settles on a long swell. Keep the stone quay
 		// and trees still, with the flag free to stream from its fixed halyard.
@@ -224,6 +243,16 @@ void fragment(){
 		float opening=area(p,vec2(345.0,135.0),vec2(167.0,127.0));
 		vec2 sky_uv=vec2(p.x+93.0,86.0+(p.y-147.0)*0.865);
 		vec3 night=texture(TEXTURE,clamp(sky_uv/vec2(1280.0,720.0),vec2(0.001),vec2(0.999))).rgb;
+		// Borrow a narrow silver edge from the painted clouds on the right.
+		// Only the wisp travels. Keep the moon, skyline and battlements fixed.
+		if(opening>0.0 && abs(sky_uv.y-91.0)<23.0){
+			float drift=mod(visit_time,24.0);
+			vec2 wisp=vec2(p.x-394.0+drift*25.0,sky_uv.y-91.0-3.0*gust);
+			float veil=area(wisp,vec2(71.0,0.0),vec2(85.0,19.0))*smoothstep(0.0,1.5,drift);
+			vec2 source=vec2(451.0+max(0.0,wisp.x),83.0+wisp.y*1.42);
+			vec3 silver=textureLod(TEXTURE,clamp(source/vec2(1280,720),vec2(0.001),vec2(0.999)),0.0).rgb;
+			night=mix(night,silver,veil*smoothstep(0.27,0.55,silver.b)*0.86);
+		}
 		ink=mix(ink,night,opening);
 		ink=pennant(ink,p,vec2(824.0,211.0),vec2(22,95));
 		ink=pennant(ink,p,vec2(1086.0,197.0),vec2(25,100));
@@ -247,6 +276,14 @@ void fragment(){
 	float shelter=1.0-smoothstep(305.0,460.0,anchor.y);
 	ink*=0.71+0.20*reveal+0.09*shelter;
 	if(stop_id==1){
+		if(shower>0.0 && side<475.0){
+			float wind=0.24+0.018*gust;
+			float mist=shower*(1.0-smoothstep(365.0,475.0,side));
+			float drops=rain(anchor,visit_time*249.0,wind,vec2(17,59));
+			drops+=1.6*rain(anchor,visit_time*421.0,wind+0.07,vec2(29,89));
+			ink=mix(ink,ink*vec3(0.77,0.83,0.88)+vec3(0.054,0.066,0.083),mist);
+			ink+=vec3(0.17,0.22,0.26)*drops*mist*(1.0-smoothstep(406.0,446.0,p.y));
+		}
 		ink+=vec3(0.024,0.064,0.094)*smoothstep(361.0,420.0,p.y);
 		// The attic light follows the boat. A shadow crosses the ground floor.
 		float crossing=passage;
@@ -405,6 +442,8 @@ func advance(delta: float) -> void:
 	finish.set_shader_parameter("cloud",sunlight)
 	traffic.sample(chapter,hours,breeze,pavilion.lamp.rotation.z)
 	finish.set_shader_parameter("passage",traffic.age)
+	finish.set_shader_parameter("visit_time",traffic.visit_time)
+	finish.set_shader_parameter("shower",traffic.shower)
 	_stage._window_key.light_energy = (2.12+0.66*sunlight)*(0.71 if chapter==3 else 1.0)
 	var light: Vector3 = GRADE[chapter]
 	var incident := Vector4(light.x,light.y,light.z,0.85+sunlight*0.15)

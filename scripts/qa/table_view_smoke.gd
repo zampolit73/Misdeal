@@ -287,12 +287,15 @@ func _road_stops(deck: Control) -> void:
 		if i in [1,4,5,8,9,12,13]:
 			var arrival: float = world.traffic._arrival
 			var clock: float = world.traffic.age
+			var elapsed: float = world.traffic.visit_time
 			deck._show_offers()
 			# Deals within one view and F4 must not replay a crossing.
 			if i in [4,8,12]:
 				assert(arrival == world.traffic._arrival and clock == world.traffic.age)
+				assert(elapsed == world.traffic.visit_time)
 			if i in [5,9,13]:
 				assert(is_zero_approx(world.traffic.age))
+				assert(is_zero_approx(world.traffic.visit_time) and is_zero_approx(world.traffic.shower))
 			assert(world.traffic.mouse_filter == Control.MOUSE_FILTER_IGNORE)
 			assert(world.traffic._props.size() == (2 if i in [9,12] else 4))
 			assert(view.stage == dealer and view.slot == i)
@@ -319,6 +322,10 @@ func _road_stops(deck: Control) -> void:
 	Engine.time_scale = old_speed
 	await _key()
 	assert(not dealer.visible and not view._landscape.visible)
+	var frozen: float = world.traffic.visit_time
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert(world.traffic.visit_time == frozen)
 	await _key()
 	assert(dealer.visible and view.country == world and world.chapter == 3)
 	deck.route = live
@@ -365,6 +372,12 @@ func _road_stops(deck: Control) -> void:
 			assert(sun>0.49 and is_equal_approx(sun,world.finish.get_shader_parameter("cloud")))
 			assert(crowd.stop == place)
 			assert(is_equal_approx(crowd.age,world.finish.get_shader_parameter("passage")))
+			assert(is_equal_approx(crowd.visit_time,world.finish.get_shader_parameter("visit_time")))
+			assert(is_equal_approx(crowd.shower,world.finish.get_shader_parameter("shower")))
+			if place != 1 or frame < 10:
+				assert(is_zero_approx(crowd.shower))
+			elif frame == 47:
+				assert(crowd.shower > 0.8)
 			if frame == 33:
 				print("ROAD_ACTIVITY place=",place," age=",crowd.age," draws=",Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
 			var train: Vector2 = world.pavilion.finish.get_shader_parameter("train")
