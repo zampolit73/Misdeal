@@ -58,10 +58,17 @@ func _verify() -> void:
 	if book == null or book.texture == null or book.mouse_filter != Control.MOUSE_FILTER_IGNORE:
 		_fail("approved Codex book missing")
 		return
-	if main_portrait.texture == null or main_portrait.texture.get_size() != Vector2(640, 960) or frame.size != Vector2(242, 380) or main_portrait.size != Vector2(232, 370) or not frame.clip_contents:
+	if main_portrait.texture == null or main_portrait.texture.get_size() != Vector2(640, 960) or frame.get_rect() != Rect2(44, 78, 308, 530) or main_portrait.get_rect() != Rect2(0, 0, 308, 530) or not frame.clip_contents:
 		_fail("Codex portrait source or visible bounds changed")
 		return
 	var stats := dossier.get_node("Frame/Stats") as RichTextLabel
+	# The approved living spread fills the left illustration up to the text column.
+	if frame.get_rect().intersects(stats.get_rect()) or main_portrait.material == null:
+		_fail("Living portrait covers the stats or lost its edge shading")
+		return
+	if not dossier.has_node("Frame/TurningLeaf") or not dossier.has_node("Frame/FolioDetail"):
+		_fail("Living dossier lacks the animated leaf or the seals")
+		return
 	var role_caption := dossier.get_node("Frame/RoleDescription") as Label
 	if stats.get_theme_font_size("normal_font_size") < 14 or stats.size.y < 200 or not stats.scroll_active:
 		_fail("Codex stats legibility regression")
