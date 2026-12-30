@@ -1,0 +1,200 @@
+extends "res://scripts/qa/act_one_film.gd"
+## Study only. Render a second viewpoint of the same world on the same tick.
+## The production camera, keyboard input, receipts and Travel remain live.
+
+func _frame() -> void:
+	if OS.get_environment("CHECK_ONLY")=="1":
+		await tree.process_frame
+	else:
+		await RenderingServer.frame_post_draw
+
+
+func start() -> void:
+	await tree.process_frame
+	var id := OS.get_environment("STORY")
+	var live := id in LIVE.EVENTS
+	if not live or LIVE.EVENTS.size()!=24: return fail("incomplete Act I inventory")
+	var slot := int({"whispering_well":1,"lost_purse":1,"blood_ledger":0,
+		"banner_seamstress":0,"broken_crown":1,"echo_crypt":1,"last_signal":1}.get(id,0))
+	print("STORY ",id," live=",live)
+	RunState.reset_run()
+	seed(781)
+	RunState.choose_protagonist("ranger" if id=="jack" else "knight")
+	RunState.gold = 100
+	if id in ["gravedigger_shop","candle_seller","curse_forge"]:
+		RunState.recruit_companion("ranger","Study")
+		RunState.recruit_companion("mage","Study")
+	if id=="last_signal": RunState.activate_wizard_debt()
+	if id=="bone_tax": RunState.record_castle_fact(RunState.CASTLE_FACT_RATIONS,"false_weights")
+	if id=="wizard_tithe": RunState.set_event_outcome("debtor_bones","safe")
+	RunState.current_offer_ids.assign([id,"moon_seal" if id=="ash_rest" else "ash_rest"])
+	tree.change_scene_to_file("res://scenes/table/table.tscn")
+	await tree.scene_changed
+	var table := tree.current_scene
+	get_viewport().warp_mouse(Vector2(24,407))
+	for i in 50:
+		await tree.process_frame
+		if i>15 and table.can_open_table_modal(): break
+	if not table.can_open_table_modal(): return fail("table locked")
+	var stage := table.get_node_or_null("DealerHall")
+	if stage==null: return fail("3D table requires a display")
+	var camera: Camera3D = stage.camera
+	var pose := camera.global_transform
+	var lens := camera.fov
+	var button: Button = table.offer_buttons[0]
+	if button.get_meta("card_id","") != id: return fail("missing offer")
+	button.pressed.emit()
+	var event: Node
+	for i in 100:
+		await _frame()
+		event = table.get_node_or_null("TableEncounter")
+		if event!=null: break
+	if event==null: return fail("no event "+id)
+	var notice := tree.root.get_node_or_null("AchievementNotice")
+	var cards: Array = event.choice_view._cards
+	var warnings := 0
+	if cards.size() not in [3,4]: return fail("unexpected choice count")
+	print("TITLE ",event.get_node("Title").text if id=="whispering_well" else event.title_label.text)
+	for b: Button in cards:
+		print("OPTION ",b.disabled," ",b.accessibility_description.replace("\n"," / "))
+	if cards[slot].disabled: return fail("disabled fixture")
+	var close := SubViewport.new()
+	close.size = Vector2i(960,540)
+	close.world_3d = camera.get_world_3d()
+	close.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child(close)
+	var macro := Camera3D.new()
+	macro.cull_mask = camera.cull_mask
+	macro.environment = camera.environment
+	close.add_child(macro)
+	# One fixed, higher three-quarter view. Keep the elbows' entry and
+	# both wrists in frame even when pulling two handles apart.
+	macro.position = Vector3(0,3.90,2.75)
+	var high := id in ["whispering_well","moon_seal","blood_ledger","faceless_card","curse_forge","wizard_tithe","last_signal"]
+	macro.look_at(Vector3(0,1.98 if high else 1.84,-1.5))
+	macro.fov = 46.0
+	macro.current = true
+	var begin := 42
+	var props := stage.get_node("RitualProps")
+	if OS.get_environment("WIZARD_PAIR")!="a":
+		if props.grip.TASKS.size()!=LIVE.EVENTS.size(): return fail("unexpected grip inventory")
+		for story_id in LIVE.EVENTS:
+			if not props.grip.TASKS.has(story_id) or props.grip.TASKS[story_id].size()!=2: return fail("missing hand pair")
+	var path := FileAccess.open(out.path_join("motion.tsv"),FileAccess.WRITE)
+	var board := get_viewport()
+	var capture := OS.get_environment("CHECK_ONLY")!="1"
+	print("FRAMES ",begin," 155")
+	for i in 156:
+		var film := capture and i>=begin
+		if film: close.render_target_update_mode = SubViewport.UPDATE_ONCE
+		await _frame()
+		if live and (not camera.global_transform.is_equal_approx(pose) or not is_equal_approx(camera.fov,lens)):
+			return fail("camera drift")
+		if film:
+			if board.get_texture().get_image().save_jpg(out.path_join("play%03d.jpg"%(i-begin)),.97)!=OK: return fail("wide output")
+			if close.get_texture().get_image().save_jpg(out.path_join("near%03d.jpg"%(i-begin)),.97)!=OK: return fail("close output")
+		var rig: Skeleton3D = stage.body_study.rig
+		var row := PackedStringArray([str(i)])
+		for h in 2:
+			for joint: int in [stage.body_study.elbows[h],stage.body_study.wrists[h]]:
+				var pos := rig.to_global(rig.get_bone_global_pose(joint).origin)
+				if not pos.is_finite(): return fail("non-finite pose")
+				row.append("%.5f %.5f %.5f"%[pos.x,pos.y,pos.z])
+			for finger in 5:
+				var pad: Vector3 = props.grip.pad(h,finger)
+				if not pad.is_finite(): return fail("non-finite contact")
+				row.append("%.5f %.5f %.5f"%[pad.x,pad.y,pad.z])
+		for h in 2:
+			var shoulder := rig.get_bone_parent(stage.body_study.elbows[h])
+			var pivot := rig.to_global(rig.get_bone_global_pose(shoulder).origin)
+			if not pivot.is_finite(): return fail("non-finite shoulder")
+			row.append("%.6f %.6f %.6f"%[pivot.x,pivot.y,pivot.z])
+		path.store_line(" ".join(row))
+		if notice!=null and i>=2 and notice._panel.is_visible_in_tree():
+			return fail("achievement obscures the event")
+		if i==46: cards[slot].grab_focus()
+		if i==57 and live:
+			for b: Button in cards:
+				var page := b.get_node("TablePrint") as Control
+				if not page.is_visible_in_tree() or not Rect2(0,0,1280,720).encloses(page.get_global_rect()): return fail("paper bounds")
+				for label in page.get_children():
+					if label is Label and label.get_line_count()*label.get_line_height()>label.size.y:
+						print("OVERFLOW ",label.name," ",label.text)
+						warnings += 1
+		if i==76:
+			if not cards[slot].has_focus(): return fail("focus")
+			seed(715)
+			var key := InputEventKey.new()
+			key.keycode = KEY_ENTER
+			key.pressed = true
+			get_viewport().push_input(key,true)
+			var up := key.duplicate() as InputEventKey
+			up.pressed = false
+			get_viewport().push_input(up,true)
+	path.close()
+	close.queue_free()
+	if live:
+		var deal := stage.get_node("KeeperDeal")
+		var full := (1<<cards.size())-1
+		var rest := full^(1<<slot)
+		print("CONTACT ",deal.rolled_out," ",deal.pressed_mask," ",deal.rolled_in," ",deal.contact_error," ",props.contact)
+		if deal.rolled_out!=full or deal.rolled_in!=rest or deal.pressed_mask!=rest or deal.collected!=rest or deal.chosen!=slot or deal.contact_error>0.012 or deal.press_error>9.0: return fail("deal")
+		if props.contact<=0.0: return fail("missing prop contact")
+		if OS.get_environment("WIZARD_PAIR")!="a" and not check_contact(id,props): return fail("attachment "+id)
+		for n in cards.size():
+			if cards[n].get_node("TablePrint").visible!=(n==slot): return fail("kept wrong print")
+	if RunState.has_active_card() or RunState.cards_resolved!=1 or not (event._resolved if id=="whispering_well" else event.resolved): return fail("resolve")
+	if not event.continue_button.visible or event.continue_button.disabled: return fail("continue")
+	print("RESULT ",id," ",slot," ",RunState.gold," ",RunState.party_roles," ",RunState.get_event_outcome(id)," ",RunState.party_hp_bonus," ",RunState.party_damage_bonus," ",RunState.artifact_ids," ",RunState.has_jack_companion()," ",RunState.wizard_debt_active)
+	print("RECEIPT ",event.result_label.text.replace("\n"," / "))
+	print("TRAVEL ",not event.travel_context.is_empty())
+	event.continue_button.pressed.emit()
+	for i in 440:
+		await _frame()
+		# SceneTransition waits for real frame_post_draw notifications.
+		# The verification pass has no movie, but must still present its fades.
+		if not capture and i%8==0:
+			RenderingServer.force_draw(true,1.0/24.0)
+		if not is_instance_valid(event) and tree.current_scene!=null:
+			if tree.current_scene.scene_file_path!="res://scenes/table/table.tscn": return fail("return route")
+			print("RETURN ",tree.current_scene.scene_file_path)
+			if warnings>0: return fail("overflow")
+			print("STORY_PASS ",id)
+			tree.quit()
+			return
+	fail("did not return")
+
+
+# Keep the scene tolerances used by the dedicated playback tests.
+func check_contact(id: String, props: Node) -> bool:
+	var limit := .055
+	var gap := 0.0
+	match id:
+		"whispering_well":
+			print("WELL_SAMPLES ",props.carry_samples," ",props.crank_samples," ",props.carry_error," ",props.crank_error)
+			gap = maxf(props.carry_error,props.crank_error)
+			if props.carry_samples<12 or props.crank_samples<20: return false
+		"lost_purse":
+			gap = maxf(props.purse.error.x,props.purse.error.y)
+			limit = .06
+		"black_altar":
+			gap = props.rite.hand_error
+			limit = .065
+		"chained_prisoner":
+			gap = props.irons.grip_error
+			limit = .085
+			if props.irons.key_error>.042: return false
+		"last_camp":
+			gap = maxf(props.hearth.grip_error.x,props.hearth.grip_error.y)
+			limit = .065
+		_:
+			var keys := ["lunar","crypt","faceless","ledger","crown","embers","bond","span","banner","footwear"]
+			var index := LIVE.ACT_ONE.IDS.find(id)
+			if index<0: return false
+			var action: RefCounted = props.get(keys[index] if index<keys.size() else "cabinet")
+			gap = maxf(action.grip_error[0],action.grip_error[1])
+			print("CONTACT_SAMPLES ",action.samples)
+			if mini(action.samples[0],action.samples[1])<=0: return false
+			if id=="blood_ledger" and (action.trace_error>.003 or action.trace_samples<7): return false
+	print("ANCHOR ",id," ",gap," limit=",limit)
+	return is_finite(gap) and gap<=limit

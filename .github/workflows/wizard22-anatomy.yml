@@ -1,0 +1,72 @@
+name: WIZARD 2.2 · Anatomy
+on:
+  push:
+    branches: ['study/wizard-2-2-anatomy']
+    paths:
+      - '.github/workflows/wizard22-anatomy.yml'
+      - 'scripts/qa/wizard22_*.gd'
+      - 'scripts/event/*.gd'
+permissions:
+  contents: read
+jobs:
+  film:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {batch: 0, events: 'whispering_well lost_purse black_altar'}
+          - {batch: 1, events: 'chained_prisoner last_camp moon_seal'}
+          - {batch: 2, events: 'echo_crypt faceless_card blood_ledger'}
+          - {batch: 3, events: 'broken_crown ash_rest jack'}
+          - {batch: 4, events: 'rattling_bridge banner_seamstress borrowed_boots'}
+          - {batch: 5, events: 'gravedigger_shop candle_seller curse_forge'}
+          - {batch: 6, events: 'bone_tax false_weights debtor_bones'}
+          - {batch: 7, events: 'wizard_tithe unsent_letters last_signal'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 21
+    env:
+      EVENTS: ${{ matrix.events }}
+      TAKE: before
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: smart
+      - name: Film both cameras and trace shoulder, elbow, wrist and finger positions
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          dir="$RUNNER_TEMP/takes"
+          mkdir -p "$dir"
+          echo "$GITHUB_SHA" > "$dir/source.txt"
+          encoder=ffmpeg
+          if ! command -v ffmpeg; then
+            python3 -m pip install -q --disable-pip-version-check --target "$RUNNER_TEMP/encoder" imageio-ffmpeg==0.6.0
+            encoder=$(PYTHONPATH="$RUNNER_TEMP/encoder" python3 -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')
+          fi
+          sed -i '/^AchievementNotice=/a AnatomyFilm="*res://scripts/qa/wizard22_film.gd"' project.godot
+          status=0
+          for STORY in $EVENTS; do
+            export STORY LIBGL_ALWAYS_SOFTWARE=1 XDG_DATA_HOME="$RUNNER_TEMP/profiles/$STORY" RITUAL="$dir/$STORY"
+            mkdir -p "$RITUAL"
+            timeout 350s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 960x540 2>&1 | tee "$RITUAL/play.log" || status=1
+            grep -F "STORY_PASS $STORY" "$RITUAL/play.log" || status=1
+            if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$RITUAL/play.log"; then status=1; fi
+            for lens in play near; do
+              if test -f "$RITUAL/${lens}113.jpg"; then
+                "$encoder" -v error -y -framerate 24 -i "$RITUAL/$lens%03d.jpg" -an -vf 'scale=in_range=full:out_range=limited,format=yuv420p' -c:v libx264 -crf 14 -preset veryfast "$RITUAL/$lens.mp4"
+                rm "$RITUAL"/"$lens"*.jpg
+              else
+                status=1
+              fi
+            done
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: before-${{ matrix.batch }}
+          retention-days: 7
+          compression-level: 0
+          path: ${{ runner.temp }}/takes/
