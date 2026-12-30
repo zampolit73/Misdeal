@@ -59,9 +59,12 @@ func start() -> void:
 	macro.cull_mask = camera.cull_mask
 	macro.environment = camera.environment
 	close.add_child(macro)
-	macro.position = Vector3(0,3.51,1.68)
-	macro.look_at(Vector3(0,1.44,-1.55))
-	macro.fov = 34.5
+	# One fixed, higher three-quarter view. Keep the elbows' entry and
+	# both wrists in frame even when pulling two handles apart.
+	macro.position = Vector3(0,3.90,2.75)
+	var high := id in ["whispering_well","moon_seal","blood_ledger","faceless_card","curse_forge","wizard_tithe","last_signal"]
+	macro.look_at(Vector3(0,1.89 if high else 1.62,-1.5))
+	macro.fov = 44.5
 	macro.current = true
 	var begin := 0 if id in ["whispering_well","jack","blood_ledger","debtor_bones"] else 42
 	var props := stage.get_node("RitualProps")
@@ -120,7 +123,7 @@ func start() -> void:
 		print("CONTACT ",deal.rolled_out," ",deal.pressed_mask," ",deal.rolled_in," ",deal.contact_error," ",props.contact)
 		if deal.rolled_out!=full or deal.rolled_in!=rest or deal.pressed_mask!=rest or deal.collected!=rest or deal.chosen!=slot or deal.contact_error>0.012 or deal.press_error>9.0: return fail("deal")
 		if props.contact<=0.0: return fail("missing prop contact")
-		if not check_contact(id,props): return fail("attachment "+id)
+		if OS.get_environment("WIZARD_PAIR")!="a" and not check_contact(id,props): return fail("attachment "+id)
 		for n in cards.size():
 			if cards[n].get_node("TablePrint").visible!=(n==slot): return fail("kept wrong print")
 	if RunState.has_active_card() or RunState.cards_resolved!=1 or not event.resolved: return fail("resolve")
@@ -128,6 +131,11 @@ func start() -> void:
 	print("RESULT ",id," ",slot," ",RunState.gold," ",RunState.party_roles," ",RunState.get_event_outcome(id)," ",RunState.party_hp_bonus," ",RunState.party_damage_bonus," ",RunState.artifact_ids," ",RunState.has_jack_companion()," ",RunState.wizard_debt_active)
 	print("RECEIPT ",event.result_label.text.replace("\n"," / "))
 	print("TRAVEL ",not event.travel_context.is_empty())
+	if not OS.get_environment("WIZARD_PAIR").is_empty():
+		if warnings>0: return fail("overflow")
+		print("CONTACT_PASS ",id)
+		tree.quit()
+		return
 	event.continue_button.pressed.emit()
 	for i in 440:
 		await RenderingServer.frame_post_draw

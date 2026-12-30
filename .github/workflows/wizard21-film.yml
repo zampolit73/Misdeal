@@ -26,10 +26,12 @@ jobs:
       EVENTS: ${{ matrix.events }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 12
       - uses: ./.github/actions/forge-import
         with:
           mode: smart
-      - name: Capture the live offer, choice, hands and return
+      - name: Capture paired Keeper performances with both wrists in view
         shell: bash
         run: |
           set -euo pipefail
@@ -41,21 +43,34 @@ jobs:
           sed -i '/^AchievementNotice=/a EventFilm="*res://scripts/qa/wizard21_film.gd"' project.godot
           mkdir -p "$RUNNER_TEMP/takes"
           echo "$GITHUB_SHA" > "$RUNNER_TEMP/takes/source.txt"
+          # Swap only the four tracked runtime files in a disposable checkout.
+          # Both passes use the same driver and a separate, empty player profile.
           status=0
-          for STORY in $EVENTS; do
-            export STORY LIBGL_ALWAYS_SOFTWARE=1 XDG_DATA_HOME="$RUNNER_TEMP/profiles/$STORY" RITUAL="$RUNNER_TEMP/takes/$STORY"
-            mkdir -p "$RITUAL"
-            timeout 350s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 960x540 2>&1 | tee "$RITUAL/play.log" || status=1
-            grep -F "STORY_PASS $STORY" "$RITUAL/play.log" || status=1
-            if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$RITUAL/play.log"; then status=1; fi
-            for lens in play near; do
-              if test -f "$RITUAL/${lens}000.jpg"; then
-                ffmpeg -v error -y -framerate 24 -i "$RITUAL/$lens%03d.jpg" -an -vf 'scale=in_range=full:out_range=limited,format=yuv420p' -c:v libx264 -crf 14 -preset veryfast "$RITUAL/$lens.mp4"
-                rm "$RITUAL"/"$lens"*.jpg
-              else
-                status=1
-              fi
+          baseline=feca0817d48862566b2dedeeb0db93676e642cca
+          for side in a b; do
+            rev="$GITHUB_SHA"
+            if test "$side" = a; then rev="$baseline"; fi
+            git restore --source="$rev" -- scripts/event/{ritual_grasp,table_ritual,tarot_deal,cabinet_stage}.gd
+            echo "$rev" > "$RUNNER_TEMP/takes/$side.txt"
+            export WIZARD_PAIR="$side"
+            for STORY in $EVENTS; do
+              export STORY LIBGL_ALWAYS_SOFTWARE=1 XDG_DATA_HOME="$RUNNER_TEMP/profiles/$side/$STORY" RITUAL="$RUNNER_TEMP/takes/$side/$STORY"
+              mkdir -p "$RITUAL"
+              timeout 350s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 960x540 2>&1 | tee "$RITUAL/play.log" || status=1
+              grep -F "CONTACT_PASS $STORY" "$RITUAL/play.log" || status=1
+              if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$RITUAL/play.log"; then status=1; fi
+              for lens in play near; do
+                if test -f "$RITUAL/${lens}000.jpg"; then
+                  ffmpeg -v error -y -framerate 24 -i "$RITUAL/$lens%03d.jpg" -an -vf 'scale=in_range=full:out_range=limited,format=yuv420p' -c:v libx264 -crf 14 -preset veryfast "$RITUAL/$lens.mp4"
+                  rm "$RITUAL"/"$lens"*.jpg
+                else
+                  status=1
+                fi
+              done
             done
+          done
+          for STORY in $EVENTS; do
+            diff <(grep -E '^(RESULT |TITLE |RECEIPT |TRAVEL )' "$RUNNER_TEMP/takes/a/$STORY/play.log") <(grep -E '^(RESULT |TITLE |RECEIPT |TRAVEL )' "$RUNNER_TEMP/takes/b/$STORY/play.log") || status=1
           done
           exit "$status"
       - uses: actions/upload-artifact@v4
