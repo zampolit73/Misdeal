@@ -1,6 +1,16 @@
 extends SceneTree
 const PROFILE := preload("res://scripts/battle/living_arena_profile.gd")
+const SQUARE_PLATE := "res://assets/pixel/battle/arenas/firing_square_v1.webp"
+const SQUARE_FLOOR := Rect2i(300, 444, 701, 117)
+
+
 func _initialize() -> void:
+	# An assertion interrupts the call before it can quit. Default to failure
+	# so a bad capture cannot leave this headless SceneTree running forever.
+	quit(0 if _audit() else 1)
+
+
+func _audit() -> bool:
 	var args := OS.get_cmdline_user_args()
 	var base := args[0]
 	var v2 := args.has("--v2")
@@ -39,13 +49,26 @@ func _initialize() -> void:
 				var difference := absf(a.r-b.r)+absf(a.g-b.g)+absf(a.b-b.b)
 				if difference>0.001: moving+=1
 				max_delta=maxf(max_delta,difference)
-				var protected := y>=356 and y<=540 if id=="black_crossing" else y>=444 and y<=560 and x>=300 and x<=1000
+				var protected := y>=356 and y<=540 if id=="black_crossing" else SQUARE_FLOOR.has_point(Vector2i(x, y))
 				if v2: protected = y >= 380
 				if v3: protected = y >= PROFILE.V3_FLOOR_Y
 				if protected and original.get_pixel(x,y)!=b: protected_changes+=1
 		assert(moving>10,"Not a static mockup: "+id)
-		assert(protected_changes==0,"Protected floor pixels changed: "+id+" "+str(protected_changes))
-		results.append({"arena":id,"changed_sample_pixels":moving,"max_rgb_sum_delta":max_delta,"protected_floor_changes":protected_changes,"sampling_step":2})
+		var row := {"arena":id,"changed_sample_pixels":moving,"max_rgb_sum_delta":max_delta,"sampling_step":2}
+		if id == "firing_square" and _is_wet_square(original):
+			# Approved V2 lights animate on the stones. Both endpoints must
+			# keep every patch of paving aligned with the unlit source.
+			var initial := first.get_region(SQUARE_FLOOR).get_data()
+			assert(protected_changes > 0 and initial != last.get_region(SQUARE_FLOOR).get_data(), "Missing reflections")
+			for sample: Image in [first, last]:
+				if not _paving_aligned(original, sample):
+					return false
+			row["lit_floor_changes"] = protected_changes
+			row["paving_aligned"] = true
+		else:
+			assert(protected_changes==0,"Protected floor pixels changed: "+id+" "+str(protected_changes))
+			row["protected_floor_changes"] = protected_changes
+		results.append(row)
 	if v2:
 		var phase_i := Image.load_from_file(base.path_join("warden_phase_i.webp"))
 		var phase_ii := Image.load_from_file(base.path_join("warden_phase_ii.webp"))
@@ -60,4 +83,39 @@ func _initialize() -> void:
 	var file := FileAccess.open(base.path_join("pixel_audit.json"),FileAccess.WRITE)
 	file.store_string(JSON.stringify(results,"\t"))
 	print("LIVING_PIXEL_AUDIT_PASS: ",results)
-	quit()
+	return true
+
+
+func _is_wet_square(original: Image) -> bool:
+	# Archived pilot captures and the fallback keep the strict static test.
+	var plate := Image.new()
+	if plate.load_webp_from_buffer(FileAccess.get_file_as_bytes(SQUARE_PLATE)) != OK:
+		return false
+	plate.convert(original.get_format())
+	return plate.get_size() == original.get_size() and plate.get_data() == original.get_data()
+
+
+func _edge(image: Image, x: int, y: int) -> int:
+	# A discrete Laplacian rejects a local brightness offset.
+	return 4 * image.get_pixel(x, y).g8 - image.get_pixel(x - 1, y).g8 - image.get_pixel(x + 1, y).g8 \
+		- image.get_pixel(x, y - 1).g8 - image.get_pixel(x, y + 1).g8
+
+
+func _paving_aligned(plate: Image, lit: Image) -> bool:
+	# Compare the joint pattern at the authored position against each
+	# one-pixel neighbour. A missing or flat patch also fails this test.
+	const OFFSETS := [Vector2i.ZERO, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
+	for top in range(SQUARE_FLOOR.position.y, SQUARE_FLOOR.end.y, 39):
+		for left in range(SQUARE_FLOOR.position.x, SQUARE_FLOOR.end.x, 64):
+			var error := PackedInt32Array([0, 0, 0, 0, 0])
+			for y in range(top, mini(top + 39, SQUARE_FLOOR.end.y)):
+				for x in range(left, mini(left + 64, SQUARE_FLOOR.end.x)):
+					var base := _edge(plate, x, y)
+					for i in OFFSETS.size():
+						var d: Vector2i = OFFSETS[i]
+						error[i] += absi(base - _edge(lit, x + d.x, y + d.y))
+			for i in range(1, error.size()):
+				if error[0] >= error[i]:
+					push_error("Firing Square paving displaced near %s" % Vector2i(left, top))
+					return false
+	return true
