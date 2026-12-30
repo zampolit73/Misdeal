@@ -2,7 +2,7 @@ name: Combat Diversity (QA mechanics)
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'qa/combat-diversity-10']
+    branches: [main, 'qa/act1-arena-checks-1230', 'qa/combat-diversity-10']
     paths:
       - '.github/workflows/combat-diversity.yml'
       - 'scripts/dev/combat_diversity*'
@@ -77,15 +77,15 @@ jobs:
         run: |
           set -euo pipefail
           XDG_DATA_HOME=$(mktemp -d) timeout 600s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/combat_diversity_kennels_audit.gd 2>&1 | tee "$RUNNER_TEMP/diversity-kennels.log"
-          grep -F 'DIVERSITY16_RESULT {"cases":80,"checks":1461,"failures":0,"pairs":40}' "$RUNNER_TEMP/diversity-kennels.log"
-          test "$(grep -c '^DIVERSITY16_CASE ' "$RUNNER_TEMP/diversity-kennels.log")" = 80
+          grep -F 'DIVERSITY16_RESULT {"cases":82,"checks":1500,"failures":0,"pairs":41}' "$RUNNER_TEMP/diversity-kennels.log"
+          test "$(grep -c '^DIVERSITY16_CASE ' "$RUNNER_TEMP/diversity-kennels.log")" = 82
           if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/diversity-kennels.log"; then exit 1; fi
       - name: Matched Guard Kennels arena art audit
         run: |
           set -euo pipefail
           XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/combat_diversity_kennels_art_audit.gd 2>&1 | tee "$RUNNER_TEMP/diversity-kennels-art.log"
-          grep -F 'DIVERSITY17_RESULT {"cases":16,"checks":235,"failures":0,"matched":12}' "$RUNNER_TEMP/diversity-kennels-art.log"
-          test "$(grep -c '^DIVERSITY17_CASE ' "$RUNNER_TEMP/diversity-kennels-art.log")" = 16
+          grep -F 'DIVERSITY17_RESULT {"cases":24,"checks":346,"failures":0,"matched":18}' "$RUNNER_TEMP/diversity-kennels-art.log"
+          test "$(grep -c '^DIVERSITY17_CASE ' "$RUNNER_TEMP/diversity-kennels-art.log")" = 24
           if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/diversity-kennels-art.log"; then exit 1; fi
       - name: Matched Shattered Chapel A/B audit
         run: |
@@ -156,7 +156,7 @@ jobs:
         run: |
           set -euo pipefail
           XDG_DATA_HOME=$(mktemp -d) timeout 600s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/combat_diversity_kennels_rest_audit.gd 2>&1 | tee "$RUNNER_TEMP/diversity-kennels-rest.log"
-          test "$(grep -c '^DIVERSITY27_CASE ' "$RUNNER_TEMP/diversity-kennels-rest.log")" = 120
+          test "$(grep -c '^DIVERSITY27_CASE ' "$RUNNER_TEMP/diversity-kennels-rest.log")" = 123
           grep -F 'DIVERSITY27_SUMMARY ' "$RUNNER_TEMP/diversity-kennels-rest.log"
           grep -F 'DIVERSITY27_RESULT ' "$RUNNER_TEMP/diversity-kennels-rest.log"
           if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/diversity-kennels-rest.log"; then exit 1; fi

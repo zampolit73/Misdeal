@@ -66,7 +66,7 @@ func _verify_fixture(b: Control, key: String, session: Node) -> bool:
 	var mage: BattleUnit=heroes.mage
 	var knight: BattleUnit=heroes.knight
 	var front_y: float=FIXTURE.CASES[key].y
-	ok=_check(mage.position.is_equal_approx(Vector2(513.0,464.0+7.0*front_y)) and knight.position.is_equal_approx(Vector2(458.595,471.0-7.0*front_y)),"exact verified legal positions") and ok
+	ok=_check(mage.position.is_equal_approx(Vector2(513.0,464.0+7.0*front_y)) and knight.position.is_equal_approx(Vector2(458.595 if key=="positive" else 442.8,471.0-7.0*front_y)),"exact verified legal positions") and ok
 	ok=_check(mage.placement_enabled and knight.placement_enabled and not mage._overlaps_friendly_unit() and not knight._overlaps_friendly_unit(),"legal placement") and ok
 	var mo: Array=plan.plans.mage.orders
 	var ko: Array=plan.plans.knight.orders
@@ -84,16 +84,20 @@ func _fight(b: Control, key: String) -> void:
 	var old := {}
 	var old_phase := court.phase
 	var strict := 0
+	var retained := 0
 	b.combat_plan_controller.ui.start_button.pressed.emit()
 	for i in range(3600):
 		await process_frame
 		if not is_instance_valid(b): break
 		var mark: BattleUnit=court.marked_hero
-		if court.phase=="active" and old_phase=="warning" and is_instance_valid(mark) and mark.alive and mark.visual_role=="knight":
+		if court.phase=="active" and old_phase=="warning" and is_instance_valid(mark) and mark.alive:
 			for guard: BattleUnit in court.bailiffs:
 				var before: BattleUnit=old.get(guard.get_instance_id()) as BattleUnit
 				if guard.alive and is_instance_valid(before) and before.alive and before.visual_role=="mage" and guard.target==mark:
-					strict+=1
+					if mark.visual_role=="knight":
+						strict+=1
+					elif before==mark:
+						retained+=1
 		old.clear()
 		for guard: BattleUnit in court.bailiffs:
 			if guard.alive and is_instance_valid(guard.target) and guard.target.alive:
@@ -101,6 +105,7 @@ func _fight(b: Control, key: String) -> void:
 		old_phase=court.phase
 		if b.battle_finished: break
 	_check(is_instance_valid(b) and b.battle_finished and root.get_node("RunState").last_battle_won,"real natural win "+key)
+	_check(retained==(2 if key=="negative" else 0),"live Mage retained at verdict "+key+" count="+str(retained))
 	_check(strict==(2 if key=="positive" else 0) and court.bailiff_redirects==(2 if key=="positive" else 0),"expected strict live-to-live result "+key+" count="+str(strict))
 	print("COURT133_CASE ",key," strict=",strict," redirects=",court.bailiff_redirects)
 

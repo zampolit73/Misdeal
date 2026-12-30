@@ -2,7 +2,7 @@ extends SceneTree
 ## Actual F6 battle and real tactical planner. Controlled boundary tests are
 ## never included in naturally observed combat telemetry.
 const HUB := "res://scenes/dev/qa_hub.tscn"
-const PRESETS := preload("res://scripts/battle/planning/battle_plan_presets.gd")
+const KENNELS := preload("res://scripts/dev/combat_diversity_kennels_audit.gd")
 const PARTIES := [["knight"],["ranger"],["mage"],["knight","mage"],["ranger","mage"],["ranger","jack"],["knight","ranger","mage"],["ranger","knight","mage","jack"]]
 const CASE_SEED := 713
 var state: Node
@@ -203,37 +203,11 @@ func _death_boundary() -> void:
 		actor.combat_started = false
 	await _back()
 
-func _opening(b: Control, policy: String) -> void:
-	var controller: Node = b.combat_plan_controller
-	PRESETS.apply(controller.plans,"assault")
-	var heroes: Array[BattleUnit] = []
-	for actor: BattleUnit in b.units:
-		if actor.team == 0 and actor.visual_role != "jack":
-			heroes.append(actor)
-	for i in range(heroes.size()):
-		var actor := heroes[i]
-		var desired := Vector2(500.0-35.0*i,350.0+35.0*(i%2))
-		if policy == "spread" and heroes.size() > 1:
-			desired = Vector2(265.0,398.0) if i == heroes.size()-1 else Vector2(505.0-45.0*i,345.0+45.0*(i%2))
-			if i == heroes.size()-1:
-				controller.plans[actor.visual_role].orders.assign([PRESETS.step("defense","nearest","time",3),PRESETS.step("assault")])
-		if policy == "flank":
-			var other: BattleUnit = b.kennels_tactics.hounds[1]
-			var upper: bool = other.position.y < b.kennels_tactics.hounds[0].position.y
-			var region: Rect2 = actor.placement_regions[0]
-			var edge := region.position.y+actor.body_radius if upper else region.end.y-actor.body_radius
-			desired = Vector2(500.0-42.0*i,edge+23.0*i if upper else edge-23.0*i)
-			var order := PRESETS.step("hunt","farthest")
-			order.target = weakref(other)
-			controller.plans[actor.visual_role].orders.assign([order])
-		actor.position = actor._clamp_to_placement_regions(desired)
-		_check(actor.placement_enabled and actor.position == desired,"legal actual opening "+actor.visual_role)
-
 func _natural(candidate: String,formation: int,party: Array,policy: String) -> Dictionary:
 	var b := await _open(candidate,formation,party)
 	if b == null:
 		return {}
-	_opening(b,policy)
+	KENNELS.prepare_opening(b,policy,_check)
 	var h: Node2D = b.kennels_tactics
 	var start := _snapshot(b)
 	b.combat_plan_controller.start_planned_battle()
@@ -354,11 +328,20 @@ func _run() -> void:
 				continue
 			_check(a.start == b.start and a.start == c.start,"matched opposite-flank opening")
 			pairs += 1
+	# The same 40 historical openings as 1.6, plus its real escape control.
+	var split_a := await _natural("a",0,KENNELS.SPLIT_PARTY,"split_hunt")
+	var split_b := await _natural("b",0,KENNELS.SPLIT_PARTY,"split_hunt")
+	var split_c := await _natural("c",0,KENNELS.SPLIT_PARTY,"split_hunt")
+	if not split_a.is_empty() and not split_b.is_empty() and not split_c.is_empty():
+		_check(split_a.start == split_b.start and split_b.start == split_c.start,"matched split Hunt opening")
+		_check(not split_b.paths.is_empty() and split_b.paths[0].status == "miss"
+			and not split_c.paths.is_empty() and split_c.paths[0].status == "miss","rest does not alter first escape")
+		pairs += 1
 	_check(rows.any(func(r: Dictionary) -> bool: return r.candidate == "b" and r.lunge_hits > 0),"natural actual contact damage")
 	_check(rows.any(func(r: Dictionary) -> bool: return r.candidate == "b" and r.misses > 0),"natural escape from committed path")
 	_check(rows.any(func(r: Dictionary) -> bool: return r.candidate == "b" and r.intercepts > 0),"natural first occupant interception")
 	_check(rows.any(func(r: Dictionary) -> bool: return r.candidate == "b" and r.paths.any(func(p: Dictionary) -> bool: return p.hound == 0) and r.paths.any(func(p: Dictionary) -> bool: return p.hound == 1)),"natural both hounds participate")
-	_check(pairs == 40 and rows.size() == 120,"40 matched triples")
+	_check(pairs == 41 and rows.size() == 123,"41 matched triples")
 	var totals := {}
 	for row: Dictionary in rows:
 		var summary: Dictionary = totals.get(row.candidate, {"wins":0,"hp_loss":0.0,"warnings":0,"lunge_hits":0,"ordinary_hits":0,"misses":0,"intercepts":0,"rest_skips":0})

@@ -5,6 +5,7 @@ const HUB := "res://scenes/dev/qa_hub.tscn"
 const PRESETS := preload("res://scripts/battle/planning/battle_plan_presets.gd")
 const PARTIES := [["knight"],["ranger"],["mage"],["knight","mage"],["ranger","mage"],["ranger","jack"],["knight","ranger","mage"],["ranger","knight","mage","jack"]]
 const CASE_SEED := 713
+const SPLIT_PARTY := ["knight","mage"]
 var state: Node
 var session: Node
 var save: GDScript
@@ -203,7 +204,8 @@ func _death_boundary() -> void:
 		actor.combat_started = false
 	await _back()
 
-func _opening(b: Control, policy: String) -> void:
+# Also used by the arena art audit. Both checks must launch the same plan.
+static func prepare_opening(b: Control, policy: String, check: Callable) -> void:
 	var controller: Node = b.combat_plan_controller
 	PRESETS.apply(controller.plans,"assault")
 	var heroes: Array[BattleUnit] = []
@@ -217,23 +219,28 @@ func _opening(b: Control, policy: String) -> void:
 			desired = Vector2(265.0,398.0) if i == heroes.size()-1 else Vector2(505.0-45.0*i,345.0+45.0*(i%2))
 			if i == heroes.size()-1:
 				controller.plans[actor.visual_role].orders.assign([PRESETS.step("defense","nearest","time",3),PRESETS.step("assault")])
-		if policy == "flank":
+		if policy in ["flank","split_hunt"]:
 			var other: BattleUnit = b.kennels_tactics.hounds[1]
 			var upper: bool = other.position.y < b.kennels_tactics.hounds[0].position.y
 			var region: Rect2 = actor.placement_regions[0]
 			var edge := region.position.y+actor.body_radius if upper else region.end.y-actor.body_radius
 			desired = Vector2(500.0-42.0*i,edge+23.0*i if upper else edge-23.0*i)
+			if policy == "split_hunt" and actor.visual_role == "mage":
+				desired.x = 440.0
+				other = b.kennels_tactics.hounds[0]
 			var order := PRESETS.step("hunt","farthest")
 			order.target = weakref(other)
 			controller.plans[actor.visual_role].orders.assign([order])
 		actor.position = actor._clamp_to_placement_regions(desired)
-		_check(actor.placement_enabled and actor.position == desired,"legal actual opening "+actor.visual_role)
+		check.call(actor.placement_enabled and actor.position == desired,"legal actual opening "+actor.visual_role)
+	if policy == "split_hunt":
+		check.call(heroes.size() == 2 and heroes.all(func(u: BattleUnit) -> bool: return not u._overlaps_friendly_unit()),"separate legal lanes")
 
 func _natural(candidate: String,formation: int,party: Array,policy: String) -> Dictionary:
 	var b := await _open(candidate,formation,party)
 	if b == null:
 		return {}
-	_opening(b,policy)
+	prepare_opening(b,policy,_check)
 	var h: Node2D = b.kennels_tactics
 	var start := _snapshot(b)
 	b.combat_plan_controller.start_planned_battle()
@@ -314,10 +321,19 @@ func _run() -> void:
 				continue
 			_check(a.start == b.start,"matched opposite-flank opening")
 			pairs += 1
+	# Post-#171 the original trio can finish before the second warning.
+	# Keep all 40 pairs and require a real first-lunge miss in a separate pair.
+	var split_a := await _natural("a",0,SPLIT_PARTY,"split_hunt")
+	var split_b := await _natural("b",0,SPLIT_PARTY,"split_hunt")
+	if not split_a.is_empty() and not split_b.is_empty():
+		_check(split_a.start == split_b.start,"matched split Hunt opening")
+		_check(split_b.misses > 0 and not split_b.paths.is_empty() and split_b.paths[0].hound == 0
+			and split_b.paths[0].marked == "knight" and split_b.paths[0].status == "miss","Knight escapes first committed path")
+		pairs += 1
 	_check(rows.any(func(r: Dictionary) -> bool: return r.candidate == "b" and r.lunge_hits > 0),"natural actual contact damage")
 	_check(rows.any(func(r: Dictionary) -> bool: return r.candidate == "b" and r.misses > 0),"natural escape from committed path")
 	_check(rows.any(func(r: Dictionary) -> bool: return r.candidate == "b" and r.intercepts > 0),"natural first occupant interception")
 	_check(rows.any(func(r: Dictionary) -> bool: return r.candidate == "b" and r.paths.any(func(p: Dictionary) -> bool: return p.hound == 0) and r.paths.any(func(p: Dictionary) -> bool: return p.hound == 1)),"natural both hounds participate")
-	_check(pairs == 40,"40 paired natural cases")
+	_check(pairs == 41,"41 paired natural cases")
 	print("DIVERSITY16_RESULT "+JSON.stringify({"checks":checks,"failures":failures,"cases":rows.size(),"pairs":pairs}))
 	quit(0 if failures == 0 else 1)
