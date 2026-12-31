@@ -69,12 +69,13 @@ func _save(rig: Skeleton3D, bone: int) -> void:
 # Work from the prop clock. Waiting for a choice must not play an outcome
 # or accumulate a drift. The torso settles first and releases last.
 func _load(rig: Skeleton3D, elbows: Array[int], palms: Array[Transform3D],
-		head: int, cue: Vector3, age: float, after: float) -> void:
+		head: int, story: String, age: float, after: float, carry: float) -> void:
+	var cue: Vector3 = WEIGHT[story]
 	var settle := smoothstep(.12,.96,age)
 	var attack := smoothstep(.0,.34,after)
 	var pass_over := smoothstep(.36,.96,after)
 	var follow := 1.0-smoothstep(.99,1.67,after)
-	var load_amount := (.22*settle+.78*attack)*follow
+	var load_amount := (.22*settle+.78*attack)*follow + carry
 	if load_amount<=0.: return
 	var chest := rig.get_bone_parent(rig.get_bone_parent(elbows[0]))
 	_save(rig,chest)
@@ -82,6 +83,12 @@ func _load(rig: Skeleton3D, elbows: Array[int], palms: Array[Transform3D],
 	var lean := cue.z*load_amount
 	var side := lerpf(cue.x,cue.y,pass_over)*load_amount
 	var press := lean*(1.0-.34*pass_over)
+	if carry>0.:
+		# Brace forward, then draw the load back with the shoulders.
+		# A level altar has no twist. The well travels to screen left.
+		var lift := smoothstep(2.45,3.10,after)
+		side = -.21*lift*carry if story=="whispering_well" else 0.
+		press = lean*lerpf(.87,-.28,lift)
 	var pitch := .155*press
 	var twist := -.148*side
 	var bank := -.082*side
@@ -108,7 +115,7 @@ func _load(rig: Skeleton3D, elbows: Array[int], palms: Array[Transform3D],
 
 
 func solve(rig: Skeleton3D, elbows: Array[int], wrists: Array[int], head := -1,
-		story := "", age := 0., after := -1.) -> void:
+		story := "", age := 0., after := -1., carry := 0.) -> void:
 	if not _bones.is_empty(): return
 	# Cache both grips before moving their shared parent.
 	var palms: Array[Transform3D] = []
@@ -119,7 +126,7 @@ func solve(rig: Skeleton3D, elbows: Array[int], wrists: Array[int], head := -1,
 		_save(rig,elbow)
 		_save(rig,wrists[hand])
 	if head>=0 and WEIGHT.has(story):
-		_load(rig,elbows,palms,head,WEIGHT[story],age,after)
+		_load(rig,elbows,palms,head,story,age,after,carry)
 	for hand in 2:
 		var elbow := elbows[hand]
 		var flare := FLARE

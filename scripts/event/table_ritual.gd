@@ -455,7 +455,7 @@ func _process(delta: float) -> void:
 	# The prop and the returning cards can both write the same wrist.
 	# Only the final pose owns elbow placement.
 	var actor = stage.body_study
-	actor.event_arms.solve(actor.rig,actor.elbows,actor.wrists,actor.head,id,prop_age,after)
+	actor.event_arms.solve(actor.rig,actor.elbows,actor.wrists,actor.head,id,prop_age,after,prop.grip.carry_load)
 	if id in ACT_ONE.FINALE and prop.visible:
 		prop.cabinet.trace()
 	if id=="borrowed_boots" and prop.visible:

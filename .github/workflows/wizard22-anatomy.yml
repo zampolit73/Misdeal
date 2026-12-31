@@ -15,23 +15,27 @@ jobs:
       matrix:
         include:
           - {batch: 0, events: 'whispering_well lost_purse black_altar', grips: 'borrowed_boots:1 borrowed_boots:2'}
-          - {batch: 1, events: 'chained_prisoner last_camp moon_seal', grips: 'candle_seller:1 candle_seller:2'}
-          - {batch: 2, events: 'echo_crypt faceless_card blood_ledger', grips: 'candle_seller:3'}
-          - {batch: 3, events: 'broken_crown ash_rest jack', grips: 'curse_forge:1 curse_forge:2'}
-          - {batch: 4, events: 'borrowed_boots rattling_bridge banner_seamstress'}
-          - {batch: 5, events: 'candle_seller gravedigger_shop false_weights'}
-          - {batch: 6, events: 'curse_forge bone_tax debtor_bones'}
-          - {batch: 7, events: 'wizard_tithe unsent_letters last_signal', grips: 'curse_forge:3'}
+          - {batch: 1, events: 'chained_prisoner last_camp moon_seal', grips: 'candle_seller:1 candle_seller:2', carry: 'before_whispering_well'}
+          - {batch: 2, events: 'echo_crypt faceless_card blood_ledger', grips: 'candle_seller:3', carry: 'whispering_well:0'}
+          - {batch: 3, events: 'broken_crown ash_rest jack', grips: 'curse_forge:1 curse_forge:2', carry: 'black_altar:1'}
+          - {batch: 4, events: 'borrowed_boots rattling_bridge banner_seamstress', carry: 'before_black_altar'}
+          - {batch: 5, events: 'candle_seller gravedigger_shop false_weights', carry: 'black_altar:2'}
+          - {batch: 6, events: 'curse_forge bone_tax debtor_bones', carry: 'whispering_well:2'}
+          - {batch: 7, events: 'wizard_tithe unsent_letters last_signal', grips: 'curse_forge:3', carry: 'black_altar:3'}
     runs-on: ubuntu-latest
     timeout-minutes: 21
     env:
       EVENTS: ${{ matrix.events }}
       GRIP_STUDY: ${{ contains(github.event.head_commit.message, '[grips]') }}
       EXTRA: ${{ matrix.grips || '' }}
+      CARRY_STUDY: ${{ contains(github.event.head_commit.message, '[carry]') }}
+      CARRY_TAKE: ${{ matrix.carry || '' }}
       # Always check all 24 routes. Select the takes needing camera readback.
       FILM_ONLY: ${{ contains(github.event.head_commit.message, '[grips]') && 'borrowed_boots candle_seller curse_forge' || (contains(github.event.head_commit.message, '[dice]') && 'debtor_bones' || '') }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: ${{ (contains(github.event.head_commit.message, '[carry]') && startsWith(matrix.carry || '', 'before_')) && 2 || 1 }}
       - uses: ./.github/actions/forge-import
         with:
           mode: smart
@@ -50,16 +54,33 @@ jobs:
           fi
           sed -i '/^AchievementNotice=/a AnatomyFilm="*res://scripts/qa/wizard22_film.gd"' project.godot
           status=0
-          if [[ "$GRIP_STUDY" == true ]]; then EVENTS="$EVENTS $EXTRA"; fi
+          if [[ "$CARRY_STUDY" == true ]]; then
+            EVENTS="$EVENTS $CARRY_TAKE"
+            FILM_ONLY="whispering_well black_altar"
+          elif [[ "$GRIP_STUDY" == true ]]; then
+            EVENTS="$EVENTS $EXTRA"
+          fi
           for take in $EVENTS; do
             export STORY="${take%%:*}" LIBGL_ALWAYS_SOFTWARE=1
             name="${take/:/_}"
             export XDG_DATA_HOME="$RUNNER_TEMP/profiles/$name" RITUAL="$dir/$name"
             mkdir -p "$RITUAL"
-            unset GRIP_SLOT
+            unset GRIP_SLOT CARRY_SLOT
+            # A control always runs last, in a fresh player process.
+            # Keep the same capture code and restore the parent's event scripts.
+            if [[ "$take" == before_* ]]; then
+              export STORY="${take#before_}"
+              git rev-parse HEAD^ > "$RITUAL/control.txt"
+              git restore --source=HEAD^ -- scripts/event
+            fi
             export CHECK_ONLY=0
             if [[ "$take" == *:* ]]; then
-              export GRIP_SLOT="${take#*:}" CHECK_ONLY=1
+              export CHECK_ONLY=1
+              if [[ "$CARRY_STUDY" == true ]]; then
+                export CARRY_SLOT="${take#*:}"
+              else
+                export GRIP_SLOT="${take#*:}"
+              fi
             elif [[ -n "$FILM_ONLY" && " $FILM_ONLY " != *" $STORY "* ]]; then
               export CHECK_ONLY=1
             fi
@@ -67,11 +88,13 @@ jobs:
             grep -F "STORY_PASS $STORY" "$RITUAL/play.log" || status=1
             if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$RITUAL/play.log"; then status=1; fi
             if [[ "$CHECK_ONLY" == 1 ]]; then
-              if [[ -n "${GRIP_SLOT:-}" ]]; then mv "$RITUAL/motion.tsv" "$RITUAL/alternate.tsv"; fi
+              if [[ "$take" == *:* ]]; then mv "$RITUAL/motion.tsv" "$RITUAL/alternate.tsv"; fi
               continue
             fi
+            last=113
+            if [[ "$CARRY_STUDY" == true ]]; then last=127; fi
             for lens in play near; do
-              if test -f "$RITUAL/${lens}113.jpg"; then
+              if test -f "$RITUAL/${lens}${last}.jpg"; then
                 "$encoder" -v error -y -framerate 24 -i "$RITUAL/$lens%03d.jpg" -an -vf 'scale=in_range=full:out_range=limited,format=yuv420p' -c:v libx264 -crf 14 -preset veryfast "$RITUAL/$lens.mp4"
                 rm "$RITUAL"/"$lens"*.jpg
               else
@@ -80,7 +103,7 @@ jobs:
             done
           done
           # Exercise read and lock as well as the ordinary release recording.
-          if [[ " $EVENTS " == *" unsent_letters "* && "$GRIP_STUDY" != true ]]; then
+          if [[ " $EVENTS " == *" unsent_letters "* && "$GRIP_STUDY" != true && "$CARRY_STUDY" != true ]]; then
             for LETTER_CHOICE in 1 2; do
               export STORY=unsent_letters LETTER_CHOICE LIBGL_ALWAYS_SOFTWARE=1
               export XDG_DATA_HOME="$RUNNER_TEMP/profiles/mail$LETTER_CHOICE" RITUAL="$dir/mail$LETTER_CHOICE"
@@ -91,7 +114,7 @@ jobs:
               if test -f "$RITUAL/motion.tsv"; then mv "$RITUAL/motion.tsv" "$RITUAL/alternate.tsv"; fi
             done
           fi
-          if [[ " $EVENTS " == *" debtor_bones "* && "$GRIP_STUDY" != true ]]; then
+          if [[ " $EVENTS " == *" debtor_bones "* && "$GRIP_STUDY" != true && "$CARRY_STUDY" != true ]]; then
             for DICE_CASE in 1 2 3 4; do
               export STORY=debtor_bones DICE_CASE LIBGL_ALWAYS_SOFTWARE=1
               export XDG_DATA_HOME="$RUNNER_TEMP/profiles/dice$DICE_CASE" RITUAL="$dir/dice$DICE_CASE"

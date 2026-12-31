@@ -38,6 +38,12 @@ const TASKS := {
 var story := ""
 var choice := -1
 var since_choice := -1.0
+var pile_height: Array[float] = [0.,0.]
+var carry_load := 0.0
+
+const PICK_UP := 2.10
+const SET_DOWN := 3.25
+const MAX_LAG := .033
 
 func _init(dealer: Node3D) -> void:
 	body = dealer
@@ -66,6 +72,7 @@ func _turn(bone: int, rotation: Quaternion, weight: float) -> void:
 # The ordinary dealer pose is rebuilt every tick. No history or delayed input.
 func prepare(age: float, after: float, selected: int) -> void:
 	choice = selected
+	carry_load = 0.0
 	since_choice = after
 	for h in 2:
 		var side := 2.0*h-1.0
@@ -80,6 +87,7 @@ func prepare(age: float, after: float, selected: int) -> void:
 
 
 func _task(h: int) -> int:
+	if carry_load>0.: return Grip.HANDLE
 	if not TASKS.has(story): return Grip.HOOK
 	if story=="blood_ledger" and choice==3: return Grip.HOOK
 	if story=="jack" and h==1 and choice==2: return Grip.PINCH
@@ -153,6 +161,30 @@ func _fingers(hand: int, task: int, w: float, pressure: float, roll: float, side
 		var limit := 1.12 if precision else .73
 		oppose = Quaternion.IDENTITY.slerp(delta,minf(1.0,limit/maxf(delta.get_angle(),.001)))
 	_turn(thumb,oppose,smoothstep(0.,.87,w)*blend)
+
+
+func collecting(t: float) -> bool:
+	return t>PICK_UP and t<SET_DOWN+MAX_LAG
+
+
+# Both hands return to the handles after collecting the two loose cards.
+# The well tips left, so its right hand is free first. The altar stays
+# level. Keep both contacts through the solid part of the ash front.
+func carry_away(hand: int, t: float, handle: Vector3, pressure: float, yaw: float, roll: float) -> float:
+	var well := story=="whispering_well"
+	var lag := MAX_LAG*(1-hand) if well else .021*hand
+	var let_go := (2.88 if well else 2.82)+lag
+	var ease := smoothstep(let_go,SET_DOWN+lag,t)
+	var brace := smoothstep(PICK_UP+.025*hand,2.45,t)
+	var grip := brace*(1.-ease)
+	if grip<=0.: return 0.
+	carry_load = maxf(carry_load,grip)
+	# Blend towards the actual paper height, not the felt beneath it.
+	if ease>0.: rest_on_paper(hand,pile_height[hand])
+	# Relax the thumb before the palm opens. The paper solver still
+	# controls the departing card and sets the floor on the way back.
+	reach(hand,grip,handle,pressure*(1.-smoothstep(0.,.74,ease)),yaw,roll)
+	return grip
 
 
 func reach(hand: int, weight: float, aim: Vector3, close: float, yaw: float, roll := 0.0, paper := false) -> void:

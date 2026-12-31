@@ -101,6 +101,7 @@ func commit(slot: int) -> void:
 			var h := lanes[i]
 			last_take[h] = i
 			take_order[i] = count[h]
+			grip.pile_height[h] = _stack(i,2.*h-1.,true).y
 			count[h] += 1
 	reveal()
 

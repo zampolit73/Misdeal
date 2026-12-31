@@ -16,6 +16,11 @@ func start() -> void:
 	if not live or LIVE.EVENTS.size()!=24: return fail("incomplete Act I inventory")
 	var slot := int({"whispering_well":1,"lost_purse":1,"blood_ledger":0,
 		"banner_seamstress":0,"broken_crown":1,"echo_crypt":1,"last_signal":1}.get(id,0))
+	var lifting := OS.get_environment("CARRY_STUDY")=="true" and id in ["black_altar","whispering_well"]
+	if OS.has_environment("CARRY_SLOT"):
+		if not lifting: return fail("wrong carry fixture")
+		slot = int(OS.get_environment("CARRY_SLOT"))
+		if slot<0 or slot>(3 if id=="black_altar" else 2): return fail("invalid carry slot")
 	if OS.has_environment("GRIP_SLOT"):
 		if id not in ["borrowed_boots","candle_seller","curse_forge"]: return fail("wrong grip fixture")
 		slot = int(OS.get_environment("GRIP_SLOT"))
@@ -36,6 +41,8 @@ func start() -> void:
 	RunState.gold = 100
 	if id in ["gravedigger_shop","candle_seller","curse_forge"]:
 		RunState.recruit_companion("ranger","Study")
+		RunState.recruit_companion("mage","Study")
+	if lifting and id=="black_altar" and slot==3:
 		RunState.recruit_companion("mage","Study")
 	if id=="last_signal": RunState.activate_wizard_debt()
 	if id=="bone_tax": RunState.record_castle_fact(RunState.CASTLE_FACT_RATIONS,"false_weights")
@@ -70,7 +77,7 @@ func start() -> void:
 	print("TITLE ",event.get_node("Title").text if id=="whispering_well" else event.title_label.text)
 	for b: Button in cards:
 		print("OPTION ",b.disabled," ",b.accessibility_description.replace("\n"," / "))
-	if cards[slot].disabled: return fail("disabled fixture")
+	if slot>=cards.size() or cards[slot].disabled: return fail("disabled fixture")
 	var close := SubViewport.new()
 	close.size = Vector2i(960,540)
 	close.world_3d = camera.get_world_3d()
@@ -99,8 +106,14 @@ func start() -> void:
 	var balance := FileAccess.open(out.path_join("balance.tsv"),FileAccess.WRITE)
 	var board := get_viewport()
 	var capture := OS.get_environment("CHECK_ONLY")!="1"
-	print("FRAMES ",begin," 155")
-	for i in 156:
+	var last := 169 if lifting else 155
+	var lifting_samples := 0
+	var grip_gap := 0.0
+	print("FRAMES ",begin," ",last)
+	for i in range(last+1):
+		if i==156:
+			path.close()
+			path = FileAccess.open(out.path_join("settle.tsv"),FileAccess.WRITE)
 		var film := capture and i>=begin
 		if film: close.render_target_update_mode = SubViewport.UPDATE_ONCE
 		await _frame()
@@ -126,6 +139,17 @@ func start() -> void:
 			if not pivot.is_finite(): return fail("non-finite shoulder")
 			row.append("%.6f %.6f %.6f"%[pivot.x,pivot.y,pivot.z])
 		path.store_line(" ".join(row))
+		if lifting and props.after>=2.45 and props.after<=(2.88 if id=="whispering_well" else 2.82):
+			# Sample the final pose, after both Tarot and the elbow solve.
+			var well := id=="whispering_well"
+			if well or props.rescue:
+				var model: Node3D = props.scenery if well else props.rite.altar
+				for hand in 2:
+					var side := hand*2.0-1.0
+					var local := Vector3(side*1.64,.29,0.) if well else Vector3(side*1.762,.35,.12)
+					var anchor := model.position+model.basis.orthonormalized()*local
+					grip_gap = maxf(grip_gap,props.grip.pad(hand).distance_to(anchor))
+					lifting_samples += 1
 		var pose_row := PackedStringArray([str(i)])
 		for bone: int in [actor.chest,actor.head,rig.get_bone_parent(actor.elbows[0]),rig.get_bone_parent(actor.elbows[1])]:
 			var point := rig.get_bone_pose_position(bone)
@@ -159,13 +183,23 @@ func start() -> void:
 	path.close()
 	balance.close()
 	close.queue_free()
+	if lifting:
+		print("LIFT ",lifting_samples," ",grip_gap)
+		if grip_gap>.001: return fail("lost handle")
+		if id=="whispering_well" or props.rescue:
+			if lifting_samples<18: return fail("missing lift")
+		elif slot!=3: return fail("unexpected altar path")
 	if live:
 		var deal := stage.get_node("KeeperDeal")
 		var full := (1<<cards.size())-1
 		var rest := full^(1<<slot)
 		print("CONTACT ",deal.rolled_out," ",deal.pressed_mask," ",deal.rolled_in," ",deal.contact_error," ",props.contact)
 		if deal.rolled_out!=full or deal.rolled_in!=rest or deal.pressed_mask!=rest or deal.collected!=rest or deal.chosen!=slot or deal.contact_error>0.012 or deal.press_error>9.0: return fail("deal")
-		if props.contact<=0.0: return fail("missing prop contact")
+		if lifting and id=="black_altar" and slot==3:
+			# Walking past the altar offers neither blood nor coins.
+			if props.rescue or props.rite.branch!=3 or props.contact!=0.: return fail("unexpected offering")
+		elif props.contact<=0.0:
+			return fail("missing prop contact")
 		if OS.get_environment("WIZARD_PAIR")!="a" and not check_contact(id,props): return fail("attachment "+id)
 		for n in cards.size():
 			if cards[n].get_node("TablePrint").visible!=(n==slot): return fail("kept wrong print")
