@@ -30,6 +30,7 @@ const LOOT_DISABLED := preload("res://assets/pixel/ui/reward_loot_v1/runtime/cla
 const LOOT_BONE := Color("e5ccac")
 const ELITE_TROPHY := preload("res://scripts/reward/elite_trophy.gd")
 const DEATH_WAGER_VIEW := preload("res://scripts/reward/death_wager_view.gd")
+const GLASS_DEVELOPMENT := preload("res://scripts/reward/smoked_glass.gd")
 const HERO_DEVELOPMENT := preload("res://scripts/reward/hero_development.gd")
 var _relic_receipt: RELIC_RECEIPT
 var _elite_trophy: ELITE_TROPHY
@@ -420,6 +421,8 @@ func _present_development() -> void:
 			"role": upgrade_role_labels[index].text,
 			"art": upgrade_portraits[index].texture,
 			"effect": _development_effect(id),
+			"role_id": RunState.get_hero_upgrade(id).target_role,
+			"projection": _development_stat_projection(id),
 			"tooltip": reward_buttons[index].accessibility_description,
 		})
 	var stage := "ДОП.  " + RunState.get_extra_upgrade_progress_text()
@@ -428,7 +431,7 @@ func _present_development() -> void:
 		var tier := card.tier if card != null else 0
 		stage = "ЭТАП %s / III" % ["I", "II", "III"][tier]
 	rewards_root.hide()
-	_development = HERO_DEVELOPMENT.new()
+	_development = GLASS_DEVELOPMENT.new() if reward_mode == "major_upgrade" else HERO_DEVELOPMENT.new()
 	add_child(_development)
 	_development.chosen.connect(_on_reward_button_pressed)
 	_development.inspect_input.connect(_on_reward_detail_input)

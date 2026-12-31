@@ -1,0 +1,7 @@
+# A1 · Закопчённые витражи · просмотр
+База 09bd5c834c0fe1f5be7b1a020a1c2a9bd9d39191. Для сравнения на этой ветке служит e838176c с исходным экраном. Только major_upgrade. Ставка, реликвии и прочие способы награждения сохраняют прежние сцены. Щелчок по витражу, Enter и кнопка внизу используют один обработчик. Стрелки переводят фокус, ПКМ или F открывает прежнее описание. Интервалы выдачи и записи слота оставлены прежними. Данные берутся из _development_stat_projection и стандартной карточки. Повтор одного класса намеренно повторяет портрет с другим названием и параметрами.
+
+Проверять на отдельном профиле. Команда и переменная для теста записаны в .github/workflows/smoked-glass.yml. Тест меняет слот. Использует первую победу этапа II, отряд из трёх героев без реликвий, три заданных предложения, повторное нажатие, одно улучшение Следопыта. Просмотр не является одобрением на включение в main.
+
+## Origin
+Misdeal A1 concept PNG d7c6168ec79ff0fb6f5db8005e353598fd23ee74f76c765e70b9a8fe0e6fc0a4. ImageGen background PNG ab60ade364a2d736c2202a85421c2672a4f8c97bcbe2bf82214edb71ceebd905. Art direction: retain three smoked ruby, moss and plum gothic windows with knight, ranger and mage, preserve candlelit stonework and side aisles, clear text, symbols and button to leave blank plaques for runtime. WebP 94 at original size. See THIRD_PARTY_ASSETS.json for exact runtime hashes. No third-party samples. Review before release.
