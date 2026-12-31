@@ -10,6 +10,7 @@ func _initialize() -> void:
 		return
 	for file: String in [
 		"tools/table_3d/body.glb", "tools/table_3d/run_smoke.gd",
+		"scripts/event/ritual_anatomy.gd",
 		"scripts/qa/dealer_body.gd", "scripts/qa/dealer_hands.gd",
 		"scripts/qa/dealer_drape.gd", "scripts/qa/dealer_fabric.gd",
 		"scripts/qa/keeper_cast.tres", "scripts/qa/keeper_xiii.tres",
