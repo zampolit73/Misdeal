@@ -9,7 +9,7 @@ stays on the original crypt. There are no new sounds or game events.
 ## Reproduce
 
 Copy the same `scripts/dev/patrol_review.gd` into an isolated checkout of
-5854ea4c and the candidate. Import both with Godot 4.7.2. For each, run
+5854ea4c and 1c7bf00a. Import both with Godot 4.7.2. For each, run
 
 ```sh
 dest=$(mktemp -d)
@@ -28,4 +28,16 @@ Compare the lossless stills from row 358 down, the two paused frames, and
 the motion-off frame against `bone_patrol_v3.webp`. Also run
 `scripts/dev/arena_scale_pass_smoke.gd` with a separate QA profile for
 restart, disabled motion, pause, result, Crypt Guard, Laboratory and the
-plain crypt. This is a review candidate pending owner acceptance.
+plain crypt.
+
+## Accepted on 2026-12-31
+
+The owner approved [PR #186](https://github.com/zampolit73/Misdeal/pull/186).
+The [V3 capture](https://github.com/zampolit73/Misdeal/actions/runs/52860633705)
+and [V4 capture](https://github.com/zampolit73/Misdeal/actions/runs/52861169339)
+matched across all 1,454 recorded combat frames and 17 skeleton attacks.
+The floor from row 358 down matched in 53 paired stills. The paused
+frames matched each other and motion off restored the original V3 pixels.
+Arena checks passed 292/292. The only change after recording was the
+crypt isolation test in 78d5775a. The merge at 1c7bf00a preserved all
+eleven files from that reviewed revision.
