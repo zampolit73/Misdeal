@@ -1,4 +1,4 @@
-**A1 · 2026-12-31 · preview only.** [Smoked glass](qa/smoked_glass.md) uses development_a1/glass.webp and smoked_glass.gdshader for major upgrades. Registered as smoked-glass-art and smoked-glass-light. No release approval.
+**A1.1 · 2026-12-31 · preview only.** [Smoked glass](qa/smoked_glass.md) uses development_a1/glass.webp, development_a1/paths.webp and smoked_glass.gdshader for major upgrades. Registered as smoked-glass-art and smoked-glass-light. No release approval.
 
 **CARDS 8.0 · 2026-12-31 · approved.** [46 Southern Road illustrations](qa/CARDS_80.md) use three shaders and one include registered as `cards80-southern-illustrations`. The reader shares each visible print. No new raster source, sound or card frame.
 

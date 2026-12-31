@@ -21,3 +21,10 @@ COLUMN THREE top AND bottom: SAME elderly white bearded purple hood wizard as ri
 Six portraits are all completely different in pose, but each column corresponds to the same character exactly. Absolutely no text, framing or archways, no sky, square corners on each panel filled all the way with dark glass.
 
 </details>
+
+## Проверка A1.1 от 31 декабря 2026
+
+- [Godot 4.7.2 · fe6ca6c1](https://github.com/zampolit73/Misdeal/actions/runs/52962398793) — оба запуска завершились успешно. В [первом прогоне](https://github.com/zampolit73/Misdeal/actions/runs/52961761311) скрипт проверки загружал сервис сохранения до регистрации RunState. В fe6ca6c1 зависимость теста перенесена в начало review(). Код игрового меню и сохранений не менялся.
+- 960×540. Проверены 1, 2 и 3 варианта, названия и ширина строк. 1280×720. Все девять вариантов показаны в трёх одиночных наборах. Для отряда из трёх героев сохранены и восстановлены предложения этапа II после «Железной стены». Проверены ПКМ, прокрутка до конца, Esc, стрелки и F. До подтверждения осталось 65 золота и 0 улучшений.
+- Двойной щелчок дал ровно один ranger_longshot. После возврата на стол в слоте сохранены 90 золота и пять завершённых карт. Урон, частота атак и обе дистанции совпали с предварительным расчётом. Тест начинается с подготовленного результата боя и изолированного профиля. Полное прохождение и одобрение для main не входят в проверку.
+- Фильм Misdeal_Squad_A1_1_Godot.mp4 (SHA-256 f7cc7c3adcfeb6258526d1c31038c23ab9a28c384a8bcdb078b3b93ff5eb620a) объединяет прежний экран e838176c и fe6ca6c1. Обычная скорость 30 кадров/с. Повтор открытия сведений клавишей F вырезан, одиночные примеры вынесены в конец. Артефакт 18329375465, ZIP SHA-256 ecef6f08e2feac7b0899565192a9f317c69121081d1dd5bbb79e9ea86f7de4cb.
