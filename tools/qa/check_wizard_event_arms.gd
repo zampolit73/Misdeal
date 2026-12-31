@@ -40,6 +40,7 @@ func run() -> void:
 	camera.position=Vector3(0.,4.85,7.85)
 	camera.look_at(Vector3(0,2.31,-.55))
 	var linked := "--linked" in OS.get_cmdline_user_args()
+	var peak_load := Vector2.ZERO
 	var runs := 0
 	var failures := 0
 	var peak := Vector3.ZERO
@@ -104,6 +105,9 @@ func run() -> void:
 							actor.event_arms.solve(rig,actor.elbows,actor.wrists,actor.head,story,elapsed,after,
 								carry,1./fps,deal.shoulder_effort(age,after),action if after>=0. else "")
 							actor.finish_event_cloth()
+							for load_pair: Vector2 in actor.event_arms.sleeve_load:
+								if not load_pair.is_finite() or absf(load_pair.y)>.631: failures+=1
+								peak_load = peak_load.max(load_pair.abs())
 							if actor.hood_last!=age or not actor.drape.sling.is_finite(): failures+=1
 						else:
 							actor.event_arms.solve(rig,actor.elbows,actor.wrists,actor.head,story,age,after)
@@ -145,7 +149,7 @@ func run() -> void:
 						if rig.get_bone_pose(actor.chest)!=chest_before or rig.get_bone_pose(actor.head)!=head_before:
 							failures += 1
 					actor.event_arms.bind_story("")
-					if actor.event_arms.linked: failures+=1
+					if actor.event_arms.linked or actor.event_arms.sleeve_load!=[Vector2.ZERO,Vector2.ZERO]: failures+=1
 					settled += int(resting[0])+int(resting[1])
 					var wanted:int=((1<<count)-1)^(1<<slot)
 					var good:bool=(deal.chosen==slot and deal.collected==wanted
@@ -160,6 +164,8 @@ func run() -> void:
 					for b in cards:b.free()
 		print("FREQUENCY ",fps," ",biggest)
 	actor.event_arms.restore(rig)
+	print("MAX_SLEEVE_LOAD ",peak_load)
+	if linked and (peak_load.x<.35 or peak_load.y<.04): failures+=1
 	print("BONE_ERRORS ",peak)
 	print("CHEST_CLAVICLE ",lean_peak," ",drive_peak)
 	if peak.length()>.0001 or lean_peak<.04 or drive_peak<.025: failures += 1

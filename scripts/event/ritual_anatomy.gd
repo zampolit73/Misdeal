@@ -50,6 +50,8 @@ var _rotations: Array[Quaternion] = []
 # Only the three study events opt into post-IK cloth. Never keep a
 # reference to the encounter or infer the motion from a previous solve.
 var linked := false
+# Normalized elbow compression and the signed share of forearm rotation.
+var sleeve_load: Array[Vector2] = [Vector2.ZERO,Vector2.ZERO]
 var _weight := Vector3.ZERO
 var _look := Vector2.ZERO
 var _slides: Array[Vector3] = [Vector3.ZERO,Vector3.ZERO]
@@ -60,6 +62,7 @@ func bind_story(story: String) -> void:
 	_weight = Vector3.ZERO
 	_look = Vector2.ZERO
 	_slides.fill(Vector3.ZERO)
+	sleeve_load.fill(Vector2.ZERO)
 
 
 # Restore the unmodified input before the next base animation, including
@@ -242,10 +245,11 @@ func solve(rig: Skeleton3D, elbows: Array[int], wrists: Array[int], head := -1,
 			var ready := smoothstep(.32,.93,age)*(1.-smoothstep(1.21,1.68,after))
 			var lift := smoothstep(0.,.321,after)*(1.-smoothstep(.941,1.295,after))
 			flare += .33*ready+.61*lift
-		_fit(rig,rig.get_bone_parent(elbow),elbow,wrists[hand],2.0*hand-1.0,palms[hand],flare)
+		_fit(rig,rig.get_bone_parent(elbow),elbow,wrists[hand],hand,palms[hand],flare,dt)
 
 
-func _fit(rig: Skeleton3D, shoulder: int, elbow: int, wrist: int, side: float, palm: Transform3D, flare: float) -> void:
+func _fit(rig: Skeleton3D, shoulder: int, elbow: int, wrist: int, hand: int, palm: Transform3D, flare: float, dt: float) -> void:
+	var side := 2.*hand-1.
 	var chest := rig.get_bone_global_pose(rig.get_bone_parent(shoulder))
 	var root := rig.to_global(rig.get_bone_global_pose(shoulder).origin)
 	var end := rig.to_global(palm.origin)
@@ -273,6 +277,16 @@ func _fit(rig: Skeleton3D, shoulder: int, elbow: int, wrist: int, side: float, p
 	var lower_bind := rig.get_bone_pose_position(wrist).normalized()
 	var a := Quaternion(upper_bind,arm.normalized())
 	var b := Quaternion(lower_bind,fore.normalized())
+	if linked:
+		# The elbow swings the ulna. Share pronation with the forearm
+		# around that same axis, compensating at the wrist below. The
+		# sine of the relative twist stays continuous across q and -q.
+		var delta := b.inverse()*palm.basis.get_rotation_quaternion()
+		var axial := 2.*delta.w*Vector3(delta.x,delta.y,delta.z).dot(lower_bind)
+		var flex := (rig.to_global(joint)-root).angle_to(end-rig.to_global(joint))
+		var target := Vector2(smoothstep(.74,2.45,flex),.63*axial)
+		sleeve_load[hand] = sleeve_load[hand].lerp(target,1.-exp(-22.*maxf(0.,dt)))
+		b = (b*Quaternion(lower_bind,sleeve_load[hand].y)).normalized()
 	rig.set_bone_pose_rotation(shoulder,(chest.basis.get_rotation_quaternion().inverse()*a).normalized())
 	rig.set_bone_pose_position(elbow,a.inverse()*arm)
 	rig.set_bone_pose_rotation(elbow,(a.inverse()*b).normalized())

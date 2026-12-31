@@ -117,6 +117,9 @@ func start() -> void:
 	var last := 159
 	var lifting_samples := 0
 	var grip_gap := 0.0
+	var sleeves := FileAccess.open(out.path_join("sleeves.tsv"),FileAccess.WRITE)
+	var peaks := Vector2.ZERO
+	if actor.sleeves.size()!=2: return fail("missing velvet")
 	print("FRAMES ",begin," ",last)
 	for i in range(last+1):
 		var film := capture and i>=begin
@@ -128,6 +131,19 @@ func start() -> void:
 			if board.get_texture().get_image().save_jpg(out.path_join("play%03d.jpg"%(i-begin)),.97)!=OK: return fail("wide output")
 			if close.get_texture().get_image().save_jpg(out.path_join("near%03d.jpg"%(i-begin)),.97)!=OK: return fail("close output")
 		var rig: Skeleton3D = stage.body_study.rig
+		# Measure the load sent to each velvet panel and the local hand
+		# orientation. Neither the camera nor the game clock is touched.
+		var cloth_row := PackedStringArray([str(i)])
+		for h in 2:
+			var panel: ShaderMaterial = actor.sleeves[h]
+			var load_pair: Vector2 = panel.get_shader_parameter("sleeve_load")
+			var wrist_q := rig.get_bone_pose_rotation(actor.wrists[h])
+			if not load_pair.is_finite() or not wrist_q.is_normalized(): return fail("invalid wrist pose")
+			if load_pair.x<0. or load_pair.x>1.001 or absf(load_pair.y)>.631: return fail("sleeve bounds")
+			if not load_pair.is_equal_approx(actor.event_arms.sleeve_load[h]): return fail("stale sleeve")
+			peaks = peaks.max(load_pair.abs())
+			cloth_row.append("%.6f %.6f %.6f %.6f %.6f %.6f"%[load_pair.x,load_pair.y,wrist_q.x,wrist_q.y,wrist_q.z,wrist_q.w])
+		sleeves.store_line(" ".join(cloth_row))
 		var screen := PackedStringArray([str(i)])
 		for wrist in actor.wrists:
 			project(screen,rig,camera,rig.get_bone_global_pose(wrist).origin)
@@ -197,6 +213,9 @@ func start() -> void:
 	path.close()
 	balance.close()
 	outline.close()
+	sleeves.close()
+	print("SLEEVE_LOAD ",peaks)
+	if peaks.x<.35 or peaks.y<.04: return fail("stationary sleeve")
 	close.queue_free()
 	if lifting:
 		print("LIFT ",lifting_samples," ",grip_gap)

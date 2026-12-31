@@ -598,6 +598,7 @@ func finish_event_cloth() -> void:
 			var bend := rig.get_bone_global_pose(elbows[h]).origin
 			var support := bend.lerp(rig.get_bone_global_pose(wrists[h]).origin,.54)
 			var offset := _velvet_step(h,time,Vector2(support.x,support.y))
+			sleeves[h].set_shader_parameter("sleeve_load",event_arms.sleeve_load[h])
 			sleeves[h].set_shader_parameter("velvet_motion",Vector3(offset.x,offset.y,1.))
 	_drape_step(time-hood_last)
 	var rest_aim := hood_target
@@ -3141,6 +3142,7 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 			var load_side := left if i == 0 else right
 			sleeves[i].set_shader_parameter("strain",Vector2(sweep+0.48*hands.carry*(1-i),breath+0.66*load_side+0.14*hands.outcome))
 			if not event_arms.linked:
+				sleeves[i].set_shader_parameter("sleeve_load",Vector2.ZERO)
 				var offset := _velvet_step(i,time,support)
 				sleeves[i].set_shader_parameter("velvet_motion",Vector3(offset.x,offset.y,1.0))
 

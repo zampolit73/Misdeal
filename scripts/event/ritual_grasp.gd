@@ -187,6 +187,39 @@ func carry_away(hand: int, t: float, handle: Vector3, pressure: float, yaw: floa
 	return grip
 
 
+# Signed axial roll on the working hand. Use the existing prop clock and
+# release cues. The two throws have different start times, while the two
+# handles on the well take weight together. Leave the coin pinch intact.
+func _wrist_roll(hand: int, paper: bool, roll: float) -> float:
+	var t := since_choice
+	if paper:
+		# The paper's arch vanishes at both grounded ends of the stroke.
+		return .26*roll*roll
+	match story:
+		"candle_seller":
+			if hand==0 or choice==3: return .085*smoothstep(.0,.33,t)
+			var cross := smoothstep(.15,.47,t)*(1.-smoothstep(.70,1.055,t))
+			var tip := smoothstep(.37,.59,t)*(1.-smoothstep(.65,.88,t))
+			return -.095+.46*cross-.19*tip
+		"debtor_bones":
+			if choice==0:
+				var throw_time := t-.027*hand
+				var cock := smoothstep(.01,.23,throw_time)
+				var flick := smoothstep(.22,.455,throw_time)
+				var rim := smoothstep(.46,.74,throw_time)
+				return -.12*cock+.52*flick-.31*rim
+			if choice==2: return .18*smoothstep(.39,.71,t)*(1.-smoothstep(.72,.96,t))
+			return .14*smoothstep(.16,.47,t)*(1.-smoothstep(.51,.95,t))
+		"whispering_well":
+			if carry_load>0.:
+				var lift := smoothstep(2.36,2.88,t)
+				return .12+.22*lift
+			if hand==0:
+				# Follow the crank through its descent and reversal.
+				return .13+.29*clampf((roll-.76)/.20,-1.,1.)
+	return 0.
+
+
 func reach(hand: int, weight: float, aim: Vector3, close: float, yaw: float, roll := 0.0, paper := false) -> void:
 	if weight<=0.0: return
 	var side := hand*2.0-1.0
@@ -235,6 +268,30 @@ func reach(hand: int, weight: float, aim: Vector3, close: float, yaw: float, rol
 	for finger in 5:
 		var offset := turn*(relative*pad(hand,finger))
 		goal.y = maxf(goal.y,floor_y-offset.y)
+	if body.event_arms.linked:
+		var spin := side*weight*_wrist_roll(hand,paper,roll)
+		if absf(spin)>.00001:
+			# Rotate about the line through wrist and index. Neither end
+			# translates. Limit rotation instead of raising a planted hand
+			# when a second pad would graze the tabletop.
+			var axis := fingertip.normalized()
+			var fraction := 1.
+			for finger in range(1,5):
+				var pad_local := relative*pad(hand,finger)
+				var before := goal.y+(turn*pad_local).y
+				var limit := minf(floor_y,before)
+				var height := goal.y+(turn*(Quaternion(axis,spin*fraction)*pad_local)).y
+				if height<limit:
+					var low := 0.
+					var high := fraction
+					for step in 9:
+						var mid := .5*(low+high)
+						if goal.y+(turn*(Quaternion(axis,spin*mid)*pad_local)).y<limit:
+							high = mid
+						else:
+							low = mid
+					fraction = low
+			turn = (turn*Quaternion(axis,spin*fraction)).normalized()
 	_arm(hand,goal,turn,weight*(.08+.12*arc))
 
 

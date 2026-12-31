@@ -1,4 +1,4 @@
-name: WIZARD 2.3 · Shoulders
+name: WIZARD 2.3 · Sleeves and wrists
 on:
   push:
     branches: ['study/wizard-2-3-shoulders']
@@ -6,6 +6,7 @@ on:
       - '.github/workflows/wizard23.yml'
       - 'scripts/qa/wizard23_*.gd'
       - 'scripts/qa/dealer_body.gd'
+      - 'scripts/qa/dealer_fabric.gd'
       - 'scripts/event/*.gd'
       - 'tools/qa/check_wizard_event_arms.gd'
 permissions:

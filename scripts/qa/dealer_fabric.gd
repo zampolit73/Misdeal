@@ -27,6 +27,8 @@ uniform float hood;
 uniform float shoulder;
 uniform float handed;
 uniform vec2 strain;
+uniform vec2 sleeve_load = vec2(0.0);
+varying float elbow_fold;
 // XY is the free panel's offset in rig space. Z enables the tailored
 // layer, so a QA camera can compare the same frozen pose without it.
 uniform vec3 velvet_motion = vec3(0.0,0.0,1.0);
@@ -81,7 +83,27 @@ float fan_folds(float t,float side,float top){
 	float outside=ridge((slope-0.22-0.63*arch+0.04*handed)/0.176);
 	return anchor*(pull+0.73*smoothstep(0.06,0.83,side)*outside);
 }
+// Each panel has 64 rings. Row 24 crosses the elbow and the brocade
+// starts at row 43. Pull two folds together on the compressed side,
+// spreading the outer velvet over the rising elbow instead.
+float inside_fold(float t,float side,float top){
+	float flex=sleeve_load.x;
+	float spiral=handed*sleeve_load.y;
+	float inside=smoothstep(-0.58,0.66,0.76*top-0.64*side+0.31*spiral*top);
+	float bias=0.064*side+0.036*top+spiral*(0.051*top-0.038*side);
+	float run=t+bias-0.012*handed;
+	float width=0.054-0.016*flex;
+	float high=ridge((run-0.343-0.034*flex)/width);
+	float low=ridge((run-0.511+0.049*flex-0.029*side)/(1.17*width));
+	float return_fold=ridge((t-0.543-0.042*side-0.062*spiral+0.03*top)/0.046);
+	float tucked=inside*(high+0.87*low)+0.47*return_fold;
+	float outside=(1.0-inside)*ridge((t-0.405-0.093*side+0.072*top-0.027*spiral)/0.083);
+	float shape=tucked+0.68*outside;
+	float panel=smoothstep(0.19,0.31,t)*(1.0-smoothstep(0.55,0.657,t));
+	return panel*flex*shape*inversesqrt(1.0+0.45*shape*shape);
+}
 void vertex(){
+	elbow_fold=0.0;
 	gathering=0.0;
 	pleat_height=0.0;
 	roll_light=0.0;
@@ -111,7 +133,14 @@ void vertex(){
 		float roll=loose*(1.0-0.76*smoothstep(0.72,1.0,top))
 			*fullness*inversesqrt(1.0+0.69*fullness*fullness);
 		gathering=fan_folds(t,side,top);
-		vec3 shift=NORMAL*(0.029*roll+0.032*gathering);
+		if(sleeve_load.x>0.0){
+			elbow_fold=inside_fold(t,side,top);
+			// Take up slack in the existing loose panel as it closes.
+			float tighten=sleeve_load.x*loose;
+			roll*=1.0-0.53*tighten;
+			gathering*=1.0-0.32*tighten;
+		}
+		vec3 shift=NORMAL*(0.029*roll+0.032*gathering+0.051*elbow_fold);
 		shift.xy+=free_edge*(velvet_motion.xy*1.14+vec2(-0.016*handed,-0.117+0.021*strain.x));
 		// Use the actual transformed height, including skinning and the
 		// seat scale. Leave existing low vertices alone near the leather.
@@ -121,7 +150,7 @@ void vertex(){
 		shift+=up*(down*down/(max(0.0001,down+gap)*max(0.01,dot(up,up))));
 		VERTEX+=shift;
 		roll_light=roll*0.67;
-		pleat_height+=roll*0.44+0.64*gathering;
+		pleat_height+=roll*0.44+0.64*gathering+0.88*elbow_fold;
 		// Rows 56..63 are the original cuff return. Turn the outer
 		// half over a small cord, leaving the skin edge and welt fixed.
 		float facing_roll=smoothstep(56.0,58.0,t*63.0)*(1.0-smoothstep(58.0,61.0,t*63.0));
@@ -524,7 +553,12 @@ void fragment(){
 			float twill_rib=twill(UV*vec2(0.67,0.95),mottling)*(1.0-inset);
 			ALBEDO=ALBEDO*(1.0+0.14*twill_rib)+antique*bullion*0.31;
 			EMISSION*=1.0+0.11*twill_rib;
-			float height_bias=corded-0.54*valley+0.30*sprig+0.19*bloom;
+			// Return the same cold edge and warm pile light on the raised
+			// lip, fading to self-shadow in the valley without repainting UVs.
+			float fold_lip=max(0.0,elbow_fold);
+			EMISSION+=pile_light*fold_lip*(0.55+0.48*rake)*hollow*(1.0-0.72*inset);
+			EMISSION*=1.0-0.33*max(0.0,-elbow_fold);
+			float height_bias=0.27*elbow_fold+corded-0.54*valley+0.30*sprig+0.19*bloom;
 			vec2 ridge_slope=vec2(-dFdx(height_bias),dFdy(height_bias));
 			NORMAL=normalize(NORMAL+vec3(clamp(ridge_slope,vec2(-0.2),vec2(0.2)),0.0)*detail);
 			ROUGHNESS=mix(ROUGHNESS,0.46,clamp(0.19*inset+0.75*bullion,0.0,1.0));
