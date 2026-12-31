@@ -1,3 +1,5 @@
+**CARDS 8.0 · 2026-12-31 · approved.** [46 Southern Road illustrations](qa/CARDS_80.md) use three shaders and one include registered as `cards80-southern-illustrations`. The reader shares each visible print. No new raster source, sound or card frame.
+
 **CARDS 7.2 · 2026-12-31 · approved.** [Act I illustrations and capture checks](qa/CARDS_72.md) extend 7.1 to all 48 registered prints, including the boss and one QA-only entry. [Shader revision 9c747489](https://github.com/zampolit73/Misdeal/commit/9c747489f27c2ae58922b45396727f66d8deaf2e) supplies four Godot shaders and one common include. The `cards72-living-illustrations` manifest entry supersedes the pilot registration. Source prints, fonts, stock and card backs are unchanged. No third-party art, libraries or new audio.
 
 **Living squad dossier · 2026-12-31.** The [approved book](qa/squad_dossier_codex/living.md) uses the recorded clean WebP backing, original two-sided mesh and portrait shaders, D413 portraits and existing relic artwork. All gameplay text comes from current run data. See THIRD_PARTY_ASSETS.json for hashes and origin.
