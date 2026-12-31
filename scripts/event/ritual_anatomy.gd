@@ -54,6 +54,7 @@ var clothed := false
 var linked := false
 # Normalized elbow compression and the signed share of forearm rotation.
 var sleeve_load: Array[Vector2] = [Vector2.ZERO,Vector2.ZERO]
+var _well_time := 0.
 var _weight := Vector3.ZERO
 var _look := Vector2.ZERO
 var _slides: Array[Vector3] = [Vector3.ZERO,Vector3.ZERO]
@@ -61,6 +62,7 @@ var _slides: Array[Vector3] = [Vector3.ZERO,Vector3.ZERO]
 
 func bind_story(story: String) -> void:
 	linked = story in ["candle_seller","debtor_bones","whispering_well"]
+	_well_time = 0.
 	clothed = linked or (keeper and not story.is_empty())
 	_weight = Vector3.ZERO
 	_look = Vector2.ZERO
@@ -228,11 +230,24 @@ func _support(rig: Skeleton3D, elbows: Array[int], palms: Array[Transform3D], he
 	if keeper:
 		twist *= 1.22
 		bank += .042*_weight.z
-	var rotation := Quaternion(Vector3.UP,twist)*Quaternion(Vector3.BACK,bank)*Quaternion(Vector3.RIGHT,.152*_weight.y)
+	var pitch := .152*_weight.y
+	var clearance := 0.
+	if keeper and story=="whispering_well":
+		# Sit back while the tall winch is approaching. The hands stay
+		# at the measured handles, the beard and collar behind the drum.
+		_well_time += maxf(dt,0.)
+		var enter := maxf(smoothstep(.91,1.77,_well_time),smoothstep(0.,.61,minf(age,_well_time)))
+		var present := enter*(1.-smoothstep(2.98,3.48,after))
+		var approach := 1.-smoothstep(.16,.88,age)
+		var leave := smoothstep(2.45,2.95,after)
+		clearance = present*(.655+.216*approach+.184*leave)
+		pitch *= 1.-.53*present
+	var rotation := Quaternion(Vector3.UP,twist)*Quaternion(Vector3.BACK,bank)*Quaternion(Vector3.RIGHT,pitch)
 	var travel := Vector3(.139*_weight.x,-.080*_weight.y,.105*_weight.y)
 	if keeper:
 		travel.x *= 1.34
 		travel.y -= .024*_weight.y
+		travel.z -= clearance
 	rig.set_bone_pose_position(chest,rig.get_bone_pose_position(chest)+travel)
 	rig.set_bone_pose_rotation(chest,(rotation*rig.get_bone_pose_rotation(chest)).normalized())
 	# Look down towards the working hand. Keep the opening on the skull,
