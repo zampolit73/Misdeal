@@ -1,12 +1,12 @@
 extends RefCounted
-## WIZARD 2.4. Instance-local tailoring for the three stills. All routines
+## WIZARD 2.4. Instance-local tailoring for the three cuts. All routines
 ## use the existing skeleton's rest coordinates (X right, Z toward player).
 const CUTS := ["A","B","C"]
 
 
 static func selected() -> String:
 	var cut := OS.get_environment("WIZARD_CUT")
-	return cut if cut in CUTS else ""
+	return "B" if cut.is_empty() else (cut if cut in CUTS else "")
 
 
 # Recut the two leaves, cord and turned lining together. The old hem
@@ -94,12 +94,17 @@ const LINING := Color(.042,.013,.024)
 var brush := SurfaceTool.new()
 var vertex_count := 0
 var spine: int
+var suspended := false
 var brooch: Array[int] = []
 
 
 func _vertex(p: Vector3, n: Vector3, dye: Color, metal := 1.) -> void:
 	var side := 0 if p.x<0. else 1
 	var w := .82*smoothstep(.15,.55,absf(p.x))*smoothstep(.41,1.23,p.y)
+	if suspended:
+		# Skin the links along the span. All garnet facets move as
+		# a single rigid drop, both end rings follow the actual pins.
+		w = smoothstep(.118,.608,absf(p.x))
 	brush.set_bones(PackedInt32Array([spine,brooch[side],0,0]))
 	brush.set_weights(PackedFloat32Array([1.-w,w,0.,0.]))
 	brush.set_color(Color(dye.r,dye.g,dye.b,metal))
@@ -222,6 +227,11 @@ static func trim(actor: Node3D, cut: String) -> void:
 	atelier.spine = actor.chest
 	for side in 2:
 		atelier.brooch.append(actor.drape.joints[side*actor.drape.PANEL+8])
+	if cut=="B":
+		atelier.suspended = true
+		atelier.spine = actor.drape.chain_joints[2]
+		for side in 2:
+			atelier.brooch[side] = actor.drape.chain_joints[side]
 	atelier.brush.begin(Mesh.PRIMITIVE_TRIANGLES)
 	match cut:
 		"A":

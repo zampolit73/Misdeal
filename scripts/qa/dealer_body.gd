@@ -557,6 +557,8 @@ func _carry(time: float, breath: float, selected: int, beat: float) -> void:
 	goal.z += 0.012*_residue.z-0.009*_residue.w+rest_weight*0.009*cos(time*0.311)
 	var reach := Vector2(beat if selected==1 else 0.0,beat if selected==0 else 0.0)
 	var lift := reach*0.072+Vector2(-1.0,1.0)*drive*0.034+Vector2.ONE*breath*0.033
+	if drape.keeper:
+		lift += .050*reach-.021*Vector2(reach.y,reach.x)
 	var counter := 0.030*acting.inclination+acting.shoulders
 	lift += Vector2(-counter,counter+_signet_lift.y*0.34)*attend
 	lift += Vector2(-1.0,1.0)*rest_weight*0.008*sin(0.49*time+0.51)
@@ -581,6 +583,8 @@ func _carry(time: float, breath: float, selected: int, beat: float) -> void:
 	for i in range(2):
 		var side := -1.0 if i==0 else 1.0
 		shoulder_shift[i] = Vector3(side*breath*0.009,shoulder_lag[i],0.48*shoulder_lag[i]+0.046*reach[i])
+		if drape.keeper:
+			shoulder_shift[i] += Vector3(-side*.039,0.,.057)*reach[i]
 		_offset(rig.get_bone_parent(elbows[i]),shoulder_shift[i])
 
 
@@ -588,7 +592,10 @@ func _drape_step(dt: float) -> void:
 	var frame := rig.get_bone_pose(chest)*rig.get_bone_rest(chest).affine_inverse()
 	drape.advance(rig,frame,shoulder_shift,dt)
 	if collar_material!=null:
-		collar_material.set_shader_parameter("sling_motion",drape.sling)
+		collar_material.set_shader_parameter("sling_motion",frame.basis*drape.sling if drape.keeper else drape.sling)
+		if drape.keeper:
+			var differential := drape.offset(drape.pins[1])-drape.offset(drape.pins[0])
+			collar_material.set_shader_parameter("gather",frame.basis*differential)
 
 
 # In a linked ritual the final elbow, wrist and collar all change after
@@ -600,6 +607,18 @@ func finish_event_cloth() -> void:
 	for h in 2:
 		var joint := rig.get_bone_parent(elbows[h])
 		shoulder_shift[h] = (rig.get_bone_pose_position(joint)-rig.get_bone_rest(joint).origin).limit_length(.22)
+		if drape.keeper:
+			# Carry the seam with the outer third of the deltoid. Measure
+			# its rotation in the chest frame, without applying torso roll
+			# twice. Do not feed this garment offset back into the arms.
+			var bind := rig.get_bone_rest(elbows[h]).origin.normalized()
+			var arm := rig.get_bone_pose_rotation(joint)*rig.get_bone_pose_position(elbows[h]).normalized()
+			var roll := ((arm-bind)*Vector3(.158,.21,.115)).limit_length(.104)
+			shoulder_shift[h] = (shoulder_shift[h]+roll).limit_length(.27)
+			if sleeves.size()==2:
+				var seam := shoulder_shift[h]
+				sleeves[h].set_shader_parameter("strain",Vector2(
+					clampf(3.2*seam.z+1.6*seam.y,0.,1.16),clampf(4.5*seam.y,-.68,1.)))
 		if sleeves.size()==2:
 			var bend := rig.get_bone_global_pose(elbows[h]).origin
 			var support := bend.lerp(rig.get_bone_global_pose(wrists[h]).origin,.54)
@@ -1423,9 +1442,13 @@ void fragment(){
 						mesh.set_surface_override_material(i, lining)
 	var mantle := model.find_child("Mantlet",true,false) as MeshInstance3D
 	_sample_shoulders(mantle)
+	event_arms.keeper = mantle_cut=="B"
+	drape.keeper = event_arms.keeper
 	drape.bind(mantle,rig,chest,head)
 	if drape.joints.size()!=drape.COUNT:
 		return false
+	if drape.keeper:
+		drape.fit_backing(model.find_child("Mantle",true,false),rig,chest)
 	for cap: Vector4 in shoulder_caps:
 		cap_patches.append(drape._patch(Vector3(cap.x,cap.y,cap.z)))
 	return meshes.size() == 10 and performance.fit(rig,head,portrait)
@@ -1954,6 +1977,8 @@ func _fit_wrap() -> void:
 			# Pass only the low fold to the hanging guides. Fade before
 			# the centre seam so the left and right weights meet at zero.
 			follow += 0.36*smoothstep(0.20,0.96,v)*smoothstep(0.0,0.27,absf(u))*(1.0-follow)
+			if drape.keeper:
+				follow += .21*smoothstep(.22,.74,absf(u))*(1.-follow)
 			var upper := panel+2*drape.WIDTH+1
 			brush.set_bones(PackedInt32Array([chest,hood_guides[1 if u<0 else 2],drape.joints[upper],drape.joints[upper+drape.WIDTH]]))
 			brush.set_weights(PackedFloat32Array([1.0-pull-follow,pull,follow*(1.0-v),follow*v]))
@@ -1980,6 +2005,7 @@ uniform sampler2D goldwork : filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D jacquard_map : source_color,hint_default_black,filter_linear_mipmap,repeat_enable;
 uniform vec3 sunrise;
 uniform vec3 sling_motion;
+uniform vec3 gather;
 uniform int mantle_pattern;
 void vertex(){
 	// Only the free span below the beard can swing. Both clasp seats
@@ -1988,6 +2014,13 @@ void vertex(){
 	float free_span=(1.0-smoothstep(0.43,0.93,abs(bias)))*smoothstep(0.095,0.68,UV.y);
 	float underfold=sin(3.141593*UV.y);
 	VERTEX+=free_span*sling_motion;
+	if(mantle_pattern==2){
+		// Diagonal tension breaks up the deep lower fold. Fade at the
+		// throat and either end where the panel already drives the wrap.
+		float takeup=free_span*bias*underfold;
+		VERTEX+=gather*(0.62*takeup);
+		VERTEX.z+=0.19*free_span*sin(UV.y*12.7+bias*1.6)*abs(gather.y);
+	}
 	VERTEX.z+=free_span*underfold*(sling_motion.y*0.81-0.49*sling_motion.x*bias);
 }
 void fragment(){
@@ -3044,7 +3077,7 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	hood_target.y = clampf(hood_target.y,-0.153,0.213)
 	rig.set_bone_pose_rotation(head,Quaternion(Vector3.UP,hood_target.x)*Quaternion(Vector3.RIGHT,hood_target.y)*Quaternion(Vector3.BACK,tilt))
 	_carry(time,breath,selected,beat)
-	if event_arms.linked:
+	if event_arms.clothed:
 		_garment_time = time
 	else:
 		_garment_time = -INF
@@ -3176,7 +3209,7 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		if sleeves.size() == 2:
 			var load_side := left if i == 0 else right
 			sleeves[i].set_shader_parameter("strain",Vector2(sweep+0.48*hands.carry*(1-i),breath+0.66*load_side+0.14*hands.outcome))
-			if not event_arms.linked:
+			if not event_arms.clothed:
 				sleeves[i].set_shader_parameter("sleeve_load",Vector2.ZERO)
 				var offset := _velvet_step(i,time,support)
 				sleeves[i].set_shader_parameter("velvet_motion",Vector3(offset.x,offset.y,1.0))

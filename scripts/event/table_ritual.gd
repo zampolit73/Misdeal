@@ -463,7 +463,7 @@ func _process(delta: float) -> void:
 		if id in ["candle_seller","debtor_bones"]: action = prop.cabinet.outcome
 	actor.event_arms.solve(actor.rig,actor.elbows,actor.wrists,actor.head,id,prop_age,after,
 		prop.grip.carry_load,delta,efforts,action)
-	if actor.event_arms.linked: actor.finish_event_cloth()
+	if actor.event_arms.clothed: actor.finish_event_cloth()
 	if id in ACT_ONE.FINALE and prop.visible:
 		prop.cabinet.trace()
 	if id=="borrowed_boots" and prop.visible:

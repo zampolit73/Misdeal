@@ -110,7 +110,8 @@ func run() -> void:
 								peak_load = peak_load.max(load_pair.abs())
 							if actor.hood_last!=age or not actor.drape.sling.is_finite(): failures+=1
 						else:
-							actor.event_arms.solve(rig,actor.elbows,actor.wrists,actor.head,story,age,after)
+							actor.event_arms.solve(rig,actor.elbows,actor.wrists,actor.head,story,age,after,0.,1./fps)
+							if actor.event_arms.clothed: actor.finish_event_cloth()
 						lean_peak = maxf(lean_peak,chest_before.origin.distance_to(rig.get_bone_pose_position(actor.chest)))
 						drive_peak = maxf(drive_peak,support_before.distance_to(rig.get_bone_pose_position(shoulder)))
 						for h in 2:

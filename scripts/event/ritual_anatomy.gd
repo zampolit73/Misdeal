@@ -47,8 +47,10 @@ var _positions: Array[Vector3] = []
 var _rotations: Array[Quaternion] = []
 
 
-# Only the three study events opt into post-IK cloth. Never keep a
-# reference to the encounter or infer the motion from a previous solve.
+# The pilot has authored prop cues. Other stories keep their existing
+# blocking, but B can now dress either kind of pose after the final IK.
+var keeper := false
+var clothed := false
 var linked := false
 # Normalized elbow compression and the signed share of forearm rotation.
 var sleeve_load: Array[Vector2] = [Vector2.ZERO,Vector2.ZERO]
@@ -59,6 +61,7 @@ var _slides: Array[Vector3] = [Vector3.ZERO,Vector3.ZERO]
 
 func bind_story(story: String) -> void:
 	linked = story in ["candle_seller","debtor_bones","whispering_well"]
+	clothed = linked or (keeper and not story.is_empty())
 	_weight = Vector3.ZERO
 	_look = Vector2.ZERO
 	_slides.fill(Vector3.ZERO)
@@ -147,6 +150,7 @@ func _support(rig: Skeleton3D, elbows: Array[int], palms: Array[Transform3D], he
 	var effort := Vector2.ONE*(.26*ready+.69*work)
 	var lead := 0.
 	var pull := 0.
+	var brace := 0.
 	var lift := Vector2.ZERO
 	match story:
 		"candle_seller":
@@ -170,7 +174,13 @@ func _support(rig: Skeleton3D, elbows: Array[int], palms: Array[Transform3D], he
 			effort = Vector2(.80,.80)*place+Vector2(.48,.13)*wind+Vector2(.25,.42)*work
 			lead = -.35*wind
 			effort += Vector2.ONE*carry
-			pull = smoothstep(2.37,2.87,after)*carry
+			if keeper:
+				# Sink into the handles before taking their weight. Initiate
+				# the lift at the clavicles, ahead of the travelling mass.
+				brace = smoothstep(2.03,2.30,after)*(1.-smoothstep(2.30,2.59,after))
+				pull = smoothstep(2.27,2.75,after)*carry
+			else:
+				pull = smoothstep(2.37,2.87,after)*carry
 			lift = Vector2.ONE*pull
 	for h in 2:
 		effort[h] = clampf(maxf(effort[h],cards[h]),0.,1.)
@@ -189,7 +199,19 @@ func _support(rig: Skeleton3D, elbows: Array[int], palms: Array[Transform3D], he
 		var slide := Vector3(-sign_x*(.049*across+.044*reach),.111*high-.043,.055+.123*reach)
 		slide.y += .079*lift[h]
 		slide.z -= .115*lift[h]
-		_slides[h] = _slides[h].lerp(slide*effort[h],blend)
+		var goal := slide*effort[h]
+		if keeper:
+			# Protract the working shoulder on a cross-body reach, rotate
+			# upward with the arm and let the off side brace the sternum.
+			var onto := sign_x*turn
+			var active := maxf(0.,onto)
+			var retract := maxf(0.,-onto)
+			var drive := effort[h]*(.65*reach+.35*high)
+			goal.x -= sign_x*(.072*active+.035*drive*across-.032*lift[h])
+			goal.y += .083*active-.053*retract+.048*drive+.071*lift[h]-.081*brace
+			goal.z += .059*active-.046*retract-.060*lift[h]+.025*brace
+			goal = goal.limit_length(.263)
+		_slides[h] = _slides[h].lerp(goal,blend)
 		rig.set_bone_pose_position(shoulder,rig.get_bone_pose_position(shoulder)+_slides[h])
 		focus += clampf(palms[h].origin.x,-1.,1.)*effort[h]
 		sway += sign_x*(.44+.43*reach-.24*across)*effort[h]
@@ -203,8 +225,14 @@ func _support(rig: Skeleton3D, elbows: Array[int], palms: Array[Transform3D], he
 	_weight = _weight.lerp(Vector3(clampf(sway,-1.,1.),press,turn),blend)
 	var twist := -.161*_weight.z
 	var bank := -.063*_weight.x+.043*_weight.z
+	if keeper:
+		twist *= 1.22
+		bank += .042*_weight.z
 	var rotation := Quaternion(Vector3.UP,twist)*Quaternion(Vector3.BACK,bank)*Quaternion(Vector3.RIGHT,.152*_weight.y)
 	var travel := Vector3(.139*_weight.x,-.080*_weight.y,.105*_weight.y)
+	if keeper:
+		travel.x *= 1.34
+		travel.y -= .024*_weight.y
 	rig.set_bone_pose_position(chest,rig.get_bone_pose_position(chest)+travel)
 	rig.set_bone_pose_rotation(chest,(rotation*rig.get_bone_pose_rotation(chest)).normalized())
 	# Look down towards the working hand. Keep the opening on the skull,
@@ -231,6 +259,20 @@ func solve(rig: Skeleton3D, elbows: Array[int], wrists: Array[int], head := -1,
 		_support(rig,elbows,palms,head,story,age,after,carry,dt,cards,action)
 	elif head>=0 and WEIGHT.has(story):
 		_load(rig,elbows,palms,head,story,age,after,carry)
+		if keeper and clothed:
+			# Read both planted goals before changing the upper arms.
+			# A high or crossing wrist takes up the seam on its own side.
+			for h in 2:
+				var base := rig.get_bone_parent(elbows[h])
+				var span := palms[h].origin-rig.get_bone_global_pose(base).origin
+				var side := 2.*h-1.
+				var raised := smoothstep(-1.03,-.20,span.y)
+				var across := smoothstep(-.40,.64,-side*span.x)
+				var reach := smoothstep(1.38,2.29,span.z)
+				var extra := Vector3(-side*(.051*across+.025*reach),
+					.081*raised+.046*across,.077*reach+.037*across)
+				_slides[h] = _slides[h].lerp(extra,1.-exp(-14.*maxf(dt,0.)))
+				rig.set_bone_pose_position(base,rig.get_bone_pose_position(base)+_slides[h])
 	for hand in 2:
 		var elbow := elbows[hand]
 		var flare := FLARE

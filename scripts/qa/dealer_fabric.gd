@@ -2,6 +2,7 @@ extends RefCounted
 ## Shared UV-space nap for the Blender costume. The material follows skin
 ## deformation. The key uses its own visual layer so it cannot relight cards.
 const GOLDWORK := preload("res://assets/table_3d/keeper_goldwork.svg")
+const MantleStudy := preload("res://scripts/qa/keeper_mantle.gd")
 const COSTUME_LAYER := 1 << 12
 const TONES := {
 	"Midnight": Color("0f1117"),
@@ -779,7 +780,7 @@ void fragment(){
 				mat.set_shader_parameter("border",1.0 if border else 0.0)
 				mat.set_shader_parameter("hood",1.0 if part.name == &"Cowl" else 0.0)
 				mat.set_shader_parameter("sleeve",1.0 if arm else 0.0)
-				mat.set_shader_parameter("mantle_pattern",preload("res://scripts/qa/keeper_mantle.gd").CUTS.find(OS.get_environment("WIZARD_CUT"))+1)
+				mat.set_shader_parameter("mantle_pattern",MantleStudy.CUTS.find(MantleStudy.selected())+1)
 				mat.set_shader_parameter("shoulder",1.0 if part.name == &"Mantlet" else 0.0)
 				mat.set_shader_parameter("handed",-1.0 if part.name == &"SleeveL" else 1.0)
 				mat.set_shader_parameter("dye", TONES[base.resource_name])
