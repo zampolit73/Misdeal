@@ -236,12 +236,16 @@ func _support(rig: Skeleton3D, elbows: Array[int], palms: Array[Transform3D], he
 		# Sit back while the tall winch is approaching. The hands stay
 		# at the measured handles, the beard and collar behind the drum.
 		_well_time += maxf(dt,0.)
-		var enter := maxf(smoothstep(.91,1.77,_well_time),smoothstep(0.,.61,minf(age,_well_time)))
-		var present := enter*(1.-smoothstep(2.98,3.48,after))
-		var approach := 1.-smoothstep(.16,.88,age)
-		var leave := smoothstep(2.45,2.95,after)
-		clearance = present*(.655+.216*approach+.184*leave)
-		pitch *= 1.-.53*present
+		# A slight preparation during the deal preserves elbow flexion.
+		# Give the winch its full depth as it materialises and both
+		# palms leave the felt, then unload as the spindle turns to ash.
+		var ready_depth := .094*smoothstep(1.10,1.70,_well_time)
+		var rise := smoothstep(0.,.405,age)
+		var held := 1.-smoothstep(2.84,3.46,after)
+		var arrival := .093*(1.-smoothstep(.34,.83,age))
+		var departure := .136*smoothstep(2.45,2.91,after)
+		clearance = held*(ready_depth+(.536+arrival)*rise+departure)
+		pitch *= 1.-.53*held*maxf(rise,smoothstep(1.1,2.13,_well_time))
 	var rotation := Quaternion(Vector3.UP,twist)*Quaternion(Vector3.BACK,bank)*Quaternion(Vector3.RIGHT,pitch)
 	var travel := Vector3(.139*_weight.x,-.080*_weight.y,.105*_weight.y)
 	if keeper:
