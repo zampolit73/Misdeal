@@ -1444,6 +1444,40 @@
   ],
   "new_resources": [
     {
+      "id": "arena-bone-patrol-v4",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project",
+      "revision": "1c7bf00af13648a7b4f0141737fd0c744e62bb21",
+      "obtained_on": "2026-12-31",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "source_url": "https://github.com/zampolit73/Misdeal/blob/1c7bf00af13648a7b4f0141737fd0c744e62bb21/shaders/patrol_watch.gdshader",
+      "rights_review": "Project shader for signal fires, towers, banner and moon on the approved V3 plate. See docs/VISUAL_ASSET_REGISTRY.md for the approved texture and project provenance. No additional third-party source.",
+      "evidence": "docs/qa/arena_scale_pass/bone_patrol_v4.md",
+      "files": {
+        "shaders/patrol_watch.gdshader": "a746e4cb1d5c2ca48cb2e7e58694dfe18edcde94e994969b1fa7c0753ec3eca8"
+      }
+    },
+    {
+      "id": "arena-graveyard-ambush-v3",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project",
+      "revision": "e17cb243f3bdb05aec60d0b0a1e4496725092b76",
+      "obtained_on": "2026-12-31",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "source_url": "https://github.com/zampolit73/Misdeal/blob/e17cb243f3bdb05aec60d0b0a1e4496725092b76/shaders/ambush_wind.gdshader",
+      "rights_review": "Project shader for the sky and rear gate on the approved V2 cemetery plate. See docs/VISUAL_ASSET_REGISTRY.md for the approved texture and project provenance. No additional third-party source.",
+      "evidence": "docs/qa/arena_scale_pass/graveyard_ambush_v3.md",
+      "files": {
+        "shaders/ambush_wind.gdshader": "74f64dc60605c79552b1114f2a81c9968fe87566c13b5d25ca32abc35cd20d53"
+      }
+    },
+    {
       "id": "cards80-southern-illustrations",
       "status": "verified",
       "origin": "original",
