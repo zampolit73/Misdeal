@@ -118,7 +118,16 @@ func test_approved_lab_is_encounter_local_and_qa_rollback_keeps_real_battle_stat
 			shared.set_living_enabled(true)
 			assert_eq(shared.material, watch)
 		else:
+			var seal := shared.material as ShaderMaterial
+			assert_not_null(seal)
+			if seal != null:
+				assert_eq(seal.shader, preload("res://shaders/crypt_seal.gdshader"))
+				assert_eq(seal.get_shader_parameter("source_plate"), shared.texture)
+				assert_lt(float(seal.get_shader_parameter("strike_at")), 0.0)
+			shared.set_living_enabled(false)
 			assert_null(shared.material)
+			shared.set_living_enabled(true)
+			assert_eq(shared.material, seal)
 		var local_image := Image.new()
 		assert_eq(local_image.load_webp_from_buffer(FileAccess.get_file_as_bytes(pair[1])), OK)
 		assert_eq(local_image.get_size(), Vector2i(1280, 720))

@@ -5,6 +5,7 @@ const VIGIL := preload("res://scripts/battle/ossuary_vigil.gd")
 const IRON_WORKS := preload("res://scripts/battle/iron_wall_works.gd")
 const THEATRE_LOFT := preload("res://scripts/battle/theatre_loft.gd")
 const LIVING_PROFILE := preload("res://scripts/battle/living_arena_profile.gd")
+const GUARD_SEAL := preload("res://shaders/crypt_seal.gdshader")
 const PATROL_WATCH := preload("res://shaders/patrol_watch.gdshader")
 const LIVING_SHADER := preload("res://shaders/living_arena.gdshader")
 const SQUARE_SHADER := preload("res://shaders/firing_square.gdshader")
@@ -405,6 +406,11 @@ func _configure_living_arena() -> void:
 		living_material.shader = PATROL_WATCH
 		living_material.set_shader_parameter("source_plate", texture)
 		living_material.set_shader_parameter("signal_start", -1.0)
+	elif arena_id == ARENA_CRYPT and texture != null and texture == runtime_textures.get(CRYPT_GUARD_PLATE_PATH):
+		living_material = ShaderMaterial.new()
+		living_material.shader = GUARD_SEAL
+		living_material.set_shader_parameter("source_plate", texture)
+		living_material.set_shader_parameter("strike_at", -10.0)
 	elif not living_profile_id.is_empty():
 		var profile: Dictionary = LIVING_PROFILE.PROFILES[living_profile_id]
 		living_material = ShaderMaterial.new()
@@ -520,6 +526,13 @@ func set_living_phase_two(active: bool) -> void:
 	if _living_reacts_to_phase and not living_finished:
 		_living_phase_target = 1.0 if active else 0.0
 
+func on_guard_impact(_guard: BattleUnit, _victim: BattleUnit) -> void:
+	if living_paused or living_finished or not living_enabled:
+		return
+	if living_material != null and living_material.shader == GUARD_SEAL:
+		living_material.set_shader_parameter("strike_at", living_elapsed)
+
+
 func on_ambush_shot(_archer: BattleUnit, _target: BattleUnit) -> void:
 	if ambush_roost != null and not living_finished and not living_paused:
 		ambush_roost.first_arrow()
@@ -542,6 +555,8 @@ func start_living_wave_two() -> void:
 
 func set_living_enabled(enabled: bool) -> void:
 	living_enabled = enabled
+	if not enabled and living_material != null and living_material.shader == GUARD_SEAL:
+		living_material.set_shader_parameter("strike_at", -10.0)
 	if iron_works != null:
 		iron_works.enable_motion(enabled)
 	if ossuary_vigil != null:

@@ -148,6 +148,63 @@ func _check_last_bell(formation: int) -> void:
 	await _release(battle)
 
 
+func _check_crypt_seal() -> void:
+	var battle := _battle("crypt_guard")
+	await process_frame
+	var view: TextureRect = battle.battle_backdrop
+	var seal := view.material as ShaderMaterial
+	var guard: BattleUnit
+	var thralls: Array[BattleUnit] = []
+	for actor: BattleUnit in battle.units:
+		if actor.team == 1 and actor.visual_role == "crypt_guard":
+			guard = actor
+		if actor.team == 1 and actor.visual_role == "bone_thrall":
+			thralls.append(actor)
+	var shader := preload("res://shaders/crypt_seal.gdshader")
+	_check(seal != null and seal.shader == shader, "Guard owns the V4 gate anchors")
+	_check(is_instance_valid(guard) and thralls.size() == 2, "Guard and both thralls present")
+	if seal == null or seal.shader != shader or not is_instance_valid(guard) or thralls.size() != 2:
+		await _release(battle)
+		return
+	var target: BattleUnit = battle.units[0]
+	view.advance_living(0.5)
+	view.cue_living_reaction(&"start")
+	for thrall in thralls:
+		thrall.diagnostic_attack.emit(thrall, target)
+	_check(seal.get_shader_parameter("strike_at") < 0.0, "Start and thrall attacks leave the seal asleep")
+	guard.diagnostic_attack.emit(guard, target)
+	var strike: float = view.living_elapsed
+	_check(is_equal_approx(seal.get_shader_parameter("strike_at"), strike), "Guard contact wakes the skull")
+	view.advance_living(0.17)
+	view.set_living_paused(true)
+	var frozen: float = view.living_elapsed
+	view.advance_living(2.0)
+	guard.diagnostic_attack.emit(guard, target)
+	_check(frozen == view.living_elapsed and is_equal_approx(seal.get_shader_parameter("strike_at"), strike), "Pause holds the recoil")
+	view.set_living_paused(false)
+	view.advance_living(1.25)
+	guard.diagnostic_attack.emit(guard, target)
+	_check(seal.get_shader_parameter("strike_at") > frozen, "Next guard contact starts a new recoil")
+	view.set_living_enabled(false)
+	guard.diagnostic_attack.emit(guard, target)
+	_check(view.material == null and not view.is_processing(), "Motion off shows the approved V4 artwork")
+	view.set_living_enabled(true)
+	_check(view.material == seal and seal.get_shader_parameter("strike_at") < 0.0, "No delayed pulse when motion resumes")
+	view.finish_living_arena(false)
+	frozen = view.living_elapsed
+	view.advance_living(1.0)
+	guard.diagnostic_attack.emit(guard, target)
+	_check(view.living_elapsed == frozen and seal.get_shader_parameter("strike_at") < 0.0, "Result freezes the gate")
+	for other in ["bone_patrol", "defiled_laboratory", ""]:
+		view.set_arena_id("crypt", other)
+		var adjacent := view.material as ShaderMaterial
+		_check(adjacent == null or adjacent.shader != shader, "Seal confined to Guard, checked " + other)
+	view.set_arena_id("crypt", "crypt_guard")
+	var fresh := view.material as ShaderMaterial
+	_check(fresh != null and fresh != seal and fresh.get_shader_parameter("strike_at") < 0.0, "Reload starts with a dormant seal")
+	await _release(battle)
+
+
 func _check_patrol_watch(plate: TextureRect) -> void:
 	var watch := plate.material as ShaderMaterial
 	var shader := preload("res://shaders/patrol_watch.gdshader")
@@ -325,6 +382,7 @@ func _run() -> void:
 		await _check_last_bell(formation)
 		await _check_iron_wall(formation)
 		await _check_ossuary_echo(formation)
+	await _check_crypt_seal()
 	await _check_ambush_roost()
 	var approved := "res://assets/pixel/battle/arenas/scale_v3/"
 	_party("res://resources/encounters/cursed_armory.tres")
