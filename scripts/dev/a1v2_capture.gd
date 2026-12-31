@@ -19,6 +19,13 @@ func run() -> void:
 		root.add_child(table)
 		await create_timer(1.8).timeout
 		var offers: Array = state.current_offer_ids.duplicate()
+		# Compare the same frame of each animated card across the two renders.
+		# Keep every pixel outside the memory overlay under the original assertion.
+		var running_prints: Array[Node] = []
+		for view in table.find_children("LivingPrint_*", "SubViewport", false, false):
+			if view.is_processing():
+				running_prints.append(view)
+				view.set_process(false)
 		await snap(out,"table_%d"%count)
 		var memory := table.get_node("MemoryTable")
 		var window_bounds := Rect2i(memory.button.get_global_rect())
@@ -27,6 +34,8 @@ func run() -> void:
 		memory.hide()
 		await RenderingServer.frame_post_draw
 		var before := root.get_texture().get_image()
+		for view in running_prints:
+			view.set_process(true)
 		before.save_png(out.path_join("baseline_%d.png"%count))
 		var differences := 0
 		for y in range(720):
