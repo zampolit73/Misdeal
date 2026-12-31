@@ -103,13 +103,15 @@ func pose() -> void:
 		trophy.position = Vector3(-.114,.812+.51*lift,.18+.204*lift)
 		trophy.rotation = Vector3(-1.38*(1.-lift),.45*(1.-lift)+.16*sin(t*4.)*lift,-.249*lift if idx==1 else 0.)
 		trophy.scale = Vector3.ONE*(.066+.89*lift)
-		hold(1,hammer,Vector3(1.192,.236,0),.507)
+		# Keep the palm on the moving handle through the rebound.
+		hold(1,hammer,Vector3(1.192,.236,0),.507,.218,1.013,.218,.294,true)
 	else:
 		# The abandoned hammer strikes on its own. Both hands draw the tongs clear.
 		var pull := smoothstep(.222,.549,t)
 		left.position.x = -.669-.74*pull
 		hold(1,stage,Vector3(1.743,.437,.321),.29)
-	hold(0,left,Vector3(-.763,.151,.016),.487)
+	# The tongs settle just after the hammer. Finish before Tarot at 1.32 s.
+	hold(0,left,Vector3(-.763,.151,.016),.487,.196,1.024,.196,.282,true)
 	burst(Vector3(.04,.877,.134),.604,1.48)
 	cue("strike","metal",.598,-8.,.817)
 	if forged: cue("temper","metal",.899,-17.,1.493)

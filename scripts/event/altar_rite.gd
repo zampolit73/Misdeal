@@ -176,12 +176,15 @@ func _place(age: float, t: float, rescue: bool) -> void:
 	if age>=0.12: _cue("appear","paper",-22,0.52)
 	if age>=0.73: _cue("land","stone-step",-14,0.72)
 	if remove>0.0: _cue("clear","creak",-23,1.24)
-	var carry := smoothstep(0.13,0.36,age)*(1.0-smoothstep(0.74,1.0,age))
-	if rescue: carry = maxf(carry,smoothstep(2.22,2.45,t)*(1.0-smoothstep(2.95,3.21,t)))
-	if carry<=0: return
+	var place := smoothstep(0.13,0.36,age)*(1.0-smoothstep(0.74,1.0,age))
+	if place<=0.0 and (not rescue or not hands.collecting(t)): return
 	for hand in 2:
 		var handle := altar.position+Vector3((hand*2.0-1.0)*1.762,0.35,0.12)
-		hands.reach(hand,carry,handle,0.83,0.64,0.67)
+		var carry := place
+		if place>0.0:
+			hands.reach(hand,place,handle,0.83,0.64,0.67)
+		else:
+			carry = hands.carry_away(hand,t,handle,0.83,0.64,0.67)
 		if carry>0.999 and reveal>0.58:
 			grips += 1
 			hand_error = maxf(hand_error,handle.distance_to(hands.pad(hand)))

@@ -202,7 +202,8 @@ func _hands(t: float, stroke: float) -> void:
 		var start := 0.05*h
 		var reach := smoothstep(start,0.218+start,t)
 		var release := 1.059 if takes else (0.939 if branch==Act.LEAVE else 0.62)
-		var weight := reach*(1.-smoothstep(release,release+0.166,t))
+		var withdraw := .293 if release<.9 else .207
+		var weight := reach*(1.-smoothstep(release,release+withdraw,t))
 		if weight<=0.0: continue
 		var change := smoothstep(0.575,0.746,t) if takes else 0.0
 		var rim := Vector3(0.369*(2*h-1),0.045,-0.164)

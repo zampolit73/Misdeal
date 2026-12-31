@@ -3,6 +3,7 @@ extends Node3D
 var rig: Skeleton3D
 var elbows: Array[int] = []
 var wrists: Array[int] = []
+var event_arms := preload("res://scripts/event/ritual_anatomy.gd").new()
 var chest: int
 var head: int
 var beard: int
@@ -2940,6 +2941,7 @@ func aim(yaw: float, pitch: float, focus_yaw: float = INF) -> void:
 	rig.set_bone_pose_rotation(head, Quaternion(Vector3.UP, yaw) * Quaternion(Vector3.RIGHT, pitch))
 
 func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> void:
+	event_arms.restore(rig)
 	# Close sharply, hold, then open more slowly. Eye glints disappear
 	# with the iris instead of crossing the lash on a downward glance.
 	# Vary the interval after the opening blink. Monotone clock avoids

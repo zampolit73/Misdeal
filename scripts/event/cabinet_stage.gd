@@ -116,11 +116,19 @@ func confirm(action: String, paid: int) -> void:
 		outcome = action
 		payment = paid
 
-func hold(h: int, part: Node3D, offset: Vector3, curl:=.398, start:=.194, release:=1.06) -> void:
-	var w := smoothstep(start-.18,start,t)*(1.-smoothstep(release,release+.174,t))
+func hold(h: int, part: Node3D, offset: Vector3, curl:=.398, start:=.194, release:=1.06,
+		approach:=.18, withdraw:=.174, compact:=false) -> void:
+	# Longer free travel for a cross-body reach. Preserve the first and
+	# last frame of the grip. Both ends still follow the moving fitting.
+	var w := smoothstep(start-approach,start,t)*(1.-smoothstep(release,release+withdraw,t))
 	if w<=0.: return
 	var goal := part.to_global(offset)
-	var arc := Vector3(.546*(2*h-1),.805,0.)*sin(PI*w)
+	# Pass around the rim, then settle vertically. A lighter return avoids
+	# snapping back to the same high arc before the card pickup.
+	var lift := .47 if t<start else .36
+	# An exposed handle needs little clearance. reach() already applies w.
+	var path := (1.-w) if compact else sin(PI*w)
+	var arc := Vector3(.255*(2*h-1),lift,-.09)*path
 	hands.reach(h,w,goal+arc,curl,.89,.216)
 	if w>.999:
 		targets[h] = goal

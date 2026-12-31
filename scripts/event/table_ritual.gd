@@ -143,6 +143,7 @@ func _mount(event: Control) -> void:
 	prop.name = "RitualProps"
 	stage.add_child(prop)
 	prop.install(id, EVENTS.find(id), available, cards[0].get_node("ChoiceArt").texture)
+	prop.grip.story = id
 	prop.hide()
 	deal = DEAL.new()
 	deal.name = "KeeperDeal"
@@ -448,8 +449,13 @@ func _process(delta: float) -> void:
 		prop_age += delta
 		if after>=0.0:
 			prop_age = maxf(prop_age,minf(ACT_ONE.SETTLE if prop is ACT_ONE else PROPS.READY[prop.story],after*4.6))
+		prop.grip.prepare(prop_age,after,selected)
 		prop.advance(prop_age,after,selected,reaction,delta)
 	deal.advance(age,after)
+	# The prop and the returning cards can both write the same wrist.
+	# Only the final pose owns elbow placement.
+	var actor = stage.body_study
+	actor.event_arms.solve(actor.rig,actor.elbows,actor.wrists,actor.head,id,prop_age,after,prop.grip.carry_load)
 	if id in ACT_ONE.FINALE and prop.visible:
 		prop.cabinet.trace()
 	if id=="borrowed_boots" and prop.visible:
@@ -460,6 +466,13 @@ func _process(delta: float) -> void:
 		# Sample the final hand pose after both the prop and card solvers.
 		prop.ground.trace(prop.grip,prop.scenery,prop_age,prop.after)
 	queue_redraw()
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(stage) and is_instance_valid(stage.body_study):
+		var actor = stage.body_study
+		if is_instance_valid(actor.rig):
+			actor.event_arms.restore(actor.rig)
 
 
 func _draw() -> void:

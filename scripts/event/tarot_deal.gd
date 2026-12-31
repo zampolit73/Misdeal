@@ -24,6 +24,7 @@ var taken_touch := 0
 var opening := true
 var chosen := -1
 var take_order: Array[int] = []
+var last_take: Array[int] = [-1,-1]
 var lanes: Array[int] = []
 
 
@@ -98,7 +99,9 @@ func commit(slot: int) -> void:
 		for i in faces.size():
 			if i==slot or int(_outer(i))!=step: continue
 			var h := lanes[i]
+			last_take[h] = i
 			take_order[i] = count[h]
+			grip.pile_height[h] = _stack(i,2.*h-1.,true).y
 			count[h] += 1
 	reveal()
 
@@ -139,11 +142,14 @@ func advance(age: float, after: float) -> void:
 			_deal(i,h,t)
 	elif chosen>=0 and after>=RETURN_AT:
 		for i in faces.size():
-			if i==chosen or collected & (1<<i): continue
+			if i==chosen: continue
 			var h := lanes[i]
 			var t := after-RETURN_AT-0.075*h-STEP*take_order[i]
 			if t>=0.0:
-				_take(i,h,t)
+				if not (collected & (1<<i)):
+					_take(i,h,t)
+				if i==last_take[h] and t>STACKED:
+					_release_hand(i,h,t)
 			elif take_order[i]>0 and t>STACKED-STEP:
 				_stroke(i,h,t,true)
 	else:
@@ -210,6 +216,25 @@ func _take(i: int, h: int, t: float) -> void:
 		collected |= 1<<i
 
 
+# The card is already still. The unloaded hand has time to relax after
+# RELEASE without holding up collection or rewriting the card mesh.
+func _release_hand(i: int, h: int, t: float) -> void:
+	# Finish the longer route by 3.035 s on the existing event clock.
+	var rest := .920 if take_order[i]>0 else .995
+	var side := 2.0*h-1.0
+	var pile := _stack(i,side,true)
+	# Blend toward the height of the top sheet.
+	grip.rest_on_paper(h,pile.y)
+	if t>=rest: return
+	var corner := pile+_hinge(side,0.,0.)
+	var ease := smoothstep(STACKED,rest,t)
+	var weight := 1.-ease
+	# reach() already weights the target. Lift off the paper once and
+	# open the fingers before the forearm comes to rest.
+	corner.y += .34*ease
+	grip.reach(h,weight,corner,.25*weight*weight,.75,0.,true)
+
+
 # Start on the reachable part of the upper margin, then slide out to
 # the corner. Use the actual scaled and rotated print, including focus.
 func _margin(i: int, h: int) -> Vector2:
@@ -262,18 +287,21 @@ func _stroke(i: int, h: int, t: float, taking: bool) -> void:
 			var bridge := smoothstep(finish-STEP,arrive,t)
 			var last := _stack(partner,side,true)+_hinge(side,0.0,0.0) if taking else _edge(partner,h)+_hinge(side,1.0,1.0)
 			aim = last.lerp(aim,bridge)
-			aim.y += 0.32*sin(PI*bridge)
-			aim.z -= 0.15*sin(PI*bridge)
+			aim.y += (0.20 if taking else 0.32)*sin(PI*bridge)
+			aim.z -= (0.045 if taking else 0.15)*sin(PI*bridge)
 			yaw = lerpf(0.75 if taking else 0.18,yaw,bridge)
 			pressure -= 0.19*sin(PI*bridge)
 			if t<=finish-STEP: weight = 0.0
+	elif taking and t>finish:
+		# The next card owns the bridge, or _release_hand owns the exit.
+		weight = 0.
 	elif t>finish:
-		var let_go := smoothstep(finish,RELEASE if taking else END,t)
+		var let_go := smoothstep(finish,END,t)
 		weight = 0.0 if first and partner>=0 else 1.0-let_go
 		aim.y += 0.19*sin(PI*let_go)
 		pressure *= weight*weight
 	if weight>0.0:
-		grip.reach(h,weight,aim,pressure,yaw,arch)
+		grip.reach(h,weight,aim,pressure,yaw,arch,true)
 	if taking and t<PULL:
 		if t>=PRESS and faces[i].visible and not leaves[i].visible:
 			var error := camera.unproject_position(grip.pad(h)).distance_to(_margin(i,h))

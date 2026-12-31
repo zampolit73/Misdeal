@@ -186,7 +186,7 @@ func _pose(t: float) -> void:
 	if not leaving and t>=0.965: _cue("seat","metal",-21.,1.29)
 	for h in 2:
 		var side := 2.*h-1.
-		var weight := smoothstep(0.041*h,0.179+0.041*h,t)*(1.-smoothstep(1.016+0.033*h,1.223+0.04*h,t))
+		var weight := smoothstep(0.041*h,0.179+0.041*h,t)*(1.-smoothstep(1.016+0.033*h,1.307+0.035*h,t))
 		if weight<=0.: continue
 		# Slip over the gilt edge as the back turns away. On refusal the
 		# fingers move the folio by the side pulls and never flip the leaf.

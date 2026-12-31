@@ -14,6 +14,10 @@ var tray := false
 var cracked := false
 var wager := false
 
+const DIE_HALF_SPAN := .998
+const DIE_PAD := Vector3.UP*.23
+const THROW_DELAY := .027
+
 func build() -> void:
 	tray = key=="debtor_bones"
 	if tray:
@@ -100,10 +104,10 @@ func _resolve_dice() -> void:
 			cup.rotation.z = s*.17*beat(.274,.474,.964)
 			cup.position.y += absf(cup.rotation.z)*.268
 		var die := dice[k]
-		var u := clampf((t-.349-.027*k)/.713,0.,1.)
+		var u := clampf((t-.349-THROW_DELAY*k)/.713,0.,1.)
 		var progress := 1.-pow(1.-u,1.63)
 		var flight := _bounce(u)
-		var x := s*.998
+		var x := s*DIE_HALF_SPAN
 		die.visible = not cracked
 		die.position = Vector3(x,.414,0.)
 		die.rotation = Vector3(0.,.231*s,0.)
@@ -117,13 +121,9 @@ func _resolve_dice() -> void:
 			var axes := die.basis
 			die.position.y = .182+flight+.231*(absf(axes.x.y)+absf(axes.y.y)+absf(axes.z.y))
 		elif split:
-			die.position.x = s*lerpf(.998,.246,smoothstep(.226,.643,t))
+			die.position.x = s*lerpf(DIE_HALF_SPAN,.246,smoothstep(.226,.643,t))
 			die.position.y += .055*beat(.29,.516,.644)
-		# Hands cast the actual dice. On a refusal both covers stay upright.
-		if (wager and t<.54) or (split and t<.797):
-			hold(k,die,Vector3.UP*.23,.425,.191,.346 if wager else .617)
-		else:
-			hold(k,cup,Vector3(-s*.303,.649,.017),.414,.751 if wager else (.966 if split else .198),1.103)
+		_dice_hand(k,die,cup,split)
 	for i in fragments.size():
 		var shard := fragments[i]
 		shard.visible = cracked
@@ -148,6 +148,41 @@ func _resolve_dice() -> void:
 		tint = Color("fb2821")
 		glow = .715+1.467*beat(.682,.937,2.192)
 	elif won: glow = .712+1.21*beat(.694,.953,1.483)
+
+# Keep one continuous index target between the last die contact and
+# the first cup contact. Chasing a spinning face or falling back to the
+# dealer's idle pose here would flick the wrist under the rim.
+func _dice_hand(k: int, die: Node3D, cup: Node3D, split: bool) -> void:
+	var s := 2*k-1
+	var rim_point := Vector3(-s*.303,.649,.017)
+	if not wager and not split:
+		hold(k,cup,rim_point,.414,.198,1.103)
+		return
+	# Lift ahead of the upward spin, staggered just like the two throws.
+	# On a smash keep pushing until the shards actually appear.
+	var release := .633 if split else .260+THROW_DELAY*k
+	var catch_at := .966 if split else .751
+	if t>=catch_at:
+		hold(k,cup,rim_point,.414,catch_at,1.103)
+		return
+	if t<=release:
+		hold(k,die,DIE_PAD,.425,.191,release)
+		return
+	var start := die.to_global(DIE_PAD) if split else stage.to_global(Vector3(s*DIE_HALF_SPAN,.413,0.)+DIE_PAD)
+	var u := clampf((t-release)/(catch_at-release),0.,1.)
+	# Lead the arc just enough for the palm to clear the spinning corners.
+	if wager: u += .30*u*(1.-u)
+	var travel := smoothstep(0.,1.,u)
+	# The arc has zero slope at both contacts.
+	var lift := 16.*u*u*(1.-u)*(1.-u)
+	var target := start.lerp(cup.to_global(rim_point),travel)
+	if split:
+		target += Vector3(0.,.237,-.118)*lift
+	else:
+		target += Vector3(s*.265,.382,-.361)*lift
+	var pressure := lerpf(.425,.414,travel)-.292*lift
+	hands.reach(k,1.,target,pressure,.89-.095*lift,.216)
+
 
 func _collector() -> void:
 	shadow(0.,0.,4.883,1.59)
