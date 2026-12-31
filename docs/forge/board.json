@@ -1826,11 +1826,11 @@
     },
     {
       "id": "CARDS80",
-      "status": "review",
+      "status": "accepted",
       "stream": "table",
       "role": "technical-artist",
       "goal": "Оживить 45 карт Южной дороги и Гарта XIII. Сохранить рисунки, правила, чтение и ввод.",
-      "next": "Закрыть одобренную версию после проверки журнала.",
+      "next": "Завершено",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -1840,24 +1840,6 @@
       ],
       "source": "docs/ACT2_SOUTHERN_ROAD.md",
       "source_revision": "6a0faa4f0fdff5a0317086ae1f0ffbfc78070b03",
-      "owner": "work-cards80-31dec",
-      "paths": [
-        "scripts/dev/act2_southern_road_deck.gd",
-        "scripts/dev/act2_southern_road_deck_smoke.gd",
-        "scripts/dev/cards80_capture.gd",
-        "scripts/dev/cards80_capture.gd.uid",
-        "scripts/table/southern_print.gd",
-        "scripts/table/southern_print.gd.uid",
-        "shaders/southern_motion.gdshaderinc",
-        "shaders/southern_motion.gdshaderinc.uid",
-        "shaders/southern_fields.gdshader",
-        "shaders/southern_fields.gdshader.uid",
-        "shaders/southern_river.gdshader",
-        "shaders/southern_river.gdshader.uid",
-        "shaders/southern_town.gdshader",
-        "shaders/southern_town.gdshader.uid",
-        "docs/qa/CARDS_80.md"
-      ],
       "revision": "f9a4f8dbf92b7db5e250e6c26c9438c8cf10a6bb",
       "stage": "engine_integrated",
       "checks": {
@@ -1882,7 +1864,8 @@
           "environment": "owner-approval",
           "evidence": "31.12.2026 владелец подтвердил версию be79148b после двух роликов. «Давай переноси CARDS 8.0 в мейн». Скрипты и шейдеры полностью совпадают с просмотренной версией."
         }
-      }
+      },
+      "accepted_by": "work-cards80-31dec"
     }
   ]
 }
