@@ -193,8 +193,10 @@ func _support(rig: Skeleton3D, elbows: Array[int], palms: Array[Transform3D], he
 	# Pitch over the edge of the table from the low chest pivot. Recoil on
 	# release and lift the weight through both shoulders on the way back.
 	if story=="whispering_well": sway -= .47*pull
-	if story=="candle_seller": sway -= .59*lead
+	if story=="candle_seller": sway -= .42*lead
 	var press := forward-(1.15 if story=="whispering_well" else .59)*pull
+	# Leave depth for the snuffer in front of the embroidered collar.
+	if story=="candle_seller": press -= .51*lead
 	_weight = _weight.lerp(Vector3(clampf(sway,-1.,1.),press,turn),blend)
 	var twist := -.161*_weight.z
 	var bank := -.063*_weight.x+.043*_weight.z
@@ -229,6 +231,11 @@ func solve(rig: Skeleton3D, elbows: Array[int], wrists: Array[int], head := -1,
 	for hand in 2:
 		var elbow := elbows[hand]
 		var flare := FLARE
+		if linked and story=="candle_seller" and hand==1 and action in ["knight","ranger","mage"]:
+			# Open the elbow as the snuffer traverses the chest. The wrist
+			# stays planted on the handle while the taper burns down.
+			var sweep := smoothstep(.14,.69,after)*(1.-smoothstep(.71,1.16,after))
+			flare += sweep*(.54 if action=="knight" else (.31 if action=="ranger" else .15))
 		if story=="borrowed_boots" and hand==1:
 			# Open the elbow as the tall pair appears. The hanging sleeve
 			# needs room above the cuff even when the fingers are clear.
