@@ -7,6 +7,7 @@ on:
       - 'tools/table_3d/*smoke.gd'
       - 'tools/table_3d/body.glb'
       - 'scripts/qa/dealer_*.gd'
+      - 'scripts/event/ritual_anatomy.gd'
       - 'scripts/qa/keeper_*'
       - 'assets/table_3d/keeper_goldwork.svg*'
       - 'assets/pixel/table/d416_clean_center/table_clean.webp'
@@ -23,6 +24,7 @@ jobs:
           sparse-checkout: |
             tools/table_3d
             scripts/qa
+            scripts/event
             assets/table_3d
             assets/pixel/table/d416_clean_center
       - name: Load a standalone dealer pack outside the checkout

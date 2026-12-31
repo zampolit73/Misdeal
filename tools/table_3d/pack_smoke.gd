@@ -19,6 +19,7 @@ func _initialize() -> void:
 		"scripts/qa/keeper_acting.gd", "assets/pixel/table/d416_clean_center/table_clean.webp",
 	]:
 		if pack.add_file("res://"+file,args[0].path_join(file)) != OK:
+			push_error("Cannot pack dealer input: "+file)
 			quit(2)
 			return
 	# Pack the actual imported texture and its remap, independent of the editor cache.
