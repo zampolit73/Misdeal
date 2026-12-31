@@ -149,6 +149,10 @@ Runtime masks only. The well plate supplies the stone, the gift outcome supplies
 
 [Five approved V3 sheets](qa/RITUAL_D420_30_REVIEW.md) adopted from 97dc3242. Masters 54355c88, D420 originals 97e6f59d. [SHA-256 per role](qa/sprite_review/ritual_d420_30_comparison.json). Only walk and attack rows changed.
 
+## Bone Patrol V4 · 2026-12-31
+
+The original `bone_patrol_v3.webp` remains intact. `patrol_watch.gdshader` draws two distant keeps and a signal basket on the existing ledge, animates their fires and samples the painted banner, sconces and moon. All additions are original project shader code. No external assets, new audio or texture imports. [Native reproduction](qa/arena_scale_pass/bone_patrol_v4.md).
+
 ## Graveyard Ambush V3 · 2026-12-31
 
 The approved `graveyard_ambush_v2.webp` stays intact. `ambush_wind.gdshader` samples that plate at the sky and rear gate. `ambush_roost.gd` draws original articulated ravens and windblown leaves over it. No new external art or audio. No change to the wet paving or the shared graveyard profile. [Native reproduction](qa/arena_scale_pass/graveyard_ambush_v3.md).

@@ -148,6 +148,48 @@ func _check_last_bell(formation: int) -> void:
 	await _release(battle)
 
 
+func _check_patrol_watch(plate: TextureRect) -> void:
+	var watch := plate.material as ShaderMaterial
+	var shader := preload("res://shaders/patrol_watch.gdshader")
+	_check(watch != null and watch.shader == shader, "Patrol uses the gallery watch instead of the crypt mask")
+	if watch == null or watch.shader != shader:
+		return
+	_check(watch.get_shader_parameter("source_plate") == plate.texture, "Watch samples the campaign art")
+	plate.advance_living(1.5)
+	plate.cue_living_reaction(&"wave")
+	plate.set_living_paused(true)
+	plate.cue_living_reaction(&"start")
+	plate.set_living_paused(false)
+	plate.set_living_enabled(false)
+	plate.cue_living_reaction(&"start")
+	_check(plate.material == null and not plate.is_processing(), "Motion off restores the unlit V3 gallery")
+	_check(watch.get_shader_parameter("signal_start") == -1.0, "No early signal or disabled replay")
+	plate.set_living_enabled(true)
+	plate.cue_living_reaction(&"start")
+	var first: float = plate.living_elapsed
+	plate.advance_living(0.66)
+	plate.cue_living_reaction(&"start")
+	_check(watch.get_shader_parameter("signal_start") == first, "Signal relays only once")
+	plate.set_living_paused(true)
+	var frozen: float = plate.living_elapsed
+	plate.advance_living(3.0)
+	_check(plate.material == watch and plate.living_elapsed == frozen, "Pause holds the signal in place")
+	plate.set_living_paused(false)
+	plate.advance_living(2.0)
+	_check(plate.living_elapsed > frozen, "Relay resumes from pause")
+	plate.finish_living_arena(true)
+	frozen = plate.living_elapsed
+	plate.advance_living(2.0)
+	_check(plate.living_elapsed == frozen and not plate.is_processing(), "No movement behind the result")
+	for other in ["crypt_guard", "defiled_laboratory", ""]:
+		plate.set_arena_id("crypt", other)
+		var adjacent := plate.material as ShaderMaterial
+		_check(adjacent == null or adjacent.shader != shader, "No Patrol watch on crypt variant " + other)
+	plate.set_arena_id("crypt", "bone_patrol")
+	var fresh := plate.material as ShaderMaterial
+	_check(fresh != null and fresh != watch and fresh.get_shader_parameter("signal_start") == -1.0, "Fresh watch on reload")
+
+
 func _check_ambush_roost() -> void:
 	var battle := _battle("graveyard_ambush")
 	await process_frame
@@ -487,8 +529,9 @@ func _run() -> void:
 		elif id == "bone_patrol":
 			var patrol := Image.new()
 			_check(patrol.load_webp_from_buffer(FileAccess.get_file_as_bytes("res://assets/pixel/battle/arenas/bone_patrol_v3.webp")) == OK, "Patrol V3 decodes")
-			_check(plate.material == null and patrol.get_size() == Vector2i(1280, 720), "Patrol uses the static native gallery")
+			_check(patrol.get_size() == Vector2i(1280, 720), "Patrol uses the native gallery")
 			_check(plate.texture.get_image().get_data() == patrol.get_data(), "Patrol V3 exact campaign pixels")
+			_check_patrol_watch(plate)
 			_check(parapet == null, "unrelated arena has no foreground pass")
 		else:
 			_check(parapet != null and parapet.visible, "%s foreground present" % id)

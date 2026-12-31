@@ -106,7 +106,19 @@ func test_approved_lab_is_encounter_local_and_qa_rollback_keeps_real_battle_stat
 	for pair in [["crypt_guard", shared.CRYPT_GUARD_PLATE_PATH], ["bone_patrol", shared.PATROL_PLATE_PATH]]:
 		shared.set_arena_id("crypt", pair[0])
 		assert_eq(shared.living_profile_id, "")
-		assert_null(shared.material)
+		if pair[0] == "bone_patrol":
+			var watch := shared.material as ShaderMaterial
+			assert_not_null(watch)
+			if watch != null:
+				assert_eq(watch.shader, preload("res://shaders/patrol_watch.gdshader"))
+				assert_eq(watch.get_shader_parameter("source_plate"), shared.texture)
+				assert_eq(watch.get_shader_parameter("signal_start"), -1.0)
+			shared.set_living_enabled(false)
+			assert_null(shared.material)
+			shared.set_living_enabled(true)
+			assert_eq(shared.material, watch)
+		else:
+			assert_null(shared.material)
 		var local_image := Image.new()
 		assert_eq(local_image.load_webp_from_buffer(FileAccess.get_file_as_bytes(pair[1])), OK)
 		assert_eq(local_image.get_size(), Vector2i(1280, 720))
@@ -114,6 +126,10 @@ func test_approved_lab_is_encounter_local_and_qa_rollback_keeps_real_battle_stat
 		shared.set_arena_id("crypt", "cursed_kennels")
 		assert_ne(shared.texture.get_image().get_data(), local_image.get_data())
 		assert_eq(shared.living_profile_id, "crypt")
+		var fallback := shared.material as ShaderMaterial
+		assert_not_null(fallback)
+		if fallback != null:
+			assert_eq(fallback.shader, preload("res://shaders/living_arena.gdshader"))
 		assert_ne(shared.texture.get_image().get_data(), approved.get_image().get_data())
 	var positions: Array = battle.units.map(func(unit): return unit.global_position)
 	var hp: Array = battle.units.map(func(unit): return unit.hp)

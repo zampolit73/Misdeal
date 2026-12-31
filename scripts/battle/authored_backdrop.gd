@@ -5,6 +5,7 @@ const VIGIL := preload("res://scripts/battle/ossuary_vigil.gd")
 const IRON_WORKS := preload("res://scripts/battle/iron_wall_works.gd")
 const THEATRE_LOFT := preload("res://scripts/battle/theatre_loft.gd")
 const LIVING_PROFILE := preload("res://scripts/battle/living_arena_profile.gd")
+const PATROL_WATCH := preload("res://shaders/patrol_watch.gdshader")
 const LIVING_SHADER := preload("res://shaders/living_arena.gdshader")
 const SQUARE_SHADER := preload("res://shaders/firing_square.gdshader")
 const COURT_SHADER := preload("res://shaders/court_of_the_mute.gdshader")
@@ -398,7 +399,13 @@ func _configure_living_arena() -> void:
 	_living_reacts_to_phase = false
 	_living_reacts_to_wave = false
 	_living_wave_age = 3.0
-	if not living_profile_id.is_empty():
+	# The painted gallery has its own anchors, unrelated to the crypt mask.
+	if arena_id == ARENA_CRYPT and texture != null and texture == runtime_textures.get(PATROL_PLATE_PATH):
+		living_material = ShaderMaterial.new()
+		living_material.shader = PATROL_WATCH
+		living_material.set_shader_parameter("source_plate", texture)
+		living_material.set_shader_parameter("signal_start", -1.0)
+	elif not living_profile_id.is_empty():
 		var profile: Dictionary = LIVING_PROFILE.PROFILES[living_profile_id]
 		living_material = ShaderMaterial.new()
 		living_material.shader = LIVING_SHADER
@@ -564,6 +571,11 @@ func set_living_paused(paused: bool) -> void:
 	set_living_enabled(living_enabled)
 
 func cue_living_reaction(cue: StringName) -> void:
+	if living_material != null and living_material.shader == PATROL_WATCH:
+		if cue == &"start" and living_enabled and not living_paused and not living_finished:
+			if living_material.get_shader_parameter("signal_start") < 0.0:
+				living_material.set_shader_parameter("signal_start", living_elapsed)
+		return
 	if wager_gallery != null and cue == &"start" and not living_finished and not living_paused:
 		wager_gallery.place_bet()
 	if living_finished or living_material == null or cue != _reaction_cue:
