@@ -57,6 +57,7 @@ func _record(tag: String, movie: bool) -> void:
 	var first := -1
 	var frame := -1
 	var spills := 0
+	var seats: Array[Vector3] = []
 	var chosen := 80 if movie else 32
 	var count := 3
 	var full := (1<<count)-1
@@ -90,6 +91,8 @@ func _record(tag: String, movie: bool) -> void:
 			if RunState.has_event_outcome(BOOTS): return fail("spoiler")
 			if not event.presentation_action.is_empty() or RunState.gold!=cash: return fail("early result")
 			if not cards[slot].has_focus() or deal.delivered!=full or (movie and deal.dealt_touch!=full): return fail("deal or focus")
+			for pair in props.footwear.kit.pairs:
+				seats.append(pair.position)
 			shot(tag+"_open")
 			for b in cards:
 				var page := b.get_node("TablePrint") as Control
@@ -117,7 +120,9 @@ func _record(tag: String, movie: bool) -> void:
 			for coin in prop.kit.coins:
 				if coin.visible and coin.position.y>.13: falling = true
 			if falling and prop.kit.purse.visible: spills += 1
-		if index==chosen+48:
+		# At 24 Hz the last coin lands by 0.99 s. The purse closes at
+		# 1.054 s, then the ash clears the card lane between 1.10 and 1.48 s.
+		if index==chosen+26:
 			var presentation: RefCounted = props.footwear
 			if presentation.outcome!=tag or not presentation.scene.visible: return fail("wrong pose")
 			if presentation.kit.purse.visible: return fail("purse left behind")
@@ -127,12 +132,17 @@ func _record(tag: String, movie: bool) -> void:
 				if piece.visible!=(tag=="repair"): return fail("coins")
 			if (tag=="hobnails")!=(presentation.peak>.95): return fail("studs")
 			for k in 2:
-				var advanced: bool = presentation.kit.pairs[k].position.z>0.
-				if advanced!=(slot==k): return fail("pair moved")
+				# The tall pair starts farther back to clear the resting hand.
+				# Check travel from each seat, including the unchosen pair.
+				var seat: Vector3 = presentation.kit.pairs[k].position
+				var travel := seat.z-seats[k].z
+				var expected: float = [[.332,0.],[-.121,.268],[.168,.168]][slot][k]
+				if absf(travel-expected)>.002: return fail("pair travel %s %d %f"%[tag,k,travel])
 				if tag=="passed":
-					var seat: Vector3 = presentation.kit.pairs[k].position
-					if absf(seat.x)<1.5 or seat.z<-.1: return fail("mantle clearance")
+					if absf(seat.x)<1.5: return fail("mantle clearance")
 					if presentation.kit.ties[k].scale.y>.72: return fail("loose tie")
+		if index==chosen+36 or index==chosen+48:
+			if props.footwear.scene.visible or props.footwear.outcome!=tag: return fail("boot in card lane")
 		if index==chosen+78:
 			var rite: RefCounted = props.footwear
 			print("HAND ",tag," ",rite.samples," ",rite.grip_error," SOLE ",rite.lowest)
