@@ -130,8 +130,8 @@ func _run() -> void:
 		var outside_before := outside.hp
 		var ally_before := friendly.hp
 		gart._attack_target()
-		_check(is_equal_approx(primary_before - main.hp, 22.0), "Gart: original primary damage")
-		_check(is_equal_approx(edge_before - edge.hp, 9.9), "Gart: real inclusive splash boundary")
+		_check(is_equal_approx(primary_before - main.hp, gart.unit_data.damage), "Gart: original primary damage")
+		_check(is_equal_approx(edge_before - edge.hp, gart.unit_data.damage * gart.unit_data.splash_damage_multiplier), "Gart: real inclusive splash boundary")
 		_check(outside.hp == outside_before and friendly.hp == ally_before, "Gart: outside/own side stay untouched")
 		_check(fx.marks.size() == (1 if mode else 0), "Gart: one mark only when enabled")
 		if mode:

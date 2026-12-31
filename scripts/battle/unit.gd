@@ -205,6 +205,8 @@ var plan_executor: RefCounted
 var attack_cooldown := 0.0
 var _readability_fx: READABILITY
 var _ranged_fx: READABILITY
+const KNIGHT_CONTACT := preload("res://scripts/battle/knight_contact_vfx.gd")
+var knight_contact: KNIGHT_CONTACT
 var _gart_windup_presented := false
 var _gart_contact_presented := false
 var support_cooldown := 0.0
@@ -2221,12 +2223,16 @@ func _attack_target() -> void:
 	_play_combat_audio(cue)
 	_apply_combat_hit_stop()
 	var before_damage: float = primary_target.hp
-	primary_target.take_damage(strike_damage, visual_role, global_position, self, local_ranged)
+	var contact := knight_contact if knight_contact != null else primary_target.knight_contact
+	var use_contact := is_instance_valid(contact) and contact.covers(visual_role, primary_target.visual_role)
+	primary_target.take_damage(strike_damage, visual_role, global_position, self, local_ranged or use_contact)
 	if diagnostic_damage.has_connections():
 		diagnostic_damage.emit(self, primary_target, before_damage - primary_target.hp)
 	var primary_loss := before_damage - primary_target.hp
 	# Existing role accents describe confirmed contact, not a zero-loss hit.
-	if primary_loss > 0.0:
+	if primary_loss > 0.0 and use_contact:
+		contact.impact(position + combat_art_shift, contact.to_local(effect_center), primary_target.visual_role, not primary_target.alive)
+	elif primary_loss > 0.0:
 		ATTACK_VISUALS.spawn(visual_role, get_parent(), primary_target.position + primary_target.combat_art_shift)
 	if local_ranged:
 		_ranged_fx.ranged_contact(visual_role, _effect_origin(), _readability_release_origin() + (_effect_origin() - global_position), effect_center, primary_loss > 0.0, false, primary_target)
@@ -2400,7 +2406,7 @@ func take_attrition_damage(amount: float) -> void:
 
 
 func take_damage(amount: float, source_role: String = "", source_position: Vector2 = Vector2.ZERO,
-		attacker: BattleUnit = null, local_ranged_feedback := false) -> void:
+		attacker: BattleUnit = null, custom_contact_feedback := false) -> void:
 	if not alive:
 		return
 
@@ -2415,7 +2421,7 @@ func take_damage(amount: float, source_role: String = "", source_position: Vecto
 		# Readout reports HP actually lost; impact intensity still uses full strike.
 		_show_damage_number(minf(before_hp, applied_amount), strong_hit)
 		_play_hit_feedback(source_position, source_role, strong_hit)
-		if not local_ranged_feedback:
+		if not custom_contact_feedback:
 			_spawn_impact_sparks(source_role, source_position, strong_hit)
 		var armor := visual_role in ["knight", "bone_warden", "crypt_guard", "road_sentinel", "bone_bailiff", "royal_deserter_shield"]
 		var cue := "hit_armor" if armor else ("hit_cloth" if team == 0 or visual_role in CREATURE_AUDIO_ROLES or visual_role in HUMAN_ENEMY_ROLES else "enemy_hit")
