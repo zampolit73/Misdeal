@@ -765,6 +765,9 @@ func _spawn_unit(
 	unit.placement_rejected.connect(_on_placement_rejected)
 	if unit.is_boss:
 		unit.boss_enraged.connect(_on_boss_enraged)
+	if team == 0 and unit.visual_role == "knight" and encounter.encounter_id == "iron_wall":
+		unit.knight_contact = BattleUnit.KNIGHT_CONTACT.new()
+		units_layer.add_child(unit.knight_contact)
 	units_layer.add_child(unit)
 	units.append(unit)
 	if team == 0 and unit.visual_role != "jack":

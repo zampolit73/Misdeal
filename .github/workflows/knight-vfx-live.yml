@@ -1,0 +1,71 @@
+name: Knight VFX • B and finishing C
+on:
+  push:
+    branches: ['visual/combat/knight-vfx-21-live']
+    paths: ['scripts/**','.github/workflows/knight-vfx-live.yml']
+permissions:
+  contents: read
+jobs:
+  contacts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 23
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: visual
+      - name: Check Iron Wall gameplay equivalence and F6
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          out="$RUNNER_TEMP/contacts"
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/revision.txt"
+          for tool in knight_vfx_smoke combat_readability_smoke combat_planning_campaign_smoke; do
+            XDG_DATA_HOME="$RUNNER_TEMP/$tool" timeout 120 "$godot" --headless --path . --script "res://scripts/dev/$tool.gd" 2>&1 | tee "$out/$tool.log"
+          done
+          grep -F 'KNIGHT_VFX: 13/13' "$out/knight_vfx_smoke.log"
+          for party in solo trio; do
+            for layout in 0 1; do
+              for mode in 0 1; do
+                take="$out/$party-$layout-$mode"
+                mkdir -p "$take/profile"
+                XDG_DATA_HOME="$take/profile" timeout 90 "$godot" --headless --fixed-fps 60 --path . --script res://scripts/dev/knight_vfx_review.gd -- "$take" "$mode" "$layout" "$party" 2>&1 | tee "$take/result.log"
+                grep -F "VFX21_PASS $mode $layout" "$take/result.log"
+              done
+              cmp "$out/$party-$layout-0/combat.jsonl" "$out/$party-$layout-1/combat.jsonl"
+            done
+          done
+          if grep -riE 'SCRIPT ERROR|SHADER ERROR|^ERROR:|Assertion failed' --include='*.log' "$out"; then exit 1; fi
+      - name: Capture actual contacts with HUD at 60 Hz
+        shell: bash
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          if ! command -v xvfb-run; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri
+          fi
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          for party in solo trio; do
+            take="$RUNNER_TEMP/contacts/live-$party"
+            mkdir -p "$take/profile"
+            XDG_DATA_HOME="$take/profile" timeout 360 xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" "$godot" --windowed --resolution 1280x720 --path . --fixed-fps 60 --audio-driver Dummy --rendering-method gl_compatibility --script res://scripts/dev/knight_vfx_review.gd -- "$take" 1 1 "$party" 2>&1 | tee "$take/result.log"
+            grep -F "VFX21_PASS 1 1" "$take/result.log"
+            if grep -Ei 'SCRIPT ERROR|SHADER ERROR|^ERROR:|Assertion failed' "$take/result.log"; then exit 1; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contacts
+          retention-days: 5
+          path: |
+            ${{ runner.temp }}/contacts/revision.txt
+            ${{ runner.temp }}/contacts/*.log
+            ${{ runner.temp }}/contacts/*/*.log
+            ${{ runner.temp }}/contacts/*/*.jsonl
+            ${{ runner.temp }}/contacts/*/*.png
