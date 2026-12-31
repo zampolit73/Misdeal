@@ -9,7 +9,7 @@ clock, with no timers or gameplay callbacks from the shader.
 ## Native comparison
 
 Use the same `scripts/dev/guard_review.gd` in isolated worktrees on
-f1f553f4 and this revision. Import both with Godot 4.7.2. For each run
+f1f553f4 and 4d5b2ee7. Import both with Godot 4.7.2. For each run
 
 ```sh
 dest=$(mktemp -d)
@@ -29,3 +29,14 @@ static image against the original plate. With a separate profile run
 `scripts/dev/arena_scale_pass_smoke.gd` for the two thralls, pause,
 resume, disabled motion, result, reload, Patrol, Laboratory and the
 plain crypt. The V4 approval in production.md covers the base artwork.
+
+## Accepted on 2026-12-31
+
+The owner approved [PR #187](https://github.com/zampolit73/Misdeal/pull/187).
+The [V4 recording](https://github.com/zampolit73/Misdeal/actions/runs/52960983642)
+and [V5 recording](https://github.com/zampolit73/Misdeal/actions/runs/52961476099)
+matched on all 1,622 combat frames and four Guard attacks. The floor
+matched in 72 paired stills. The two pause frames were identical and
+disabling motion restored the exact V4 image. The arena suite passed
+305/305. The merge at 4d5b2ee7 preserved all twelve files from the
+reviewed revision 8d9c0334.
