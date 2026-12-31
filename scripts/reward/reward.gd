@@ -421,6 +421,7 @@ func _present_development() -> void:
 			"role": upgrade_role_labels[index].text,
 			"art": upgrade_portraits[index].texture,
 			"effect": _development_effect(id),
+			"upgrade_id": id,
 			"role_id": RunState.get_hero_upgrade(id).target_role,
 			"projection": _development_stat_projection(id),
 			"tooltip": reward_buttons[index].accessibility_description,

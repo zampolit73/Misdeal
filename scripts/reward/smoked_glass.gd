@@ -3,6 +3,14 @@ extends "res://scripts/reward/hero_development.gd"
 ## and timing of the next scene remain owned by reward.gd.
 const GLASS := preload("res://assets/pixel/ui/development_a1/glass.webp")
 const LIGHT := preload("res://scripts/reward/smoked_glass.gdshader")
+const PATHS := preload("res://assets/pixel/ui/development_a1/paths.webp")
+# The base plate contains the three lead portraits. Other upgrades have
+# their own panes in a two-row atlas, independent of the order of offers.
+const PANES := {
+	"knight_executioner": 0, "ranger_longshot": 1, "mage_glass_heart": 2,
+	"knight_iron_oath": 3, "ranger_arrowstorm": 4, "mage_wildfire": 5,
+	"knight_cleaver": 6, "ranger_beast_trail": 7, "mage_overload": 8,
+}
 const CENTERS := [295,640,986]
 const GOLD := Color("e0b779")
 const BONE := Color("f7e4c0")
@@ -13,6 +21,7 @@ var _surface := ShaderMaterial.new()
 var _panes: Array[int] = []
 var _titles: Array[String] = []
 var _roles := Vector3(-1,-1,-1)
+var _art := Vector3(-1,-1,-1)
 var _glow := Vector3.ZERO
 var _sweep := Vector3.ONE
 var _active := -1
@@ -61,6 +70,7 @@ func build(offers: Array[Dictionary], title: String, stage: String, hint: String
 		_panes.append(slot)
 		_titles.append(offer.title)
 		_roles[slot] = ROLES.find(offer.role_id)
+		_art[slot] = PANES.get(offer.upgrade_id,_roles[slot])
 		var center: int = CENTERS[slot]
 		var index := int(offer.index)
 		var width := 328 if slot == 1 else 288
@@ -68,6 +78,7 @@ func build(offers: Array[Dictionary], title: String, stage: String, hint: String
 		b.name = "Option%d" % index
 		b.accessibility_description = offer.tooltip
 		b.set_meta("offer_index",index)
+		b.set_meta("glass_id",int(_art[slot]))
 		_buttons.append(b)
 		_fill(b,offer,slot,width)
 		b.focus_entered.connect(_light.bind(pos))
@@ -77,6 +88,8 @@ func build(offers: Array[Dictionary], title: String, stage: String, hint: String
 			if not _locked:
 				chosen.emit(index))
 	_surface.set_shader_parameter("roles",_roles)
+	_surface.set_shader_parameter("portraits",_art)
+	_surface.set_shader_parameter("paths",PATHS)
 	for i in _buttons.size():
 		var b := _buttons[i]
 		b.focus_neighbor_left = b.get_path_to(_buttons[posmod(i-1,_buttons.size())])
@@ -120,13 +133,17 @@ func _fill(b: Button, offer: Dictionary, slot: int, width: int) -> void:
 			var good := pair[1].to_float() > pair[0].to_float()
 			if stat == "Мин. дистанция":
 				good = not good
+			if stat == "Доля сплэша":
+				stat = "Урон рядом"
+				for k in 2:
+					pair[k] = "%d%%" % roundi(pair[k].to_float()*100.)
 			var pt := mini(20,int(stride*.78))
 			var edge := 20
 			var x := width-155
 			_text(b,"Stat%d" % j,stat,Rect2(edge,y,x-edge,stride),pt,DIM).horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-			_text(b,"From%d" % j,pair[0].replace(".",","),Rect2(x,y,49,stride),pt,BONE).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			_text(b,"From%d" % j,pair[0].trim_suffix(".0").replace(".",","),Rect2(x,y,49,stride),pt,BONE).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			_text(b,"Arrow%d" % j,"→",Rect2(x+49,y,29,stride),pt,GOLD)
-			_text(b,"To%d" % j,pair[1].replace(".",","),Rect2(x+78,y,57,stride),pt,Color("c3dc8d") if good else Color("ff937c"),true).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			_text(b,"To%d" % j,pair[1].trim_suffix(".0").replace(".",","),Rect2(x+78,y,57,stride),pt,Color("c3dc8d") if good else Color("ff937c"),true).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		else:
 			_text(b,"Effect%d" % j,row,Rect2(18,y,width-36,stride),18,BONE)
 		y += stride
@@ -206,7 +223,8 @@ func _paint() -> void:
 				var spot := Vector2(center.x+sin(f*132.)*96.+8.*sin(f+_time*1.6),375.-progress*222.)
 				var opacity := sin(progress*PI)*a*(.48+.38*sin(f+_time*4.))
 				pen.draw_circle(spot,1.+.6*cos(f),Color(1.,.8,.45,opacity))
-			_relic_light(i,a)
+			if _art[i] < 3.0:
+				_relic_light(i,a)
 			if _stamp > 0. and i == _panes[_active]:
 				_seal(Vector2(center.x,327 if i==1 else 347))
 	var o := Vector2(640,636)

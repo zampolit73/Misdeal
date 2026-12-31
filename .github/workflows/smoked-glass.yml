@@ -23,9 +23,11 @@ jobs:
           export XDG_DATA_HOME="$RUNNER_TEMP/isolated" LIBGL_ALWAYS_SOFTWARE=1 MISDEAL_GLASS_REVIEW=1
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
           "$godot" --headless --path . --editor --import --quit >/tmp/import.log 2>&1
+          timeout 160 xvfb-run -a "$godot" --path . --windowed --resolution 960x540 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 30 --script res://scripts/dev/smoked_glass_review.gd -- --compact 2>&1 | tee /tmp/review/compact.log
+          grep 'SMOKED_GLASS_COMPACT_PASS' /tmp/review/compact.log
           timeout 300 xvfb-run -a "$godot" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --write-movie /tmp/reward.avi --fixed-fps 30 --script res://scripts/dev/smoked_glass_review.gd 2>&1 | tee /tmp/review/record.log
           grep 'SMOKED_GLASS_PASS' /tmp/review/record.log
-          if grep -E 'SCRIPT ERROR|SHADER ERROR|Assertion failed' /tmp/review/record.log; then exit 1; fi
+          if grep -E 'SCRIPT ERROR|SHADER ERROR|Assertion failed' /tmp/review/compact.log /tmp/review/record.log; then exit 1; fi
           ffmpeg -v error -i /tmp/reward.avi -c:v libx264 -preset veryfast -crf 14 -pix_fmt yuv420p -c:a aac -movflags +faststart /tmp/review/reward.mp4
       - uses: actions/upload-artifact@v4
         if: always()
