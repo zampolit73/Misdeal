@@ -281,8 +281,8 @@ func _fixture(kind: String) -> void:
 		var input := InputEventMouseButton.new()
 		input.pressed = true
 		input.button_index = MOUSE_BUTTON_RIGHT
-		scene.get_node("Rewards/BloodCoin").grab_focus()
-		scene.get_node("Rewards/BloodCoin").gui_input.emit(input)
+		scene.get_node("HeroDevelopment/Option0").grab_focus()
+		scene.get_node("HeroDevelopment/Option0").gui_input.emit(input)
 	elif kind == "shop_bought": scene.get_node("Panel/Choices/ChoiceA").pressed.emit()
 	elif kind == "well_selected":
 		var coin := scene.get_node("Choices/PayCoin") as Button
@@ -311,7 +311,14 @@ func _fixture(kind: String) -> void:
 		if int(controller.get("mode")) != (1 if kind == "table_hover_tilt" else -1):
 			cards20_failures.append("tarot material did not preserve " + kind)
 			push_error("CARDS20_FAIL: tarot material lift/press")
-	if preview_lift:
+	if preview_lift and kind == "reward_major_upgrade":
+		# Keep the existing capture name for the lit, focused pane.
+		var glass_panel := scene.get_node("HeroDevelopment") as Control
+		var glass_option := glass_panel.get_node("Option1") as Button
+		glass_option.grab_focus()
+		await create_timer(0.30).timeout
+		assert(glass_panel.get("_active") == 1 and glass_option.has_focus())
+	elif preview_lift:
 		var found: Array[Node] = []
 		_find_lifts(scene, found)
 		var candidates: Array[Node] = []

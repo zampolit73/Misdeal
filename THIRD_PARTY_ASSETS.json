@@ -7792,6 +7792,39 @@
       "files": {
         "shaders/iron_gate.gdshader": "951674ef1ca6040017ab7e16dee16ad306535a7d39fd34c3bedbbee17145934d"
       }
+    },
+    {
+      "id": "smoked-glass-art",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal / OpenAI ImageGen",
+      "revision": "A1 and upgrade panes on a43cfe88",
+      "obtained_on": "2026-12-31",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/smoked_glass.md",
+      "rights_review": "Generated for Misdeal with the owner's selected A1 concept as the sole image reference. No external samples. Provenance only, subject to tool terms and separate rights review before release.",
+      "files": {
+        "assets/pixel/ui/development_a1/paths.webp": "0efea6da718e22118716336e891eeb38ca2c92fc51a4f7f23fbb985c41102dcc",
+        "assets/pixel/ui/development_a1/glass.webp": "53a2a0ecd91c90c0150d1e81d931202ed935ceaf13ee47ad7de44f4fead084c4"
+      }
+    },
+    {
+      "id": "smoked-glass-light",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal / zampolit73",
+      "revision": "A1 and upgrade panes on a43cfe88",
+      "obtained_on": "2026-12-31",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/smoked_glass.md",
+      "rights_review": "Original light shader authored for this Misdeal review. No third party source.",
+      "files": {
+        "scripts/reward/smoked_glass.gdshader": "845f67d2b0b7ab4ab7a875a909baf84677a923813836374a8a73a3fca3b2e385"
+      }
     }
   ],
   "release": {

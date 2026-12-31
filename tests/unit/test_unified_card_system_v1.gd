@@ -767,9 +767,29 @@ func test_all_three_selected_knight_cards_are_in_real_major_and_bonus_rewards() 
 			var id: String = reward.option_ids[index]
 			var expected := catalog.get_upgrade_texture(id)
 			assert_eq(reward.upgrade_portraits[index].texture, expected)
-			assert_true(button.get_children().any(func(node):
-				return node is TextureRect and node.texture == expected and node.visible
-			), mode + " displays the real selected art: " + id)
+			if mode == "major_upgrade":
+				var ids := {"knight_executioner": 0, "knight_iron_oath": 3, "knight_cleaver": 6}
+				var glass := reward._development.get_node("SmokedGlass") as TextureRect
+				assert_true(glass.is_visible_in_tree())
+				assert_eq(glass.texture, preload("res://assets/pixel/ui/development_a1/glass.webp"))
+				assert_eq((glass.material as ShaderMaterial).shader, preload("res://scripts/reward/smoked_glass.gdshader"))
+				assert_eq(button.get_meta("glass_id"), ids[id])
+				assert_eq(button.get_node("Title").text, RunState.get_hero_upgrade(id).title)
+				var inspect := InputEventKey.new()
+				inspect.keycode = KEY_F
+				inspect.pressed = true
+				button.grab_focus()
+				button.gui_input.emit(inspect)
+				var reader := reward.get("_details") as Control
+				assert_not_null(reader)
+				if is_instance_valid(reader):
+					assert_eq(reader.get_node("Frame/LoreArt").texture, expected)
+					reader.call("close")
+					await get_tree().process_frame
+			else:
+				assert_true(button.get_children().any(func(node):
+					return node is TextureRect and node.texture == expected and node.visible
+				), mode + " displays the real selected art: " + id)
 			shown.append(id)
 		shown.sort()
 		assert_eq(shown, ["knight_cleaver", "knight_executioner", "knight_iron_oath"])
