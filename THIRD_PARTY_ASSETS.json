@@ -7825,6 +7825,22 @@
       "files": {
         "scripts/reward/smoked_glass.gdshader": "845f67d2b0b7ab4ab7a875a909baf84677a923813836374a8a73a3fca3b2e385"
       }
+    },
+    {
+      "id": "arena-v5-crypt-seal-shader",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal / zampolit73",
+      "revision": "4d5b2ee7cc2241b50accbd02f5aa7a480d949655",
+      "obtained_on": "2026-12-31",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/VISUAL_ASSET_REGISTRY.md",
+      "rights_review": "The Crypt Guard V5 entry documents original project code from PR #187. The shader samples the existing crypt_guard_v4.webp plate. Registration covers only the shader. Artwork keeps its own provenance.",
+      "files": {
+        "shaders/crypt_seal.gdshader": "c15dce3d7ef3c3cab3957ddf01c2a2c7be54c90ab2611bcfb80ccfcce6251b26"
+      }
     }
   ],
   "release": {
