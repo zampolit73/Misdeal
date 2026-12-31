@@ -47,6 +47,21 @@ var _positions: Array[Vector3] = []
 var _rotations: Array[Quaternion] = []
 
 
+# Only the three study events opt into post-IK cloth. Never keep a
+# reference to the encounter or infer the motion from a previous solve.
+var linked := false
+var _weight := Vector3.ZERO
+var _look := Vector2.ZERO
+var _slides: Array[Vector3] = [Vector3.ZERO,Vector3.ZERO]
+
+
+func bind_story(story: String) -> void:
+	linked = story in ["candle_seller","debtor_bones","whispering_well"]
+	_weight = Vector3.ZERO
+	_look = Vector2.ZERO
+	_slides.fill(Vector3.ZERO)
+
+
 # Restore the unmodified input before the next base animation, including
 # frames which skip the event or return to the ordinary table.
 func restore(rig: Skeleton3D) -> void:
@@ -114,8 +129,90 @@ func _load(rig: Skeleton3D, elbows: Array[int], palms: Array[Transform3D],
 		rig.set_bone_pose_position(shoulder,rig.get_bone_pose_position(shoulder)+slide*drive)
 
 
+# A single seated reach. Work from both final wrist goals in the
+# unmodified skeleton. The free shoulder counterbalances a long reach.
+# A choice can interrupt a deal at any point: ease the body only, never
+# filter the card anchors, handle positions or button clocks.
+func _support(rig: Skeleton3D, elbows: Array[int], palms: Array[Transform3D], head: int,
+		story: String, age: float, after: float, carry: float, dt: float,
+		cards: Vector2, action: String) -> void:
+	var chest := rig.get_bone_parent(rig.get_bone_parent(elbows[0]))
+	_save(rig,chest)
+	_save(rig,head)
+	var ready := smoothstep(.07,.67,age)*(1.-smoothstep(.03,.34,after))
+	var work := smoothstep(0.,.20,after)*(1.-smoothstep(.94,1.34,after))
+	var effort := Vector2.ONE*(.26*ready+.69*work)
+	var lead := 0.
+	var pull := 0.
+	var lift := Vector2.ZERO
+	match story:
+		"candle_seller":
+			if action in ["knight","ranger","mage"]:
+				# The right arm crosses the sternum while the left braces the tray.
+				var cross := smoothstep(.11,.45,after)*(1.-smoothstep(.64,1.03,after))
+				lead = cross*(.46 if action=="mage" else .86)
+				effort.y += .29*cross
+				lift.y = .68*cross
+		"debtor_bones":
+			if action.begins_with("gamble"):
+				for h in 2:
+					var t := after-.027*h
+					lift[h] = smoothstep(.19,.41,t)*(1.-smoothstep(.44,.74,t))
+				pull = .53*(lift.x+lift.y)
+			elif action=="break":
+				effort += Vector2.ONE*.29*smoothstep(.34,.6,after)*(1.-smoothstep(.63,.92,after))
+		"whispering_well":
+			var place := smoothstep(.03,.29,age)*(1.-smoothstep(.64,.99,age))
+			var wind := smoothstep(.85,1.24,age)*(1.-smoothstep(1.04,1.37,after))
+			effort = Vector2(.80,.80)*place+Vector2(.48,.13)*wind+Vector2(.25,.42)*work
+			lead = -.35*wind
+			effort += Vector2.ONE*carry
+			pull = smoothstep(2.37,2.87,after)*carry
+			lift = Vector2.ONE*pull
+	for h in 2:
+		effort[h] = clampf(maxf(effort[h],cards[h]),0.,1.)
+	var forward := maxf(effort.x,effort.y)
+	var turn := clampf(.77*(effort.y-effort.x)+lead,-1.,1.)
+	var sway := .0
+	var focus := .0
+	var blend := 1.-exp(-14.*maxf(dt,0.))
+	for h in 2:
+		var shoulder := rig.get_bone_parent(elbows[h])
+		var sign_x := 2.*h-1.
+		var span := palms[h].origin-rig.get_bone_global_rest(shoulder).origin
+		var across := clampf(-sign_x*span.x,-1.,1.)
+		var high := smoothstep(-1.17,-.22,span.y)
+		var reach := smoothstep(.74,2.18,span.z)
+		var slide := Vector3(-sign_x*(.049*across+.044*reach),.111*high-.043,.055+.123*reach)
+		slide.y += .079*lift[h]
+		slide.z -= .115*lift[h]
+		_slides[h] = _slides[h].lerp(slide*effort[h],blend)
+		rig.set_bone_pose_position(shoulder,rig.get_bone_pose_position(shoulder)+_slides[h])
+		focus += clampf(palms[h].origin.x,-1.,1.)*effort[h]
+		sway += sign_x*(.44+.43*reach-.24*across)*effort[h]
+	# Pitch over the edge of the table from the low chest pivot. Recoil on
+	# release and lift the weight through both shoulders on the way back.
+	if story=="whispering_well": sway -= .47*pull
+	if story=="candle_seller": sway -= .59*lead
+	var press := forward-(1.15 if story=="whispering_well" else .59)*pull
+	_weight = _weight.lerp(Vector3(clampf(sway,-1.,1.),press,turn),blend)
+	var twist := -.161*_weight.z
+	var bank := -.063*_weight.x+.043*_weight.z
+	var rotation := Quaternion(Vector3.UP,twist)*Quaternion(Vector3.BACK,bank)*Quaternion(Vector3.RIGHT,.152*_weight.y)
+	var travel := Vector3(.139*_weight.x,-.080*_weight.y,.105*_weight.y)
+	rig.set_bone_pose_position(chest,rig.get_bone_pose_position(chest)+travel)
+	rig.set_bone_pose_rotation(chest,(rotation*rig.get_bone_pose_rotation(chest)).normalized())
+	# Look down towards the working hand. Keep the opening on the skull,
+	# let the cloth guides follow it in the final garment step.
+	_look = _look.lerp(Vector2(.100*clampf(focus,-1.,1.),.066*forward),1.-exp(-10.*maxf(dt,0.)))
+	var look := Quaternion(Vector3.UP,_look.x)*Quaternion(Vector3.RIGHT,_look.y)
+	var counter := Quaternion.IDENTITY.slerp(rotation.inverse(),.57)
+	rig.set_bone_pose_rotation(head,(counter*look*rig.get_bone_pose_rotation(head)).normalized())
+
+
 func solve(rig: Skeleton3D, elbows: Array[int], wrists: Array[int], head := -1,
-		story := "", age := 0., after := -1., carry := 0.) -> void:
+		story := "", age := 0., after := -1., carry := 0.,
+		dt := 0., cards := Vector2.ZERO, action := "") -> void:
 	if not _bones.is_empty(): return
 	# Cache both grips before moving their shared parent.
 	var palms: Array[Transform3D] = []
@@ -125,7 +222,9 @@ func solve(rig: Skeleton3D, elbows: Array[int], wrists: Array[int], head := -1,
 		_save(rig,rig.get_bone_parent(elbow))
 		_save(rig,elbow)
 		_save(rig,wrists[hand])
-	if head>=0 and WEIGHT.has(story):
+	if linked and head>=0:
+		_support(rig,elbows,palms,head,story,age,after,carry,dt,cards,action)
+	elif head>=0 and WEIGHT.has(story):
 		_load(rig,elbows,palms,head,story,age,after,carry)
 	for hand in 2:
 		var elbow := elbows[hand]

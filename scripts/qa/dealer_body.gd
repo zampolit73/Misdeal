@@ -503,6 +503,7 @@ var collar_material: ShaderMaterial
 var hood_guides: Array[int] = []
 var hood_target := Vector2.ZERO
 var hood_last := -INF
+var _garment_time := -INF
 var hood_angles := [Vector2.ZERO,Vector2.ZERO,Vector2.ZERO]
 var hood_speed := [Vector2.ZERO,Vector2.ZERO,Vector2.ZERO]
 
@@ -575,10 +576,36 @@ func _carry(time: float, breath: float, selected: int, beat: float) -> void:
 		var side := -1.0 if i==0 else 1.0
 		shoulder_shift[i] = Vector3(side*breath*0.009,shoulder_lag[i],0.48*shoulder_lag[i]+0.046*reach[i])
 		_offset(rig.get_bone_parent(elbows[i]),shoulder_shift[i])
+
+
+func _drape_step(dt: float) -> void:
 	var frame := rig.get_bone_pose(chest)*rig.get_bone_rest(chest).affine_inverse()
 	drape.advance(rig,frame,shoulder_shift,dt)
 	if collar_material!=null:
 		collar_material.set_shader_parameter("sling_motion",drape.sling)
+
+
+# In a linked ritual the final elbow, wrist and collar all change after
+# pose(). Use those supports exactly once, including on two-card returns.
+func finish_event_cloth() -> void:
+	if not is_finite(_garment_time): return
+	var time := _garment_time
+	_garment_time = -INF
+	for h in 2:
+		var joint := rig.get_bone_parent(elbows[h])
+		shoulder_shift[h] = (rig.get_bone_pose_position(joint)-rig.get_bone_rest(joint).origin).limit_length(.22)
+		if sleeves.size()==2:
+			var bend := rig.get_bone_global_pose(elbows[h]).origin
+			var support := bend.lerp(rig.get_bone_global_pose(wrists[h]).origin,.54)
+			var offset := _velvet_step(h,time,Vector2(support.x,support.y))
+			sleeves[h].set_shader_parameter("velvet_motion",Vector3(offset.x,offset.y,1.))
+	_drape_step(time-hood_last)
+	var rest_aim := hood_target
+	var angles := rig.get_bone_pose_rotation(head).get_euler(EULER_ORDER_YXZ)
+	hood_target = Vector2(angles.y,angles.x)
+	_settle_hood(time,angles.z)
+	hood_target = rest_aim
+
 
 func deal_corner(age: float) -> Vector3:
 	# Track the fitted left wrist until release, then use the same fully
@@ -2981,7 +3008,12 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	hood_target.y = clampf(hood_target.y,-0.153,0.213)
 	rig.set_bone_pose_rotation(head,Quaternion(Vector3.UP,hood_target.x)*Quaternion(Vector3.RIGHT,hood_target.y)*Quaternion(Vector3.BACK,tilt))
 	_carry(time,breath,selected,beat)
-	_settle_hood(time,tilt)
+	if event_arms.linked:
+		_garment_time = time
+	else:
+		_garment_time = -INF
+		_drape_step(time-hood_last)
+		_settle_hood(time,tilt)
 	hood_target = rest_aim
 	var return_gaze := smoothstep(0.30,0.39,fposmod(time,4.8))*(1.0-smoothstep(0.53,0.62,fposmod(time,4.8)))
 	var glance_down := absf(glance)
@@ -3107,9 +3139,10 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		var support := _brace(i,sweep)
 		if sleeves.size() == 2:
 			var load_side := left if i == 0 else right
-			var offset := _velvet_step(i,time,support)
 			sleeves[i].set_shader_parameter("strain",Vector2(sweep+0.48*hands.carry*(1-i),breath+0.66*load_side+0.14*hands.outcome))
-			sleeves[i].set_shader_parameter("velvet_motion",Vector3(offset.x,offset.y,1.0))
+			if not event_arms.linked:
+				var offset := _velvet_step(i,time,support)
+				sleeves[i].set_shader_parameter("velvet_motion",Vector3(offset.x,offset.y,1.0))
 
 func _offset(bone: int, delta: Vector3) -> void:
 	rig.set_bone_pose_position(bone,rig.get_bone_rest(bone).origin+delta)

@@ -81,6 +81,8 @@ jobs:
             timeout 225s "$godot" --headless --path . --script "res://$script" 2>&1 | tee "$dir/$(basename "$script" .gd).log"
           done
           grep -Fq 'CHOICES 56 FAILED 0' "$dir/check_wizard_event_arms.log"
+          timeout 225s "$godot" --headless --path . --script res://tools/qa/check_wizard_event_arms.gd -- --linked 2>&1 | tee "$dir/linked.log"
+          grep -Fq 'CHOICES 56 FAILED 0' "$dir/linked.log"
           export XDG_DATA_HOME="$RUNNER_TEMP/f5" MISDEAL_F5_EVIDENCE="$RUNNER_TEMP/f5-takes" LIBGL_ALWAYS_SOFTWARE=1
           mkdir -p "$MISDEAL_F5_EVIDENCE"
           sed -i '/^AchievementNotice=/a F5Smoke="*res://scripts/qa/table_view_smoke.gd"' project.godot
