@@ -1,0 +1,53 @@
+name: WIZARD 2.4 · Mantle comparison
+on:
+  push:
+    branches: ['study/wizard-2-4-mantles']
+    paths:
+      - '.github/workflows/wizard24.yml'
+      - 'scripts/qa/**'
+      - 'assets/table_3d/**'
+      - 'tools/table_3d/**'
+permissions:
+  contents: read
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: smart
+      - name: Capture the reference and three cuts at the same table
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          root="$RUNNER_TEMP/mantles"
+          mkdir -p "$root"
+          echo "$GITHUB_SHA" > "$root/source.txt"
+          sed -i '/^AchievementNotice=/a MantleStills="*res://scripts/qa/wizard24_still.gd"' project.godot
+          for cut in O A B C; do
+            export XDG_DATA_HOME="$RUNNER_TEMP/profile-$cut" RITUAL="$root/$cut" WIZARD_CUT="$cut"
+            mkdir -p "$RITUAL"
+            timeout 240s xvfb-run -a -s '-screen 0 2048x1200x24' "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 1920x1080 2>&1 | tee "$RITUAL/play.log"
+            grep -F "MANTLE_PASS $cut " "$RITUAL/play.log"
+            if grep -Eq '^ERROR:|SCRIPT ERROR|SHADER ERROR|Shader compilation failed' "$RITUAL/play.log"; then exit 1; fi
+          done
+          cd "$root"
+          for cut in A B C; do
+            diff -u O/pose.tsv "$cut/pose.tsv"
+          done
+          for lens in play near; do
+            sha256sum */"$lens.png" | tee -a checksums.txt
+            test "$(sha256sum */"$lens.png" | cut -d' ' -f1 | sort -u | wc -l)" -eq 4
+          done
+          echo "MATCHED_STILLS_PASS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wizard24-mantles
+          retention-days: 7
+          path: ${{ runner.temp }}/mantles

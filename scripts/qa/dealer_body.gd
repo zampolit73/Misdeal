@@ -1,5 +1,8 @@
 extends Node3D
 ## Animated dealer shared by the player hall and the isolated study.
+const MantleStudy := preload("res://scripts/qa/keeper_mantle.gd")
+const Armhole := preload("res://scripts/qa/keeper_armhole.gd")
+var mantle_cut := MantleStudy.selected()
 var rig: Skeleton3D
 var elbows: Array[int] = []
 var wrists: Array[int] = []
@@ -453,6 +456,7 @@ func _fit_garment(part: MeshInstance3D, mantle: bool, sleeve: bool = false) -> v
 		var label := source.surface_get_material(surface).resource_name
 		if mantle and label in Tailor.METAL:
 			Tailor.seat_pin(data)
+			if not mantle_cut.is_empty(): MantleStudy.seat(data,mantle_cut)
 			pieces.append(data)
 			continue
 		if sleeve:
@@ -482,6 +486,7 @@ func _fit_garment(part: MeshInstance3D, mantle: bool, sleeve: bool = false) -> v
 		if mantle:
 			for j in points.size():
 				points[j] = Tailor.panel(points[j])
+				if not mantle_cut.is_empty(): points[j] = MantleStudy.lapel(points[j],mantle_cut)
 			data[Mesh.ARRAY_VERTEX] = points
 			Tailor._normals(data)
 		elif label=="Midnight":
@@ -1357,6 +1362,8 @@ void fragment(){
 	for mesh: MeshInstance3D in meshes:
 		if mesh.name in [&"SleeveL",&"SleeveR"]:
 			_fit_garment(mesh as MeshInstance3D,false,true)
+		if not mantle_cut.is_empty():
+			Armhole.fit(mesh,mantle_cut)
 		if mesh.name == &"Mantlet":
 			_fit_garment(mesh as MeshInstance3D,true)
 		if String(mesh.name).begins_with("Signets") or mesh.name == &"Mantlet":
@@ -1923,7 +1930,8 @@ func _wrap_point(u: float, v: float) -> Vector3:
 	z += lapel*0.041*exp(-pow((v-0.21+0.068*u)/0.13,2.0))
 	z += folds*(0.56+0.44*fall)-0.108*exp(-v*35.0)-0.092*exp((v-1.0)*34.0)
 	z += 0.012*sin(16*u+5*v)*sin(PI*v)+0.008*sin(28*u-9*v)
-	return Vector3(x,y,z)
+	var point := Vector3(x,y,z)
+	return point if mantle_cut.is_empty() else MantleStudy.wrap(point,u,v,mantle_cut)
 
 func _fit_wrap() -> void:
 	if rig.get_node_or_null("ShoulderWrap")!=null:
@@ -1971,6 +1979,7 @@ uniform sampler2D goldwork : filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D jacquard_map : source_color,hint_default_black,filter_linear_mipmap,repeat_enable;
 uniform vec3 sunrise;
 uniform vec3 sling_motion;
+uniform int mantle_pattern;
 void vertex(){
 	// Only the free span below the beard can swing. Both clasp seats
 	// and the rolled neckline remain attached to their weighted bones.
@@ -2085,6 +2094,28 @@ void fragment(){
 	EMISSION+=sheen*shade*(0.08+0.36*crown+0.32*worn)*velvet_gain*(1.0-oxblood);
 	ROUGHNESS=clamp(0.88-0.14*worn-0.085*fiber-0.16*piping-0.32*gold_mask,0.37,1.0);
 	SPECULAR=0.085;
+	if(mantle_pattern==1){
+		float seam=abs(UV.y-0.836);
+		float braid=(1.0-smoothstep(0.013,0.023+footprint,abs(seam-0.064)))*min(1.0,0.033/footprint);
+		vec3 midnight=vec3(0.55,0.83,0.96);
+		EMISSION*=midnight;
+		ALBEDO*=midnight;
+		EMISSION+=braid*shade*vec3(0.62,0.382,0.151)*(0.47+amber*0.47+sky*0.38);
+	}
+	if(mantle_pattern==2){
+		float ridge=pow(abs(cos(6.5*UV.y+0.9*UV.x)),3.0);
+		ALBEDO*=vec3(1.10,0.88,1.14);
+		EMISSION*=vec3(1.03,0.88,1.12)*(0.81+0.40*ridge);
+	}
+	if(mantle_pattern==3){
+		float fray=sin(237.0*UV.x+2.7*sin(179.0*UV.x));
+		float worn_edge=smoothstep(.86,.99,UV.y+.049*fray);
+		float stains=clamp(0.57+0.28*nap+0.19*sin(67.0*UV.x+17.0*UV.y)*sin(11.0*UV.y)+fiber,0.15,1.0);
+		vec3 wine_dye=vec3(1.64,.52,.33)*stains;
+		ALBEDO*=wine_dye;
+		EMISSION=EMISSION*wine_dye+shade*vec3(.16,.038,.018)*worn_edge;
+		ROUGHNESS=.94;
+	}
 }
 """
 	var mantle := rig.get_node("Mantlet") as MeshInstance3D
@@ -2094,10 +2125,12 @@ void fragment(){
 			velvet.set_shader_parameter("jacquard_map",cloth.albedo_texture)
 			break
 	velvet.set_shader_parameter("sunrise",morning_sun)
+	velvet.set_shader_parameter("mantle_pattern",MantleStudy.CUTS.find(mantle_cut)+1)
 	velvet.set_shader_parameter("goldwork",preload("res://assets/table_3d/keeper_goldwork.svg"))
 	collar_material = velvet
 	wrap.material_override = velvet
 	rig.add_child(wrap)
+	if not mantle_cut.is_empty(): MantleStudy.trim(self,mantle_cut)
 
 func reveal_head(ink: Material) -> void:
 	# Preserve the modeled eyes, skin, lips and hair as distinct lit surfaces.

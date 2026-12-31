@@ -25,6 +25,7 @@ uniform float border;
 uniform float sleeve;
 uniform float hood;
 uniform float shoulder;
+uniform int mantle_pattern;
 uniform float handed;
 uniform vec2 strain;
 uniform vec2 sleeve_load = vec2(0.0);
@@ -720,6 +721,22 @@ void fragment(){
 			ROUGHNESS=mix(ROUGHNESS,0.49,wrapped);
 		}
 	}
+	if(mantle_pattern==1 && hood<.5 && border<.5){
+		vec3 ink_blue=vec3(.61,.88,1.05);
+		EMISSION*=ink_blue;
+		ALBEDO*=ink_blue;
+	}
+	if(mantle_pattern==2 && hood<.5 && border<.5){
+		ALBEDO*=vec3(1.15,.84,1.04);
+		EMISSION*=vec3(1.13,.91,1.07);
+	}
+	if(mantle_pattern==3 && hood<.5){
+		vec3 stain=mix(vec3(.58,.47,.42),vec3(1.28,1.03,.86),smoothstep(.05,.81,damask_lift));
+		stain*=vec3(1.22,1.00,.78)*(0.87+0.17*nap);
+		ALBEDO*=stain;
+		EMISSION*=stain;
+		ROUGHNESS=max(ROUGHNESS,.82);
+	}
 	if(canopy_light.a>0.0){
 		float boundary=pos.x+0.32*pos.y+0.14*sin(5.1*pos.z+valance)+0.135*valance;
 		float shade=smoothstep(1.67,2.14,boundary);
@@ -762,6 +779,7 @@ void fragment(){
 				mat.set_shader_parameter("border",1.0 if border else 0.0)
 				mat.set_shader_parameter("hood",1.0 if part.name == &"Cowl" else 0.0)
 				mat.set_shader_parameter("sleeve",1.0 if arm else 0.0)
+				mat.set_shader_parameter("mantle_pattern",preload("res://scripts/qa/keeper_mantle.gd").CUTS.find(OS.get_environment("WIZARD_CUT"))+1)
 				mat.set_shader_parameter("shoulder",1.0 if part.name == &"Mantlet" else 0.0)
 				mat.set_shader_parameter("handed",-1.0 if part.name == &"SleeveL" else 1.0)
 				mat.set_shader_parameter("dye", TONES[base.resource_name])
