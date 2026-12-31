@@ -1848,7 +1848,33 @@ func _setup_readability_preview() -> void:
 	units_layer.add_child(_readability_fx)
 
 
+# Review only. The campaign and other QA cards keep their normal ranged layer.
+func preview_ranger_vfx(enabled: bool) -> bool:
+	if not OS.is_debug_build() or not is_instance_valid(encounter) or encounter.encounter_id != "iron_wall" or battle_finished:
+		return false
+	if not has_node("/root/QAHubSession") and not OS.get_cmdline_args().has("res://scripts/dev/ranger_vfx_review.gd"):
+		return false
+	for unit: BattleUnit in units:
+		if unit.team != 0 or unit.visual_role != "ranger" or not BattleUnit.ANIMATION_LIBRARY.is_live_c3_hero_frames(unit.visual_role, unit.sprite_frames):
+			continue
+		if enabled and not is_instance_valid(unit.ranger_fx):
+			unit.ranger_fx = BattleUnit.RANGER_ARROW.new()
+			units_layer.add_child(unit.ranger_fx)
+		elif not enabled and is_instance_valid(unit.ranger_fx):
+			unit.ranger_fx.hide()
+			unit.ranger_fx.queue_free()
+			unit.ranger_fx = null
+		return true
+	return false
+
+
 func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V \
+			and OS.is_debug_build() and has_node("/root/QAHubSession") and encounter.encounter_id == "iron_wall":
+		for unit: BattleUnit in units:
+			if unit.team == 0 and unit.visual_role == "ranger" and preview_ranger_vfx(not is_instance_valid(unit.ranger_fx)):
+				get_viewport().set_input_as_handled()
+				return
 	if combat_readability_preview and is_instance_valid(_readability_fx) and not battle_finished and event is InputEventKey \
 			and event.pressed and not event.echo and event.keycode == KEY_V:
 		_readability_fx.set_preview(not _readability_fx.enabled)
