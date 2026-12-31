@@ -1,7 +1,8 @@
 extends SceneTree
 ## Run only on a disposable profile. This records real Reward scenes, input,
 ## disk save and Table return without playing the fight on every capture.
-const SAVE := preload("res://scripts/core/run_save_service.gd")
+const REWARD := "res://scenes/reward/reward.tscn"
+const TABLE := "res://scenes/table/table.tscn"
 const IDS: Array[String] = ["knight_executioner", "ranger_longshot", "mage_glass_heart"]
 const PATHS := {
 	"knight": ["knight_iron_oath", "knight_executioner", "knight_cleaver"],
@@ -55,7 +56,7 @@ func still(tag: String) -> void:
 	assert(root.get_texture().get_image().save_jpg(path,0.94) == OK)
 
 func open_reward() -> Control:
-	var scene := load(SAVE.REWARD).instantiate() as Control
+	var scene := load(REWARD).instantiate() as Control
 	root.add_child(scene)
 	current_scene = scene
 	return scene.get_node("HeroDevelopment") as Control
@@ -104,7 +105,9 @@ func solo(role: String, count: int) -> void:
 
 func review() -> void:
 	state = root.get_node("RunState")
-	var save := SAVE.instance()
+	# --script loads before autoloads. Resolve this dependency only once
+	# RunState and its pause menu can be referenced by the save service.
+	var save: RefCounted = load("res://scripts/core/run_save_service.gd").instance()
 	save.path = ""
 	for role in PATHS:
 		await solo(role,3)
@@ -128,9 +131,9 @@ func review() -> void:
 	state.mark_fate_milestone_shown(4)
 	state.current_major_upgrade_offer_ids.assign(IDS)
 	save.path = "user://glass_review_slot.json"
-	assert(save.write_slot(state,SAVE.REWARD,"major_upgrade"))
+	assert(save.write_slot(state,REWARD,"major_upgrade"))
 	state.current_major_upgrade_offer_ids.clear()
-	assert(save.continue_scene(state,save.read_slot(state)) == SAVE.REWARD)
+	assert(save.continue_scene(state,save.read_slot(state)) == REWARD)
 	var panel := open_reward()
 	assert(current_scene.option_ids == IDS and panel.has_node("SmokedGlass"))
 	check_copy(panel)
@@ -151,7 +154,11 @@ func review() -> void:
 	assert(is_instance_valid(reader) and reader.lore_title.text == ranger.get_node("Title").text)
 	assert(reader.lore_body.text == ranger.accessibility_description)
 	still("details")
-	await frames(48)
+	await frames(35)
+	key(KEY_END)
+	await frames(7)
+	still("details_end")
+	await frames(40)
 	key(KEY_ESCAPE)
 	await frames(6)
 	assert(current_scene._details == null and root.gui_get_focus_owner() == ranger)
@@ -174,13 +181,13 @@ func review() -> void:
 	still("seal")
 	for i in 260:
 		await frames(1)
-		if current_scene != null and current_scene.scene_file_path == SAVE.TABLE and not root.get_node("SceneTransition")._busy:
+		if current_scene != null and current_scene.scene_file_path == TABLE and not root.get_node("SceneTransition")._busy:
 			break
-	assert(current_scene != null and current_scene.scene_file_path == SAVE.TABLE)
+	assert(current_scene != null and current_scene.scene_file_path == TABLE)
 	await frames(53)
 	still("return")
 	var disk: Dictionary = save.read_slot(state)
-	assert(not disk.is_empty() and disk.scene == SAVE.TABLE)
+	assert(not disk.is_empty() and disk.scene == TABLE)
 	assert(disk.state.hero_upgrade_ids == [IDS[1]] and disk.state.claimed_upgrade_tiers.count(1) == 1)
 	assert(disk.state.gold == 90 and disk.state.cards_resolved == 5 and disk.state.active_card_id.is_empty())
 	var actual: Dictionary = state.get_effective_hero_stats("ranger")
