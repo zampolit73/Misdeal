@@ -1826,11 +1826,11 @@
     },
     {
       "id": "CARDS80",
-      "status": "in_progress",
+      "status": "review",
       "stream": "table",
       "role": "technical-artist",
       "goal": "Оживить 45 карт Южной дороги и Гарта XIII. Сохранить рисунки, правила, чтение и ввод.",
-      "next": "Владелец принял be79148b. Сверить интеграцию всех 46 карт, запуск и возврат в кампанию.",
+      "next": "Закрыть одобренную версию после проверки журнала.",
       "priority": 2,
       "needs": [],
       "gates": [
@@ -1857,7 +1857,32 @@
         "shaders/southern_town.gdshader",
         "shaders/southern_town.gdshader.uid",
         "docs/qa/CARDS_80.md"
-      ]
+      ],
+      "revision": "f9a4f8dbf92b7db5e250e6c26c9438c8cf10a6bb",
+      "stage": "engine_integrated",
+      "checks": {
+        "native": {
+          "result": "PASS",
+          "revision": "f9a4f8dbf92b7db5e250e6c26c9438c8cf10a6bb",
+          "by": "work-cards80-31dec",
+          "environment": "Godot 4.7.2 Linux, native OpenGL and separate game logic run",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/52937427405/job/163894947245 Связанный нативный прогон возврата на стол F6 первого акта. На той же ревизии локально прошли cards80_capture.gd для 46 карт на двух разрешениях, 3660 проверок колоды и 30 проверок ux21_south.gd с возвратом после события. GUT 657/657."
+        },
+        "visual": {
+          "result": "PASS",
+          "revision": "f9a4f8dbf92b7db5e250e6c26c9438c8cf10a6bb",
+          "by": "work-cards80-31dec",
+          "environment": "Godot 4.7.2 OpenGL, 960×540 and 1280×720",
+          "evidence": "https://github.com/zampolit73/Misdeal/actions/runs/52937427405/job/163894947245 Связанная проверка F6 и возврата на стол в первом акте. Для второго акта выполнен отдельный локальный прогон cards80_capture.gd на той же ревизии. Локально проверены подъём, пропорции, подписи и окно подробностей на пяти картах. На XII карте после события и после боя у Сигнального рога видны +25% и +5%. Кадры XII при 960×540, SHA-256 для +25% 233521bf5dc07f81f05798422be98e6f9baf5cf992338bae0c86fa58d6f82ca8 и для +5% c7db7496ec34290bf1c2cac0f6bb26e9301c529a33c3fec519ade8a0f05c033e. Протокол — docs/qa/CARDS_80.md."
+        },
+        "owner": {
+          "result": "PASS",
+          "revision": "f9a4f8dbf92b7db5e250e6c26c9438c8cf10a6bb",
+          "by": "work-cards80-31dec",
+          "environment": "owner-approval",
+          "evidence": "31.12.2026 владелец подтвердил версию be79148b после двух роликов. «Давай переноси CARDS 8.0 в мейн». Скрипты и шейдеры полностью совпадают с просмотренной версией."
+        }
+      }
     }
   ]
 }
