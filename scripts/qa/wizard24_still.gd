@@ -42,8 +42,26 @@ func start() -> void:
 	near.fov = 37.8
 	near.current = true
 
+	# Another viewport copies the player projection without any CanvasLayer.
+	# Capture the original UI frame as well, even where it covers the coat.
+	var clean := SubViewport.new()
+	clean.size = SIZE
+	clean.world_3d = play.get_world_3d()
+	clean.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child(clean)
+	var same := Camera3D.new()
+	clean.add_child(same)
+	same.current = true
 	# After the deal, before the first idle blink. Both offers stay live.
 	await tree.process_frame
+	same.cull_mask = play.cull_mask
+	same.environment = play.environment
+	same.keep_aspect = play.keep_aspect
+	same.set_perspective(play.fov,play.near,play.far)
+	same.global_transform = play.global_transform
+	same.h_offset = play.h_offset
+	same.v_offset = play.v_offset
+	clean.render_target_update_mode = SubViewport.UPDATE_ONCE
 	close.render_target_update_mode = SubViewport.UPDATE_ONCE
 	await RenderingServer.frame_post_draw
 	if board.get_camera_3d()!=play or close.get_camera_3d()!=near: return fail("incorrect camera")
@@ -53,8 +71,9 @@ func start() -> void:
 	var witness := FileAccess.open(out.path_join("pose.tsv"),FileAccess.WRITE)
 	if witness==null: return fail("pose output")
 	witness.store_line("table\t%s\t%d\t%.7f\t%s"%[str(OFFERS),TICKS,hall.clock,str(hall.body_study.hearth)])
-	for view in [board,close]:
-		var tag := "play" if view==board else "near"
+	if not same.global_transform.is_equal_approx(play.global_transform): return fail("lens drift")
+	for view in [board,close,clean]:
+		var tag := "play" if view==board else ("near" if view==close else "clean")
 		var cam: Camera3D = view.get_camera_3d()
 		var capture: Image = view.get_texture().get_image()
 		if capture==null or capture.get_size()!=SIZE: return fail(tag+" resolution")
@@ -79,5 +98,6 @@ func start() -> void:
 		witness.store_line("light\t%s\t%s\t%.7f"%[str(lamp.global_transform),str(lamp.light_color),lamp.light_energy])
 	witness.close()
 	print("MANTLE_PASS ",cut," ",hall.clock," ",bones.size()," bones")
+	clean.queue_free()
 	close.queue_free()
 	tree.quit()

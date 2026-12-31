@@ -731,8 +731,8 @@ void fragment(){
 		EMISSION*=vec3(1.13,.91,1.07);
 	}
 	if(mantle_pattern==3 && hood<.5){
-		vec3 stain=mix(vec3(.58,.47,.42),vec3(1.28,1.03,.86),smoothstep(.05,.81,damask_lift));
-		stain*=vec3(1.22,1.00,.78)*(0.87+0.17*nap);
+		vec3 stain=mix(vec3(.88,.81,.80),vec3(1.10,1.02,.92),smoothstep(.05,.81,damask_lift));
+		stain*=vec3(1.11,1.03,.89)*(.98+0.05*nap);
 		ALBEDO*=stain;
 		EMISSION*=stain;
 		ROUGHNESS=max(ROUGHNESS,.82);

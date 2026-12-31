@@ -40,7 +40,7 @@ jobs:
           for cut in A B C; do
             diff -u O/pose.tsv "$cut/pose.tsv"
           done
-          for lens in play near; do
+          for lens in play near clean; do
             sha256sum */"$lens.png" | tee -a checksums.txt
             test "$(sha256sum */"$lens.png" | cut -d' ' -f1 | sort -u | wc -l)" -eq 4
           done

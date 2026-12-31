@@ -12,21 +12,24 @@ static func selected() -> String:
 # Recut the two leaves, cord and turned lining together. The old hem
 # runs horizontally out over the arm. Fold it back into a long lapel.
 # Preserve the high neckline sampled by the hood contact solver.
-static func lapel(p: Vector3, cut: String) -> Vector3:
+static func lapel(p: Vector3, original: Vector3, cut: String) -> Vector3:
 	var x := absf(p.x)
 	var side := signf(p.x)
 	var fit := 1.-smoothstep(1.37,1.57,p.y)
 	var front := smoothstep(.02,.61,p.z)
 	var edge := maxf(0.,x-.50)
-	var scale := .22 if cut=="A" else (.39 if cut=="B" else .31+.095*side)
+	var scale := .22 if cut=="A" else (.29 if cut=="B" else .246+.059*side)
 	var shrink := edge/(1.+edge*5.2)
 	var w := lerpf(shrink*.57+edge*.43,shrink*.69+edge*scale*.60,front)
 	var fold := smoothstep(.60,1.13,x)*front
-	var fall := .34 if cut=="A" else (.215 if cut=="B" else .285-.12*side)
+	# Restore a monotone fall along the grain. The old hem curved
+	# back up at the front when compressed, leaving little points.
+	var hem := .89*(original.y-.42)+.026*(x-.85)
+	if cut=="C": hem += .075*side
 	var t := x+.17*p.y
 	p.x += side*(w-edge)*fit
-	p.y -= fold*fit*fall
-	p.z -= (.30 if cut=="A" else .238)*fold*fit
+	p.y = lerpf(p.y,hem,fit*front*smoothstep(.43,.78,x))
+	p.z -= (.39 if cut=="A" else .335)*fold*fit
 	if cut=="C":
 		p.z += .046*sin(37.*t+1.6*side)*front*fit*smoothstep(.35,.8,x)
 	return p
@@ -140,9 +143,9 @@ func _inlay(c: Vector3, w: float, h: float, gem: Color) -> void:
 
 
 func _stole_point(s: float, t: float, q: float) -> Vector3:
-	var x := .565-.17*smoothstep(0.,.77,t)+.024*sin(t*5.)+.10*q
-	var z := 1.014+.018*cos(PI*q)+.028*sin(6.*t)-.124*smoothstep(.3,1.,t)
-	return Vector3(s*x,1.176-1.42*t,z)
+	var x := .565-.17*smoothstep(0.,.77,t)+.024*sin(t*5.)+.093*q*(.27+.73*smoothstep(.00,.09,t))
+	var z := 1.008+.015*cos(PI*q)+.030*sin(6.*t)-.124*smoothstep(.3,1.,t)-.076*(1.-smoothstep(.0,.060,t))
+	return Vector3(s*x,1.244-1.49*t,z)
 
 
 func _stole(s: float) -> void:
@@ -160,9 +163,16 @@ func _stole(s: float) -> void:
 			rib.append(_stole_point(s,j/40.,q)+Vector3.BACK*.005)
 		_cord(rib,.009 if absf(q)>.7 else .0045,WIRE if absf(q)>.7 else GOLD)
 	for j in 7:
-		var t := .074+j*.128
+		var t := .112+j*.119
 		var at := _stole_point(s,t,0.)+Vector3.BACK*.007
-		_inlay(at,.046,.09,BRONZE)
+		_inlay(at,.044,.079,BRONZE)
+		for edge: float in [-1.,1.]:
+			var stem := PackedVector3Array()
+			for k in 12:
+				var u := k/11.
+				var q := edge*(.34+.275*sin(PI*u))
+				stem.append(_stole_point(s,t-.057+.114*u,q)+Vector3.BACK*.009)
+			_cord(stem,.0045,GOLD,4)
 		_inlay(at+Vector3.BACK*.026,.016,.034,WIRE if j%2==0 else RUBY)
 
 
@@ -188,11 +198,11 @@ func _keeper() -> void:
 			_cord(ring,.006+.001*strand,WIRE if i%2 else GOLD,5)
 	for s: float in [-1.,1.]:
 		_inlay(_chain(s*.502,.587)+Vector3(0.,-.033,.024),.028,.051,BRONZE)
-	var center := Vector3(0.,.663,1.208)
-	_inlay(center,.116,.184,BRONZE)
-	_inlay(center+Vector3.BACK*.041,.091,.146,GOLD)
-	_inlay(center+Vector3.BACK*.087,.056,.104,RUBY)
-	_inlay(center+Vector3(0.,-.213,.008),.024,.050,WIRE)
+	var center := Vector3(0.,.667,1.185)
+	_inlay(center,.108,.174,BRONZE)
+	_inlay(center+Vector3.BACK*.043,.082,.135,BRONZE)
+	_inlay(center+Vector3.BACK*.084,.054,.096,RUBY)
+	_inlay(center+Vector3(0.,-.212,.008),.024,.050,WIRE)
 
 
 func _prophet() -> void:
@@ -231,15 +241,25 @@ static func trim(actor: Node3D, cut: String) -> void:
 	satin.shader.code = """
 shader_type spatial;
 render_mode cull_disabled;
+varying vec3 rest_position;
+void vertex(){rest_position=VERTEX;}
 void fragment(){
 	vec3 n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
 	float loft=clamp(dot(n,normalize(vec3(-.67,.67,.4))),0.,1.);
 	float glint=pow(max(0.,dot(n,normalize(vec3(-.28,.45,.82)))),9.);
 	vec3 tint=COLOR.rgb;
-	ALBEDO=tint*.62;
-	METALLIC=.46*COLOR.a;
-	ROUGHNESS=.88-.52*COLOR.a;
-	EMISSION=tint*(.31+.64*loft+1.05*glint*COLOR.a);
+	float hammer=dot(rest_position,vec3(41.8,53.7,64.9));
+	float wear=.73+.18*sin(hammer)+.11*sin(hammer*3.51);
+	float purl=.91+.09*cos(hammer*11.3);
+	float metal=COLOR.a;
+	float ruby=step(.16,tint.r)*(1.-step(.046,tint.g));
+	float flash=pow(max(0.,dot(n,normalize(vec3(-.44,.37,.82)))),26.);
+	tint=mix(tint*vec3(.69,.77,.94)*wear*purl,vec3(.56,.024,.012)*(1.+.8*loft),ruby);
+	ALBEDO=tint*.35;
+	METALLIC=.68*metal;
+	ROUGHNESS=.91-.47*metal;
+	EMISSION=tint*(.19+.57*loft+.82*glint*metal)+flash*metal*vec3(.25,.185,.126);
+	EMISSION+=ruby*vec3(.073,.004,.0)*max(n.x,0.0);
 }
 """
 	piece.material_override = satin

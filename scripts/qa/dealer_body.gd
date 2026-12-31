@@ -467,6 +467,7 @@ func _fit_garment(part: MeshInstance3D, mantle: bool, sleeve: bool = false) -> v
 			if surface==0:
 				_ease_sleeve(data)
 		var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+		var original := points.duplicate() if mantle and not mantle_cut.is_empty() else PackedVector3Array()
 		var normals: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
 		for i: int in range(points.size()):
 			var p := points[i]
@@ -486,7 +487,7 @@ func _fit_garment(part: MeshInstance3D, mantle: bool, sleeve: bool = false) -> v
 		if mantle:
 			for j in points.size():
 				points[j] = Tailor.panel(points[j])
-				if not mantle_cut.is_empty(): points[j] = MantleStudy.lapel(points[j],mantle_cut)
+				if not mantle_cut.is_empty(): points[j] = MantleStudy.lapel(points[j],original[j],mantle_cut)
 			data[Mesh.ARRAY_VERTEX] = points
 			Tailor._normals(data)
 		elif label=="Midnight":
@@ -2096,11 +2097,11 @@ void fragment(){
 	SPECULAR=0.085;
 	if(mantle_pattern==1){
 		float seam=abs(UV.y-0.836);
-		float braid=(1.0-smoothstep(0.013,0.023+footprint,abs(seam-0.064)))*min(1.0,0.033/footprint);
+		float piping_gold=(1.0-smoothstep(0.013,0.023+footprint,abs(seam-0.064)))*min(1.0,0.033/footprint);
 		vec3 midnight=vec3(0.55,0.83,0.96);
 		EMISSION*=midnight;
 		ALBEDO*=midnight;
-		EMISSION+=braid*shade*vec3(0.62,0.382,0.151)*(0.47+amber*0.47+sky*0.38);
+		EMISSION+=piping_gold*shade*vec3(0.33,0.175,0.076)*(0.47+amber*0.47+sky*0.38);
 	}
 	if(mantle_pattern==2){
 		float ridge=pow(abs(cos(6.5*UV.y+0.9*UV.x)),3.0);
@@ -2110,10 +2111,11 @@ void fragment(){
 	if(mantle_pattern==3){
 		float fray=sin(237.0*UV.x+2.7*sin(179.0*UV.x));
 		float worn_edge=smoothstep(.86,.99,UV.y+.049*fray);
-		float stains=clamp(0.57+0.28*nap+0.19*sin(67.0*UV.x+17.0*UV.y)*sin(11.0*UV.y)+fiber,0.15,1.0);
-		vec3 wine_dye=vec3(1.64,.52,.33)*stains;
+		float stains=clamp(0.80+0.13*nap+0.078*sin(48.0*UV.x+17.0*UV.y)*sin(11.0*UV.y)+.22*fiber,0.68,1.0);
+		vec3 wine_dye=vec3(1.18,.81,.65)*stains;
 		ALBEDO*=wine_dye;
-		EMISSION=EMISSION*wine_dye+shade*vec3(.16,.038,.018)*worn_edge;
+		EMISSION=EMISSION*wine_dye+shade*vec3(.065,.032,.016)*worn_edge;
+		EMISSION=EMISSION*vec3(.89,.94,.96)+vec3(.048,.014,.006)*stains*(.49+.44*amber+.71*sky);
 		ROUGHNESS=.94;
 	}
 }
