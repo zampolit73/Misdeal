@@ -28,8 +28,12 @@ func withdraw() -> void:
 		queue_redraw()
 
 
-func _edge(center: Vector2, side: float, armor: bool) -> Vector2:
-	return center + Vector2(-side * (28.0 if armor else 15.0), -18.0)
+func _edge(center: Vector2, side: float, armor: bool, bow: Vector2) -> Vector2:
+	var edge := center.x - side * (37.0 if armor else 13.0)
+	# At close range aim higher on the same shield. Never pitch the shaft
+	# vertically when the weapon itself overlaps the recipient.
+	var near_y := clampf(bow.y, center.y - 35, center.y - 14)
+	return Vector2(edge, lerpf(near_y, center.y - 18, smoothstep(26, 104, (edge - bow.x) * side)))
 
 
 # Atlas coordinates relative to the centre of each painted 96px cell.
@@ -40,14 +44,14 @@ func aim(sprite: Sprite2D, shift: Vector2, victim: Node2D, center: Vector2, rema
 	var scale_y := to_local(sprite.to_global(Vector2.DOWN) + shift) - origin
 	var basis := Transform2D(scale_x * side, scale_y, origin)
 	var start := basis * Vector2(29, -12)
-	var end := _edge(to_local(center), side, victim.get("visual_role") == "crypt_guard")
+	var end := _edge(to_local(center), side, victim.get("visual_role") == "crypt_guard", start)
 	var gap := maxf(0, (end.x - start.x) * side)
 	# Never draw through a shield that is already touching the bow.
-	var travel := clampf(gap / 1580.0, 0.028, 0.084) if gap > 7.0 else 0.0
+	var travel := clampf(gap / 1580.0, 0.028, 0.084) if gap > 22.0 else 0.0
 	var flight := 1.0 - remaining / travel if travel > remaining else 0.0
 	var cel := 2 if remaining > 0.13 else (3 if flight == 0.0 else 4)
 	preparation = {"basis": basis, "cel": cel, "victim": weakref(victim), "start": start, "end": end,
-			"flight": flight, "gap": gap, "remaining": remaining}
+			"flight": flight, "gap": gap}
 	queue_redraw()
 	return cel
 
@@ -58,9 +62,11 @@ func contact(source: Vector2, center: Vector2, victim: Node2D, loss: float) -> v
 		return
 	var role: String = victim.get("visual_role")
 	var side := -1.0 if source.x > center.x else 1.0
-	var point := _edge(to_local(center), side, role == "crypt_guard")
+	var bow := to_local(source) + Vector2(side * 41, -40)
+	var point := _edge(to_local(center), side, role == "crypt_guard", bow)
 	var gap := absf(center.x - source.x)
-	var direction := Vector2(side, clampf((center.y - source.y + 15.0) / maxf(gap, 50.0), -0.45, 0.45)).normalized()
+	var run := maxf((point.x - bow.x) * side, 45.0)
+	var direction := Vector2(side, clampf((point.y - bow.y) / run, -0.35, 0.46)).normalized()
 	if impacts.size() >= 4:
 		impacts.pop_front()
 	impacts.append({"point": point, "direction": direction, "age": 0.0, "side": side, "armor": role == "crypt_guard",
@@ -126,7 +132,9 @@ func _draw_bow(p: Dictionary) -> void:
 		var end: Vector2 = p.end
 		var rise := minf(p.gap * 0.042, 7.0)
 		var tip := start.lerp(end, t) + Vector2.UP * 4 * rise * t * (1 - t)
-		var d := (end - start + Vector2.UP * 4 * rise * (1 - 2 * t)).normalized()
+		var tangent := end - start + Vector2.UP * 4 * rise * (1 - 2 * t)
+		tangent.y = clampf(tangent.y, -0.46 * p.gap, 0.53 * p.gap)
+		var d := tangent.normalized()
 		var length := minf(44, 25 + p.gap * 0.2)
 		var trail := minf(43.0, start.distance_to(tip) * 0.52)
 		var tail := tip - d * length
@@ -163,27 +171,27 @@ func _impact(m: Dictionary) -> void:
 		_stroke(p - d * 12, p + d * 5, GOLD if m.armor else IVORY, 7, flash * 0.65)
 		_stroke(p - d * 7, p + d * 5, FLINT, 3, flash)
 	# Fixed, asymmetric fan. Ballistic flecks stay at the impact origin.
-	for i in (8 if m.armor else 5):
-		var speed := (138.0 + float((i * 37) % 91)) if m.armor else (90.0 + float((i * 31) % 77))
-		var angle := -1.34 + i * (0.32 if m.armor else 0.65)
+	for i in (9 if m.armor else 7):
+		var speed := (225.0 + float((i * 59) % 140)) if m.armor else (165.0 + float((i * 47) % 112))
+		var angle := -1.47 + i * (0.314 if m.armor else 0.435)
 		var velocity := Vector2(-side * cos(angle), sin(angle)) * speed
-		if not m.armor and i % 2 == 0:
-			velocity.x *= -0.72
-		var elapsed := age + 0.018
+		if not m.armor and i in [2, 4, 5]:
+			velocity.x *= -0.91
+		var elapsed := age + 0.023
 		var head := p + velocity * elapsed + Vector2.DOWN * 565 * elapsed * elapsed
 		var alpha := fade * (1 - smoothstep(0.105, 0.20 + 0.017 * (i % 5), age))
 		if alpha <= 0.0:
 			continue
 		if m.armor:
-			var tail := head - (velocity + Vector2.DOWN * 1130 * elapsed) * (0.016 + (i % 3) * 0.014) * alpha
-			_stroke(tail, head, COPPER, 3, alpha * 0.83)
-			_stroke(tail.lerp(head, 0.45), head, GOLD, 2, alpha)
+			var tail := head - (velocity + Vector2.DOWN * 1130 * elapsed) * (0.02 + (i % 3) * 0.012) * alpha
+			_stroke(tail, head, COPPER, 3, alpha * 0.96)
+			_stroke(tail.lerp(head, 0.32), head, GOLD, 2, alpha)
 			draw_rect(Rect2(head.round(), Vector2(2, 2)), Color(FLINT, alpha))
 		else:
-			var facet := Vector2.from_angle(i + age * (14 + i * 3)) * (2 + i % 2)
-			_stroke(head - facet, head + facet, INK, 5, alpha * 0.75)
-			_stroke(head - facet, head + facet, SHADE, 3, alpha)
-			_stroke(head - facet, head + facet * 0.5, IVORY, 2, alpha)
+			var facet := Vector2.from_angle(i + age * (14 + i * 3)) * (2.5 + i % 3)
+			_stroke(head - facet, head + facet, INK, 6, alpha * 0.86)
+			_stroke(head - facet, head + facet, SHADE, 4, alpha)
+			_stroke(head - facet, head + facet * 0.52, FLINT, 3, alpha)
 
 
 func _draw() -> void:
