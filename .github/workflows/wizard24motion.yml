@@ -1,0 +1,104 @@
+name: WIZARD 2.4 B · Shoulder and mantle motion
+on:
+  push:
+    branches: ['study/wizard-2-4-b-motion']
+    paths:
+      - '.github/workflows/wizard24motion.yml'
+      - 'scripts/qa/wizard23_*.gd'
+      - 'scripts/qa/dealer_body.gd'
+      - 'scripts/qa/dealer_fabric.gd'
+      - 'scripts/qa/dealer_drape.gd'
+      - 'scripts/qa/keeper_mantle.gd'
+      - 'tools/qa/check_keeper_motion.gd'
+      - 'scripts/event/*.gd'
+      - 'tools/qa/check_wizard_event_arms.gd'
+permissions:
+  contents: read
+env:
+  WIZARD_CUT: 'B'
+jobs:
+  film:
+    strategy:
+      fail-fast: false
+      matrix:
+        story: [candle_seller, whispering_well]
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    env:
+      STORY: ${{ matrix.story }}
+      CARRY_STUDY: 'true'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: smart
+      - name: Film both cameras and trace the skinned points
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          dir="$RUNNER_TEMP/takes"
+          mkdir -p "$dir"
+          echo "$GITHUB_SHA" > "$dir/source.txt"
+          encoder=ffmpeg
+          if ! command -v ffmpeg; then
+            python3 -m pip install -q --disable-pip-version-check --target "$RUNNER_TEMP/encoder" imageio-ffmpeg==0.6.0
+            encoder=$(PYTHONPATH="$RUNNER_TEMP/encoder" python3 -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')
+          fi
+          sed -i '/^AchievementNotice=/a ShoulderFilm="*res://scripts/qa/wizard23_film.gd"' project.godot
+          export XDG_DATA_HOME="$RUNNER_TEMP/profile" RITUAL="$dir"
+          timeout 750s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 960x540 2>&1 | tee "$dir/play.log"
+          grep -F "KEEPER_CUT B" "$dir/play.log"
+          grep -F "STORY_PASS $STORY" "$dir/play.log"
+          if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$dir/play.log"; then exit 1; fi
+          for lens in play near; do
+            test -f "$dir/${lens}159.jpg"
+            "$encoder" -v error -y -framerate 24 -i "$dir/$lens%03d.jpg" -an -vf 'scale=in_range=full:out_range=limited,format=yuv420p' -c:v libx264 -crf 14 -preset veryfast "$dir/$lens.mp4"
+            rm "$dir"/"$lens"*.jpg
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ contains(github.event.head_commit.message, '[baseline]') && 'before' || 'after' }}-${{ matrix.story }}
+          retention-days: 7
+          compression-level: 0
+          path: |
+            ${{ runner.temp }}/takes/*.log
+            ${{ runner.temp }}/takes/*.tsv
+            ${{ runner.temp }}/takes/*.mp4
+            ${{ runner.temp }}/takes/source.txt
+  checks:
+    if: ${{ !contains(github.event.head_commit.message, '[baseline]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: smart
+      - name: Check the anatomy at four rates and play through the ordinary table
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          dir="$RUNNER_TEMP/evidence"
+          mkdir -p "$dir"
+          for script in tools/qa/check_wizard_event_arms.gd tools/table_3d/check_drape.gd tools/qa/check_keeper_motion.gd; do
+            timeout 225s "$godot" --headless --path . --script "res://$script" 2>&1 | tee "$dir/$(basename "$script" .gd).log"
+          done
+          grep -Fq 'CHOICES 56 FAILED 0' "$dir/check_wizard_event_arms.log"
+          timeout 225s "$godot" --headless --path . --script res://tools/qa/check_wizard_event_arms.gd -- --linked 2>&1 | tee "$dir/linked.log"
+          grep -Fq 'CHOICES 56 FAILED 0' "$dir/linked.log"
+          export XDG_DATA_HOME="$RUNNER_TEMP/f5" MISDEAL_F5_EVIDENCE="$RUNNER_TEMP/f5-takes" LIBGL_ALWAYS_SOFTWARE=1
+          mkdir -p "$MISDEAL_F5_EVIDENCE"
+          sed -i '/^AchievementNotice=/a F5Smoke="*res://scripts/qa/table_view_smoke.gd"' project.godot
+          timeout 580s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 1280x720 2>&1 | tee "$dir/player.log"
+          grep -Fq F5_TABLE_PASS "$dir/player.log"
+          if grep -Eq '^ERROR:|SCRIPT ERROR|SHADER ERROR|Shader compilation failed' "$dir"/*.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-checks
+          path: ${{ runner.temp }}/evidence
+          retention-days: 7

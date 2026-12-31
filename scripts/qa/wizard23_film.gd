@@ -117,6 +117,7 @@ func start() -> void:
 	var last := 159
 	var lifting_samples := 0
 	var grip_gap := 0.0
+	var folds := FileAccess.open(out.path_join("folds.tsv"),FileAccess.WRITE)
 	var sleeves := FileAccess.open(out.path_join("sleeves.tsv"),FileAccess.WRITE)
 	var peaks := Vector2.ZERO
 	if actor.sleeves.size()!=2: return fail("missing velvet")
@@ -144,6 +145,12 @@ func start() -> void:
 			peaks = peaks.max(load_pair.abs())
 			cloth_row.append("%.6f %.6f %.6f %.6f %.6f %.6f"%[load_pair.x,load_pair.y,wrist_q.x,wrist_q.y,wrist_q.z,wrist_q.w])
 		sleeves.store_line(" ".join(cloth_row))
+		var fabric := PackedStringArray([str(i)])
+		for v: Vector3 in [actor.drape.sling,actor.drape.delta_bind[8],actor.drape.delta_bind[23],
+				actor.drape.delta_bind[11],actor.drape.delta_bind[26],actor.drape.delta_bind[14],actor.drape.delta_bind[29]]:
+			if not v.is_finite(): return fail("invalid fold")
+			fabric.append("%.6f %.6f %.6f"%[v.x,v.y,v.z])
+		folds.store_line(" ".join(fabric))
 		var screen := PackedStringArray([str(i)])
 		for wrist in actor.wrists:
 			project(screen,rig,camera,rig.get_bone_global_pose(wrist).origin)
@@ -214,6 +221,7 @@ func start() -> void:
 	balance.close()
 	outline.close()
 	sleeves.close()
+	folds.close()
 	print("SLEEVE_LOAD ",peaks)
 	if peaks.x<.35 or peaks.y<.04: return fail("stationary sleeve")
 	close.queue_free()
