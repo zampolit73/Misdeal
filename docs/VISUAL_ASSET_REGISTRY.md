@@ -151,6 +151,10 @@ Runtime masks only. The well plate supplies the stone, the gift outcome supplies
 
 [Five approved V3 sheets](qa/RITUAL_D420_30_REVIEW.md) adopted from 97dc3242. Masters 54355c88, D420 originals 97e6f59d. [SHA-256 per role](qa/sprite_review/ritual_d420_30_comparison.json). Only walk and attack rows changed.
 
+## Crypt Guard V5 · 2026-12-31
+
+The existing lossless `crypt_guard_v4.webp` remains the only source texture. Original project code in `crypt_seal.gdshader` animates the chained seal, existing banner and candles, moonlit dust and low mist. No additional art, shader libraries, fonts or audio were imported. [Native review](qa/arena_scale_pass/crypt_guard_v5.md).
+
 ## Bone Patrol V4 · 2026-12-31
 
 The original `bone_patrol_v3.webp` remains intact. `patrol_watch.gdshader` draws two distant keeps and a signal basket on the existing ledge, animates their fires and samples the painted banner, sconces and moon. All additions are original project shader code. No external assets, new audio or texture imports. [Native reproduction](qa/arena_scale_pass/bone_patrol_v4.md).
