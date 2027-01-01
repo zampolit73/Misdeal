@@ -21,16 +21,93 @@ jobs:
           cp /tmp/godot.zip /tmp/inputs/
           git rev-parse HEAD > /tmp/inputs/revision
           du -sh assets/* assets/pixel/* | tee /tmp/inputs/sizes
-          tar czf /tmp/inputs/test.tgz scripts scenes tests resources shaders materials addons project.godot default_bus_layout.tres .gutconfig.json assets/fonts
+          tar czf /tmp/inputs/test.tgz scripts scenes tests resources shaders materials addons project.godot default_bus_layout.tres .gutconfig.json assets/fonts assets/art assets/qa assets/table_3d
           tar czf /tmp/inputs/hud.tgz assets/pixel/ui assets/ui
           tar czf /tmp/inputs/units.tgz assets/pixel/units
           tar czf /tmp/inputs/fight.tgz assets/pixel/battle
           tar czf /tmp/inputs/audio.tgz assets/audio
-          tar czf /tmp/inputs/other.tgz --exclude=assets/pixel/units --exclude=assets/pixel/battle --exclude=assets/pixel/ui assets/pixel
-          du -sh /tmp/inputs/*
+          tar czf - --exclude=assets/pixel/units --exclude=assets/pixel/battle --exclude=assets/pixel/ui assets/pixel assets/story | split -d -b 73M - /tmp/inputs/media
       - uses: actions/upload-artifact@v4
         with:
-          name: combat-test-inputs
-          path: /tmp/inputs/
+          name: test-test
+          path: /tmp/inputs/test.tgz
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-godot
+          path: /tmp/inputs/godot.zip
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-hud
+          path: /tmp/inputs/hud.tgz
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-fight
+          path: /tmp/inputs/fight.tgz
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-units
+          path: /tmp/inputs/units.tgz
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-audio
+          path: /tmp/inputs/audio.tgz
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-media00
+          path: /tmp/inputs/media00
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-media01
+          path: /tmp/inputs/media01
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-media02
+          path: /tmp/inputs/media02
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-media03
+          path: /tmp/inputs/media03
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-media04
+          path: /tmp/inputs/media04
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-media05
+          path: /tmp/inputs/media05
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-media06
+          path: /tmp/inputs/media06
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-media07
+          path: /tmp/inputs/media07
           compression-level: 0
           retention-days: 1
