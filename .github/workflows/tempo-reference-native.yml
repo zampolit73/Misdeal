@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        batch: [0, 1, 2, 3, 4, 5]
+        batch: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,9 +34,9 @@ jobs:
               --write-movie "$dest/native.avi" --fixed-fps 60 \
               --script res://scripts/dev/natural_combat_av_capture.gd -- "$dest" "$ROUTE" "$VARIANT" </dev/null 2>&1 | tee "$dest/capture.log"
             grep -Fq "NATURAL_AV_PASS $ROUTE" "$dest/capture.log"
-            ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$dest/native.avi" > "$dest/count.txt"
+            python3 -c 'import sys,struct;h=open(sys.argv[1],"rb").read(4096);print(struct.unpack_from("<I",h,h.index(b"avih")+24)[0])' "$dest/native.avi" > "$dest/count.txt"
             rm "$dest/native.avi"
-          done < <(awk -v batch="$BATCH" '(NR-1)%6==batch' <<'ROUTES'
+          done < <(awk -v batch="$BATCH" '(NR-1)%12==batch' <<'ROUTES'
           last_bell_jack enemy_sync
           two_uniforms enemy_sync
           bone_warden enemy_sync
