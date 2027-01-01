@@ -120,6 +120,7 @@ func start() -> void:
 	var folds := FileAccess.open(out.path_join("folds.tsv"),FileAccess.WRITE)
 	var sleeves := FileAccess.open(out.path_join("sleeves.tsv"),FileAccess.WRITE)
 	var peaks := Vector2.ZERO
+	var travel := Vector2.ZERO
 	if actor.sleeves.size()!=2: return fail("missing velvet")
 	print("FRAMES ",begin," ",last)
 	for i in range(last+1):
@@ -138,6 +139,9 @@ func start() -> void:
 		for h in 2:
 			var panel: ShaderMaterial = actor.sleeves[h]
 			var load_pair: Vector2 = panel.get_shader_parameter("sleeve_load")
+			var motion: Vector3 = panel.get_shader_parameter("velvet_motion")
+			if not motion.is_finite(): return fail("invalid inertia")
+			travel[h] = maxf(travel[h],Vector2(motion.x,motion.y).length())
 			var wrist_q := rig.get_bone_pose_rotation(actor.wrists[h])
 			if not load_pair.is_finite() or not wrist_q.is_normalized(): return fail("invalid wrist pose")
 			if load_pair.x<0. or load_pair.x>1.001 or absf(load_pair.y)>.631: return fail("sleeve bounds")
@@ -223,7 +227,12 @@ func start() -> void:
 	sleeves.close()
 	folds.close()
 	print("SLEEVE_LOAD ",peaks)
-	if peaks.x<.35 or peaks.y<.04: return fail("stationary sleeve")
+	print("SLEEVE_MOTION ",travel)
+	if travel.x<.01: return fail("left lining")
+	if travel.y<.01: return fail("right lining")
+	if OS.get_environment("TAKE")=="before" and id in ["borrowed_boots","black_altar"]:
+		if not peaks.is_zero_approx(): return fail("unexpected legacy compression")
+	elif peaks.x<.35 or peaks.y<.04: return fail("stationary sleeve")
 	close.queue_free()
 	if lifting:
 		print("LIFT ",lifting_samples," ",grip_gap)

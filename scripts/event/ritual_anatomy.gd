@@ -338,16 +338,18 @@ func _fit(rig: Skeleton3D, shoulder: int, elbow: int, wrist: int, hand: int, pal
 	var lower_bind := rig.get_bone_pose_position(wrist).normalized()
 	var a := Quaternion(upper_bind,arm.normalized())
 	var b := Quaternion(lower_bind,fore.normalized())
-	if linked:
-		# The elbow swings the ulna. Share pronation with the forearm
-		# around that same axis, compensating at the wrist below. The
-		# sine of the relative twist stays continuous across q and -q.
+	if clothed:
+		# Every dressed pose compresses the velvet, including stories
+		# without authored torso cues. The sine stays continuous at q/-q.
 		var delta := b.inverse()*palm.basis.get_rotation_quaternion()
 		var axial := 2.*delta.w*Vector3(delta.x,delta.y,delta.z).dot(lower_bind)
 		var flex := (rig.to_global(joint)-root).angle_to(end-rig.to_global(joint))
 		var target := Vector2(smoothstep(.74,2.45,flex),.63*axial)
 		sleeve_load[hand] = sleeve_load[hand].lerp(target,1.-exp(-22.*maxf(0.,dt)))
-		b = (b*Quaternion(lower_bind,sleeve_load[hand].y)).normalized()
+		# Keep physical forearm rotation exclusive to the three linked
+		# performances. Elsewhere only the material follows the wrist.
+		if linked:
+			b = (b*Quaternion(lower_bind,sleeve_load[hand].y)).normalized()
 	rig.set_bone_pose_rotation(shoulder,(chest.basis.get_rotation_quaternion().inverse()*a).normalized())
 	rig.set_bone_pose_position(elbow,a.inverse()*arm)
 	rig.set_bone_pose_rotation(elbow,(a.inverse()*b).normalized())

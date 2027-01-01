@@ -44,15 +44,22 @@ func _run() -> void:
 	for story: String in actor.event_arms.WEIGHT:
 		actor.event_arms.bind_story(story)
 		if not actor.event_arms.clothed: failures += 1
+		var compression := 0.
 		for i in 12:
 			var t := i/24.
 			actor.pose(t,-1,0.)
 			var palm := rig.get_bone_global_pose(actor.wrists[1]).origin
 			actor.event_arms.solve(rig,actor.elbows,actor.wrists,actor.head,story,1.+t,t,0.,1./24.,Vector2(.23,.82),"knight")
 			actor.finish_event_cloth()
+			for load_pair: Vector2 in actor.event_arms.sleeve_load:
+				if not load_pair.is_finite() or absf(load_pair.y)>.631: failures += 1
+				compression = maxf(compression,load_pair.x)
 			if actor.hood_last!=t or not cloth.gem.is_finite(): failures += 1
 			if palm.distance_to(rig.get_bone_global_pose(actor.wrists[1]).origin)>.0001: failures += 1
 			actor.event_arms.restore(rig)
+		if compression<=.01:
+			print("No velvet response in ",story)
+			failures += 1
 		actor.event_arms.bind_story("")
 		if actor.event_arms.clothed: failures += 1
 	print("KEEPER_BINDINGS ",actor.event_arms.WEIGHT.size()," FAILED ",failures)

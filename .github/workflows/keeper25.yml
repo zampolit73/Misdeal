@@ -22,14 +22,28 @@ jobs:
       fail-fast: false
       matrix:
         story: [candle_seller, whispering_well, debtor_bones, borrowed_boots, black_altar]
+        take: [after]
+        include:
+          - {story: borrowed_boots, take: before}
+          - {story: black_altar, take: before}
     runs-on: ubuntu-latest
     timeout-minutes: 24
     env:
       STORY: ${{ matrix.story }}
+      TAKE: ${{ matrix.take }}
       CARRY_STUDY: 'true'
       LIBGL_ALWAYS_SOFTWARE: '1'
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+      - name: Restore only the five baseline inputs under the same camera
+        if: matrix.take == 'before'
+        run: |
+          base=ff7a896a49e992589d13299dfda134eee9e8233f
+          git cat-file -e "$base" || git fetch --depth=1 origin "$base"
+          git restore --source="$base" -- scripts/qa/dealer_{drape,body,fabric}.gd scripts/event/ritual_anatomy.gd tools/qa/check_keeper_motion.gd
+          echo "ORIGINAL=$base" >> "$GITHUB_ENV"
       - uses: ./.github/actions/forge-import
         with:
           mode: smart
@@ -40,8 +54,8 @@ jobs:
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
           dir="$RUNNER_TEMP/takes"
           mkdir -p "$dir"
-          echo "$GITHUB_SHA" > "$dir/source.txt"
-          sha256sum scripts/qa/dealer_{drape,body,fabric}.gd tools/qa/check_keeper_motion.gd >> "$dir/source.txt"
+          echo "${ORIGINAL:-$GITHUB_SHA}" > "$dir/source.txt"
+          sha256sum scripts/qa/dealer_{drape,body,fabric}.gd scripts/event/ritual_anatomy.gd tools/qa/check_keeper_motion.gd >> "$dir/source.txt"
           encoder=ffmpeg
           if ! command -v ffmpeg; then
             python3 -m pip install -q --disable-pip-version-check --target "$RUNNER_TEMP/encoder" imageio-ffmpeg==0.6.0
@@ -61,7 +75,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ${{ contains(github.event.head_commit.message, '[baseline]') && 'before' || 'after' }}-${{ matrix.story }}
+          name: ${{ matrix.take }}-${{ matrix.story }}
           retention-days: 7
           compression-level: 0
           path: |
@@ -70,7 +84,6 @@ jobs:
             ${{ runner.temp }}/takes/*.mp4
             ${{ runner.temp }}/takes/source.txt
   checks:
-    if: ${{ !contains(github.event.head_commit.message, '[baseline]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 16
     steps:
@@ -96,6 +109,7 @@ jobs:
           sed -i '/^AchievementNotice=/a F5Smoke="*res://scripts/qa/table_view_smoke.gd"' project.godot
           timeout 580s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 1280x720 2>&1 | tee "$dir/player.log"
           grep -Fq F5_TABLE_PASS "$dir/player.log"
+          cp "$MISDEAL_F5_EVIDENCE"/Southern_*.png "$MISDEAL_F5_EVIDENCE"/road_face_0{18,47}.webp "$dir/"
           if grep -Eq '^ERROR:|SCRIPT ERROR|SHADER ERROR|Shader compilation failed' "$dir"/*.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
@@ -103,3 +117,11 @@ jobs:
           name: final-checks
           path: ${{ runner.temp }}/evidence
           retention-days: 7
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git fetch --filter=blob:none --unshallow --no-tags origin "$GITHUB_SHA"
+          python3 scripts/dev/check_licenses.py --inventory
