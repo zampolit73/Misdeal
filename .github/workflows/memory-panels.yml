@@ -1,0 +1,90 @@
+name: Compare memory reading panels
+on:
+  push:
+    branches: ['visual/memory/right-panels-abcd']
+    paths:
+      - 'scripts/dev/memory_panels*'
+      - 'scripts/memory/**'
+      - 'assets/story/memory_study/**'
+      - '.github/workflows/memory-panels.yml'
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      XDG_DATA_HOME: /tmp/memory-panels-profile
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      MISDEAL_PANELS_REVIEW: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/ci/install_godot_linux.sh
+            /scripts/memory/memory_viewer.gd
+            /scripts/memory/memory_profile.gd
+            /scripts/memory/memory_light.gdshader
+            /scripts/memory/memory_story.gdshader
+            /scripts/dev/memory_panels*.gd
+            /scripts/dev/memory_panels*.gdshader
+            /assets/story/a1v2/approved_vitrazh_memory.png*
+            /assets/story/a1v2/regions.png*
+            /assets/story/memory_v2/*.webp*
+            /assets/pixel/ui/squad_dossier_codex/living.webp*
+            /assets/pixel/ui/squad_dossier_codex/book.webp*
+            /assets/pixel/ui/chapel_v23/arch.webp*
+            /assets/pixel/ui/table_navigation_v5/memory_glass_light.png*
+            /assets/pixel/ui/challenge_sanctuary/arcade.webp*
+            /assets/pixel/ui/chapel_v23/seal_0.webp*
+            /assets/pixel/ui/development_a1/glass.webp*
+            /assets/pixel/ui/squad_dossier_d413/panel.webp*
+            /resources/memory/fragments.json
+      - name: Import only the reader and study textures
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/review /tmp/reader/scripts
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          if ! command -v xvfb-run || ! command -v ffmpeg || ! command -v xauth; then
+            sudo timeout 70 apt-get update -qq || true
+            sudo timeout 140 apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri ffmpeg
+          fi
+          cp -r scripts/{memory,dev} /tmp/reader/scripts/
+          cp -r assets resources /tmp/reader/
+          cd /tmp/reader
+          cat > project.godot <<'PROJECT'
+          config_version=5
+          [application]
+          config/name="Memory panel study"
+          [display]
+          window/size/viewport_width=1280
+          window/size/viewport_height=720
+          window/stretch/mode="canvas_items"
+          [rendering]
+          renderer/rendering_method="gl_compatibility"
+          PROJECT
+          timeout 100 "$GODOT" --headless --editor --import --quit 2>&1 | tee /tmp/review/import.log
+          if grep -E 'SCRIPT ERROR|SHADER ERROR|ERROR:' /tmp/review/import.log; then exit 1; fi
+      - name: Check 96 selections and capture all four readers at 30 FPS
+        run: |
+          set -euo pipefail
+          cd /tmp/reader
+          inspect() {
+            timeout 420 xvfb-run -a "$GODOT" --windowed --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 30 "$@" 2>&1
+          }
+          inspect --resolution 960x540 -s res://scripts/dev/memory_panels_review.gd -- --compact | tee /tmp/review/compact.log
+          grep PANELS_PASS /tmp/review/compact.log
+          inspect --resolution 1280x720 --write-movie /tmp/panels.avi -s res://scripts/dev/memory_panels_review.gd | tee /tmp/review/record.log
+          grep PANELS_PASS /tmp/review/record.log
+          ffmpeg -loglevel error -i /tmp/panels.avi -vf 'scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p' -c:v libx264 -preset veryfast -crf 14 -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -c:a aac -movflags +faststart /tmp/review/panels.mp4
+          if grep -E 'SCRIPT ERROR|SHADER ERROR|Assertion failed|ERROR:' /tmp/review/{compact,record}.log; then exit 1; fi
+          test "$(grep -c '^PANEL_FRAME ' /tmp/review/record.log)" -eq 16
+          test "$(find /tmp/review -name '*.png' | wc -l)" -eq 32
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: memory-panels
+          path: /tmp/review/
+          retention-days: 5
