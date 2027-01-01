@@ -24,6 +24,7 @@ var _timers: Array[Label] = []
 var _rules: Array[ColorRect] = []
 var _shade: TextureRect
 var _notice_shade: TextureRect
+var _compact := false
 var notice_panel: Panel
 var notice_label: Label
 
@@ -82,11 +83,26 @@ func build() -> void:
 	hide()
 
 
+# In the hybrid layout, the pendants show each active order. Keep the
+# expanded list available on demand and always display change reasons.
+func set_compact(compact: bool) -> void:
+	if _compact == compact:
+		return
+	_compact = compact
+	for item in get_children():
+		if item is CanvasItem and item != notice_panel and item not in _rows:
+			item.visible = not compact
+	_position_notice()
+
+func _position_notice() -> void:
+	position.y = 75.0 - size.y if _compact else 75.0
+	notice_panel.position = Vector2(7, size.y + 4)
+
 func present_rows(rows: Array[Dictionary]) -> void:
 	var count := mini(rows.size(), MAX_ROWS)
 	for i in MAX_ROWS:
 		var visible_row := i < count
-		_rows[i].visible = visible_row
+		_rows[i].visible = visible_row and not _compact
 		_rules[i].visible = visible_row and i < count - 1
 		if not visible_row:
 			continue
@@ -101,6 +117,8 @@ func present_rows(rows: Array[Dictionary]) -> void:
 		_timers[i].text = data.remaining
 	size.y = ROW_TOP + count * ROW_HEIGHT + BOTTOM
 	_shade.size.y = size.y + 36
+	if _compact:
+		position.y = 75.0 - size.y
 	notice_panel.position = Vector2(7, size.y + 4)
 	if count == 0:
 		hide()

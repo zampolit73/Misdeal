@@ -1,6 +1,7 @@
 extends Node
 ## Production adapter: uses the real Battle and the approved V4 planning UI.
 ## The QA fixture remains independent and disables this adapter explicitly.
+const HYBRID := preload("res://scripts/battle/planning/battle_hybrid.gd")
 const PLAN := preload("res://scripts/battle/planning/hero_battle_plan.gd")
 const EXECUTOR := preload("res://scripts/battle/planning/battle_plan_executor.gd")
 const VIEW := preload("res://scripts/battle/planning/battle_plan_ui.gd")
@@ -10,6 +11,7 @@ const DS3_BATTLE := preload("res://scripts/battle/battle_ds3_pass.gd")
 
 var battle: Control
 var ui: CanvasLayer
+var hybrid: HYBRID
 var plans: Dictionary = {}
 var executors: Dictionary = {}
 var histories: Dictionary = {}
@@ -64,6 +66,9 @@ func configure(owner_battle: Control) -> void:
 	battle.get_node("ResultOverlay").add_child(review_button)
 	review_button.pressed.connect(_show_review)
 	review_button.visible = false
+	hybrid = HYBRID.new()
+	ui.add_child(hybrid)
+	hybrid.bind(self)
 	set_process(true)
 
 func role_name(role: String) -> String:
@@ -185,7 +190,7 @@ func show_setup() -> void:
 func start_planned_battle() -> void:
 	if not editable():
 		return
-	if ui.limit != null:
+	if ui.limit != null and ui.limit.is_visible_in_tree():
 		ui.limit.apply()
 	cancel_target()
 	# Previous wave may have used an exclusive classic order; clear its global
@@ -216,7 +221,8 @@ func _on_combat_beginning() -> void:
 func arm_target() -> void:
 	if not editable() or not ui.detail.visible or battle.wave_intermission:
 		return
-	ui.limit.apply()
+	if ui.limit.is_visible_in_tree():
+		ui.limit.apply()
 	picking_target = true
 	selected_target_role = ui.current_role()
 	selected_target_slot = ui.slot
@@ -355,6 +361,7 @@ func on_wave_intermission() -> void:
 	if not using_classic:
 		_refresh_heroes()
 		_hide_classic()
+		ui.show_field()
 	else:
 		return_button.visible = true
 
@@ -362,6 +369,7 @@ func on_battle_finished(won: bool) -> void:
 	if completed:
 		return
 	completed = true
+	hybrid.finish()
 	# Finalize each real journal once when combat ends, never on review.
 	for executor in executors.values():
 		executor.finish(won)
@@ -409,6 +417,7 @@ func _process(delta: float) -> void:
 		return_button.visible = false
 	if not using_classic:
 		ui.update_live(delta)
+	hybrid.present(delta)
 
 func _exit_tree() -> void:
 	for runner in executors.values():
