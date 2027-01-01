@@ -10,6 +10,8 @@ var prior := {}
 var jumps := 0
 var peak := 0.0
 var contacts := 0
+var arrivals: Array[float] = []
+var interrupted := false
 var previous_labels := {}
 var collisions := 0
 var turns := 0
@@ -21,6 +23,17 @@ var enemy_draw_speed := 0.0
 
 func _initialize() -> void:
 	_run.call_deferred()
+
+func _watch(node: Node) -> void:
+	var u := node as BattleUnit
+	if u == null: return
+	ids[u] = ids.size()
+	u.diagnostic_attack.connect(_strike)
+	u.diagnostic_damage.connect(_damage)
+	u.diagnostic_audio_requested.connect(_sound)
+	if u.team == 1:
+		arrivals.append(battle.combat_elapsed)
+		print("ARRIVAL ", ids[u], " at ", battle.combat_elapsed)
 
 func _strike(a: BattleUnit, b: BattleUnit) -> void:
 	events.append(["attack", ids[a], ids[b]])
@@ -51,17 +64,21 @@ func _run() -> void:
 	var trace := FileAccess.open(out.path_join("combat.jsonl"),FileAccess.WRITE)
 	var motion := FileAccess.open(out.path_join("motion.jsonl"),FileAccess.WRITE)
 	var state := root.get_node("RunState")
-	seed(713)
+	var run_seed := int(OS.get_environment("SWARM_SEED")) if OS.has_environment("SWARM_SEED") else 713
+	seed(run_seed)
 	state.reset_run()
 	state.choose_protagonist(roster[0])
 	for role in roster.slice(1):
 		state.recruit_companion(role, "QA")
 	if args[2] in ["pack","pet"]:
 		state.set_event_outcome("jack","recruited")
+	if OS.get_environment("SWARM_HALF_HP") == "1":
+		for role in roster:
+			state.change_hero_hp(role, -0.5 * state.get_hero_max_hp(role))
 	state.active_card_id = card
 	state.select_encounter(state.get_card(card).target_path)
 	state.combat_formation_by_card[card] = layout
-	seed(713)
+	seed(run_seed)
 	battle = (load("res://scenes/battle/battle.tscn") as PackedScene).instantiate()
 	if preview:
 		battle.set_meta("swarm_review", true)
@@ -74,12 +91,10 @@ func _run() -> void:
 	var plan: Node = battle.combat_plan_controller
 	plan.PRESETS.apply(plan.plans, args[4])
 	for u: BattleUnit in battle.units:
-		ids[u] = ids.size()
-		u.diagnostic_attack.connect(_strike)
-		u.diagnostic_damage.connect(_damage)
-		u.diagnostic_audio_requested.connect(_sound)
+		_watch(u)
+	battle.units_layer.child_entered_tree.connect(_watch)
 	for i in 25: await process_frame
-	seed(713)
+	seed(run_seed)
 	plan.start_planned_battle()
 	var valid := false
 	for i in 2600:
@@ -94,6 +109,7 @@ func _run() -> void:
 			row.append([u.visual_role,u.position.x,u.position.y,u.hp,u.alive,u.attack_cooldown,u.hit_stop_time,ids.get(u.target,-1),u.support_cooldown])
 		trace.store_line(JSON.stringify(row))
 		events.clear()
+		if battle.wave_intermission: interrupted = true
 		if battle.combat_live and not battle.battle_finished:
 			_sample(motion)
 			if native and prior.size() > 0 and (i % 90 == 0 or i in [110,165,209,240,267]):
@@ -110,10 +126,17 @@ func _run() -> void:
 	motion.close()
 	for i in 40: await process_frame
 	var stage: Node = battle._ritual_stage
-	var expected_size := roster.size() + int(args[2] in ["pack","pet"]) + (5 if card=="bone_crush" else 4)
-	valid = valid and contacts > 0 and ids.size()==expected_size and battle.enemy_formation_variant==layout and battle.get_node("ResultOverlay").visible
+	var expected_size := roster.size() + int(args[2] in ["pack","pet"]) + (6 if preview else (5 if card=="bone_crush" else 4))
+	valid = valid and contacts > 0 and (ids.size()==expected_size or (not state.last_battle_won and ids.size()<expected_size)) and battle.enemy_formation_variant==layout and battle.get_node("ResultOverlay").visible
 	valid = valid and (is_instance_valid(stage) and stage.has_method("_stage_swarm")) == preview
 	if preview:
+		var size := 2 if card == "bone_crush" else 3
+		valid = valid and not interrupted and arrivals.size() >= size
+		for index in arrivals.size():
+			var due := 3.0 * floorf(float(index) / size)
+			valid = valid and absf(arrivals[index] - due) < 0.04
+		if card == "bone_crush" and state.last_battle_won:
+			valid = valid and battle.side_objective_failed == (battle.combat_elapsed > battle.BONE_CRUSH_TIME_LIMIT)
 		var ordinary: float = preload("res://resources/units/bone_thrall.tres").move_speed
 		# Allow subpixel rounding of the two sampled positions.
 		valid = valid and enemy_speed > 0.0 and enemy_draw_speed > 0.0 and maxf(enemy_speed, enemy_draw_speed) <= ordinary + 0.05

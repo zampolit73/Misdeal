@@ -155,6 +155,7 @@ const READABILITY := preload("res://scripts/battle/combat_readability_preview.gd
 var combat_readability_preview := false
 var _readability_fx: READABILITY
 var _ritual_stage: Node2D
+const SWARM_STAGE := preload("res://scripts/battle/swarm_stage.gd")
 var _swarm_review := false
 var _swarm_candidate := true
 
@@ -242,10 +243,10 @@ func _ready() -> void:
 	intro_title.visible = false
 	intro_encounter.visible = false
 	_configure_side_objective()
-	_spawn_encounter()
 	if OS.is_debug_build() and encounter.encounter_id in ["bone_crush", "bone_swarm"]:
 		var hub := get_node_or_null("/root/QAHubSession")
 		_swarm_review = get_meta("swarm_review", false) or (hub != null and hub.last_entry.get("id", "") == "card:" + encounter.encounter_id)
+	_spawn_encounter()
 	if encounter.encounter_id == "bone_ritual":
 		var qa_session := get_node_or_null("/root/QAHubSession")
 		# Keep the regular QA card as the original control for visual comparisons.
@@ -384,7 +385,25 @@ func _spawn_encounter() -> void:
 				break
 		_separate_jack_from_heroes()
 
+	_spawn_enemy_line()
+
+	_setup_bellkeepers()
+	_setup_bone_shepherd_whistle()
+	_setup_funeral_procession_rite()
+	_setup_defiled_laboratory_hazards()
+	_setup_threadbare_theatre_tethers()
+	_setup_black_crossing_surge()
+	_setup_black_lantern_light()
+	_setup_court_verdict()
+
+
+func _spawn_enemy_line() -> void:
 	var enemy_spawn_positions: PackedVector2Array = encounter.get_enemy_positions_for_formation(enemy_formation_variant)
+	if _swarm_review and _swarm_candidate:
+		enemy_spawn_positions = SWARM_STAGE.opening(encounter.encounter_id, enemy_formation_variant)
+		_set_enemy_label("ВОЛНА 1 / 2" if encounter.encounter_id == "bone_swarm" else "ВОЛНА 1 / 3")
+	elif _swarm_review:
+		_set_enemy_label("НЕЖИТЬ")
 	var enemy_count: int = mini(encounter.enemy_unit_paths.size(), enemy_spawn_positions.size())
 
 	for index in range(enemy_count):
@@ -398,16 +417,6 @@ func _spawn_encounter() -> void:
 			enemy_name = encounter.enemy_names[index]
 
 		_spawn_unit(enemy_data, 1, enemy_spawn_positions[index], enemy_name)
-
-	_setup_bellkeepers()
-	_setup_bone_shepherd_whistle()
-	_setup_funeral_procession_rite()
-	_setup_defiled_laboratory_hazards()
-	_setup_threadbare_theatre_tethers()
-	_setup_black_crossing_surge()
-	_setup_black_lantern_light()
-	_setup_court_verdict()
-
 
 # The first formation projects both enemy bells onto the same column.
 # Present them in separate lanes during planning. Never move combat bodies.
@@ -746,6 +755,8 @@ func _spawn_unit(
 		if unit.visual_role == RunState.protagonist_role:
 			unit.starting_style = RunState.starting_style
 	elif team == 1:
+		if _swarm_review and _swarm_candidate:
+			SWARM_STAGE.tune_enemy(unit, encounter.encounter_id)
 		unit.max_hp *= RunState.get_enemy_hp_multiplier()
 		unit.damage *= RunState.get_enemy_damage_multiplier()
 		unit.support_heal_amount *= RunState.get_enemy_hp_multiplier()
@@ -901,7 +912,9 @@ func _set_status(message: String) -> void:
 
 
 func _begin_preparation_phase() -> void:
-	if encounter.has_second_wave():
+	if _swarm_review and _swarm_candidate:
+		_set_status(SWARM_STAGE.brief(encounter.encounter_id))
+	elif encounter.has_second_wave():
 		_set_status(encounter.wave_one_status)
 	elif _is_boss_encounter():
 		_set_status("НАДЗИРАТЕЛЬ — удары по площади. На 50% HP: ярость и подкрепление.")
@@ -1717,6 +1730,8 @@ func _process(delta: float) -> void:
 		return
 
 	combat_elapsed += delta
+	if _swarm_review and _swarm_candidate:
+		_ritual_stage.advance_groups(combat_elapsed)
 	if side_objective_id == "fast_crush" and not side_objective_failed:
 		if combat_elapsed > BONE_CRUSH_TIME_LIMIT:
 			_fail_side_objective("УСЛОВИЕ ПРОВАЛЕНО • время вышло")
@@ -1771,6 +1786,10 @@ func _on_unit_died(dead_unit: BattleUnit) -> void:
 		# An animal cannot keep a defeated hero party in combat or win alone.
 		_finish_battle(false)
 	elif enemies_alive == 0:
+		if _swarm_review and _swarm_candidate and is_instance_valid(_ritual_stage) and _ritual_stage.has_reserves():
+			if heroes_alive == 0:
+				_finish_battle(false)
+			return
 		if encounter.has_second_wave() and battle_wave_index == 1:
 			# A simultaneous last-stand kill is NOT a wave-clear victory.
 			if heroes_alive > 0:
@@ -1874,7 +1893,7 @@ func _setup_readability_preview() -> void:
 
 func _mount_swarm_review() -> void:
 	if _swarm_candidate:
-		_ritual_stage = preload("res://scripts/battle/swarm_stage.gd").new()
+		_ritual_stage = SWARM_STAGE.new()
 	elif encounter.encounter_id == "bone_swarm":
 		# Compare against campaign staging, not the historical unprojected F6 card.
 		_ritual_stage = preload("res://scripts/battle/bone_ritual_stage.gd").new()
@@ -1886,7 +1905,28 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if _swarm_review and not combat_started and not battle_finished and event is InputEventKey \
 			and event.pressed and not event.echo and event.keycode == KEY_V:
 		_swarm_candidate = not _swarm_candidate
-		_set_status("Постановка • новая" if _swarm_candidate else "Постановка • как в кампании")
+		for actor in units.duplicate():
+			if actor.team == 1:
+				units.erase(actor)
+				units_layer.remove_child(actor)
+				actor.queue_free()
+		_spawn_enemy_line()
+		if combat_plan_controller != null:
+			var planner := combat_plan_controller
+			planner.cancel_target()
+			planner.first_wave_enemies.clear()
+			for actor in units:
+				if actor.team == 1:
+					planner.first_wave_enemies.append(actor)
+			for plan in planner.plans.values():
+				for order in plan.orders:
+					var slot := int(order.get("spawn_slot", -1))
+					if slot >= 0 and slot < planner.first_wave_enemies.size():
+						order.target = weakref(planner.first_wave_enemies[slot])
+					else:
+						planner.clear_assignment(order)
+			planner.ui.refresh()
+		_set_status(SWARM_STAGE.brief(encounter.encounter_id) if _swarm_candidate else "Постановка • как в кампании")
 		get_viewport().set_input_as_handled()
 		return
 	if combat_readability_preview and is_instance_valid(_readability_fx) and not battle_finished and event is InputEventKey \

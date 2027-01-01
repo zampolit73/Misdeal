@@ -2,7 +2,37 @@ extends "res://scripts/battle/bone_ritual_stage.gd"
 ## One common march speed for the two crowds. Only the live enemy instances
 ## receive the speed cap. Camera, impacts and readouts stay in canvas space.
 const ORDINARY_THRALL := preload("res://resources/units/bone_thrall.tres")
-const CRUSH_ROUTES := [Vector2(-10,-48),Vector2(18,-92),Vector2(46,0),Vector2(18,92),Vector2(-10,48)]
+# Entry points use the same authored depth coordinates as encounter resources.
+const SWARM_ENTRY := [Vector2(1020,140), Vector2(1095,270), Vector2(1020,395)]
+const CRUSH_ENTRY := [[Vector2(1070,175), Vector2(1010,390)], [Vector2(1010,135), Vector2(1070,345)]]
+const SWARM_LANES := [Vector2(-12,-62),Vector2(20,0),Vector2(-12,62)]
+const CRUSH_LANES := [Vector2(0,-56),Vector2(0,56)]
+const WARNING_TIME := 0.65
+var group := 1
+var _crush := false
+var _scouts: Array[Sprite2D] = []
+var _walk: SpriteFrames
+var _art_scale: Vector2
+var _art_offset: Vector2
+
+# Six attackers share pressure in the rush. A pair needs to survive
+# two ordinary mage blasts. Preserve campaign modifiers and shared resources.
+static func tune_enemy(actor: BattleUnit, card: String) -> void:
+	if card == "bone_crush":
+		actor.max_hp = 60.0
+	else:
+		actor.damage = 9.0
+
+static func opening(card: String, variant: int) -> PackedVector2Array:
+	if card == "bone_crush":
+		return PackedVector2Array([Vector2(850,150),Vector2(890,385)])
+	if variant == 1:
+		return PackedVector2Array([Vector2(830,220),Vector2(911,264),Vector2(830,309)])
+	return PackedVector2Array([Vector2(845,145),Vector2(956,266),Vector2(845,395)])
+
+static func brief(card: String) -> String:
+	return "Три пары. Подкрепления идут без передышки." if card == "bone_crush" else "Две тройки. Вторая выйдет через 3 секунды."
+
 const BAR_PAD := Vector2(15,5)
 const LABEL_AREA := Rect2(156,210,968,390)
 var _feet := {}
@@ -13,18 +43,72 @@ var _pan := 0.0
 
 func mount(host: Control, with_impacts := true, ranged_poses := true, knight_poses := true) -> void:
 	super.mount(host, with_impacts, ranged_poses, knight_poses)
+	_crush = host.encounter.encounter_id == "bone_crush"
 	var i := 0
 	for u: BattleUnit in battle.units:
 		u.staged_contact = true
-		if u.team == 1:
-			u.move_speed = minf(u.move_speed, ORDINARY_THRALL.move_speed)
-			u.travel_speed_limit = u.move_speed
-			if host.encounter.encounter_id == "bone_crush":
-				routes[u] = CRUSH_ROUTES[i % CRUSH_ROUTES.size()]
-				i += 1
-			u.health_bar.size.x = 42
-			u.health_bar_anchor.x = -21
 		_feet[u] = u.position
+		if u.team == 1:
+			_stage_enemy(u, i)
+			_walk = u.sprite_frames
+			_art_scale = u.base_sprite_scale
+			_art_offset = u._art_rest_position()
+			i += 1
+
+func _stage_enemy(u: BattleUnit, index: int) -> void:
+	u.move_speed = minf(u.move_speed, ORDINARY_THRALL.move_speed)
+	u.travel_speed_limit = u.move_speed
+	routes[u] = CRUSH_LANES[index] if _crush else SWARM_LANES[index]
+	u.health_bar.size.x = 42
+	u.health_bar_anchor.x = -21
+
+func has_reserves() -> bool:
+	return group < (3 if _crush else 2)
+
+func advance_groups(elapsed: float) -> void:
+	if not has_reserves(): return
+	var due := 3.0 * group
+	if elapsed < due - WARNING_TIME: return
+	var entry: Array = CRUSH_ENTRY[group - 1] if _crush else SWARM_ENTRY
+	if elapsed + 0.00001 < due:
+		_approach(entry, elapsed - due + WARNING_TIME)
+		return
+	for sprite in _scouts:
+		sprite.queue_free()
+	_scouts.clear()
+	group += 1
+	battle._set_enemy_label("ВОЛНА %d / %d" % [group, 3 if _crush else 2])
+	var data := load(battle.encounter.enemy_unit_paths[0]) as UnitData
+	for i in entry.size():
+		battle._spawn_unit(data, 1, entry[i], data.unit_name)
+		var u: BattleUnit = battle.units.back()
+		u.staged_contact = true
+		_stage_enemy(u, i)
+		u.diagnostic_attack.connect(_strike)
+		u.diagnostic_damage.connect(_contact)
+		u.diagnostic_heal.connect(_mend)
+		_feet[u] = u.position
+		offsets[u] = u.position - view * u.position
+
+func _approach(entry: Array, age: float) -> void:
+	# Decorative silhouettes have no gameplay group, HP, target or hitbox.
+	if _walk == null or not _walk.has_animation("walk"): return
+	if _scouts.is_empty():
+		battle._play_battle_audio("enemy_step")
+		for point in entry:
+			var ghost := Sprite2D.new()
+			ghost.flip_h = true
+			ghost.scale = _art_scale
+			ghost.z_index = 180
+			battle.units_layer.add_child(ghost)
+			_scouts.append(ghost)
+	var progress := clampf(age / WARNING_TIME, 0.0, 1.0)
+	for i in _scouts.size():
+		var sprite := _scouts[i]
+		var frame := (int(age * _walk.get_animation_speed("walk")) + i) % _walk.get_frame_count("walk")
+		sprite.texture = _walk.get_frame_texture("walk", frame)
+		sprite.position = battle._project_spawn_on_floor(entry[i], 1) + _art_offset + Vector2(45, -12) * (1.0-progress)
+		sprite.modulate = Color(0.19,0.16,0.18,0.0).lerp(Color.WHITE, progress)
 
 func layout() -> bool:
 	# The first live render may precede the first simulation delta.
