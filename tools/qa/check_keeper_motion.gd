@@ -1,6 +1,6 @@
 extends SceneTree
-## WIZARD 2.6 B. Exercise the real garment, including the two fasteners
-## and the suspended stone. No rendered stage or campaign state required.
+## Lord of Fates. The one visible brooch is rigid. Both backing pins and
+## the suspended cloth centre must move the embroidered layers.
 const Dealer := preload("res://scripts/qa/dealer_body.gd")
 
 
@@ -17,6 +17,25 @@ func _envelope(piece: MeshInstance3D, low: float, high: float) -> Vector2:
 		if p.y>=low and p.y<=high:
 			width = width.max(Vector2(-p.x,p.x))
 	return width
+
+
+# Sample one transverse section of the pinned GLB by its V coordinate.
+# The duplicated UV seam is included in both the old and new measurements.
+func _radius(sleeve: MeshInstance3D, v: float) -> float:
+	var data := sleeve.mesh.surface_get_arrays(0)
+	var uv: PackedVector2Array = data[Mesh.ARRAY_TEX_UV]
+	var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+	var row := PackedVector3Array()
+	var center := Vector3.ZERO
+	for i in uv.size():
+		if absf(uv[i].y-v)<.001:
+			row.append(points[i])
+			center += points[i]
+	if row.size()!=65: return -1.
+	center /= row.size()
+	var radius := 0.
+	for p in row: radius += center.distance_to(p)
+	return radius/row.size()
 
 
 func _run() -> void:
@@ -37,16 +56,40 @@ func _run() -> void:
 	var skin := backing.skin
 	var cloth := actor.drape
 	var trim: MeshInstance3D = rig.get_node("KeeperRegalia")
-	var chain := trim.mesh.surface_get_arrays(0)
+	var cloak: MeshInstance3D = rig.get_node("ShoulderWrap")
 	var bound := PackedInt32Array([0,0,0])
-	for k in chain[Mesh.ARRAY_BONES].size():
-		var w: float = chain[Mesh.ARRAY_WEIGHTS][k]
-		if w<.999: continue
-		var joint := trim.skin.get_bind_bone(chain[Mesh.ARRAY_BONES][k])
-		var slot := cloth.chain_joints.find(joint)
-		if slot>=0: bound[slot] += 1
-	if bound.has(0) or skin.get_bind_bone(skin.get_bind_count()-1)!=cloth.joints[20]:
-		push_error("Missing trim or shoulder binding")
+	var layers := PackedInt32Array([0,0,0,0])
+	for piece: MeshInstance3D in [trim,cloak]:
+		var data := piece.mesh.surface_get_arrays(0)
+		var positions: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+		var bones: PackedInt32Array = data[Mesh.ARRAY_BONES]
+		var markers: PackedVector2Array = data[Mesh.ARRAY_TEX_UV2] if piece==cloak else PackedVector2Array()
+		var weights: PackedFloat32Array = data[Mesh.ARRAY_WEIGHTS]
+		for i in positions.size():
+			var total := 0.
+			for k in range(i*4,i*4+4):
+				var w := weights[k]
+				if w<=0.: continue
+				total += w
+				var bone := piece.skin.get_bind_bone(bones[k])
+				var slot := cloth.chain_joints.find(bone)
+				if piece==trim and (slot!=0 or w<.999 or positions[i].x>=0.):
+					push_error("Seal slipped from the left shoulder")
+					quit(1)
+					return
+				if piece==cloak and slot>=0 and w>=.999:
+					bound[slot] += 1
+			# Four normalized 16-bit weights can each lose one unit.
+			if not positions[i].is_finite() or absf(total-1.)>4.0/65535.0:
+				push_error("Invalid shoulder vertex or skin weights")
+				quit(1)
+				return
+			if piece==cloak:
+				var marker := markers[i]
+				layers[roundi(marker.x)] += 1
+	print("KEEPER_PELERINE leaves=",layers," supports=",bound)
+	if layers.has(0) or bound.has(0) or skin.get_bind_bone(skin.get_bind_count()-1)!=cloth.joints[20]:
+		push_error("Missing cloth layers or shoulder binding")
 		quit(1)
 		return
 	var failures := 0
@@ -56,10 +99,16 @@ func _run() -> void:
 		_envelope(rig.get_node("SleeveR"),1.19,1.40).y)
 	print("KEEPER_PROFILE waist=",waist," ribs=",ribs," caps=",caps)
 	for side in 2:
-		if waist[side]<.59 or waist[side]>.70 or ribs[side]-waist[side]<.08:
+		if waist[side]<.72 or waist[side]>.77 or ribs[side]-waist[side]<.13:
 			failures += 1
-		if ribs[side]<.74 or ribs[side]>.86 or caps[side]<1.22 or caps[side]>1.43:
+		if ribs[side]<.88 or ribs[side]>.92 or caps[side]<1.22 or caps[side]>1.43:
 			failures += 1
+		var sleeve := rig.get_node("SleeveL" if side==0 else "SleeveR") as MeshInstance3D
+		var elbow := _radius(sleeve,.174603)
+		var cuff := _radius(sleeve,-.365079)
+		print("KEEPER_SLEEVE ",sleeve.name," elbow=",elbow," cuff=",cuff)
+		if not is_finite(elbow) or elbow<.270 or elbow>.288: failures += 1
+		if not is_finite(cuff) or cuff<.202 or cuff>.209: failures += 1
 	# These are shared-pose tests of the 24 story bindings. Prop geometry,
 	# keyboard confirmation and receipts are exercised in the live takes.
 	for story: String in actor.event_arms.WEIGHT:

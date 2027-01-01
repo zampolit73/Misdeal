@@ -7963,6 +7963,23 @@
         "assets/story/memory_v2/stories_2.webp": "2de678f58e38f70fc5e7ed31bdb0fec0f6d48a6804e2bdd1bdf8695f8cf72f18",
         "assets/story/memory_v2/stories_3.webp": "4748a46a2a3aac521c43fdd9ce8ca40de0d17368f5ef7d7a094d3a1737ae3432"
       }
+    },
+    {
+      "id": "wizard-fates-v21-velvet",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal / zampolit73 with OpenAI Codex",
+      "revision": "Lord of Fates V2.1, 10af8fe851a68e7a625032b3c0838a39987ef6ca",
+      "obtained_on": "2027-01-02",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/WIZARD_FATES.md",
+      "rights_review": "Project Godot code for fitted sleeves, velvet, goldwork and the shared canopy response. The include moves deformation and noise from the project's dealer_fabric.gd. The existing supplemental David Hoskins MIT notice remains in the package. The original rig, its Aubergine weave and goldwork mask remain unchanged. No reference images or external models imported. Distribution review remains separate.",
+      "files": {
+        "scripts/qa/keeper_pelerine.gdshader": "74aaf409fde63378507b3c4cff0706c146daaef9d24f9bbcfe7eed73098c7874",
+        "scripts/qa/keeper_garment.gdshaderinc": "0215ac69170a6a33912d0bb526f6847d864b45be07086ee331333825d5199bd9"
+      }
     }
   ],
   "release": {

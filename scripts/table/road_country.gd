@@ -50,9 +50,11 @@ func install(dealer: Node3D, sky: TextureRect, silk: Texture2D) -> void:
 	sky.add_child(traffic)
 	traffic.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for part in dealer.body_study.rig.get_children():
-		if part is MeshInstance3D and part.name in [&"Cowl",&"Mantlet",&"SleeveL",&"SleeveR"]:
+		if not part is MeshInstance3D: continue
+		if part.name in [&"Cowl",&"Mantlet",&"SleeveL",&"SleeveR"] or (
+				dealer.body_study.mantle_cut=="B" and part.name in [&"Mantle",&"ShoulderWrap"]):
 			for i in part.mesh.get_surface_count():
-				var cloth := part.get_surface_override_material(i) as ShaderMaterial
+				var cloth := part.get_active_material(i) as ShaderMaterial
 				if cloth != null and cloth.get_shader_parameter("sunrise") != null and not _curtain.has(cloth):
 					_curtain.append(cloth)
 	finish.shader = Shader.new()

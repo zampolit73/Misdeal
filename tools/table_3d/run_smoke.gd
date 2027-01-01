@@ -174,6 +174,38 @@ func _check() -> void:
 	if FABRIC.apply(dealer.rig,stage) != 10:
 		quit(5)
 		return
+	# Distinct panel uniforms drive the joints, but all cloth must reference
+	# the same shader as the pelerine, including the hood and the facing.
+	if dealer.mantle_cut=="B":
+		var wrap := dealer.rig.get_node("ShoulderWrap") as MeshInstance3D
+		var velvet := wrap.material_override as ShaderMaterial
+		if not velvet or velvet.get_shader_parameter("pelerine")!=1.0 or not (wrap.layers & FABRIC.COSTUME_LAYER):
+			push_error("Unlit or missing pelerine")
+			quit(31)
+			return
+		var weave := velvet.get_shader_parameter("brocade") as Texture2D
+		if not weave:
+			quit(31)
+			return
+		var count := 0
+		for part: String in ["Cowl","Mantle","Mantlet","SleeveL","SleeveR"]:
+			var mesh := dealer.rig.get_node(part) as MeshInstance3D
+			for i in mesh.mesh.get_surface_count():
+				var source := mesh.mesh.surface_get_material(i)
+				if not source: continue
+				var lining := part=="Cowl" and source.resource_name=="Shadow"
+				if not lining and not FABRIC.TONES.has(source.resource_name): continue
+				var fabric := mesh.get_active_material(i) as ShaderMaterial
+				if not fabric or fabric.shader!=velvet.shader or not (mesh.layers & FABRIC.COSTUME_LAYER) \
+						or fabric.get_shader_parameter("brocade")!=weave or fabric.get_shader_parameter("inner_hood")!=lining:
+					push_error("Different cloth on "+part)
+					quit(31)
+					return
+				count += 1
+		if count!=11:
+			quit(31)
+			return
+		print("KEEPER_VELVET_SHARED ",count," + ShoulderWrap")
 	dealer.sleeves = FABRIC.elbow_panels(dealer.rig)
 	if dealer.sleeves.size() != 2 or dealer.sleeves[0] == dealer.sleeves[1]:
 		push_error("Sleeves must gather independently")

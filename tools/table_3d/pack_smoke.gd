@@ -14,6 +14,8 @@ func _initialize() -> void:
 		"scripts/qa/dealer_body.gd", "scripts/qa/dealer_hands.gd",
 		"scripts/qa/dealer_drape.gd", "scripts/qa/dealer_fabric.gd",
 		"scripts/qa/keeper_armhole.gd", "scripts/qa/keeper_mantle.gd",
+		"scripts/qa/keeper_pelerine.gd", "scripts/qa/keeper_pelerine.gdshader",
+		"scripts/qa/keeper_garment.gdshaderinc",
 		"scripts/qa/keeper_cast.tres", "scripts/qa/keeper_xiii.tres",
 		"scripts/qa/keeper_face.gd", "scripts/qa/keeper_face.tres",
 		"scripts/qa/keeper_groom.gd", "scripts/qa/keeper_tailor.gd",
