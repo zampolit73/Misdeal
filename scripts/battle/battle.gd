@@ -155,6 +155,8 @@ const READABILITY := preload("res://scripts/battle/combat_readability_preview.gd
 var combat_readability_preview := false
 var _readability_fx: READABILITY
 var _ritual_stage: Node2D
+var _swarm_review := false
+var _swarm_candidate := true
 
 func _ready() -> void:
 	if not RunState.has_chosen_protagonist():
@@ -241,6 +243,9 @@ func _ready() -> void:
 	intro_encounter.visible = false
 	_configure_side_objective()
 	_spawn_encounter()
+	if OS.is_debug_build() and encounter.encounter_id in ["bone_crush", "bone_swarm"]:
+		var hub := get_node_or_null("/root/QAHubSession")
+		_swarm_review = get_meta("swarm_review", false) or (hub != null and hub.last_entry.get("id", "") == "card:" + encounter.encounter_id)
 	if encounter.encounter_id == "bone_ritual":
 		var qa_session := get_node_or_null("/root/QAHubSession")
 		# Keep the regular QA card as the original control for visual comparisons.
@@ -252,7 +257,7 @@ func _ready() -> void:
 		if impacts or pilot == "combat22:bone_ritual":
 			_ritual_stage = preload("res://scripts/battle/bone_ritual_stage.gd").new()
 			_ritual_stage.mount(self, impacts, ranged_poses, knight_poses)
-	elif encounter.encounter_id in ["bone_swarm", "ossuary_gate", "black_lantern_road", "death_wager"] and not has_node("/root/QAHubSession"):
+	elif encounter.encounter_id in ["bone_swarm", "ossuary_gate", "black_lantern_road", "death_wager"] and not has_node("/root/QAHubSession") and not _swarm_review:
 		# Preserve the original F6 cards as controls. The stage changes draw positions only.
 		_ritual_stage = preload("res://scripts/battle/bone_ritual_stage.gd").new()
 		_ritual_stage.mount(self, true, true, true)
@@ -1432,12 +1437,24 @@ func _play_combat_intro(caption: String = "СХВАТКА") -> void:
 	appear.tween_property(intro_title, "modulate:a", 1.0, 0.16)
 	appear.tween_property(intro_encounter, "modulate:a", 1.0, 0.22)
 	appear.tween_property(intro_title, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	# Change from deployment captions to combat plates while the title is up.
+	# Both fades run on the existing intro clock, before the first move.
+	var captions := {}
+	if _swarm_review and _swarm_candidate:
+		for u: BattleUnit in units:
+			for item: CanvasItem in [u.health_bar, u.name_label, u.get_node("HealthLeader")]:
+				captions[item] = item.modulate.a
+				appear.tween_property(item, "modulate:a", 0.0, 0.16)
 	await appear.finished
+	if _swarm_review:
+		_mount_swarm_review()
 
 	await get_tree().create_timer(0.36).timeout
 
 	var disappear := create_tween()
 	disappear.set_parallel(true)
+	for item: CanvasItem in captions:
+		disappear.tween_property(item, "modulate:a", captions[item], 0.20)
 	disappear.tween_property(intro_scrim, "modulate:a", 0.0, 0.20)
 	disappear.tween_property(intro_plate, "modulate:a", 0.0, 0.20)
 	disappear.tween_property(intro_title, "modulate:a", 0.0, 0.20)
@@ -1855,7 +1872,23 @@ func _setup_readability_preview() -> void:
 	units_layer.add_child(_readability_fx)
 
 
+func _mount_swarm_review() -> void:
+	if _swarm_candidate:
+		_ritual_stage = preload("res://scripts/battle/swarm_stage.gd").new()
+	elif encounter.encounter_id == "bone_swarm":
+		# Compare against campaign staging, not the historical unprojected F6 card.
+		_ritual_stage = preload("res://scripts/battle/bone_ritual_stage.gd").new()
+	if is_instance_valid(_ritual_stage):
+		_ritual_stage.mount(self, true, true, true)
+
+
 func _unhandled_key_input(event: InputEvent) -> void:
+	if _swarm_review and not combat_started and not battle_finished and event is InputEventKey \
+			and event.pressed and not event.echo and event.keycode == KEY_V:
+		_swarm_candidate = not _swarm_candidate
+		_set_status("Постановка • новая" if _swarm_candidate else "Постановка • как в кампании")
+		get_viewport().set_input_as_handled()
+		return
 	if combat_readability_preview and is_instance_valid(_readability_fx) and not battle_finished and event is InputEventKey \
 			and event.pressed and not event.echo and event.keycode == KEY_V:
 		_readability_fx.set_preview(not _readability_fx.enabled)
