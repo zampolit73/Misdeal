@@ -179,6 +179,8 @@ func _run() -> void:
 		table = await _fixture(4, 1, false)
 		assert(table.get_node("CampStop/CampRest").get_script() == load("res://scripts/table/camp_rest_view.gd"))
 		await _shot("printed")
+	# The disposable autoload bypasses the main menu's normal quit path.
+	await SoundDirector.release_for_exit()
 	get_tree().unload_current_scene()
 	await _frames(6)
 	print("CAMP_PASS ", folder)

@@ -7869,7 +7869,7 @@
         "PROJECT-ORIGIN"
       ],
       "evidence": "docs/qa/camp_b1.md",
-      "rights_review": "Original Misdeal camp plate generated in ImageGen with a project screenshot as reference. Exact artwork from the selected B1 preview. The relief samples only the miniature. Source and hashes recorded in the evidence. Separate release review required.",
+      "rights_review": "Original Misdeal camp plate generated in ImageGen with a project screenshot as reference. Exact artwork from the selected B1 preview. The relief samples only the miniature. Source and hashes recorded in the evidence. First integrated at a2ccb9220124a2bf906704c4d356953de4e44ea6. Separate release review required.",
       "files": {
         "assets/pixel/ui/camp_abc/b.webp": "0cd0490a047cedc13d22eef8692d6c6f1857cafe0134fde4ad8aec7f3f7023c2"
       }

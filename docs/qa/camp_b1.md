@@ -17,6 +17,8 @@
 
 [Предварительный прогон на 8c8b6318](https://github.com/zampolit73/Misdeal/actions/runs/53115934555) проверил IV с тремя героями и XII с одним на 960×540 и 1280×720. На меньшем размере также проверены тренировка в паре, VIII и 2D. Обряд проверен с отказом записи, повторной попыткой и защитой от двойного списания. В первом прогоне на 960×540 после быстрой смены сцен осталось предупреждение о двух объектах. В основной проверке добавлены завершение раздачи, закрытие автоматического «Расклада судьбы», выгрузка последней сцены и подробный журнал.
 
+[Проверка в main на a2ccb922](https://github.com/zampolit73/Misdeal/actions/runs/53116527648) подтвердила все три выбора, возврат к следующей паре карт после IV и к боссу после XII. Кадры показывают «Расклад судьбы» на обеих остановках. Подробный журнал последнего выхода после 2D на 960×540 указал на AudioStreamWAV и AudioStreamPlaybackWAV. Тест теперь вызывает штатный SoundDirector.release_for_exit перед завершением и проверяет журнал на оставшиеся объекты.
+
 ## Provenance
 
 The B1 texture is the unmodified B artwork from the project preview. OpenAI ImageGen produced the original using a Misdeal gameplay frame as reference. Source PNG SHA-256 `eb6b9440683e4a126164016b12bca5992287ca3c2e3b92b9688ae23dacb21e27`. The mesh samples the miniature and brass edge only. The dealer, hall, tabletop and camera belong to the running game. The mesh and spatial shader are original project code.

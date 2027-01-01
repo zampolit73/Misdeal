@@ -36,7 +36,7 @@ jobs:
             mkdir -p "$CAMP_CHECK" "$XDG_DATA_HOME"
             timeout 480 xvfb-run -a "$godot" --path . --verbose --windowed --resolution "$size" --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 10 2>&1 | tee "$CAMP_CHECK/run.log" | grep -E "CAMP_|WARNING:|ERROR:|SCRIPT ERROR|Assertion failed|Leaked instance|at: "
             grep -q 'CAMP_PASS' "$CAMP_CHECK/run.log"
-            if grep -Eq 'SCRIPT ERROR|SHADER ERROR|Assertion failed' "$CAMP_CHECK/run.log"; then exit 1; fi
+            if grep -Eq 'SCRIPT ERROR|SHADER ERROR|Assertion failed|ObjectDB instances were leaked' "$CAMP_CHECK/run.log"; then exit 1; fi
           done
       - uses: actions/upload-artifact@v4
         if: always()
