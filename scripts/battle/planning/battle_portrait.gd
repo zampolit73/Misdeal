@@ -52,7 +52,7 @@ func _layer(key: String, paint: Callable) -> Control:
 	layer.draw.connect(paint)
 	return layer
 
-func set_data(data: Dictionary, collapse: float, seconds: float) -> void:
+func set_data(data: Dictionary, collapse: float, seconds: float, arch_scale := 1.0) -> void:
 	var a := clampf(collapse, 0.0, 1.0)
 	var q := smoothstep(0.0, 0.96, a)
 	var flight := sin(PI * q)
@@ -72,9 +72,9 @@ func set_data(data: Dictionary, collapse: float, seconds: float) -> void:
 	var wing := smoothstep(0.38, 0.97, a)
 	_wing.position = Vector2(209, 111 + (1.0 - wing) * 70)
 	_show(_wing, wing, changed)
-	var center := Vector2(81, 89).lerp(Vector2(104, 109), q) - Vector2(0, 31 * flight)
+	var center := Vector2(81, 171 - 82 * arch_scale).lerp(Vector2(104, 109), q) - Vector2(0, 31 * flight)
 	_window.position = center
-	_window.scale = Vector2.ONE * (1.0 - a * 0.64)
+	_window.scale = Vector2.ONE * lerpf(arch_scale, 0.36, a)
 	_show(_window, 1.0 - smoothstep(0.30, 0.60, a), true)
 	_ring.position = center
 	_ring.rotation = flight * 0.32
@@ -124,8 +124,8 @@ func _draw_plate() -> void:
 	p.draw_texture_rect_region(GLASS, Rect2(12, 42, 393, 124), _crop, Color(1, 1, 1, 0.16))
 	p.draw_rect(Rect2(12, 42, 393, 124), Color(_tone, 0.12))
 	p.draw_rect(Rect2(134, 42, 271, 124), Color("0a070ac0"))
-	p.draw_texture_rect(GILT, Rect2(401, 42, -24, 24), false)
-	p.draw_texture_rect(GILT, Rect2(401, 165, -24, -24), false)
+	p.draw_texture_rect(GILT, Rect2(377, 42, -24, 24), false)
+	p.draw_texture_rect(GILT, Rect2(377, 141, -24, -24), false)
 	if _data.editing:
 		p.draw_rect(Rect2(9, 38, 399, 132), LIGHT, false, 1)
 	_copy(p, _data.hero, 155, 62, 127, 24, BONE)

@@ -140,10 +140,11 @@ func finish() -> void:
 	hide()
 
 func _fit(label: Label, value: String, point: int, lines := 1) -> void:
-	if label.text == value and label.get_meta("point", 0) == point:
+	if label.text == value and label.get_meta("point", 0) == point and label.get_meta("bounds", Vector2.ZERO) == label.size:
 		return
 	label.text = value
 	label.set_meta("point", point)
+	label.set_meta("bounds", label.size)
 	label.tooltip_text = value
 	var font := label.get_theme_font("font")
 	while point > 12:
@@ -164,6 +165,8 @@ func update_text() -> void:
 			item.hide()
 	_fit(_title, battle.title_label.text, 26 if _live else 32)
 	_deal.text = battle.deal_label.text
+	_message.visible = _live and battle.combat_live
+	_message.modulate = battle.wizard_commentary_label.modulate
 	_fit(_message, battle.wizard_commentary_label.text, 17, 2)
 	var enemy: String = battle.enemy_label.text
 	var extra := ""
@@ -181,7 +184,11 @@ func update_text() -> void:
 		for unit in battle.units:
 			if unit.team == 1 and unit.alive:
 				count += 1
-		_fit(_body, "Перестройте отряд" if battle.wave_intermission else "Врагов в строю  %d" % count, 16)
+		if battle.wave_intermission:
+			var line: String = battle.encounter.wave_intermission_wizard_line
+			_fit(_body, line if not line.is_empty() else "Перестройте отряд", 16, 2)
+		else:
+			_fit(_body, "Врагов в строю  %d" % count, 16)
 	_prize.text = extra
 	var status: String = battle.status_label.text
 	if status == "Ставка сделана. Назад пути нет.":
@@ -191,8 +198,7 @@ func update_text() -> void:
 	_modifiers.visible = _field and not battle.combat_started and not battle.run_condition_label.text.is_empty()
 	if _modifiers.visible:
 		var source: Label = battle.run_condition_label
-		_modifiers.size.x = 174 if ui.restore_button.visible else 308
-		_modifiers.position.x = 1256 - _modifiers.size.x
+		_modifiers.position.y = 129 if ui.restore_button.visible else 76
 		_fit(_modifiers, source.text, 14, 2)
 		_modifiers.tooltip_text = source.tooltip_text
 	if _field:

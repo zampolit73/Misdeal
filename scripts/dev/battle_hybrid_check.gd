@@ -126,6 +126,18 @@ func _launch(battle: Control, wave: int) -> void:
 	if native:
 		await _wait(68)
 		await _shot("live%d" % wave)
+	if encounter == "grave_bell":
+		var toggle: Button = hud.get_node("OrdersToggle")
+		var ledger: Control = plan.ui.hud
+		if not await _click(toggle, "show orders"):
+			return
+		_check(ledger.get_node("OrderRow1").is_visible_in_tree(), "expanded order list")
+		_check(not ledger.get_global_rect().intersects(toggle.get_global_rect()), "order toggle covers rows")
+		await _shot("orders")
+		if not await _click(toggle, "fold orders"):
+			return
+		_check(not ledger.get_node("OrderRow1").is_visible_in_tree(), "collapsed order list")
+		_check(not ledger.notice_panel.get_global_rect().intersects(toggle.get_global_rect()), "order toggle covers notification")
 
 func _waves(battle: Control) -> void:
 	# The two Iron Wall waves play naturally. Act II headless coverage checks
@@ -143,6 +155,10 @@ func _waves(battle: Control) -> void:
 	await _wait(36)
 	var plan: Node = battle.combat_plan_controller
 	_check(plan.executors.is_empty() and not plan.ui.hero_roles.is_empty(), "detached first wave")
+	if not battle.encounter.wave_intermission_wizard_line.is_empty():
+		_check(plan.hybrid.crown.get_node("SealText").text == battle.encounter.wave_intermission_wizard_line, "intermission line")
+	if not battle.encounter.second_wave_hint.is_empty() and battle.encounter.second_wave_planning_hint.is_empty():
+		_check(plan.ui.field_hint.text == battle.encounter.second_wave_hint, "authored wave hint")
 	await _launch(battle, 2)
 	if failed or encounter != "iron_wall":
 		return

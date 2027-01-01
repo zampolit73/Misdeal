@@ -22,6 +22,7 @@ var _fold := 0.0
 var _actors := {}
 var _feedback := {}
 var _readouts := {}
+var _rimmed := {}
 var _ledger: Button
 var _classic := false
 var _active := false
@@ -54,6 +55,7 @@ func bind(owner_controller: Node) -> void:
 	start_button.reparent(ui, false)
 	crown.layout_field()
 	_ledger = ui.button(self, "Приказы", Vector2(1128, 73), Vector2(128, 31), _toggle_ledger)
+	_ledger.name = "OrdersToggle"
 	SKIN.action(_ledger, SKIN.serif())
 	_ledger.tooltip_text = "Показать все действующие приказы и номера этапов."
 	_ledger.toggle_mode = true
@@ -95,6 +97,14 @@ func _add_actor(actor: BattleUnit) -> void:
 	_feedback[role] = {"hp":actor.hp, "trail":actor.hp / maxf(1, actor.max_hp),
 		"flash":0.0, "stage":0, "change":1.0}
 
+func _rim(bar: Control) -> void:
+	# Draw in the actual readout so its collision lanes, phase notch,
+	# team badge, perspective and visibility stay in the unit's space.
+	var edge := Rect2(Vector2.ZERO, bar.size)
+	bar.draw_rect(edge.grow(1.5), Color("130d0c"), false, 3.0)
+	bar.draw_rect(edge.grow(1.5), Color("c2975f"), false, 1.0)
+	bar.draw_line(Vector2(1, 1), Vector2(bar.size.x - 1, 1), Color("ffdda366"), 1.0)
+
 func focus_slot(role: String, index: int) -> void:
 	if slots.has(role) and index >= 0 and index < 3:
 		var item: Button = slots[role][index]
@@ -131,7 +141,7 @@ func _apply_mode(active: bool, compact: bool) -> void:
 		if not is_instance_valid(actor) or not actor.alive:
 			continue
 		var saved: Array = _readouts[role]
-		actor.name_label_anchor_y = actor.health_bar_anchor.y - 26 if active else float(saved[0])
+		actor.name_label_anchor_y = actor.health_bar_anchor.y - 34 if active else float(saved[0])
 		actor.name_label.visible = saved[1] and not compact
 		actor.health_bar.visible = saved[2] and not compact
 		if compact:
@@ -155,35 +165,49 @@ func present(delta: float) -> void:
 	if not _active:
 		return
 	_clock += delta
+	if _classic:
+		# Classic preparation has no glass cards to fold.
+		_fold = 1.0
 	_fold = move_toward(_fold, 1.0 if live else 0.0, delta / FOLD_SECONDS)
 	collapse = smoothstep(0.0, 1.0, _fold)
 	_ledger.visible = battle.combat_live and not _classic
 	_floor_shade.position.y = 514 + 42 * collapse
 	crown.update_text()
 	var feet := 0.0
+	var dragging := false
 	for actor in battle.units:
 		if actor.alive:
+			var bar: Control = actor.health_bar
+			if not _rimmed.has(bar.get_instance_id()):
+				_rimmed[bar.get_instance_id()] = true
+				bar.draw.connect(_rim.bind(bar))
+				bar.queue_redraw()
 			feet = maxf(feet, actor.global_position.y + 49.0)
 			if actor.dragging:
-				visible = false
+				dragging = true
+	_floor_shade.visible = not dragging
 	# Low deployment floors (e.g. Court) keep the full playing area.
 	var fit := clampf((715.0 - feet) / 175.0, 0.63, 1.0)
 	if _clock == 0.0:
 		_scale = fit
 	_scale = minf(fit, _scale + delta * 1.8)
-	var factor := lerpf(_scale, 1.0, collapse)
-	var spacing := lerpf(418.0 * _scale, 320.0, collapse)
+	# Use the full width for names and commands whenever only the arch
+	# needs to shrink. Both the arch and the plaque stay below the feet.
+	var plate_scale := minf(1.0, _scale * 1.16)
+	var factor := lerpf(plate_scale, 1.0, collapse)
+	var spacing := lerpf(418.0 * plate_scale, 320.0, collapse)
 	var i := 0
 	for role: String in cards:
 		var actor: BattleUnit = _actors[role]
 		if not is_instance_valid(actor):
 			continue
 		var card: Control = cards[role]
+		card.visible = not dragging
 		var center := 640.0 + (float(i) - 0.5 * (cards.size() - 1)) * spacing
 		card.position = Vector2(roundf(center - 209 * factor), roundf(720 - 184 * factor))
 		card.scale = Vector2.ONE * factor
 		var data := _snapshot(role, actor, delta, field)
-		card.set_data(data, collapse, _clock)
+		card.set_data(data, collapse, _clock, _scale / plate_scale)
 		i += 1
 	queue_redraw()
 
@@ -203,7 +227,9 @@ func _snapshot(role: String, actor: BattleUnit, delta: float, field: bool) -> Di
 			"personal_kill":"убийство · до", "hp_below_50":"½ HP · до"}.get(order.condition, "до")
 		timer = "%s %d с" % [trigger, order.limit]
 	var target := PLAN.target_of(order)
-	var target_text: String = controller.enemy_label(target) if is_instance_valid(target) and target.alive else ui.PRIORITIES[PLAN.PRIORITIES.find(order.priority)]
+	var target_text := ""
+	if not _classic:
+		target_text = controller.enemy_label(target) if is_instance_valid(target) and target.alive else ui.PRIORITIES[PLAN.PRIORITIES.find(order.priority)]
 	var fx: Dictionary = _feedback[role]
 	var hp := maxf(0.0, actor.hp)
 	var ratio := hp / maxf(actor.max_hp, 1.0)
@@ -216,7 +242,9 @@ func _snapshot(role: String, actor: BattleUnit, delta: float, field: bool) -> Di
 	var hover := -1
 	for index in 3:
 		var item: Button = slots[role][index]
-		if index < orders.size():
+		if _classic and index == 0:
+			actions.append(tactic)
+		elif not _classic and index < orders.size():
 			actions.append(orders[index].tactic)
 		item.visible = field and actor.alive and collapse < 0.04
 		item.disabled = index > orders.size()

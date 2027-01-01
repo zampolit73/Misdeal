@@ -289,6 +289,9 @@ func _common_plan() -> String:
 func _preview_quick(id: String) -> void:
 	if not field.is_visible_in_tree() or not pilot.editable(): return
 	RunState.ux_sample("preview",id)
+	# The second wave has no spawned targets until the launch animation.
+	if pilot.battle.wave_intermission:
+		return
 	intent.inspect(pilot.battle.units, id)
 	field_hint.text = intent.warning if not intent.warning.is_empty() else QUICK[id][1]
 	if id == "staged" and hero_roles.size() == 1:
@@ -312,12 +315,13 @@ func _refresh_quick() -> void:
 		item.queue_redraw()
 	restore_button.visible = not previous_orders.is_empty()
 	field_hint.size.x = 199 if restore_button.visible else 335
-	if common == "staged":
+	if pilot.battle.wave_intermission:
+		var hint: String = pilot.battle.encounter.second_wave_planning_hint
+		field_hint.text = pilot.battle.encounter.second_wave_hint if hint.is_empty() else hint
+	elif common == "staged":
 		field_hint.text = "Манёвр · см. приказы"
 	elif common.is_empty():
 		field_hint.text = "Свой план  ·  Настроить в приказах"
-	elif pilot.battle.wave_intermission and not pilot.battle.encounter.second_wave_planning_hint.is_empty():
-		field_hint.text = pilot.battle.encounter.second_wave_planning_hint
 	elif not pilot.battle.encounter.planning_hint.is_empty():
 		field_hint.text = pilot.battle.encounter.planning_hint
 	else:

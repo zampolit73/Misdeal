@@ -10,6 +10,7 @@ const ROW_HEIGHT := 21.0
 const MAX_ROWS := 3
 const BOTTOM := 6.0
 const NOTICE_LINE := 18.0
+const BELOW_TOGGLE := 110.0
 const BONE := Color("ead1a5")
 const TIMER := Color("e9b877")
 
@@ -95,7 +96,7 @@ func set_compact(compact: bool) -> void:
 	_position_notice()
 
 func _position_notice() -> void:
-	position.y = 75.0 - size.y if _compact else 75.0
+	position.y = BELOW_TOGGLE - size.y if _compact else BELOW_TOGGLE
 	notice_panel.position = Vector2(7, size.y + 4)
 
 func present_rows(rows: Array[Dictionary]) -> void:
@@ -118,7 +119,7 @@ func present_rows(rows: Array[Dictionary]) -> void:
 	size.y = ROW_TOP + count * ROW_HEIGHT + BOTTOM
 	_shade.size.y = size.y + 36
 	if _compact:
-		position.y = 75.0 - size.y
+		position.y = BELOW_TOGGLE - size.y
 	notice_panel.position = Vector2(7, size.y + 4)
 	if count == 0:
 		hide()

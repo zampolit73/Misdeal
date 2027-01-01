@@ -90,7 +90,8 @@ func _refresh_heroes() -> void:
 		if hero.team == 0 and hero.alive and hero.visual_role != "jack":
 			living.append(hero.visual_role)
 	ui.set_heroes(living)
-	ui.preserve_deployment_view()
+	if not using_classic:
+		ui.preserve_deployment_view()
 
 func editable() -> bool:
 	return planned and not using_classic and not battle.battle_finished and (not battle.combat_started or battle.wave_intermission)
@@ -358,8 +359,10 @@ func on_wave_intermission() -> void:
 			clear_assignment(order)
 	first_wave_enemies.clear()
 	_persist_drafts()
+	# Even the classic route may switch back to individual orders in wave II.
+	# Drop fallen heroes and any undo snapshot pointing at wave I targets.
+	_refresh_heroes()
 	if not using_classic:
-		_refresh_heroes()
 		_hide_classic()
 		ui.show_field()
 	else:

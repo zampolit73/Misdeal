@@ -39,14 +39,15 @@ jobs:
             sudo timeout 140 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 install -y --no-install-recommends xvfb xauth libgl1-mesa-dri
           fi
           export XDG_DATA_HOME=/tmp/hybrid/native/profile
-          timeout 340 xvfb-run -a "$GODOT" --windowed --resolution 1280x720 --rendering-method gl_compatibility --fixed-fps 30 -s res://scripts/dev/battle_hybrid_check.gd -- /tmp/hybrid/native 2>&1 | tee /tmp/hybrid/native.log
+          timeout 340 xvfb-run -a "$GODOT" --audio-driver Dummy --windowed --resolution 1280x720 --rendering-method gl_compatibility --fixed-fps 30 -s res://scripts/dev/battle_hybrid_check.gd -- /tmp/hybrid/native 2>&1 | tee /tmp/hybrid/native.log
           grep "HYBRID_PASS native=true act1=4 act2=3" /tmp/hybrid/native.log
           if grep -E "ERROR:|SCRIPT ERROR|SHADER ERROR" /tmp/hybrid/native.log; then exit 1; fi
       - name: Verify actual speed button interactions
         run: |
           set -euo pipefail
           export XDG_DATA_HOME=/tmp/hybrid/tempo/profile
-          timeout 240 xvfb-run -a "$GODOT" --windowed --resolution 1280x720 --fixed-fps 60 -s res://scripts/dev/combat_tempo_smoke.gd -- /tmp/hybrid/tempo 2>&1 | tee /tmp/hybrid/tempo.log
+          timeout 240 xvfb-run -a "$GODOT" --audio-driver Dummy --windowed --resolution 1280x720 --fixed-fps 60 -s res://scripts/dev/combat_tempo_smoke.gd -- /tmp/hybrid/tempo 2>&1 | tee /tmp/hybrid/tempo.log
+          grep "TEMPO_SMOKE_PASS" /tmp/hybrid/tempo.log
           if grep -E "ERROR:|SCRIPT ERROR|SHADER ERROR" /tmp/hybrid/tempo.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
