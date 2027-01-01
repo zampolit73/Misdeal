@@ -278,7 +278,7 @@ func _paint() -> void:
 
 func _body() -> void:
 	_type("До %d%% макс. HP каждому герою" % model.fraction, 222, 546, 19, FAWN, 364)
-	var y := 574.0 + (3 - model.rest.size()) * 13.5
+	var y: float = 574.0 + (3 - model.rest.size()) * 13.5
 	for row: Array in model.rest:
 		_type(row[0], 120, y, 19, BONE, 116)
 		_type(row[1], 214, y, 19, BONE, 66)
