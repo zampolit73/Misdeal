@@ -530,6 +530,9 @@ func _freedom(p: Vector3) -> float:
 func _front_share(p: Vector3) -> float:
 	return smoothstep(0.36,0.59,p.z)*smoothstep(1.78,1.83,p.y)
 
+# Signed crosswind, unpaused road time and gust strength. Only the
+# pavilion supplies a load. Hall rigs keep their original zero input.
+var road_air := Vector3.ZERO
 var drape := preload("res://scripts/qa/dealer_drape.gd").new()
 var cap_patches: Array[Vector4] = []
 var shoulder_shift: Array[Vector3] = [Vector3.ZERO,Vector3.ZERO]
@@ -590,6 +593,16 @@ func _carry(time: float, breath: float, selected: int, beat: float) -> void:
 
 func _drape_step(dt: float) -> void:
 	var frame := rig.get_bone_pose(chest)*rig.get_bone_rest(chest).affine_inverse()
+	# Feed pressure into the free rows before the stretch and contact
+	# constraints. The backing, chain and clasp then share the solved pose.
+	if road_air.x!=0.0 and drape.ready and dt>0.0 and dt<=0.25:
+		var push := clampf(road_air.x,-1.5,1.5)
+		var impulse := Vector3(4.6*push,1.6*absf(push),2.2*absf(push))*minf(dt,0.10)
+		for i in drape.COUNT:
+			var free: float = drape.mobility[i]
+			if free>0.0:
+				var shelter := clampf(0.78-0.25*drape.rest[i].x*push,0.45,1.0)
+				drape.velocity[i] += impulse*(free*free*shelter)
 	drape.advance(rig,frame,shoulder_shift,dt)
 	if collar_material!=null:
 		collar_material.set_shader_parameter("sling_motion",frame.basis*drape.sling if drape.keeper else drape.sling)
@@ -891,6 +904,12 @@ func _settle_hood(time: float, roll: float = 0.0) -> void:
 			# The lifted sleeve pulls the back pleat before the return
 			# brushes the cheek. The opening remains on the head weights.
 			goal.x += side*shoulder_shift[i-1].z*0.42
+			# Wind catches the loose side before the sheltered return.
+			# The centre guide, brow line and skull retain the acted pose.
+			if road_air.x!=0.0:
+				var pressure := road_air.x*(0.061+0.016*road_air.z)
+				goal.x += pressure*(0.91-0.21*side*road_air.x)
+				goal.y -= absf(pressure)*0.38
 		# Let the shoulder folds settle a little later than the crown.
 		var freq := 19.0 if i==0 else 10.1+side*0.71
 		var angle: Vector2 = hood_angles[i]
@@ -1319,6 +1338,7 @@ void fragment(){
 	metal.shader.code = """
 shader_type spatial;
 uniform vec3 hearth;
+uniform vec2 reflected_wick;
 void fragment(){
 	bool rim=UV.x>2.5;
 	float v=abs(UV.y);
@@ -1342,6 +1362,13 @@ void fragment(){
 	METALLIC=0.79-0.44*recess;
 	EMISSION=(alloy*(0.29*COLOR.a+0.61*strip*COLOR.r)+vec3(1.0,0.71,0.37)*hit*COLOR.g*(0.59+0.4*hearth.x)
 		+vec3(0.58,0.63,0.71)*sky*COLOR.b)*(1.0-0.95*recess);
+	if(reflected_wick.x>0.0){
+		vec3 point=(INV_VIEW_MATRIX*vec4(VERTEX,1.0)).xyz;
+		vec3 source=vec3(3.59+0.09*reflected_wick.y,1.94,-0.41)-point;
+		float spec=pow(max(0.0,dot(r,normalize(source))),13.0);
+		float band=exp(-46.0*pow(abs(r.x-0.53-0.14*reflected_wick.y),2.0));
+		EMISSION+=vec3(1.0,0.52,0.13)*(2.0*spec+0.79*band+0.08)*(1.0-recess)*reflected_wick.x/(0.7+0.26*dot(source,source));
+	}
 }
 """
 	# The tiny interlocked links have a broader response than the signets.
@@ -1458,6 +1485,14 @@ void fragment(){
 # offsets on both layers, including at the join above the lip.
 const FACE_MOTION := """
 uniform vec4 muscle;
+// Zero in the hall. The sides of the opening illuminate the skin and
+// the individual beard hairs together without changing the pupil response.
+uniform vec3 road_west;
+uniform vec3 road_east;
+uniform vec3 road_air;
+vec3 road_bounce(float x, float facing){
+	return mix(road_west,road_east,smoothstep(-0.23,0.23,x+0.105*facing));
+}
 uniform vec3 sunrise;
 uniform vec3 mouth;
 uniform float gaze_shift;
@@ -1611,6 +1646,19 @@ void vertex(){
 	VERTEX.x+=lag*follow_through.x;
 	VERTEX.z+=lag*(follow_through.y+0.006*group*phoneme.x);
 	VERTEX.y-=lag*follow_through.y*(0.62-0.91*wing);
+	if(road_west.r>0.0 && free_end>0.0){
+		// Work in shared bind coordinates so the wisps stay on their
+		// opaque locks. A bend travels down the hair, lifting the tips.
+		float slack=free_end*(0.70+0.30*free_end);
+		float eddy=sin(6.4*road_air.y-4.7*free_end+9.0*x);
+		float tip_wave=sin(8.7*road_air.y-3.2*free_end+26.0*x);
+		float air_load=road_air.x*(0.066+0.017*road_air.z);
+		float bend=slack*(air_load*(1.06-0.21*wing)+abs(air_load)*(0.19*eddy+0.09*tip_wave));
+		VERTEX.x+=bend;
+		VERTEX.y+=bend*bend+slack*abs(air_load)*(0.14+0.08*eddy);
+		VERTEX.z+=slack*abs(air_load)*(0.21+0.12*tip_wave);
+		NORMAL=normalize(NORMAL+vec3(0.0,1.62*bend*NORMAL.x,0.0));
+	}
 	// Soft wrap proxy derived from the raised diagonal edge of _wrap_point.
 	// Project only trailing tips near the clavicle. Keep the roots anchored.
 	float clearance=0.722+0.171*smoothstep(0.021,0.226,abs(VERTEX.x));
@@ -2777,6 +2825,11 @@ void fragment(){
 		SPECULAR=0.10;
 		ROUGHNESS=0.38;
 	}
+	if(road_west.r>0.0 && cornea<0.5 && eye_shell<0.5){
+		vec3 return_light=road_bounce(x,n.x);
+		ALBEDO*=return_light;
+		EMISSION*=mix(vec3(1.0),return_light,0.67+0.33*visor);
+	}
 }
 """
 	var wisps := ShaderMaterial.new()
@@ -2829,6 +2882,11 @@ void fragment(){
 	}
 	ALBEDO=tint*strand*(0.39+0.14*rim);
 	EMISSION=tint*strand*(0.44+0.12*side*root+0.09*rim);
+	if(road_west.r>0.0){
+		vec3 return_light=road_bounce(x,NORMAL.x);
+		ALBEDO*=return_light;
+		EMISSION*=return_light;
+	}
 	SPECULAR=0.0;
 	ROUGHNESS=1.0;
 }
