@@ -1,3 +1,5 @@
+**Camp B1 · 2027-01-01 · approved.** [Live hall, IV and XII](qa/camp_b1.md). The selected 481225ec picture relief uses the original `assets/pixel/ui/camp_abc/b.webp` and `scripts/table/camp_relief.gdshader` on a procedural mesh. The native 3D camera, dealer and table remain in place. See `camp-iv-relief-art` and `camp-iv-relief-light` for file hashes.
+
 **Squad development A1.1 · 2026-12-31 · approved.** [Native comparison and provenance](qa/smoked_glass.md) at fe6ca6c1. The major upgrade screen combines `assets/pixel/ui/development_a1/glass.webp` and `paths.webp` with `scripts/reward/smoked_glass.gdshader`. See `smoked-glass-art` and `smoked-glass-light` in THIRD_PARTY_ASSETS.json for exact hashes. Printed bonus cards and reader art stay in use. Distribution review remains separate.
 
 **CARDS 8.0 · 2026-12-31 · approved.** [46 Southern Road illustrations](qa/CARDS_80.md) use three shaders and one include registered as `cards80-southern-illustrations`. The reader shares each visible print. No new raster source, sound or card frame.
