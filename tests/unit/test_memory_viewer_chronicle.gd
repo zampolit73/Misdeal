@@ -12,6 +12,8 @@ func test_locked_viewer_does_not_leak_or_unlock_content() -> void:
 	node._select(PROFILE.catalog()[11])
 	assert_eq(node.title_label.text,"Нераскрытая память")
 	assert_false(node.reader.text.contains("Канцлер"))
+	assert_null(node._illustration.texture)
+	assert_false(node._illustration.visible)
 	assert_false(node.closure_button.visible)
 	assert_false(node.full_button.visible)
 	var message: String=node.reader.text
@@ -30,12 +32,23 @@ func test_all_fragments_readable_via_pages_and_art_without_mutating_profile() ->
 		assert_eq(node.title_label.text,item.title_ru)
 		assert_true(node.reader.text.contains(item.memory_ru))
 		assert_eq(node.group,item.group)
+		assert_true(node._illustration.visible)
+		assert_true(node._line.text.contains(item.wizard_comment_ru))
+		assert_eq(node.fragments.size(),12 if item.group=="chronicle" else 4)
+		var tile: int = int(item.art_region_id)-1
+		assert_eq(node._illustration.material.get_shader_parameter("cell"),Vector2(tile%2,floori(tile%8/2.0)))
+		assert_same(node._illustration.texture,VIEWER.PANELS[floori(tile/8.0)])
 	assert_true(node.closure_button.visible)
 	assert_true(node.full_button.visible)
 	node._group("chronicle")
 	node._turn_page(1)
 	node._turn_page(1)
 	assert_has(node.fragments,"SG12")
+	assert_eq(node.selected_id,"SG09")
+	node._step(1)
+	node._step(1)
+	node._step(1)
+	assert_eq(node.selected_id,"SG12")
 	assert_true(node.next.disabled)
 	node._closure()
 	assert_true(node.reader.text.contains("Замок был домом"))
@@ -77,8 +90,11 @@ func test_zoom_preserves_locked_pixels_selection_and_profile() -> void:
 		var selected: String=node.selected_id
 		var page: int=node.page
 		node._open_zoom()
-		assert_eq(node.zoom_image.get_child_count(),count+1 if count<24 else 1)
-		if count<24: assert_eq(node.zoom_image.get_child(0).modulate,Color(0.045,0.045,0.045))
+		assert_eq(node.zoom_image.get_child_count(),1)
+		var light: ShaderMaterial=node.zoom_image.get_child(0).material
+		assert_same(light,node.art.get_child(0).material)
+		assert_eq(light.get_shader_parameter("unlocked_mask"),(1 << count)-1)
+		assert_eq(light.get_shader_parameter("selected_id"),7)
 		var wheel:=InputEventMouseButton.new()
 		wheel.button_index=MOUSE_BUTTON_WHEEL_UP
 		wheel.pressed=true
@@ -121,3 +137,21 @@ func test_zoom_keyboard_focus_stays_in_inspector() -> void:
 		node._input(event)
 		assert_true(node.zoom_layer.is_ancestor_of(get_viewport().gui_get_focus_owner()))
 	node._close_zoom()
+
+func test_panorama_chapter_tabs_and_thumbnails_keep_unfound_stories_private() -> void:
+	var node := viewer(18)
+	var before: Array = node.profile.unlocked.duplicate()
+	node.tabs["mage"].pressed.emit()
+	assert_eq(node.selected_id,"SG21")
+	assert_false(node._illustration.visible)
+	assert_eq(node.fragments["SG24"].tooltip_text,"Нераскрытая память")
+	node.fragments["SG24"].pressed.emit()
+	assert_null(node._illustration.texture)
+	assert_false(node.closure_button.visible)
+	node.tabs["ranger"].pressed.emit()
+	assert_eq(node.selected_id,"SG17")
+	node.fragments["SG18"].pressed.emit()
+	assert_eq(node.selected_id,"SG18")
+	assert_eq(node.reader.get_parsed_text().strip_edges(),PROFILE.catalog()[17].memory_ru)
+	assert_false(node._line.get_global_rect().intersects(node.list.get_global_rect()))
+	assert_eq(node.profile.unlocked,before)
