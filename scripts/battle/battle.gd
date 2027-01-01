@@ -116,6 +116,8 @@ var enemy_formation_variant := 0
 var units: Array[BattleUnit] = []
 var combat_started := false
 var combat_live := false
+const TEMPO := preload("res://scripts/battle/battle_tempo.gd")
+var tempo: TEMPO
 var battle_finished := false
 var _result_save_pending := false
 var _result_navigation_started := false
@@ -173,6 +175,9 @@ func _ready() -> void:
 	# Mark actual battles even when nested in the Act II road or another QA scene.
 	if get_tree().root.get_node_or_null("QAHubSession") != null:
 		add_to_group("qa_toolbar_blocker")
+	tempo = TEMPO.new()
+	add_child(tempo)
+	tempo.bind(self)
 	_apply_ui_kit()
 	fight_button.pressed.connect(_on_fight_pressed)
 	restart_button.pressed.connect(_on_restart_pressed)
@@ -806,6 +811,7 @@ func _spawn_unit(
 		unit.health_bar.value = unit.hp
 
 	if combat_started and combat_live:
+		tempo.register_actor(unit)
 		unit.start_combat()
 		if team == 1 and (RunState.has_active_card() or campaign_result_callback.is_valid()):
 			var arrival: Array[String] = [ARCHIVE.enemy_resource_id(data)]
@@ -1419,6 +1425,7 @@ func _on_fight_pressed() -> void:
 		black_lantern_light_controller.start_light()
 	if court_verdict_controller != null:
 		court_verdict_controller.start_verdict()
+	tempo.start_wave()
 
 func _hide_preparation_hud() -> void:
 	bottom_hud_panel.visible = false
@@ -1944,6 +1951,7 @@ func _begin_wave_intermission() -> void:
 	wave_briefing_elapsed = 0.0
 	wave_preview_hover_order = ""
 	combat_live = false
+	tempo.stop_wave()
 	for unit in units:
 		if not unit.alive:
 			continue
@@ -2031,6 +2039,7 @@ func _start_second_wave() -> void:
 		if unit.alive:
 			unit.start_combat()
 	combat_live = true
+	tempo.start_wave()
 	battle_backdrop.call("cue_living_reaction", &"wave")
 	_archive_enemy_roster()
 	_show_wizard_line(encounter.wave_two_wizard_line, true)
@@ -2200,6 +2209,7 @@ func _finish_battle(player_won: bool) -> void:
 	if is_instance_valid(_readability_fx):
 		_readability_fx.clear_all()
 	combat_live = false
+	tempo.stop_wave()
 	if target_preview != null:
 		target_preview.set_active(false)
 	RunState.last_battle_won = player_won

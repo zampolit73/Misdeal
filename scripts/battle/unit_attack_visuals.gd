@@ -10,6 +10,13 @@ const CHEST_Y := -17.0
 const ARC_SEGMENTS := 28
 
 
+static func effect_tween(node: Node, canvas: Node) -> Tween:
+	var tween := node.create_tween()
+	if canvas != null and canvas.has_meta(&"combat_tempo"):
+		canvas.get_meta(&"combat_tempo").track(tween)
+	return tween
+
+
 static func spawn(role: String, canvas: Node, target_position: Vector2) -> void:
 	if canvas == null:
 		return
@@ -59,7 +66,7 @@ static func _ring(parent: Node, origin: Vector2, color: Color, radius: float, li
 		points.append(Vector2(cos(theta) * radius, sin(theta) * radius * flatten))
 	ring.points = points
 	parent.add_child(ring)
-	var tween := ring.create_tween()
+	var tween := effect_tween(ring, parent)
 	tween.set_parallel(true)
 	tween.tween_property(ring, "scale", Vector2.ONE * 1.28, lifetime).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tween.tween_property(ring, "modulate:a", 0.0, lifetime)
@@ -73,6 +80,6 @@ static func _stroke(parent: Node, start_point: Vector2, end_point: Vector2, colo
 	stroke.z_index = 1900
 	stroke.points = PackedVector2Array([start_point, end_point])
 	parent.add_child(stroke)
-	var tween := stroke.create_tween()
+	var tween := effect_tween(stroke, parent)
 	tween.tween_property(stroke, "modulate:a", 0.0, lifetime)
 	tween.tween_callback(stroke.queue_free)

@@ -77,8 +77,11 @@ func check_hp() -> bool:
 	return false
 
 func advance(reason: String) -> bool:
-	if not active or index>=orders.size()-1 or last_transition_frame==Engine.get_process_frames(): return false
-	last_transition_frame=Engine.get_process_frames()
+	if not active or index>=orders.size()-1: return false
+	var hero := unit()
+	var frame := hero.combat_step if hero != null and hero.combat_step >= 0 else Engine.get_process_frames()
+	if last_transition_frame == frame: return false
+	last_transition_frame = frame
 	record("end",{"reason":reason,"elapsed":elapsed})
 	_enter(index+1)
 	return true
