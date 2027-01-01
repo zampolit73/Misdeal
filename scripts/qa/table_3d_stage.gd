@@ -506,6 +506,10 @@ func _update_contact() -> void:
 	if body_study == null:
 		return
 	var rig := body_study.rig
+	var fire: float = 0.76+0.24*body_study.hearth.x
+	if roadside:
+		var wick = _hide_material.get_shader_parameter("wick_light") if _hide_material!=null else null
+		fire = 0.83+0.21*clampf(wick if wick!=null else 1.0,0.0,2.0)
 	for i: int in range(book_surfaces.size()):
 		var wrist := rig.get_bone_global_pose(body_study.wrists[i])
 		# Measure lift on the wrist centerline. A lateral offset must not turn
@@ -514,7 +518,7 @@ func _update_contact() -> void:
 		var palm_x := center.x + (-0.102 if i == 0 else 0.102)
 		var amount := 1.0-smoothstep(1.17,1.39,center.y)
 		for material: ShaderMaterial in book_surfaces[i]:
-			material.set_shader_parameter("flame",1.0 if roadside else 0.76+0.24*body_study.hearth.x)
+			material.set_shader_parameter("flame",fire)
 			material.set_shader_parameter("palm",Vector3(palm_x,center.z,amount))
 			var lift := clampf(center.y-1.10,0.0,0.61)
 			var lamp_x := Room.EAST_LAMP_X if center.x>0.0 and not roadside else Room.WEST_LAMP_X
@@ -522,6 +526,13 @@ func _update_contact() -> void:
 			var offset := (Vector2(center.x,center.z)-lantern).normalized()*(0.094+0.61*lift)
 			var secondary := Vector2(center.x-3.59,center.z+0.41).normalized()
 			var throw_length := (0.086+0.67*lift)*(1.0+0.061*sin(9.7*night_clock))*(1.0-0.8*_wake.w)
+			if roadside:
+				# Sharper moving finger shadows at the three wicks, soft window
+				# shadow from behind the other wrist. Keep the contact pads still.
+				var flow: float = body_study.road_air.x
+				offset += Vector2(-flow*0.065,0.08+0.07*lift)
+				secondary = Vector2(center.x-3.59-flow*0.09,center.z+0.41).normalized()
+				throw_length *= 1.95 if i==1 else 1.21
 			material.set_shader_parameter("second_cast",secondary*throw_length)
 			material.set_shader_parameter("cast_offset",Vector3(offset.x,offset.y,lift))
 			var fingers = body_study.hands
@@ -945,6 +956,12 @@ void fragment(){
 		vec3 canopy=mix(vec3(0.88),vec3(1.075,1.028,0.956),shade)*canopy_light.rgb*canopy_light.a;
 		ALBEDO*=canopy;
 		EMISSION*=canopy;
+		// Raking sunlight and candle return stop outside the card well.
+		float mantle=abs(p.x)-0.32*p.y;
+		float beam=exp(-5.3*pow(abs(mantle-3.07+0.21*valance),2.0));
+		float bars=0.49+0.51*smoothstep(0.04,0.12,abs(mantle-3.05+0.23*valance));
+		vec3 warm=vec3(0.27,0.078,0.014)*wick_light*exp(-1.3*dot(p-vec2(3.13,-0.55),p-vec2(3.13,-0.55)));
+		EMISSION+=(warm+beam*bars*canopy_light.rgb*vec3(0.087,0.051,0.029))*(0.47+0.37*wear+0.55*foil)*occlusion;
 	}
 	ROUGHNESS=mix(0.83-0.13*wear-0.08*cloud-0.12*pressure-0.16*press,0.42,foil);
 	ROUGHNESS=mix(ROUGHNESS,0.58-0.19*wood.a+0.18*engraving-0.20*inlaid,visible_wood);

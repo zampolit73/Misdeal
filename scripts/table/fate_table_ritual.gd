@@ -15,6 +15,7 @@ var smoke: ShaderMaterial
 var hall: Node
 var last_focus := -1
 var gust := 0.0
+var _in_pavilion := false
 var state := Vector4.ZERO
 var phase := 0.0
 var clock := 0.0
@@ -22,6 +23,7 @@ var strength := 0.0
 
 func mount(stage: Node, road: bool) -> void:
 	hall = stage
+	_in_pavilion = road
 	finish = stage._hide_material
 	var edge := stage.get_node_or_null("TurnedRim") as MeshInstance3D
 	if edge != null:
@@ -164,21 +166,30 @@ func advance(delta: float, count: int, flight_time: float, center: Vector3, widt
 	if hall.has_method("table_wake"):
 		draught += 0.74*clampf(hall.wrist_speed,0.0,1.0)
 	var wind := sin(2.73*clock)+0.42*sin(4.21*clock+1.14)+1.41*draught
+	# The three wicks bend at their roots. Never override the XIII snuff,
+	# nor change the temperature or timing of a card landing.
+	var air := Vector3.ZERO
+	if _in_pavilion and hall.body_study!=null:
+		air = hall.body_study.road_air
 	var power_w := Vector3.ZERO
 	for i in flames.size():
 		var flutter := sin(clock*(7.7+i*0.51)+i*2.4)+0.58*sin(clock*12.4-i)
 		var flame := flames[i]
 		var glow := (1.0+0.105*wind+0.085*flutter)*(1.0-snuff)
+		var draft := air.x*(0.89+0.08*sin(8.3*air.y-0.78*i))
+		glow *= 1.0-air.z*(0.26+0.15*i)
 		flame.visible = glow>0.055
-		flame.rotation.z = 0.094*wind+0.081*flutter
+		flame.rotation.z = 0.094*wind+0.081*flutter-0.61*draft
 		flame.rotation.y = -0.79*intake
 		flame.scale.y = maxf(0.016,glow*(1.08-0.075*i))
 		flame.position.y = SURFACE+float([0.806,0.553,0.363][i])-melt*float([0.29,0.176,0.107][i])
 		power_w[i] = glow*glow*(1.0-0.11*i)
 	var energy := power_w.dot(Vector3(0.45,0.37,0.28))
 	light.light_energy = 1.27*energy
-	light.position = PROPS.TRAY+Vector3(0.032*wind,SURFACE+0.67+0.076*energy-0.205*melt,0.015*wind)
-	smoke.set_shader_parameter("draft",Vector4(clock,wind,melt,snuff))
+	if _in_pavilion and hall.body_study!=null and hall.body_study.signet_light!=null:
+		hall.body_study.signet_light.set_shader_parameter("reflected_wick",Vector2(energy,air.x))
+	light.position = PROPS.TRAY+Vector3(0.032*wind+0.085*air.x,SURFACE+0.67+0.076*energy-0.205*melt,0.015*wind)
+	smoke.set_shader_parameter("draft",Vector4(clock,wind-2.2*air.x,melt,snuff))
 	if rim != null:
 		rim.set_shader_parameter("firelight",power_w)
 		rim.set_shader_parameter("omens",state)
