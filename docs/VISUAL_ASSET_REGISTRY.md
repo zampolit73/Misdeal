@@ -1,3 +1,5 @@
+**Lord of Fates V2 · 2027-01-02 · review branch.** [Cut B](qa/WIZARD_FATES.md) uses original runtime geometry in `scripts/qa/keeper_pelerine.gd`, `keeper_mantle.gd` and `dealer_body.gd`. Goldwork, suit motifs and cloth are procedural in `keeper_pelerine.gdshader` and `dealer_fabric.gd`. The project rig is reused. No external model, concept image, reference artwork or texture is shipped with this study.
+
 **Memory glass C+D · 2027-01-01 · approved.** [Memory viewer](qa/memory_glass_v2.md) uses three story atlases and two project shaders registered as `memory-glass-v2-panoramas` and `memory-glass-v2-light`. Medallions sample the original window. The viewer reuses its region map, existing dossier frame, chapel moon and bell. The source window is unchanged.
 
 **Chapel V2.3 · 2027-01-01 · approved.** [Dealt cards in both acts](qa/chapel_v23.md) use eight lossless precomputed layers from study 7dc61908, tracked as `chapel-offers-v23`. The same live illustration drives the local arch and full inspection. The R3 back and Fate miniatures keep their existing assets.
