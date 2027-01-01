@@ -16,7 +16,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 72e99653684b4dc6473a247ab9b5971b5703ef4e
+          ref: abb627fac32b46e5fee6516ef232fe4fb5ec7a0a
+          fetch-depth: 0
+      - name: Record exact source inventory for the internal Windows check
+        run: |
+          set -eu
+          mkdir -p /tmp/review
+          git rev-parse HEAD > /tmp/review/revision.txt
+          python3 -B scripts/dev/rights_inventory.py /tmp/review/tracked-inventory.json
+          python3 scripts/dev/check_licenses.py --inventory
       - uses: ./.github/actions/forge-import
         with:
           mode: visual
@@ -25,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/review
-          test "$(git rev-parse HEAD)" = "72e99653684b4dc6473a247ab9b5971b5703ef4e"
+          test "$(git rev-parse HEAD)" = "abb627fac32b46e5fee6516ef232fe4fb5ec7a0a"
           if ! command -v xvfb-run || ! command -v xauth; then
             sudo timeout 70 apt-get update -qq || true
             sudo timeout 140 apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri
