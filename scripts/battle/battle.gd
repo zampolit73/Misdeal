@@ -1855,7 +1855,33 @@ func _setup_readability_preview() -> void:
 	units_layer.add_child(_readability_fx)
 
 
+# Isolated review. No saved preference or campaign change.
+func preview_mage_vfx(enabled: bool) -> bool:
+	if not OS.is_debug_build() or battle_finished or encounter.encounter_id != "iron_wall":
+		return false
+	if not has_node("/root/QAHubSession") and not OS.get_cmdline_args().has("res://scripts/dev/mage_vfx_review.gd"):
+		return false
+	for unit: BattleUnit in units:
+		if unit.team != 0 or unit.visual_role != "mage" or not BattleUnit.ANIMATION_LIBRARY.is_live_c3_hero_frames("mage", unit.sprite_frames):
+			continue
+		if enabled and not is_instance_valid(unit.mage_fx):
+			unit.mage_fx = BattleUnit.MAGE_SPELL.new()
+			units_layer.add_child(unit.mage_fx)
+		elif not enabled and is_instance_valid(unit.mage_fx):
+			unit.mage_fx.hide()
+			unit.mage_fx.queue_free()
+			unit.mage_fx = null
+		return true
+	return false
+
+
 func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V \
+			and has_node("/root/QAHubSession") and encounter.encounter_id == "iron_wall":
+		for unit: BattleUnit in units:
+			if unit.team == 0 and unit.visual_role == "mage" and preview_mage_vfx(not is_instance_valid(unit.mage_fx)):
+				get_viewport().set_input_as_handled()
+				return
 	if combat_readability_preview and is_instance_valid(_readability_fx) and not battle_finished and event is InputEventKey \
 			and event.pressed and not event.echo and event.keycode == KEY_V:
 		_readability_fx.set_preview(not _readability_fx.enabled)
