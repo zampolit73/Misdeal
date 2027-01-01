@@ -74,6 +74,7 @@ func _ready() -> void:
 	_update_castle()
 	set_process_unhandled_input(false)
 	if body_study != null:
+		_seat_keeper()
 		_bind_seat_cloth()
 		wizard.scale.x *= 1.065
 		# Keep the left hand farther back, as in D416. Preserve the contact plane.
@@ -193,10 +194,29 @@ var _seat_speed := Vector3.ZERO
 var _seat_ready := false
 var _seat_cloth: Array[ShaderMaterial] = []
 
+const CHAIR_SETBACK := 0.64
+
+# The waist sits against the pad while the shoulders lean over the deal.
+# Blend out below the clasps. All garment layers use the same displacement
+# after their bones have been bound, without moving either hand target.
+static func _seated_fold(p: Vector3) -> Vector3:
+	var lap := 1.0-smoothstep(0.12,1.11,p.y)
+	p.z -= lap*(CHAIR_SETBACK+0.40*(p.z+0.79))
+	return p
+
+
+func _seat_keeper() -> void:
+	for key: String in ["Mantle","Mantlet","Cowl","ShoulderWrap","KeeperRegalia"]:
+		var part := body_study.rig.get_node_or_null(key) as MeshInstance3D
+		if part != null:
+			part.mesh = Joinery.fit_surface(part.mesh,_seated_fold)
+
+
 func _build_throne() -> void:
 	var seat := _seat_mesh(roadside)
 	_chair_finish = seat.finish
 	_seat = seat
+	seat.position.z = -CHAIR_SETBACK
 	add_child(seat)
 
 func _bind_seat_cloth() -> void:
@@ -237,7 +257,7 @@ func _seat_step(dt: float) -> void:
 	_chair_finish.set_shader_parameter("hearth_wave",0.97+0.072*sin(clock*5.7)+0.043*cos(clock*3.43))
 	var pivot := Vector3(0,0.05,-3.81)
 	var tilt := Basis(Vector3.BACK,-0.009*_seat_rest.x)*Basis(Vector3.RIGHT,0.014*_seat_rest.y)
-	_seat.transform = Transform3D(tilt,pivot-tilt*pivot)
+	_seat.transform = Transform3D(tilt,pivot-tilt*pivot+Vector3.FORWARD*CHAIR_SETBACK)
 	# Plane in world space, near the highest point of the compressed pad.
 	var normal := _seat.global_basis.z.normalized()
 	var stop := _seat.to_global(Vector3(point.x,point.y,-3.668-depth*0.038))
@@ -655,18 +675,21 @@ func _build_table() -> void:
 		super._build_table()
 		return
 	var oak := fittings_3d.edge_material(false)
-	_cylinder(self,4.082,4.082,0.354,Vector3(0,0.899,0),oak,144)
+	var core := _cylinder(self,4.082,4.082,0.354,Vector3(0,0.899,0),oak,144)
+	Joinery.fit_rear(core)
 	fittings_3d.rim(self)
 	var first := get_child_count()
 	_drape()
 	for i: int in range(first,get_child_count()):
-		var cloth := get_child(i) as Node3D
+		var cloth := get_child(i) as MeshInstance3D
+		Joinery.fit_rear(cloth)
 		cloth.scale *= Vector3(1.067,1.0,1.067)
 	for x: float in [-2.725,2.725]:
 		for z: float in [-1.744,1.744]:
 			_cylinder(self,0.272,0.36,0.8,Vector3(x,0.4,z),oak,16)
 	var top := get_node_or_null("ApprovedArtTabletop") as MeshInstance3D
 	if top != null:
+		Joinery.fit_rear(top)
 		top.scale = Vector3(1.09,1.0,1.09)
 		var mat := top.material_override as StandardMaterial3D
 		var leather_finish := ShaderMaterial.new()
@@ -720,7 +743,10 @@ float tray_distance(vec2 p){
 }
 void fragment(){
 	vec2 p=position_ws.xz;
-	float radius=length(p)*1.078;
+	// Follow the cut edge with the binding and inlay. Keep the painted
+	// centre, contact shadows and the playing field in world space.
+	float radial=length(UV-vec2(0.5))*8.175;
+	float radius=radial*1.078;
 	float aa=max(0.004,fwidth(radius)*0.59);
 	float pores=grain(p*vec2(69.0,108.0));
 	float wear=grain(p*vec2(18.0,29.0));
@@ -739,7 +765,7 @@ void fragment(){
 	patina*=1.0-0.18*split*tooth;
 	// Keep the D416 crescents, lettering and scuffs. End the painting
 	// inside the binding to exclude the old deck holders at its edges.
-	vec3 print_color=texture(artwork,UV).rgb;
+	vec3 print_color=texture(artwork,vec2(0.5)+p/8.175).rgb;
 	float lip=smoothstep(3.91,4.13,radius);
 	// Keep the original red seal. Suppress the baked, low-resolution mottling
 	// between its strokes. The leather finish is continuous in world space.
@@ -948,7 +974,6 @@ void fragment(){
 	}
 	// The velvet ends at a bound welt. A broad walnut ring remains under
 	// the brass rule and the original minute marks on both table layouts.
-	float radial=length(p);
 	float visible_wood=smoothstep(3.49,3.55,radial)*(1.0-smoothstep(3.843,3.866,radial));
 	vec4 wood=vec4(0.0);
 	float engraving=0.0;

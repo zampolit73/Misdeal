@@ -322,6 +322,59 @@ void fragment(){
 }
 """
 
+# The round tabletop used to run through the dealer and the back of his
+# chair. Shorten only the rear sector. All layers use the same radial
+# ratio, including the raised leaves, stitches, skirt and solid core.
+static func _rear(p: Vector3) -> Vector3:
+	var radius := Vector2(p.x,p.z).length()
+	if radius == 0.0:
+		return p
+	var scale_xz := 1.0 - 0.31*smoothstep(0.45,1.0,-p.z/radius)
+	return Vector3(p.x*scale_xz,p.y,p.z*scale_xz)
+
+
+# Fit once in rest space. Keep UVs, skinning, sharp edges and materials.
+# The inverse transpose takes the normals through the same local bend.
+static func fit_surface(source: Mesh, shape: Callable) -> ArrayMesh:
+	var fitted := ArrayMesh.new()
+	const H := 0.001
+	for surface in source.get_surface_count():
+		var data := source.surface_get_arrays(surface)
+		var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+		var normals: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
+		var tangents: PackedFloat32Array = data[Mesh.ARRAY_TANGENT]
+		for i in points.size():
+			var p := points[i]
+			var q: Vector3 = shape.call(p)
+			if p == q:
+				continue
+			var frame := Basis((shape.call(p+Vector3.RIGHT*H)-q)/H,
+				(shape.call(p+Vector3.UP*H)-q)/H,
+				(shape.call(p+Vector3.BACK*H)-q)/H)
+			points[i] = q
+			normals[i] = (frame.inverse().transposed()*normals[i]).normalized()
+			if not tangents.is_empty():
+				var j := 4*i
+				var t := frame*Vector3(tangents[j],tangents[j+1],tangents[j+2])
+				t = t.slide(normals[i]).normalized()
+				tangents[j] = t.x
+				tangents[j+1] = t.y
+				tangents[j+2] = t.z
+		data[Mesh.ARRAY_VERTEX] = points
+		data[Mesh.ARRAY_NORMAL] = normals
+		if not tangents.is_empty():
+			data[Mesh.ARRAY_TANGENT] = tangents
+		fitted.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,data)
+		fitted.surface_set_material(surface,source.surface_get_material(surface))
+		if source is ArrayMesh:
+			fitted.surface_set_name(surface,source.surface_get_name(surface))
+	return fitted
+
+
+static func fit_rear(part: MeshInstance3D) -> void:
+	part.mesh = fit_surface(part.mesh,_rear)
+
+
 # The radial profile is in world metres. UV2 records the finish and the
 # value of each cut. The inset disk and the drape tuck under its returns.
 # All flutes and leaves share the moulding surface. Cache only geometry,
@@ -332,7 +385,7 @@ func rim(parent: Node3D) -> void:
 	var lip := MeshInstance3D.new()
 	lip.name = "TurnedRim"
 	if _turned == null:
-		_turned = _turn()
+		_turned = fit_surface(_turn(),_rear)
 	lip.mesh = _turned
 	_rim_finish = edge_material(false)
 	lip.material_override = _rim_finish
