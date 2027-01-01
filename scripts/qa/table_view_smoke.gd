@@ -547,10 +547,15 @@ func _road_stops(deck: Control) -> void:
 					moon.resize(1,1,Image.INTERPOLATE_LANCZOS)
 					var blue := moon.get_pixel(0,0)
 					assert(blue.b > 0.68 and blue.b > blue.r + 0.10)
-				var hood := shot.get_region(Rect2i(611,61,56,29))
-				hood.resize(1,1,Image.INTERPOLATE_LANCZOS)
-				var pile := hood.get_pixel(0,0)
-				assert(pile.b+0.06>pile.r)
+				# Sample velvet on both sides of the gold seal. Warm and cool
+				# road lighting swap the dominant channel of the plum fabric.
+				var pile := Color.TRANSPARENT
+				for crown_x in [570, 648]:
+					var cloth := shot.get_region(Rect2i(crown_x,42,32,31))
+					cloth.resize(1,1,Image.INTERPOLATE_LANCZOS)
+					pile += cloth.get_pixel(0,0) * 0.5
+				assert(pile.r > pile.g + 0.024 and pile.b > pile.g + 0.016)
+				assert(minf(pile.r,pile.b) > 0.32 * maxf(pile.r,pile.b))
 				# A clamped last texel used to stretch the gate foreground
 				# into vertical stripes below the last strip of road.
 				if place==3:

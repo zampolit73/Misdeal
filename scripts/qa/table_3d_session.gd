@@ -794,9 +794,18 @@ func _check_memory() -> bool:
 	await get_tree().process_frame
 	if not table.has_table_modal() or not is_instance_valid(memory.viewer):
 		return false
-	# The viewer fades in over 180 ms. Capture a fully readable page.
-	await get_tree().create_timer(0.25).timeout
-	if not is_instance_valid(memory.viewer) or memory.viewer.modulate.a < 0.99:
+	# The glass zoom outlasts the fade. Allow one second at 24 Hz for both.
+	var reader := memory.viewer as Control
+	var art := reader.get("art") as Control
+	var settled := false
+	for step in range(24):
+		if not is_instance_valid(reader) or not is_instance_valid(art) or memory.viewer != reader:
+			return false
+		if reader.modulate.a >= 0.99 and art.scale.is_equal_approx(Vector2.ONE):
+			settled = true
+			break
+		await get_tree().process_frame
+	if not settled:
 		return false
 	await _frame("11_memory_open")
 	_tap(KEY_ESCAPE)
