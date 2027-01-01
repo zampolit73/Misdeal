@@ -1,0 +1,36 @@
+name: Isolated combat workspace
+on:
+  push:
+    branches: [qa/bc-local-verify-5cfbed71]
+permissions:
+  contents: read
+jobs:
+  focus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble only the local game test inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/inputs
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          cp /tmp/godot.zip /tmp/inputs/
+          git rev-parse HEAD > /tmp/inputs/revision
+          du -sh assets/* assets/pixel/* | tee /tmp/inputs/sizes
+          tar czf /tmp/inputs/test.tgz scripts scenes tests resources shaders materials addons project.godot default_bus_layout.tres .gutconfig.json assets/fonts
+          tar czf /tmp/inputs/hud.tgz assets/pixel/ui assets/ui
+          tar czf /tmp/inputs/units.tgz assets/pixel/units
+          tar czf /tmp/inputs/fight.tgz assets/pixel/battle
+          tar czf /tmp/inputs/audio.tgz assets/audio
+          tar czf /tmp/inputs/other.tgz --exclude=assets/pixel/units --exclude=assets/pixel/battle --exclude=assets/pixel/ui assets/pixel
+          du -sh /tmp/inputs/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: combat-test-inputs
+          path: /tmp/inputs/
+          compression-level: 0
+          retention-days: 1
