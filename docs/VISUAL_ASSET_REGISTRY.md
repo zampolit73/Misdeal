@@ -1,3 +1,5 @@
+**Cursed Armory V4 · 2027-01-02.** [Campaign wall and sweep comparison](qa/arena_scale_pass/armory_v4.md). Original geometry and lighting in `shaders/armory_forge_living.gdshader` on the approved V3 plate. The archived B material keeps the original forge only.
+
 **Memory glass C+D · 2027-01-01 · approved.** [Memory viewer](qa/memory_glass_v2.md) uses three story atlases and two project shaders registered as `memory-glass-v2-panoramas` and `memory-glass-v2-light`. Medallions sample the original window. The viewer reuses its region map, existing dossier frame, chapel moon and bell. The source window is unchanged.
 
 **Chapel V2.3 · 2027-01-01 · approved.** [Dealt cards in both acts](qa/chapel_v23.md) use eight lossless precomputed layers from study 7dc61908, tracked as `chapel-offers-v23`. The same live illustration drives the local arch and full inspection. The R3 back and Fate miniatures keep their existing assets.

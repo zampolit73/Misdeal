@@ -399,6 +399,32 @@ func _run() -> void:
 	_check(forge.material == null and forge.texture.resource_path == approved + "armory.webp", "Static mode keeps V3")
 	forge.set_living_enabled(true)
 	_check(forge.material == fire, "Restore the aligned fire")
+	_check(fire.get_shader_parameter("cursed_wall") == true, "Only the registered campaign wall carries the weapons")
+	var suit: Node2D = armory.armory_hazard
+	suit.start()
+	suit.phase = suit.WARN
+	suit.remaining = suit.WARNING_SECONDS * 0.5
+	armory._sync_cursed_wall(0.016)
+	_check(fire.get_shader_parameter("sweep") == Vector2(0.5, -1.0), "The hanging swords follow the exact warning")
+	forge.set_living_paused(true)
+	suit.remaining = 0.0
+	armory._sync_cursed_wall(0.2)
+	_check(fire.get_shader_parameter("sweep") == Vector2(0.5, -1.0), "Paused blades hold their angle")
+	forge.set_living_paused(false)
+	suit.stop()
+	armory._sync_cursed_wall(0.05)
+	var released: Vector2 = fire.get_shader_parameter("sweep")
+	_check(released.y < 0.0 and released.x > 0.0 and released.x < 0.5, "Cancelled warning settles without a strike")
+	armory._sync_cursed_wall(0.5)
+	_check(fire.get_shader_parameter("sweep") == Vector2(0.0, -1.0), "Swords return to rest")
+	suit.start()
+	suit.phase = suit.RECOVER
+	suit.remaining = suit.RECOVERY_SECONDS - 0.25
+	armory._sync_cursed_wall(0.016)
+	_check(fire.get_shader_parameter("sweep") == Vector2(0.0, 0.25), "Impact is timed by recovery")
+	suit.stop()
+	armory._sync_cursed_wall(2.0)
+	_check(fire.get_shader_parameter("sweep") == Vector2(0.0, -1.0), "Recovery leaves no stale glow")
 	await _release(armory)
 
 	var laboratory := _battle("defiled_laboratory")
