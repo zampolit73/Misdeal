@@ -48,6 +48,7 @@ func _run() -> void:
 	plan.PRESETS.apply(plan.plans, "assault")
 	var stills := native and Engine.get_write_movie_path().is_empty()
 	var last := []
+	var launch_tick := -100
 	for tick in range(3600):
 		await process_frame
 		if tick == 105:
@@ -57,7 +58,10 @@ func _run() -> void:
 		else:
 			await create_timer(0.0, true, false, true).timeout
 		var fields := [hazards.phase, hazards.warnings, hazards.launches, hazards.contacts, hazards.misses, hazards.cancellations, hazards.interrupted, hazards.hounds.find(hazards.source)]
-		if stills and (last != fields or tick == 65):
+		if not last.is_empty() and hazards.launches > last[2]:
+			launch_tick = tick
+		# Include two points within the fall and one after the last grain fades.
+		if stills and (last != fields or tick == 65 or (tick - launch_tick) in [16, 28, 56]):
 			var frame := root.get_texture().get_image()
 			if frame.get_size() != root.size or frame.save_png(args[0].path_join("frame_%04d.png" % tick)) != OK:
 				quit(6)

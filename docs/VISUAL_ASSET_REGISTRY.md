@@ -1,6 +1,6 @@
 **Memory glass C+D · 2027-01-01 · approved.** [Memory viewer](qa/memory_glass_v2.md) uses three story atlases and two project shaders registered as `memory-glass-v2-panoramas` and `memory-glass-v2-light`. Medallions sample the original window. The viewer reuses its region map, existing dossier frame, chapel moon and bell. The source window is unchanged.
 
-**Guard Kennels V2 · 2027-01-02 · review.** [Registered encounter and capture](qa/arena_scale_pass/kennels_v2.md). Project-authored iron links, rings, reflected light and grit use the existing canvas shader registered under `combat-diversity-52-kennels-courtyard-living`. The selected B WebP, banner, lantern and actor atlases retain their sources. No external input or runtime dependencies added.
+**Guard Kennels · 2027-01-02 · review.** [Dust on launch](qa/arena_scale_pass/kennels_v2.md) is the only addition to the selected B courtyard. The existing project shader is tracked under `combat-diversity-52-kennels-courtyard-living`. Unchanged WebP, banner, lantern and actor atlases. No external inputs.
 
 **Chapel V2.3 · 2027-01-01 · approved.** [Dealt cards in both acts](qa/chapel_v23.md) use eight lossless precomputed layers from study 7dc61908, tracked as `chapel-offers-v23`. The same live illustration drives the local arch and full inspection. The R3 back and Fate miniatures keep their existing assets.
 

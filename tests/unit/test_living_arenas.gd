@@ -154,7 +154,7 @@ func _is_zero(bytes: PackedByteArray) -> bool:
 	zero.resize(bytes.size())
 	return bytes == zero
 
-func test_kennels_chains_follow_orders_and_distinguish_cancellation_from_launch() -> void:
+func test_kennels_dust_only_on_actual_lunge() -> void:
 	RunState.reset_run()
 	RunState.choose_protagonist("knight")
 	RunState.active_card_id = "cursed_kennels"
@@ -162,44 +162,45 @@ func test_kennels_chains_follow_orders_and_distinguish_cancellation_from_launch(
 	var battle := load("res://scenes/battle/cursed_kennels/battle.tscn").instantiate() as Control
 	add_child_autofree(battle)
 	var yard: TextureRect = battle.battle_backdrop
-	var iron: ShaderMaterial = yard.living_material
+	var courtyard: ShaderMaterial = yard.living_material
 	var tactics: Node2D = battle.kennels_tactics
-	assert_true(iron.get_shader_parameter("gate_chains"))
+	var idle := Vector2(-10, -10)
+	assert_eq(courtyard.get_shader_parameter("dust_at"), idle)
 	for unit: BattleUnit in battle.units:
 		unit.combat_started = true
 		unit.position = Vector2(435 if unit.team == 0 else 660, 420)
 	tactics.start()
 	tactics.advance(0.01)
 	tactics.advance(tactics.WARNING_SECONDS * 0.5)
-	battle._sync_kennel_chains(0.01)
-	assert_eq(iron.get_shader_parameter("tension"), Vector2(0.5, 0))
-	yard.set_living_paused(true)
-	battle._sync_kennel_chains(0.4)
-	assert_eq(iron.get_shader_parameter("tension"), Vector2(0.5, 0))
-	yard.set_living_paused(false)
+	battle._sync_kennel_dust()
+	assert_eq(courtyard.get_shader_parameter("dust_at"), idle, "No dust during the order")
 	tactics.stop()
-	battle._sync_kennel_chains(0.4)
-	assert_eq(iron.get_shader_parameter("tension"), Vector2.ZERO)
-	assert_eq(iron.get_shader_parameter("released_at"), Vector2(-10, -10))
+	battle._sync_kennel_dust()
 	assert_eq(tactics.cancellations, 1)
+	assert_eq(courtyard.get_shader_parameter("dust_at"), idle, "Cancelled order")
 	tactics.start()
 	tactics.advance(0.01)
 	yard.advance_living(0.5)
 	tactics.advance(tactics.WARNING_SECONDS)
-	battle._sync_kennel_chains(0.01)
+	battle._sync_kennel_dust()
 	assert_eq(tactics.launches, 1)
+	assert_eq(courtyard.get_shader_parameter("dust_at"), Vector2(-10, 0.5))
+	yard.set_living_paused(true)
+	yard.advance_living(0.4)
+	assert_eq(yard.living_elapsed, 0.5)
+	yard.set_living_paused(false)
 	yard.advance_living(0.25)
-	battle._sync_kennel_chains(0.01)
-	assert_eq(iron.get_shader_parameter("released_at"), Vector2(-10, 0.5), "One kick for hound two")
+	battle._sync_kennel_dust()
+	assert_eq(courtyard.get_shader_parameter("dust_at"), Vector2(-10, 0.5), "No repeated burst")
 	yard.set_living_enabled(false)
-	battle._sync_kennel_chains(0.01)
+	battle._sync_kennel_dust()
 	assert_null(yard.material)
 	yard.set_living_enabled(true)
-	battle._sync_kennel_chains(0.01)
-	assert_eq(iron.get_shader_parameter("released_at"), Vector2(-10, -10))
+	battle._sync_kennel_dust()
+	assert_eq(courtyard.get_shader_parameter("dust_at"), idle)
 	yard.finish_living_arena()
 	yard.advance_living(1.0)
-	battle._sync_kennel_chains(1.0)
+	battle._sync_kennel_dust()
 	assert_eq(yard.living_elapsed, 0.75)
 	tactics.stop()
 

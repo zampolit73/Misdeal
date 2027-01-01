@@ -1,8 +1,8 @@
-# Guard Kennels V2 · 2 January 2027 · visual review
+# Guard Kennels · 2 January 2027 · dust only
 
-Base `6d222484de1fcc946c236c3a2f2d6d0ca7391592`. In the QA hub open **F6 → Акт I → Бой → ПСАРНЯ · III · НОВАЯ КАРТА**. The registered scene uses the [selected courtyard B](../../COMBAT_DIVERSITY_5_2.md) and unchanged battle rules. This card remains outside the 46-card ordinary Act I pool. Historical static and living B review entries and the manual campaign trial keep their previous rendering. No change to the Armory branch.
+Use **F6 → Акт I → Бой → ПСАРНЯ · III · НОВАЯ КАРТА**. The owner rejected the added ironwork in `c933a7b6`. The [selected courtyard B](../../COMBAT_DIVERSITY_5_2.md) at `6d222484` is the visual baseline. Keep the old lantern, banner, gate textures and floor. The card remains outside the ordinary 46-card Act I pool.
 
-The registered material reads the existing warning, its hound index and the actual launch count. The left gate belongs to hound 1 and the right gate to hound 2, regardless of formation or current position. The ring lifts through the order. A launch releases that chain once, shakes the bars locally and drops grit from the eaves. A cancelled order only relaxes the chain. Pausing and ending use the backdrop clock. Disabling motion shows the untouched B texture. The authored shader is recorded in `THIRD_PARTY_ASSETS.json`. No paint, actor, sound, RNG or save changes.
+Only an actual lunge starts the short fall of loose dust under the corresponding eave. The launch counter and hound index come from the existing controller. The warning and its cancellation produce no effect. The material uses the pausable backdrop clock. Turning off motion restores the static B plate and clears the effect. The original shader is registered in `THIRD_PARTY_ASSETS.json`.
 
 ## Reproduce
 
@@ -17,19 +17,21 @@ XDG_DATA_HOME="$output/profile" "$GODOT" --path . --fixed-fps 60 \
   --script "$DRIVER" -- "$output" 0 trio
 ```
 
-For the alternate layout use 960×540, omit the movie option and pass `1 trio` for stills. For the headless matrix use `--headless --fixed-fps 60` in place of the window, renderer, audio and movie options. Pass layout 0 or 1 and party solo or trio. Compare the paired `combat.jsonl` files with `cmp`. Seed 713, Knight alone or with Ranger and Mage, assault at tick 105, normal combat speed. No scripted launches.
+Omit the movie option for PNGs at phase changes and 16, 28 and 56 ticks after each launch. Use 960×540 and `1 trio` for the other formation. For the headless matrix use `--headless --fixed-fps 60` in place of the window, renderer, audio and movie options. Pass layout 0 or 1 and party solo or trio. Compare the paired `combat.jsonl` files with `cmp`. Seed 713, Knight alone or with Ranger and Mage, assault at tick 105, normal combat speed. No scripted launches.
 
 | Capture | Matched steps | Observation |
 | --- | ---: | --- |
 | Native GL 1280×720, layout 0, trio | 715 | Hound 1 warns, launches and hits at 153, 252, 286. Hound 2 at 398, 504, 509. |
-| Native GL 960×540, layout 1, trio | 736 | Hound 1 launches twice. All ten matched PNGs have identical RGB from row 225 through 539. |
+| Native GL 960×540, layout 1, trio | 736 | Hound 1 launches twice. Both bursts stay under the left eave. |
 | Headless 0, solo and trio | 852 and 715 | Identical traces through victory. |
 | Headless 1, solo and trio | 857 and 736 | Identical traces through victory. |
 
-The two native runs used Mesa software GL on Linux. The trace compares live state, actor positions, target indices, animation state, HP, cooldowns, special and regular damage, order counters and path endpoints. The review movie `Misdeal_Kennels_V2_AB.mp4` starts with the same 7.6 seconds at 1× in each version. At 15.2 s and 20 s, paired close views at 0.5× show the first launch and the handler's second order.
+The native runs used Mesa software GL on Linux. Both sizes produced 16 matched PNG pairs against the original courtyard. In each set seven were pixel-identical. In the other nine all changed pixels were confined to falling dust under the eaves. At 1280×720 differences stayed in rows 166–276. At 960×540 they stayed in rows 124–207. The JSONL comparisons include positions, targets, animation state, HP, cooldowns, damage, order counters and path endpoints.
+
+The review movie `Misdeal_Kennels_Dust_AB.mp4` opens with both launches at normal speed. At 7.6 and 11.4 seconds, synchronized close-ups compare the rejected version on the left and the dust-only version on the right at 0.5×. Their 715-step traces also match.
 
 ## Local checks
 
-- Living arenas GUT passed all 12 tests and 22,889 assertions, including cancellation, pause, one release, motion toggle and finish. The suite still reports unrelated Act II card lookup and Bone Shepherd idle warnings.
-- Historical courtyard audit passed 692 headless checks across eight pairs. The registered trial completed all 12 phases and 353 checks including win, loss, restore and retry.
-- DEV asset inventory passed with 2,571 registered paths and zero errors or warnings. No release or ordinary campaign acceptance is claimed.
+- Living arenas GUT passed 12 tests and 22,889 assertions. Coverage includes warning, cancellation, single launch, pause, motion toggle and finish. The suite also reports existing Act II card and Bone Shepherd idle warnings.
+- Native registered F6 slot 4, variant 1 passed 50 checks from the table through a solo victory and reward back to the table.
+- DEV inventory passed for 2,571 registered paths with zero warnings and errors. This is a preview and does not change distribution status.
