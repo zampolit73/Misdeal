@@ -771,6 +771,11 @@ func _spawn_unit(
 		unit.knight_contact = BattleUnit.KNIGHT_CONTACT.new()
 		units_layer.add_child(unit.knight_contact)
 	units_layer.add_child(unit)
+	# _ready selects the atlas. Keep the original shaft for fallback artwork.
+	if team == 0 and unit.visual_role == "ranger" and encounter.encounter_id == "iron_wall" \
+			and BattleUnit.ANIMATION_LIBRARY.is_live_c3_hero_frames(unit.visual_role, unit.sprite_frames):
+		unit.ranger_fx = BattleUnit.RANGER_ARROW.new()
+		units_layer.add_child(unit.ranger_fx)
 	units.append(unit)
 	if team == 0 and unit.visual_role != "jack":
 		unit.hp = RunState.get_hero_current_hp(unit.visual_role)

@@ -207,6 +207,8 @@ var _readability_fx: READABILITY
 var _ranged_fx: READABILITY
 const KNIGHT_CONTACT := preload("res://scripts/battle/knight_contact_vfx.gd")
 var knight_contact: KNIGHT_CONTACT
+const RANGER_ARROW := preload("res://scripts/battle/ranger_arrow_vfx.gd")
+var ranger_fx: RANGER_ARROW
 var _gart_windup_presented := false
 var _gart_contact_presented := false
 var support_cooldown := 0.0
@@ -777,6 +779,9 @@ func _overlaps_friendly_unit() -> bool:
 	return false
 
 func _process(delta: float) -> void:
+	# Rebuild only when this frame's actual candidate is still in reach.
+	if is_instance_valid(ranger_fx):
+		ranger_fx.withdraw()
 	# A unit can retain a dead ObjectID when a diagnostic fight ends, or an
 	# encounter despawns an enemy. Never pass a freed BattleUnit to ANY typed
 	# target API or read its properties in this frame.
@@ -1421,6 +1426,9 @@ func _readability_windup(candidate: BattleUnit) -> void:
 			frame = 0 if attack_cooldown > 0.11 else 1
 		elif visual_role == "ranger":
 			frame = 2 if attack_cooldown > 0.11 else 3
+			if is_instance_valid(ranger_fx):
+				frame = ranger_fx.aim(art_sprite, _effect_origin() - global_position, candidate,
+						candidate._effect_origin(), attack_cooldown)
 		if ritual_ranged_poses:
 			frame = _ritual_pose(true, attack_cooldown)
 		art_sprite.texture = sprite_frames.get_frame_texture("attack", frame)
@@ -2202,6 +2210,7 @@ func _attack_target() -> void:
 		diagnostic_attack.emit(self, primary_target)
 	var impact_position := primary_target.global_position
 	var effect_center := primary_target._effect_origin()
+	var arrow_source := _effect_origin() if is_instance_valid(ranger_fx) else Vector2.ZERO
 	var pilot := _readability_active()
 	var local_ranged := _readability_ranged()
 	var gart_hits: Array[Vector2] = []
@@ -2234,7 +2243,9 @@ func _attack_target() -> void:
 		contact.impact(position + combat_art_shift, contact.to_local(effect_center), primary_target.visual_role, not primary_target.alive)
 	elif primary_loss > 0.0:
 		ATTACK_VISUALS.spawn(visual_role, get_parent(), primary_target.position + primary_target.combat_art_shift)
-	if local_ranged:
+	if local_ranged and is_instance_valid(ranger_fx):
+		ranger_fx.contact(arrow_source, effect_center, primary_target, primary_loss)
+	elif local_ranged:
 		_ranged_fx.ranged_contact(visual_role, _effect_origin(), _readability_release_origin() + (_effect_origin() - global_position), effect_center, primary_loss > 0.0, false, primary_target)
 	elif pilot:
 		if visual_role == "gart":
@@ -2609,6 +2620,8 @@ func _play_hit_feedback(
 	source_role: String = "",
 	strong_hit: bool = false
 ) -> void:
+	if is_instance_valid(ranger_fx):
+		ranger_fx.withdraw()
 	_clear_gart_prep()
 	_clear_gart_contact()
 	hit_flash_time = 0.15 if strong_hit else 0.12
