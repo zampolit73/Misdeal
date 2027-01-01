@@ -187,30 +187,7 @@ func _build_room() -> void:
 var _chair_finish: ShaderMaterial
 
 func _build_throne() -> void:
-	if not roadside:
-		super._build_throne()
-		_chair_finish = (get_node("DealersStall") as SeatMesh).finish
-		return
-	# A low travelling backrest leaves the fields open beside the hood.
-	var seat := SeatMesh.new()
-	seat.name = "RoadChair"
-	seat.begin()
-	seat.block(Vector3(0,2.0,-3.92),Vector3(2.86,2.52,0.20),0)
-	seat.block(Vector3(0,2.15,-3.78),Vector3(2.48,2.06,0.10),1)
-	seat.block(Vector3(0,3.27,-3.89),Vector3(2.86,0.15,0.26),0,1.23)
-	seat.rod(Vector3(-1.43,3.31,-3.76),Vector3(1.43,3.31,-3.76),0.048,0,1.66)
-	for side: float in [-1.0,1.0]:
-		var post := Vector3(side*1.43,0.05,-3.81)
-		seat.shaft(post,0.123,0.148,3.31,0,1.28,8)
-		# A low, travel-sized version of the castle finial. Keep the sky
-		# visible under the valance and the leather clear of the clasps.
-		for y: float in [3.06,3.28]:
-			seat.shaft(Vector3(post.x,y,post.z),0.149,0.15,0.042,2,1.25,8)
-		seat.shaft(Vector3(post.x,3.36,post.z),0.148,0.111,0.081,0,1.52,8)
-		seat.shaft(Vector3(post.x,3.441,post.z),0.111,0.005,0.086,2,0.96,8)
-		_seat_seal(seat,Vector3(post.x,3.269,-3.652),0.122,0.21)
-	seat.brush.index()
-	seat.seal(STALL_FINISH)
+	var seat := _seat_mesh(roadside)
 	_chair_finish = seat.finish
 	add_child(seat)
 
