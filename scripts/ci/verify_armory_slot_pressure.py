@@ -19,7 +19,7 @@ def assert_equal(actual, expected, label):
         raise AssertionError(f"{label} differs from committed evidence")
 
 def current_evidence(name):
-    """Keep the archived 4.7 run intact. Only #171 Hunt outcomes changed."""
+    """Keep archived 4.7 data intact. #171 changes Hunt, B+C moves ally captions."""
     expected = read(BASE / name)
     armory = name == "cases.json"
     updates = read(BASE / "hunt171.json")[Path(name).stem]
@@ -27,7 +27,10 @@ def current_evidence(name):
     if armory:
         allowed.update({"event_count", "cancellations", "warnings", "normal_hits",
                         "ledger_sha256", "motion_sha256", "recovery_damage", "normal_damage"})
-        expected["summary"].update(caption_rects=570422, checks=387062)
+        # The 180-case replay on c418eb5c moved each hero's two overhead
+        # controls (name and HP) to the HUD. Keep an exact count for the
+        # remaining labels. battle_hybrid_check.gd verifies the new readouts.
+        expected["summary"].update(caption_rects=273510, checks=387062)
     else:
         allowed.update({"win", "downed"})
     assert len(updates) == (60 if armory else 8)

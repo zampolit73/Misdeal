@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/battle/planning/battle_*.gd'
       - 'scripts/dev/battle_hybrid_check.gd'
+      - 'scripts/dev/swarm_smoke.gd'
       - '.github/workflows/battle-hybrid.yml'
 permissions:
   contents: read
@@ -29,6 +30,13 @@ jobs:
           timeout 400 "$GODOT" --headless --fixed-fps 30 -s res://scripts/dev/battle_hybrid_check.gd -- /tmp/hybrid/headless 2>&1 | tee /tmp/hybrid/headless.log
           grep "HYBRID_PASS native=false act1=23 act2=22" /tmp/hybrid/headless.log
           if grep -E "ERROR:|SCRIPT ERROR|SHADER ERROR" /tmp/hybrid/headless.log; then exit 1; fi
+      - name: Check party medallions and enemy captions during timed arrivals
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME=/tmp/hybrid/swarm/profile
+          timeout 180 "$GODOT" --headless --fixed-fps 60 -s res://scripts/dev/swarm_smoke.gd 2>&1 | tee /tmp/hybrid/swarm.log
+          grep "Swarm F6 " /tmp/hybrid/swarm.log
+          if grep -E "ERROR:|SCRIPT ERROR" /tmp/hybrid/swarm.log; then exit 1; fi
       - name: Inspect real buttons, both resolutions and live waves
         run: |
           set -euo pipefail

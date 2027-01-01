@@ -116,8 +116,14 @@ func _launch(battle: Control, wave: int) -> void:
 		return
 	_check(folding and hud.is_visible_in_tree() and hud.collapse >= 0.99, "animated fold")
 	for role in expected:
-		_check(plan.executors.has(role) and plan.executors[role].orders == expected[role]
-			and plan.executors[role].wave == wave, "live orders " + str(role))
+		if not _check(plan.executors.has(role) and plan.executors[role].orders == expected[role]
+				and plan.executors[role].wave == wave, "live orders " + str(role)):
+			return
+		var portrait: Control = hud.cards[role]
+		var hero: Node = plan.executors[role].unit()
+		_check(not hero.name_label.is_visible_in_tree() and not hero.health_bar.is_visible_in_tree(), "duplicate ally captions " + role)
+		_check(portrait.get_node("Pendant").is_visible_in_tree() and portrait.get_node("LiveOrder").is_visible_in_tree(), "medallion hidden " + role)
+		_check(portrait._data.hero == plan.role_name(role) and portrait._data.max_hp == hero.max_hp and not portrait._health.is_empty(), "identity and HP " + role)
 	if encounter in ["grave_bell", "iron_wall", "act2_false_receipt"]:
 		for index in [1, 2, 0]:
 			if not await _click(selector.buttons[index], "speed " + str(index)):

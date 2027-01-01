@@ -74,10 +74,21 @@ func _run() -> void:
 					_check(actor.attack_interval == original.attack_interval, "Attack interval")
 				_check(is_finite(actor.travel_speed_limit) == (actor.team == 1), "Local crowd cap")
 			if early_clear:
-				_check(stage._blocks.size() == b.units.size(), "Ready at the first live frame")
+				# The opening troop keeps its arena bars. Hero names and HP
+				# travel with the B+C portraits during the camera push-in.
+				_check(stage._blocks.size() == size and plan.hybrid.cards.size() == 3
+					and stage._blocks.size() + plan.hybrid.cards.size() == b.units.size(), "Ready at the first live frame")
 				for actor: BattleUnit in b.units:
+					_check(stage._blocks.has(actor) == (actor.team == 1), "Caption lane " + actor.visual_role)
+					_check(actor.health_bar.is_visible_in_tree() == (actor.team == 1), "Health readout " + actor.visual_role)
+					if actor.team == 0:
+						var portrait: Control = plan.hybrid.cards[actor.visual_role]
+						_check(portrait.is_visible_in_tree() and portrait._data.hero == plan.role_name(actor.visual_role)
+							and portrait._data.hp == actor.hp, "Party readout " + actor.visual_role)
 					_check(is_equal_approx(actor.health_bar.modulate.a, 1.0), "Caption fade ended")
 				await _to_tick(b, 155)
+				for portrait: Control in plan.hybrid.cards.values():
+					_check(portrait.get_node("Pendant").is_visible_in_tree() and portrait.get_node("LiveOrder").is_visible_in_tree(), "Medallion at push-in")
 				var shot: Transform2D = stage._shot
 				_check(is_equal_approx(shot.x.x,1.17),"Push-in")
 				_check(stage._scouts.size() == size, "Approach silhouettes")
