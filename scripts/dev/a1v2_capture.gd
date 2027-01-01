@@ -47,9 +47,16 @@ func run() -> void:
 		assert(differences == 0, "Approved Table pixels changed outside apertures/control: " + str(differences))
 		memory.show()
 		memory.open_viewer()
-		await create_timer(0.3).timeout
+		# Capture the settled C+D reader, after the 0.40 s zoom from the table.
+		await create_timer(0.55).timeout
+		assert(memory.viewer.art.scale.is_equal_approx(Vector2.ONE))
+		assert(memory.viewer.tabs.size()==4)
+		assert(memory.viewer.heading.text=="%d / 24"%count)
 		await snap(out,"viewer_%d"%count)
-		memory.viewer._select(P.catalog()[0])
+		memory.viewer.tabs["chronicle"].pressed.emit()
+		assert(memory.viewer.fragments.size()==12)
+		memory.viewer.fragments["SG01"].pressed.emit()
+		assert(memory.viewer.selected_id=="SG01")
 		await snap(out,"selected_%d"%count)
 		var selected: String=memory.viewer.selected_id
 		var selected_page: int=memory.viewer.page

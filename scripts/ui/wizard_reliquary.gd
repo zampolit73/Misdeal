@@ -4,7 +4,7 @@ extends Control
 const VISUAL := preload("res://scripts/ui/wizard_archive_visual_v3.gd")
 const ART := preload("res://scripts/ui/artifact_art_catalog.gd")
 const STYLE := VISUAL.STYLE
-const CARD_SKIN := preload("res://scripts/class_select/class_select_card_skin.gd")
+const TYPOGRAPHY := preload("res://scripts/ui/misdeal_typography.gd")
 const LAYOUT := preload("res://assets/pixel/ui/wizard_archive_v21/layout_1280x720.json")
 const ART_PATH := "res://assets/pixel/ui/wizard_archive_v21/"
 const GOLD := VISUAL.GOLD
@@ -184,7 +184,7 @@ static func caption(parent: Control, area: Rect2, value: String, font_size: int,
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_font_size_override("font_size", font_size)
-	label.add_theme_font_override("font", CARD_SKIN.heading_font())
+	label.add_theme_font_override("font", TYPOGRAPHY.face())
 	put(parent, label, area)
 	return label
 
