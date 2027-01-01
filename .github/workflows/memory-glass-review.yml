@@ -1,0 +1,56 @@
+name: Memory glass review
+on:
+  push:
+    branches: ['visual/memory/chapel-v2']
+    paths: ['scripts/memory/**', 'assets/story/memory_v2/**', 'scripts/dev/memory_glass_review.gd', 'tests/unit/test_memory_viewer_chronicle.gd', '.github/workflows/memory-glass-review.yml']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: visual
+      - name: Check reading, table and live render
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/review
+          if ! command -v xvfb-run || ! command -v ffmpeg; then
+            sudo timeout 70 apt-get update -qq || true
+            sudo timeout 150 apt-get install -y --no-install-recommends xvfb libgl1-mesa-dri xauth ffmpeg
+          fi
+          export MISDEAL_MEMORY_REVIEW=1 XDG_DATA_HOME=/tmp/misdeal-memory-review
+          check() {
+            timeout 440 xvfb-run -a "$GODOT" --audio-driver Dummy --windowed --rendering-method gl_compatibility --fixed-fps 30 "$@" 2>&1
+          }
+          mode=()
+          if test -f scripts/memory/memory_light.gdshader; then
+            check --resolution 960x540 -s res://scripts/dev/memory_glass_review.gd -- --compact | tee /tmp/review/compact.log
+            grep MEMORY_PASS /tmp/review/compact.log
+          else
+            mode=(--before)
+          fi
+          check --resolution 1280x720 --write-movie /tmp/glass.avi -s res://scripts/dev/memory_glass_review.gd -- "${mode[@]}" | tee /tmp/review/record.log
+          grep MEMORY_PASS /tmp/review/record.log
+          ffmpeg -loglevel error -i /tmp/glass.avi -c:v libx264 -preset veryfast -crf 14 -pix_fmt yuv420p -c:a aac -movflags +faststart /tmp/review/glass.mp4
+          if grep -E 'SHADER ERROR|SCRIPT ERROR|Assertion failed|ERROR:' /tmp/review/*.log; then exit 1; fi
+      - name: Memory tests
+        if: always()
+        run: |
+          export XDG_DATA_HOME=/tmp/misdeal-memory-tests
+          timeout 180 "$GODOT" --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/unit/test_memory_viewer_chronicle.gd,res://tests/unit/test_a1v2_memory.gd -gexit 2>&1 | tee /tmp/review/gut.log
+          exit ${PIPESTATUS[0]}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: memory-glass
+          path: /tmp/review/
+          retention-days: 5
