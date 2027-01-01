@@ -55,6 +55,13 @@ func _apply() -> void:
 	for key: String in base_visibility:
 		table.get_node(key).visible = false if enabled else base_visibility[key]
 
+	# Camp stops are created before presentation selects the player's table.
+	if enabled and player_view and not menu_view and stage.has_node("FateCircle"):
+		var stop := table.get_node_or_null("CampStop")
+		if stop != null and stop.has_method("mount_relief"):
+			stop.mount_relief(stage)
+
+
 func _install_fate(stage: Node, deck: Node, offers: Array[Button]) -> void:
 	var script := load("res://scripts/table/fate_table_3d.gd") as GDScript
 	if script != null and script.can_instantiate():
