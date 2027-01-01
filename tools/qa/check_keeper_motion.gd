@@ -1,6 +1,6 @@
 extends SceneTree
-## WIZARD 2.6 B. Exercise the real garment, including the two fasteners
-## and the suspended stone. No rendered stage or campaign state required.
+## Lord of Fates. The one visible brooch is rigid. Both backing pins and
+## the suspended cloth centre must move the embroidered layers.
 const Dealer := preload("res://scripts/qa/dealer_body.gd")
 
 
@@ -37,16 +37,40 @@ func _run() -> void:
 	var skin := backing.skin
 	var cloth := actor.drape
 	var trim: MeshInstance3D = rig.get_node("KeeperRegalia")
-	var chain := trim.mesh.surface_get_arrays(0)
+	var cloak: MeshInstance3D = rig.get_node("ShoulderWrap")
 	var bound := PackedInt32Array([0,0,0])
-	for k in chain[Mesh.ARRAY_BONES].size():
-		var w: float = chain[Mesh.ARRAY_WEIGHTS][k]
-		if w<.999: continue
-		var joint := trim.skin.get_bind_bone(chain[Mesh.ARRAY_BONES][k])
-		var slot := cloth.chain_joints.find(joint)
-		if slot>=0: bound[slot] += 1
-	if bound.has(0) or skin.get_bind_bone(skin.get_bind_count()-1)!=cloth.joints[20]:
-		push_error("Missing trim or shoulder binding")
+	var layers := PackedInt32Array([0,0,0,0])
+	for piece: MeshInstance3D in [trim,cloak]:
+		var data := piece.mesh.surface_get_arrays(0)
+		var positions: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+		var bones: PackedInt32Array = data[Mesh.ARRAY_BONES]
+		var markers: PackedVector2Array = data[Mesh.ARRAY_TEX_UV2] if piece==cloak else PackedVector2Array()
+		var weights: PackedFloat32Array = data[Mesh.ARRAY_WEIGHTS]
+		for i in positions.size():
+			var total := 0.
+			for k in range(i*4,i*4+4):
+				var w := weights[k]
+				if w<=0.: continue
+				total += w
+				var bone := piece.skin.get_bind_bone(bones[k])
+				var slot := cloth.chain_joints.find(bone)
+				if piece==trim and (slot!=0 or w<.999 or positions[i].x>=0.):
+					push_error("Seal slipped from the left shoulder")
+					quit(1)
+					return
+				if piece==cloak and slot>=0 and w>=.999:
+					bound[slot] += 1
+			# Four normalized 16-bit weights can each lose one unit.
+			if not positions[i].is_finite() or absf(total-1.)>4.0/65535.0:
+				push_error("Invalid shoulder vertex or skin weights")
+				quit(1)
+				return
+			if piece==cloak:
+				var marker := markers[i]
+				layers[roundi(marker.x)] += 1
+	print("KEEPER_PELERINE leaves=",layers," supports=",bound)
+	if layers.has(0) or bound.has(0) or skin.get_bind_bone(skin.get_bind_count()-1)!=cloth.joints[20]:
+		push_error("Missing cloth layers or shoulder binding")
 		quit(1)
 		return
 	var failures := 0

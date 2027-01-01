@@ -233,6 +233,26 @@ float stitch_line(float d,float w){
 	float aa=max(0.0002,0.52*fwidth(d));
 	return (1.0-smoothstep(max(w-aa,0.0),w+aa,abs(d)))*min(1.0,w/aa);
 }
+// Six jacquard repeats encircle each cuff. A club occupies two repeats,
+// centred on the outer face of each turned hand. The vines meet the
+// next medallion at a shared lozenge. Filter before wrapping the seam.
+float fate_cuff(vec2 uv){
+	float center=2.17+0.16*handed;
+	vec2 q=vec2(abs(fract((uv.x-center)*0.5+0.5)-0.5),uv.y-0.5);
+	float aa=clamp(0.49*length(fwidth(uv)*vec2(0.5,1.0)),0.004,0.18);
+	float lobes=min(length(q-vec2(0.0,0.121)),length(q-vec2(0.086,-0.005)))-0.091;
+	float stem=max(q.x-0.024-1.54*pow(max(0.0,-q.y-0.050),2.0),abs(q.y+0.105)-0.114);
+	float club=1.0-smoothstep(-aa,aa,min(lobes,stem));
+	float spine=abs(q.y)-0.416;
+	float band=stitch_line(spine,0.024)+0.57*stitch_line(spine+0.066,0.010);
+	float vine=abs(q.y)-0.204+0.118*sin(10.4*(q.x-0.22));
+	float curl=stitch_line(vine,0.014)*smoothstep(0.06,0.17,q.x)*(1.0-smoothstep(0.38,0.45,q.x));
+	float leaf=length((vec2(q.x,abs(q.y))-vec2(0.34,0.208))*vec2(0.59,1.0));
+	curl+=0.84*(1.0-smoothstep(0.032-aa,0.032+aa,leaf));
+	float pip=0.5-q.x+0.66*abs(q.y);
+	float diamond=1.0-smoothstep(0.080-aa,0.080+aa,pip);
+	return clamp(max(band,club)+curl+diamond,0.0,1.0);
+}
 // Half of the original split lozenge. Sample the continuous pattern
 // piece, not a projected decal. Ignore the binding strip below v=0.9.
 vec3 couching(vec2 uv){
@@ -661,6 +681,15 @@ void fragment(){
 			EMISSION=mix(EMISSION,facing_color*satin_light,facing_mask);
 			ROUGHNESS=mix(ROUGHNESS,0.74-0.17*round_lip,facing_mask);
 			SPECULAR=mix(SPECULAR,0.10+0.12*round_lip,facing_mask);
+		}else if(mantle_pattern==2){
+			float gold=fate_cuff(UV);
+			vec3 ground=vec3(0.118,0.047,0.114)*(0.75+0.35*nap+0.18*brushed);
+			vec3 braid_gold=antique*vec3(0.78,0.95,0.83);
+			ALBEDO=mix(ground,braid_gold*0.62,gold);
+			EMISSION=hollow*(ground*(0.62+0.35*rake)+braid_gold*gold*(0.28+0.43*rake+0.30*polish));
+			ROUGHNESS=mix(0.84,0.51,gold);
+			METALLIC=0.26*gold;
+			SPECULAR=0.12+0.15*gold;
 		}else{
 			// Retain the original jacquard. Pick out the low-contrast
 			// couching threads against an oxblood satin foundation.
@@ -736,22 +765,28 @@ void fragment(){
 			if(hood>0.5){
 				float crest_u=abs(UV.x);
 				float crest_v=-UV.y;
-				float crest_y=crest_v-0.676-0.15*crest_u;
-				float crest_diamond=crest_u/0.208+abs(crest_y)/0.197;
+				// Recut the original split seal on the straight grain. Keep
+				// only the lozenge, leaving the velvet over the temples plain.
+				vec2 seal_cut=vec2(crest_u*1.22,(crest_v-0.751)*1.61+0.676);
+				float crest_y=seal_cut.y-0.676-0.15*seal_cut.x;
+				float crest_diamond=seal_cut.x/0.208+abs(crest_y)/0.197;
 				float crest_bed=1.0-smoothstep(0.97,1.08,crest_diamond);
-				float crest_taper=smoothstep(0.095,0.30,crest_u)*(1.0-smoothstep(1.63,2.21,crest_u));
-				float crest_ribbon=smoothstep(0.755,0.797,crest_v)*(1.0-smoothstep(0.832,0.868,crest_v))*crest_taper;
-				float crest_braid=stitch_line(crest_v-0.840,0.006)+0.74*stitch_line(crest_v-0.778,0.004);
-				float crest_stitch=35.0*crest_u+5.2*crest_v;
-				float crest_dash_lod=1.0-smoothstep(0.18,0.53,fwidth(crest_stitch));
-				float crest_laid=0.59+0.39*cos(6.283185*crest_stitch)*crest_dash_lod;
-				crest_braid+=stitch_line(crest_v-0.809,0.007)*crest_laid;
-				float crest_spine=stitch_line(crest_u-0.009,0.0046)*(1.0-smoothstep(0.46,0.52,crest_v));
+				float crest_taper=smoothstep(0.025,0.112,crest_u)*(1.0-smoothstep(1.55,1.91,crest_u));
+				// Two couched threads enclose a narrow winding vine. The
+				// arclength coordinate follows the lip as the hood flexes.
+				float ribbon_v=crest_v-0.906;
+				float crest_ribbon=(1.0-smoothstep(0.055,0.067,abs(ribbon_v)))*crest_taper;
+				float crest_braid=stitch_line(abs(ribbon_v)-0.060,0.0058);
+				float vine=26.0*crest_u;
+				float stem=stitch_line(ribbon_v-0.026*sin(vine),0.010);
+				float leaf=stitch_line(ribbon_v+0.014*sin(vine),0.013)*pow(abs(sin(vine)),3.0);
+				crest_braid+=(stem+leaf)*(1.0-smoothstep(0.65,2.8,fwidth(vine)));
+				float crest_spine=stitch_line(crest_u-0.008,0.005)*(1.0-smoothstep(0.612,0.638,crest_v));
 				float crest_seam=crest_spine*smoothstep(0.023,0.32,crest_v);
-				vec3 thread_mask=couching(UV);
+				vec3 thread_mask=couching(vec2(seal_cut.x,-seal_cut.y))*(1.0-smoothstep(1.05,1.23,crest_diamond));
 				float crest_medal=1.0-smoothstep(0.19,0.255,crest_diamond);
-				float crest_silk=max(crest_bed,crest_ribbon);
-				float brass_weight=clamp(thread_mask.r+0.57*crest_braid*crest_taper+0.72*crest_seam,0.0,1.0);
+				float crest_silk=max(crest_bed,0.24*crest_ribbon);
+				float brass_weight=clamp(thread_mask.r+crest_braid*crest_taper+0.82*crest_seam,0.0,1.0);
 				float crest_recess=thread_mask.b*(1.0-0.89*crest_medal);
 				// The needle enters at the darker edge. Slope and silk grain
 				// modulate both the diffuse response and the glancing glint.
@@ -760,14 +795,15 @@ void fragment(){
 				NORMAL=normalize(NORMAL+vec3(0.35*crest_slope,0.0));
 				float crest_glint=clamp(0.84+0.39*crest_slope.y-0.25*crest_slope.x+0.18*rib+0.29*brushed,0.36,1.38);
 				float metallic=reflectance*crest_glint;
-				vec3 yarn_color=brass_weight*copper+thread_mask.g*vec3(0.35,0.31,0.22);
+				vec3 yarn_color=brass_weight*copper*vec3(1.15,1.24,1.18)+thread_mask.g*vec3(0.35,0.31,0.22);
 				vec3 crest_ruby=vec3(0.37,0.028,0.041)*crest_medal*(0.61+0.42*smoothstep(-0.031,0.024,crest_y));
 				crest_ruby+=vec3(0.50,0.24,0.103)*crest_medal*stitch_line(crest_y-0.45*crest_u+0.012,0.005);
 				vec3 crest_padded=claret*crest_silk*(0.90+0.57*crest_bed+0.15*rib)+crest_ruby;
 				float hollow_cut=(1.0-0.45*crest_silk)*(1.0-0.54*crest_recess);
-				ALBEDO=ALBEDO*hollow_cut+crest_padded*0.61+0.57*yarn_color*crest_glint;
-				EMISSION=EMISSION*hollow_cut+crest_padded*0.59*face_key;
-				EMISSION+=hollow*yarn_color*(0.095+0.94*metallic);
+				vec3 plum=vec3(1.18,0.82,0.81);
+				ALBEDO=ALBEDO*plum*hollow_cut+crest_padded*0.61+0.57*yarn_color*crest_glint;
+				EMISSION=EMISSION*plum*hollow_cut+crest_padded*0.59*face_key;
+				EMISSION+=hollow*yarn_color*(0.095+0.94*metallic)+crest_taper*crest_braid*copper*(0.106+0.13*reflectance);
 				ROUGHNESS=mix(ROUGHNESS,0.43,brass_weight);
 				if(sunrise.x>0.0){
 					// The pavilion throws a warm cast onto the top of the hood.
@@ -828,6 +864,18 @@ void fragment(){
 		vec2 pile_slope=vec2(-dFdx(brocatelle),dFdy(brocatelle));
 		NORMAL=normalize(NORMAL+vec3(0.21*pile_slope,0.0));
 		ROUGHNESS=clamp(ROUGHNESS-0.13*brocatelle-0.074*lips,0.48,1.0);
+		if(sleeve>0.5){
+			// Dark plum pile absorbs the broad blue return. Only the
+			// pressed leaves of the damask and the ridge catch the rim.
+			float floral=figured_pile(vec2(10.0*p.x,8.0*p.y+0.28*sin(p.x*18.84956)));
+			vec3 plum=vec3(0.101,0.042,0.094)*(0.80+0.34*jacquard+0.34*floral);
+			float roll_lightness=hollow*clamp(0.69+0.32*gather+0.32*plush,0.21,1.34);
+			float outer=1.0-smoothstep(0.873,0.902,p.y);
+			ALBEDO=mix(ALBEDO,ALBEDO*0.39+plum*roll_lightness,outer);
+			EMISSION=mix(EMISSION,EMISSION*vec3(0.41,0.32,0.34)+plum*bright*roll_lightness,outer);
+			ROUGHNESS=max(ROUGHNESS,0.77*outer);
+			SPECULAR*=1.0-0.56*outer;
+		}
 	}
 	if(mantle_pattern==3 && hood<.5){
 		vec3 stain=mix(vec3(.88,.81,.80),vec3(1.10,1.02,.92),smoothstep(.05,.81,damask_lift));

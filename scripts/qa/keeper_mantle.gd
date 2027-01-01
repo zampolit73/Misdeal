@@ -30,6 +30,10 @@ static func lapel(p: Vector3, original: Vector3, cut: String) -> Vector3:
 	p.x += side*(w-edge)*fit
 	p.y = lerpf(p.y,hem,fit*front*smoothstep(.43,.78,x))
 	p.z -= (.39 if cut=="A" else .335)*fold*fit
+	if cut=="B":
+		# Hide the previous lapel seam beneath the outer embroidered leaf.
+		var inset := front*smoothstep(.39,.64,x)*(1.-smoothstep(1.23,1.53,p.y))
+		p.z -= .15*inset
 	if cut=="C":
 		p.z += .046*sin(37.*t+1.6*side)*front*fit*smoothstep(.35,.8,x)
 	return p
@@ -43,7 +47,11 @@ static func seat(data: Array, cut: String) -> void:
 		var pin := Vector3(.683*s,1.274-.010*s,.946+.009*s)
 		var center := Vector3(.614*s,1.267,.973)
 		var size := 1.
-		if cut=="A":
+		if cut=="B":
+			# Recess the original backing pins under the new shoulder fabric.
+			center.z = .694
+			size = .65
+		elif cut=="A":
 			center = Vector3(.566*s,1.251,.963)
 			size = .77
 		elif cut=="C":
@@ -83,7 +91,7 @@ static func wrap(p: Vector3, u: float, v: float, cut: String) -> Vector3:
 	return p
 
 
-# The stole, belcher chain and tied charms are three alternative pieces
+# The stole, side clasp and tied charms are three alternative pieces
 # of the same costume. Bake one skinned surface per outfit, no scene
 # lights, unlit decals, separate physics bodies or per-frame rebuild.
 const GOLD := Color(.54,.273,.074)
@@ -94,17 +102,17 @@ const LINING := Color(.042,.013,.024)
 var brush := SurfaceTool.new()
 var vertex_count := 0
 var spine: int
-var suspended := false
+var pinned := false
 var brooch: Array[int] = []
 
 
 func _vertex(p: Vector3, n: Vector3, dye: Color, metal := 1.) -> void:
 	var side := 0 if p.x<0. else 1
 	var w := .82*smoothstep(.15,.55,absf(p.x))*smoothstep(.41,1.23,p.y)
-	if suspended:
-		# Skin the links along the span. All garnet facets move as
-		# a single rigid drop, both end rings follow the actual pins.
-		w = smoothstep(.118,.608,absf(p.x))
+	if pinned:
+		# Cast the entire aigrette on the left clavicle as one rigid piece.
+		side = 0
+		w = 1.
 	brush.set_bones(PackedInt32Array([spine,brooch[side],0,0]))
 	brush.set_weights(PackedFloat32Array([1.-w,w,0.,0.]))
 	brush.set_color(Color(dye.r,dye.g,dye.b,metal))
@@ -181,33 +189,37 @@ func _stole(s: float) -> void:
 		_inlay(at+Vector3.BACK*.026,.016,.034,WIRE if j%2==0 else RUBY)
 
 
-func _chain(t: float, sag: float) -> Vector3:
-	var a := 1.-t*t
-	return Vector3(.614*t,1.255-sag*a,.989+.188*sqrt(maxf(0.,a)))
-
-
 func _keeper() -> void:
-	for strand in 2:
-		var sag := .44+.147*strand
-		var count := 38+6*strand
-		for i in count:
-			var t := (i+.5)*2./count-1.
-			var p := _chain(t,sag)
-			var d := _chain(t+1./count,sag)-_chain(t-1./count,sag)
-			var n := Vector3.BACK.cross(d).normalized()
-			if i%2==0: n = n.rotated(d.normalized(),1.017)
-			var ring := PackedVector3Array()
-			for k in 13:
-				var a := TAU*k/12.
-				ring.append(p+d*.68*cos(a)+n*(.015+.003*strand)*sin(a))
-			_cord(ring,.006+.001*strand,WIRE if i%2 else GOLD,5)
-	for s: float in [-1.,1.]:
-		_inlay(_chain(s*.502,.587)+Vector3(0.,-.033,.024),.028,.051,BRONZE)
-	var center := Vector3(0.,.667,1.185)
-	_inlay(center,.108,.174,BRONZE)
-	_inlay(center+Vector3.BACK*.043,.082,.135,BRONZE)
-	_inlay(center+Vector3.BACK*.084,.054,.096,RUBY)
-	_inlay(center+Vector3(0.,-.212,.008),.024,.050,WIRE)
+	var hub := preload("res://scripts/qa/keeper_pelerine.gd").PIN
+	# Interlaced outer bezels, four pierced leaves and a round wax seal.
+	_inlay(hub,.126,.161,BRONZE)
+	for side in 4:
+		var axis := Vector3(cos(PI*.5*side),sin(PI*.5*side),0.)
+		var across := Vector3.BACK.cross(axis)
+		var leaf := PackedVector3Array()
+		for k in 19:
+			var a := TAU*k/18.
+			var point := hub+axis*(.089+.062*cos(a))+across*(.039*sin(a))
+			leaf.append(point+Vector3.BACK*.05)
+		_cord(leaf,.011,GOLD,6)
+		_inlay(hub+axis*.13+Vector3.BACK*.045,.027,.033,WIRE)
+	for ring in 3:
+		var path := PackedVector3Array()
+		for k in 33:
+			var a := TAU*k/32.
+			var r: float = [.079,.069,.053][ring]
+			var point := Vector3(cos(a),sin(a),0.)*r
+			path.append(hub+point+Vector3.BACK*(.069+ring*.012))
+		_cord(path,.009,WIRE if ring==0 else (BRONZE if ring==1 else GOLD),6)
+	for i in 24:
+		var a := TAU*i/24.
+		var b := TAU*(i+1)/24.
+		var idx := vertex_count
+		var n := Vector3(.48*cos(a),.48*sin(a),1.).normalized()
+		_vertex(hub+Vector3.BACK*.122,n,RUBY*.84)
+		_vertex(hub+Vector3(.055*cos(a),.055*sin(a),.092),n,RUBY*.55)
+		_vertex(hub+Vector3(.055*cos(b),.055*sin(b),.092),n,RUBY*.55)
+		for j in 3: brush.add_index(idx+j)
 
 
 func _prophet() -> void:
@@ -228,10 +240,8 @@ static func trim(actor: Node3D, cut: String) -> void:
 	for side in 2:
 		atelier.brooch.append(actor.drape.joints[side*actor.drape.PANEL+8])
 	if cut=="B":
-		atelier.suspended = true
-		atelier.spine = actor.drape.chain_joints[2]
-		for side in 2:
-			atelier.brooch[side] = actor.drape.chain_joints[side]
+		atelier.pinned = true
+		atelier.brooch[0] = actor.drape.chain_joints[0]
 	atelier.brush.begin(Mesh.PRIMITIVE_TRIANGLES)
 	match cut:
 		"A":
@@ -251,6 +261,7 @@ static func trim(actor: Node3D, cut: String) -> void:
 	satin.shader.code = """
 shader_type spatial;
 render_mode cull_disabled;
+uniform bool cast_seal;
 varying vec3 rest_position;
 void vertex(){rest_position=VERTEX;}
 void fragment(){
@@ -270,8 +281,12 @@ void fragment(){
 	ROUGHNESS=.91-.47*metal;
 	EMISSION=tint*(.19+.57*loft+.82*glint*metal)+flash*metal*vec3(.25,.185,.126);
 	EMISSION+=ruby*vec3(.073,.004,.0)*max(n.x,0.0);
+	if(cast_seal){
+		EMISSION+=mix(vec3(.51,.29,.096),vec3(.39,.046,.019),ruby)*(.57+.55*loft+.21*glint);
+	}
 }
 """
+	satin.set_shader_parameter("cast_seal",cut=="B")
 	piece.material_override = satin
 	actor.rig.add_child(piece)
 	print("KEEPER_CUT ",cut," ",piece.mesh.get_faces().size()/3," trim triangles")

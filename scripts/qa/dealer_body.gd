@@ -161,14 +161,22 @@ func _hood_cut(p: Vector3) -> Vector3:
 	var forward := smoothstep(0.48,1.0,p.z)
 	var spine := exp(-pow(p.x*4.7,2.0))
 	var arch := p
-	arch.x -= signf(p.x)*smoothstep(0.21,0.59,absf(p.x))*(0.056+0.021*forward)
-	arch.y += 0.032*crown*spine-0.052*crown+0.024*p.x*(1.0-hood)
-	arch.y -= forward*(0.023+0.035*spine)
-	arch.z += forward*(0.084+0.044*spine)-0.055*crown
+	var side := smoothstep(0.14,0.54,absf(p.x))
+	# Round the cap over the skull. Carry the lip forward independently
+	# of the cheek returns, keeping the edge clear of the moving brows.
+	var visor := forward*smoothstep(1.96,2.28,p.y)
+	arch.x -= signf(p.x)*side*(0.027+0.018*crown)
+	arch.y += (0.032+0.012*spine)*crown+0.024*p.x*(1.0-hood)
+	var sweep := exp(-pow((absf(p.x)-0.123)*8.0,2.0))
+	arch.y += visor*(0.052-0.037*spine+0.021*sweep)-forward*0.008
+	arch.z += forward*(0.084+0.044*spine)+visor*(0.033+0.040*spine)-0.026*crown
 	var q := arch if hood>=1.0 else _collar_cut(p).lerp(arch,hood)
 	var binding := smoothstep(0.65,0.87,p.z)*smoothstep(1.52,1.74,p.y)
 	var taper := exp(-pow((p.y-1.766)*5.65,2.0))
-	q.x -= smoothstep(0.05,0.22,absf(p.x))*signf(p.x)*binding*taper*0.061
+	# Release the bias below the temples into a bell above the collar.
+	# Keep the neck seam and the shoulder contact field undisturbed.
+	var flare := smoothstep(1.52,1.81,p.y)*(1.0-smoothstep(1.88,2.27,p.y))
+	q.x += signf(p.x)*side*(0.078*binding*flare+0.048*forward*hood)
 	q.z += 0.016*taper*binding
 	# Fold running diagonally behind the band, fading into the crown.
 	var fall := p.y+0.48*p.z+0.10*p.x
@@ -185,8 +193,8 @@ func _hood_cut(p: Vector3) -> Vector3:
 	var tuck := 0.031*exp(-pow(dart*13.0,2.0))-0.019*exp(-pow((dart-0.102)*18.0,2.0))
 	q += tension*tuck*Vector3(signf(p.x),-0.24,0.51)
 	# Soften the pointed ridgeline without narrowing the face aperture.
-	q.y -= 0.014*spine*crown*exp(-pow(p.x*9.0,2.0))
-	q.z += 0.011*crown*sin(p.x*12.0+2.0*p.z)*spine
+	q.y -= 0.020*spine*crown*exp(-pow(p.x*8.0,2.0))
+	q.z += 0.016*crown*cos(p.x*9.0)*spine
 	# Compress the far panel into the seam, leaving the brow opening clear.
 	var pull_line := p.y+0.31*p.z+0.26*absf(p.x)-2.64+0.052*p.x
 	var tension_fold := exp(-pow(pull_line*6.9,2.0))-0.74*exp(-pow((pull_line+0.133)*9.0,2.0))
@@ -290,6 +298,16 @@ func _sleeve_cut(p: Vector3) -> Vector3:
 	var bell := smoothstep(0.36,0.80,p.z)*(1.0-smoothstep(0.92,1.19,p.z))
 	fitted.y -= 0.048*upper*smoothstep(0.79,1.32,p.y)
 	fitted.y += 0.023*bell*smoothstep(0.47,0.84,p.y)
+	if mantle_cut=="B":
+		# Carry the cuff's rear welt up the forearm. Its front edge and
+		# turned lining stay at the hand. The same field tapers the velvet
+		# and its separate sewn cords without cutting the original skin.
+		var reach := smoothstep(0.39,1.11,p.z)*(1.0-smoothstep(1.17,1.37,p.z))
+		var taper := smoothstep(0.27,0.73,p.z)*(1.0-smoothstep(1.01,1.28,p.z))
+		var axis := 1.25+0.37*p.z
+		fitted.x -= sign_x*(0.102*reach+0.18*(x-axis)*taper)
+		fitted.y += 0.084*reach-0.14*(p.y-0.55)*taper
+		fitted.z -= 0.185*reach
 	return fitted
 
 func _cut_piece(p: Vector3, mantle: bool, sleeve: bool) -> Vector3:
@@ -2033,6 +2051,10 @@ func _wrap_point(u: float, v: float) -> Vector3:
 
 func _fit_wrap() -> void:
 	if rig.get_node_or_null("ShoulderWrap")!=null:
+		return
+	if mantle_cut=="B":
+		collar_material = preload("res://scripts/qa/keeper_pelerine.gd").build(self)
+		MantleStudy.trim(self,mantle_cut)
 		return
 	var brush := SurfaceTool.new()
 	brush.begin(Mesh.PRIMITIVE_TRIANGLES)

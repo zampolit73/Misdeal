@@ -206,8 +206,8 @@ static func _seated_fold(p: Vector3) -> Vector3:
 
 
 func _seat_keeper() -> void:
-	# The Keeper's double chain hangs from the clasps under gravity.
-	# Only the other cuts use long cloth trim that extends below the rim.
+	# The Lord of Fates seal is rigid on the upper left panel. Only the
+	# other costumes have separate regalia extending toward the table.
 	var layers := ["Mantle","Mantlet","Cowl","ShoulderWrap"]
 	if body_study.mantle_cut != "B":
 		layers.append("KeeperRegalia")
