@@ -24,7 +24,7 @@ class Reading(unittest.TestCase):
         for alias, name in zip(reading.ALIASES, shared.ROLES, strict=True):
             path = f"{shared.SOURCE}/{name}/SKILL.md"
             skill = shared.git("show", "HEAD:" + path).decode()
-            self.assertIn("**Misdeal · 7.4**", skill)
+            self.assertIn("**Misdeal · 7.5**", skill)
             self.assertIn(tips[alias], skill)
             self.assertIn("--role " + alias + "`", skill)
             for index, topic in enumerate(design.KEYS):

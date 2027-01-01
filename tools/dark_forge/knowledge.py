@@ -15,11 +15,18 @@ if not (ROOT/"sources.json").is_file():
 ROOT = Path(os.getenv("DF_KNOWLEDGE_ROOT", str(ROOT))).resolve()
 
 
+BOOKS_FOLDER = None
+
+
 def configure(root):
-    global FOLDER, CAT, REG, NAMES
+    global FOLDER, CAT, REG, NAMES, BOOKS_FOLDER
     require((root/"sources.json").is_file(), f"Missing library at {root}. See docs/knowledge/README.md")
     config = json.loads((root/"sources.json").read_text(encoding="utf8"))
     FOLDER, CAT, REG, NAMES = (config[k] for k in ("folder","catalog","registry","names"))
+    BOOKS_FOLDER = config.get("books_folder")
+    if BOOKS_FOLDER is not None:
+        require(isinstance(BOOKS_FOLDER, str) and re.fullmatch(r"[\w-]+", BOOKS_FOLDER),
+                "Invalid private book folder")
     for fid in (FOLDER, CAT, REG, *NAMES):
         require(re.fullmatch(r"[\w-]+", fid), "Invalid ID")
     require(set(NAMES.values())=={"ART_STANDARD","SELECTION","RESEARCH_HISTORY"}, "Invalid names")
@@ -52,6 +59,7 @@ def api(path, raw=False, **params):
 
 def inventory():
     folders, items = [FOLDER], []
+    found_books = False
     while folders:
         parent = folders.pop()
         token = ""
@@ -61,6 +69,12 @@ def inventory():
                        fields="nextPageToken,incompleteSearch,files(id,name,mimeType,modifiedTime)")
             require(not data.get("incompleteSearch"), "Incomplete Drive listing")
             for f in data["files"]:
+                # Binary originals have a separate, hash-checked catalog.
+                if f["id"] == BOOKS_FOLDER:
+                    require(parent == FOLDER and f["mimeType"] == "application/vnd.google-apps.folder"
+                            and f["name"] == "DARK FORGE — Books", "Unexpected books folder")
+                    found_books = True
+                    continue
                 if f["mimeType"].endswith(".folder"):
                     folders.append(f["id"])
                 items.append(dict(id=f["id"], parent=parent, title=f["name"],
@@ -68,6 +82,7 @@ def inventory():
             token = data.get("nextPageToken")
             if not token:
                 break
+    require(not BOOKS_FOLDER or found_books, "Missing private books folder")
     return sorted(items, key=lambda x:x["id"])
 
 
@@ -233,6 +248,9 @@ if __name__ == "__main__":
     configure(args.root if args.command in ("check","find") else ROOT)
     if args.command=="check":
         check(args.root)
+        if BOOKS_FOLDER:
+            from books import check_private
+            check_private(args.root)
     elif args.command=="find":
         require(args.term and all(t.strip() for t in (args.term, *args.also)) and args.limit>0, "Specify query and positive limit")
         find(args.root, args.term, args.limit, args.also)
@@ -248,6 +266,13 @@ if __name__ == "__main__":
         for f in ("sources.json","README.md",".gitattributes"):
             if (ROOT/f).is_file():
                 (args.root/f).write_bytes((ROOT/f).read_bytes())
+        if BOOKS_FOLDER:
+            from books import check_private
+            check_private(ROOT)
+            (args.root/"books").mkdir()
+            for file in ("catalog.json", "INDEX.md"):
+                (args.root/"books"/file).write_bytes((ROOT/"books"/file).read_bytes())
+            check_private(args.root)
         if old:
             new = json.loads(read(args.root/"manifest.json"))
             missing = {x["path"] for x in old["files"]}-{x["path"] for x in new["files"]}

@@ -22,11 +22,15 @@ EXPECTED = {f"{book}{n:02d}": (book, n)
 
 
 def load(path, keys):
+    return parse(path.read_text(encoding="utf-8"), keys)
+
+
+def parse(text, keys):
     routes, tips, notes = {}, {}, {}
     expected = EXPECTED.keys()
     folders = dict(zip(ALIASES, ROLES))
     header = False
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in text.splitlines():
         if not line.startswith("| "):
             continue
         if not line.endswith(" |") or " |  " in line or "  |" in line or "\t" in line:
@@ -78,9 +82,7 @@ def load(path, keys):
     return routes, tips, notes
 
 
-def select(path, keys, role, topics, full, *, book=None, emit=print):
-    if book is not None and (book not in BOUNDS or topics or full):
-        raise ValueError("Use --book with a single edition code and --role only")
+def aliases(role):
     roles = {}
     for name in role.split(","):
         if name in ROLES:
@@ -88,15 +90,21 @@ def select(path, keys, role, topics, full, *, book=None, emit=print):
         if name not in ALIASES:
             raise ValueError("Use --role " + " / ".join(ALIASES))
         roles[name] = None
+    return list(roles)
+
+
+def select(path, keys, role, topics, full, *, book=None, emit=print):
+    books = list(dict.fromkeys(book.split(","))) if book is not None else []
+    if books and (not set(books) <= BOUNDS.keys() or topics or full):
+        raise ValueError("Use --book CODE[,CODE] with --role only")
+    roles = aliases(role)
     routes, tips, notes = load(path, keys)
     # One copy of each exercise, even for overlapping disciplines or roles.
     selected = {}
     for name in roles:
         codes = routes[name]
-        if book:
-            codes = [code for code in codes if code.startswith(book)]
-            if not codes:
-                raise ValueError(f"No {book} exercise for {name}")
+        if books:
+            codes = [code for code in codes if code[:2] in books]
         elif topics:
             codes = [codes[keys.index(key)] for key in dict.fromkeys(topics)]
         else:
@@ -106,6 +114,10 @@ def select(path, keys, role, topics, full, *, book=None, emit=print):
                 continue
         for code in codes:
             selected.setdefault(code, []).append(name)
+    # Preserve per-edition CLI order for byte-identical bundled requests.
+    if len(books) > 1:
+        order = {key: i for i, key in enumerate(books)}
+        selected = dict(sorted(selected.items(), key=lambda pair: order[pair[0][:2]]))
     for code, names in selected.items():
         pages, title, trial = notes[code]
         source = "EPUB §" if code.startswith("CH") else "PDF"

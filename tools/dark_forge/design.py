@@ -1,4 +1,4 @@
-"""DARK FORGE 7.4. Select a design experiment locally, without changing scope or QA."""
+"""DARK FORGE 7.5. Select a design experiment locally, without changing scope or QA."""
 import json
 from pathlib import Path
 import re
@@ -152,7 +152,7 @@ def argument_parser():
     parser.add_argument("--root", type=Path, help="Private snapshot with --refs")
     parser.add_argument("--list", action="store_true", help="List the ten disciplines")
     parser.add_argument("--role", help="One role or comma-separated aliases, e.g. designer,qa")
-    parser.add_argument("--book", help="Filter a role brief by edition, e.g. --role ui --book TC")
+    parser.add_argument("--book", help="Filter roles by one or more editions, e.g. --role ui --book TC,BA")
     return parser
 
 
