@@ -1,11 +1,22 @@
 extends SceneTree
-## WIZARD 2.5 B. Exercise the real garment, including the two fasteners
+## WIZARD 2.6 B. Exercise the real garment, including the two fasteners
 ## and the suspended stone. No rendered stage or campaign state required.
 const Dealer := preload("res://scripts/qa/dealer_body.gd")
 
 
 func _initialize() -> void:
 	_run.call_deferred()
+
+
+# Check both sides of the actual fitted body at the table edge and ribs.
+# Monitor the cap on each articulated sleeve separately from the backing.
+func _envelope(piece: MeshInstance3D, low: float, high: float) -> Vector2:
+	var width := Vector2.ZERO
+	var points: PackedVector3Array = piece.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	for p in points:
+		if p.y>=low and p.y<=high:
+			width = width.max(Vector2(-p.x,p.x))
+	return width
 
 
 func _run() -> void:
@@ -39,6 +50,16 @@ func _run() -> void:
 		quit(1)
 		return
 	var failures := 0
+	var waist := _envelope(backing,.06,.38)
+	var ribs := _envelope(backing,.83,1.05)
+	var caps := Vector2(_envelope(rig.get_node("SleeveL"),1.19,1.40).x,
+		_envelope(rig.get_node("SleeveR"),1.19,1.40).y)
+	print("KEEPER_PROFILE waist=",waist," ribs=",ribs," caps=",caps)
+	for side in 2:
+		if waist[side]<.59 or waist[side]>.70 or ribs[side]-waist[side]<.08:
+			failures += 1
+		if ribs[side]<.74 or ribs[side]>.86 or caps[side]<1.22 or caps[side]>1.43:
+			failures += 1
 	# These are shared-pose tests of the 24 story bindings. Prop geometry,
 	# keyboard confirmation and receipts are exercised in the live takes.
 	for story: String in actor.event_arms.WEIGHT:
