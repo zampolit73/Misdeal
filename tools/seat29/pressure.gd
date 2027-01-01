@@ -7,9 +7,9 @@ func _initialize() -> void:
 func shoot() -> void:
 	var camera := Camera3D.new()
 	root.add_child(camera)
-	camera.position=Vector3(1.31,2.61,-2.79)
-	camera.look_at(Vector3(-0.08,2.285,-3.713))
-	camera.fov=28.0
+	camera.position=Vector3(0.69,2.895,-2.54)
+	camera.look_at(Vector3(-0.531,2.506,-3.713))
+	camera.fov=31.8
 	camera.current=true
 	var preset := Environment.new()
 	preset.background_mode=Environment.BG_COLOR
@@ -21,6 +21,8 @@ func shoot() -> void:
 			root.add_child(frame)
 			frame.roadside=road
 			frame._build_throne()
+			# Identical raking light for the studio macro, away from the hall.
+			frame._chair_finish.set_shader_parameter("incident",Vector3.ONE*2.2)
 			var chair: MeshInstance3D = frame.get_child(0)
 			var rig: Skeleton3D=frame.body_study.rig
 			frame.add_child(rig)
