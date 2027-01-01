@@ -6,8 +6,8 @@ const BOOK := preload("res://scripts/dev/cards97_book.gd")
 const SKIN := BOOK.SKIN
 const UI := SKIN.UNIFIED
 const STOCK := BOOK.STOCK
-const VARIANTS := ["m","n","o","p","q"]
-const LABELS := {"m":"V1","n":"V2","o":"V3","p":"V4","q":"V2.1"}
+const VARIANTS := ["m","n","o","p","q","r"]
+const LABELS := {"m":"V1","n":"V2","o":"V3","p":"V4","q":"V2.1","r":"V2.2"}
 
 class Light extends Node:
 	var lift: Node
@@ -34,6 +34,7 @@ static func apply(b: Button,v: String,n: int) -> void:
 	var wear := b.get_node("PrintedWear") as TextureRect
 	var area := BOOK.ARCH
 	var whole := v=="o"
+	var chapel := v in ["q","r"]
 	var base := "b" if v=="m" else "K"
 	BOOK.apply(b,base,n)
 	b.set_meta("paper_study",v)
@@ -44,13 +45,18 @@ static func apply(b: Button,v: String,n: int) -> void:
 		arch.texture = null
 		var stamp := Rect2(16,285,153,23)
 		var copy := Rect2(13,223,159,57)
-		if v in ["n","q"]:
-			area = Rect2(16,85,153,150)
+		if v=="n" or chapel:
+			area = CHAPEL.OPEN_AREA if v=="r" else Rect2(16,85,153,150)
 			stamp = Rect2(24,290,137,22)
-			copy = Rect2(24,232,137,54)
+			copy = Rect2(24,226 if v=="r" else 232,137,54)
 			wear.hide()
 			UI.fit_art(art,area,true)
 			BOOK._focus(art,b.get_meta("card_id"),area)
+			if v=="r" and b.get_meta("card_id")=="death_wager":
+				# Move the crop seven source pixels towards the left swordsman.
+				# Only the local AtlasTexture changes, never the shared source.
+				var crop := art.get_node("Portrait").texture as AtlasTexture
+				crop.region.position.x = roundf((live.get_width()-crop.region.size.x)*.5)-7.
 		elif v=="p":
 			frame.texture = STOCK.page("c")
 			frame.set_meta("open_face",frame.texture)
@@ -67,16 +73,16 @@ static func apply(b: Button,v: String,n: int) -> void:
 			arch.texture = STOCK.edge(area.size.y,true)
 			stamp.position.y = 292.
 			UI.place(arch,area.grow(4))
-		if v=="q":
+		if chapel:
 			seal.texture = CHAPEL.seal(n)
 			stamp.position.y = 288.
 		UI.place(seal,stamp)
-		var size := 20 if v in ["n","q"] else 22
-		UI.style_label(title,copy,size,Color("ead9b9") if v=="q" else Color("ffdda3"),true)
+		var size := 20 if v=="n" or chapel else 22
+		UI.style_label(title,copy,size,Color("ead9b9") if chapel else Color("ffdda3"),true)
 		SKIN.fit_table_copy(title,size,15,2)
 		if not whole:
 			UI.place(arch,Rect2(0,0,185,338))
-	var layers := CHAPEL.plate() if v=="q" else GLASS.plate(v,area.size.y,n)
+	var layers := CHAPEL.plate(v=="r") if chapel else GLASS.plate(v,area.size.y,n)
 	var glass := SKIN._new_art(arch,"Glass",layers[0],Vector2(185,338))
 	glass.position = -arch.position
 	var amber := SKIN._new_art(glass,"Reflection",layers[1],glass.size)
@@ -88,4 +94,4 @@ static func apply(b: Button,v: String,n: int) -> void:
 	b.add_child(lamp)
 	assert(art.texture==live and art.material==null)
 	assert(frame.texture==frame.get_meta("open_face"))
-	assert(seal.texture==(CHAPEL.seal(n) if v=="q" else STOCK.footer(base,n)))
+	assert(seal.texture==(CHAPEL.seal(n) if chapel else STOCK.footer(base,n)))
