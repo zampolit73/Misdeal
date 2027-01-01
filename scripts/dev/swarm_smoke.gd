@@ -21,6 +21,15 @@ func _arrive(path: String) -> bool:
 	push_error("Scene timeout "+path)
 	return false
 
+# The reserve schedule is in simulation seconds. Bound the wall-clock wait
+# independently and still assert the exact scheduled tick at each arrival.
+func _to_tick(battle: Control, target: int) -> void:
+	for i in 600:
+		if battle.battle_finished or roundi(battle.combat_elapsed * 60.0) >= target:
+			break
+		await process_frame
+	_check(roundi(battle.combat_elapsed * 60.0) == target, "Combat tick " + str(target))
+
 func _run() -> void:
 	if change_scene_to_file(HUB) != OK or not await _arrive(HUB):
 		quit(1)
@@ -68,7 +77,7 @@ func _run() -> void:
 				_check(stage._blocks.size() == b.units.size(), "Ready at the first live frame")
 				for actor: BattleUnit in b.units:
 					_check(is_equal_approx(actor.health_bar.modulate.a, 1.0), "Caption fade ended")
-				for i in 155: await process_frame
+				await _to_tick(b, 155)
 				var shot: Transform2D = stage._shot
 				_check(is_equal_approx(shot.x.x,1.17),"Push-in")
 				_check(stage._scouts.size() == size, "Approach silhouettes")
@@ -82,11 +91,15 @@ func _run() -> void:
 				for actor: BattleUnit in b.units:
 					if actor.team == 1 and actor.alive: actor.take_damage(10000, "", Vector2.ZERO, null, actor.staged_contact)
 				_check(b.combat_live and not b.battle_finished and not b.wave_intermission, "Pending reserves")
-				for i in 30: await process_frame
+				await _to_tick(b, 179)
+				_check(stage.group == 1, "Second group cannot arrive before 3 s")
+				await _to_tick(b, 180)
 				_check(stage.group == 2 and b.units.size() == 3 + 2 * size, "Second arrival")
 				_check(b.combat_live and stage._scouts.is_empty(), "No duplicate silhouettes")
 				if card == "bone_crush":
-					for i in 180: await process_frame
+					await _to_tick(b, 359)
+					_check(stage.group == 2, "Third group cannot arrive before 6 s")
+					await _to_tick(b, 360)
 				_check(not stage.has_reserves() and b.units.size() == 9, "Exactly six enemies")
 				for actor: BattleUnit in b.units:
 					if actor.team == 1:

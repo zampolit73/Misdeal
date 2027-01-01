@@ -20,6 +20,7 @@ func _sample() -> void:
 	if not enabled:
 		return
 	if clear:
+		battle.tempo.selector.hide()
 		for layer in battle.get_children():
 			if layer is CanvasLayer:
 				layer.visible = false
@@ -50,6 +51,7 @@ func _sample() -> void:
 				record.timer = director.ui.timer_text(runner.orders[runner.index], runner.elapsed, runner.index == runner.orders.size()-1)
 		actors.append(record)
 	var data := {"f": ticks, "phase": phase,"wave": battle.battle_wave_index, "clock": battle.combat_elapsed,
+		"speed": battle.tempo.speed_index, "combat_step": battle.tempo.ticks,
 		"live": battle.combat_live, "interval": battle.wave_intermission, "objective": battle.side_objective_label.text, "units": actors}
 	timeline.store_line(JSON.stringify(data))
 

@@ -69,6 +69,36 @@ func _check_hall_sizes(table: Node) -> void:
 	_check_hall(table)
 
 
+# A regular fight carries the same grade on both tables. The full stakes
+# now appear on the reading sheet while the offer itself shows diamonds.
+func _check_offer_risk(table: Node) -> void:
+	var card: Button = table.offer_buttons[1]
+	var footer := card.get_node("Hint") as Label
+	var grade: int = table._risk(RunState.get_card("bone_patrol"))
+	assert(footer.text == "РИСК %d/3 · РАЗВИТИЕ" % grade)
+	if OS.get_environment("MISDEAL_CARDS51") == "0":
+		assert(footer.is_visible_in_tree() and footer.has_theme_stylebox_override("normal"))
+		return
+	const CHAPEL := preload("res://scripts/table/chapel_face.gd")
+	var seal := card.get_node("PrintedFooterSeal") as TextureRect
+	assert(grade in [1, 2, 3] and not footer.is_visible_in_tree())
+	assert(seal.is_visible_in_tree() and seal.texture == CHAPEL.SEALS[grade])
+	var sheet := table.get_node("ChapelReader/Reading1") as TextureRect
+	for over in [true, false]:
+		var motion := InputEventMouseMotion.new()
+		motion.position = card.get_global_rect().get_center() if over else Vector2(640, 160)
+		motion.global_position = motion.position
+		get_viewport().push_input(motion, true)
+		await get_tree().create_timer(0.24).timeout
+		assert(sheet.is_visible_in_tree() == over)
+		if over:
+			var prize := sheet.get_node("Prize") as Label
+			assert(prize.is_visible_in_tree() and prize.text == footer.text)
+			assert(prize.get_line_count() == prize.get_visible_line_count())
+			assert(sheet.mouse_filter == Control.MOUSE_FILTER_IGNORE)
+	print("F5_CHAPEL_RISK_PASS ", "3D" if table.has_node("DealerHall") else "2D")
+
+
 func _check() -> void:
 	await get_tree().create_timer(1.1).timeout
 	var menu := get_tree().current_scene
@@ -101,9 +131,7 @@ func _check() -> void:
 	_check_counters(table)
 	_check_hall(table)
 	await _shot("Misdeal_Table_3D")
-	var footer := table.offer_buttons[1].get_node("Hint") as Label
-	assert(footer.is_visible_in_tree() and footer.text.contains("РИСК") and footer.text.contains("РАЗВИТИЕ"))
-	assert(footer.has_theme_stylebox_override("normal"))
+	await _check_offer_risk(table)
 	var pause := get_tree().root.get_node("RunMenu")
 	pause.open_menu()
 	await get_tree().process_frame
@@ -117,7 +145,7 @@ func _check() -> void:
 	assert(not table.has_node("HudPanel/HallDecor") and table.get_node("HudPanel/MetricName4").visible)
 	assert(table.get_node("HudPanel/MetricName0").size.y == table.get_node("HudPanel/MetricName1").size.y)
 	await _shot("Misdeal_Table_2D")
-	assert(footer.is_visible_in_tree() and footer.text.contains("РИСК"))
+	await _check_offer_risk(table)
 	await _key()
 	assert(table.has_node("DealerHall") and table.has_node("DeckCountMask/HallCaption"))
 	assert(ids == RunState.current_offer_ids and table.can_open_table_modal())
