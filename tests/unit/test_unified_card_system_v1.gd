@@ -6,6 +6,7 @@ const TROPHY := preload("res://scripts/reward/elite_trophy.gd")
 const WAGER := preload("res://scripts/reward/death_wager_view.gd")
 const MERCHANT := preload("res://scripts/table/merchant_view.gd")
 const FATE := preload("res://scenes/table/fate_spread_overlay.tscn")
+const CHAPEL := preload("res://scripts/table/chapel_face.gd")
 
 func after_each() -> void:
 	RunState.reset_run()
@@ -207,7 +208,38 @@ func test_future_and_empty_held_miniatures_do_not_reveal_art() -> void:
 		assert_false(slot.get_node("DS3ArtWell").visible)
 		assert_false(slot.get_node("DS3CardPrintedAperture").visible)
 
-func test_fate_printed_known_to_unknown_refresh_preserves_privacy() -> void:
+func test_fate_chapel_marks_use_base_tier_only_for_graded_fights() -> void:
+	RunState.reset_run()
+	RunState.choose_protagonist("knight")
+	assert_eq(CHAPEL.spread_grade("bone_patrol"), 1)
+	assert_eq(CHAPEL.spread_grade("iron_wall"), 2)
+	assert_eq(CHAPEL.spread_grade("death_wager"), 3)
+	for id: String in ["ash_rest", "act2_two_uniforms", "act2_gart_xiii", RunState.BOSS_CARD_ID, ""]:
+		assert_eq(CHAPEL.spread_grade(id), 0, id)
+
+func _assert_chapel_mini(host: Control, art: TextureRect, title: Label, card_id: String, sidebar := false) -> void:
+	var prefix := "DS3Sidebar" if sidebar else "DS3Card"
+	var face := host.get_node(prefix + "Frame") as TextureRect
+	var arch := host.get_node(prefix + "PrintedAperture") as TextureRect
+	var seal := arch.get_node("PrintedFooterSeal") as TextureRect
+	assert_eq(face.texture, CHAPEL.FACE)
+	assert_true(SKIN.is_open_face(face))
+	assert_true(arch.visible)
+	assert_eq(arch.texture, CHAPEL.GLASS)
+	assert_eq(arch.get_rect(), face.get_rect())
+	var window := CHAPEL.spread_art(face.get_rect())
+	assert_true(art.get_rect().is_equal_approx(window))
+	assert_true(art.texture is AtlasTexture)
+	var crop := art.texture as AtlasTexture
+	assert_eq(crop.region, CHAPEL.crop_region(crop.atlas.get_size(), card_id, window.size.aspect()))
+	assert_eq(seal.texture, CHAPEL.SEALS[CHAPEL.spread_grade(card_id)])
+	assert_eq(seal.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	assert_true(seal.get_rect().is_equal_approx(CHAPEL.spread_seal(Rect2(Vector2.ZERO, face.size))))
+	assert_eq(title.get_visible_line_count(), title.get_line_count(), title.text)
+	assert_lte(title.get_line_count(), 2, title.text)
+	assert_lte(title.position.y + title.size.y, arch.position.y + seal.position.y, title.text)
+
+func test_fate_chapel_known_to_unknown_refresh_preserves_privacy() -> void:
 	RunState.reset_run()
 	RunState.choose_protagonist("knight")
 	RunState.resolved_card_ids.append("graveyard_ambush")
@@ -218,32 +250,69 @@ func test_fate_printed_known_to_unknown_refresh_preserves_privacy() -> void:
 	var spread := FATE.instantiate()
 	add_child_autofree(spread)
 	await get_tree().process_frame
-	var printed := preload("res://scripts/ui/tarot_printed_face.gd")
 	var slot: Panel = spread.slot_panels[0]
 	var frame := slot.get_node("DS3CardFrame") as TextureRect
 	var art := slot.get_node("Art") as TextureRect
 	var aperture := slot.get_node("DS3CardPrintedAperture") as TextureRect
-	assert_eq(frame.texture, printed.rank_face(""))
-	assert_not_null(art.texture)
-	assert_true(aperture.visible)
-	assert_eq(aperture.get_rect(), art.get_rect())
-	assert_true(SKIN.is_open_face(frame))
-	assert_eq(spread.get_node("Frame/HeldPanel/DS3SidebarFrame").texture, printed.rank_face(""))
-	assert_eq(spread.get_node("Frame/DiscardPanel/CardLayer/DS3SidebarFrame").texture, printed.rank_face(""))
+	_assert_chapel_mini(slot, art, slot.get_node("CardTitle"), "graveyard_ambush")
+	_assert_chapel_mini(spread.get_node("Frame/HeldPanel"), spread.held_art, spread.held_title, "grave_bell", true)
+	_assert_chapel_mini(spread.discard_card_layer, spread.discard_art, spread.discard_title, "bone_patrol", true)
+	var seal := aperture.get_node("PrintedFooterSeal") as TextureRect
 	var lift := slot.get_node("PhysicalCardLift")
 	lift.pose(1, Vector2(0.4, 0.3))
 	assert_eq(lift.mode, 1)
+	assert_eq(seal.material, lift.projection)
 	RunState.reset_run()
 	spread.refresh()
 	assert_eq(frame.texture, SKIN.face(SKIN.MINI_SPLIT, true))
 	assert_false(SKIN.is_open_face(frame))
 	assert_null(art.texture)
 	assert_false(aperture.visible)
+	assert_null(seal.texture)
+	assert_null(seal.material)
 	assert_eq(lift.mode, 0)
 	assert_false(frame.get_node("PaperCut").visible)
 	assert_null(spread.get_node("Frame/HeldPanel/Art").texture)
 	assert_null(spread.get_node("Frame/DiscardPanel/CardLayer/Art").texture)
 	assert_false(spread.boss_panel.visible)
+
+func test_fate_chapel_both_bosses_and_road_journal() -> void:
+	RunState.reset_run()
+	RunState.choose_protagonist("knight")
+	RunState.cards_resolved = 12
+	var spread := FATE.instantiate()
+	add_child_autofree(spread)
+	await get_tree().process_frame
+	_assert_chapel_mini(spread.boss_panel, spread.boss_art, spread.boss_title, RunState.BOSS_CARD_ID)
+	var road := preload("res://scripts/core/act2_southern_road_run.gd")
+	var history := []
+	var artwork := {}
+	for card: Dictionary in road.CATALOG.data:
+		if not card.has("art_path"):
+			continue
+		history.append({"id": card.id, "title": card.title, "result": "Пройдено"})
+		artwork[card.id] = load(card.art_path)
+		if history.size() == 12:
+			break
+	spread.road_view = {"history": history, "art": artwork, "rejected": 10,
+		"boss_art": load(road.BOSS.art_path), "boss_won": true}
+	spread.refresh()
+	for i in range(12):
+		var slot: Panel = spread.slot_panels[i]
+		var art := slot.get_node("Art") as TextureRect
+		_assert_chapel_mini(slot, art, slot.get_node("CardTitle"), history[i].id)
+		assert_eq((art.texture as AtlasTexture).atlas, artwork[history[i].id])
+		assert_eq(slot.get_node("CardTitle").text, history[i].title)
+	_assert_chapel_mini(spread.boss_panel, spread.boss_art, spread.boss_title, road.BOSS_ID)
+	assert_eq(spread.boss_art.texture.atlas, spread.road_view.boss_art)
+	assert_null(spread.held_art.texture)
+	assert_null(spread.discard_art.texture)
+	spread.road_view.history.clear()
+	spread.road_view.boss_won = false
+	spread.refresh()
+	assert_false(spread.boss_panel.visible)
+	assert_null(spread.boss_art.texture)
+	assert_null(spread.boss_panel.get_node("DS3CardPrintedAperture/PrintedFooterSeal").texture)
 
 func test_fate_readout_larger_without_moving_slots_or_revealing_unknowns() -> void:
 	RunState.reset_run()
@@ -349,9 +418,8 @@ func test_c2_copy_contrast_and_semantic_colors_on_actual_face() -> void:
 	add_child_autofree(spread)
 	await get_tree().process_frame
 	var title := spread.slot_panels[0].get_node("CardTitle") as Label
-	var printed := preload("res://scripts/ui/tarot_printed_face.gd")
-	assert_eq(title.get_theme_color("font_color"), printed.INK)
-	assert_eq(spread.slot_panels[0].get_node("DS3CardFrame").texture, printed.rank_face(""))
+	assert_eq(title.get_theme_color("font_color"), Color("ead9b9"))
+	assert_eq(spread.slot_panels[0].get_node("DS3CardFrame").texture, CHAPEL.FACE)
 	assert_true(spread.slot_panels[0].get_node("DS3CardPrintedAperture").visible)
 	assert_true(spread.slot_panels[0].get_node("DS3CardFrame/PaperCut").visible)
 

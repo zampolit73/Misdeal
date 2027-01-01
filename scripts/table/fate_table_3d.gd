@@ -91,13 +91,16 @@ func install(host: Control, deck: Node, offers: Array[Button]) -> void:
 			action.pressed.emit())
 	host.add_child(_touch)
 	var art := []
+	var ids: Array[String] = []
 	for i in 12:
 		var face: Texture2D
 		if i >= count:
+			ids.append("")
 			captions.append("Следующая карта" if i == count else "Карта закрыта")
 			details.append("До XIII осталось карт: %d" % (12-count))
 		elif road:
 			var record: Dictionary = history[i]
+			ids.append(record.id)
 			captions.append(record.title)
 			details.append(record.result)
 			for data in deck.RUN.CATALOG.data:
@@ -106,14 +109,16 @@ func install(host: Control, deck: Node, offers: Array[Button]) -> void:
 					break
 		else:
 			var entry := RunState.get_fate_choice_history_entry(i)
+			ids.append(history[i])
 			captions.append(_title(history[i]))
 			details.append("Отвергнуто   ·   "+_title(entry.get("rejected","")))
 			face = ART.get_run_card_texture(history[i])
 		art.append(face)
+	ids.append(deck.RUN.BOSS_ID if road else RunState.BOSS_CARD_ID)
 	art.append(deck._offer_art(deck.RUN.BOSS) if road else ART.get_run_card_texture(RunState.BOSS_CARD_ID))
-	captions.append("Гарт" if road else "Надзиратель")
+	captions.append("Гарт" if road else _title(RunState.BOSS_CARD_ID))
 	details.append("Путь открыт" if count == 12 else "Цепи падут после IV, VIII и XII карт")
-	sheet = PRINT.build(self,art,count,captions)
+	sheet = PRINT.build(self, art, count, captions, ids)
 	glow = _piece(15)
 	for i in 13:
 		shade.append(_piece(14))

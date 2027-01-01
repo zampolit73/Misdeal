@@ -4,6 +4,8 @@ const UI_MOTION := preload("res://scripts/ui/ui_motion.gd")
 
 const CARD_ART_CATALOG := preload("res://scripts/ui/card_art_catalog.gd")
 const CARD_DS3_SKIN := preload("res://scripts/ui/card_ds3_skin.gd")
+const CHAPEL := preload("res://scripts/table/chapel_face.gd")
+const ROAD := preload("res://scripts/core/act2_southern_road_run.gd")
 const BOSS_SEAL_SCRIPT := preload("res://scripts/table/fate_boss_seal_visual.gd")
 const FATE_GEOMETRY := preload("res://scripts/table/fate_spread_geometry.gd")
 
@@ -501,7 +503,7 @@ func _refresh_slots() -> void:
 			symbol.text = "◆" if state == "current" else _future_symbol(index)
 			title.text = "СЛЕДУЮЩАЯ" if state == "current" else "НЕИЗВЕСТНО"
 
-		CARD_DS3_SKIN.set_mini_revealed(panel, not card_id.is_empty())
+		_set_mini(panel, art, title, card_id)
 		_place_slot_roman(panel.get_node("Roman") as Label, index, not card_id.is_empty())
 		var use_reference_future: bool = state == "future" and index >= 4 and index != 11
 		panel.visible = not use_reference_future
@@ -514,28 +516,64 @@ func _refresh_slots() -> void:
 		elif state == "current":
 			accent = SLOT_CURRENT
 
-		if state == "done":
-			title_plate.visible = true
-			title.visible = true
-			title_plate.color = Color(0.82, 0.73, 0.58, 0.98)
-			title.add_theme_color_override("font_color", Color(0.18, 0.10, 0.07, 1.0))
-		elif state == "current":
-			title_plate.visible = true
-			title.visible = true
-			title_plate.color = Color(0.12, 0.055, 0.045, 0.98)
-			title.add_theme_color_override("font_color", Color(0.92, 0.76, 0.54, 1.0))
-		else:
-			# A live future replacement (currently XII) should read like the
-			# reference's physical card-backs, not like a HUD card.
-			title_plate.visible = false
-			title.visible = false
-
+		title_plate.visible = state != "future"
+		title.visible = state != "future"
 		_apply_panel_style(panel, accent, state == "current", state)
-		_fit_spread_title(title)
-		if panel.has_node("DS3CardFrame") and state == "done":
-			title.add_theme_color_override("font_color", CARD_DS3_SKIN.PRINTED.INK)
-		if panel.has_node("DS3CardFrame") and state == "current":
-			title.add_theme_color_override("font_color", CARD_DS3_SKIN.PRINTED.INK if not card_id.is_empty() else CARD_DS3_SKIN.BONE)
+		if card_id.is_empty() and state == "current":
+			title.add_theme_color_override("font_color", CARD_DS3_SKIN.BONE)
+			CARD_DS3_SKIN.fit_table_copy(title, 11, 8, 2)
+
+
+func _set_mini(host: Control, art: TextureRect, title: Label, card_id: String, sidebar := false) -> void:
+	var revealed := not card_id.is_empty()
+	CARD_DS3_SKIN.set_mini_revealed(host, revealed, sidebar)
+	var prefix := "DS3Sidebar" if sidebar else "DS3Card"
+	var arch := host.get_node(prefix + "PrintedAperture") as TextureRect
+	var seal := arch.get_node_or_null("PrintedFooterSeal") as TextureRect
+	title.scale.x = 1.0
+	title.uppercase = revealed
+	if not revealed:
+		if seal != null:
+			seal.texture = null
+			CHAPEL.UI.place(title, title.get_meta("back_rect"))
+			title.remove_theme_constant_override("line_spacing")
+		return
+
+	var face := host.get_node(prefix + "Frame") as TextureRect
+	var box := face.get_rect()
+	face.texture = CHAPEL.FACE
+	face.set_meta("open_face", CHAPEL.FACE)
+	var window := CHAPEL.spread_art(box)
+	CHAPEL.UI.place(art, window)
+	CHAPEL.UI.place(host.get_node("DS3SidebarArtWell" if sidebar else "DS3ArtWell"), window)
+	if art.texture != null:
+		var crop := AtlasTexture.new()
+		crop.atlas = art.texture
+		crop.region = CHAPEL.crop_region(art.texture.get_size(), card_id, window.size.aspect())
+		art.texture = crop
+	arch.texture = CHAPEL.GLASS
+	CHAPEL.UI.place(arch, box)
+	# A child of the existing arch follows the same lift and reveal as the print.
+	var mark := CHAPEL.spread_seal(Rect2(Vector2.ZERO, box.size))
+	if seal == null:
+		seal = CARD_DS3_SKIN._new_art(arch, "PrintedFooterSeal", null, mark.size)
+		title.set_meta("back_rect", title.get_rect())
+	seal.position = mark.position
+	seal.texture = CHAPEL.SEALS[CHAPEL.spread_grade(card_id)]
+	var band := CHAPEL.spread_title(box)
+	CHAPEL.UI.place(title, band)
+	title.add_theme_color_override("font_color", Color("ead9b9"))
+	title.add_theme_constant_override("line_spacing", -1)
+	# Keep words and the original history string intact, including on the narrow arcs.
+	var preferred := 11 if box.size.x < 110 else 14
+	var words := title.text.to_upper().replace("\n", " ").split(" ", false)
+	var font := title.get_theme_font("font")
+	while preferred > 8 and not CARD_DS3_SKIN._words_fit(words, font, preferred, band.size.x):
+		preferred -= 1
+	CARD_DS3_SKIN.fit_table_copy(title, preferred, 8, 2)
+	while title.get_line_count() > 2 and title.size.x < band.size.x * 1.5:
+		title.size.x += 4.0
+	title.scale.x = band.size.x / title.size.x
 
 
 func _place_slot_roman(roman: Label, index: int, revealed: bool) -> void:
@@ -556,26 +594,14 @@ func _place_slot_roman(roman: Label, index: int, revealed: bool) -> void:
 		roman.size = Vector2(26.0, 20.0)
 
 
-func _fit_spread_title(title: Label) -> void:
-	# The approved paper miniature has room for two readable printed lines.
-	var font := title.get_theme_font("font")
-	if font == null:
-		return
-	for font_size in [11, 10, 9, 8]:
-		title.add_theme_font_size_override("font_size", font_size)
-		var layout := font.get_multiline_string_size(title.text, HORIZONTAL_ALIGNMENT_CENTER, title.size.x - 2.0, font_size)
-		if layout.y <= minf(title.size.y, font.get_height(font_size) * 2.0 + 2.0):
-			break
-
-
 func _refresh_boss() -> void:
 	var active: bool = _boss_active()
 
 	# Before XIII becomes active, use the approved reference's chained skull card
 	# directly. It is part of the visual target and is not run-specific state.
 	boss_panel.visible = active
-	CARD_DS3_SKIN.set_mini_revealed(boss_panel, active, false, "БОСС")
 	if not active:
+		_set_mini(boss_panel, boss_art, boss_title, "")
 		boss_title.text = ""
 		boss_art.texture = null
 		boss_art.visible = false
@@ -589,15 +615,15 @@ func _refresh_boss() -> void:
 		if boss_seal_visual.has_method("configure"):
 			boss_seal_visual.call("configure", _resolved_count(), true)
 
-	boss_title.add_theme_color_override("font_color", CARD_DS3_SKIN.PRINTED.INK if boss_panel.has_node("DS3CardFrame") else Color(1.0, 0.72, 0.48, 1.0))
 	boss_art.texture = road_view.boss_art as Texture2D if not road_view.is_empty() else CARD_ART_CATALOG.get_run_card_texture(RunState.BOSS_CARD_ID)
 	boss_art.visible = boss_art.texture != null
 	boss_title.text = "ГАРТ" if not road_view.is_empty() else "КОСТЯНОЙ\nНАДЗИРАТЕЛЬ"
+	_set_mini(boss_panel, boss_art, boss_title, ROAD.BOSS_ID if not road_view.is_empty() else RunState.BOSS_CARD_ID)
 
 
 func _refresh_held() -> void:
 	if not road_view.is_empty():
-		CARD_DS3_SKIN.set_mini_revealed($Frame/HeldPanel, false, true)
+		_set_mini($Frame/HeldPanel, held_art, held_title, "", true)
 		held_art.texture = null
 		held_title.text = ""
 		held_art.hide()
@@ -605,7 +631,6 @@ func _refresh_held() -> void:
 		held_title_plate.hide()
 		held_status.text = "НЕДОСТУПНО ВО II"
 		return
-	CARD_DS3_SKIN.set_mini_revealed($Frame/HeldPanel, RunState.has_held_card(), true)
 	if RunState.has_held_card():
 		var card_id: String = RunState.held_card_id
 		var card := RunState.get_card(card_id)
@@ -614,12 +639,10 @@ func _refresh_held() -> void:
 		held_title.text = card.title if card != null else card_id
 		held_title.visible = true
 		held_title_plate.visible = true
-		held_title_plate.color = Color(0.80, 0.70, 0.55, 0.98)
-		held_title.add_theme_color_override("font_color", Color(0.20, 0.12, 0.08, 1.0))
-		if $Frame/HeldPanel.has_node("DS3SidebarFrame"):
-			held_title.add_theme_color_override("font_color", CARD_DS3_SKIN.PRINTED.INK)
+		_set_mini($Frame/HeldPanel, held_art, held_title, card_id, true)
 		held_status.text = "1/1 • ВЕРНЁТСЯ"
 	else:
+		_set_mini($Frame/HeldPanel, held_art, held_title, "", true)
 		held_art.texture = null
 		held_art.visible = false
 		held_title.text = ""
@@ -633,7 +656,7 @@ func _refresh_discard() -> void:
 		# The v4 route saves the pool/history, not rejection order. Do not invent a last discarded face.
 		var count: int = road_view.rejected
 		discard_status.text = "%d %s" % [count, _card_word(count)]
-		CARD_DS3_SKIN.set_mini_revealed(discard_card_layer, false, true)
+		_set_mini(discard_card_layer, discard_art, discard_title, "", true)
 		discard_art.texture = null
 		discard_title.text = ""
 		discard_art.hide()
@@ -643,8 +666,8 @@ func _refresh_discard() -> void:
 	var rejected_count: int = RunState.rejected_card_ids.size()
 	discard_status.text = "%d %s" % [rejected_count, _card_word(rejected_count)]
 	discard_card_layer.visible = true
-	CARD_DS3_SKIN.set_mini_revealed(discard_card_layer, rejected_count > 0, true)
 	if rejected_count <= 0:
+		_set_mini(discard_card_layer, discard_art, discard_title, "", true)
 		var empty_card := discard_card_layer.get_node_or_null("DS3SidebarFrame") as TextureRect
 		if empty_card != null:
 			empty_card.texture = CARD_DS3_SKIN.UNIFIED.CARD_BACK
@@ -662,10 +685,7 @@ func _refresh_discard() -> void:
 	discard_title.text = card.title if card != null else card_id
 	discard_title.visible = true
 	discard_title_plate.visible = true
-	discard_title_plate.color = Color(0.80, 0.70, 0.55, 0.98)
-	discard_title.add_theme_color_override("font_color", Color(0.20, 0.12, 0.08, 1.0))
-	if discard_card_layer.has_node("DS3SidebarFrame"):
-		discard_title.add_theme_color_override("font_color", CARD_DS3_SKIN.PRINTED.INK)
+	_set_mini(discard_card_layer, discard_art, discard_title, card_id, true)
 
 
 func _animate_in() -> void:

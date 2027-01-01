@@ -14,7 +14,7 @@ const SEALS := [
 ]
 const AREA := Rect2(16, 48, 153, 147)
 # Horizontal focal points in the unmodified illustration. Unlisted works
-# are composed around the middle. Only the dealt card uses this window.
+# are composed around the middle. The full reader keeps the entire image.
 const CENTERS := {
 	"black_crossing": 0.665, "bone_patrol": 0.46, "chained_prisoner": 0.37,
 	"cursed_armory": 0.57, "cursed_kennels": 0.574, "graveyard_ambush": 0.41,
@@ -72,17 +72,44 @@ static func _portrait(art: TextureRect, id: String) -> void:
 	if art.texture == null:
 		portrait.texture = null
 		return
-	var full := art.texture.get_size()
-	var width := minf(full.x, roundf(full.y * AREA.size.aspect()))
-	var height := minf(full.y, roundf(full.x / AREA.size.aspect()))
+	var crop := AtlasTexture.new()
+	crop.atlas = art.texture
+	crop.region = crop_region(art.texture.get_size(), id, AREA.size.aspect())
+	portrait.texture = crop
+
+
+static func crop_region(full: Vector2, id: String, aspect: float) -> Rect2:
+	var width := minf(full.x, roundf(full.y * aspect))
+	var height := minf(full.y, roundf(full.x / aspect))
 	var center := float(CENTERS.get(id, 0.5)) * full.x
 	var left := roundf(center - width * 0.5)
 	if id == "death_wager":
 		left -= 7.0
-	var crop := AtlasTexture.new()
-	crop.atlas = art.texture
-	crop.region = Rect2(clampf(left, 0.0, full.x - width), roundf((full.y - height) * 0.5), width, height)
-	portrait.texture = crop
+	return Rect2(clampf(left, 0.0, full.x - width), roundf((full.y - height) * 0.5), width, height)
+
+
+# The physical sheet and the flat journal have different fixed footprints.
+# Keep the window registered to the arch. Give the small type a wider band.
+static func spread_art(box: Rect2) -> Rect2:
+	var ratio := box.size / Vector2(185, 338)
+	return Rect2(box.position + AREA.position * ratio, AREA.size * ratio)
+
+
+static func spread_title(box: Rect2) -> Rect2:
+	return Rect2(box.position + box.size * Vector2(0.095, 0.631), box.size * Vector2(0.81, 0.197))
+
+
+static func spread_seal(box: Rect2) -> Rect2:
+	return Rect2(box.position + box.size * Vector2(0.13, 0.839), box.size * Vector2(0.74, 0.075))
+
+
+static func spread_grade(id: String) -> int:
+	# History stores no snapshot of party health or the wizard's mark.
+	# Only ordinary Act I fights have a printed risk on their deal.
+	if id.is_empty() or id.begins_with("act2_") or id == RunState.BOSS_CARD_ID:
+		return 0
+	var card := RunState.get_card(id)
+	return clampi(card.tier + 1, 1, 3) if card != null and card.resolution_type == "combat" else 0
 
 
 static func apply(button: Button, grade: int) -> void:

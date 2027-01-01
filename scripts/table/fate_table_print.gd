@@ -1,7 +1,7 @@
 extends Node2D
 ## One immutable sheet per deal. All 13 pieces share a single viewport texture.
 const FONT := preload("res://scripts/ui/misdeal_typography.gd")
-const STOCK := preload("res://scripts/ui/tarot_printed_face.gd")
+const CHAPEL := preload("res://scripts/table/chapel_face.gd")
 const BACK := preload("res://assets/pixel/ui/cursed_deck_v2/card_back.webp")
 const RELICS := preload("res://assets/pixel/table/fate_seal/relics.webp")
 const SKULL := Rect2(150,50,343,462)
@@ -9,6 +9,7 @@ const PLATE := Rect2(746,28,386,513)
 const ROMAN := ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII"]
 const CELL := Vector2(192, 280)
 const GOLD := Color("efc378")
+var card_ids: Array[String]
 var captions: Array[String]
 var faces: Array
 var count: int
@@ -16,7 +17,7 @@ var count: int
 static func region(i: int) -> Rect2:
 	return Rect2(Vector2(i % 4, floori(i / 4.0)) * CELL, CELL)
 
-static func build(host: Node, art: Array, resolved: int, names: Array[String]) -> Texture2D:
+static func build(host: Node, art: Array, resolved: int, names: Array[String], ids: Array[String]) -> Texture2D:
 	var atlas := SubViewport.new()
 	atlas.name = "FatePrint"
 	atlas.size = Vector2i(CELL * 4)
@@ -26,6 +27,7 @@ static func build(host: Node, art: Array, resolved: int, names: Array[String]) -
 	host.add_child(atlas)
 	var sheet := new()
 	sheet.faces = art
+	sheet.card_ids = ids
 	sheet.captions = names
 	sheet.count = resolved
 	atlas.add_child(sheet)
@@ -43,24 +45,16 @@ func _draw() -> void:
 			draw_texture_rect_region(RELICS,rect.grow(3),PLATE)
 			continue
 		if shown:
-			draw_texture_rect(STOCK.unruled_face(),rect,false)
-			if faces[i] != null:
-				var art: Texture2D = faces[i]
-				var sz := art.get_size()
-				var crop := Vector2(minf(sz.x,sz.y),minf(sz.y,sz.x))
-				draw_texture_rect_region(art,Rect2(20,22,152,158),Rect2((sz-crop)*0.5,crop))
-				draw_rect(Rect2(20,22,152,158), Color("502d19"),false,3)
-			_inscription(captions[i].to_upper())
-			draw_texture_rect(STOCK.seal(),Rect2(35,244,122,16),false)
-		else:
-			draw_texture_rect(BACK,rect,false,Color("cec1af"))
-			# A smoked leather inset replaces the stock sun. These marks are
-			# fixed to stations and never disclose an undrawn encounter.
-			var c := Vector2(96,140)
-			for k in range(12,0,-1):
-				draw_circle(c,46+k*2,Color(0.095,0.077,0.072,0.24))
-			_mark(i,c)
-		var foil := Color("6b4528") if shown else Color("987146")
+			_chapel_face(i, rect)
+			continue
+		draw_texture_rect(BACK,rect,false,Color("cec1af"))
+		# A smoked leather inset replaces the stock sun. These marks are
+		# fixed to stations and never disclose an undrawn encounter.
+		var c := Vector2(96,140)
+		for k in range(12,0,-1):
+			draw_circle(c,46+k*2,Color(0.095,0.077,0.072,0.24))
+		_mark(i,c)
+		var foil := Color("987146")
 		draw_rect(rect.grow(-4),foil,false,2)
 		draw_rect(rect.grow(-9),foil,false,1)
 		if i == count:
@@ -74,24 +68,45 @@ func _draw() -> void:
 		for j in range(24,0,-1):
 			draw_circle(Vector2.ZERO,j*3.95,Color(0.01,0,0,0.068) if i==14 else Color(1,0.19,0.025,0.065))
 
-func _inscription(copy: String) -> void:
+func _chapel_face(i: int, rect: Rect2) -> void:
+	var id := card_ids[i]
+	var art: Texture2D = faces[i]
+	draw_texture_rect(CHAPEL.FACE, rect, false)
+	if art != null:
+		var box := CHAPEL.spread_art(rect)
+		draw_texture_rect_region(art, box, CHAPEL.crop_region(art.get_size(), id, box.size.aspect()))
+	draw_texture_rect(CHAPEL.GLASS, rect, false)
+	_inscription(captions[i].to_upper(), CHAPEL.spread_title(rect))
+	draw_texture_rect(CHAPEL.SEALS[CHAPEL.spread_grade(id)], CHAPEL.spread_seal(rect), false)
+
+
+func _inscription(copy: String, band: Rect2) -> void:
 	var face := FONT.face(true)
-	var words := copy.split(" ",false)
+	var words := copy.split(" ", false)
 	var lines := [copy]
-	var best := face.get_string_size(copy,HORIZONTAL_ALIGNMENT_LEFT,-1,22).x
-	if best > 150:
-		for split in range(1,words.size()):
-			var a := " ".join(words.slice(0,split))
+	var px := 22
+	var best := face.get_string_size(copy, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	if best > band.size.x:
+		for split in range(1, words.size()):
+			var a := " ".join(words.slice(0, split))
 			var b := " ".join(words.slice(split))
-			var width := maxf(face.get_string_size(a,HORIZONTAL_ALIGNMENT_LEFT,-1,22).x,
-				face.get_string_size(b,HORIZONTAL_ALIGNMENT_LEFT,-1,22).x)
+			var width := maxf(face.get_string_size(a, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x,
+				face.get_string_size(b, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x)
 			if width < best:
-				lines = [a,b]
+				lines = [a, b]
 				best = width
-	var px := clampi(floori(22.0*150.0/maxf(1.0,best)),10,23)
-	for i in lines.size():
-		var y := 220 if lines.size()==1 else 207+25*i
-		draw_string(face,Vector2(20,y),lines[i],HORIZONTAL_ALIGNMENT_CENTER,152,px,STOCK.INK)
+	# Measure at the actual font size too, since glyphs round to pixels.
+	while best > band.size.x and px > 8:
+		px -= 1
+		best = 0.0
+		for line in lines:
+			best = maxf(best, face.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x)
+	var pitch := face.get_height(px) - 1.0
+	var y := band.get_center().y - pitch * lines.size() * 0.5 + face.get_ascent(px)
+	for line in lines:
+		draw_string(face, Vector2(band.position.x, roundf(y)), line, HORIZONTAL_ALIGNMENT_CENTER, band.size.x, px, Color("ead9b9"))
+		y += pitch
+
 
 func _mark(i: int, c: Vector2) -> void:
 	var faded := Color("947c68")
