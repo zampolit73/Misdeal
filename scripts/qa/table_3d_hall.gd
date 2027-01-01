@@ -253,7 +253,7 @@ func _castle_hide(seat: SeatMesh) -> void:
 		var last := Vector3(0,3.079,-3.696)
 		for i in range(1,19):
 			var u := i/18.0
-			var p := Vector3(side*1.37*u,3.079+0.189*smoothstep(0.0,1.0,u)+0.022*sin(u*TAU),-3.696)
+			var p := Vector3(side*1.37*u,_rail_edge(u),-3.696)
 			seat.rod(last,p,0.043,0,1.24)
 			var lip := Vector3(0,0.014,0.044)
 			seat.rod(last+lip,p+lip,0.014,2,1.22)
@@ -294,28 +294,57 @@ func _seat_pad(seat: SeatMesh, road: bool) -> void:
 		else:
 			_carve_rail(seat,side)
 
-# Cut a mirrored pair of oak scrolls into the rail. The lower side of
-# each cut is left dark. Only the narrow upper lip takes the gold leaf.
+# Keep the inlay on a continuous oak face between the moulding and the
+# upholstered edge. Both follow the same sweep, including at the centre.
+func _rail_edge(u: float) -> float:
+	return 3.079+0.189*smoothstep(0.0,1.0,u)+0.022*sin(u*TAU)
+
+func _sprig_y(x: float) -> float:
+	return 3.163+0.138*x-0.021*x*x
+
 func _carve_rail(seat: SeatMesh, side: float) -> void:
-	for k in 2:
-		var pivot := Vector3(side*(0.322+0.539*k),3.214+0.041*k,-3.703)
-		var prev := PackedVector3Array()
-		for i in 23:
-			var t := i/22.0
-			var angle := -2.38+TAU*1.19*t
-			var reach := pow(1.0-t,1.22)
-			var point := pivot+Vector3(side*(0.276+0.064*(1.0-k))*reach*cos(angle),
-				0.107*reach*sin(angle)+0.016*t,0)
-			var across := Vector3(side*cos(angle),sin(angle),0)
-			var size := 0.036*(1.0-0.86*t)
-			var line := PackedVector3Array([
-				point-across*size+Vector3.FORWARD*0.065, point-across*size*0.55,
-				point+Vector3.BACK*0.022, point+across*size*0.52+Vector3.BACK*0.016,
-				point+across*size+Vector3.FORWARD*0.065])
-			if i>0:
-				for j in 4:
-					seat.face(prev[j],prev[j+1],line[j+1],line[j],2 if j==2 else 0,1.14 if j>0 else 0.72)
-			prev=line
+	var foot := Vector3(0,_rail_edge(0.0),-3.673)
+	var top := Vector3(0,3.326,-3.673)
+	var stem := Vector3(0,_sprig_y(0.0),-3.667)
+	for i in range(1,19):
+		var u := i/18.0
+		var low := Vector3(side*1.37*u,_rail_edge(u),foot.z)
+		var high := Vector3(low.x,top.y,top.z)
+		seat.face(foot,low,high,top,0,0.96)
+		seat.face(top,high,high+Vector3.FORWARD*0.10,top+Vector3.FORWARD*0.10,0,1.26)
+		var x := 1.29*u
+		var next := Vector3(side*x,_sprig_y(x),stem.z)
+		var crest := Vector3(0,0.008,-0.004)
+		seat.face(stem-crest,next-crest,next+crest,stem+crest,2,0.85)
+		foot=low
+		top=high
+		stem=next
+	# Low-relief leaves share the stem. Only their ridges catch the light.
+	for leaf: Vector3 in [Vector3(0.02,0.31,0.086),Vector3(0.14,0.51,-0.031),
+			Vector3(0.31,0.63,0.057),Vector3(0.51,0.89,-0.024),
+			Vector3(0.70,1.02,0.034),Vector3(0.93,1.22,-0.014)]:
+		var root := Vector3(side*leaf.x,_sprig_y(leaf.x),-3.668)
+		var a := root
+		var b := root
+		var c := root
+		for i in range(1,10):
+			var t := i/9.0
+			var x := lerpf(leaf.x,leaf.y,t)
+			var y := _sprig_y(x)+leaf.z*sin(2.05*t)
+			var swell := 0.0 if i==9 else sin(PI*t)
+			var span := (0.011+0.18*absf(leaf.z))*swell
+			var low := Vector3(side*x,y-span,-3.674)
+			var ridge := Vector3(side*x,y,-3.674+0.015*swell)
+			var high := Vector3(side*x,y+span,-3.674)
+			if i==9:
+				seat.face(a,low,b,b,2,0.63)
+				seat.face(b,high,c,c,2,1.13)
+			else:
+				seat.face(a,low,ridge,b,2,0.63)
+				seat.face(b,ridge,high,c,2,1.13)
+			a=low
+			b=ridge
+			c=high
 
 # UV2.x codes: oak 0, strap 1, trim 2, pad 5, moving stud 6.
 # Single opaque pass. Preserve the existing window / canopy light inputs.
