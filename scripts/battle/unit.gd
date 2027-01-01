@@ -221,6 +221,8 @@ var target_refresh_cooldown := 0.0
 var damage_taken_multiplier := 1.0
 # D188: optional encounter-only storm surge slowdown (1.0 everywhere else).
 var wave_move_speed_multiplier := 1.0
+# Optional encounter cap includes crowd separation, which normally adds up to 35%.
+var travel_speed_limit := INF
 
 # Only used by the new Ossuary Lamb; old enemies and hero orders are unchanged.
 var shepherd_rush_target: BattleUnit = null
@@ -905,7 +907,7 @@ func _process(delta: float) -> void:
 		_hunt_strike_pause = maxf(0.0, _hunt_strike_pause - delta)
 		velocity = Vector2.ZERO
 	var prior_position := position
-	position += velocity.limit_length(movement_speed * 1.35) * delta
+	position += velocity.limit_length(minf(movement_speed * 1.35, travel_speed_limit)) * delta
 	_clamp_to_combat_bounds()
 	# Do not play walking frames while pinned against the arena boundary.
 	visual_moving = position.distance_squared_to(prior_position) > 0.20
@@ -1017,6 +1019,9 @@ func _ritual_focus() -> Vector2:
 # Parent-space displacement of the rendered unit, for effects drawn outside
 # its canvas item. Never used for movement, targeting or damage.
 var combat_art_shift := Vector2.ZERO
+# A staged crowd supplies a single confirmed contact in projected space.
+var staged_contact := false
+var _turn_travel := 0.0
 
 func _effect_origin() -> Vector2:
 	if combat_art_shift == Vector2.ZERO:
@@ -2146,6 +2151,7 @@ func _update_idle_visual(delta: float) -> void:
 	)
 
 func _set_facing_left(face_left: bool) -> void:
+	_turn_travel = 0.0
 	# Visual-only: most actors face right at source; D151 and D230 Sentinel face left.
 	# XOR keeps combat targeting unchanged while honoring original atlas orientation.
 	var source_left := not uses_polished_enemy_art and SOURCE_FACES_LEFT_ROLES.has(visual_role)
@@ -2164,7 +2170,15 @@ func _face_walk_displacement(displacement: Vector2, delta: float) -> void:
 	# Meaningful horizontal movement only: tiny separation nudges and
 	# almost-vertical travel keep the last side-on silhouette.
 	if absf(displacement.x) > WALK_FACING_SPEED * maxf(0.0, delta) and absf(displacement.x) > absf(displacement.y) * WALK_FACING_HORIZONTAL_RATIO:
+		# At a crowded melee boundary avoidance and approach can alternate
+		# every tick. Require a few pixels of sustained reverse travel.
+		# An actual swing or aimed windup still faces its target immediately.
+		if staged_contact and attack_range < 100.0 and (displacement.x < 0.0) != art_sprite.flip_h:
+			_turn_travel += absf(displacement.x)
+			if _turn_travel < 3.0: return
 		_set_facing_left(displacement.x < 0.0)
+	else:
+		_turn_travel = 0.0
 
 func _face_contact_target(victim: BattleUnit) -> void:
 	if not is_instance_valid(victim):
@@ -2245,14 +2259,14 @@ func _attack_target() -> void:
 	var before_damage: float = primary_target.hp
 	var contact := knight_contact if knight_contact != null else primary_target.knight_contact
 	var use_contact := is_instance_valid(contact) and contact.covers(visual_role, primary_target.visual_role)
-	primary_target.take_damage(strike_damage, visual_role, global_position, self, local_ranged or use_contact)
+	primary_target.take_damage(strike_damage, visual_role, global_position, self, local_ranged or use_contact or staged_contact)
 	if diagnostic_damage.has_connections():
 		diagnostic_damage.emit(self, primary_target, before_damage - primary_target.hp)
 	var primary_loss := before_damage - primary_target.hp
 	# Existing role accents describe confirmed contact, not a zero-loss hit.
 	if primary_loss > 0.0 and use_contact:
 		contact.impact(position + combat_art_shift, contact.to_local(effect_center), primary_target.visual_role, not primary_target.alive)
-	elif primary_loss > 0.0:
+	elif primary_loss > 0.0 and not staged_contact:
 		ATTACK_VISUALS.spawn(visual_role, get_parent(), primary_target.position + primary_target.combat_art_shift)
 	if local_ranged and is_instance_valid(ranger_fx):
 		ranger_fx.contact(ranged_source, effect_center, primary_target, primary_loss)
@@ -2286,7 +2300,7 @@ func _attack_target() -> void:
 		if unit.global_position.distance_to(impact_position) <= strike_radius:
 			var before_splash: float = unit.hp
 			var splash_position := unit._effect_origin()
-			unit.take_damage(splash_damage, visual_role, global_position, self, local_ranged)
+			unit.take_damage(splash_damage, visual_role, global_position, self, local_ranged or staged_contact)
 			if diagnostic_damage.has_connections():
 				diagnostic_damage.emit(self, unit, before_splash - unit.hp)
 			if before_splash > unit.hp:

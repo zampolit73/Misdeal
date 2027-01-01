@@ -155,6 +155,9 @@ const READABILITY := preload("res://scripts/battle/combat_readability_preview.gd
 var combat_readability_preview := false
 var _readability_fx: READABILITY
 var _ritual_stage: Node2D
+const SWARM_STAGE := preload("res://scripts/battle/swarm_stage.gd")
+var _swarm: SWARM_STAGE
+var _timed_groups := false
 
 func _ready() -> void:
 	if not RunState.has_chosen_protagonist():
@@ -216,7 +219,10 @@ func _ready() -> void:
 	HUD.fit_battle_title(title_label)
 	deal_label.text = ("АКТ II · ЮЖНАЯ ДОРОГА" if campaign_result_callback.is_valid() else "АКТ II · ПРОБНЫЙ БОЙ") if isolated_encounter_review else RunState.get_progress_text()
 	HUD.fit_battle_progress(deal_label)
-	if encounter.arena_id == "act2_golden_harvest":
+	if encounter.encounter_id in ["bone_swarm", "bone_crush"]:
+		_timed_groups = true
+		_set_enemy_label("ВОЛНА 1 / 2" if encounter.encounter_id == "bone_swarm" else "ВОЛНА 1 / 3")
+	elif encounter.arena_id == "act2_golden_harvest":
 		_set_enemy_label("ВОЛНА I / II · ДЕЗЕРТИРЫ" if encounter.has_second_wave() else "ДЕЗЕРТИРЫ")
 	elif _is_boss_encounter():
 		_set_enemy_label("БОСС • ФАЗА I")
@@ -252,7 +258,7 @@ func _ready() -> void:
 		if impacts or pilot == "combat22:bone_ritual":
 			_ritual_stage = preload("res://scripts/battle/bone_ritual_stage.gd").new()
 			_ritual_stage.mount(self, impacts, ranged_poses, knight_poses)
-	elif encounter.encounter_id in ["bone_swarm", "ossuary_gate", "black_lantern_road", "death_wager"] and not has_node("/root/QAHubSession"):
+	elif encounter.encounter_id in ["ossuary_gate", "black_lantern_road", "death_wager"] and not has_node("/root/QAHubSession"):
 		# Preserve the original F6 cards as controls. The stage changes draw positions only.
 		_ritual_stage = preload("res://scripts/battle/bone_ritual_stage.gd").new()
 		_ritual_stage.mount(self, true, true, true)
@@ -741,6 +747,8 @@ func _spawn_unit(
 		if unit.visual_role == RunState.protagonist_role:
 			unit.starting_style = RunState.starting_style
 	elif team == 1:
+		if _timed_groups:
+			SWARM_STAGE.tune_enemy(unit, encounter.encounter_id)
 		unit.max_hp *= RunState.get_enemy_hp_multiplier()
 		unit.damage *= RunState.get_enemy_damage_multiplier()
 		unit.support_heal_amount *= RunState.get_enemy_hp_multiplier()
@@ -916,13 +924,13 @@ func _begin_preparation_phase() -> void:
 	elif encounter.encounter_id == "funeral_procession":
 		_set_status("ПОГРЕБАЛЬНАЯ ПРОЦЕССИЯ — жрец готовит «Последний обряд». Пока он жив, павший гробоносец может подняться ещё раз. Прервите ритуал!")
 	elif encounter.encounter_id == "bone_crush":
-		_set_status("КОСТЯНАЯ ДАВКА — РАЗДЕЛЁННАЯ РАССТАНОВКА. Две полосы, пять хрупких целей.")
+		_set_status("Три пары. Подкрепления выйдут через 3 и 6 секунд.")
 	elif encounter.encounter_id == "ossuary_gate":
 		_set_status("ВРАТА ОССУАРИЯ — ДВА КАРМАНА РАССТАНОВКИ. Страж впереди, звонарь лечит.")
 	elif encounter.encounter_id == "gallows_volley":
 		_set_status("ЗАЛП С ВИСЕЛИЦЫ — ГЛУБОКАЯ ЛИНИЯ. Разведите героев по высоте против двух лучников.")
 	elif encounter.encounter_id == "bone_swarm":
-		_set_status("КОСТЯНОЙ РОЙ — быстрые налётчики сразу давят дистанцию. AOE особенно ценен.")
+		_set_status("Две тройки. Вторая выйдет через 3 секунды.")
 	elif encounter.encounter_id == "grave_crossfire":
 		_set_status("МОГИЛЬНЫЙ ПЕРЕКРЁСТОК — два лучника держат разные углы. Не собирайте отряд в одну точку.")
 	elif encounter.encounter_id == "iron_wall":
@@ -1436,12 +1444,25 @@ func _play_combat_intro(caption: String = "СХВАТКА") -> void:
 	appear.tween_property(intro_title, "modulate:a", 1.0, 0.16)
 	appear.tween_property(intro_encounter, "modulate:a", 1.0, 0.22)
 	appear.tween_property(intro_title, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	# Blend deployment labels into combat plates under the intro, before anyone moves.
+	var captions := {}
+	if _timed_groups:
+		for u: BattleUnit in units:
+			for item: CanvasItem in [u.health_bar, u.name_label, u.get_node("HealthLeader")]:
+				captions[item] = item.modulate.a
+				appear.tween_property(item, "modulate:a", 0.0, 0.16)
 	await appear.finished
+	if _timed_groups:
+		_swarm = SWARM_STAGE.new()
+		_ritual_stage = _swarm
+		_swarm.mount(self, true, true, true)
 
 	await get_tree().create_timer(0.36).timeout
 
 	var disappear := create_tween()
 	disappear.set_parallel(true)
+	for item in captions:
+		disappear.tween_property(item, "modulate:a", captions[item], 0.20)
 	disappear.tween_property(intro_scrim, "modulate:a", 0.0, 0.20)
 	disappear.tween_property(intro_plate, "modulate:a", 0.0, 0.20)
 	disappear.tween_property(intro_title, "modulate:a", 0.0, 0.20)
@@ -1472,7 +1493,7 @@ func _get_combat_start_wizard_line() -> String:
 		"death_wager":
 			return "Вы сами выбрали ставку. Не разочаруйте меня слишком быстро."
 		"bone_swarm":
-			return "Попробуй считать их. Они бегают быстрее, чем ты думаешь."
+			return "Насчитал троих? Считай дальше."
 		"grave_crossfire":
 			return "Слева стрела. Справа стрела. В центре плохое решение."
 		"iron_wall":
@@ -1704,6 +1725,8 @@ func _process(delta: float) -> void:
 		return
 
 	combat_elapsed += delta
+	if _swarm != null:
+		_swarm.advance_groups(combat_elapsed)
 	if side_objective_id == "fast_crush" and not side_objective_failed:
 		if combat_elapsed > BONE_CRUSH_TIME_LIMIT:
 			_fail_side_objective("УСЛОВИЕ ПРОВАЛЕНО • время вышло")
@@ -1758,6 +1781,10 @@ func _on_unit_died(dead_unit: BattleUnit) -> void:
 		# An animal cannot keep a defeated hero party in combat or win alone.
 		_finish_battle(false)
 	elif enemies_alive == 0:
+		if _swarm != null and _swarm.has_reserves():
+			if heroes_alive == 0:
+				_finish_battle(false)
+			return
 		if encounter.has_second_wave() and battle_wave_index == 1:
 			# A simultaneous last-stand kill is NOT a wave-clear victory.
 			if heroes_alive > 0:

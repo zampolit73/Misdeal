@@ -10,7 +10,7 @@ const ENCOUNTER_PATHS: Array[String] = [
 	"res://resources/encounters/grave_bell.tres"
 ]
 const EXPECTED_ROLES := {
-	"bone_swarm": ["bone_thrall", "bone_thrall", "bone_thrall", "bone_thrall"],
+	"bone_swarm": ["bone_thrall", "bone_thrall", "bone_thrall"],
 	"iron_wall": ["crypt_guard", "crypt_guard"],
 	"grave_bell": ["skeleton", "skeleton", "grave_bellkeeper"]
 }
