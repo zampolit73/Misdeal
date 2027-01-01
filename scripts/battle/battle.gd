@@ -577,6 +577,7 @@ func _setup_defiled_laboratory_hazards() -> void:
 	laboratory_hazards_controller = LABORATORY_HAZARDS_SCRIPT.new() as LaboratoryHazardController
 	units_layer.add_child(laboratory_hazards_controller)
 	laboratory_hazards_controller.configure(alchemist, homunculi, units)
+	battle_backdrop.bind_laboratory(laboratory_hazards_controller)
 
 
 func _setup_bone_shepherd_whistle() -> void:

@@ -250,6 +250,8 @@ Use GitHub main and the same revision's coordination summary for Work, Claude an
 
 **Акт I · Страж склепа V5 · 31 декабря 2026.** На [фоне V4](qa/arena_scale_pass/production.md) печать на воротах и четыре цепи откликаются на удар Стража. Во время подготовки видны пыль в лунном луче, движение тумана, знамени и свечей. Статичный режим сохраняет V4. [Проверка двух составов](qa/arena_scale_pass/crypt_guard_v5.md).
 
+**Акт I · Осквернённая лаборатория V2 · 1 января 2027.** В обеих расстановках [резервуар](qa/arena_scale_pass/laboratory_v2.md) закипает во время предупреждения алхимика. Пар выходит при разливе. Гибель гомункула клапан не открывает. В F6 выберите обычную карту и следите за правой стеной и кругом на полу.
+
 ## Campaign and persistence
 
 - **Act I:** 46 ordinary cards in `RunState.ACT1_CARD_IDS` plus Bone Warden XIII. The separate `cursed_kennels` resource is for QA only. The run resolves 12 cards before XIII. The ordinary pool has context gates, including Ranger for Jack. Cinematic Travel V5 covers 24 Act I event locations with approved sources and configured fallback.

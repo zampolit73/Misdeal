@@ -75,6 +75,52 @@ func test_bridge_cells_remain_exclusive_to_the_bridge() -> void:
 			assert_eq(actual.atlas, expected.atlas)
 		view.free()
 
+func test_laboratory_pressure_tracks_cast_only_and_freezes_with_battle() -> void:
+	RunState.reset_run()
+	RunState.choose_protagonist("knight")
+	RunState.active_card_id = "defiled_laboratory"
+	RunState.select_encounter("res://resources/encounters/defiled_laboratory.tres")
+	var battle := load("res://scenes/battle/battle.tscn").instantiate() as Control
+	add_child_autofree(battle)
+	var view: TextureRect = battle.battle_backdrop
+	var tank := view.material as ShaderMaterial
+	var hazard: LaboratoryHazardController = battle.laboratory_hazards_controller
+	assert_gt(view.process_priority, hazard.process_priority)
+	assert_eq(tank.get_shader_parameter("reaction"), view.LAB_IDLE)
+	hazard.start_hazards()
+	hazard._on_minion_died(hazard.homunculi[0])
+	view.advance_living(0.1)
+	assert_eq(tank.get_shader_parameter("reaction"), view.LAB_IDLE, "Homunculus spills never open the valve")
+	hazard.advance_battle(hazard.COOLDOWN_SECONDS)
+	hazard.advance_battle(hazard.WARNING_SECONDS / 2.0)
+	view.advance_living(0.1)
+	assert_eq(tank.get_shader_parameter("reaction"), Vector2(0.5, -1.0))
+	view.set_living_paused(true)
+	var frozen: float = view.living_elapsed
+	hazard.advance_battle(hazard.WARNING_SECONDS / 2.0)
+	view.advance_living(0.1)
+	assert_eq(view.living_elapsed, frozen)
+	assert_eq(tank.get_shader_parameter("reaction"), Vector2(0.5, -1.0))
+	view.set_living_paused(false)
+	assert_eq(tank.get_shader_parameter("reaction"), Vector2.ZERO, "Release on the actual cast frame")
+	hazard.advance_battle(0.25)
+	view.advance_living(0.1)
+	assert_eq(tank.get_shader_parameter("reaction"), Vector2(0.0, 0.25))
+	hazard.advance_battle(hazard.COOLDOWN_SECONDS)
+	hazard.advance_battle(hazard.WARNING_SECONDS * 0.75)
+	view.advance_living(0.1)
+	assert_gt(tank.get_shader_parameter("reaction").x, 0.7)
+	hazard.alchemist.alive = false
+	hazard.advance_battle(hazard.WARNING_SECONDS)
+	view.advance_living(0.1)
+	assert_eq(tank.get_shader_parameter("reaction"), view.LAB_IDLE, "No release when interrupted")
+	assert_true(hazard.zones.is_empty())
+	hazard.stop_hazards()
+	view.finish_living_arena()
+	assert_false(view.is_processing())
+	assert_eq(tank.get_shader_parameter("reaction"), view.LAB_IDLE)
+
+
 func test_approved_lab_is_encounter_local_and_qa_rollback_keeps_real_battle_state() -> void:
 	var catalog := load("res://scripts/dev/qa_hub_catalog.gd") as Script
 	var routes: Array = catalog.entries()
@@ -96,10 +142,18 @@ func test_approved_lab_is_encounter_local_and_qa_rollback_keeps_real_battle_stat
 	assert_eq(battle.encounter.arena_id, "crypt")
 	assert_not_null(approved)
 	assert_eq(backdrop.living_profile_id, "")
+	var tank := backdrop.material as ShaderMaterial
+	assert_not_null(tank)
+	assert_eq(tank.shader, preload("res://shaders/laboratory_v2.gdshader"))
+	assert_eq(tank.get_shader_parameter("source_plate"), approved)
+	backdrop.set_living_enabled(false)
 	assert_null(backdrop.material)
+	assert_eq(backdrop.texture, approved)
+	backdrop.set_living_enabled(true)
+	assert_eq(backdrop.material, tank)
 	var expected_image := Image.new()
 	assert_eq(expected_image.load_webp_from_buffer(FileAccess.get_file_as_bytes(backdrop.LABORATORY_PLATE_PATH)), OK)
-	assert_eq(approved.get_image().get_data(), expected_image.get_data())
+	assert_true(approved.get_image().get_data() == expected_image.get_data(), "Unmodified Laboratory pixels")
 	# Encounter-specific backgrounds must not leak into the default crypt.
 	var shared := load("res://scripts/battle/authored_backdrop.gd").new() as TextureRect
 	add_child_autofree(shared)
@@ -131,15 +185,15 @@ func test_approved_lab_is_encounter_local_and_qa_rollback_keeps_real_battle_stat
 		var local_image := Image.new()
 		assert_eq(local_image.load_webp_from_buffer(FileAccess.get_file_as_bytes(pair[1])), OK)
 		assert_eq(local_image.get_size(), Vector2i(1280, 720))
-		assert_eq(shared.texture.get_image().get_data(), local_image.get_data())
+		assert_true(shared.texture.get_image().get_data() == local_image.get_data(), "Encounter plate pixels match")
 		shared.set_arena_id("crypt", "cursed_kennels")
-		assert_ne(shared.texture.get_image().get_data(), local_image.get_data())
+		assert_true(shared.texture.get_image().get_data() != local_image.get_data(), "Shared crypt clears encounter art")
 		assert_eq(shared.living_profile_id, "crypt")
 		var fallback := shared.material as ShaderMaterial
 		assert_not_null(fallback)
 		if fallback != null:
 			assert_eq(fallback.shader, preload("res://shaders/living_arena.gdshader"))
-		assert_ne(shared.texture.get_image().get_data(), approved.get_image().get_data())
+		assert_true(shared.texture.get_image().get_data() != approved.get_image().get_data(), "Shared crypt excludes the Laboratory")
 	var positions: Array = battle.units.map(func(unit): return unit.global_position)
 	var hp: Array = battle.units.map(func(unit): return unit.hp)
 	var enabled: bool = backdrop.living_enabled
@@ -153,10 +207,10 @@ func test_approved_lab_is_encounter_local_and_qa_rollback_keeps_real_battle_stat
 	assert_true(backdrop.living_finished)
 	assert_eq(backdrop.texture.get_size(), Vector2(1280, 720))
 	assert_eq(backdrop.texture, approved)
-	assert_null(backdrop.material)
+	assert_eq(backdrop.material.shader, tank.shader)
 	preview.set_candidate(false)
 	assert_eq(backdrop.texture, preview.original)
-	assert_eq(backdrop.texture.get_image().get_data(), shared.texture.get_image().get_data())
+	assert_true(backdrop.texture.get_image().get_data() == shared.texture.get_image().get_data(), "F6 restores the shared crypt pixels")
 	assert_eq(backdrop.living_profile_id, "crypt")
 	assert_eq(backdrop.living_enabled, enabled)
 	assert_true(backdrop.living_paused)
@@ -167,7 +221,8 @@ func test_approved_lab_is_encounter_local_and_qa_rollback_keeps_real_battle_stat
 	assert_true(backdrop.living_paused)
 	assert_true(backdrop.living_finished)
 	assert_eq(backdrop.living_profile_id, "")
-	assert_null(backdrop.material)
+	assert_eq(backdrop.material.shader, tank.shader)
+	assert_false(backdrop.is_processing())
 	assert_eq(battle.encounter.arena_id, "crypt")
 	assert_eq(battle.units.map(func(unit): return unit.global_position), positions)
 	assert_eq(battle.units.map(func(unit): return unit.hp), hp)

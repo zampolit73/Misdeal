@@ -153,6 +153,10 @@ Runtime masks only. The well plate supplies the stone, the gift outcome supplies
 
 [Five approved V3 sheets](qa/RITUAL_D420_30_REVIEW.md) adopted from 97dc3242. Masters 54355c88, D420 originals 97e6f59d. [SHA-256 per role](qa/sprite_review/ritual_d420_30_comparison.json). Only walk and attack rows changed.
 
+## Defiled Laboratory V2 · 2027-01-01
+
+The existing laboratory.webp painting stays unchanged. The project shader animates its liquid, exhaust, flasks, braziers and reflections. [Inputs and native review](qa/arena_scale_pass/laboratory_v2.md).
+
 ## Crypt Guard V5 · 2026-12-31
 
 The existing lossless `crypt_guard_v4.webp` remains the only source texture. Original project code in `crypt_seal.gdshader` animates the chained seal, existing banner and candles, moonlit dust and low mist. No additional art, shader libraries, fonts or audio were imported. [Native review](qa/arena_scale_pass/crypt_guard_v5.md).

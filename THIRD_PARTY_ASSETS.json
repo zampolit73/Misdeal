@@ -1444,6 +1444,22 @@
   ],
   "new_resources": [
     {
+      "id": "arena-defiled-laboratory-v2",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project",
+      "revision": "d5fdb72c8016d5281e6d6f4b7d520b0c1142e581",
+      "obtained_on": "2027-01-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/arena_scale_pass/laboratory_v2.md",
+      "rights_review": "Original Godot shader for the existing Laboratory plate. Revision is the project shader Git blob. No new artwork, third-party libraries or shader includes. The underlying painting retains its own registration.",
+      "files": {
+        "shaders/laboratory_v2.gdshader": "9df3c6c9b0e51d6145b1469013efeff9270fd70a6c4bd7bdfa8450d0561b88db"
+      }
+    },
+    {
       "id": "arena-bone-patrol-v4",
       "status": "verified",
       "origin": "original",
