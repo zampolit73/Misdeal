@@ -1887,7 +1887,32 @@ func _setup_readability_preview() -> void:
 	units_layer.add_child(_readability_fx)
 
 
+var _guard_review: Node2D
+
+func preview_guard_vfx(enabled: bool) -> Node2D:
+	if not OS.is_debug_build() or encounter.encounter_id != "iron_wall" or battle_finished:
+		return null
+	if not has_node("/root/QAHubSession") and not OS.get_cmdline_args().has("res://scripts/dev/guard_vfx_review.gd"):
+		return null
+	if not enabled:
+		if is_instance_valid(_guard_review):
+			units_layer.remove_child(_guard_review)
+			_guard_review.queue_free()
+			_guard_review = null
+	elif not is_instance_valid(_guard_review):
+		var layer := preload("res://scripts/battle/crypt_guard_vfx.gd").new()
+		units_layer.add_child(layer)
+		layer.bind(units)
+		_guard_review = layer
+	return _guard_review
+
+
 func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V \
+			and has_node("/root/QAHubSession") and encounter.encounter_id == "iron_wall" and not battle_finished:
+		preview_guard_vfx(not is_instance_valid(_guard_review))
+		get_viewport().set_input_as_handled()
+		return
 	if combat_readability_preview and is_instance_valid(_readability_fx) and not battle_finished and event is InputEventKey \
 			and event.pressed and not event.echo and event.keycode == KEY_V:
 		_readability_fx.set_preview(not _readability_fx.enabled)
