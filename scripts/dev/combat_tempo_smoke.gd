@@ -26,6 +26,8 @@ func _capture(id: String) -> void:
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
 		_check(root.get_texture().get_image().save_png(out.path_join(id + ".png")) == OK, id)
+		# Take all frame counts at the same boundary, before node processing.
+		await process_frame
 
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -35,6 +37,9 @@ func _run() -> void:
 	out = args[0]
 	var state := root.get_node("RunState")
 	for card in ["iron_wall", "grave_crossfire"]:
+		if card == "grave_crossfire" and DisplayServer.get_name() != "headless":
+			root.size = Vector2i(960, 540)
+			await process_frame
 		state.reset_run()
 		state.choose_protagonist("ranger")
 		state.active_card_id = card
@@ -85,7 +90,7 @@ func _run() -> void:
 				var before: int = clock.ticks
 				for frame in 40:
 					await process_frame
-				_check(clock.ticks - before == [26, 39, 52][index], "40-frame budget " + str(index))
+				_check(clock.ticks - before == [26, 39, 52][index], "40-frame budget %d, got %d" % [index, clock.ticks - before])
 				_check(Engine.time_scale == 1.0, "no global scaling")
 				if index == 1:
 					await _capture(card + "_switch")
@@ -102,6 +107,11 @@ func _run() -> void:
 		battle.queue_free()
 		await process_frame
 		await process_frame
+	await root.get_node("SoundDirector").release_for_exit()
+	# In fixed-fps runs the real audio mixer can outlive a freed battle.
+	var settle_until := Time.get_ticks_msec() + 400
+	while Time.get_ticks_msec() < settle_until:
+		await process_frame
 	if not failed:
-		print("TEMPO_SMOKE_PASS clicks, pause, speed budgets, waves, retry, result")
+		print("TEMPO_SMOKE_PASS clicks, pause, speed budgets, waves, next battle, result")
 	quit(1 if failed else 0)

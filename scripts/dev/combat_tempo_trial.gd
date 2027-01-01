@@ -41,6 +41,11 @@ func _run() -> void:
 				quit(1)
 				return
 			tested += 1
+	await root.get_node("SoundDirector").release_for_exit()
+	# In fixed-fps runs the real audio mixer can outlive a freed battle.
+	var settle_until := Time.get_ticks_msec() + 400
+	while Time.get_ticks_msec() < settle_until:
+		await process_frame
 	print("TEMPO_COMPLETE ", tested)
 	quit(0 if tested > 0 else 2)
 
