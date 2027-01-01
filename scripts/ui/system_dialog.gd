@@ -3,7 +3,8 @@ signal save_retried
 ## System confirmations share Main Menu V2 materials, without changing save rules.
 const PRIMARY := preload("res://assets/pixel/main/menu_v2/primary.webp")
 const SECONDARY := preload("res://assets/pixel/main/menu_v2/secondary.webp")
-const MENU_TYPE := preload("res://scripts/class_select/class_select_card_skin.gd")
+# RunState imports this dialog before card textures exist on the first editor scan.
+const TYPOGRAPHY := preload("res://scripts/ui/misdeal_typography.gd")
 const BONE := Color("ddc1a5")
 const COPY := Color("e5dbc4")
 
@@ -101,7 +102,7 @@ func _button(parent: Control, node_name: String, value: String, bounds: Rect2, t
 	button.name = node_name
 	button.text = value
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	button.add_theme_font_override("font", MENU_TYPE.heading_font())
+	button.add_theme_font_override("font", TYPOGRAPHY.face())
 	button.add_theme_font_size_override("font_size", 24)
 	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		button.add_theme_color_override(state, BONE)
@@ -197,7 +198,7 @@ func _label(parent: Control, node_name: String, value: String, bounds: Rect2, po
 	# zero-width Label inflates its minimum height before its rect is set;
 	# Godot then preserves that oversized rect after the width is assigned.
 	label.autowrap_mode = TextServer.AUTOWRAP_OFF
-	label.add_theme_font_override("font", MENU_TYPE.heading_font())
+	label.add_theme_font_override("font", TYPOGRAPHY.face())
 	label.add_theme_font_size_override("font_size", point)
 	label.add_theme_color_override("font_color", color)
 	parent.add_child(label)
