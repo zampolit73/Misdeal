@@ -114,5 +114,10 @@ func _shoot() -> void:
 	enabled = false
 	timeline.close()
 	print("REEL_END ", ticks)
+	RenderingServer.frame_pre_draw.disconnect(_sample)
 	await root.get_node("SoundDirector").release_for_exit()
+	unload_current_scene()
+	battle = null
+	director = null
+	await _wait(6)
 	quit()
