@@ -47,8 +47,8 @@ jobs:
           extends SceneTree
           
           const PROFILE := preload("res://scripts/memory/memory_profile.gd")
-          const SAVE := preload("res://scripts/core/run_save_service.gd")
-          const ROAD := preload("res://scenes/dev/act2_southern_road_deck.tscn")
+          const SAVE := "res://scripts/core/run_save_service.gd"
+          const ROAD := "res://scenes/dev/act2_southern_road_deck.tscn"
           
           func _initialize() -> void:
           	assert(OS.get_environment("XDG_DATA_HOME").contains("/tmp/memory-cd"))
@@ -85,8 +85,8 @@ jobs:
           
           func _run() -> void:
           	PROFILE.shared = PROFILE.new()
-          	SAVE.instance().path = ""
-          	var road := ROAD.instantiate() as Control
+          	load(SAVE).instance().path = ""
+          	var road := load(ROAD).instantiate() as Control
           	root.add_child(road)
           	current_scene = road
           	await _frames(5)
