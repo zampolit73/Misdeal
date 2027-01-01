@@ -4,18 +4,19 @@ extends Node
 const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
 const SKIN := preload("res://scripts/ui/event_choice_skin.gd")
+const C10 := preload("res://scripts/ui/chapel_card.gd")
 const PHYSICAL := preload("res://scripts/ui/physical_card_skin.gd")
 const READER := preload("res://scenes/table/card_lore_inspect.tscn")
 const SELECTED_INK := Color("f0dfc1")
 const BONE := Color("e1d0b8")
 const INK := UNIFIED.GOLD
 const MUTED := Color("c5b3a4")
+const ACTION_Y := 386
 const ROMAN := ["I", "II", "III", "IV"]
 const BACKDROP_GRADE := Color(0.91, 0.86, 0.83)
 const ROW_BOUNDS := Rect2(96, 169, 1088, SKIN.HEIGHT)
 
 var ledger_pilot := false
-var printed_pilot := true
 var _cards: Array[Button] = []
 var _actions: Array[Button] = []
 var _pending: Button
@@ -91,17 +92,13 @@ func build(surface: Control, row: HBoxContainer, title: Label, quote: Label, des
 	var expansion := 0
 	for index in _cards.size():
 		var button := _cards[index]
-		var overflow := _build_card(button, index, width)
-		if printed_pilot:
-			expansion = maxi(expansion, _required_copy_expansion(button, width))
-		elif overflow:
-			expansion = SKIN.COPY_EXPANSION
+		_build_card(button, index, width)
+		expansion = maxi(expansion, _required_copy_expansion(button, width))
 	if expansion > 0:
 		for button in _cards:
 			_enlarge_copy(button, width, expansion)
 	for button in _cards:
-		if printed_pilot:
-			SKIN.ink_copy(button)
+		SKIN.ink_copy(button)
 		PHYSICAL.prepare_motion(button)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 14)
@@ -129,13 +126,8 @@ func show_result(continue_button: Button = null, expanded_receipt := false) -> v
 		restriction.add_theme_color_override("font_color", SELECTED_INK)
 		restriction.hide()
 		var action := button.get_node("Copy/UnifiedAction") as TextureRect
-		action.texture = UNIFIED.button_texture("pressed" if button == _pending else "disabled")
 		action.get_node("Caption").text = "ВЫБРАНО" if button == _pending else "ЗАВЕРШЕНО"
-		action.get_node("Caption").add_theme_color_override("font_color", (SKIN.PAPER_INK if button == _pending else SKIN.PAPER_MUTED) if printed_pilot else (UNIFIED.GOLD if button == _pending else UNIFIED.DISABLED))
-		if printed_pilot:
-			SKIN.action_ink(action, button != _pending, button == _pending)
-			if button == _pending:
-				SKIN.mark_selected(action)
+		C10.action(button, action, button == _pending)
 		_shade_card(button, 1.16 if button == _pending else 0.8)
 		button.focus_mode = Control.FOCUS_NONE
 	_result.show()
@@ -158,7 +150,7 @@ func _remember(button: Button) -> void:
 		_pending = button
 
 
-func _build_card(button: Button, index: int, width: int) -> bool:
+func _build_card(button: Button, index: int, width: int) -> void:
 	var raw := button.text
 	var parts := raw.split("\n\n", true, 1)
 	var action := String(button.get_meta("event_action", parts[0])).strip_edges()
@@ -194,11 +186,10 @@ func _build_card(button: Button, index: int, width: int) -> bool:
 		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	art.modulate = Color("d6cec8") if button.disabled else Color.WHITE
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_place(art, UNIFIED.art_rect(button.custom_minimum_size, SKIN.SPLIT))
-	SKIN.mount(button, button.custom_minimum_size, printed_pilot, index)
+	SKIN.mount(button, button.custom_minimum_size)
 	_shade_card(button, 0.95 if button.disabled else 1.0)
 	var category := _label(button, "ActionType", "%s  /  %s" % [ROMAN[index], kind],
-		Rect2(20, 8, width - 40, 34), 16, accent, false)
+		Rect2(32, 0, width - 64, 20), 16, accent, false)
 	category.z_index = 2
 	category.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	category.add_theme_font_override("font", SKIN.serif())
@@ -208,7 +199,7 @@ func _build_card(button: Button, index: int, width: int) -> bool:
 	copy.z_index = 2
 	button.add_child(copy)
 	_place(copy, Rect2(Vector2.ZERO, button.custom_minimum_size))
-	var title := _label(copy, "Action", action, Rect2(16, 185, width - 32, 40), 19, INK, true)
+	var title := _label(copy, "Action", action, Rect2(ceilf(width * 0.10), 185, width - 2 * ceilf(width * 0.10), 40), 19, INK, true)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_override("font", SKIN.serif(true))
 	_fit(title, 13)
@@ -222,7 +213,6 @@ func _build_card(button: Button, index: int, width: int) -> bool:
 	button.set_meta("event_action", action)
 	button.set_meta("event_restriction", restriction)
 	_bind(button)
-	return _text_height(copy.get_node("Outcome")) > (copy.get_node("Outcome") as Label).size.y
 
 
 func _cost_ink(button: Button, cost: String) -> Color:
@@ -243,9 +233,10 @@ func _caption(copy: Control, node_name: String, value: String, bounds: Rect2, co
 
 
 func _build_effect_copy(button: Button, copy: Control, width: int, cost: String, detail: String, restriction: String) -> void:
-	var text_width := width - 40
+	var margin := ceili(width * 0.105)
+	var text_width := width - 2 * margin
 	var color := _cost_ink(button, cost)
-	PHYSICAL.rule(copy, Rect2(21, 226, width - 42, 1))
+	PHYSICAL.rule(copy, Rect2(margin, 226, text_width, 1))
 	var cost_heading := "ЦЕНА" if color != UNIFIED.POSITIVE else "ИЗМЕНЕНИЕ HP"
 	var price := cost
 	var price_height := 38
@@ -256,26 +247,26 @@ func _build_effect_copy(button: Button, copy: Control, width: int, cost: String,
 			cost_heading = "МАКС. HP ДО НАГРАДЫ"
 			price = projection
 			price_height = 66
-	_caption(copy, "CostHeader", cost_heading, Rect2(20, 228, text_width, 17), MUTED if color == UNIFIED.COPY else color)
-	var cost_label := _label(copy, "Cost", price, Rect2(20, 246, text_width, price_height), 15, color, true)
+	_caption(copy, "CostHeader", cost_heading, Rect2(margin, 228, text_width, 17), MUTED if color == UNIFIED.COPY else color)
+	var cost_label := _label(copy, "Cost", price, Rect2(margin, 246, text_width, price_height), 15, color, true)
 	cost_label.add_theme_font_override("font", UNIFIED.serif(true))
 	cost_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	_fit(cost_label, 13)
 	var cost_height := maxi(20, _text_height(cost_label))
 	cost_label.size.y = cost_height
 	var header_y := 246 + cost_height + 3
-	PHYSICAL.rule(copy, Rect2(21, header_y - 2, width - 42, 1))
+	PHYSICAL.rule(copy, Rect2(margin, header_y - 2, text_width, 1))
 	var header_color := Color("efbc89") if String(button.get_meta("event_kind", "")) == "РИСК" else MUTED
 	var effect_heading := ("ПОЛУЧАЕШЬ" if not button.disabled else "УСЛОВИЕ") if ledger_pilot else "ПОСЛЕДСТВИЯ"
-	_caption(copy, "EffectHeader", effect_heading, Rect2(20, header_y, text_width, 17), header_color)
-	var availability := _label(copy, "Availability", restriction, Rect2(20, 365, text_width, 36), 15 if printed_pilot else 14, UNIFIED.NEGATIVE, true)
+	_caption(copy, "EffectHeader", effect_heading, Rect2(margin, header_y, text_width, 17), header_color)
+	var availability := _label(copy, "Availability", restriction, Rect2(margin, 365, text_width, 36), 15, UNIFIED.NEGATIVE, true)
 	availability.add_theme_font_override("font", UNIFIED.serif())
 	availability.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	_fit(availability, 12)
-	var end_y := 402
+	var end_y := ACTION_Y - 3
 	if not restriction.is_empty():
 		var restriction_height := maxi(18, _text_height(availability))
-		availability.position.y = 402 - restriction_height
+		availability.position.y = end_y - restriction_height
 		availability.size.y = restriction_height
 		end_y = int(availability.position.y) - 4
 	var outcome_y := header_y + 18
@@ -285,15 +276,12 @@ func _build_effect_copy(button: Button, copy: Control, width: int, cost: String,
 	for index in rows.size():
 		var effect: Dictionary = rows[index]
 		var value: String = effect.text
-		var effect_label := _label(copy, "Effect%d" % index, value, Rect2(20, outcome_y, text_width, 22), 15, effect.ink, true)
+		var effect_label := _label(copy, "Effect%d" % index, value, Rect2(margin, outcome_y, text_width, 22), 15, effect.ink, true)
 		effect_label.add_theme_font_override("font", SKIN.serif(true))
 		_fit(effect_label, 13)
 		outcome_y += maxi(20, _text_height(effect_label))
 	var body_detail := String(button.get_meta("event_body", detail))
-	# Use the full safe paper width for prose rather than shortening the art.
-	# Keep the cost, rules, restriction and action at their authored insets.
-	var body_margin := 12 if printed_pilot else 20
-	var body := _label(copy, "Outcome", body_detail, Rect2(body_margin, outcome_y, width - body_margin * 2, maxi(20, end_y - outcome_y)), 15 if width == 260 else 16, UNIFIED.COPY, true)
+	var body := _label(copy, "Outcome", body_detail, Rect2(margin, outcome_y, text_width, maxi(20, end_y - outcome_y)), 15 if width == 260 else 16, UNIFIED.COPY, true)
 	body.add_theme_font_override("font", UNIFIED.serif())
 	body.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	_fit(body, 13)
@@ -307,41 +295,41 @@ func _build_tarot_reward_copy(button: Button, copy: Control, width: int, cost: S
 	var has_reward := not reward.is_empty()
 	var projection := String(button.get_meta("event_hp_projection", ""))
 	var paid_in_hp := bool(button.get_meta("event_hp_loss", false))
-	var text_x := 61 if has_reward else 20
-	_caption(copy, "RewardHeader", "НАГРАДА" if has_reward else "ИСХОД", Rect2(text_x, 229, width - text_x - 18, 18), UNIFIED.GOLD if has_reward else MUTED)
-	var reward_value := _label(copy, "Reward", reward if has_reward else "Нет награды", Rect2(text_x, 247, width - text_x - 18, 23), 17, UNIFIED.GOLD if has_reward else UNIFIED.COPY, false)
+	var margin := ceili(width * 0.105)
+	var text_width := width - margin * 2
+	var text_x := margin + 38 if has_reward else margin
+	_caption(copy, "RewardHeader", "НАГРАДА" if has_reward else "ИСХОД", Rect2(text_x, 229, width - text_x - margin, 18), UNIFIED.GOLD if has_reward else MUTED)
+	var reward_value := _label(copy, "Reward", reward if has_reward else "Нет награды", Rect2(text_x, 247, width - text_x - margin, 23), 17, UNIFIED.GOLD if has_reward else UNIFIED.COPY, false)
 	reward_value.add_theme_font_override("font", SKIN.serif(true))
 	if has_reward:
-		PHYSICAL.seal(copy, Rect2(23, 236, 31, 31), String(button.get_meta("event_reward_kind", "")))
-	PHYSICAL.rule(copy, Rect2(21, 226, width - 42, 1))
-	PHYSICAL.rule(copy, Rect2(21, 272, width - 42, 1))
-	var cost_x := 61 if paid_in_hp else 20
+		PHYSICAL.seal(copy, Rect2(margin, 236, 31, 31), String(button.get_meta("event_reward_kind", "")))
+	PHYSICAL.rule(copy, Rect2(margin, 226, text_width, 1))
+	PHYSICAL.rule(copy, Rect2(margin, 272, text_width, 1))
+	var cost_x := margin + 38 if paid_in_hp else margin
 	var cost_color := _cost_ink(button, cost)
-	_caption(copy, "CostHeader", "ЦЕНА", Rect2(cost_x, 275, width - cost_x - 18, 17), UNIFIED.NEGATIVE if paid_in_hp else MUTED)
-	var cost_label := _label(copy, "Cost", cost, Rect2(cost_x, 292, width - cost_x - 19, 37), 15, cost_color, true)
+	_caption(copy, "CostHeader", "ЦЕНА", Rect2(cost_x, 275, width - cost_x - margin, 17), UNIFIED.NEGATIVE if paid_in_hp else MUTED)
+	var cost_label := _label(copy, "Cost", cost, Rect2(cost_x, 292, width - cost_x - margin, 37), 15, cost_color, true)
 	cost_label.add_theme_font_override("font", SKIN.serif())
 	cost_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	_fit(cost_label, 13)
 	if paid_in_hp:
-		PHYSICAL.seal(copy, Rect2(23, 282, 31, 31), "blood")
+		PHYSICAL.seal(copy, Rect2(margin, 282, 31, 31), "blood")
 	var body_text := projection if has_reward else detail
-	PHYSICAL.rule(copy, Rect2(21, 332, width - 42, 1))
-	var body := _label(copy, "Outcome", body_text, Rect2(20, 336, width - 40, 65 if restriction.is_empty() else 40), 15, UNIFIED.COPY, true)
+	PHYSICAL.rule(copy, Rect2(margin, 332, text_width, 1))
+	var body := _label(copy, "Outcome", body_text, Rect2(margin, 336, text_width, 47 if restriction.is_empty() else 22), 15, UNIFIED.COPY, true)
 	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	body.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	body.add_theme_font_override("font", SKIN.serif())
 	_fit(body, 13)
-	var availability := _label(copy, "Availability", restriction, Rect2(20, 377, width - 40, 24), 15 if printed_pilot else 13, UNIFIED.NEGATIVE, true)
+	var availability := _label(copy, "Availability", restriction, Rect2(margin, 359, text_width, 24), 15, UNIFIED.NEGATIVE, true)
 	availability.add_theme_font_override("font", SKIN.serif())
 	_fit(availability, 12)
 	_action_plate(button, copy, width)
 
 
 func _action_plate(button: Button, copy: Control, width: int) -> void:
-	var plate := UNIFIED.action(copy, Rect2(22, 407, width - 44, 36), "НЕДОСТУПНО" if button.disabled else "ВЫБРАТЬ", 16)
-	plate.texture = UNIFIED.button_texture("disabled" if button.disabled else "idle")
-	if button.disabled:
-		plate.get_node("Caption").add_theme_color_override("font_color", UNIFIED.DISABLED)
+	var margin := ceili(width * 0.105)
+	UNIFIED.action(copy, Rect2(margin, ACTION_Y, width - margin * 2, 28), "НЕДОСТУПНО" if button.disabled else "ВЫБРАТЬ", 16)
 
 
 func _shade_card(button: Button, brightness: float, raised: bool = false) -> void:
@@ -363,11 +351,6 @@ func _required_copy_expansion(button: Button, width: int) -> int:
 
 
 func _enlarge_copy(button: Button, width: int, expansion: int) -> void:
-	var art := button.get_node("ChoiceArt") as TextureRect
-	art.size.y -= expansion
-	var aperture := button.get_node_or_null("DecisionPrintedAperture") as TextureRect
-	if aperture != null:
-		aperture.size = art.size
 	var copy := button.get_node("Copy") as Control
 	# Preserve spacing of every header, rule, seal and value; keep the
 	# restriction and printed action fixed along the lower edge.
@@ -459,9 +442,7 @@ func _refresh_frame(button: Button, held: bool = false) -> void:
 	var highlighted := _hovered == button or button.has_focus()
 	_shade_card(button, 0.94 if held else (1.13 if highlighted else 1.0), _hovered == button and not held)
 	var plate := button.get_node("Copy/UnifiedAction") as TextureRect
-	plate.texture = UNIFIED.button_texture("pressed" if held else ("hover" if highlighted else "idle"))
-	if printed_pilot:
-		SKIN.action_ink(plate, false, held or highlighted)
+	C10.action(button, plate)
 
 
 func _update_hint() -> void:
@@ -479,7 +460,21 @@ func _update_hint() -> void:
 	if focus.disabled:
 		_hint.text = String(focus.get_meta("event_restriction", ""))
 	else:
-		_hint.text = "%s  ·  Enter — выбрать  ·  ПКМ / F — подробности" % focus.get_meta("event_action")
+		var action := String(focus.get_meta("event_action"))
+		var prompt := "Enter — выбрать  ·  ПКМ / F — подробности"
+		_hint.text = "%s  ·  %s" % [action, prompt]
+		# Expand the selected decision in the existing footer. The small
+		# table strip fits one line, the standalone screen has room for two.
+		var body := (focus.get_node("Copy/Outcome") as Label).text
+		var detail := String(focus.get_meta("event_outcome", body))
+		if not body.is_empty() and detail.begins_with(body) and detail != body:
+			detail = detail.trim_prefix(body).strip_edges()
+		var expanded := "%s  ·  %s  ·  %s" % [action, detail.replace("\n", "  ·  "), prompt]
+		if not detail.is_empty():
+			var basic := _hint.text
+			_hint.text = expanded
+			if _text_height(_hint) > _hint.size.y:
+				_hint.text = basic
 
 
 func _wire_focus() -> void:

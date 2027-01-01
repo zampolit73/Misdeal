@@ -61,7 +61,7 @@ func test_actual_development_card_and_reader_show_projection() -> void:
 	assert_eq(arrow.text, "→")
 	assert_eq(new_hp.text, String.num(float(projection.after), 1).trim_suffix(".0").replace(".", ","))
 	assert_lt(float(projection.after), float(projection.before))
-	assert_eq(new_hp.get_theme_color("font_color"), Color("ff937c"))
+	assert_eq(new_hp.get_theme_color("font_color"), preload("res://scripts/ui/chapel_card.gd").COST)
 	await get_tree().process_frame
 	for line: Label in [stat, old_hp, arrow, new_hp]:
 		var font := line.get_theme_font("font")

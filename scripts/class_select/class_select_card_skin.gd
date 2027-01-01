@@ -5,6 +5,7 @@ const BONE := Color("e3c6a8")
 const MUTED := Color("c4aa8f")
 const RIBBON := preload("res://assets/pixel/main/menu_v2/primary.webp")
 const CARD_SIZE := Vector2(282, 308)
+const C10 := preload("res://scripts/ui/chapel_card.gd")
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
 
 
@@ -34,27 +35,18 @@ static func prepare_screen(scene: Control) -> void:
 static func prepare(button: Button) -> void:
 	button.custom_minimum_size = CARD_SIZE
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	for state in ["normal", "disabled"]:
-		button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
-	for state in ["hover", "pressed", "focus"]:
-		var rim := StyleBoxFlat.new()
-		rim.draw_center = state == "pressed"
-		rim.bg_color = Color("461f221f")
-		rim.border_color = Color("ba967780")
-		rim.set_border_width_all(1)
-		rim.set_corner_radius_all(7)
-		rim.set_expand_margin_all(-5)
-		button.add_theme_stylebox_override(state, rim)
-
-	UNIFIED.mount(button, Rect2(Vector2.ZERO, CARD_SIZE), 0.60, "UnifiedCardFrame", true)
 	UNIFIED.blank_button(button)
+	var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, CARD_SIZE), 0.60, "UnifiedCardFrame", true)
 	var portrait := button.get_node("Portrait") as TextureRect
-	_place(portrait, Rect2(17, 20, 248, 165))
-	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	_label(button.get_node("ClassTitle"), Rect2(14, 190, 254, 32), 27, BONE)
-	_label(button.get_node("Role"), Rect2(16, 223, 250, 22), 17, BONE)
-	_label(button.get_node("Description"), Rect2(20, 250, 242, 22), 16, BONE)
-	_label(button.get_node("Stats"), Rect2(20, 275, 242, 23), 17, MUTED)
+	C10.dress(button, frame, portrait, null, 180)
+	# Keep the helmet, hood and hairline below the apex.
+	portrait.size.y = portrait.size.x * 0.75
+	var nameplate := button.get_node("ClassTitle") as Label
+	_label(nameplate, Rect2(26, 185, 230, 33), 26, C10.TITLE)
+	nameplate.add_theme_font_override("font", UNIFIED.serif(true))
+	_label(button.get_node("Role"), Rect2(26, 218, 230, 21), 16, C10.GOLD)
+	_label(button.get_node("Description"), Rect2(26, 242, 230, 21), 16, C10.COPY)
+	_label(button.get_node("Stats"), Rect2(26, 268, 230, 23), 17, C10.GOLD)
 
 	var rim := Panel.new()
 	rim.name = "SelectionRim"
@@ -69,7 +61,7 @@ static func prepare(button: Button) -> void:
 	chosen.text = "ВЫБРАН"
 	chosen.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(chosen)
-	_label(chosen, Rect2(73, -12, 136, 28), 16, BONE)
+	_label(chosen, Rect2(73, 148, 136, 28), 16, BONE)
 	var badge := StyleBoxTexture.new()
 	badge.texture = RIBBON
 	chosen.add_theme_stylebox_override("normal", badge)
@@ -79,6 +71,7 @@ static func prepare(button: Button) -> void:
 
 static func set_state(button: Button, selected: bool, hovered: bool) -> void:
 	button.get_node("ChosenSeal").visible = selected
+	button.get_node("ChapelArch").self_modulate = Color(1.28, 1.21, 1.10) if selected or hovered else Color.WHITE
 	button.get_node("SelectionRim").visible = selected or hovered
 	UNIFIED.shade_frame(button.get_node("UnifiedCardFrame"), 1.13 if selected or hovered else 1.0, hovered)
 

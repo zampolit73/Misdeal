@@ -7,6 +7,7 @@ const WAGER := preload("res://scripts/reward/death_wager_view.gd")
 const MERCHANT := preload("res://scripts/table/merchant_view.gd")
 const FATE := preload("res://scenes/table/fate_spread_overlay.tscn")
 const CHAPEL := preload("res://scripts/table/chapel_face.gd")
+const C10 := preload("res://scripts/ui/chapel_card.gd")
 
 func after_each() -> void:
 	RunState.reset_run()
@@ -14,20 +15,22 @@ func after_each() -> void:
 func _rest_rect(layer: Control) -> Rect2:
 	return Rect2(layer.get_meta("physical_rest", layer.position), layer.size)
 
-func _assert_face(button: Button, printed := false) -> void:
+func _assert_face(button: Button) -> void:
 	var face := button.get_node("UnifiedCardFrame") as TextureRect
 	assert_eq(_rest_rect(face), Rect2(Vector2.ZERO, button.size))
-	var paper := preload("res://scripts/ui/tarot_printed_face.gd")
-	assert_eq(face.texture, paper.unruled_face() if printed else SKIN.face())
-	if printed:
-		assert_true(SKIN.is_open_face(face))
-		assert_true(face.get_node("PaperCut").visible)
-		var aperture := button.get_node("PrintedAperture") as TextureRect
-		assert_eq(aperture.texture, paper.aperture())
-		assert_eq(aperture.mouse_filter, Control.MOUSE_FILTER_IGNORE)
-		var art := button.get_node_or_null("RewardArt") as TextureRect
-		if art != null:
-			assert_true(_rest_rect(aperture).encloses(_rest_rect(art)))
+	assert_eq(face.texture, CHAPEL.FACE)
+	assert_true(SKIN.is_open_face(face))
+	assert_true(face.get_node("PaperCut").visible)
+	var aperture := button.get_node("PrintedAperture") as TextureRect
+	var panel := aperture.get_node("ChapelPanel") as TextureRect
+	assert_eq((aperture.texture as AtlasTexture).atlas, CHAPEL.GLASS)
+	assert_eq((panel.texture as AtlasTexture).atlas, CHAPEL.GLASS)
+	assert_eq(aperture.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	assert_eq(panel.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	assert_almost_eq(panel.position.y + panel.size.y, button.size.y, 0.01)
+	var art := button.get_node("RewardArt" if button.has_node("RewardArt") else "DevelopmentArt") as TextureRect
+	assert_true(_rest_rect(aperture).encloses(_rest_rect(art)))
+	assert_eq(button.get_node("Title").get_theme_color("font_color"), C10.TITLE)
 	assert_not_null(face.get_node_or_null("PaperStock"))
 	assert_eq(face.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 	var cta := button.get_node("UnifiedAction") as TextureRect
@@ -36,7 +39,25 @@ func _assert_face(button: Button, printed := false) -> void:
 	for child in button.get_children():
 		if child is Label:
 			assert_true(_rest_rect(face).encloses(_rest_rect(child)), str(child.name))
+			assert_false(_rest_rect(cta).intersects(_rest_rect(child)), child.text)
+			assert_false(_rest_rect(art).intersects(_rest_rect(child)), child.text)
+			assert_eq(child.get_visible_line_count(), child.get_line_count(), child.text)
 			assert_lte(float(child.get_line_count() * child.get_line_height()), child.size.y + 1, child.text)
+
+func test_bonus_projection_wraps_between_stat_pairs() -> void:
+	var view := DEVELOP.new()
+	add_child_autofree(view)
+	var stats := "Макс. HP: 108.0 → 90.0\nАтак/с: 1.39 → 1.54\nМин. дистанция: 0.0 → 40.0\nСкорость: 72.0 → 97.2"
+	var offers: Array[Dictionary] = [
+		{"index": 0, "title": "ЗВЕРИНАЯ ТРОПА", "role": "СЛЕДОПЫТ", "art": SKIN.FRAME, "effect": "+35% ДВИЖЕНИЕ", "tooltip": "", "projection": stats},
+	]
+	view.build(offers, "ЕЩЁ ОДНА СТАВКА", "I", "ПКМ")
+	await get_tree().process_frame
+	assert_eq(view._quote.get_line_count(), 2)
+	assert_eq(view._quote.get_visible_line_count(), 2)
+	assert_true(view._quote.text.ends_with("Скорость: 72.0 → 97.2"))
+	assert_true(view._quote.text.contains("1.54\nМин. дистанция"))
+
 
 func test_development_and_wager_use_same_face_and_keep_real_selection() -> void:
 	var art := SKIN.FRAME
@@ -46,11 +67,20 @@ func test_development_and_wager_use_same_face_and_keep_real_selection() -> void:
 		{"index": 0, "title": "ЖЕЛЕЗНАЯ КЛЯТВА", "role": "РЫЦАРЬ", "art": art, "effect": "+65 HP  •  −15% СКОРОСТЬ АТАКИ", "tooltip": "Полные сведения"},
 		{"index": 1, "title": "РАЗМАШИСТЫЙ УДАР", "role": "РЫЦАРЬ", "art": art, "effect": "45% СПЛЭШ  •  −12% СКОРОСТЬ АТАКИ", "tooltip": "Полные сведения"},
 	]
+	offers[0].projection = "Макс. HP: 180 → 245"
+	offers[1].projection = "Радиус: 0 → 72"
 	view.build(offers, "РАЗВИТИЕ", "I", "ПКМ", true)
+	view.update_text("Выберите улучшение", "")
 	await get_tree().process_frame
 	for button in view._buttons:
-		_assert_face(button, true)
+		_assert_face(button)
 	watch_signals(view)
+	assert_eq(view._quote.text, offers[0].projection)
+	view._buttons[1].mouse_entered.emit()
+	assert_eq(view._quote.text, offers[1].projection)
+	view._buttons[1].mouse_exited.emit()
+	assert_eq(view._quote.text, offers[0].projection)
+	assert_signal_not_emitted(view, "chosen")
 	view._buttons[1].pressed.emit()
 	assert_signal_emitted_with_parameters(view, "chosen", [1])
 	view.set_locked(true, 1)
@@ -67,7 +97,7 @@ func test_development_and_wager_use_same_face_and_keep_real_selection() -> void:
 	wager.build(ids, rewards, "ВЫИГРЫШ", "", "", true)
 	await get_tree().process_frame
 	for button in wager._buttons:
-		_assert_face(button, true)
+		_assert_face(button)
 	_assert_trimmed_relic(wager._buttons[1], "dead_mans_shield")
 	watch_signals(wager)
 	wager._buttons[0].pressed.emit()
@@ -87,11 +117,12 @@ func test_printed_development_keeps_real_effects_and_selection() -> void:
 	var frame := button.get_node("UnifiedCardFrame") as TextureRect
 	var aperture := button.get_node("PrintedAperture") as TextureRect
 	var portrait := button.get_node("DevelopmentArt") as TextureRect
-	assert_eq(frame.texture, printed.unruled_face())
+	assert_eq(frame.texture, CHAPEL.FACE)
 	assert_ne(frame.texture, printed.rank_face(""))
 	assert_true(SKIN.is_open_face(frame))
 	assert_true(frame.get_node("PaperCut").visible)
-	assert_eq(_rest_rect(aperture), _rest_rect(portrait))
+	assert_true(_rest_rect(aperture).encloses(_rest_rect(portrait)))
+	assert_eq(portrait.stretch_mode, TextureRect.STRETCH_KEEP_ASPECT_COVERED)
 	assert_eq(portrait.texture, art)
 	assert_eq(button.accessibility_description, "Полные сведения")
 	assert_eq(button.get_node("Effect0").text, "+65 HP")
@@ -102,6 +133,7 @@ func test_printed_development_keeps_real_effects_and_selection() -> void:
 	var lift := button.get_node("PhysicalCardLift")
 	lift.pose(1, Vector2(0.3, 0.2))
 	assert_eq(aperture.material, lift.projection)
+	assert_eq(aperture.get_node("ChapelPanel").material, lift.projection)
 	assert_eq(button.get_global_rect(), bounds)
 	watch_signals(view)
 	button.pressed.emit()
@@ -111,27 +143,26 @@ func test_printed_development_keeps_real_effects_and_selection() -> void:
 	assert_true(button.disabled)
 
 func _assert_trimmed_relic(button: Button, id: String) -> void:
-	var paper := preload("res://scripts/ui/tarot_printed_face.gd")
 	var art := button.get_node("RewardArt") as TextureRect
 	var aperture := button.get_node("PrintedAperture") as TextureRect
 	var original := ArtifactArtCatalog.get_reliquary_texture(id).get_image()
 	var expected := original.get_region(original.get_used_rect())
 	assert_eq(art.texture.get_image().get_data(), expected.get_data(), id + ": preserve exact visible pixels")
 	var actual := _rest_rect(art)
-	var safe := paper.relic_safe_window(_rest_rect(aperture))
+	var safe := C10.relic_box(button.size, roundf(button.size.y * 0.47))
 	assert_almost_eq(actual.position.x, safe.position.x, 0.001)
 	assert_almost_eq(actual.position.y, safe.position.y, 0.001)
 	assert_almost_eq(actual.size.x, safe.size.x, 0.001)
 	assert_almost_eq(actual.size.y, safe.size.y, 0.001)
 	assert_eq(art.stretch_mode, TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
-	assert_gt(art.size.y, aperture.size.y * 0.64)
+	assert_gt(art.size.y, 105.0)
+	assert_true(_rest_rect(aperture).encloses(actual))
 	assert_eq(button.get_node("Description").text, RunState.get_artifact(id).description)
 
 
 func test_all_relics_trim_only_transparent_padding_and_fit_safe_aperture() -> void:
-	var paper := preload("res://scripts/ui/tarot_printed_face.gd")
-	var mask := paper.aperture().get_image()
-	var safe := paper.relic_safe_window(Rect2(Vector2.ZERO, Vector2(mask.get_size())))
+	var mask := CHAPEL.GLASS.get_image()
+	var safe := C10.relic_box(Vector2(mask.get_size()), C10.WINDOW_Y)
 	# Verify the entire inset is transparent, not just the bounding rectangle.
 	var max_alpha := 0.0
 	for y in range(ceili(safe.position.y), floori(safe.end.y)):
@@ -148,6 +179,23 @@ func test_all_relics_trim_only_transparent_padding_and_fit_safe_aperture() -> vo
 		assert_eq(ArtifactArtCatalog.get_reliquary_texture(id), original, "Canonical resource untouched")
 
 
+func test_all_chapel_trophies_fit_long_titles_and_full_effects() -> void:
+	RunState.reset_run()
+	RunState.choose_protagonist("knight")
+	var ids: Array[String] = []
+	ids.assign(RunState.ARTIFACT_PATHS.keys())
+	for offset in range(0, ids.size(), 3):
+		var view := TROPHY.new()
+		add_child_autofree(view)
+		view.build(ids.slice(offset, offset + 3), "РЕЛИКВИИ", "", SKIN.FRAME, true)
+		await get_tree().process_frame
+		for index in view._cards.size():
+			var card := view._cards[index]
+			_assert_face(card)
+			_assert_trimmed_relic(card, ids[offset + index])
+			assert_gte(card.get_node("Description").get_theme_font_size("font_size"), 15)
+
+
 func test_elite_selection_is_not_confirmation() -> void:
 	RunState.reset_run()
 	RunState.choose_protagonist("knight")
@@ -157,9 +205,15 @@ func test_elite_selection_is_not_confirmation() -> void:
 	view.build(ids, "РЕЛИКВИИ", "", SKIN.FRAME, true)
 	await get_tree().process_frame
 	for index in view._cards.size():
-		_assert_face(view._cards[index], true)
+		_assert_face(view._cards[index])
 		_assert_trimmed_relic(view._cards[index], ids[index])
 	watch_signals(view)
+	var original := view._quote.text
+	view._cards[1].mouse_entered.emit()
+	assert_eq(view._quote.text, view._previews[1].short)
+	assert_eq(view._selected, 0)
+	view._cards[1].mouse_exited.emit()
+	assert_eq(view._quote.text, original)
 	view._cards[1].pressed.emit()
 	assert_eq(view._selected, 1)
 	assert_eq(view._cards[1].get_node("UnifiedAction/Caption").text, "ВЫБРАНО")
@@ -179,14 +233,20 @@ func test_merchant_purchase_plate_displays_real_price_and_disabled_reason() -> v
 	view.build("ТОРГОВЕЦ", "")
 	await get_tree().process_frame
 	var offer: Dictionary = view._offers["relic/dead_mans_shield"]
-	assert_true(offer.plate.texture in [SKIN.button_texture("idle", false), SKIN.button_texture("hover", false)])
+	assert_eq(offer.plate.texture, MERCHANT.PRICE_SEAL)
+	assert_eq(offer.card.get_node("UnifiedCardFrame").texture, CHAPEL.FACE)
+	assert_eq(offer.card.get_node("ChapelArch").texture.atlas, CHAPEL.GLASS)
+	assert_eq(offer.price.get_global_rect(), offer.button.get_global_rect())
+	var lit: Color = offer.plate.self_modulate
 	assert_true(offer.price.visible)
 	RunState.gold = 0
 	view.refresh()
 	assert_true(offer.button.disabled)
 	assert_true(offer.status.visible)
 	assert_false(offer.status.text.is_empty())
-	assert_eq(offer.plate.texture, SKIN.button_texture("disabled", false))
+	assert_eq(offer.plate.texture, MERCHANT.PRICE_SEAL)
+	assert_lt(offer.plate.self_modulate.get_luminance(), lit.get_luminance())
+	assert_eq(offer.status.get_global_rect(), offer.button.get_global_rect())
 
 func test_future_and_empty_held_miniatures_do_not_reveal_art() -> void:
 	RunState.reset_run()
@@ -423,14 +483,18 @@ func test_c2_copy_contrast_and_semantic_colors_on_actual_face() -> void:
 	assert_true(spread.slot_panels[0].get_node("DS3CardPrintedAperture").visible)
 	assert_true(spread.slot_panels[0].get_node("DS3CardFrame/PaperCut").visible)
 
-func test_protagonist_cards_share_c2_stock_and_stable_click_area() -> void:
+func test_protagonist_cards_share_chapel_stock_and_stable_click_area() -> void:
 	RunState.reset_run()
 	var scene := load("res://scenes/class_select/class_select.tscn").instantiate() as Control
 	add_child_autofree(scene)
 	await get_tree().process_frame
 	var button := scene.get_node("Frame/Cards/Ranger") as Button
 	var frame := button.get_node("UnifiedCardFrame") as TextureRect
-	assert_eq(frame.texture, SKIN.FRAME)
+	assert_eq(frame.texture, CHAPEL.FACE)
+	for hero in ["Knight", "Ranger", "Mage"]:
+		var option := scene.get_node("Frame/Cards/" + hero)
+		assert_eq(option.get_node("ChapelArch").texture.atlas, CHAPEL.GLASS)
+		assert_true(option.get_node("ChapelArch").get_rect().encloses(option.get_node("ChosenSeal").get_rect()))
 	assert_not_null(frame.get_node_or_null("PaperStock"))
 	var before := button.get_global_rect()
 	var rest_z := button.z_index

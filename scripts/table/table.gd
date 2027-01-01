@@ -748,7 +748,7 @@ func _on_offer_inspect_requested(button: Button) -> void:
 	mount_table_modal(card_lore_inspect, button)
 	if card.resolution_type == "combat":
 		annotation += "\nОценка риска %d из 3 · %s" % [_risk(card), _prize(card)]
-	card_lore_inspect.call("present", card.title, _get_card_type_line(card), card.card_text, art, annotation)
+	card_lore_inspect.call("present", card.title, _get_card_type_line(card), card.card_text, art, annotation, button.get_meta("frame_grade", 0))
 	card_lore_inspect.tree_exited.connect(_on_card_lore_closed)
 
 

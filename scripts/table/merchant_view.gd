@@ -2,15 +2,17 @@ extends Control
 
 signal action_requested(action: String)
 
+const C10 := preload("res://scripts/ui/chapel_card.gd")
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
 const UI := preload("res://scripts/ui/wizard_reliquary.gd")
 const STOPS := preload("res://scripts/core/run_camp_stops.gd")
 const RELIC_FEEDBACK := preload("res://scripts/reward/relic_reward_feedback.gd")
 const DESIGN := preload("res://assets/pixel/ui/merchant_v2/layout_1280x720.json")
 const PLATE := preload("res://assets/pixel/ui/merchant_v2/merchant_plate.webp")
+const PRICE_SEAL := preload("res://assets/pixel/main/menu_v2/primary.webp")
 const REPEAT_GUARD_MS := 300
 const BONE := Color("e5c8ab")
-const INK := Color("251810")
+const INK := C10.COPY
 const MUTED := Color("7a5d4b")
 
 var message: Label
@@ -30,7 +32,7 @@ func build(title: String, intro: String) -> void:
 	for area: Array in layout.stats:
 		_stats.append(_copy(area, "", 18, BONE))
 	_copy(layout.title, title, 36, BONE)
-	_copy(layout.intro, intro, 17, BONE)
+	_copy([416, 119, 685, 25], intro, 17, BONE)
 	_copy(layout.keyboard, "Enter", 17, BONE)
 	_copy(layout.hint, "— купить", 17, BONE)
 	message = _copy(layout.feedback, "", 15, BONE)
@@ -84,9 +86,11 @@ func refresh(purchased: bool = false) -> Array[Button]:
 		var button: Button = offer.button
 		var reason := STOPS.restriction(RunState, item)
 		button.disabled = not reason.is_empty()
+		if button.disabled and offer.card != null:
+			UNIFIED.reset_card_lift(offer.card)
 		var price := STOPS.price(RunState, item)
 		offer.price.text = "%d ЗОЛОТА" % price
-		offer.plate.texture = UNIFIED.button_texture("disabled" if button.disabled else "idle", false)
+		_price_state(button, offer.plate)
 		offer.price.visible = not button.disabled
 		offer.status.visible = button.disabled
 		offer.status.text = reason if item in RunState.camp_stop.sold else "%d золота\n%s" % [price, reason]
@@ -99,6 +103,16 @@ func refresh(purchased: bool = false) -> Array[Button]:
 					break
 		if offer.art != null:
 			offer.art.modulate = Color("a09390") if button.disabled else Color.WHITE
+	var row: Array[Button] = []
+	for entry: Dictionary in _offers.values():
+		if entry.card != null:
+			entry.button.focus_neighbor_left = NodePath()
+			entry.button.focus_neighbor_right = NodePath()
+			if not entry.button.disabled:
+				row.append(entry.button)
+	for i in range(1, row.size()):
+		row[i - 1].focus_neighbor_right = row[i - 1].get_path_to(row[i])
+		row[i].focus_neighbor_left = row[i].get_path_to(row[i - 1])
 	var focused := get_viewport().gui_get_focus_owner() as Button
 	if not _leave.has_focus() and (focused not in _items or focused.disabled):
 		for button in _items:
@@ -158,12 +172,22 @@ func _mount(slot: Dictionary, item: String) -> void:
 		if upgrade != null:
 			title = "%s · %s" % [role, upgrade.title]
 			description = upgrade.description
-	_copy(slot.name, title.to_upper(), 17, INK, 13)
-	var copy := _copy(slot.description, description, 15 if item.begins_with("relic/") else 14, INK)
+	var relic := item.begins_with("relic/")
+	var card: Control
+	var copy: Label
+	if relic:
+		card = _stall_card(slot, art)
+		var caption := UNIFIED.label(card, "Title", title.to_upper(), Rect2(26, 166, 204, 38), 18, C10.TITLE, true)
+		C10.fit_title(caption, 18, 13)
+		copy = UNIFIED.label(card, "Effect", description, Rect2(27, 206, 202, 76), 15, C10.COPY)
+	else:
+		_service_stock(slot)
+		_copy(slot.name, title.to_upper(), 17, C10.GOLD, 13)
+		copy = _copy(slot.description, description, 14, C10.COPY)
 	copy.add_theme_constant_override("line_spacing", 0)
 	var point := copy.get_theme_font_size("font_size")
 	var font := copy.get_theme_font("font")
-	var area := UI.rect(slot.description)
+	var area := copy.get_rect()
 	while point > 12 and font.get_multiline_string_size(description, HORIZONTAL_ALIGNMENT_CENTER, area.size.x, point).y + 4 > area.size.y:
 		point -= 1
 	copy.add_theme_font_size_override("font_size", point)
@@ -172,14 +196,43 @@ func _mount(slot: Dictionary, item: String) -> void:
 	var button := _hotspot(slot.price, title, item)
 	button.tooltip_text = "%s\n%s" % [title, description]
 	_items.append(button)
-	var plate := UNIFIED.action(button, Rect2(Vector2.ZERO, button.size), "", 15, false)
+	var plate := UI.picture(button, PRICE_SEAL, Rect2(Vector2.ZERO, button.size))
+	plate.name = "UnifiedAction"
 	var purchase := _copy(slot.price, "", 17, UNIFIED.BONE)
 	var status_label := _copy(slot.price, "", 13, UNIFIED.BONE)
+	if relic:
+		# Only the original price hotspot can spend gold. Project the printed
+		# price with the card, keeping its event target still during the lift.
+		var area_on_card := UI.rect(slot.price)
+		area_on_card.position -= card.position
+		for part: Control in [plate, purchase, status_label]:
+			part.reparent(card, false)
+			UNIFIED.place(part, area_on_card)
+		var surface := card.get_node("UnifiedCardFrame") as TextureRect
+		UNIFIED.bind_face_preview(card, surface, card.get_children(), "training")
+		var hover := card.get_node("CardHoverArea") as Control
+		hover.mouse_entered.connect(func(): hover.tooltip_text = button.tooltip_text)
+		var lift := card.get_node("PhysicalCardLift")
+		button.focus_entered.connect(func(): lift.pose(1))
+		button.focus_exited.connect(func(): lift.pose(0))
+		button.mouse_entered.connect(func(): lift.pose(1))
+		button.mouse_exited.connect(func(): lift.pose(0))
+		button.button_down.connect(func(): lift.pose(-1))
+		button.button_up.connect(func(): lift.pose(1 if button.has_focus() else 0))
 	var refresh_plate := func() -> void:
-		plate.texture = UNIFIED.button_texture("disabled" if button.disabled else ("pressed" if button.is_pressed() else ("hover" if button.has_focus() or button.is_hovered() else "idle")), false)
+		_price_state(button, plate)
 	for signal_value: Signal in [button.focus_entered, button.focus_exited, button.mouse_entered, button.mouse_exited, button.button_down, button.button_up]:
 		signal_value.connect(refresh_plate)
-	_offers[item] = {"button": button, "art": art, "plate": plate, "price": purchase, "status": status_label, "description": copy, "description_point": 15 if item.begins_with("relic/") else 14}
+	_offers[item] = {"button": button, "card": card, "art": art, "plate": plate, "price": purchase, "status": status_label, "description": copy, "description_point": 15 if item.begins_with("relic/") else 14}
+
+
+func _price_state(button: Button, plate: TextureRect) -> void:
+	if button.disabled:
+		plate.self_modulate = Color("83706b")
+	elif button.is_pressed():
+		plate.self_modulate = Color("c19e87")
+	else:
+		plate.self_modulate = Color(1.47, 1.28, 1.14) if button.has_focus() or button.is_hovered() else Color.WHITE
 
 
 func _listed_upgrade(role: String, item: String) -> HeroUpgradeData:
@@ -192,13 +245,42 @@ func _listed_upgrade(role: String, item: String) -> HeroUpgradeData:
 	return RunState.get_hero_upgrade(id) if not id.is_empty() else null
 
 
+func _lining(area: Rect2) -> void:
+	# Cover the baked labels with an inset taken from the existing dark panel.
+	var piece := AtlasTexture.new()
+	piece.atlas = C10.CHAPEL.GLASS
+	piece.region = Rect2(62, 620, 430, 335)
+	UI.picture(self, piece, area)
+
+
+func _service_stock(slot: Dictionary) -> void:
+	var healing := float(slot.name[0]) < 700.0
+	_lining(Rect2(384, 530, 320, 104) if healing else Rect2(884, 530, 349, 104))
+
+
+func _stall_card(slot: Dictionary, art: TextureRect) -> Control:
+	var at := Vector2(roundf(UI.rect(slot.name).get_center().x) - 128, 159)
+	_lining(Rect2(at + Vector2(3, 162), Vector2(250, 177)))
+	var card := Control.new()
+	card.name = "MerchantCard"
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI.put(self, card, Rect2(at, Vector2(256, 345)))
+	var face := UNIFIED.mount(card, Rect2(Vector2.ZERO, card.size))
+	if art != null:
+		art.reparent(card, false)
+	C10.dress(card, face, art, null, 166, true)
+	return card
+
+
 func _empty_offer(slot: Dictionary) -> void:
-	var area := UI.rect(slot.price)
-	var matte := ColorRect.new()
-	matte.color = Color("1c1514")
-	matte.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UI.put(self, matte, area.grow(-5))
-	_copy(slot.name, "НЕТ В ПРОДАЖЕ", 15, INK)
+	if slot.has("art"):
+		var card := _stall_card(slot, null)
+		var moon := UI.picture(card, C10.CHAPEL.SEALS[0], Rect2(36, 90, 184, 30))
+		moon.modulate = C10.MUTED
+		UNIFIED.label(card, "Unavailable", "НЕТ В ПРОДАЖЕ", Rect2(24, 186, 208, 48), 16, C10.MUTED, true)
+		return
+	_service_stock(slot)
+	_copy(slot.name, "НЕТ В ПРОДАЖЕ", 15, C10.MUTED)
 
 
 func _hotspot(bounds: Array, title: String, action: String) -> Button:

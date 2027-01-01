@@ -146,11 +146,13 @@ func _inspect(deck: Control, event: Dictionary, gold: int) -> void:
 		var label: String = "%s/%s at %d gold" % [event.id, option.id, gold]
 		var button := row.get_node(option.id) as Button
 		var frame := button.get_node("DecisionFrame") as TextureRect
-		_check(frame.texture == EVENT_SKIN.decision_face() and SKIN.is_open_face(frame) and frame.has_node("PaperStock") and (frame.get_node_or_null("PaperCut") as Control) != null and frame.get_node("PaperCut").visible, "shared B decision face: " + label)
+		_check(frame.texture == EVENT_SKIN.decision_face() and SKIN.is_open_face(frame) and frame.has_node("PaperStock") and (frame.get_node_or_null("PaperCut") as Control) != null and frame.get_node("PaperCut").visible, "shared Chapel decision face: " + label)
 		_check(button.has_node("Copy/CostHeader") and button.has_node("Copy/EffectHeader"), "explicit cost/effect: " + label)
 		var art := button.get_node("ChoiceArt") as TextureRect
 		var aperture := button.get_node("DecisionPrintedAperture") as TextureRect
-		_check(aperture.get_rect() == art.get_rect() and aperture.mouse_filter == Control.MOUSE_FILTER_IGNORE, "aligned noninteractive aperture: " + label)
+		_check(aperture.get_rect().encloses(art.get_rect()) and aperture.size.x == frame.size.x
+			and aperture.texture.atlas == EVENT_SKIN.C10.CHAPEL.GLASS and aperture.has_node("ChapelPanel")
+			and aperture.mouse_filter == Control.MOUSE_FILTER_IGNORE, "aligned noninteractive aperture: " + label)
 		_check(art.texture != null and art.texture.resource_path == option.choice_art, "mapped texture: " + label)
 		if gold == 100:
 			_check(not seen_art.has(option.choice_art), "distinct art path: " + label)

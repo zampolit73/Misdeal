@@ -1,7 +1,54 @@
 extends Control
 
+const C10 := preload("res://scripts/ui/chapel_card.gd")
+const SKIN := preload("res://scripts/ui/unified_card_skin.gd")
+const STOCK := preload("res://scripts/ui/tarot_card_stock.gd")
+const UI := preload("res://scripts/ui/wizard_reliquary.gd")
+
 var pulse := 0.0
 var redraw_cooldown := 0.0
+
+# Share the same window, type hierarchy and action on all three sizes of
+# reward card. The development view fills the remaining space with stat rows.
+static func mount_choice(button: Button, texture: Texture2D, kind: String, title: String,
+		relic: bool, development := false) -> Rect2:
+	var size_px := button.size
+	var frame := SKIN.mount(button, Rect2(Vector2.ZERO, size_px), SKIN.SPLIT,
+		"UnifiedCardFrame", true, STOCK.textures())
+	var art := UI.picture(button, texture, Rect2())
+	art.name = "DevelopmentArt" if development else "RewardArt"
+	var aperture := UI.picture(button, null, Rect2())
+	aperture.name = "PrintedAperture"
+	var base := roundf(size_px.y * (0.50 if development else 0.47))
+	C10.dress(button, frame, art, aperture, base, relic)
+
+	var margin := ceilf(size_px.x * 0.11)
+	var width := size_px.x - margin * 2
+	SKIN.label(button, "Role" if development else "Kind", kind,
+		Rect2(margin, base + 7, width, 20), 16, C10.GOLD, true)
+	# Prefer a single line. Reserve two lines only for long relic names.
+	var tall := SKIN.serif(true).get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x > width
+	var bounds := Rect2(margin, base + 27, width, 44 if tall else 25)
+	var heading := SKIN.label(button, "Title", title, bounds, 21, C10.TITLE, true)
+	heading.add_theme_constant_override("line_spacing", 0)
+	var action_top := size_px.y - 68
+	SKIN.action(button, Rect2(margin, action_top, width, 38), "ВЫБРАТЬ", 17, false)
+	return Rect2(margin, bounds.end.y + 2, width, action_top - bounds.end.y - 5)
+
+
+static func describe(button: Button, body: Rect2, description: String, points: int) -> void:
+	# The shared fit measures line height without interline spacing. A fourth
+	# line must fit even at rest when the lift restores the label's clipping.
+	var label := SKIN.label(button, "Description", description, body, points, C10.COPY)
+	label.add_theme_constant_override("line_spacing", 0)
+
+
+static func refresh_choice(button: Button, selected := false) -> void:
+	var plate := button.get_node("UnifiedAction") as TextureRect
+	SKIN.refresh(button, button.get_node("UnifiedCardFrame"), plate, selected)
+	plate.get_node("Caption").text = "ВЫБРАНО" if selected else "ВЫБРАТЬ"
+	C10.action(button, plate, selected)
+
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE

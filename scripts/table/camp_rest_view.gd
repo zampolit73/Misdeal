@@ -3,25 +3,30 @@ extends Control
 signal action_requested(action: String)
 
 const BUILD := preload("res://scripts/ui/run_build_feedback.gd")
+const QUOTES := preload("res://scripts/table/embers_data.gd")
 const STOPS := preload("res://scripts/core/run_camp_stops.gd")
 const UI := preload("res://scripts/ui/wizard_reliquary.gd")
 const KIT := preload("res://scripts/ui/misdeal_ui_kit.gd")
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
-const PRINTED := preload("res://scripts/ui/tarot_printed_face.gd")
-const PRINTED_NEGATIVE := Color("#823c31")
-const PRINTED_MUTED := Color("#63503d")
+const C10 := preload("res://scripts/ui/chapel_card.gd")
+const PRINTED_NEGATIVE := C10.COST
+const PRINTED_MUTED := C10.MUTED
 const ASSETS := "res://assets/pixel/ui/camp_rest_v2/"
 const DESIGN := preload(ASSETS + "layout_1280x720.json")
 const PLATE := preload(ASSETS + "runtime/rest_plate.webp")
 const BONE := Color("e6cbaa")
 const CARD_SPLIT := 0.43
-const COPY_TOP := 239.0
-const SELECTOR_Y := 351.0
+const COPY_TOP := 220.0
+const SELECTOR_Y := 340.0
+const MARGIN := 31.0
+const HINT := "Enter — подтвердить  ·  Tab / стрелки — выбор"
 
 var message: Label
 var action_buttons: Array[Button] = []
 var _trainee: OptionButton
 var _training_description: Label
+var _quote: Dictionary
+var _hint := HINT
 
 
 func build(title: String, intro: String) -> void:
@@ -40,13 +45,17 @@ func build(title: String, intro: String) -> void:
 		hp.append("%s %s / %s HP" % [RunState.get_hero_unit_data(role).unit_name,
 			BUILD.format_value(RunState.get_hero_current_hp(role)), BUILD.format_value(RunState.get_hero_max_hp(role))])
 	_copy(layout.party_health, "     ".join(hp), 15, BONE, HORIZONTAL_ALIGNMENT_LEFT).name = "PartyHealth"
-	message = _copy(layout.footer, "Enter — подтвердить  ·  Tab / стрелки — выбор  ·  Наведение — если текст сокращён", 15)
+	message = _copy(layout.footer, HINT, 15)
 	message.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 
 	var rest: Dictionary = layout.cards[0]
 	var rest_button := _card(rest, "ПЕРЕДОХНУТЬ")
-	_set_description(rest_button, _description(rest_button), "Восстановить до %d%% макс. HP каждому герою." % [
-		roundi(STOPS.rest_fraction(RunState) * 100)])
+	# Share the 3D camp's capped HP and effective training previews.
+	_quote = QUOTES.quote()
+	var healing := PackedStringArray(["Восстановить до %d%% макс. HP каждому герою." % _quote.fraction])
+	for row: Array in _quote.rest:
+		healing.append("%s  %s → %s HP" % [row[0], row[1], row[2]])
+	_set_description(rest_button, _description(rest_button), "\n".join(healing))
 	rest_button.pressed.connect(func() -> void: action_requested.emit("rest"))
 	_build_training(layout.cards[1])
 	_build_rite(layout.cards[2])
@@ -64,7 +73,32 @@ func build(title: String, intro: String) -> void:
 	# fixed and temporarily suppresses the lift while operating it.
 	for button in action_buttons:
 		UNIFIED.bind_physical_feedback(button, [], "training" if button == _training_description.get_parent() else "compact")
+		for state: Signal in [button.mouse_entered, button.mouse_exited, button.focus_entered, button.focus_exited]:
+			state.connect(_show_detail)
 	rest_button.grab_focus()
+
+
+func _show_detail() -> void:
+	# Preserve any save error written by CampStopPanel.
+	if message.text != _hint:
+		return
+	var active := get_viewport().gui_get_focus_owner()
+	for button in action_buttons:
+		if button.is_hovered():
+			active = button
+			break
+	if active == _trainee and _trainee != null:
+		active = _trainee.get_parent()
+	_hint = HINT
+	if active in action_buttons:
+		var detail := String(active.get_meta("camp_detail", ""))
+		if not detail.is_empty():
+			_hint = detail
+			if active.has_focus():
+				_hint += "  ·  Enter — подтвердить"
+			elif _trainee != null and _trainee.has_focus() and active == _trainee.get_parent():
+				_hint += "  ·  Enter — выбор героя"
+	message.text = _hint
 
 
 func _build_training(card: Dictionary) -> void:
@@ -89,10 +123,12 @@ func _build_training(card: Dictionary) -> void:
 		_trainee.set_item_disabled(index, not STOPS.restriction(RunState, "upgrade/" + role).is_empty())
 		if role == default_role:
 			_trainee.select(index)
-	UI.put(button, _trainee, Rect2(22, SELECTOR_Y, button.size.x - 44, 30))
+	UI.put(button, _trainee, Rect2(MARGIN, SELECTOR_Y, button.size.x - MARGIN * 2, 30))
 	button.set_meta("physical_fixed_controls", [_trainee])
 	_trainee.mouse_entered.connect(func() -> void: UNIFIED.reset_card_lift(button))
 	_trainee.focus_entered.connect(func() -> void: UNIFIED.reset_card_lift(button))
+	_trainee.focus_entered.connect(_show_detail)
+	_trainee.focus_exited.connect(_show_detail)
 	_trainee.get_popup().about_to_popup.connect(func() -> void: UNIFIED.reset_card_lift(button))
 	button.focus_neighbor_bottom = button.get_path_to(_trainee)
 	_trainee.focus_neighbor_top = _trainee.get_path_to(button)
@@ -105,6 +141,15 @@ func _update_training(button: Button) -> void:
 	var role := String(_trainee.get_selected_metadata())
 	var upgrade := RunState.get_hero_upgrade(RunState.get_next_extra_hero_upgrade_id(role))
 	_set_description(button, _training_description, "%s\n%s" % [upgrade.title, upgrade.description])
+	for preview: Dictionary in _quote.training:
+		if preview.role != role:
+			continue
+		var changes := PackedStringArray([preview.hero])
+		for row: Array in preview.rows:
+			changes.append("%s %s → %s" % [row[0], row[1], row[2]])
+		button.set_meta("camp_detail", "  ·  ".join(changes))
+		_show_detail()
+		break
 
 
 func _build_rite(card: Dictionary) -> void:
@@ -120,6 +165,8 @@ func _build_rite(card: Dictionary) -> void:
 		if reason.is_empty():
 			payment += " · %s → %s HP" % [BUILD.format_value(hp), BUILD.format_value(hp - cost)]
 		_set_description(button, description, "%s\n%s\n%s" % [artifact.title, payment, artifact.description])
+		if reason.is_empty():
+			button.set_meta("camp_detail", artifact.title + "  ·  " + payment)
 	_disable(button, reason)
 	button.pressed.connect(func() -> void: action_requested.emit("rite"))
 
@@ -129,28 +176,23 @@ func _card(card: Dictionary, title: String) -> Button:
 	# ENTIRE old frame including its projecting finials; sample only its art.
 	var button := UI.hotspot(self, UI.rect(card.v3_card_rect), title)
 	var extent := button.size
-	var stock := PRINTED.textures()
-	stock["face"] = PRINTED.unruled_face()
-	var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, extent), CARD_SPLIT, "UnifiedCardFrame", true, stock)
+	var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, extent), CARD_SPLIT, "UnifiedCardFrame", true)
 	var atlas := AtlasTexture.new()
 	atlas.atlas = PLATE
 	atlas.region = UI.rect(card.v3_art_crop)
 	atlas.filter_clip = true
-	var window := UNIFIED.art_rect(extent, CARD_SPLIT)
-	var art := UI.picture(button, atlas, window)
+	var art := UI.picture(button, atlas, Rect2(Vector2.ZERO, extent))
 	art.name = "CardArt"
-	UNIFIED.fit_art(art, window)
-	var aperture := UI.picture(button, PRINTED.aperture(), window)
+	var aperture := TextureRect.new()
 	aperture.name = "PrintedAperture"
-	aperture.stretch_mode = TextureRect.STRETCH_SCALE
-	aperture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	UNIFIED.label(button, "Kind", "ПРИВАЛ", Rect2(18, 9, extent.x - 36, 32), 15, PRINTED.INK, true)
-	UNIFIED.label(button, "Title", title, Rect2(15, 194, extent.x - 30, 40), 20, PRINTED.INK, true)
-	var action := UNIFIED.action(button, Rect2(25, extent.y - 50, extent.x - 50, 38), "ВЫБРАТЬ", 17)
+	button.add_child(aperture)
+	C10.dress(button, frame, art, aperture, 173)
+	var inner_width := extent.x - MARGIN * 2
+	UNIFIED.label(button, "Title", title, Rect2(MARGIN, 182, inner_width, 36), 20, C10.TITLE, true)
+	var action := UNIFIED.action(button, Rect2(MARGIN, extent.y - 66, inner_width, 30), "ВЫБРАТЬ", 17)
 	var refresh := func() -> void:
 		UNIFIED.refresh(button, frame, action)
-		action.self_modulate = Color("#795737")
-		(action.get_node("Caption") as Label).add_theme_color_override("font_color", PRINTED_MUTED if button.disabled else PRINTED.INK)
+		C10.action(button, action)
 	for event_signal: Signal in [button.mouse_entered, button.mouse_exited, button.focus_entered, button.focus_exited, button.button_down, button.button_up]:
 		event_signal.connect(refresh)
 	button.set_meta("unified_refresh", refresh)
@@ -167,7 +209,7 @@ func _disable(button: Button, reason: String) -> void:
 	if description != null:
 		description.size.y = SELECTOR_Y - COPY_TOP - 6
 		_fit_description(button, description)
-	UNIFIED.label(button, "Availability", reason, Rect2(17, SELECTOR_Y, button.size.x - 34, 30), 14, PRINTED_NEGATIVE, true)
+	UNIFIED.label(button, "Availability", reason, Rect2(MARGIN, SELECTOR_Y, button.size.x - MARGIN * 2, 36), 14, PRINTED_NEGATIVE, true)
 	var action := button.get_node("UnifiedAction") as TextureRect
 	(action.get_node("Caption") as Label).text = "НЕДОСТУПНО"
 	button.get_meta("unified_refresh").call()
@@ -177,8 +219,8 @@ func _disable(button: Button, reason: String) -> void:
 
 
 func _description(button: Button, training: bool = false) -> Label:
-	var height := SELECTOR_Y - COPY_TOP - 6 if training else button.size.y - 55 - COPY_TOP
-	return UNIFIED.label(button, "Description", "", Rect2(18, COPY_TOP, button.size.x - 36, height), 16, PRINTED.INK)
+	var height := SELECTOR_Y - COPY_TOP - 6 if training else button.size.y - 71 - COPY_TOP
+	return UNIFIED.label(button, "Description", "", Rect2(MARGIN, COPY_TOP, button.size.x - MARGIN * 2, height), 16, C10.COPY)
 
 
 func _set_description(button: Button, label: Label, description: String) -> void:
