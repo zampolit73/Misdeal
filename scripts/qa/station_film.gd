@@ -11,7 +11,10 @@ func _frame() -> void:
 
 func start() -> void:
 	await tree.process_frame
-	await fourth_offer()
+	if OS.get_environment("PROFILE_ONLY")=="1":
+		await fourth_offer()
+		if not failed: tree.quit()
+		return
 	var id := OS.get_environment("STORY")
 	var live := id in LIVE.EVENTS
 	if not live or LIVE.EVENTS.size()!=24: return fail("incomplete Act I inventory")
@@ -371,10 +374,14 @@ func fourth_offer() -> void:
 	tree.change_scene_to_file("res://scenes/table/table.tscn")
 	await tree.scene_changed
 	var table := tree.current_scene
+	for step in 160:
+		await _frame()
+		if table.has_node("DealerHall") and table.can_open_table_modal(): break
+	if not table.has_node("DealerHall"): return fail("hall not ready")
 	var stage := table.get_node("DealerHall")
 	var camera: Camera3D = stage.camera
 	get_viewport().warp_mouse(Vector2(31,394))
-	for i in 48: await _frame()
+	for i in 35: await _frame()
 	if not table.can_open_table_modal(): return fail("offer locked")
 	get_viewport().get_texture().get_image().save_png(out.path_join("offer.png"))
 	var detail := SubViewport.new()
