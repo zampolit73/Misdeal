@@ -118,7 +118,6 @@ func _check() -> void:
 	_check_counters(table)
 	_check_hall(table)
 	await _shot("Misdeal_Table_3D")
-	_check_chair(table.get_node("DealerHall"),false)
 	var footer := table.offer_buttons[1].get_node("Hint") as Label
 	assert(footer.is_visible_in_tree() and footer.text.contains("РИСК") and footer.text.contains("РАЗВИТИЕ"))
 	assert(footer.has_theme_stylebox_override("normal"))
@@ -129,6 +128,7 @@ func _check() -> void:
 	pause.close_menu()
 	await get_tree().process_frame
 	await _check_hall_sizes(table)
+	_check_chair(table.get_node("DealerHall"),false)
 	await _key()
 	assert(not table.has_node("DealerHall") and table.get_node("Background").visible)
 	assert(not table.has_node("DeckCountMask/HallCaption"))
