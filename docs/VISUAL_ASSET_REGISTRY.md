@@ -1,3 +1,5 @@
+**Memory glass 2.0 · 2027-01-01 · preview only.** [Memories](qa/memory_glass_v2.md) use three original project-generated story atlases, two original shaders and the previous approved glass, regions, dossier plate and audio. No replacement of the source window. Approval pending.
+
 **Chapel V2.3 · 2027-01-01 · approved.** [Dealt cards in both acts](qa/chapel_v23.md) use eight lossless precomputed layers from study 7dc61908, tracked as `chapel-offers-v23`. The same live illustration drives the local arch and full inspection. The R3 back and Fate miniatures keep their existing assets.
 
 **Camp B1 · 2027-01-01 · approved.** [Live hall, IV and XII](qa/camp_b1.md). The selected 481225ec picture relief uses the original `assets/pixel/ui/camp_abc/b.webp` and `scripts/table/camp_relief.gdshader` on a procedural mesh. The native 3D camera, dealer and table remain in place. See `camp-iv-relief-art` and `camp-iv-relief-light` for file hashes.
