@@ -1,0 +1,47 @@
+name: Camp IV comparison
+on:
+  push:
+    branches: ['visual/camp/embers-abc']
+    paths: ['scripts/dev/camp_compare.gd', 'scripts/table/embers*', 'assets/pixel/ui/camp_abc/**', '.github/workflows/camp-embers.yml']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Godot 4.7.2
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/camp
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          if ! command -v ffmpeg || ! command -v xvfb-run; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg xvfb libgl1-mesa-dri
+          fi
+          /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --import --quit >/tmp/import.log 2>&1
+          grep -iE 'SCRIPT ERROR|SHADER ERROR|Parse Error' /tmp/import.log | tail -50 > /tmp/camp/import.txt || true
+      - name: Play all choices in a separate save at 960x540
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/lab" LIBGL_ALWAYS_SOFTWARE=1 MISDEAL_CAMP_REVIEW=1
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 160 xvfb-run -a "$godot" --path . --windowed --resolution 960x540 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 30 --script res://scripts/dev/camp_compare.gd -- --compact 2>&1 | tee /tmp/camp/compact.log
+          grep 'CAMP_COMPLETE' /tmp/camp/compact.log
+          if grep -E 'SCRIPT ERROR|SHADER ERROR|Assertion failed' /tmp/camp/compact.log; then exit 1; fi
+      - name: Record actual camp panels at 1280x720
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/film" LIBGL_ALWAYS_SOFTWARE=1 MISDEAL_CAMP_REVIEW=1
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 420 xvfb-run -a "$godot" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --write-movie /tmp/embers.avi --fixed-fps 30 --script res://scripts/dev/camp_compare.gd 2>&1 | tee /tmp/camp/record.log
+          grep 'CAMP_COMPLETE 1080' /tmp/camp/record.log
+          if grep -E 'SCRIPT ERROR|SHADER ERROR|Assertion failed' /tmp/camp/record.log; then exit 1; fi
+          ffmpeg -v error -i /tmp/embers.avi -an -c:v libx264 -crf 13 -preset veryfast -pix_fmt yuv420p -movflags +faststart /tmp/camp/raw.mp4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Camp-IV-ABC
+          path: /tmp/camp/
+          retention-days: 5
