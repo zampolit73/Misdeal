@@ -145,42 +145,82 @@ func _seat_mesh(road: bool) -> SeatMesh:
 	seat.rod(Vector3(-1.43,3.31,-3.76),Vector3(1.43,3.31,-3.76),0.048,0,1.66)
 	for side: float in [-1.0,1.0]:
 		var post := Vector3(side*1.43,0.05,-3.81)
-		seat.shaft(post,0.123,0.148,3.31,0,1.28,8)
-		for y: float in [3.06,3.28]:
-			seat.shaft(Vector3(post.x,y,post.z),0.149,0.15,0.042,2,1.25,8)
-		seat.shaft(Vector3(post.x,3.36,post.z),0.148,0.111,0.081,0,1.52,8)
-		seat.shaft(Vector3(post.x,3.441,post.z),0.111,0.005,0.086,2,0.96,8)
-		if road:
-			_seat_seal(seat,Vector3(post.x,3.269,-3.652),0.122,0.21)
-		else:
-			_castle_inlay(seat,side)
+		seat.shaft(post,0.123,0.148,3.228,0,1.28,12)
+		seat.shaft(Vector3(post.x,3.044,post.z),0.148,0.15,0.032,2,0.96,16)
+		_turn_cap(seat,post,road)
+		_rail_return(seat,post.x,road)
+		if not road:
+			_castle_inlay(seat,post.x)
 	if not road:
 		_castle_hide(seat)
 	seat.brush.index()
 	seat.seal(STALL_FINISH)
-
-	if not road:
-		seat.finish.set_shader_parameter("gilded",true)
+	seat.finish.set_shader_parameter("gilded",not road)
 	return seat
 
-# The crest is visible for only a few pixels above the collar. Seat the
-# stone high and outboard, inside the same rim and tip as the travel cap.
-func _castle_inlay(seat: SeatMesh, side: float) -> void:
-	var x := side*1.43
-	_seat_seal(seat,Vector3(x+side*0.027,3.339,-3.652),0.122,0.179)
-	# Paired gilded leaves wrap the neck of the ferrule.
+# Each turning starts at the joint with the top rail. Sections are
+# (height, radius, material of the band below, brightness).
+func _turn_cap(seat: SeatMesh, post: Vector3, road: bool) -> void:
+	var sections := PackedVector4Array([
+		Vector4(3.278,0.148,0,1.0), Vector4(3.298,0.15,2,0.85),
+		Vector4(3.34,0.15,2,1.04), Vector4(3.353,0.123,2,1.18)])
+	if road:
+		# A broad turned mushroom protects the exposed end grain.
+		sections.append_array(PackedVector4Array([
+			Vector4(3.368,0.096,0,0.77), Vector4(3.396,0.096,0,1.32),
+			Vector4(3.42,0.131,0,1.08), Vector4(3.438,0.143,0,1.42),
+			Vector4(3.471,0.143,0,1.57), Vector4(3.499,0.121,0,1.47),
+			Vector4(3.518,0.073,0,1.28), Vector4(3.527,0,0,1.19)]))
+	else:
+		# A hollow neck, a narrow gilt fillet and a fluted oak crown.
+		sections.append_array(PackedVector4Array([
+			Vector4(3.363,0.089,0,0.74), Vector4(3.383,0.077,0,1.38),
+			Vector4(3.393,0.101,2,1.09), Vector4(3.403,0.101,2,1.04),
+			Vector4(3.425,0.129,0,1.28), Vector4(3.459,0.132,0,1.45),
+			Vector4(3.491,0.104,0,1.52), Vector4(3.516,0.049,0,1.45),
+			Vector4(3.527,0,0,1.26)]))
+	const SIDES := 24
+	var axis := Vector3(post.x,0,post.z)
+	var previous := PackedVector3Array()
+	for section in sections:
+		var ring := PackedVector3Array()
+		for i in SIDES:
+			var flute := 0.018 if not road and i%2==1 and section.x>3.41 and section.x<3.51 else 0.0
+			var arm := Vector3.BACK.rotated(Vector3.UP,TAU*i/SIDES)
+			ring.append(axis+Vector3.UP*section.x+arm*(section.y-flute))
+		if not previous.is_empty():
+			for i in SIDES:
+				var j := (i+1)%SIDES
+				seat.face(previous[i],previous[j],ring[j],ring[i],int(section.z),section.w)
+		previous = ring
+
+# A rolled return on each upright supports the front of the rail. Its
+# proudest edge retains the 1.1 depth, including on the simpler field seat.
+func _rail_return(seat: SeatMesh, x: float, road: bool) -> void:
+	var profile := PackedVector2Array([
+		Vector2(3.056,-3.665), Vector2(3.109,-3.64), Vector2(3.16,-3.625),
+		Vector2(3.20,-3.595), Vector2(3.222,-3.57148), Vector2(3.251,-3.57148),
+		Vector2(3.273,-3.587), Vector2(3.282,-3.62), Vector2(3.292,-3.682)])
+	var width := 0.085 if road else 0.106
+	var ridge := PackedVector3Array()
+	for p in profile:
+		var strip := PackedVector3Array()
+		for u: float in [-1.0,-0.86,-0.66,0.66,0.86,1.0]:
+			var bevel := 0.032 if absf(u)>0.9 else (0.008 if absf(u)>0.8 else 0.0)
+			strip.append(Vector3(x+u*width,p.x,p.y-bevel))
+		if not ridge.is_empty():
+			for i in 5:
+				var rim := i==1 or i==3
+				var kind := 2 if rim else 0
+				seat.face(ridge[i],ridge[i+1],strip[i+1],strip[i],kind,0.91 if rim and road else 1.23)
+			for edge in [0,5]:
+				var a := ridge[edge]
+				var b := strip[edge]
+				seat.face(a,b,Vector3(b.x,b.y,-3.763),Vector3(a.x,a.y,-3.763),0,0.83)
+		ridge=strip
+
+func _castle_inlay(seat: SeatMesh, x: float) -> void:
 	for edge: float in [-1.0,1.0]:
-		var foot := Vector3(x,3.055,-3.661)
-		var ridge := foot
-		var lip := foot
-		for row: Vector3 in [Vector3(0.051,0.055,0.026),Vector3(0.097,0.131,0.037),
-				Vector3(0.122,0.181,0.023),Vector3(0.119,0.243,0.0)]:
-			var tip := foot+Vector3(edge*row.x,row.y,0.041)
-			var outer := tip+Vector3(edge*row.z,0.016,-0.035)
-			seat.face(ridge,tip,outer,lip,2,1.14)
-			seat.face(ridge,tip,tip+Vector3.FORWARD*0.108,ridge+Vector3.FORWARD*0.108,0,1.15)
-			ridge=tip
-			lip=outer
 		# Stop the fillet below the ferrule. The visible strips behind
 		# the elbows are recessed burgundy leather with a thin gilt edge.
 		var seam := Vector3(x+edge*0.078,1.12,-3.693)
@@ -252,43 +292,32 @@ func _seat_pad(seat: SeatMesh, road: bool) -> void:
 				seat.block(Vector3(edge.x+0.089*s,3.0,-3.641),Vector3(0.022,0.109,0.024),2,1.05)
 			seat.rod(Vector3(side*1.263,1.12,-3.722),Vector3(side*1.263,3.203,-3.722),0.032,0,1.46)
 		else:
-			# Carve a pair of mirrored volutes under the rail. Use a broad
-			# dark cut behind the thin laid gold wire so the relief reads at F5.
-			for k in 3:
-				var center := Vector3(side*(0.32+0.342*k),3.198+0.038*k,-3.676)
-				var previous := center+Vector3(-side*0.17,-0.028,0)
-				for j in range(1,14):
-					var t := j/13.0
-					var angle := -2.88+TAU*t
-					var reach := 1.0-0.81*t
-					var tip := center+Vector3(side*0.17*reach*cos(angle),-0.105*reach*sin(angle)+0.024*t,0)
-					seat.rod(previous,tip,0.024,0,1.12)
-					seat.rod(previous+Vector3.BACK*0.022,tip+Vector3.BACK*0.022,0.0105,2,1.38)
-					previous=tip
-				_seat_stud(seat,previous+Vector3.BACK*0.012,0.024)
-	if not road:
-		_seat_seal(seat,Vector3(0,3.196,-3.666),0.115,0.145)
+			_carve_rail(seat,side)
 
-# A narrow table, star facets and a dark bevel under the bezel.
-func _seat_seal(seat: SeatMesh, center: Vector3, w: float, h: float) -> void:
-	var steps: Array[Vector3] = [Vector3.UP*h,Vector3.RIGHT*w,Vector3.DOWN*h,Vector3.LEFT*w]
-	var rim := center+Vector3.BACK*w*0.255
-	var stone := center+Vector3.BACK*w*0.21
-	var top := center+Vector3.BACK*w*0.66
-	for i in 4:
-		var a := steps[i]
-		var b := steps[(i+1)%4]
-		var hinge := center+(a+b)*0.31+Vector3.BACK*w*0.37
-		seat.face(center+a+Vector3.FORWARD*0.15,center+b+Vector3.FORWARD*0.15,center+b,center+a,0,0.66)
-		seat.face(center+a,center+b,rim+b*0.86,rim+a*0.86,2,1.26)
-		seat.face(rim+a*0.86,rim+b*0.86,stone+b*0.69,stone+a*0.69,2,0.75)
-		seat.face(stone+a*0.69,stone+b*0.69,hinge,hinge,4,0.62)
-		seat.face(stone+a*0.69,hinge,top+a*0.28,top+a*0.28,4,0.92)
-		seat.face(hinge,stone+b*0.69,top+b*0.28,top+b*0.28,4,0.84)
-		seat.face(top+a*0.28,hinge,top+b*0.28,top+b*0.28,4,1.12)
-	seat.face(top+steps[0]*0.28,top+steps[1]*0.28,top+steps[2]*0.28,top+steps[3]*0.28,4,1.0)
+# Cut a mirrored pair of oak scrolls into the rail. The lower side of
+# each cut is left dark. Only the narrow upper lip takes the gold leaf.
+func _carve_rail(seat: SeatMesh, side: float) -> void:
+	for k in 2:
+		var pivot := Vector3(side*(0.322+0.539*k),3.214+0.041*k,-3.703)
+		var prev := PackedVector3Array()
+		for i in 23:
+			var t := i/22.0
+			var angle := -2.38+TAU*1.19*t
+			var reach := pow(1.0-t,1.22)
+			var point := pivot+Vector3(side*(0.276+0.064*(1.0-k))*reach*cos(angle),
+				0.107*reach*sin(angle)+0.016*t,0)
+			var across := Vector3(side*cos(angle),sin(angle),0)
+			var size := 0.036*(1.0-0.86*t)
+			var line := PackedVector3Array([
+				point-across*size+Vector3.FORWARD*0.065, point-across*size*0.55,
+				point+Vector3.BACK*0.022, point+across*size*0.52+Vector3.BACK*0.016,
+				point+across*size+Vector3.FORWARD*0.065])
+			if i>0:
+				for j in 4:
+					seat.face(prev[j],prev[j+1],line[j+1],line[j],2 if j==2 else 0,1.14 if j>0 else 0.72)
+			prev=line
 
-# UV2.x codes: oak 0, strap 1, trim 2, garnet 4, pad 5, moving stud 6.
+# UV2.x codes: oak 0, strap 1, trim 2, pad 5, moving stud 6.
 # Single opaque pass. Preserve the existing window / canopy light inputs.
 const STALL_FINISH := """
 shader_type spatial;
@@ -343,7 +372,6 @@ void fragment(){
 	float x=abs(p.x);
 	float id=UV2.x;
 	float metal=max(step(1.5,id)*(1.0-step(2.5,id)),step(5.5,id));
-	float stone=step(3.5,id)*(1.0-step(4.5,id));
 	bool pad=id>4.5 && id<5.5;
 	bool leather=pad || (id>0.5 && id<1.5);
 	vec3 view=normalize(mat3(INV_VIEW_MATRIX)*VIEW);
@@ -400,16 +428,12 @@ void fragment(){
 		vec3 edge=gilded ? vec3(0.829,0.545,0.222) : vec3(0.543,0.338,0.159);
 		base=mix(tarnish,edge,exposed)*(0.81+0.34*mottle+0.14*close_up*(scratch-0.5));
 		base=mix(base,vec3(0.106,0.177,0.145),0.64*(1.0-exposed)*smoothstep(0.47,0.72,mottle));
-		polish=0.36+0.72*exposed;
-	}else if(stone>0.5){
-		// Refract the window and candle directions through the bevel,
-		// with a darker centre and an internal red reflection at the foot.
-		vec3 inside=refract(-view,n,0.56);
-		float bounce=pow(max(0.0,dot(inside,normalize(vec3(0.20,0.38,-1.0)))),19.0);
-		float fire=pow(max(0.0,dot(inside,normalize(vec3(-0.37,-0.21,-1.0)))),25.0);
-		base=vec3(0.48,0.042,0.057)+vec3(0.57,0.093,0.037)*bounce+vec3(0.64,0.172,0.081)*fire*hearth_wave;
-		if(!gilded){base*=vec3(0.84,0.91,0.89);}
-		polish=1.12;
+		if(p.y>3.27 && x>1.27){
+			float edge_y=abs(p.y-3.319);
+			float cut=1.0-smoothstep(0.001,0.004+pitch,abs(edge_y-0.014));
+			base*=1.0-0.58*cut*close_up;
+		}
+		polish=0.31+0.60*exposed;
 	}else{
 		// Follow the rail horizontally and the post vertically. Pores
 		// break up at arm's length, broader growth rings survive at F5.
@@ -419,10 +443,26 @@ void fragment(){
 		float pore=grain(wood*vec2(174.0,12.0));
 		float cut=close_up*(pore-0.5);
 		float band=1.0-smoothstep(0.003,0.012,abs(p.y-3.267));
+		// End grain curves around the turned shoulder, with burnishing
+		// above the collar and a dark reveal along the horizontal joint.
+		float post=smoothstep(1.274,1.32,x);
+		float turned=post*smoothstep(3.34,3.39,p.y);
+		float radius=length(vec2(x-1.43,local_p.z+3.81));
+		float rings=sin(radius*284.0+4.8*grain(p*18.0));
+		float grain_top=turned*smoothstep(0.38,0.87,n.y);
+		curl=mix(curl,rings,grain_top);
+		float cove=1.0-smoothstep(0.0,0.028,abs(p.y-3.358));
+		occlusion=1.0-0.43*post*cove;
 		base=gilded ? vec3(0.282,0.121,0.057) : vec3(0.306,0.157,0.076);
 		base*=0.79+0.29*worn+0.36*cut+0.16*curl*close_up;
 		base+=vec3(0.108,0.067,0.027)*smoothstep(0.44,0.78,worn);
 		if(x<1.27){base*=1.0-0.48*band;}
+		base+=turned*vec3(0.061,0.038,0.018)*(0.5+worn);
+		if(gilded && turned>0.0){
+			float arc=atan(x-1.43,local_p.z+3.8101);
+			float channels=0.5+0.5*cos(12.0*arc);
+			base*=1.0-0.47*turned*(1.0-channels)*close_up;
+		}
 		if(!gilded){base+=vec3(0.14,0.11,0.086)*worn*max(0.0,n.y);}
 		polish=0.12+0.11*mottle;
 	}
@@ -430,7 +470,7 @@ void fragment(){
 	vec3 sky=normalize(vec3(0.72,0.62,0.44));
 	vec3 ray=reflect(-view,n);
 	float rim=pow(1.0-clamp(dot(n,view),0.0,1.0),3.0);
-	float shine=12.0+metal*21.0+stone*28.0;
+	float shine=12.0+metal*21.0;
 	vec3 glint=vec3(0.94,0.60,0.31)*hearth_wave*pow(max(0.0,dot(ray,wax)),shine)
 		+vec3(0.53,0.67,0.88)*pow(max(0.0,dot(ray,sky)),shine);
 	float warm=max(0.0,dot(n,wax));
