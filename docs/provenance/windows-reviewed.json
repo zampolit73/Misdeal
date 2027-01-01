@@ -2,10 +2,10 @@
   "profile": "windows-x64",
   "reviewed_on": "2027-01-02",
   "publication": false,
-  "workflow": "https://github.com/zampolit73/Misdeal/actions/runs/53198252183",
-  "inventory": "https://github.com/zampolit73/Misdeal/actions/runs/53198251995/job/164739181174#step:4:1",
-  "review": "Internal export after Gallows Volley V2. Verified the CI manifest archive digest, all 3,188 source hashes and 16 staged notice hashes against this checkout. The original project shader shaders/gallows_wind.gdshader is the sole addition to the previous 5,348 PCK paths. The three changed battle scripts remain compiled. The 1,414 imports, 641 excluded and 111 retained development paths match the prior inspection. Both binary fingerprints are from the native Windows run. The inventory passed on this revision. The strict check rejected the previous package record after the registry change. Verify staged bytes again before distribution. Publication is not authorized.",
-  "revision": "3593afeef95deb6dfcf1454a5ec406f668ef3918",
+  "workflow": "https://github.com/zampolit73/Misdeal/actions/runs/53215035647",
+  "inventory": "https://github.com/zampolit73/Misdeal/actions/runs/53215035640/job/164792413098#step:4:1",
+  "review": "Internal Windows export of the approved Lord of Fates V2.1 costume. Checked both CI archive digests, the complete tracked tree, all 3,190 registry hashes and 16 staged notices. The 5,353 PCK entries add only the pelerine script and its remap, the velvet shader and the garment include. The 1,414 imports and 641 excluded development paths are unchanged. The additional retained script is keeper_pelerine.gd. Matched both binary fingerprints to the Windows export log. The inventory passed and the prior review needed renewal after shader registration. Recheck staged bytes before distribution. No publication authorized.",
+  "revision": "b9c8ed189eea959126578c757f198fb602de0c62",
   "baseline_matches": {
     "direct": [],
     "import_or_remap": [],
@@ -752,6 +752,7 @@
     "scripts/qa/keeper_face.tres",
     "scripts/qa/keeper_groom.gd",
     "scripts/qa/keeper_mantle.gd",
+    "scripts/qa/keeper_pelerine.gd",
     "scripts/qa/keeper_tailor.gd",
     "scripts/qa/keeper_xiii.tres",
     "scripts/qa/table_3d_cabinet.gd",
@@ -769,7 +770,7 @@
   ],
   "binaries": {
     "Misdeal.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
-    "Misdeal.pck": "538479eaefdfac0558a586d5636ef7549e8a54c805f12f91b568e7a546994dc9"
+    "Misdeal.pck": "cc4c2150c1d547686f1fc6c3f1b9a3e35ab924ab849e0472bcce47d05f11e94e"
   },
   "notices": {
     "THIRD_PARTY_NOTICES.md": "9435d511d3c29576090c279ff81ab14d6711254c3b2d381f9f10c26d8d6cccc7",
@@ -5671,10 +5672,14 @@
     "scripts/qa/keeper_face.gd.remap",
     "scripts/qa/keeper_face.gdc",
     "scripts/qa/keeper_face.tres",
+    "scripts/qa/keeper_garment.gdshaderinc",
     "scripts/qa/keeper_groom.gd.remap",
     "scripts/qa/keeper_groom.gdc",
     "scripts/qa/keeper_mantle.gd.remap",
     "scripts/qa/keeper_mantle.gdc",
+    "scripts/qa/keeper_pelerine.gd.remap",
+    "scripts/qa/keeper_pelerine.gdc",
+    "scripts/qa/keeper_pelerine.gdshader",
     "scripts/qa/keeper_tailor.gd.remap",
     "scripts/qa/keeper_tailor.gdc",
     "scripts/qa/keeper_xiii.tres",
