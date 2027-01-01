@@ -8,6 +8,11 @@ signal isolated_review_finished
 const SCENE_ROUTER := preload("res://scripts/core/scene_router.gd")
 
 const UNIT_SCENE := preload("res://scenes/battle/unit.tscn")
+# Rollout by encounter, so shared sprites keep their own effects elsewhere.
+const COMBAT_VFX_ARENAS := [
+	"iron_wall", "bone_patrol", "graveyard_ambush", "grave_crossfire",
+	"gallows_volley", "firing_square",
+]
 const DEFAULT_ENCOUNTER: EncounterData = preload("res://resources/encounters/graveyard_ambush.tres")
 const CAMPAIGN_PLANNING := preload("res://scripts/battle/planning/battle_plan_campaign.gd")
 const WARDEN_INTRO := preload("res://scripts/battle/warden_intro.gd")
@@ -404,11 +409,7 @@ func _spawn_encounter() -> void:
 
 		_spawn_unit(enemy_data, 1, enemy_spawn_positions[index], enemy_name)
 
-	if encounter.encounter_id == "iron_wall":
-		var layer := preload("res://scripts/battle/crypt_guard_vfx.gd").new()
-		units_layer.add_child(layer)
-		layer.bind(units)
-		guard_fx = layer
+	_bind_wave_vfx()
 
 	_setup_bellkeepers()
 	_setup_bone_shepherd_whistle()
@@ -786,16 +787,16 @@ func _spawn_unit(
 	unit.placement_rejected.connect(_on_placement_rejected)
 	if unit.is_boss:
 		unit.boss_enraged.connect(_on_boss_enraged)
-	if team == 0 and unit.visual_role == "knight" and encounter.encounter_id == "iron_wall":
+	if team == 0 and unit.visual_role == "knight" and encounter.encounter_id in COMBAT_VFX_ARENAS:
 		unit.knight_contact = BattleUnit.KNIGHT_CONTACT.new()
 		units_layer.add_child(unit.knight_contact)
 	units_layer.add_child(unit)
 	# _ready selects the atlas. Keep the original effects for fallback artwork.
-	if team == 0 and unit.visual_role == "ranger" and encounter.encounter_id == "iron_wall" \
+	if team == 0 and unit.visual_role == "ranger" and encounter.encounter_id in COMBAT_VFX_ARENAS \
 			and BattleUnit.ANIMATION_LIBRARY.is_live_c3_hero_frames(unit.visual_role, unit.sprite_frames):
 		unit.ranger_fx = BattleUnit.RANGER_ARROW.new()
 		units_layer.add_child(unit.ranger_fx)
-	elif team == 0 and unit.visual_role == "mage" and encounter.encounter_id == "iron_wall" \
+	elif team == 0 and unit.visual_role == "mage" and encounter.encounter_id in COMBAT_VFX_ARENAS \
 			and BattleUnit.ANIMATION_LIBRARY.is_live_c3_hero_frames(unit.visual_role, unit.sprite_frames):
 		unit.mage_fx = BattleUnit.MAGE_SPELL.new()
 		units_layer.add_child(unit.mage_fx)
@@ -809,6 +810,33 @@ func _spawn_unit(
 		if team == 1 and (RunState.has_active_card() or campaign_result_callback.is_valid()):
 			var arrival: Array[String] = [ARCHIVE.enemy_resource_id(data)]
 			ARCHIVE.instance().record_enemies(arrival, preload("res://scripts/memory/memory_profile.gd").instance().run_uid)
+
+
+func _bind_wave_vfx() -> void:
+	if encounter.encounter_id not in COMBAT_VFX_ARENAS:
+		return
+	# A mixed wave needs both listeners. Defeated units stay in the battle roster.
+	var live: Array[BattleUnit] = []
+	var has_guard := false
+	var has_bones := false
+	for actor: BattleUnit in units:
+		if not actor.alive:
+			continue
+		live.append(actor)
+		if actor.team == 1:
+			match actor.visual_role:
+				"crypt_guard": has_guard = true
+				"skeleton", "bone_archer": has_bones = true
+	if has_guard:
+		var guard := preload("res://scripts/battle/crypt_guard_vfx.gd").new()
+		units_layer.add_child(guard)
+		guard.bind(live)
+		guard_fx = guard
+	if has_bones:
+		var bones := preload("res://scripts/battle/iron_wall_bones_vfx.gd").new()
+		units_layer.add_child(bones)
+		bones.bind(live)
+		bones_fx = bones
 
 
 func _archive_enemy_roster() -> void:
@@ -1971,6 +1999,9 @@ func _start_second_wave() -> void:
 	if is_instance_valid(guard_fx):
 		guard_fx.queue_free()
 		guard_fx = null
+	if is_instance_valid(bones_fx):
+		bones_fx.queue_free()
+		bones_fx = null
 	combat_live = false
 	fight_button.disabled = true
 	_hide_preparation_hud()
@@ -1987,11 +2018,7 @@ func _start_second_wave() -> void:
 			enemy_name = encounter.second_wave_names[index]
 		_spawn_unit(enemy_data, 1, encounter.second_wave_positions[index], enemy_name)
 
-	if encounter.encounter_id == "iron_wall":
-		var layer := preload("res://scripts/battle/iron_wall_bones_vfx.gd").new()
-		units_layer.add_child(layer)
-		layer.bind(units)
-		bones_fx = layer
+	_bind_wave_vfx()
 
 	_set_enemy_label("ВОЛНА II / II")
 	_set_status(encounter.wave_two_status)

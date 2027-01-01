@@ -27,7 +27,7 @@ func _run() -> void:
 	for row: Dictionary in hub.get_entries():
 		if row.id == "card:iron_wall":
 			entry = row
-		elif row.id == "card:graveyard_ambush":
+		elif row.id == "card:grave_bell":
 			other_arena = row
 	if entry.is_empty() or not session.launch_entry(entry, {"roles":["mage"],"seed":713,"gold":200}):
 		quit(2)
@@ -69,7 +69,7 @@ func _run() -> void:
 			_check(fx == battle.bones_fx, "Default layer survives V")
 			fx._hit(mage, fx.enemies[0], 0.0)
 			_check(fx.contacts.is_empty(), "No contact for zero damage")
-		if not fx.flight.is_empty():
+		if not fx.flights.is_empty():
 			shots += 1
 			for u: BattleUnit in fx.enemies:
 				if u.visual_role == "bone_archer":
@@ -84,7 +84,7 @@ func _run() -> void:
 	_check(shots > 0 and empty_bow, "Single arrow with empty bow")
 	_check(saw_recoil, "Hit recoil")
 	for i in 35: await process_frame
-	_check(fx.contacts.is_empty() and fx.flight.is_empty() and fx.blade.is_empty(), "No stale trails")
+	_check(fx.contacts.is_empty() and fx.flights.is_empty() and fx.blades.is_empty(), "No stale trails")
 	for u: BattleUnit in fx.enemies:
 		_check(u.art_sprite.offset == Vector2.ZERO, "Reset hit pose")
 	print("BONES_VFX_FLIGHT_FRAMES ",shots)
@@ -106,7 +106,7 @@ func _run() -> void:
 	battle = current_scene as Control
 	mage = battle.units[0]
 	battle._unhandled_key_input(key)
-	_check(battle.get("bones_fx")==null,"Only Iron Wall")
+	_check(battle.get("bones_fx")==null,"No override on Grave Bell")
 	mage.start_combat()
 	mage.target = battle.units[1]
 	mage._attack_target()

@@ -1,5 +1,5 @@
 extends Node2D
-## Iron Wall, second wave. Read the current pose after BattleUnit has selected it.
+## Act I skeletons and archers. Read the current pose after BattleUnit has selected it.
 ## Only the damage signal can create a contact. Flight never schedules a hit.
 signal landed(source_id: int, victim_id: int)
 
@@ -14,8 +14,9 @@ const RELEASE := 0.11
 const LIFE := 0.48
 var enemies: Array[BattleUnit] = []
 var contacts: Array[Dictionary] = []
-var flight: Dictionary = {}
-var blade: Dictionary = {}
+# Key by shooter, not by target. Two archers can shoot the same hero.
+var flights: Dictionary[int, Dictionary] = {}
+var blades: Array[Dictionary] = []
 
 func bind(units: Array) -> void:
 	z_as_relative = false
@@ -71,9 +72,9 @@ func _process(delta: float) -> void:
 				var kick := sin(PI*minf(1.0,mark.age/0.15))
 				u.art_sprite.offset = Vector2(roundf(mark.side*2*kick),-roundf(kick))
 	var active := false
-	blade = {}
-	var last := flight
-	flight = {}
+	blades.clear()
+	var previous := flights
+	flights = {}
 	for u in enemies:
 		if not is_instance_valid(u) or not u.alive:
 			continue
@@ -83,24 +84,25 @@ func _process(delta: float) -> void:
 		if u.attack_cooldown <= 0 or u.attack_cooldown > RELEASE or u.frame_state == "hit":
 			continue
 		var bow := u.visual_role == "bone_archer"
+		var id := u.get_instance_id()
 		var art := u.art_sprite
 		var side := -1.0 if art.flip_h else 1.0
 		if art.texture != u.sprite_frames.get_frame_texture("attack", 2 if bow else 1):
 			# Hit stop can hold the already released pose for several frames.
-			if bow and u.hit_stop_time > 0 and last.get("target") == u.target.get_instance_id():
-				flight = last
+			if bow and u.hit_stop_time > 0 and previous.has(id) and previous[id].target == u.target.get_instance_id():
+				flights[id] = previous[id]
 			continue
 		var t := 1.0-u.attack_cooldown/RELEASE
 		if bow:
 			# The old draw cel contains an arrow. Use the atlas' empty bow in flight.
 			var start := to_local(art.to_global(Vector2(side*30,-5)))
-			flight = {"start":start, "end":_edge(to_local(u._effect_origin()),u.target),
+			flights[id] = {"start":start, "end":_edge(to_local(u._effect_origin()),u.target),
 				"t":t, "target":u.target.get_instance_id()}
 			art.texture = u.sprite_frames.get_frame_texture("attack",4)
 			u._sync_rim_visual()
 		else:
-			blade = {"hilt":to_local(art.to_global(Vector2(-side*18,-13))),
-				"tip":to_local(art.to_global(Vector2(side*11,-31))), "t":t}
+			blades.append({"hilt":to_local(art.to_global(Vector2(-side*18,-13))),
+				"tip":to_local(art.to_global(Vector2(side*11,-31))), "t":t})
 	queue_redraw()
 	if not active and contacts.is_empty():
 		set_process(false)
@@ -123,7 +125,7 @@ func _arrow(p: Vector2, axis: Vector2, alpha: float) -> void:
 		_line(p-axis*8+n*sign_y*3,p,STEEL,2,alpha)
 	_line(p-axis*5,p,WHITE,2,alpha)
 
-func _shoot() -> void:
+func _shoot(flight: Dictionary) -> void:
 	var a: Vector2 = flight.start
 	var b: Vector2 = flight.end
 	var t: float = flight.t
@@ -198,13 +200,13 @@ func _fracture(m: Dictionary) -> void:
 		_line(q+axis*len_px*0.5,q+axis*len_px+axis.orthogonal()*2,BONE,2,alpha)
 
 func _draw() -> void:
-	if not blade.is_empty():
+	for blade in blades:
 		var t: float = blade.t
 		var p: Vector2 = blade.hilt.lerp(blade.tip,t)
 		_line(blade.hilt,p,STEEL,2.0,0.7)
 		_glint(p,4+4*t,WHITE,0.96)
-	if not flight.is_empty():
-		_shoot()
+	for id in flights:
+		_shoot(flights[id])
 	for m in contacts:
 		match m.kind:
 			"skeleton": _slash(m)
