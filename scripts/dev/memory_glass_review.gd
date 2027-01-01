@@ -107,9 +107,23 @@ func _select(number: int, hold: int) -> void:
 	viewer._select(item)
 	await _frames(hold)
 	assert(viewer.selected_id == item.id and viewer.title_label.text == item.title_ru)
-	assert(viewer.reader.text.contains(item.memory_ru))
+	assert(viewer.reader.get_parsed_text().strip_edges() == item.memory_ru)
+	assert(viewer.reader.get_content_height() <= viewer.reader.size.y)
+	assert(viewer._line.position.y+viewer._line.size.y <= viewer.list.position.y)
 	assert(profile.unlocked == expected)
 	_mark(item.id, compact or number == 2 or number == 17)
+
+
+func _press(button: Button, id: String, frames: int) -> void:
+	var point := button.get_global_rect().get_center()
+	_point(point)
+	await _frames(2 if compact else 6)
+	_click(point)
+	await _frames(2 if compact else 6)
+	_point(Vector2(5,5))
+	await _frames(2 if compact else frames-12)
+	assert(viewer.selected_id == id and profile.unlocked == expected)
+	_mark("pressed_"+id,true)
 
 
 func _glass(number: int, xy: Vector2) -> void:
@@ -194,10 +208,14 @@ func _review() -> void:
 		if compact:
 			for number in range(1, 25):
 				await _select(number, 3)
-		else:
-			for number in [17, 21, 13]:
-				await _select(number, 44)
-		await _select(2, 5 if compact else 150)
+		for pair in [["ranger","SG17"],["mage","SG21"],["knight","SG13"]]:
+			await _press(viewer.tabs[pair[0]],pair[1],62)
+		await _press(viewer.tabs["chronicle"],"SG01",48)
+		await _press(viewer.fragments["SG02"],"SG02",102)
+		await _press(viewer.fragments["SG06"],"SG06",61)
+		await _press(viewer.fragments["SG02"],"SG02",58)
+		assert(viewer.reader.get_parsed_text().strip_edges() == catalog[1].memory_ru)
+		_mark("SG02",true)
 		_mark("story_end")
 		viewer._full_closure()
 		await _frames(5)

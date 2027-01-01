@@ -1,7 +1,7 @@
-name: Memory glass review
+name: Memory panorama and gallery review
 on:
   push:
-    branches: ['visual/memory/chapel-v2']
+    branches: ['visual/memory/panorama-gallery-cd']
     paths: ['scripts/memory/**', 'assets/story/memory_v2/**', 'scripts/dev/memory_glass_review.gd', 'tests/unit/test_memory_viewer_chronicle.gd', '.github/workflows/memory-glass-review.yml']
 permissions:
   contents: read
