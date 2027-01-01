@@ -145,79 +145,102 @@ func _build_throne() -> void:
 	seat.seal(STALL_FINISH)
 	add_child(seat)
 
-# Outboard lancets sit below the old finials and leave the hood clear.
-# Batch with the original stall so the extra carving costs no draw call.
+# The carved wing wraps a recessed, padded hide. The narrow rail and its
+# inlay follow the same line so there is no light leaking through the crest.
 func _seat_return(seat: SeatMesh, side: float) -> void:
-	var foot := Vector3(side*1.974,3.035,-3.842)
-	seat.block(foot,Vector3(0.386,1.34,0.153),0,1.1)
-	seat.block(foot+Vector3.BACK*0.086,Vector3(0.309,1.27,0.034),1,1.38)
-	seat.shaft(foot+Vector3(0.173*side,-0.68,0.062),0.056,0.039,1.38,0,1.42,8)
-	var crest := foot+Vector3(-0.091*side,0.991,0.104)
-	for edge: float in [-1.0,1.0]:
-		var last := foot+Vector3(edge*0.154,-0.46,0.124)
-		for step_index: int in range(9):
-			var t := step_index/8.0
-			var tip := foot+Vector3(edge*0.154*(1.0-t*t)-0.091*side*t*t,0.48+0.511*t,0.124)
-			seat.rod(last,tip,0.036,0,1.52)
-			seat.rod(last+Vector3.BACK*0.035,tip+Vector3.BACK*0.035,0.011,2,1.22)
-			last=tip
-	seat.rod(crest,Vector3(side*1.72,4.16,-3.76),0.052,0,1.32)
-	seat.hoop(foot+Vector3(0,0.469,0.131),0.097,0.016,2,1.26)
-	for i: int in range(4):
-		var pin := foot+Vector3(0,0.253-i*0.159,0.129)
-		seat.rod(pin,pin+Vector3.BACK*0.023,0.024,2,1.14)
+	var previous := Vector3.ZERO
+	var seam := Vector3.ZERO
+	for i in range(17):
+		var t := i/16.0
+		var edge := Vector3(side*(1.69+0.555*t),4.124-0.66*t+0.073*sin(TAU*t),-3.754)
+		var border := edge+Vector3(0,-0.09,0.072)
+		var bottom := 1.93
+		var low := Vector3(border.x,bottom,border.z)
+		if i>0:
+			var inner := Vector3(previous.x,bottom,previous.z)
+			var outer := Vector3(edge.x,bottom,edge.z)
+			seat.face(inner,outer,edge,previous,0,0.83)
+			seat.face(previous,edge,edge+Vector3.FORWARD*0.16,previous+Vector3.FORWARD*0.16,0,1.17)
+			seat.rod(previous,edge,0.072,0,1.24)
+			seat.rod(previous+Vector3.BACK*0.069,edge+Vector3.BACK*0.069,0.016,2,1.14)
+			seat.rod(seam,border,0.029,0,1.63)
+			# Recess the edges under the moulding. Keep the leather grain
+			# continuous across strips, including below the dealer's elbows.
+			seat.face(Vector3(seam.x,bottom,seam.z),low,border,seam,1,1.42)
+		previous = edge
+		seam = border
+	var stile := Vector3(2.229*side,1.91,-3.701)
+	seat.shaft(stile,0.071,0.061,1.574,0,1.36,8)
+	for y: float in [3.24,3.42]:
+		seat.shaft(Vector3(stile.x,y,stile.z),0.071,0.069,0.042,2,1.15,8)
+	# A descending carved leaf under each scroll.
+	for s: float in [-1.0,1.0]:
+		var start := Vector3(side*2.018,3.675,-3.668)
+		var rib := start
+		for j in range(1,11):
+			var u := float(j)/10.0
+			var tip := start+Vector3(s*0.116*sin(PI*u),-0.421*u+0.043*sin(TAU*u),0.009*sin(PI*u))
+			seat.rod(rib,tip,0.024,0,1.72)
+			rib = tip
+	_seat_seal(seat,Vector3(side*2.018,3.465,-3.646),0.069,0.14)
+
+# Stepped lozenge in a tarnished bezel. Different facet angles catch
+# the two windows without an emissive material or a separate light.
+func _seat_seal(seat: SeatMesh, center: Vector3, w: float, h: float) -> void:
+	var points := [Vector3.UP*h,Vector3.RIGHT*w,Vector3.DOWN*h,Vector3.LEFT*w]
+	var peak := center+Vector3.BACK*w*0.66
+	for i in 4:
+		var a: Vector3 = points[i]
+		var b: Vector3 = points[(i+1)%4]
+		var rim := center+Vector3.BACK*w*0.25
+		var stone := center+Vector3.BACK*w*0.17
+		seat.face(center+a+Vector3.FORWARD*0.15,center+b+Vector3.FORWARD*0.15,center+b,center+a,0,0.66)
+		seat.face(center+a,center+b,rim+b*0.80,rim+a*0.80,2,1.26)
+		seat.face(rim+a*0.80,rim+b*0.80,stone+b*0.58,stone+a*0.58,2,0.69)
+		seat.face(stone+a*0.58,stone+b*0.58,peak,peak,4,1.18 if i==3 else 0.92)
 
 func _seat_wing(seat: SeatMesh, side: float) -> void:
-	# Raised tracery, recessed panel and ogee crest. Use real profile
-	# depth so the inset remains legible from either inspection angle.
 	var post := Vector3(side*1.70,0,-3.78)
-	seat.shaft(post+Vector3.UP*0.60,0.126,0.115,3.57,0,0.93,10)
-	for row: Vector4 in [Vector4(4.12,0.12,0.16,0.055),Vector4(4.175,0.16,0.16,0.046),
-			Vector4(4.221,0.155,0.079,0.09),Vector4(4.311,0.079,0.128,0.11),
-			Vector4(4.421,0.128,0.045,0.106),Vector4(4.527,0.045,0.006,0.049)]:
-		seat.shaft(post+Vector3.UP*row.x,row.y,row.z,row.w,0,1.14,8)
-	for y: float in [3.08,3.14,4.11,4.202,4.305]:
-		var radius := 0.163 if y==4.202 else (0.095 if y>4.25 else 0.128)
-		seat.shaft(post+Vector3.UP*y,radius,radius,0.025,2,0.85)
-	# Canted reeds on the stiles end in hand-cut leaves below the cap.
-	# Their raised midribs are bronze only on the outward-facing tips.
-	for k in range(-2,3):
-		var radial := Vector3.BACK.rotated(Vector3.UP,k*0.61)
-		var toe := post+Vector3.UP*3.15+radial*0.118
-		seat.rod(toe,toe+Vector3.UP*0.77,0.018,0,1.47)
-		seat.rod(toe+radial*0.017,toe+Vector3.UP*0.707+radial*0.017,0.005,2,0.67)
-		_seat_leaf(seat,post+Vector3.UP*3.86,radial,0.25,0.119)
-	for k in range(8):
-		_seat_leaf(seat,post+Vector3.UP*4.307,Vector3.BACK.rotated(Vector3.UP,k*TAU/8.0),0.231,0.086)
-	seat.shaft(post+Vector3.UP*4.531,0.052,0.012,0.058,2,1.09,8)
+	seat.shaft(post+Vector3.UP*0.60,0.136,0.143,3.57,0,0.98,10)
+	for row: Vector4 in [Vector4(4.045,0.144,0.183,0.075),Vector4(4.12,0.183,0.183,0.048),
+			Vector4(4.168,0.183,0.101,0.073),Vector4(4.241,0.101,0.164,0.108),
+			Vector4(4.349,0.164,0.078,0.12),Vector4(4.469,0.078,0.008,0.119)]:
+		seat.shaft(post+Vector3.UP*row.x,row.y,row.z,row.w,0,1.33,8)
+	for row: Vector3 in [Vector3(3.09,0.159,0.048),Vector3(3.174,0.156,0.025),
+			Vector3(4.022,0.158,0.036),Vector3(4.123,0.191,0.039),Vector3(4.225,0.121,0.04)]:
+		seat.shaft(post+Vector3.UP*row.x,row.y,row.y,row.z,2,1.08,10)
+	# Broad, fluted stiles with a dark recess between the reeds.
+	for k in range(-1,2):
+		var radial := Vector3.BACK.rotated(Vector3.UP,k*0.69)
+		var toe := post+Vector3.UP*3.184+radial*0.126
+		seat.rod(toe,toe+Vector3.UP*0.707,0.035,0,1.62)
+		_seat_leaf(seat,post+Vector3.UP*3.76,radial,0.264,0.131)
+	for k in [-2,-1,1,2]:
+		_seat_leaf(seat,post+Vector3.UP*4.244,Vector3.BACK.rotated(Vector3.UP,k*0.82),0.215,0.134)
+	_seat_seal(seat,post+Vector3(0,4.36,0.168),0.138,0.222)
 	for x: float in [1.023,1.118,1.555]:
 		seat.block(Vector3(side*x,3.20,-3.698),Vector3(0.052,1.26 if x<1.20 else 1.66,0.088),0,1.52)
 	var last := Vector3(side*0.76,3.74,-3.75)
-	for k in range(1,21):
-		var t := float(k)/20.0
+	for k in range(1,15):
+		var t := float(k)/14.0
 		var end := Vector3(side*(0.76+0.94*t),3.74+0.39*t*t*(3.0-2.0*t)+0.044*sin(TAU*t),-3.75)
 		seat.face(Vector3(last.x,3.71,last.z),Vector3(end.x,3.71,end.z),end,last,0)
-		seat.rod(last,end,0.068,0,1.42)
-		var lip := Vector3(0,-0.026,0.064)
-		seat.rod(last+lip,end+lip,0.012,2,0.89)
+		seat.rod(last,end,0.076,0,1.42)
+		var lip := Vector3(0,-0.026,0.072)
+		seat.rod(last+lip,end+lip,0.016,2,1.11)
 		last = end
 	var base := Vector3(side*1.335,3.60,-3.728)
 	seat.block(base-Vector3.UP*0.23,Vector3(0.408,0.83,0.048),3)
 	for s: float in [-1.0,1.0]:
 		var a := base+Vector3(s*0.186,-0.65,0.044)
-		for k in range(13):
-			var t := k/12.0
+		for k in range(10):
+			var t := k/9.0
 			var b := base+Vector3(s*0.186*(1.0-t*t),0.316*t,0.044)
-			seat.rod(a,b,0.029,0,1.64)
-			seat.rod(a+Vector3.BACK*0.029,b+Vector3.BACK*0.029,0.008,2,0.78)
+			seat.rod(a,b,0.038,0,1.64)
+			seat.rod(a+Vector3.BACK*0.037,b+Vector3.BACK*0.037,0.012,2,0.93)
 			a = b
-		var tip := base+Vector3(0,0.209,0.043)
-		var flank := base+Vector3(s*0.112,-0.016,0.043)
-		seat.rod(tip,flank,0.016,2,0.83)
-		seat.rod(flank,base+Vector3(0,-0.274,0.043),0.016,2,0.80)
-	seat.hoop(base+Vector3(0,-0.016,0.044),0.068,0.013,2,1.05)
-	for k in range(9):
-		seat.shaft(Vector3(side*0.963,3.56-k*0.127,-3.621),0.023,0.021,0.035,2,0.66,6)
+		_seat_leaf(seat,base+Vector3(0,-0.18,0.015),Vector3.BACK.rotated(Vector3.UP,s*0.83),0.251,0.083)
+	_seat_seal(seat,base+Vector3(0,0.045,0.128),0.082,0.159)
 
 func _seat_leaf(seat: SeatMesh, at: Vector3, radial: Vector3, height: float, foot: float) -> void:
 	var across := radial.cross(Vector3.UP)
@@ -227,18 +250,19 @@ func _seat_leaf(seat: SeatMesh, at: Vector3, radial: Vector3, height: float, foo
 		for row: Vector3 in [Vector3(0.27,0.79,0.033),Vector3(0.58,1.0,0.065),
 				Vector3(0.79,0.47,0.070),Vector3(1.0,0.0,0.017)]:
 			var mid := at+Vector3.UP*(height*row.x)+radial*(foot+row.z)
-			var tip := mid+across*(side*0.052*row.y)-radial*0.027*row.y
+			var tip := mid+across*(side*0.063*row.y)-radial*0.027*row.y
 			seat.face(root,mid,tip,outer,0,1.26+side*0.26)
 			if side>0.0:
-				seat.rod(root,mid,0.007,2,0.89)
+				seat.rod(root,mid,0.011,2,1.09)
 			root=mid
 			outer=tip
 
-# UV2 selects oak, pressed leather, aged bronze or the blind lancet.
+# UV2 selects oak, pressed leather, aged bronze, blind lancet or garnet.
 # Match the warm cabinet and the colder chapel, preserving a dark centre.
 const STALL_FINISH := """
 shader_type spatial;
 render_mode cull_disabled, unshaded;
+uniform vec3 incident = vec3(1.0);
 varying vec3 oak_p;
 void vertex(){oak_p=VERTEX;}
 void fragment(){
@@ -249,20 +273,26 @@ void fragment(){
 	// Quarter-sawn oak with shorter pores on the exposed end grain.
 	float bands=a+0.41*sin(4.9*oak_p.y+7.7*x)+0.23*sin(3.7*a);
 	float pore=sin(5.1*bands+sin(oak_p.y*41.0))*(1.0-smoothstep(0.29,0.82,fwidth(bands)));
-	float timber=0.83+0.12*sin(bands)+0.076*cos(2.4*bands)+0.078*pore;
-	vec3 dye=vec3(0.225,0.125,0.082)*timber;
-	if(UV2.x>0.5){dye=vec3(0.221,0.057,0.054)*(0.91+0.09*sin(43.0*oak_p.y));}
-	if(UV2.x>1.5){dye=vec3(0.59,0.375,0.162)*(0.86+0.14*cos(a));}
-	if(UV2.x>2.5){dye=vec3(0.104,0.055,0.049);}
-	if(UV2.x>0.5 && UV2.x<1.5 && x>1.79){
-		vec2 quilt=fract(vec2(oak_p.y+oak_p.x,oak_p.y-oak_p.x)*3.13);
-		float welt=min(min(quilt.x,quilt.y),min(1.0-quilt.x,1.0-quilt.y));
-		dye*=0.63+0.68*smoothstep(0.01,0.21,welt);
+	float timber=0.86+0.14*sin(bands)+0.067*cos(2.4*bands)+0.092*pore;
+	vec3 dye=vec3(0.245,0.127,0.082)*timber;
+	// Soft diamond tufting. The creases deepen where four folds meet.
+	vec2 panel=vec2(x-2.016,oak_p.y-3.18)*vec2(2.7,2.01);
+	vec2 q=abs(fract(vec2(panel.x+panel.y,panel.x-panel.y)+0.5)-0.5);
+	float tuft=smoothstep(0.00,0.23,min(q.x,q.y));
+	float seam=1.0-smoothstep(0.035,0.115,length(q));
+	float wear=0.5+0.5*sin(bands*0.51+sin(oak_p.y*25.0));
+	if(UV2.x>0.5 && UV2.x<1.5){
+		float lip=smoothstep(1.832,1.918,x)*(1.0-smoothstep(2.09,2.19,x));
+		dye=vec3(0.313,0.064,0.068)*(0.66+0.55*tuft-0.29*seam)*(0.61+0.39*lip);
+		dye+=vec3(0.055,0.022,0.018)*wear*tuft;
 	}
+	if(UV2.x>1.5){dye=mix(vec3(0.46,0.254,0.11),vec3(0.66,0.453,0.236),wear);}
+	if(UV2.x>2.5){dye=vec3(0.087,0.044,0.046);}
+	if(UV2.x>3.5){dye=vec3(0.69,0.084,0.057)*(0.83+0.37*n.x-0.21*n.y);}
 	float bevel=0.42+0.40*max(0.0,n.y)+0.32*n.z;
 	float warm=max(0.0,dot(n,normalize(vec3(-0.89,0.36,0.32))));
 	float cool=max(0.0,dot(n,normalize(vec3(0.78,0.54,0.33))));
-	vec3 lit=dye*bevel+vec3(0.205,0.09,0.030)*pow(warm,4.0)+vec3(0.102,0.155,0.235)*pow(cool,4.0);
+	vec3 lit=dye*bevel+vec3(0.252,0.124,0.046)*pow(warm,4.0)+vec3(0.121,0.169,0.255)*pow(cool,4.0);
 	float relief=1.0-smoothstep(0.006,0.043,abs(oak_p.y-4.115));
 	float metal=step(1.5,UV2.x)*(1.0-step(2.5,UV2.x));
 	vec3 view=normalize(mat3(INV_VIEW_MATRIX)*VIEW);
@@ -270,8 +300,13 @@ void fragment(){
 	float wax=pow(max(0.0,dot(ray,normalize(vec3(-0.81,0.34,0.62)))),11.0);
 	float sky=pow(max(0.0,dot(ray,normalize(vec3(0.72,0.66,0.37)))),9.0);
 	lit*=1.0-0.38*relief*(1.0-metal);
-	lit+=(vec3(0.41,0.184,0.067)*wax+vec3(0.157,0.23,0.32)*sky)*(0.23+0.74*metal);
-	lit*=UV2.y*(0.44+0.56*smoothstep(0.78,1.68,x))*(0.56+0.44*smoothstep(3.02,4.28,oak_p.y));
+	lit+=(vec3(0.41,0.184,0.067)*wax+vec3(0.157,0.23,0.32)*sky)*(0.19+0.73*metal+0.52*step(3.5,UV2.x));
+	// Shade behind the robe. Reserve highlights for the exposed edges.
+	float openness=smoothstep(0.82,1.74,x);
+	float height=smoothstep(2.78,4.08,oak_p.y);
+	lit*=incident*UV2.y*(0.42+0.58*openness)*(0.43+0.57*height);
+	lit*=1.0-0.22*(1.0-metal)*(1.0-smoothstep(0.145,0.235,abs(x-1.7)));
+	lit=min(lit,vec3(0.88,0.75,0.60));
 	ALBEDO=OUTPUT_IS_SRGB ? lit : pow(lit,vec3(2.2));
 }
 """

@@ -184,9 +184,12 @@ func _build_room() -> void:
 	add_child(_alarm)
 	print("TABLE_3D_HALL_PASS")
 
+var _chair_finish: ShaderMaterial
+
 func _build_throne() -> void:
 	if not roadside:
 		super._build_throne()
+		_chair_finish = (get_node("DealersStall") as SeatMesh).finish
 		return
 	# A low travelling backrest leaves the fields open beside the hood.
 	var seat := SeatMesh.new()
@@ -194,14 +197,21 @@ func _build_throne() -> void:
 	seat.begin()
 	seat.block(Vector3(0,2.0,-3.92),Vector3(2.86,2.52,0.20),0)
 	seat.block(Vector3(0,2.15,-3.78),Vector3(2.48,2.06,0.10),1)
-	seat.block(Vector3(0,3.27,-3.89),Vector3(2.96,0.15,0.26),0,1.23)
+	seat.block(Vector3(0,3.27,-3.89),Vector3(2.86,0.15,0.26),0,1.23)
+	seat.rod(Vector3(-1.43,3.31,-3.76),Vector3(1.43,3.31,-3.76),0.048,0,1.66)
 	for side: float in [-1.0,1.0]:
 		var post := Vector3(side*1.43,0.05,-3.81)
-		seat.shaft(post,0.11,0.12,3.38,0,1.15,8)
-		for height: float in [3.11,3.36]:
-			seat.shaft(Vector3(post.x,height,post.z),0.124,0.124,0.042,2,0.88,8)
+		seat.shaft(post,0.123,0.148,3.31,0,1.28,8)
+		# A low, travel-sized version of the castle finial. Keep the sky
+		# visible under the valance and the leather clear of the clasps.
+		for y: float in [3.06,3.28]:
+			seat.shaft(Vector3(post.x,y,post.z),0.149,0.15,0.042,2,1.25,8)
+		seat.shaft(Vector3(post.x,3.36,post.z),0.148,0.111,0.081,0,1.52,8)
+		seat.shaft(Vector3(post.x,3.441,post.z),0.111,0.005,0.086,2,0.96,8)
+		_seat_seal(seat,Vector3(post.x,3.269,-3.652),0.122,0.21)
 	seat.brush.index()
 	seat.seal(STALL_FINISH)
+	_chair_finish = seat.finish
 	add_child(seat)
 
 func _update_castle() -> void:
@@ -241,6 +251,7 @@ func _update_castle() -> void:
 	# The chapel side loses its blue rim first. Retain the warm reading
 	# key on the eyes, and use the existing lights to avoid extra passes.
 	var heat := smoothstep(1.35,4.0,phase)
+	_chair_finish.set_shader_parameter("incident",Vector3(1.0+0.11*heat,1.0-0.07*heat,1.0-0.15*heat)*(1.0-0.1*transit))
 	var pulse := 0.94+0.09*sin(night_clock*4.26)+0.04*cos(night_clock*7.11)
 	if body_study != null:
 		body_study.hearth = Vector3(pulse,1.0-0.17*heat-0.32*transit,heat)
@@ -589,6 +600,9 @@ func set_piles(remaining: int, rejected: int) -> void:
 		_hide_material.set_shader_parameter("pile_height",fittings_3d.heights)
 
 func set_road_light(tint: Vector4, breeze: float) -> void:
+	if _chair_finish != null:
+		var daylight := Vector3(tint.x,tint.y,tint.z)*tint.w
+		_chair_finish.set_shader_parameter("incident",Vector3.ONE.lerp(daylight,0.59))
 	if _hide_material != null:
 		_hide_material.set_shader_parameter("canopy_light",tint)
 		_hide_material.set_shader_parameter("valance",breeze)
