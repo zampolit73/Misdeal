@@ -1,0 +1,72 @@
+name: Tempo C pre-change native reference
+on:
+  push:
+    branches: [visual/combat/tempo-reference]
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 21
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: visual
+      - name: Collect original combat telemetry at 60 Hz
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          while read -r ROUTE VARIANT; do
+            dest="$RUNNER_TEMP/evidence/$ROUTE"
+            export XDG_DATA_HOME="$RUNNER_TEMP/profile-$ROUTE"
+            mkdir -p "$dest" "$XDG_DATA_HOME"
+            timeout 500s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
+              env LIBGL_ALWAYS_SOFTWARE=1 /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
+              --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy \
+              --write-movie "$dest/native.avi" --fixed-fps 60 \
+              --script res://scripts/dev/natural_combat_av_capture.gd -- "$dest" "$ROUTE" "$VARIANT" </dev/null 2>&1 | tee "$dest/capture.log"
+            grep -Fq "NATURAL_AV_PASS $ROUTE" "$dest/capture.log"
+            ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$dest/native.avi" > "$dest/count.txt"
+            rm "$dest/native.avi"
+          done < <(awk -v batch="$BATCH" '(NR-1)%6==batch' <<'ROUTES'
+          last_bell_jack enemy_sync
+          two_uniforms enemy_sync
+          bone_warden enemy_sync
+          gart enemy_sync
+          crypt_guard enemy96_live
+          funeral_procession enemy96_live
+          sack_under_canvas enemy96_live
+          broken_signpost enemy96_live
+          bone_shepherd enemy97_live
+          defiled_laboratory enemy97_live
+          threadbare_theatre enemy97_live
+          medic_solo enemy97_live
+          lab_solo enemy97_homunculus_live
+          crossing_solo enemy97_enemy101_live
+          lantern_solo enemy97_enemy101_live
+          court_solo enemy97_enemy101_live
+          scout_solo enemy97_enemy103_live
+          trapper_solo enemy97_enemy103_live
+          firepot_solo enemy97_enemy103_live
+          banner_solo enemy97_enemy103_live
+          cutthroat_solo enemy97_enemy103_live
+          firepot_trio enemy97_enemy103_live
+          cutthroat_trio enemy97_enemy103_live
+          ROUTES
+          )
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prior-${{ matrix.batch }}
+          path: |
+            ${{ runner.temp }}/evidence/*/events.jsonl
+            ${{ runner.temp }}/evidence/*/count.txt
+          retention-days: 7
