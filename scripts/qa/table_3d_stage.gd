@@ -74,6 +74,7 @@ func _ready() -> void:
 	_update_castle()
 	set_process_unhandled_input(false)
 	if body_study != null:
+		_bind_seat_cloth()
 		wizard.scale.x *= 1.065
 		# Keep the left hand farther back, as in D416. Preserve the contact plane.
 		for i: int in range(2):
@@ -184,25 +185,69 @@ func _build_room() -> void:
 	add_child(_alarm)
 	print("TABLE_3D_HALL_PASS")
 
+var _chair_finish: ShaderMaterial
+var _seat: MeshInstance3D
+var _seat_creak := preload("res://scripts/qa/keeper_creak.gd").new()
+var _seat_rest := Vector3.ZERO
+var _seat_speed := Vector3.ZERO
+var _seat_ready := false
+var _seat_cloth: Array[ShaderMaterial] = []
+
 func _build_throne() -> void:
-	if not roadside:
-		super._build_throne()
-		return
-	# A low travelling backrest leaves the fields open beside the hood.
-	var seat := SeatMesh.new()
-	seat.name = "RoadChair"
-	seat.begin()
-	seat.block(Vector3(0,2.0,-3.92),Vector3(2.86,2.52,0.20),0)
-	seat.block(Vector3(0,2.15,-3.78),Vector3(2.48,2.06,0.10),1)
-	seat.block(Vector3(0,3.27,-3.89),Vector3(2.96,0.15,0.26),0,1.23)
-	for side: float in [-1.0,1.0]:
-		var post := Vector3(side*1.43,0.05,-3.81)
-		seat.shaft(post,0.11,0.12,3.38,0,1.15,8)
-		for height: float in [3.11,3.36]:
-			seat.shaft(Vector3(post.x,height,post.z),0.124,0.124,0.042,2,0.88,8)
-	seat.brush.index()
-	seat.seal(STALL_FINISH)
+	var seat := _seat_mesh(roadside)
+	_chair_finish = seat.finish
+	_seat = seat
 	add_child(seat)
+
+func _bind_seat_cloth() -> void:
+	var cloth := body_study.rig.get_node_or_null("Mantle") as MeshInstance3D
+	if cloth == null:
+		return
+	for i in cloth.mesh.get_surface_count():
+		var layer := cloth.get_surface_override_material(i) as ShaderMaterial
+		if layer != null:
+			_seat_cloth.append(layer)
+
+# Follow the last complete pose before pose() restores the ritual bones.
+# The backrest has a sprung joint at its foot. Nothing feeds back into IK.
+func _seat_step(dt: float) -> void:
+	if body_study == null or _seat == null or dt<=0.0 or not is_visible_in_tree():
+		return
+	var rig := body_study.rig
+	var spine := body_study.chest
+	var shift := rig.get_bone_pose_position(spine)-rig.get_bone_rest(spine).origin
+	var up := rig.get_bone_pose(spine).basis.y
+	var forward := shift.z+0.62*up.z
+	var side := clampf((shift.x+0.58*up.x)*4.65,-1.0,1.0)
+	var pressure := 1.0-smoothstep(-0.28,0.156,forward)
+	var target := Vector3(side,clampf(forward*2.7,-1.0,0.78),pressure)
+	if not _seat_ready or dt>0.25:
+		_seat_rest = target
+		_seat_speed = Vector3.ZERO
+		_seat_ready = true
+	else:
+		var steps := maxi(1,ceili(dt*120.0-0.00001))
+		var h := dt/steps
+		for i in steps:
+			_seat_speed += ((target-_seat_rest)*172.0-_seat_speed*20.0)*h
+			_seat_rest += _seat_speed*h
+	var depth := clampf(_seat_rest.z,0.0,1.0)
+	var point := Vector4(0.38*_seat_rest.x,2.23+shift.y,depth,1.0)
+	_chair_finish.set_shader_parameter("back_load",point)
+	_chair_finish.set_shader_parameter("hearth_wave",0.97+0.072*sin(clock*5.7)+0.043*cos(clock*3.43))
+	var pivot := Vector3(0,0.05,-3.81)
+	var tilt := Basis(Vector3.BACK,-0.009*_seat_rest.x)*Basis(Vector3.RIGHT,0.014*_seat_rest.y)
+	_seat.transform = Transform3D(tilt,pivot-tilt*pivot)
+	# Plane in world space, near the highest point of the compressed pad.
+	var normal := _seat.global_basis.z.normalized()
+	var stop := _seat.to_global(Vector3(point.x,point.y,-3.668-depth*0.038))
+	var support := Vector4(normal.x,normal.y,normal.z,normal.dot(stop))
+	for layer in _seat_cloth:
+		layer.set_shader_parameter("seat_plane",support)
+	if not menu_view:
+		var effort := maxf(absf(_seat_rest.y),absf(_seat_rest.x))
+		_seat_creak.advance(_seat,effort,dt,roadside)
+
 
 func _update_castle() -> void:
 	if roadside:
@@ -241,6 +286,7 @@ func _update_castle() -> void:
 	# The chapel side loses its blue rim first. Retain the warm reading
 	# key on the eyes, and use the existing lights to avoid extra passes.
 	var heat := smoothstep(1.35,4.0,phase)
+	_chair_finish.set_shader_parameter("incident",Vector3(1.0+0.11*heat,1.0-0.07*heat,1.0-0.15*heat)*(1.0-0.1*transit))
 	var pulse := 0.94+0.09*sin(night_clock*4.26)+0.04*cos(night_clock*7.11)
 	if body_study != null:
 		body_study.hearth = Vector3(pulse,1.0-0.17*heat-0.32*transit,heat)
@@ -401,6 +447,7 @@ func _perform(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	_seat_step(delta)
 	_perform(delta)
 	if body_study!=null and not menu_view:
 		var circle = get_node_or_null("FateCircle")
@@ -589,6 +636,9 @@ func set_piles(remaining: int, rejected: int) -> void:
 		_hide_material.set_shader_parameter("pile_height",fittings_3d.heights)
 
 func set_road_light(tint: Vector4, breeze: float) -> void:
+	if _chair_finish != null:
+		var daylight := Vector3(tint.x,tint.y,tint.z)*tint.w
+		_chair_finish.set_shader_parameter("incident",Vector3.ONE.lerp(daylight,0.59))
 	if _hide_material != null:
 		_hide_material.set_shader_parameter("canopy_light",tint)
 		_hide_material.set_shader_parameter("valance",breeze)

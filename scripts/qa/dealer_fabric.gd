@@ -39,6 +39,9 @@ uniform vec3 sleeve_fall = vec3(0.0,-0.117,0.0);
 varying float press;
 varying float roll_light;
 varying float gathering;
+// Only the backing panels receive the seat plane. The other pieces
+// retain the neutral value, including sleeves, cowl, clasps and cuffs.
+uniform vec4 seat_plane = vec4(0.0);
 uniform vec3 sunrise;
 uniform vec4 canopy_light;
 uniform float valance;
@@ -131,6 +134,18 @@ void vertex(){
 	gathering=0.0;
 	pleat_height=0.0;
 	roll_light=0.0;
+	if(seat_plane.z>0.5){
+		vec3 pos=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
+		float contact=smoothstep(0.89,1.18,pos.y)*(1.0-smoothstep(3.08,3.42,pos.y));
+		contact*=1.0-smoothstep(1.09,1.42,abs(pos.x));
+		float depth=seat_plane.w-dot(pos,seat_plane.xyz);
+		if(depth>0.0 && contact>0.0){
+			// Gather the supported velvet along the welt. The constraint
+			// works on the skinned surface and leaves the rig untouched.
+			float ripple=0.011*sin(pos.x*23.0+pos.y*7.0)*smoothstep(0.0,0.12,depth);
+			VERTEX+=inverse(mat3(MODEL_MATRIX))*(contact*seat_plane.xyz*(depth+ripple));
+		}
+	}
 	if(sleeve>0.5 && border<0.5){
 		vec2 panel=vec2(UV.x,1.0-UV.y)/repeat_scale;
 		pleat_height=drape(panel);
