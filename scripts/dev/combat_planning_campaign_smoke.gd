@@ -211,7 +211,7 @@ func _run() -> void:
 		await process_frame
 	if not verify(waves.wave_intermission, "iron wall wave break did not begin"): return
 	if not verify(wave_driver.ui.hud_stages.is_empty() and wave_driver.ui.notice_text.is_empty() and wave_driver.ui.notice_time == 0.0 and not wave_driver.ui.hud.notice_panel.visible and not wave_driver.ui.hud.visible, "wave I HUD state must clear at intermission"): return
-	if not verify(wave_driver.ui.overview.visible, "wave break did not offer replanning"): return
+	if not verify(wave_driver.ui.field.visible and wave_driver.hybrid.visible and wave_driver.ui.open_plan_button.is_visible_in_tree(), "wave break did not offer replanning"): return
 	for hero in waves.units:
 		if hero.team == 0 and hero.alive:
 			if not verify(hero.plan_executor == null, "stale wave-I executor blocks classic wave-II orders"): return

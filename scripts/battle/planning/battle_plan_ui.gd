@@ -13,6 +13,8 @@ const PREPARATION_BOTTOM := 714.0
 
 enum PreparationMode { HIDDEN, OVERVIEW, EDIT, PICK_TARGET, FIELD }
 
+signal presentation_changed
+var return_to_field := false
 var pilot: Node
 var preparation: Panel
 var overview: Control
@@ -154,7 +156,10 @@ func build(owner_pilot: Node) -> void:
 	SKIN.action(settings, panel_font)
 	SKIN.action(start_button, panel_font, true)
 	start_button.add_theme_font_size_override("font_size", 18)
-	start_button.draw.connect(func(): SKIN.glyph(start_button, "assault", Vector2(20, 17), 0.70, SKIN.PALE))
+	start_button.draw.connect(func():
+		if not field.visible:
+			SKIN.glyph(start_button, "assault", Vector2(20, 17), 0.70, SKIN.PALE)
+	)
 	back_button = button(detail, "← К плану", Vector2(43, 8), Vector2(120, 29), close_detail)
 	SKIN.action(back_button, panel_font)
 	title = _etched_label(detail, "", Vector2(178, 9), Vector2(1000, 28), 19)
@@ -284,6 +289,9 @@ func _common_plan() -> String:
 func _preview_quick(id: String) -> void:
 	if not field.is_visible_in_tree() or not pilot.editable(): return
 	RunState.ux_sample("preview",id)
+	# The second wave has no spawned targets until the launch animation.
+	if pilot.battle.wave_intermission:
+		return
 	intent.inspect(pilot.battle.units, id)
 	field_hint.text = intent.warning if not intent.warning.is_empty() else QUICK[id][1]
 	if id == "staged" and hero_roles.size() == 1:
@@ -307,12 +315,13 @@ func _refresh_quick() -> void:
 		item.queue_redraw()
 	restore_button.visible = not previous_orders.is_empty()
 	field_hint.size.x = 199 if restore_button.visible else 335
-	if common == "staged":
+	if pilot.battle.wave_intermission:
+		var hint: String = pilot.battle.encounter.second_wave_planning_hint
+		field_hint.text = pilot.battle.encounter.second_wave_hint if hint.is_empty() else hint
+	elif common == "staged":
 		field_hint.text = "Манёвр · см. приказы"
 	elif common.is_empty():
 		field_hint.text = "Свой план  ·  Настроить в приказах"
-	elif pilot.battle.wave_intermission and not pilot.battle.encounter.second_wave_planning_hint.is_empty():
-		field_hint.text = pilot.battle.encounter.second_wave_planning_hint
 	elif not pilot.battle.encounter.planning_hint.is_empty():
 		field_hint.text = pilot.battle.encounter.planning_hint
 	else:
@@ -370,6 +379,7 @@ func _set_preparation_mode(mode: PreparationMode) -> void:
 	preparation.size.y = height
 	preparation.position.y = PREPARATION_BOTTOM - height
 	preparation.add_theme_stylebox_override("panel", SKIN.frame(compact))
+	presentation_changed.emit()
 
 
 func hide_preparation() -> void:
@@ -487,14 +497,22 @@ func select_order(role: String, stage: int) -> void:
 		return
 	if stage == count:
 		pilot.resize_plan(role, stage + 1)
+	return_to_field = field.visible and not quick_buttons.is_empty()
 	selected_role = role
 	slot = stage
 	_set_preparation_mode(PreparationMode.EDIT)
 	refresh()
 
 func close_detail() -> void:
-	limit.apply()
-	show_overview()
+	if limit.is_visible_in_tree():
+		limit.apply()
+	if return_to_field:
+		return_to_field = false
+		show_field()
+		if pilot.hybrid != null:
+			pilot.hybrid.focus_slot(selected_role, slot)
+	else:
+		show_overview()
 
 func _remove_last(role: String) -> void:
 	if not pilot.editable():
@@ -554,7 +572,7 @@ func _update_plan_marker() -> void:
 	var unit := hovered_plan_unit
 	if not is_instance_valid(unit) or not unit.alive or not unit.is_visible_in_tree() or unit.dragging \
 			or not is_instance_valid(hover_source) or not hover_source.is_visible_in_tree() \
-			or not overview.is_visible_in_tree() or not pilot.editable() or pilot.battle.combat_live:
+			or not (overview.is_visible_in_tree() or field.is_visible_in_tree()) or not pilot.editable() or pilot.battle.combat_live:
 		_clear_plan_hover()
 		return
 	# Follow the existing contact position without changing the unit or its sprites.
@@ -670,7 +688,7 @@ func refresh() -> void:
 	tactic.select(DATA.TACTICS.find(order.tactic))
 	priority.select(DATA.PRIORITIES.find(order.priority))
 	condition.select(DATA.CONDITIONS.find(order.condition))
-	limit.set_value_no_signal(order.limit)
+	limit.value = order.limit  # Also refresh the SpinBox edit buffer while refreshing is set.
 	transition_label.visible = not last
 	condition.visible = not last
 	limit.visible = not last

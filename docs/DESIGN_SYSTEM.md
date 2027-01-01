@@ -128,6 +128,10 @@ Use the 900×452 antique leather and bronze reader with a left recessed original
 
 Use the supplied panel and layout at 1280×720. Put bone text on dark surfaces and ink on parchment. Keep the full card interactive with muted bronze focus, hover and pressed states. Use the existing offer data and the Reliquary image for the offered relic. Wrap the debt explanation and retain it through confirmation.
 
+## Battle HUD B+C · 1 January 2027
+
+[Glass and medallions](qa/battle_hybrid.md) is the default campaign layout for both acts. Keep the per-hero glass controls at the lower edge, clear of deployment. During combat show one medallion per party member. Retain the original faction badges, enemy health bars and threshold notches. Use the existing speed selector and let the player expand the timer list beneath it. Transition reasons remain visible with the list closed. The V1 block below describes the original standalone panel.
+
 ## Combat HUD Visual V1
 
 Cinematic B revision: a passive borderless overlay at (932,85), width 328, height 51/72/93 for actual living heroes; radial diffuse shade, V4 role emblems, engraved caption ornaments and bone serif copy; Roman stage, tactic and right-aligned time remain separate real labels. The 2.7-second transition strip follows the last row. Keep the original arena and all other Battle DS3/V4 components intact. [Reference](qa/combat_hud_v1/README.md).
