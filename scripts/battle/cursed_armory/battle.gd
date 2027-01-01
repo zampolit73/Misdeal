@@ -11,17 +11,49 @@ const FALL_TIMES := {
 const CURTAIN := 0.70
 var ending := false
 var after_win := 0.0
+var _wall_pose := Vector2(0.0, -1.0)
+
+func _ready() -> void:
+	super._ready()
+	if campaign_armory and directional_ready and living_forge and battle_backdrop.living_material != null:
+		battle_backdrop.living_material.set_shader_parameter("cursed_wall", true)
+
+# The suit is the only clock for the reaction. A cancelled windup cannot kick
+# the pennant or start recovery. The F6 plate B never opts in.
+func _sync_cursed_wall(delta: float) -> void:
+	if not campaign_armory or not directional_ready or not living_forge or (battle_backdrop.living_paused and not battle_finished):
+		return
+	var forge: ShaderMaterial = battle_backdrop.living_material
+	if forge == null or not is_instance_valid(armory_hazard):
+		return
+	var pose := Vector2(0.0, -1.0)
+	if armory_hazard.running:
+		if armory_hazard.phase == SWEEP.WARN:
+			pose.x = clampf(1.0 - armory_hazard.remaining / SWEEP.WARNING_SECONDS, 0.0, 1.0)
+		elif armory_hazard.phase == SWEEP.RECOVER:
+			pose.y = maxf(0.0, SWEEP.RECOVERY_SECONDS - armory_hazard.remaining)
+	elif not battle_finished:
+		# Ease the blades down after an interruption without faking an impact.
+		pose.x = move_toward(_wall_pose.x, 0.0, delta * 3.6)
+		if _wall_pose.y >= 0.0 and _wall_pose.y + delta < SWEEP.RECOVERY_SECONDS:
+			pose.y = _wall_pose.y + delta
+	if pose != _wall_pose:
+		_wall_pose = pose
+		forge.set_shader_parameter("sweep", pose)
 
 func _finish_battle(player_won: bool) -> void:
 	if battle_finished:
 		return
 	super._finish_battle(player_won)
+	_sync_cursed_wall(0.0)
 	if player_won and campaign_armory and directional_ready and not _result_save_pending:
 		ending = true
 		$ResultOverlay.hide()
 
 func _process(delta: float) -> void:
 	super._process(delta)
+	if combat_live and not battle_finished:
+		_sync_cursed_wall(delta)
 	if ending:
 		after_win += delta
 		if after_win >= CURTAIN-0.00001:

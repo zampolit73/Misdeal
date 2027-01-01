@@ -4708,10 +4708,10 @@
       "licenses": [
         "PROJECT-ORIGIN"
       ],
-      "rights_review": "New project-authored procedural canvas shader, no external code or new artwork. Reuses the B shader for campaign V3 with a local fire offset. See docs/qa/arena_scale_pass/production.md. No distribution clearance.",
+      "rights_review": "New project-authored procedural canvas shader, no external code or new artwork. Retains the historical B profile and V3 grate offset. V4 adds original sword geometry, reactive cloth, furnace light and dust to the campaign plate. See docs/qa/arena_scale_pass/armory_v4.md. No distribution clearance.",
       "evidence": "docs/COMBAT_DIVERSITY_4_7_2.md",
       "files": {
-        "shaders/armory_forge_living.gdshader": "63ae7fe5dbd4e0f56385e32f6e59b0685fcae617584b5697796914eacfbff5e8"
+        "shaders/armory_forge_living.gdshader": "443f1c379d6fafc8deb249bc42025406018a7a656ff47d5189f3e44a1a82d80e"
       }
     },
     {
