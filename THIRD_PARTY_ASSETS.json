@@ -7924,10 +7924,10 @@
         "PROJECT-ORIGIN"
       ],
       "evidence": "docs/qa/memory_glass_v2.md",
-      "rights_review": "Original Godot shaders written for the existing project glass, chamber and atlas. No outside shader samples or dependencies. Distribution review remains separate.",
+      "rights_review": "Original Godot shaders written for the existing project glass, chamber and atlas. The C+D review adds a focal crop, a slow zoom and a dimmed sky behind the gallery tabs to memory_story.gdshader. No outside shader samples or dependencies. Distribution review remains separate.",
       "files": {
         "scripts/memory/memory_light.gdshader": "7210f8d8fc2d7341564c7aeacb4ab221c3d98d95faa7873fd1cd842a6241aae6",
-        "scripts/memory/memory_story.gdshader": "f1edc8ef6680a57e027a6ca9e3227414e47466feeb40057668a3921f0c7cd5ee"
+        "scripts/memory/memory_story.gdshader": "84c05407b98dcd0b5d39d1a6e7a09403f41080760db62782d691e846cbfc093a"
       }
     },
     {
