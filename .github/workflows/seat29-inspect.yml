@@ -1,0 +1,53 @@
+name: THRONE 2.0 · isolated backrest response
+on:
+  push:
+    branches: ['study/keeper-throne-20']
+    paths:
+      - '.github/workflows/seat29-inspect.yml'
+      - 'tools/seat29/**'
+permissions:
+  contents: read
+jobs:
+  inspection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+          sparse-checkout: |
+            scripts/qa
+            scripts/ci
+            tools/seat29
+      - name: Replay the Keeper's movement on both pads
+        shell: bash
+        run: |
+          set -eu -o pipefail
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          python3 tools/seat29/extract.py
+          export STILLS="$RUNNER_TEMP/film"
+          mkdir -p "$STILLS"
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 350s xvfb-run -a "$godot" --path pressure --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 --script pressure.gd 2>&1 | tee "$STILLS/studio.log"
+          grep -Fq PRESSURE_PASS "$STILLS/studio.log"
+          if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$STILLS/studio.log"; then exit 1; fi
+          encoder=ffmpeg
+          if ! command -v ffmpeg; then
+            python3 -m pip install -q --disable-pip-version-check --target "$RUNNER_TEMP/encoder" imageio-ffmpeg==0.6.0
+            encoder=$(PYTHONPATH="$RUNNER_TEMP/encoder" python3 -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')
+          fi
+          for file in before-castle after-castle before-road after-road; do
+            test -s "$STILLS/${file}071.jpg"
+            "$encoder" -v error -y -framerate 24 -i "$STILLS/$file%03d.jpg" -an -vf 'scale=in_range=full:out_range=limited,format=yuv420p' -c:v libx264 -crf 14 -preset veryfast "$STILLS/$file.mp4"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: response
+          retention-days: 7
+          compression-level: 0
+          path: |
+            ${{ runner.temp }}/film/*.mp4
+            ${{ runner.temp }}/film/studio.log
