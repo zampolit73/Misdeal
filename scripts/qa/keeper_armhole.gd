@@ -1,5 +1,5 @@
 extends RefCounted
-## WIZARD 2.6. Recut the chest-bound backing and the articulated
+## Lord of Fates. Recut the chest-bound backing and the articulated
 ## sleeve together in garment space, before the studio materials are set.
 ## Retain the original skin and the overlap of the first twelve sleeve rings.
 
@@ -12,11 +12,12 @@ static func _shape(p: Vector3, chest: bool, ease: float, keeper: bool) -> Vector
 		var inset := maxf(x-.26,0.)*(.105+.25*high-.022*ease)
 		var fitted := p-Vector3(side*inset,.058*high*smoothstep(.42,.91,x),0.)
 		if keeper:
-			# The backing used to flare out between the elbows. Take in each
-			# horizontal section below the armhole, then release it over the
-			# seated lap. Carry the lining with it, keeping the panel depth.
-			var dart := (1.-smoothstep(.40,1.17,fitted.y))*smoothstep(-.98,-.03,fitted.y)
-			fitted.x *= 1.-.512*dart
+			# Keep the seated taper, but let out both front and lining from
+			# the waist to the ribs. Fade into the old neck, seat and armhole.
+			var torso := smoothstep(-.98,-.03,fitted.y)
+			var dart := (1.-smoothstep(.40,1.17,fitted.y))*torso
+			var ease_out := .145*torso*(1.-smoothstep(1.04,1.38,fitted.y))
+			fitted.x *= (1.-.512*dart)*(1.+ease_out)
 		return fitted
 	# Complete the cap on the moving upper arm. Taper both ends of the
 	# lift, leaving the deep chest seam and the low elbow in place.

@@ -19,6 +19,25 @@ func _envelope(piece: MeshInstance3D, low: float, high: float) -> Vector2:
 	return width
 
 
+# Sample one transverse section of the pinned GLB by its V coordinate.
+# The duplicated UV seam is included in both the old and new measurements.
+func _radius(sleeve: MeshInstance3D, v: float) -> float:
+	var data := sleeve.mesh.surface_get_arrays(0)
+	var uv: PackedVector2Array = data[Mesh.ARRAY_TEX_UV]
+	var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+	var row := PackedVector3Array()
+	var center := Vector3.ZERO
+	for i in uv.size():
+		if absf(uv[i].y-v)<.001:
+			row.append(points[i])
+			center += points[i]
+	if row.size()!=65: return -1.
+	center /= row.size()
+	var radius := 0.
+	for p in row: radius += center.distance_to(p)
+	return radius/row.size()
+
+
 func _run() -> void:
 	var actor := Dealer.new()
 	root.add_child(actor)
@@ -80,10 +99,16 @@ func _run() -> void:
 		_envelope(rig.get_node("SleeveR"),1.19,1.40).y)
 	print("KEEPER_PROFILE waist=",waist," ribs=",ribs," caps=",caps)
 	for side in 2:
-		if waist[side]<.59 or waist[side]>.70 or ribs[side]-waist[side]<.08:
+		if waist[side]<.72 or waist[side]>.77 or ribs[side]-waist[side]<.13:
 			failures += 1
-		if ribs[side]<.74 or ribs[side]>.86 or caps[side]<1.22 or caps[side]>1.43:
+		if ribs[side]<.88 or ribs[side]>.92 or caps[side]<1.22 or caps[side]>1.43:
 			failures += 1
+		var sleeve := rig.get_node("SleeveL" if side==0 else "SleeveR") as MeshInstance3D
+		var elbow := _radius(sleeve,.174603)
+		var cuff := _radius(sleeve,-.365079)
+		print("KEEPER_SLEEVE ",sleeve.name," elbow=",elbow," cuff=",cuff)
+		if not is_finite(elbow) or elbow<.270 or elbow>.288: failures += 1
+		if not is_finite(cuff) or cuff<.202 or cuff>.209: failures += 1
 	# These are shared-pose tests of the 24 story bindings. Prop geometry,
 	# keyboard confirmation and receipts are exercised in the live takes.
 	for story: String in actor.event_arms.WEIGHT:

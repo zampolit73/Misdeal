@@ -314,7 +314,7 @@ func _cut_piece(p: Vector3, mantle: bool, sleeve: bool) -> Vector3:
 	return _sleeve_cut(p) if sleeve else _garment_cut(p,mantle)
 
 # The GLB has 64 yarns and one duplicate at the UV cut. Fit a soft
-# section to each ring, conserving its mean radius. Keep one displacement
+# section to each ring about its original centre. Keep one displacement
 # per bind position so the separate gold piping never opens a crack.
 func _tailor_rings(source: ArrayMesh) -> Dictionary:
 	if source.get_surface_count()!=3:
@@ -361,6 +361,11 @@ func _tailor_rings(source: ArrayMesh) -> Dictionary:
 			# retains more of the asymmetric settled section.
 			var cuff := smoothstep(0.92,1.20,centre.z)
 			var mix_weight := ease*(0.68+0.21*cuff)
+			# Ascending V runs from the wrist back to the shoulder. Trim
+			# only the free sleeve. The sewn edge and all cap rings stay put.
+			var take_in := 0.0
+			if mantle_cut=="B" and surface==0:
+				take_in = .115*smoothstep(8.,16.,station)*(1.-smoothstep(32.,40.,station))
 			for j in range(64):
 				var p := points[row[j]]
 				var avg := p*7.0
@@ -370,7 +375,7 @@ func _tailor_rings(source: ArrayMesh) -> Dictionary:
 					avg += (points[l]+points[r])*(7-k)
 				# Compensate for the kernel's attenuation of the fundamental.
 				var q := centre+(avg/49.0-centre)*1.03947
-				var fit := p.lerp(q,mix_weight)
+				var fit := p.lerp(q,mix_weight).lerp(centre,take_in)
 				moved[p] = fit
 				if j==0:
 					moved[points[row[64]]] = fit

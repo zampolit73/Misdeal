@@ -109,12 +109,7 @@ static func build(actor: Node3D) -> ShaderMaterial:
 	var velvet := ShaderMaterial.new()
 	velvet.shader = VELVET
 	velvet.set_shader_parameter("sunrise",actor.morning_sun)
-	var lining := actor.rig.get_node("Mantlet") as MeshInstance3D
-	for i in lining.mesh.get_surface_count():
-		var mat := lining.mesh.surface_get_material(i) as StandardMaterial3D
-		if mat != null and mat.resource_name=="Aubergine" and mat.albedo_texture!=null:
-			velvet.set_shader_parameter("brocade",mat.albedo_texture)
-			break
+	velvet.set_shader_parameter("pelerine",1.0)
 	cloth.material_override = velvet
 	actor.rig.add_child(cloth)
 	return velvet
