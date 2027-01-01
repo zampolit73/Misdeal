@@ -642,7 +642,7 @@ func _mount_health_identity() -> void:
 	add_child(_health_leader)
 
 
-func place_health_readout(at: Vector2) -> void:
+func place_health_readout(at: Vector2, leader_offset := Vector2.ZERO) -> void:
 	# 'at' and the original authored anchor use the same canvas coordinate
 	# space. Neither changes the unit, collision, weapon or target.
 	health_bar.global_position = at
@@ -652,7 +652,7 @@ func place_health_readout(at: Vector2) -> void:
 	_health_leader.visible = alive and health_bar.visible and delta.length_squared() > 16.0
 	if _health_leader.visible:
 		var center := Vector2(health_bar.size.x * 0.5, health_bar.size.y * 0.5)
-		_health_leader.points = PackedVector2Array([health_bar_anchor + center, health_bar.position + center])
+		_health_leader.points = PackedVector2Array([health_bar_anchor + center + leader_offset, health_bar.position + center])
 
 
 func set_combat_bounds(bounds: Rect2) -> void:

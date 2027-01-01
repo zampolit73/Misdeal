@@ -8,6 +8,7 @@ const LIVING_PROFILE := preload("res://scripts/battle/living_arena_profile.gd")
 const LABORATORY_SHADER := preload("res://shaders/laboratory_v2.gdshader")
 const GUARD_SEAL := preload("res://shaders/crypt_seal.gdshader")
 const PATROL_WATCH := preload("res://shaders/patrol_watch.gdshader")
+const GALLOWS_WIND := preload("res://shaders/gallows_wind.gdshader")
 const LIVING_SHADER := preload("res://shaders/living_arena.gdshader")
 const SQUARE_SHADER := preload("res://shaders/firing_square.gdshader")
 const COURT_SHADER := preload("res://shaders/court_of_the_mute.gdshader")
@@ -444,6 +445,9 @@ func _configure_living_arena() -> void:
 		living_material.shader = LIVING_SHADER
 		if living_profile_id == ARENA_FIRING_SQUARE and texture != null and texture == runtime_textures.get(FIRING_SQUARE_PLATE_PATH):
 			living_material.shader = SQUARE_SHADER
+		elif living_profile_id == ARENA_GALLOWS and texture != null and texture == runtime_textures.get(GALLOWS_VOLLEY_PLATE_PATH):
+			living_material.shader = GALLOWS_WIND
+			living_material.set_shader_parameter("volley_at", -10.0)
 		elif living_profile_id == ARENA_COURT_OF_THE_MUTE and not court_qa_show_legacy and texture != null:
 			living_material.shader = COURT_SHADER
 		living_material.set_shader_parameter("reaction_strength", 0.0)
@@ -565,6 +569,16 @@ func on_ambush_shot(_archer: BattleUnit, _target: BattleUnit) -> void:
 		ambush_roost.first_arrow()
 
 
+func on_gallows_shot(_archer: BattleUnit, _target: BattleUnit) -> void:
+	if not living_enabled or living_paused or living_finished or living_material == null or living_material.shader != GALLOWS_WIND:
+		return
+	# Two closely spaced releases make a single gust. Never restart the
+	# pendulums while the previous impulse is still settling.
+	var last: float = living_material.get_shader_parameter("volley_at")
+	if living_elapsed - last >= 1.2:
+		living_material.set_shader_parameter("volley_at", living_elapsed)
+
+
 func on_square_release(archer: BattleUnit, _target: BattleUnit) -> void:
 	if not living_enabled or living_finished or living_paused or living_material == null or living_material.shader != SQUARE_SHADER:
 		return
@@ -587,6 +601,8 @@ func set_living_enabled(enabled: bool) -> void:
 			_sync_laboratory()
 		else:
 			living_material.set_shader_parameter("reaction", LAB_IDLE)
+	if not enabled and living_material != null and living_material.shader == GALLOWS_WIND:
+		living_material.set_shader_parameter("volley_at", -10.0)
 	if not enabled and living_material != null and living_material.shader == GUARD_SEAL:
 		living_material.set_shader_parameter("strike_at", -10.0)
 	if iron_works != null:

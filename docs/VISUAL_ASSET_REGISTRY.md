@@ -28,6 +28,8 @@
 
 **Jack · 2026-12-29.** Original runtime geometry and motion in `scripts/event/jack_kit.gd` and `jack_rite.gd`. Collar colors based on the existing `assets/pixel/events/jack/card.webp`. Uses project materials, ash, contact rig and existing sound cues. No new external assets.
 
+**Gallows Volley V2 · 2027-01-01.** [Shader and combat checks](qa/arena_scale_pass/gallows_volley_v2.md). Original project shader `shaders/gallows_wind.gdshader` on the registered V1 terrace. Plain `gallows` keeps its original profile. No replacement image, card or audio.
+
 **Gallows Volley V1 · 2026-12-29.** [Source and A/B protocol](qa/arena_scale_pass/gallows_volley_v1.md). Project artwork with a new paving inset in `assets/pixel/battle/arenas/gallows_volley_v1.webp`. Owner approved both Gallows Volley formations for Act I. The isolated arena ID retains the original painting. D337 card artwork is untouched.
 
 **Archive 4.1 · 2026-12-29.** Tab insignia from one transparent 1254 × 1254 project generation (SHA-256 cff91e199a0fafe38bf5e2c44a170a25970f99a7bfb830b6d045881f68eecfe9) with the four approved Misdeal assets in assets/ui/table_hud_d as references. Chest, wolf, book and swords share a 192 × 192 RGBA sheet reduced with Lanczos. See archive-41-tab-insignia for the runtime hash. All lettering remains live Liberation Serif. The bevels, two-tone arrows and diamond counters are drawn in Godot. No shelf, creature, lighting or sound replacement.
