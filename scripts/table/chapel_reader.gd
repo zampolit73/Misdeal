@@ -1,9 +1,9 @@
 extends CanvasLayer
-## The live offer buttons keep all selection and inspection handlers. Their
-## labels remain the source of truth across holds and the wizard's swaps.
+## Only read the current offer. Selection and inspection stay on the live buttons.
 const UI := preload("res://scripts/ui/unified_card_skin.gd")
-const PRINT := preload("res://scripts/ui/tarot_printed_face.gd")
-const BOUNDS := Vector2(368, 204)
+const NORTH := preload("res://scripts/table/chapel_stakes.gd")
+const SOUTH := preload("res://scripts/table/chapel_road_stakes.gd")
+const BOUNDS := Vector2(368, 232)
 const SINGLE_HINT := "ПКМ ПО КАРТЕ — ЧИТАТЬ ПОДРОБНЕЕ"
 const PAIR_HINT := "SHIFT — СРАВНИТЬ   ·   ПКМ — ПОДРОБНЕЕ"
 
@@ -33,7 +33,7 @@ static func attach(table: Control, parent: Control, offers: Array[Button], hint:
 		var slip := Slip.new()
 		slip.name = "Reading" + str(i)
 		reader.add_child(slip)
-		slip.prepare(b)
+		slip.prepare(b, table)
 		reader.slips.append(slip)
 		b.mouse_entered.connect(reader._enter.bind(b))
 		b.mouse_exited.connect(reader._leave.bind(b))
@@ -108,68 +108,169 @@ func _process(_delta: float) -> void:
 			slips[i].present(compare or b == target, i, pair)
 
 class Slip extends TextureRect:
-	static var _inserts := {}
+	const STOCK := preload("res://assets/pixel/ui/chapel_v23/face.webp")
+	const ICONS := {
+		"gold": preload("res://assets/ui/table_hud_d/gold.png"),
+		"relics": preload("res://assets/ui/table_hud_d/relics.png"),
+		"upgrades": preload("res://assets/ui/table_hud_d/upgrades.png"),
+		"party": preload("res://assets/ui/table_hud_d/party.png"),
+	}
+	const INK := Color("fff0d4")
+	const GOLD := Color("e6be84")
 	var source: Button
+	var table: Control
+	var heading: Label
 	var rank: Label
 	var copy: Label
-	var prize: Label
-	var seal: TextureRect
+	var terms: Control
 	var shown := false
 	var move: Tween
 	var home: Vector2
+	var _card_id := ""
+	var _rim := StyleBoxFlat.new()
+	var _lining := StyleBoxFlat.new()
 
-	static func _stock(b: Button) -> Texture2D:
-		var stock := b.get_meta("reading_stock") as Texture2D if b.has_meta("reading_stock") else PRINT.unruled_face()
-		if not _inserts.has(stock):
-			var sheet := stock.get_image()
-			sheet.rotate_90(CLOCKWISE)
-			_inserts[stock] = ImageTexture.create_from_image(sheet)
-		return _inserts[stock]
-
-	func prepare(b: Button) -> void:
+	func prepare(b: Button, host: Control) -> void:
 		source = b
-		expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		table = host
 		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		UI.place(self, Rect2(Vector2.ZERO, BOUNDS))
-		rank = UI.label(self, "Rank", "", Rect2(22, 14, 324, 33), 22, Color("642c1e"), true)
-		copy = UI.label(self, "Copy", "", Rect2(17, 54, 334, 86), 24, PRINT.INK, true)
+		_rim.set_corner_radius_all(5)
+		_rim.set_border_width_all(1)
+		_rim.border_color = Color("bc925e")
+		_rim.bg_color = Color("171211")
+		_rim.shadow_color = Color("080504c0")
+		_rim.shadow_size = 10
+		_rim.shadow_offset = Vector2(0, 5)
+		_lining.draw_center = false
+		_lining.set_border_width_all(1)
+		_lining.border_color = Color("ae895285")
+		_lining.set_corner_radius_all(3)
+		heading = UI.label(self, "Heading", "", Rect2(17, 14, 334, 27), 17, Color("f0d298"), true)
+		terms = Control.new()
+		terms.name = "Terms"
+		add_child(terms)
+		UI.place(terms, Rect2(20, 44, 328, 80))
+		copy = UI.label(self, "Copy", "", Rect2(20, 139, 328, 52), 20, Color("ebdec8"), true)
 		copy.add_theme_constant_override("line_spacing", -1)
-		copy.add_theme_font_override("font", PRINT.body_font())
-		prize = UI.label(self, "Prize", "", Rect2(16, 148, 336, 40), 22, PRINT.INK, true)
-		seal = _ornament("Seal", PRINT.seal(), Rect2(103, 155, 162, 24))
-		for y in [47, 138]:
-			_ornament("Rule" + str(y), PRINT.offer_rule(), Rect2(87, y, 193, 10))
+		rank = UI.label(self, "Rank", "", Rect2(14, 192, 340, 26), 18, GOLD, true)
 		hide()
 		modulate.a = 0.0
 
-	func _ornament(id: String, art: Texture2D, box: Rect2) -> TextureRect:
-		var ornament := TextureRect.new()
-		ornament.name = id
-		ornament.texture = art
-		ornament.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		ornament.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-		add_child(ornament)
-		UI.place(ornament, box)
-		return ornament
+	func _draw() -> void:
+		draw_style_box(_rim, Rect2(Vector2.ZERO, size))
+		draw_texture_rect_region(STOCK, Rect2(1, 1, 366, 230), Rect2(36, 46, 350, 564))
+		draw_style_box(_lining, Rect2(5, 5, 358, 222))
+		var tint := Color("d2a864")
+		for side in [-1, 1]:
+			var at := Vector2(184 + side * 11, 131)
+			draw_line(at, at + Vector2(side * 124, 0), Color("ba955781"))
+		draw_colored_polygon(PackedVector2Array([Vector2(180, 131), Vector2(184, 127),
+				Vector2(188, 131), Vector2(184, 135)]), tint)
 
-	func _fit(label: Label, value: String, preferred: int) -> void:
-		if label.text == value:
-			return
+	func _line(label: Label, value: String, preferred: int) -> void:
+		label.autowrap_mode = TextServer.AUTOWRAP_OFF
 		label.text = value
-		for point in range(preferred, 12, -1):
-			label.add_theme_font_size_override("font_size", point)
-			if label.get_line_count() * label.get_line_height() <= label.size.y:
-				break
+		var font := label.get_theme_font("font")
+		var point := preferred
+		while point > 13 and font.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, point).x > label.size.x:
+			point -= 1
+		label.add_theme_font_size_override("font_size", point)
 
-	func _update_copy() -> void:
+	func _awards(items: Array) -> void:
+		var width := terms.size.x / items.size()
+		for i in items.size():
+			var x := width * i
+			var key: String = items[i][0]
+			if i > 0:
+				var rule := ColorRect.new()
+				rule.color = Color("a877455c")
+				terms.add_child(rule)
+				UI.place(rule, Rect2(x, 4, 1, 68))
+			if ICONS.has(key):
+				var icon := TextureRect.new()
+				icon.name = "Icon" + str(i)
+				icon.texture = ICONS[key]
+				icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				terms.add_child(icon)
+				UI.place(icon, Rect2(x + (width - 45) / 2.0, 3, 45, 45))
+			else:
+				var amount := UI.label(terms, "Amount" + str(i), "", Rect2(x + 3, 3, width - 6, 45), 26, GOLD, true)
+				_line(amount, key, 26)
+			var caption := UI.label(terms, "Award" + str(i), "", Rect2(x + 2, 50, width - 4, 26), 18, INK, true)
+			_line(caption, items[i][1], 18)
+
+	func _options(rows: Array) -> void:
+		var height := minf(33, terms.size.y / rows.size())
+		for i in rows.size():
+			var y := (terms.size.y - rows.size() * height) * 0.5 + i * height
+			var price: String = rows[i][1]
+			var w := minf(120, UI.serif(true).get_string_size(price, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 2)
+			var left := UI.label(terms, "Option" + str(i), "", Rect2(5, y, 303 - w, height), 19, INK, true)
+			left.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			_line(left, rows[i][0], 19)
+			var right := UI.label(terms, "Price" + str(i), "", Rect2(323 - w, y, w, height), 18, GOLD, true)
+			right.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			_line(right, price, 18)
+			var length := UI.serif(true).get_string_size(left.text, HORIZONTAL_ALIGNMENT_LEFT, -1, left.get_theme_font_size("font_size")).x
+			if not price.is_empty() and 303 - w - length > 4:
+				var leader := ColorRect.new()
+				leader.color = Color("cda37455")
+				terms.add_child(leader)
+				UI.place(leader, Rect2(13 + length, y + height * 0.6, 303 - w - length, 1))
+
+	# Keep the two lines close in width, favouring a break after punctuation.
+	func _description(value: String) -> void:
+		var font := copy.get_theme_font("font")
+		copy.text = value
+		for point in range(20, 13, -1):
+			copy.add_theme_font_size_override("font_size", point)
+			if copy.get_line_count() == 1:
+				return
+			if copy.get_line_count() > 2:
+				continue
+			var best := INF
+			var split := -1
+			for i in range(1, value.length() - 1):
+				if value[i] != " ":
+					continue
+				var left := font.get_string_size(value.left(i), HORIZONTAL_ALIGNMENT_LEFT, -1, point).x
+				if left > copy.size.x:
+					break
+				var right := font.get_string_size(value.substr(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, point).x
+				if right > copy.size.x:
+					continue
+				var cost := absf(left - right)
+				if value[i - 1] in [".", ",", "!", "?"]:
+					cost -= 55
+				elif i > 1 and value[i - 2] == " ":
+					cost += 48
+				if cost < best:
+					best = cost
+					split = i
+			if split > 0:
+				copy.text = value.left(split) + "\n" + value.substr(split + 1)
+				return
+
+	func _update_copy(id: String) -> bool:
+		var model: Dictionary = SOUTH.describe(table, id) if id.begins_with("act2_") else NORTH.describe(table, id)
+		if model.is_empty():
+			return false
+		_card_id = id
+		for child in terms.get_children():
+			terms.remove_child(child)
+			child.queue_free()
+		if model.has("awards"):
+			_awards(model.awards)
+		else:
+			_options(model.rows)
+		_line(heading, String(model.heading).to_upper(), 17)
 		var roman: String = source.get_node("DS3Roman").text
 		var kind: String = source.get_node("Type").text
-		var payoff: String = source.get_node("Hint").text
-		_fit(rank, roman + "  ·  " + kind, 22)
-		_fit(copy, source.get_node("Description").text, 24)
-		_fit(prize, payoff, 22)
-		prize.visible = payoff not in ["ВЫБРАТЬ", "ПРИНЯТЬ ВЫЗОВ", ""]
-		seal.visible = not prize.visible
+		var risk: String = model.get("risk", "")
+		_line(rank, roman + "  ·  " + kind.capitalize() + ("  ·  " + risk if not risk.is_empty() else ""), 18)
+		_description(model.get("copy", source.get_node("Description").text))
+		return true
 
 	func conceal() -> void:
 		if not visible:
@@ -182,15 +283,17 @@ class Slip extends TextureRect:
 
 	func present(value: bool, index: int, pair: bool) -> void:
 		if value:
-			_update_copy()
+			var id: String = source.get_meta("card_id")
+			if (not shown or id != _card_id) and not _update_copy(id):
+				conceal()
+				return
 		if value == shown:
 			return
 		shown = value
 		if move != null:
 			move.kill()
 		if value:
-			texture = _stock(source)
-			var y := clampf(source.get_global_rect().get_center().y - 168, 320, 425)
+			var y := clampf(source.get_global_rect().get_center().y - 182, 316, 388)
 			home = Vector2(38 if index == 0 else 874, y) if pair else Vector2(778, y)
 		var near := home + Vector2(12 if home.x < 640 else -12, 0)
 		if not visible:

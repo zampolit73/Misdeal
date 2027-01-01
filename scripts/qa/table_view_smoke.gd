@@ -109,9 +109,12 @@ func _check_offer_risk(table: Node) -> void:
 		await get_tree().create_timer(0.24).timeout
 		assert(sheet.is_visible_in_tree() == over)
 		if over:
-			var prize := sheet.get_node("Prize") as Label
-			assert(prize.is_visible_in_tree() and prize.text == footer.text)
-			assert(prize.get_line_count() == prize.get_visible_line_count())
+			var rank := sheet.get_node("Rank") as Label
+			assert(rank.is_visible_in_tree() and rank.text.contains("Риск %d/3" % grade))
+			assert(rank.get_line_count() == rank.get_visible_line_count())
+			var reward := sheet.get_node("Terms/Award0") as Label
+			assert(reward.is_visible_in_tree() and reward.text == "Развитие")
+			assert(sheet.get_node("Terms/Icon0").texture == preload("res://assets/ui/table_hud_d/upgrades.png"))
 			assert(sheet.mouse_filter == Control.MOUSE_FILTER_IGNORE)
 	print("F5_CHAPEL_RISK_PASS ", "3D" if table.has_node("DealerHall") else "2D")
 

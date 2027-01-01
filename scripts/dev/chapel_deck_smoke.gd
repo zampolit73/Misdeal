@@ -121,17 +121,35 @@ func _capture(cards: Array) -> void:
 
 func _slips(host: Control, cards: Array) -> void:
 	var reader := host.get_node("ChapelReader")
+	var gold: int = state.gold
+	var relics: Array = state.artifact_ids.duplicate()
 	reader.compare = true
 	await process_frame
 	for i in cards.size():
 		var slip = reader.slips[i]
 		var id: String = cards[i].get_meta("card_id")
 		_check(slip.visible and slip.source == cards[i], id + " reader target")
-		_check(slip.copy.text == cards[i].get_node("Description").text and not slip.copy.text.is_empty(), id + " preview")
-		_check(slip.prize.text == cards[i].get_node("Hint").text, id + " payoff")
-		for label: Label in [slip.rank, slip.copy, slip.prize]:
-			if label.visible:
-				_check(label.get_visible_line_count() == label.get_line_count(), id + " clipped " + String(label.name))
+		_check(not slip.copy.text.is_empty() and not slip.heading.text.is_empty(), id + " preview")
+		_check(slip._card_id == id and slip.terms.get_child_count() > 0, id + " payoff")
+		_check(slip.rank.text.begins_with(cards[i].get_node("DS3Roman").text), id + " numeral")
+		var grade: int = cards[i].get_meta("frame_grade")
+		if grade > 0:
+			_check(slip.rank.text.contains("Риск %d/3" % grade), id + " risk")
+		if id == "death_wager":
+			for j in 3:
+				_check(slip.terms.get_node("Award" + str(j)).text == ["60 золота", "Реликвия", "Развитие"][j], id + " choice")
+		if id == "act2_grain_ledger":
+			_check(slip.terms.get_node("Price0").text == "14 золота", id + " verification")
+			_check(slip.terms.get_node("Price1").text == "12 золота", id + " hire")
+		for label: Label in slip.find_children("*", "Label", true, false):
+			_check(label.get_visible_line_count() == label.get_line_count(), id + " clipped " + String(label.name))
+			if label.autowrap_mode == TextServer.AUTOWRAP_OFF:
+				var point := label.get_theme_font_size("font_size")
+				var width := label.get_theme_font("font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, point).x
+				_check(width <= label.size.x, id + " too wide " + label.text)
+		for node: Control in slip.find_children("*", "Control", true, false):
+			_check(node.mouse_filter == Control.MOUSE_FILTER_IGNORE, id + " input " + String(node.name))
+	_check(state.gold == gold and state.artifact_ids == relics, "reading changed rewards")
 	reader.compare = false
 	for slip in reader.slips:
 		slip.conceal()
@@ -185,6 +203,15 @@ func _north() -> void:
 	for id in state.CARD_PATHS:
 		_check(north_seen.has(id), "missing " + id)
 	_check(levels.size() == 4, "expected moon and all three grades " + str(levels))
+	const STAKES := preload("res://scripts/table/chapel_stakes.gd")
+	state.claimed_upgrade_tiers.assign([0, 1, 2])
+	state.artifact_ids.assign(state.ARTIFACT_PATHS.keys())
+	state.extra_hero_upgrade_ids.assign(state.HERO_UPGRADE_PATHS.keys().slice(0, state.MAX_EXTRA_HERO_UPGRADES))
+	state.wizard_debt_active = true
+	var wager := STAKES.describe(table, "death_wager")
+	_check(wager.awards == [["gold", "60 золота"], ["gold", "50 золота"], ["gold", "45 золота"]], "elite fallbacks")
+	_check(STAKES.describe(table, "bone_patrol").awards == [["gold", "50 золота"]], "ordinary double reward")
+	_check(state.wizard_debt_active and state.pending_wager_artifact_id.is_empty(), "reading spent the wager")
 	unload_current_scene()
 	await process_frame
 	await process_frame
@@ -236,6 +263,19 @@ func _south() -> void:
 		_check(road.active.is_empty() and road.deal() == group, "passive " + str(steps))
 		print("CHAPEL II ", group[0].id, " ", south_seen.size())
 	_check(south_seen.size() == catalog.size() + 1 and south_seen.has(ROAD.BOSS_ID), "II coverage")
+	const STAKES := preload("res://scripts/table/chapel_road_stakes.gd")
+	deck.route.setup(8051)
+	for card: Dictionary in catalog:
+		if card.id in ["act2_closing_market", "act2_grain_ledger"]:
+			deck.route.offered.append(card)
+	deck.route.history.assign([{"id": "act2_southern_ruts"}, {"id": "act2_white_dust"}])
+	deck.route.debt = 9
+	state.wizard_debt_active = true
+	state.set_event_outcome("act2_bread_with_crown", "pay_for_family")
+	var market := STAKES.describe(deck, "act2_closing_market")
+	_check(market.awards == [["gold", "9 золота"], ["+5%", "Здоровье"]], "chain heal and two debts")
+	_check(STAKES.describe(deck, "act2_grain_ledger").rows[0][1] == "5 золота", "witness discount")
+	_check(state.wizard_debt_active and deck.route.debt == 9 and deck.route.active.is_empty(), "passive comparison")
 	deck.process_mode = Node.PROCESS_MODE_DISABLED
 	var voices: Array[AudioStreamPlayer] = []
 	voices.assign(deck.find_children("*", "AudioStreamPlayer", true, false))
