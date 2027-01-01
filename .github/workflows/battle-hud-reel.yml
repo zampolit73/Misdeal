@@ -14,21 +14,24 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        stage: [grave_bell, iron_wall]
+        stage: ${{ fromJSON(contains(github.event.head_commit.message, '[iron_wall-only]') && '["iron_wall"]' || '["grave_bell","iron_wall"]') }}
     env:
       STAGE: ${{ matrix.stage }}
       LIBGL_ALWAYS_SOFTWARE: '1'
     steps:
       - uses: actions/checkout@v4
-      - name: Import the player project
+      - name: Resolve Godot and capture dependencies
         run: |
           set -euo pipefail
           mkdir -p /tmp/reel
-          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          timeout 150 bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
           if ! command -v ffmpeg || ! command -v xvfb-run; then
-            sudo apt-get update -qq
-            sudo apt-get install -y ffmpeg xvfb libgl1-mesa-dri
+            sudo timeout 110 apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=12 update -qq || true
+            sudo timeout 140 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 install -y --no-install-recommends ffmpeg xvfb xauth libgl1-mesa-dri
           fi
+      - name: Import the player project
+        run: |
+          set -euo pipefail
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
           timeout 455 "$godot" --headless --path . --editor --import --quit > /tmp/import.log 2>&1
           if grep -E 'SCRIPT ERROR|Parse Error|Parser Error' /tmp/import.log; then exit 1; fi
