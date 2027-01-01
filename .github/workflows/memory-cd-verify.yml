@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: abb627fac32b46e5fee6516ef232fe4fb5ec7a0a
+          ref: 9d5ed11b20bf540fa79fc3d2110c75f724325d6c
           fetch-depth: 0
       - name: Record exact source inventory for the internal Windows check
         run: |
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/review
-          test "$(git rev-parse HEAD)" = "abb627fac32b46e5fee6516ef232fe4fb5ec7a0a"
+          test "$(git rev-parse HEAD)" = "9d5ed11b20bf540fa79fc3d2110c75f724325d6c"
           if ! command -v xvfb-run || ! command -v xauth; then
             sudo timeout 70 apt-get update -qq || true
             sudo timeout 140 apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri
