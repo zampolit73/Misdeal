@@ -140,7 +140,7 @@ func _seat_mesh(road: bool) -> SeatMesh:
 	seat.name = "RoadChair" if road else "DealersStall"
 	seat.begin()
 	seat.block(Vector3(0,2.0,-3.92),Vector3(2.86,2.52,0.20),0)
-	seat.block(Vector3(0,2.15,-3.78),Vector3(2.48,2.06,0.10),1)
+	_seat_pad(seat,road)
 	seat.block(Vector3(0,3.27,-3.89),Vector3(2.86,0.15,0.26),0,1.23)
 	seat.rod(Vector3(-1.43,3.31,-3.76),Vector3(1.43,3.31,-3.76),0.048,0,1.66)
 	for side: float in [-1.0,1.0]:
@@ -189,12 +189,12 @@ func _castle_inlay(seat: SeatMesh, side: float) -> void:
 	for y: float in [1.45,2.08,2.71]:
 		_seat_stud(seat,Vector3(x,y,-3.654),0.033)
 
-func _seat_stud(seat: SeatMesh, at: Vector3, radius: float) -> void:
+func _seat_stud(seat: SeatMesh, at: Vector3, radius: float, kind := 2) -> void:
 	var previous := at+Vector3.RIGHT*radius
 	var crown := at+Vector3.BACK*radius*0.74
 	for i in range(1,9):
 		var next := at+Vector3.RIGHT.rotated(Vector3.BACK,TAU*i/8.0)*radius
-		seat.face(previous,next,crown,crown,2,1.16)
+		seat.face(previous,next,crown,crown,kind,1.16)
 		previous=next
 
 # The same diamond pitch is used for the pressed hide and its fasteners.
@@ -203,8 +203,8 @@ func _castle_hide(seat: SeatMesh) -> void:
 		for column in range(-3,4):
 			if (column+row)%2 != 0:
 				continue
-			var base := Vector3(column*0.312,2.12+row*0.188,-3.734)
-			_seat_stud(seat,base,0.027)
+			var base := Vector3(column*0.312,2.12+row*0.188,-3.707)
+			_seat_stud(seat,base,0.033,6)
 	for side: float in [-1.0,1.0]:
 		var corner := Vector3(side*1.24,0.98,-3.736)
 		seat.rod(corner,corner+Vector3.UP*2.226,0.039,0,1.43)
@@ -219,82 +219,232 @@ func _castle_hide(seat: SeatMesh) -> void:
 			seat.rod(last+lip,p+lip,0.014,2,1.22)
 			last=p
 
-# Stepped lozenge in a tarnished bezel. Different facet angles catch
-# the two windows without an emissive material or a separate light.
-func _seat_seal(seat: SeatMesh, center: Vector3, w: float, h: float) -> void:
-	var points := [Vector3.UP*h,Vector3.RIGHT*w,Vector3.DOWN*h,Vector3.LEFT*w]
-	var peak := center+Vector3.BACK*w*0.66
-	for i in 4:
-		var a: Vector3 = points[i]
-		var b: Vector3 = points[(i+1)%4]
-		var rim := center+Vector3.BACK*w*0.25
-		var stone := center+Vector3.BACK*w*0.17
-		seat.face(center+a+Vector3.FORWARD*0.15,center+b+Vector3.FORWARD*0.15,center+b,center+a,0,0.66)
-		seat.face(center+a,center+b,rim+b*0.80,rim+a*0.80,2,1.26)
-		seat.face(rim+a*0.80,rim+b*0.80,stone+b*0.58,stone+a*0.58,2,0.69)
-		seat.face(stone+a*0.58,stone+b*0.58,peak,peak,4,1.18 if i==3 else 0.92)
+# A shallow timber rebate closes the back. The face has its own continuous
+# grid, with enough travel to compress without crossing the timber.
+func _seat_pad(seat: SeatMesh, road: bool) -> void:
+	seat.block(Vector3(0,2.15,-3.795),Vector3(2.48,2.06,0.074),0,0.74)
+	const COLS := 48
+	const ROWS := 36
+	var origin := Vector3(-1.24,1.12,-3.723)
+	var step_x := Vector3.RIGHT*(2.48/COLS)
+	var step_y := Vector3.UP*(2.06/ROWS)
+	for j in ROWS:
+		for i in COLS:
+			var p := origin+i*step_x+j*step_y
+			seat.face(p,p+step_x,p+step_x+step_y,p+step_y,5)
+	# Close the reveal along all four sides, including the top beneath
+	# the swept bead. The edge of the cover is pinned in the vertex shader.
+	for line in [[origin,step_x*COLS],[origin+step_x*COLS,step_y*ROWS],
+			[origin+step_y*ROWS+step_x*COLS,-step_x*COLS],[origin+step_y*ROWS,-step_y*ROWS]]:
+		var a: Vector3 = line[0]
+		var b: Vector3 = a+line[1]
+		seat.face(a,b,b+Vector3.FORWARD*0.05,a+Vector3.FORWARD*0.05,1)
+	for side: float in [-1.0,1.0]:
+		# The traveller's fastening straps share the grain of the saddle.
+		if road:
+			var edge := Vector3(side*1.145,2.15,-3.682)
+			seat.block(edge,Vector3(0.145,2.075,0.045),1,1.07)
+			for y: float in [1.27,2.91,3.106]:
+				_seat_stud(seat,Vector3(edge.x,y,-3.663),0.039)
+			for y: float in [2.94,3.061]:
+				seat.block(Vector3(edge.x,y,-3.641),Vector3(0.194,0.024,0.025),2,1.03)
+			for s: float in [-1.0,1.0]:
+				seat.block(Vector3(edge.x+0.089*s,3.0,-3.641),Vector3(0.022,0.109,0.024),2,1.05)
+			seat.rod(Vector3(side*1.263,1.12,-3.722),Vector3(side*1.263,3.203,-3.722),0.032,0,1.46)
+		else:
+			# Carve a pair of mirrored volutes under the rail. Use a broad
+			# dark cut behind the thin laid gold wire so the relief reads at F5.
+			for k in 3:
+				var center := Vector3(side*(0.32+0.342*k),3.198+0.038*k,-3.676)
+				var previous := center+Vector3(-side*0.17,-0.028,0)
+				for j in range(1,14):
+					var t := j/13.0
+					var angle := -2.88+TAU*t
+					var reach := 1.0-0.81*t
+					var tip := center+Vector3(side*0.17*reach*cos(angle),-0.105*reach*sin(angle)+0.024*t,0)
+					seat.rod(previous,tip,0.024,0,1.12)
+					seat.rod(previous+Vector3.BACK*0.022,tip+Vector3.BACK*0.022,0.0105,2,1.38)
+					previous=tip
+				_seat_stud(seat,previous+Vector3.BACK*0.012,0.024)
+	if not road:
+		_seat_seal(seat,Vector3(0,3.196,-3.666),0.115,0.145)
 
-# UV2 selects oak, pressed leather, bronze (2) and garnet (4).
-# Match the warm cabinet and the colder chapel, preserving a dark centre.
+# A narrow table, star facets and a dark bevel under the bezel.
+func _seat_seal(seat: SeatMesh, center: Vector3, w: float, h: float) -> void:
+	var steps: Array[Vector3] = [Vector3.UP*h,Vector3.RIGHT*w,Vector3.DOWN*h,Vector3.LEFT*w]
+	var rim := center+Vector3.BACK*w*0.255
+	var stone := center+Vector3.BACK*w*0.21
+	var top := center+Vector3.BACK*w*0.66
+	for i in 4:
+		var a := steps[i]
+		var b := steps[(i+1)%4]
+		var hinge := center+(a+b)*0.31+Vector3.BACK*w*0.37
+		seat.face(center+a+Vector3.FORWARD*0.15,center+b+Vector3.FORWARD*0.15,center+b,center+a,0,0.66)
+		seat.face(center+a,center+b,rim+b*0.86,rim+a*0.86,2,1.26)
+		seat.face(rim+a*0.86,rim+b*0.86,stone+b*0.69,stone+a*0.69,2,0.75)
+		seat.face(stone+a*0.69,stone+b*0.69,hinge,hinge,4,0.62)
+		seat.face(stone+a*0.69,hinge,top+a*0.28,top+a*0.28,4,0.92)
+		seat.face(hinge,stone+b*0.69,top+b*0.28,top+b*0.28,4,0.84)
+		seat.face(top+a*0.28,hinge,top+b*0.28,top+b*0.28,4,1.12)
+	seat.face(top+steps[0]*0.28,top+steps[1]*0.28,top+steps[2]*0.28,top+steps[3]*0.28,4,1.0)
+
+# UV2.x codes: oak 0, strap 1, trim 2, garnet 4, pad 5, moving stud 6.
+# Single opaque pass. Preserve the existing window / canopy light inputs.
 const STALL_FINISH := """
 shader_type spatial;
 render_mode cull_disabled, unshaded;
 uniform bool gilded = false;
 uniform vec3 incident = vec3(1.0);
-varying vec3 oak_p;
-void vertex(){oak_p=VERTEX;}
+uniform vec4 back_load = vec4(0.0);
+uniform float hearth_wave = 1.0;
+varying vec3 local_p;
+varying float dent;
+float pressure(vec2 p){
+	vec2 d=(p-back_load.xy)*vec2(0.98,1.32);
+	float rim=smoothstep(0.0,0.19,min(1.24-abs(p.x),1.03-abs(p.y-2.15)));
+	return rim*back_load.z*exp(-1.65*dot(d,d));
+}
+vec2 diamonds(vec2 p){
+	vec2 grid=(p-vec2(0.0,2.12))/vec2(0.624,0.376);
+	return fract(vec2(grid.x+grid.y,grid.x-grid.y)+0.5)-0.5;
+}
+float loft(vec2 p){
+	if(!gilded){
+		vec2 q=abs(fract(p*vec2(2.0,1.36)+vec2(0.5,0.08))-0.5);
+		return 0.36+0.57*smoothstep(0.0,0.38,q.x)+0.07*sin(p.y*12.0);
+	}
+	vec2 q=abs(diamonds(p));
+	return sqrt(max(0.0,sin(q.x*3.141593)*sin(q.y*3.141593)));
+}
+void vertex(){
+	local_p=VERTEX;
+	dent=0.0;
+	if(UV2.x>4.5){
+		vec2 p=VERTEX.xy;
+		dent=pressure(p);
+		float edge=smoothstep(0.0,0.115,min(1.24-abs(p.x),1.03-abs(p.y-2.15)));
+		// Buttons and skin travel together. The bolted rim stays fixed.
+		if(UV2.x<5.5){VERTEX.z+=edge*0.039*loft(p)*(1.0-0.58*dent);}
+		VERTEX.z-=0.029*dent;
+	}
+}
+float hash21(vec2 v){
+	vec3 q=fract(v.xyx*vec3(0.1031,0.1030,0.0973));
+	q+=dot(q,q.yzx+33.33);
+	return fract((q.x+q.y)*q.z);
+}
+float grain(vec2 p){
+	vec2 a=floor(p),t=fract(p);
+	t=t*t*(3.0-2.0*t);
+	return mix(mix(hash21(a),hash21(a+vec2(1,0)),t.x),mix(hash21(a+vec2(0,1)),hash21(a+vec2(1)),t.x),t.y);
+}
 void fragment(){
-	vec3 n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
-	if(n.z<0.0){n=-n;}
-	float x=abs(oak_p.x);
-	float a=oak_p.x*46.0+3.1*sin(oak_p.y*2.3+oak_p.x*8.0)+24.0*oak_p.z;
-	// Quarter-sawn oak with shorter pores on the exposed end grain.
-	float bands=a+0.41*sin(4.9*oak_p.y+7.7*x)+0.23*sin(3.7*a);
-	float pore=sin(5.1*bands+sin(oak_p.y*41.0))*(1.0-smoothstep(0.29,0.82,fwidth(bands)));
-	float timber=0.86+0.14*sin(bands)+0.067*cos(2.4*bands)+0.092*pore;
-	vec3 dye=vec3(0.245,0.127,0.082)*timber;
-	// Soft diamond tufting. The creases deepen where four folds meet.
-	vec2 panel = gilded ? vec2(x/0.624,(oak_p.y-2.12)/0.376) : vec2(x-2.016,oak_p.y-3.18)*vec2(2.7,2.01);
-	vec2 q=abs(fract(vec2(panel.x+panel.y,panel.x-panel.y)+0.5)-0.5);
-	float tuft=smoothstep(0.00,0.23,min(q.x,q.y));
-	float seam=1.0-smoothstep(0.035,0.115,length(q));
-	float wear=0.5+0.5*sin(bands*0.51+sin(oak_p.y*25.0));
-	if(UV2.x>0.5 && UV2.x<1.5){
-		float lip=gilded ? 1.0-smoothstep(1.12,1.35,x) : 0.0;
-		dye=vec3(0.313,0.064,0.068)*(0.66+0.55*tuft-0.29*seam)*(0.61+0.39*lip);
-		dye+=vec3(0.055,0.022,0.018)*wear*tuft;
-	}
-	if(UV2.x>1.5){dye=mix(vec3(0.46,0.254,0.11),vec3(0.66,0.453,0.236),wear);}
-	if(UV2.x>3.5){dye=vec3(0.69,0.084,0.057)*(0.83+0.37*n.x-0.21*n.y);}
-	float bevel=0.42+0.40*max(0.0,n.y)+0.32*n.z;
-	float warm=max(0.0,dot(n,normalize(vec3(-0.89,0.36,0.32))));
-	float cool=max(0.0,dot(n,normalize(vec3(0.78,0.54,0.33))));
-	vec3 lit=dye*bevel+vec3(0.252,0.124,0.046)*pow(warm,4.0)+vec3(0.121,0.169,0.255)*pow(cool,4.0);
-	float gem=step(3.5,UV2.x);
-	float metal=step(1.5,UV2.x)*(1.0-step(2.5,UV2.x));
+	vec2 p=local_p.xy;
+	float x=abs(p.x);
+	float id=UV2.x;
+	float metal=max(step(1.5,id)*(1.0-step(2.5,id)),step(5.5,id));
+	float stone=step(3.5,id)*(1.0-step(4.5,id));
+	bool pad=id>4.5 && id<5.5;
+	bool leather=pad || (id>0.5 && id<1.5);
 	vec3 view=normalize(mat3(INV_VIEW_MATRIX)*VIEW);
+	vec3 n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
+	if(dot(n,view)<0.0){n=-n;}
+	float pitch=max(length(dFdx(p)),length(dFdy(p)));
+	float close_up=1.0-smoothstep(0.005,0.026,pitch);
+	float skin=grain(p*118.0+local_p.z*23.0)-0.5;
+	float mottle=grain(p*13.8);
+	float fade=grain(p*vec2(3.7,4.6));
+	float worn=clamp(0.47*fade+0.36*mottle+0.17*skin,0.0,1.0);
+	float micro=skin*close_up;
+	float polish=0.08;
+	float occlusion=1.0;
+	vec3 base;
+	if(leather){
+		vec2 q=diamonds(p);
+		float seam=min(abs(q.x),abs(q.y));
+		float gather=length(q);
+		float fold=loft(p);
+		float welt=abs(x-1.145);
+		float stitch=0.0;
+		float thread=0.0;
+		if(!pad){
+			// Saddler's double row on the field straps.
+			float track=gilded ? abs(x-1.43)-0.047 : welt-0.049;
+			float dash=smoothstep(0.21,0.44,abs(fract(p.y*23.0+0.21*sign(p.x))-0.5));
+			thread=(1.0-smoothstep(0.002,0.006+pitch,abs(track)))*dash*close_up;
+			occlusion=0.78+0.22*smoothstep(0.0,0.025,abs(track));
+		}else if(gilded){
+			stitch=1.0-smoothstep(0.007,0.047+pitch*1.3,seam);
+			float pinch=1.0-smoothstep(0.076,0.245,gather);
+			float crimp=sin(22.0*atan(q.y,q.x+0.0001)+gather*15.0);
+			occlusion=(1.0-0.39*stitch)*(1.0-0.63*pinch+0.17*crimp*pinch*close_up);
+			// Analytic cross slopes soften the lighting between grid samples.
+			vec2 slope=vec2(loft(p+vec2(0.006,0))-loft(p-vec2(0.006,0)),
+				loft(p+vec2(0,0.006))-loft(p-vec2(0,0.006)));
+			n=normalize(n-vec3(slope*3.55*(1.0-0.58*dent),0.0));
+		}else{
+			float dart=abs(fract(p.x*2.0+0.5)-0.5);
+			occlusion=0.72+0.28*smoothstep(0.008,0.065,dart);
+			n.x-=0.29*sin(p.x*12.5664);
+		}
+		n=normalize(n+vec3(micro*0.18,(mottle-0.5)*0.085,0));
+		base=gilded ? vec3(0.425,0.085,0.092) : vec3(0.332,0.168,0.100);
+		base*=0.58+0.41*fold+0.26*worn+0.21*micro;
+		base+=vec3(0.30,0.191,0.077)*thread;
+		if(!gilded){base+=vec3(0.115,0.087,0.054)*smoothstep(0.45,0.82,worn);}
+		polish=0.115+0.13*fold;
+	}else if(metal>0.5){
+		float scratch=grain(vec2(p.x*21.0,p.y*224.0+4.2*sin(4.8*p.x)));
+		float exposed=smoothstep(0.37,0.86,0.54*UV2.y+0.23*n.y+0.26*worn+0.22*micro);
+		vec3 tarnish=gilded ? vec3(0.218,0.111,0.044) : vec3(0.139,0.125,0.099);
+		vec3 edge=gilded ? vec3(0.829,0.545,0.222) : vec3(0.543,0.338,0.159);
+		base=mix(tarnish,edge,exposed)*(0.81+0.34*mottle+0.14*close_up*(scratch-0.5));
+		base=mix(base,vec3(0.106,0.177,0.145),0.64*(1.0-exposed)*smoothstep(0.47,0.72,mottle));
+		polish=0.36+0.72*exposed;
+	}else if(stone>0.5){
+		// Refract the window and candle directions through the bevel,
+		// with a darker centre and an internal red reflection at the foot.
+		vec3 inside=refract(-view,n,0.56);
+		float bounce=pow(max(0.0,dot(inside,normalize(vec3(0.20,0.38,-1.0)))),19.0);
+		float fire=pow(max(0.0,dot(inside,normalize(vec3(-0.37,-0.21,-1.0)))),25.0);
+		base=vec3(0.48,0.042,0.057)+vec3(0.57,0.093,0.037)*bounce+vec3(0.64,0.172,0.081)*fire*hearth_wave;
+		if(!gilded){base*=vec3(0.84,0.91,0.89);}
+		polish=1.12;
+	}else{
+		// Follow the rail horizontally and the post vertically. Pores
+		// break up at arm's length, broader growth rings survive at F5.
+		vec2 wood=(p.y>3.12 && x<1.30) ? p.yx : p;
+		float ring=wood.x*108.0+local_p.z*44.0+6.0*grain(wood*vec2(5.2,2.42));
+		float curl=sin(ring+0.52*sin(ring*1.9));
+		float pore=grain(wood*vec2(174.0,12.0));
+		float cut=close_up*(pore-0.5);
+		float band=1.0-smoothstep(0.003,0.012,abs(p.y-3.267));
+		base=gilded ? vec3(0.282,0.121,0.057) : vec3(0.306,0.157,0.076);
+		base*=0.79+0.29*worn+0.36*cut+0.16*curl*close_up;
+		base+=vec3(0.108,0.067,0.027)*smoothstep(0.44,0.78,worn);
+		if(x<1.27){base*=1.0-0.48*band;}
+		if(!gilded){base+=vec3(0.14,0.11,0.086)*worn*max(0.0,n.y);}
+		polish=0.12+0.11*mottle;
+	}
+	vec3 wax=normalize(vec3(-0.82,0.34,0.64));
+	vec3 sky=normalize(vec3(0.72,0.62,0.44));
 	vec3 ray=reflect(-view,n);
-	float wax=pow(max(0.0,dot(ray,normalize(vec3(-0.81,0.34,0.62)))),11.0);
-	float sky=pow(max(0.0,dot(ray,normalize(vec3(0.72,0.66,0.37)))),9.0);
-	if(gilded){
-		// Warm leaf gold at the worn edges, dark bronze in the recess.
-		lit+=metal*vec3(0.223,0.145,0.048)*(0.48+0.52*wear);
-		lit+=gem*vec3(0.24,0.041,0.054)*(0.8-0.63*n.y);
-	}
-	lit+=(vec3(0.41,0.184,0.067)*wax+vec3(0.157,0.23,0.32)*sky)*(0.19+0.73*metal+0.52*gem);
-	// Shade behind the robe. Reserve highlights for the exposed edges.
-	float openness=smoothstep(0.82,1.74,x);
-	float height=smoothstep(2.78,4.08,oak_p.y);
-	lit*=incident*UV2.y*(0.42+0.58*openness)*(0.43+0.57*height);
-	lit*=1.0-0.22*(1.0-metal)*(1.0-smoothstep(0.145,0.235,abs(x-1.7)));
-	if(gilded){
-		float crest=smoothstep(2.94,3.31,oak_p.y);
-		float panel_light=1.0-smoothstep(0.84,1.32,x);
-		lit*=1.0+1.18*panel_light;
-		lit*=1.0+0.36*(1.0-crest)+crest*(0.45+0.57*metal+0.62*gem);
-	}
-	lit=min(lit,vec3(0.88,0.75,0.60));
-	ALBEDO=OUTPUT_IS_SRGB ? lit : pow(lit,vec3(2.2));
+	float rim=pow(1.0-clamp(dot(n,view),0.0,1.0),3.0);
+	float shine=12.0+metal*21.0+stone*28.0;
+	vec3 glint=vec3(0.94,0.60,0.31)*hearth_wave*pow(max(0.0,dot(ray,wax)),shine)
+		+vec3(0.53,0.67,0.88)*pow(max(0.0,dot(ray,sky)),shine);
+	float warm=max(0.0,dot(n,wax));
+	float cool=max(0.0,dot(n,sky));
+	vec3 light=vec3(0.49)+vec3(0.48,0.345,0.26)*warm*hearth_wave+vec3(0.22,0.32,0.51)*cool;
+	vec3 lit=base*light+polish*(glint+vec3(0.17*rim)+vec3(0.08,0.055,0.035)*warm);
+	// Robe occlusion follows the previous fully solved chest pose.
+	vec2 d=(p-back_load.xy)*vec2(0.83,0.91);
+	float shadow=1.0-smoothstep(0.56,1.39,length(d));
+	float contact=1.0-back_load.w*(0.67*shadow+0.20*dent);
+	float shade=mix(0.65,1.0,smoothstep(1.0,3.26,p.y));
+	lit*=occlusion*contact*shade*incident*clamp(UV2.y,0.56,1.29);
+	lit=min(lit,vec3(0.91,0.81,0.74));
+	ALBEDO=OUTPUT_IS_SRGB ? lit : pow(max(lit,vec3(0.0)),vec3(2.2));
 }
 """
 

@@ -36,6 +36,23 @@ func _check_counters(table: Node) -> void:
 		assert(caption.horizontal_alignment == HORIZONTAL_ALIGNMENT_LEFT and left + ink.x <= 91)
 
 
+func _check_chair(stage: Node, road: bool) -> void:
+	var chair := stage.get_node("RoadChair" if road else "DealersStall") as MeshInstance3D
+	var box := chair.mesh.get_aabb()
+	# 1.1 frame, in mesh space. Leaning on the seat only moves its transform.
+	assert(box.position.distance_to(Vector3(-1.58,0.05,-4.02)) < 0.00001)
+	assert(box.size.distance_to(Vector3(3.16,3.477,0.44852)) < 0.00001)
+	assert(chair.mesh.get_surface_count() == 1 and chair.mesh.get_faces().size() <= 7400*3)
+	assert(chair.transform.is_finite() and chair.rotation.length() < 0.025)
+	assert(stage._seat_ready and not stage._seat_cloth.is_empty())
+	var contact: Vector4 = stage._chair_finish.get_shader_parameter("back_load")
+	assert(contact.is_finite() and contact.z >= 0.0 and contact.z <= 1.0 and contact.w == 1.0)
+	for layer: ShaderMaterial in stage._seat_cloth:
+		var plane: Vector4 = layer.get_shader_parameter("seat_plane")
+		assert(plane.is_finite() and plane.z > 0.99)
+	print("CHAIR_FIT ",chair.name," ",box," contact=",contact)
+
+
 func _check_hall(table: Node) -> void:
 	var voice := table.get_node("WizardLine") as Label
 	assert(voice.position.y > 284 and voice.get_rect().end.y < 329)
@@ -101,6 +118,7 @@ func _check() -> void:
 	_check_counters(table)
 	_check_hall(table)
 	await _shot("Misdeal_Table_3D")
+	_check_chair(table.get_node("DealerHall"),false)
 	var footer := table.offer_buttons[1].get_node("Hint") as Label
 	assert(footer.is_visible_in_tree() and footer.text.contains("РИСК") and footer.text.contains("РАЗВИТИЕ"))
 	assert(footer.has_theme_stylebox_override("normal"))
@@ -175,6 +193,7 @@ func _road() -> void:
 	var table: Control = deck.table_view
 	assert(dealer.visible and dealer.body_study != null and dealer.costume_surfaces == 10)
 	assert(dealer.has_node("RoadChair") and dealer.has_node("ApprovedArtTabletop"))
+	_check_chair(dealer,true)
 	assert(not dealer.has_node("Scriptorium") and not dealer.has_node("CastleWatch"))
 	assert(dealer.fittings_3d.shown == Vector2i(deck.route.remaining.size()-2,0))
 	assert(table.get_node("HudPanel/MetricValue0").text == "1/12")

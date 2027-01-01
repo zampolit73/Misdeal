@@ -74,6 +74,7 @@ func _ready() -> void:
 	_update_castle()
 	set_process_unhandled_input(false)
 	if body_study != null:
+		_bind_seat_cloth()
 		wizard.scale.x *= 1.065
 		# Keep the left hand farther back, as in D416. Preserve the contact plane.
 		for i: int in range(2):
@@ -185,11 +186,68 @@ func _build_room() -> void:
 	print("TABLE_3D_HALL_PASS")
 
 var _chair_finish: ShaderMaterial
+var _seat: MeshInstance3D
+var _seat_creak := preload("res://scripts/qa/keeper_creak.gd").new()
+var _seat_rest := Vector3.ZERO
+var _seat_speed := Vector3.ZERO
+var _seat_ready := false
+var _seat_cloth: Array[ShaderMaterial] = []
 
 func _build_throne() -> void:
 	var seat := _seat_mesh(roadside)
 	_chair_finish = seat.finish
+	_seat = seat
 	add_child(seat)
+
+func _bind_seat_cloth() -> void:
+	var cloth := body_study.rig.get_node_or_null("Mantle") as MeshInstance3D
+	if cloth == null:
+		return
+	for i in cloth.mesh.get_surface_count():
+		var layer := cloth.get_surface_override_material(i) as ShaderMaterial
+		if layer != null:
+			_seat_cloth.append(layer)
+
+# Follow the last complete pose before pose() restores the ritual bones.
+# The backrest has a sprung joint at its foot. Nothing feeds back into IK.
+func _seat_step(dt: float) -> void:
+	if body_study == null or _seat == null or dt<=0.0 or not is_visible_in_tree():
+		return
+	var rig := body_study.rig
+	var spine := body_study.chest
+	var shift := rig.get_bone_pose_position(spine)-rig.get_bone_rest(spine).origin
+	var up := rig.get_bone_pose(spine).basis.y
+	var forward := shift.z+0.62*up.z
+	var side := clampf((shift.x+0.58*up.x)*4.65,-1.0,1.0)
+	var pressure := 1.0-smoothstep(-0.28,0.156,forward)
+	var target := Vector3(side,clampf(forward*2.7,-1.0,0.78),pressure)
+	if not _seat_ready or dt>0.25:
+		_seat_rest = target
+		_seat_speed = Vector3.ZERO
+		_seat_ready = true
+	else:
+		var steps := maxi(1,ceili(dt*120.0-0.00001))
+		var h := dt/steps
+		for i in steps:
+			_seat_speed += ((target-_seat_rest)*172.0-_seat_speed*20.0)*h
+			_seat_rest += _seat_speed*h
+	var depth := clampf(_seat_rest.z,0.0,1.0)
+	var point := Vector4(0.38*_seat_rest.x,2.23+shift.y,depth,1.0)
+	_chair_finish.set_shader_parameter("back_load",point)
+	_chair_finish.set_shader_parameter("hearth_wave",0.97+0.072*sin(clock*5.7)+0.043*cos(clock*3.43))
+	var pivot := Vector3(0,0.05,-3.81)
+	var tilt := Basis(Vector3.BACK,-0.009*_seat_rest.x)*Basis(Vector3.RIGHT,0.014*_seat_rest.y)
+	_seat.transform = Transform3D(tilt,pivot-tilt*pivot)
+	# Plane in world space, near the highest point of the compressed pad.
+	var normal := _seat.global_basis.z.normalized()
+	var stop := _seat.to_global(Vector3(point.x,point.y,-3.668-depth*0.038))
+	var support := Vector4(normal.x,normal.y,normal.z,normal.dot(stop))
+	for layer in _seat_cloth:
+		layer.set_shader_parameter("seat_plane",support)
+	if not menu_view:
+		var effort := maxf(absf(_seat_rest.y),absf(_seat_rest.x))
+		_seat_creak.advance(_seat,effort,dt,roadside)
+
 
 func _update_castle() -> void:
 	if roadside:
@@ -389,6 +447,7 @@ func _perform(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	_seat_step(delta)
 	_perform(delta)
 	if body_study!=null and not menu_view:
 		var circle = get_node_or_null("FateCircle")
