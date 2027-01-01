@@ -9,6 +9,9 @@ const CONTACT := {"prep":[1,2],"contact":3,"recovery":[[0.085,3],[0.16,4],[0.23,
 const COURTYARD_PLATE := "res://assets/pixel/battle/arenas/qa_combat_diversity_kennels/b.webp"
 const COURTYARD_SHADER := preload("res://shaders/kennels_courtyard_living.gdshader")
 var pair_art_ready := false
+const NO_DUST := Vector2(-10, -10)
+var _dust_at := NO_DUST
+var _seen_launches := 0
 var _caption_material_cache: Dictionary = {}
 var _caption_idle_envelopes: Dictionary = {}
 
@@ -59,6 +62,7 @@ func _ready() -> void:
 		# authored backdrop time, enable/pause/result lifecycle.
 		var courtyard_material := ShaderMaterial.new()
 		courtyard_material.shader = COURTYARD_SHADER
+		courtyard_material.set_shader_parameter("dust_at", NO_DUST)
 		battle_backdrop.living_material = courtyard_material
 		battle_backdrop.set_living_enabled(true)
 		if not _campaign_context():
@@ -139,12 +143,35 @@ func _process(delta: float) -> void:
 	super._process(delta)
 	if not pair_art_ready or not is_instance_valid(kennels_tactics):
 		return
+	if campaign_kennels:
+		_sync_kennel_dust()
 	var handler: BattleUnit = kennels_tactics.handler
 	if is_instance_valid(handler):
 		handler.qa_command_active = combat_live and not battle_finished and handler.alive and kennels_tactics.running and kennels_tactics.phase == TACTICS.WARN
 		if not handler.qa_command_active and handler.art_sprite.texture == handler.qa_command_texture:
 			handler.art_sprite.texture = handler.sprite_frames.get_frame_texture("idle", 0)
 			handler._sync_rim_visual()
+
+# Read the launch edge after tactics advances. Warnings and cancellations
+# leave the original courtyard untouched, even if the target changes.
+func _sync_kennel_dust() -> void:
+	var yard: ShaderMaterial = battle_backdrop.living_material
+	if yard == null or yard.shader != COURTYARD_SHADER or battle_backdrop.living_finished:
+		return
+	var launched: bool = kennels_tactics.launches > _seen_launches
+	_seen_launches = kennels_tactics.launches
+	if not battle_backdrop.living_enabled:
+		if _dust_at != NO_DUST:
+			_dust_at = NO_DUST
+			yard.set_shader_parameter("dust_at", _dust_at)
+		return
+	if not launched or battle_backdrop.living_paused or get_tree().paused:
+		return
+	var hound: int = kennels_tactics.active_path.get("hound", -1)
+	if hound in [0, 1] and kennels_tactics.phase == TACTICS.LUNGE:
+		_dust_at[hound] = battle_backdrop.living_elapsed
+		yard.set_shader_parameter("dust_at", _dust_at)
+
 
 func _finish_battle(player_won: bool) -> void:
 	super._finish_battle(player_won)

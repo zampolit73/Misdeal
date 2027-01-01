@@ -4,6 +4,8 @@ render_mode unshaded;
 // Exact 1280x720 courtyard B. No motion or color change below y=300.
 uniform float elapsed = 0.0;
 uniform float reaction_strength = 0.0; // shared clock lifecycle; no battle pulse
+// One launch timestamp per hound. Historical previews leave both inactive.
+uniform vec2 dust_at = vec2(-10.0);
 const vec2 PLATE = vec2(1280.0, 720.0);
 
 float cloth_weight(vec3 s) {
@@ -41,6 +43,20 @@ void fragment() {
 		vec2 flame = (p - vec2(1151.0, 145.0)) / vec2(12.0, 18.0);
 		float glass = 1.0 - smoothstep(0.1, 1.0, length(flame));
 		color *= 1.0 + warm * light_area * shimmer + warm * glass * 0.045 * sin(clock * 23.0);
+	}
+	// Only loose dust falling from the original eaves. No texture displacement.
+	bool right = p.x > 600.0;
+	float age = elapsed - (right ? dust_at.y : dust_at.x);
+	float distance_x = abs(p.x - (right ? 701.0 : 320.0));
+	if (age >= 0.0 && age < 0.92 && p.y > 156.0 && p.y < 296.0
+			&& distance_x < 0.88 * (right ? 78.0 : 110.0)) {
+		float cell = floor(p.x / 12.0);
+		float grain = fract(sin(cell * 31.47) * 163.7);
+		float t = age - 0.24 * grain;
+		float start_y = right ? 183.0 : 168.0;
+		vec2 chip = vec2(12.0 * cell + 2.0 + grain * 8.0, start_y + t * t * (158.0 + grain * 200.0));
+		float dust = 1.0 - smoothstep(0.52, 1.8, length((p - chip) * vec2(1.0, 0.63)));
+		color += vec3(0.69, 0.47, 0.29) * dust * smoothstep(0.0, 0.06, t) * (1.0 - smoothstep(0.28, 0.65, t));
 	}
 	COLOR = vec4(clamp(color, 0.0, 1.0), source.a);
 }

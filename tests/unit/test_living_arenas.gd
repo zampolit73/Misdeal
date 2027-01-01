@@ -154,6 +154,57 @@ func _is_zero(bytes: PackedByteArray) -> bool:
 	zero.resize(bytes.size())
 	return bytes == zero
 
+func test_kennels_dust_only_on_actual_lunge() -> void:
+	RunState.reset_run()
+	RunState.choose_protagonist("knight")
+	RunState.active_card_id = "cursed_kennels"
+	RunState.select_encounter("res://resources/encounters/cursed_kennels.tres")
+	var battle := load("res://scenes/battle/cursed_kennels/battle.tscn").instantiate() as Control
+	add_child_autofree(battle)
+	var yard: TextureRect = battle.battle_backdrop
+	var courtyard: ShaderMaterial = yard.living_material
+	var tactics: Node2D = battle.kennels_tactics
+	var idle := Vector2(-10, -10)
+	assert_eq(courtyard.get_shader_parameter("dust_at"), idle)
+	for unit: BattleUnit in battle.units:
+		unit.combat_started = true
+		unit.position = Vector2(435 if unit.team == 0 else 660, 420)
+	tactics.start()
+	tactics.advance(0.01)
+	tactics.advance(tactics.WARNING_SECONDS * 0.5)
+	battle._sync_kennel_dust()
+	assert_eq(courtyard.get_shader_parameter("dust_at"), idle, "No dust during the order")
+	tactics.stop()
+	battle._sync_kennel_dust()
+	assert_eq(tactics.cancellations, 1)
+	assert_eq(courtyard.get_shader_parameter("dust_at"), idle, "Cancelled order")
+	tactics.start()
+	tactics.advance(0.01)
+	yard.advance_living(0.5)
+	tactics.advance(tactics.WARNING_SECONDS)
+	battle._sync_kennel_dust()
+	assert_eq(tactics.launches, 1)
+	assert_eq(courtyard.get_shader_parameter("dust_at"), Vector2(-10, 0.5))
+	yard.set_living_paused(true)
+	yard.advance_living(0.4)
+	assert_eq(yard.living_elapsed, 0.5)
+	yard.set_living_paused(false)
+	yard.advance_living(0.25)
+	battle._sync_kennel_dust()
+	assert_eq(courtyard.get_shader_parameter("dust_at"), Vector2(-10, 0.5), "No repeated burst")
+	yard.set_living_enabled(false)
+	battle._sync_kennel_dust()
+	assert_null(yard.material)
+	yard.set_living_enabled(true)
+	battle._sync_kennel_dust()
+	assert_eq(courtyard.get_shader_parameter("dust_at"), idle)
+	yard.finish_living_arena()
+	yard.advance_living(1.0)
+	battle._sync_kennel_dust()
+	assert_eq(yard.living_elapsed, 0.75)
+	tactics.stop()
+
+
 func test_gallows_wind_is_per_volley_and_respects_the_battle_clock() -> void:
 	var node := BACKDROP.new()
 	add_child_autofree(node)

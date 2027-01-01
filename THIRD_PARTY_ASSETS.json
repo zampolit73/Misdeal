@@ -4745,7 +4745,7 @@
       "status": "verified",
       "origin": "original",
       "author": "Misdeal project / original local Godot canvas shader",
-      "revision": "Combat Diversity 5.2 on c4b0a61987b57d525288398ef4cd41e03d32911d; owner-selected B source",
+      "revision": "Combat Diversity 5.2 on c4b0a61987b57d525288398ef4cd41e03d32911d, selected B. Original dust-only shader update 2027-01-02 on 6d222484. See docs/qa/arena_scale_pass/kennels_v2.md.",
       "obtained_on": "2026-12-07",
       "licenses": [
         "PROJECT-ORIGIN"
@@ -4753,7 +4753,7 @@
       "rights_review": "Original project-authored shader; no third-party code, no new artwork. Reuses registered exact B plate. DEV provenance only; not distribution clearance.",
       "evidence": "docs/COMBAT_DIVERSITY_5_2.md",
       "files": {
-        "shaders/kennels_courtyard_living.gdshader": "4a1e9a683b8818d51f5e198d3c549fa13750d666e8141b53289b9fb224549493"
+        "shaders/kennels_courtyard_living.gdshader": "f049a7055ab27656a893c52fe27fe0d94d20bee7342173cfca8ea82058c03fde"
       }
     },
     {
