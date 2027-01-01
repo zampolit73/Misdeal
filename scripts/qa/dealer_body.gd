@@ -21,9 +21,9 @@ var face_layers: Array[ShaderMaterial] = []
 var sleeves: Array[ShaderMaterial] = []
 # Two independent fabric masses follow the solved forearm in rig space.
 # Only their residual motion reaches the material. The bones stay authoritative.
-var _arm_support: Array[Vector2] = [Vector2.ZERO,Vector2.ZERO]
-var _cloth_pos: Array[Vector2] = [Vector2.ZERO,Vector2.ZERO]
-var _cloth_speed: Array[Vector2] = [Vector2.ZERO,Vector2.ZERO]
+var _arm_support: Array[Vector3] = [Vector3.ZERO,Vector3.ZERO]
+var _cloth_pos: Array[Vector3] = [Vector3.ZERO,Vector3.ZERO]
+var _cloth_speed: Array[Vector3] = [Vector3.ZERO,Vector3.ZERO]
 var _cloth_clock: Array[float] = [-INF,-INF]
 var mouth_pose := Vector3.ZERO
 var expression := Vector4.ZERO
@@ -621,10 +621,8 @@ func finish_event_cloth() -> void:
 					clampf(3.2*seam.z+1.6*seam.y,0.,1.16),clampf(4.5*seam.y,-.68,1.)))
 		if sleeves.size()==2:
 			var bend := rig.get_bone_global_pose(elbows[h]).origin
-			var support := bend.lerp(rig.get_bone_global_pose(wrists[h]).origin,.54)
-			var offset := _velvet_step(h,time,Vector2(support.x,support.y))
 			sleeves[h].set_shader_parameter("sleeve_load",event_arms.sleeve_load[h])
-			sleeves[h].set_shader_parameter("velvet_motion",Vector3(offset.x,offset.y,1.))
+			_dress_arm(h,time,bend,rig.get_bone_global_pose(wrists[h]).origin)
 	_drape_step(time-hood_last)
 	var rest_aim := hood_target
 	var angles := rig.get_bone_pose_rotation(head).get_euler(EULER_ORDER_YXZ)
@@ -644,7 +642,7 @@ func deal_corner(age: float) -> Vector3:
 	return rig.to_global(anchor)+Vector3(0.14696,0.01156,0.669)
 
 # Solve shoulder and elbow against the same fitted targets as the card.
-func _brace(i: int, sweep: float) -> Vector2:
+func _brace(i: int, sweep: float, time: float) -> void:
 	var shoulder := rig.get_bone_parent(elbows[i])
 	var upper := rig.get_bone_pose_position(elbows[i])
 	var lower := rig.get_bone_pose_position(wrists[i])
@@ -674,27 +672,55 @@ func _brace(i: int, sweep: float) -> Vector2:
 	rig.set_bone_pose_rotation(shoulder,(parent.inverse()*a).normalized())
 	rig.set_bone_pose_rotation(elbows[i],(a.inverse()*b).normalized())
 	rig.set_bone_pose_rotation(wrists[i],(b.inverse()*swing*wrist_turn).normalized())
-	var support := elbow.lerp(target,0.54)
-	return Vector2(support.x,support.y)
+	if sleeves.size()==2 and not event_arms.clothed:
+		_dress_arm(i,time,elbow,target)
+
+
+# Locate the weight of the hanging sleeve below the solved forearm.
+# The lining supports part of its weight along a steeply tilted arm.
+func _dress_arm(i: int, time: float, elbow: Vector3, wrist: Vector3) -> void:
+	var support := elbow.lerp(wrist,.54)
+	var drop := Vector3.ZERO
+	if drape.keeper:
+		drop = Vector3.DOWN*.042+Vector3.DOWN.slide(elbow.direction_to(wrist))*.081
+	else:
+		support.z = 0.
+	var lag := _velvet_step(i,time,support+drop)
+	sleeves[i].set_shader_parameter("velvet_motion",Vector3(lag.x,lag.y,1.))
+	if drape.keeper:
+		sleeves[i].set_shader_parameter("sleeve_fall",drop+lag)
 
 # Interpolate the moving support at physics substeps. A repeated render
 # at the same clock is not another integration step. Reset on camera cuts.
-func _velvet_step(i: int, time: float, support: Vector2) -> Vector2:
+func _velvet_step(i: int, time: float, support: Vector3) -> Vector3:
 	var elapsed := time-_cloth_clock[i]
 	if elapsed<0.0 or elapsed>0.25:
 		_cloth_pos[i] = support
-		_cloth_speed[i] = Vector2.ZERO
+		_cloth_speed[i] = Vector3.ZERO
 	elif elapsed>0.0:
 		var count := maxi(1,ceili(elapsed*120.0-0.00001))
 		var h := elapsed/count
+		var carry := (support-_arm_support[i])/elapsed
 		for k in range(count):
 			var anchor := _arm_support[i].lerp(support,float(k+1)/count)
-			_cloth_speed[i] += ((anchor-_cloth_pos[i])*154.0-_cloth_speed[i]*16.8)*h
-			_cloth_pos[i] += _cloth_speed[i]*h
+			var stretch := _cloth_pos[i]-anchor
+			if drape.keeper:
+				# Relative drag from the lining, air drag and a finite
+				# amount of cloth. Remove only outward relative velocity.
+				_cloth_speed[i] += (-stretch*127.-_cloth_speed[i]*14.6+carry*8.8)*h
+				var next := stretch+_cloth_speed[i]*h
+				if next.length_squared()>.118*.118:
+					var normal := next.normalized()
+					next = normal*.118
+					_cloth_speed[i] -= normal*maxf(0.,normal.dot(_cloth_speed[i]-carry))
+				_cloth_pos[i] = anchor+next
+			else:
+				_cloth_speed[i] += (-stretch*154.-_cloth_speed[i]*16.8)*h
+				_cloth_pos[i] += _cloth_speed[i]*h
 	if elapsed!=0.0:
 		_arm_support[i] = support
 		_cloth_clock[i] = time
-	return (_cloth_pos[i]-_arm_support[i]).limit_length(0.062)
+	return (_cloth_pos[i]-_arm_support[i]).limit_length(.118 if drape.keeper else .062)
 
 # Avoid the two-vector constructor snapping tiny arm corrections to identity.
 func _arc(a: Vector3, b: Vector3) -> Quaternion:
@@ -2137,9 +2163,20 @@ void fragment(){
 		EMISSION+=piping_gold*shade*vec3(0.33,0.175,0.076)*(0.47+amber*0.47+sky*0.38);
 	}
 	if(mantle_pattern==2){
-		float ridge=pow(abs(cos(6.5*UV.y+0.9*UV.x)),3.0);
-		ALBEDO*=vec3(1.10,0.88,1.14);
-		EMISSION*=vec3(1.03,0.88,1.12)*(0.81+0.40*ridge);
+		// Catch the two actual bias folds below the chain. Keep the
+		// embroidery at the neck and the hem outside the brushed pile.
+		float middle=smoothstep(0.17,0.27,UV.y)*(1.0-smoothstep(0.81,0.89,UV.y));
+		float crown_a=(fold-0.427+0.046*(UV.x-0.5))/0.074;
+		float crown_b=(fold-valley-0.104)/0.067;
+		float ridge=exp(-crown_a*crown_a)+0.79*exp(-crown_b*crown_b);
+		float channel=(fold-valley)/0.052;
+		float pile=(ridge-0.81*exp(-channel*channel))*middle;
+		vec2 roll=clamp(vec2(-dFdx(pile),dFdy(pile)),vec2(-0.29),vec2(0.29));
+		NORMAL=normalize(NORMAL+vec3(0.64*roll,0.0));
+		float grain=1.0+middle*(0.31*fiber+0.16*fine_twill);
+		ALBEDO*=vec3(1.10,0.88,1.14)*grain*(1.0+0.29*pile);
+		EMISSION*=vec3(1.03,0.88,1.12)*grain*(0.89+0.53*pile);
+		EMISSION+=sheen*shade*max(0.0,pile)*(0.45+0.21*velvet);
 	}
 	if(mantle_pattern==3){
 		float fray=sin(237.0*UV.x+2.7*sin(179.0*UV.x));
@@ -3205,14 +3242,12 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	hands.light(hearth.x)
 	for i: int in range(2):
 		var sweep := beat if selected >= 0 and selected != i else 0.0
-		var support := _brace(i,sweep)
+		_brace(i,sweep,time)
 		if sleeves.size() == 2:
 			var load_side := left if i == 0 else right
 			sleeves[i].set_shader_parameter("strain",Vector2(sweep+0.48*hands.carry*(1-i),breath+0.66*load_side+0.14*hands.outcome))
 			if not event_arms.clothed:
 				sleeves[i].set_shader_parameter("sleeve_load",Vector2.ZERO)
-				var offset := _velvet_step(i,time,support)
-				sleeves[i].set_shader_parameter("velvet_motion",Vector3(offset.x,offset.y,1.0))
 
 func _offset(bone: int, delta: Vector3) -> void:
 	rig.set_bone_pose_position(bone,rig.get_bone_rest(bone).origin+delta)

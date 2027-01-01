@@ -19,6 +19,9 @@ var links: Array[Vector3] = []
 # Frame-local force from the fold between the yoke and free hem.
 var bend := PackedVector3Array()
 var ready := false
+var _last_basis := Basis.IDENTITY
+var _start := PackedVector3Array()
+var _goal := PackedVector3Array()
 # Secondary motion of the centre of the folded wrap. The simulated point
 # lives in the same inertial frame as the two shoulder panels.
 var sling := Vector3.ZERO
@@ -92,6 +95,9 @@ func bind(part: MeshInstance3D, rig: Skeleton3D, chest: int, head: int) -> void:
 			_link(i-1,i)
 			if row>0:
 				_link(i-WIDTH,i-1)
+				# Bias cut. Check shear in both directions when an arm lifts.
+				if keeper and row>=2:
+					_link(i-WIDTH-1,i)
 		var joint := rig.add_bone("MantleFold%d" % i)
 		rig.set_bone_parent(joint,chest)
 		rig.set_bone_rest(joint,Transform3D.IDENTITY)
@@ -107,7 +113,7 @@ func bind(part: MeshInstance3D, rig: Skeleton3D, chest: int, head: int) -> void:
 			chain_joints.append(extra)
 		for hand in 2:
 			pins.append(_patch(Vector3(.614*(2.*hand-1.),1.267,.973)))
-	for buffer in [pos,velocity,delta_bind,previous,targets]:
+	for buffer in [pos,velocity,delta_bind,previous,targets,_start,_goal]:
 		buffer.resize(COUNT)
 	var source := part.mesh as ArrayMesh
 	var shaped := ArrayMesh.new()
@@ -217,17 +223,17 @@ func _suspend(rig: Skeleton3D, frame: Transform3D, dt: float, reset: bool) -> vo
 # Three-point bending springs resist changes to the tailored curvature.
 # When the warp shortens, drive the fold outwards instead of through
 # the ribcage. Evaluate all columns before advancing any mass.
-func _bend_forces(frame: Transform3D) -> void:
+func _bend_forces(basis: Basis) -> void:
 	for side in [0,PANEL]:
 		for col in range(WIDTH):
 			var mid: int = side+3*WIDTH+col
 			var a := mid-WIDTH
 			var b := mid+WIDTH
 			var chord := pos[b]-pos[a]
-			var span := frame.basis*(rest[b]-rest[a])
+			var span := basis*(rest[b]-rest[a])
 			var loss := clampf(span.length()-chord.length(),0.0,0.085)
-			var roll := frame.basis*Vector3(0.24*signf(rest[mid].x),0.0,1.0)
-			var curve := frame.basis*(rest[mid]-0.5*(rest[b]+rest[a]))
+			var roll := basis*Vector3(0.24*signf(rest[mid].x),0.0,1.0)
+			var curve := basis*(rest[mid]-0.5*(rest[b]+rest[a]))
 			var error := 0.5*(pos[b]+pos[a])+curve-pos[mid]
 			var rate := (velocity[a]+velocity[b])*0.5-velocity[mid]
 			var force := error*84.0+rate*4.2+roll*loss*(72.0 if col==1 else 38.0)
@@ -246,7 +252,7 @@ func _bend_forces(frame: Transform3D) -> void:
 			var buckle := clampf(expected.length()-line.length(),0.0,0.073)
 			var bow := rest[middle]-0.5*(rest[right]+rest[left])
 			bow.z += buckle*0.62
-			var shift := 0.5*(pos[left]+pos[right])-pos[middle]+frame.basis*bow
+			var shift := 0.5*(pos[left]+pos[right])-pos[middle]+basis*bow
 			var differential := 0.5*(velocity[left]+velocity[right])-velocity[middle]
 			var reaction := shift*61.0+differential*3.45
 			bend[middle] += reaction
@@ -303,26 +309,36 @@ func advance(rig: Skeleton3D, frame: Transform3D, shoulders: Array[Vector3], dt:
 		# The embroidered edge resists abrupt changes more than the yoke.
 		# Integrate drag in seconds, including split steps on slow frames.
 		var yoke_drag := exp(-7.6*h)
-		var hem_drag := exp(-8.9*h)
-		var start := PackedVector3Array()
-		start.resize(COUNT)
-		var goal := PackedVector3Array()
-		goal.resize(COUNT)
+		var hem_drag := exp((-6.9 if keeper else -8.9)*h)
+		# Work in the rotating chest frame of the substep. Damping sees
+		# the velocity of a moving pin, even though its inverse mass is zero.
 		for tick in range(steps):
-			_bend_forces(frame)
 			var alpha := float(tick+1)/steps
-			for i in range(COUNT):
-				goal[i] = previous[i].lerp(targets[i],alpha)
-				start[i] = pos[i]
-				if mobility[i]==0.0:
-					pos[i] = goal[i]
-				else:
-					var free := mobility[i]
-					var stiffness := lerpf(302.0,56.0,free)
-					var force := (goal[i]-pos[i])*stiffness+Vector3.DOWN*lerpf(3.7,4.6,free)
-					force += bend[i]*free
-					var drag := lerpf(yoke_drag,hem_drag,free)
-					pos[i] += velocity[i]*h*drag+force*h*h
+			var basis := _last_basis.slerp(frame.basis,alpha) if keeper else frame.basis
+			for i in COUNT:
+				_start[i] = pos[i]
+				_goal[i] = previous[i].lerp(targets[i],alpha)
+				if keeper and mobility[i]==0.0:
+					velocity[i] = (_goal[i]-pos[i])/h
+			_bend_forces(basis)
+			for i in COUNT:
+				var free := mobility[i]
+				if free==0.0:
+					pos[i] = _goal[i]
+					continue
+				var stiffness := lerpf(302.0,56.0,free)
+				var force := (_goal[i]-pos[i])*stiffness+Vector3.DOWN*lerpf(3.7,4.6,free)
+				force += bend[i]*free
+				var drag := lerpf(yoke_drag,hem_drag,free)
+				if keeper:
+					# The lining carries the upper arm. The loose velvet below
+					# the clasp rolls forward and comes to rest more slowly.
+					var apron := smoothstep(.60,1.,free)
+					var surface_speed := (targets[i]-previous[i])/dt
+					force += surface_speed*(3.2-2.6*apron)
+					force += basis.z*(3.4*apron+maxf(0.,surface_speed.y)*2.1)
+					drag = lerpf(yoke_drag,hem_drag,apron)
+				pos[i] += velocity[i]*h*drag+force*h*h
 			# Unilateral stretch constraints allow the warp to buckle.
 			for iteration in range(2):
 				for edge in links:
@@ -340,12 +356,16 @@ func advance(rig: Skeleton3D, frame: Transform3D, shoulders: Array[Vector3], dt:
 			for i in range(COUNT):
 				if mobility[i]==0.0:
 					continue
-				var local := frame.basis.transposed()*(pos[i]-goal[i])
+				var local := basis.transposed()*(pos[i]-_goal[i])
 				# Backed by the moving shoulder above, ribcage below.
 				var normal := Vector3(0.28*signf(rest[i].x),0.74 if i%PANEL<9 else 0.0,1.0).normalized()
 				local += normal*maxf(0.0,-0.009-local.dot(normal))
-				pos[i] = goal[i]+frame.basis*local.limit_length(0.098)
-				velocity[i] = ((pos[i]-start[i])/h).limit_length(1.5)
+				var travel := .098
+				if keeper:
+					travel += .051*smoothstep(.70,1.,mobility[i])
+				pos[i] = _goal[i]+basis*local.limit_length(travel)
+				velocity[i] = ((pos[i]-_start[i])/h).limit_length(1.5)
+	_last_basis = frame.basis
 	_advance_sling(frame,dt,reset)
 	ready = true
 	var inverse := frame.affine_inverse()
