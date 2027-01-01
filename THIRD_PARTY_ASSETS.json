@@ -7926,7 +7926,7 @@
       "evidence": "docs/qa/memory_glass_v2.md",
       "rights_review": "Original Godot shaders written for the existing project glass, chamber and atlas. No outside shader samples or dependencies. Distribution review remains separate.",
       "files": {
-        "scripts/memory/memory_light.gdshader": "404ea951b83c5b9bf8956eec7f0cc7904b6963e06f97cd34292510347fe21e12",
+        "scripts/memory/memory_light.gdshader": "7210f8d8fc2d7341564c7aeacb4ab221c3d98d95faa7873fd1cd842a6241aae6",
         "scripts/memory/memory_story.gdshader": "f1edc8ef6680a57e027a6ca9e3227414e47466feeb40057668a3921f0c7cd5ee"
       }
     },

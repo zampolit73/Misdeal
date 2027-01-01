@@ -58,6 +58,7 @@ func _mount_miniature() -> void:
 	_light.set_shader_parameter("aperture", _glass.texture)
 	_glass.position = inset.position * unit
 	_glass.size = inset.size * unit
+	_glass.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_glass.texture = GLASS
 	_glass.material = _light
 

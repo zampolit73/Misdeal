@@ -154,7 +154,7 @@ func _build_reader() -> void:
 	reader.add_theme_constant_override("normal_line_separation",4)
 	canvas.add_child(reader)
 	_rule(620,539,598)
-	_line = _label("",Rect2(621,552,606,56),18,Color("d9b888"),true)
+	_line = _label("",Rect2(621,552,606,56),20,Color("d9b888"),true)
 	var italic := serif.duplicate() as SystemFont
 	italic.font_italic = true
 	_line.add_theme_font_override("font",italic)
@@ -417,7 +417,7 @@ func _select(item: Dictionary) -> void:
 func _resize_text() -> void:
 	var width := serif.get_string_size(title_label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,34).x
 	title_label.add_theme_font_size_override("font_size",mini(34,floori(34.0*604/maxf(1.0,width))))
-	reader.add_theme_font_size_override("normal_font_size",20 if reader.text.length()>198 else 23)
+	reader.add_theme_font_size_override("normal_font_size",20 if reader.text.length()>198 else 25)
 	reader.scroll_to_line(0)
 
 
@@ -468,6 +468,8 @@ func _art_input(event: InputEvent) -> void:
 
 func _closure() -> void:
 	if _count(group)!=_sequence.size(): return
+	_show_panel(int(_sequence.back().art_region_id))
+	_light.set_shader_parameter("selected_id",0)
 	section_label.text="ЦЕЛАЯ ПАМЯТЬ · "+str(tabs[group].get_node("Caption").text)
 	title_label.text="Целая история"
 	reader.scroll_to_line(0)
@@ -479,6 +481,8 @@ func _closure() -> void:
 
 func _full_closure() -> void:
 	if profile.unlocked.size()!=24: return
+	_show_panel(12)
+	_light.set_shader_parameter("selected_id",0)
 	section_label.text="ВИТРАЖ ВОССТАНОВЛЕН · 24 ИЗ 24"
 	title_label.text="Когда стекло стало целым"
 	reader.text="Ты видишь целую картину. Твой честный приказ обрёк замок; Канцлер подменил его обещанием помощи, а Комендант продолжил ложь, узнав правду. Ни один восстановленный осколок не возвращает погибших. Но теперь ты не можешь сказать, что видел лишь свою часть."

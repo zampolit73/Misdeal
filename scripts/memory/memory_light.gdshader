@@ -142,7 +142,7 @@ void fragment() {
 				power *= 0.46;
 			}
 			pane *= 1.0 + 0.19 * power;
-			pane += BRASS * power * (0.018 + edge * (0.85 + 0.14 * pulse) + halo * 0.15);
+			pane += BRASS * power * (0.018 + edge * (0.56 + 0.10 * pulse) + halo * 0.20);
 		}
 		if (inserting) {
 			float trace = p.y * 0.017 + p.x * 0.007 - reveal * 12.0;
@@ -169,7 +169,20 @@ void fragment() {
 	if (miniature) {
 		// Placement of the small pane inside the original 322 x 260 table icon.
 		vec2 window_uv = (UV * vec2(195.0, 182.0) + vec2(72.0, 8.0)) / vec2(322.0, 260.0);
-		original.a *= texture(aperture, window_uv).a;
+		vec4 shrine = texture(aperture, window_uv);
+		// Retain the original veiled figure beneath missing panes. Sampling
+		// the landscape across the table pixel avoids sparks of aliased gold.
+		if (open_pane) {
+			vec2 dx = vec2(2.35, 0.0) / PLATE;
+			vec2 dy = vec2(0.0, 2.85) / PLATE;
+			vec3 sample_rgb = lit * 2.0;
+			sample_rgb += texture(TEXTURE,UV+dx).rgb + texture(TEXTURE,UV-dx).rgb;
+			sample_rgb += texture(TEXTURE,UV+dy).rgb + texture(TEXTURE,UV-dy).rgb;
+			sample_rgb += texture(TEXTURE,UV+dx+dy).rgb + texture(TEXTURE,UV+dx-dy).rgb;
+			sample_rgb += texture(TEXTURE,UV-dx+dy).rgb + texture(TEXTURE,UV-dx-dy).rgb;
+			result = sample_rgb * 0.114;
+		}
+		original.a *= shrine.a * (open_pane ? 0.96 : 0.0);
 	}
 	COLOR = vec4(result, original.a) * tint;
 }
