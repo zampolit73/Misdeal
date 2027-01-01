@@ -1,0 +1,46 @@
+name: Camp B1 live checks
+on:
+  push:
+    branches: [main, qa/camp-b1]
+    paths:
+      - 'scripts/table/camp_*'
+      - 'scripts/table/embers_data.gd'
+      - 'scripts/core/run_camp_stops.gd'
+      - 'assets/pixel/ui/camp_abc/b.webp*'
+      - 'scripts/qa/camp_b1_smoke.gd'
+      - '.github/workflows/camp-b1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Check both stops on the player table
+        shell: bash
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/camp
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 300 "$godot" --headless --path . --editor --import --quit 2>&1 | tee /tmp/camp/import.log
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' /tmp/camp/import.log; then exit 1; fi
+          sed -i '/^AchievementNotice=/a CampB1Smoke="*res://scripts/qa/camp_b1_smoke.gd"' project.godot
+          for size in 960x540 1280x720; do
+            export CAMP_CHECK="/tmp/camp/$size" XDG_DATA_HOME="$RUNNER_TEMP/lab$size"
+            mkdir -p "$CAMP_CHECK" "$XDG_DATA_HOME"
+            timeout 480 xvfb-run -a "$godot" --path . --verbose --windowed --resolution "$size" --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 10 2>&1 | tee "$CAMP_CHECK/run.log" | grep -E "CAMP_|WARNING:|ERROR:|SCRIPT ERROR|Assertion failed|Leaked instance|at: "
+            grep -q 'CAMP_PASS' "$CAMP_CHECK/run.log"
+            if grep -Eq 'SCRIPT ERROR|SHADER ERROR|Assertion failed' "$CAMP_CHECK/run.log"; then exit 1; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: camp-b1
+          path: /tmp/camp
+          retention-days: 7
