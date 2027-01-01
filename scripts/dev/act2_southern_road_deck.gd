@@ -1334,7 +1334,7 @@ func _label(parent: Control, copy: String, bounds: Rect2, points: int) -> Label:
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_override("font", MENU.MENU_TYPE.heading_font())
+	label.add_theme_font_override("font", MENU.TYPOGRAPHY.face())
 	label.add_theme_font_size_override("font_size", points)
 	label.add_theme_color_override("font_color", MENU.BONE if points >= 24 else MENU.COPY)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -2,16 +2,12 @@ extends RefCounted
 ## Chapel V2.3. Apply after binding the live print, including on reused slots.
 const SKIN := preload("res://scripts/ui/card_ds3_skin.gd")
 const UI := SKIN.UNIFIED
-const FACE := preload("res://assets/pixel/ui/chapel_v23/face.webp")
-const GLASS := preload("res://assets/pixel/ui/chapel_v23/arch.webp")
-const GLINT := preload("res://assets/pixel/ui/chapel_v23/glint.webp")
-const PAPER := preload("res://assets/pixel/ui/chapel_v23/paper.webp")
-const SEALS := [
-	preload("res://assets/pixel/ui/chapel_v23/seal_0.webp"),
-	preload("res://assets/pixel/ui/chapel_v23/seal_1.webp"),
-	preload("res://assets/pixel/ui/chapel_v23/seal_2.webp"),
-	preload("res://assets/pixel/ui/chapel_v23/seal_3.webp")
-]
+const PLATES := preload("res://scripts/table/chapel_plates.gd")
+const FACE := PLATES.FACE
+const GLASS := PLATES.GLASS
+const GLINT := PLATES.GLINT
+const PAPER := PLATES.PAPER
+const SEALS := PLATES.SEALS
 const AREA := Rect2(16, 48, 153, 147)
 # Horizontal focal points in the unmodified illustration. Unlisted works
 # are composed around the middle. The full reader keeps the entire image.

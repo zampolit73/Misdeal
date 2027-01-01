@@ -96,7 +96,7 @@ func _build_achievement_summary(ids: Array[String]) -> void:
 		names.append(title)
 		var label := Label.new()
 		label.text = title
-		label.add_theme_font_override("font", UI.CARD_SKIN.heading_font())
+		label.add_theme_font_override("font", UI.TYPOGRAPHY.face())
 		label.add_theme_font_size_override("font_size", 17)
 		label.add_theme_color_override("font_color", UI.COPY)
 		list.add_child(label)
@@ -161,7 +161,7 @@ func _build_action(bounds: Array) -> void:
 	_new_run.name = "NewRunButton"
 	var session := get_tree().root.get_node_or_null("QAHubSession")
 	_new_run.text = "В QA HUB" if is_instance_valid(session) and session.persistent_campaign_active() else ("НА ЮЖНУЮ ДОРОГУ" if _can_continue_campaign else "НОВЫЙ ЗАБЕГ")
-	_new_run.add_theme_font_override("font", UI.CARD_SKIN.heading_font())
+	_new_run.add_theme_font_override("font", UI.TYPOGRAPHY.face())
 	_new_run.add_theme_font_size_override("font_size", 27)
 	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color"]:
 		_new_run.add_theme_color_override(state, BONE)

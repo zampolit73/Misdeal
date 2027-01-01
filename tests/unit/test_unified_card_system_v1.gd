@@ -12,6 +12,18 @@ const C10 := preload("res://scripts/ui/chapel_card.gd")
 func after_each() -> void:
 	RunState.reset_run()
 
+func test_menu_cards_share_textures_without_importing_the_live_table_renderer() -> void:
+	# A first editor scan loads RunState before the table's tarot art is imported.
+	var hero_skin := preload("res://scripts/class_select/class_select_card_skin.gd")
+	var typography := preload("res://scripts/ui/misdeal_typography.gd")
+	var dialog := preload("res://scripts/ui/system_dialog.gd")
+	assert_eq(dialog.TYPOGRAPHY, typography)
+	assert_eq(hero_skin.heading_font(), typography.face())
+	assert_ne(hero_skin.C10.CHAPEL, CHAPEL)
+	assert_eq(hero_skin.C10.CHAPEL.FACE, CHAPEL.FACE)
+	assert_eq(hero_skin.C10.CHAPEL.GLASS, CHAPEL.GLASS)
+	assert_eq(hero_skin.C10.CHAPEL.SEALS, CHAPEL.SEALS)
+
 func _rest_rect(layer: Control) -> Rect2:
 	return Rect2(layer.get_meta("physical_rest", layer.position), layer.size)
 

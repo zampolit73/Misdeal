@@ -510,7 +510,7 @@ func _present_normal_loot(amount: int) -> void:
 		label.add_theme_color_override("font_color", LOOT_BONE)
 		label.add_theme_font_size_override("font_size", int(region.font_size))
 	_fit_loot_summary()
-	title_label.add_theme_font_override("font", LOOT_UI.CARD_SKIN.heading_font())
+	title_label.add_theme_font_override("font", LOOT_UI.TYPOGRAPHY.face())
 
 	var loot_amount_label := LOOT_UI.caption(self, LOOT_UI.rect(layout.amount.rect), "+%d золота" % amount,
 		int(layout.amount.font_size), LOOT_BONE)

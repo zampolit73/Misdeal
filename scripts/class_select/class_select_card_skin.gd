@@ -6,8 +6,7 @@ const MUTED := Color("c4aa8f")
 const RIBBON := preload("res://assets/pixel/main/menu_v2/primary.webp")
 const CARD_SIZE := Vector2(282, 308)
 const C10 := preload("res://scripts/ui/chapel_card.gd")
-const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
-
+const UNIFIED := C10.UI
 
 
 static func heading_font() -> Font:

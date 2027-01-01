@@ -1,7 +1,7 @@
 extends RefCounted
 ## CARDS 10.0. Reuse the two original Chapel plates at the host's card size.
 ## The arch and lower panel scale separately. No source image is rewritten.
-const CHAPEL := preload("res://scripts/table/chapel_face.gd")
+const CHAPEL := preload("res://scripts/table/chapel_plates.gd")
 const UI := preload("res://scripts/ui/unified_card_skin.gd")
 const TITLE := Color("f1e1c5")
 const GOLD := Color("e6c18a")
