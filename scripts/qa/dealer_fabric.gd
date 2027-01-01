@@ -34,6 +34,9 @@ varying float elbow_fold;
 // XY is the free panel's offset in rig space. Z enables the tailored
 // layer, so a QA camera can compare the same frozen pose without it.
 uniform vec3 velvet_motion = vec3(0.0,0.0,1.0);
+// Gravity projected off the forearm, plus the lag of the loose lining.
+uniform vec3 sleeve_fall = vec3(0.0,-0.117,0.0);
+varying float press;
 varying float roll_light;
 varying float gathering;
 uniform vec3 sunrise;
@@ -104,7 +107,22 @@ float inside_fold(float t,float side,float top){
 	float panel=smoothstep(0.19,0.31,t)*(1.0-smoothstep(0.55,0.657,t));
 	return panel*flex*shape*inversesqrt(1.0+0.45*shape*shape);
 }
+// Two folds from the turned cuff. Angle the return across the hanging
+// underside and let it open with the elbow. Both end inside the seam.
+float velvet_gathers(float t,float side,float top){
+	float slack=1.0-smoothstep(-0.68,0.40,top);
+	float strain_bias=0.048*handed*sleeve_load.y+0.24*sleeve_fall.z;
+	float fall=t+0.055*side+0.032*top+strain_bias*side;
+	float pinch=sleeve_load.x;
+	float long_fold=ridge((fall-0.465-0.022*pinch+0.065*top)/0.050);
+	float turn=ridge((fall-0.602+0.024*pinch+0.035*side*top)/0.033);
+	float lower=slack*(long_fold+0.78*turn);
+	float cap=ridge((t-0.22+0.067*side-0.038*top-0.014*strain.x)/0.057);
+	float shoulder_roll=cap*(0.57+0.32*top)*smoothstep(0.10,0.18,t);
+	return shoulder_roll+lower*smoothstep(0.25,0.36,t)*(1.0-smoothstep(0.58,0.67,t));
+}
 void vertex(){
+	press=0.0;
 	elbow_fold=0.0;
 	gathering=0.0;
 	pleat_height=0.0;
@@ -143,7 +161,16 @@ void vertex(){
 			gathering*=1.0-0.32*tighten;
 		}
 		vec3 shift=NORMAL*(0.029*roll+0.032*gathering+0.051*elbow_fold);
-		shift.xy+=free_edge*(velvet_motion.xy*1.14+vec2(-0.016*handed,-0.117+0.021*strain.x));
+		if(mantle_pattern==2){
+			press=velvet_gathers(t,side,top)*velvet_motion.z;
+			// Compress the bulge where the cloth rolls around the bent
+			// arm. Leave the armhole and embroidered cuff at bind width.
+			shift+=NORMAL*(0.052*press-0.043*loose*sleeve_load.x*under);
+			shift+=free_edge*(sleeve_fall+vec3(-0.016*handed,0.012*strain.x,0.0));
+			pleat_height+=0.68*press;
+		}else{
+			shift.xy+=free_edge*(velvet_motion.xy*1.14+vec2(-0.016*handed,-0.117+0.021*strain.x));
+		}
 		// Use the actual transformed height, including skinning and the
 		// seat scale. Leave existing low vertices alone near the leather.
 		vec3 up=vec3(MODEL_MATRIX[0].y,MODEL_MATRIX[1].y,MODEL_MATRIX[2].y);
@@ -193,6 +220,21 @@ float twill(vec2 uv,float tuft){
 	float weft=bias.y+0.73*fold;
 	float band=1.0-smoothstep(0.18,0.51,dot(fwidth(bias),vec2(0.73,1.0)));
 	return sin(6.283185*weft)*band;
+}
+// Tone-on-tone cut velvet. Pointed leaves interlock over alternate
+// courses. Filter the ribs against the unwrapped UV derivatives so
+// that a moving repeat boundary cannot flash or swim across a fold.
+float figured_pile(vec2 st){
+	vec2 span=fwidth(st);
+	float fade=1.0-smoothstep(0.065,0.205,max(span.x,span.y));
+	float aa=clamp(0.58*length(span),0.006,0.18);
+	vec2 q=abs(fract(st)-0.5);
+	float arch=q.x-0.36*(1.0-4.0*q.y*q.y);
+	float edge=1.0-smoothstep(0.012,0.032+aa,abs(arch));
+	float blade=q.x+0.54*q.y;
+	float leaf=1.0-smoothstep(0.122-aa,0.139+aa,blade);
+	float vein=1.0-smoothstep(0.008,0.017+aa,q.x);
+	return (edge*0.74+leaf*(0.86-0.62*vein)-0.19)*fade;
 }
 void fragment(){
 	// Each trim panel occupies its own full-width strip. Body cloth UVs retain
@@ -728,8 +770,35 @@ void fragment(){
 		ALBEDO*=ink_blue;
 	}
 	if(mantle_pattern==2 && hood<.5 && border<.5){
-		ALBEDO*=vec3(1.15,.84,1.04);
-		EMISSION*=vec3(1.13,.91,1.07);
+		// Mid-scale silk and cut pile stay on the original pattern.
+		// Spare the facing and the two bands of embroidered trim.
+		vec2 bolt=UV*vec2(3.0,2.5);
+		float plain_panel=1.0;
+		if(sleeve>0.5){
+			bolt=vec2(p.x*8.0,p.y*6.3+0.22*sin(6.283185*p.x));
+			plain_panel=1.0-smoothstep(0.57,0.676,p.y);
+			plain_panel*=smoothstep(0.052,0.084,abs(p.x-0.25+0.044*handed));
+		}else if(shoulder>0.5){
+			bolt=UV*vec2(1.36,2.4);
+			plain_panel=smoothstep(0.27,0.34,UV.y);
+		}
+		float brocatelle=figured_pile(bolt)*plain_panel;
+		float grain_lift=0.78+0.16*brushed+0.14*jacquard;
+		float lips=max(0.0,press);
+		float hollow_fold=clamp(1.0+0.47*min(0.0,press),0.44,1.0);
+		float bright=0.28+0.53*lamp+0.42*window_wrap+0.23*sun_roll;
+		vec3 sheen=mix(vec3(0.244,0.123,0.084),vec3(0.114,0.160,0.265),window_wrap);
+		if(sunrise.x>0.0){
+			sheen=mix(vec3(0.079,0.107,0.176),vec3(0.228,0.142,0.089),sun_roll);
+		}
+		float level=grain_lift*(1.0+0.48*brocatelle)*hollow_fold;
+		ALBEDO*=vec3(1.12,0.86,1.08)*level;
+		EMISSION*=vec3(1.07,0.92,1.10)*level;
+		EMISSION+=sheen*bright*hollow*hollow_fold*(0.68*lips+0.36*max(0.0,brocatelle)
+			+0.13*plain_panel*(0.38+0.62*plush));
+		vec2 pile_slope=vec2(-dFdx(brocatelle),dFdy(brocatelle));
+		NORMAL=normalize(NORMAL+vec3(0.21*pile_slope,0.0));
+		ROUGHNESS=clamp(ROUGHNESS-0.13*brocatelle-0.074*lips,0.48,1.0);
 	}
 	if(mantle_pattern==3 && hood<.5){
 		vec3 stain=mix(vec3(.88,.81,.80),vec3(1.10,1.02,.92),smoothstep(.05,.81,damask_lift));
