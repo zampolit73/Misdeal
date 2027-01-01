@@ -1,5 +1,6 @@
 extends SceneTree
 
+const OFFER_CHECK := preload("res://scripts/dev/d274_table_offer_smoke.gd")
 const RUN := preload("res://scripts/core/act2_southern_road_run.gd")
 const DECK_BATTLE := "res://scripts/dev/act2_deck_battle.gd"
 const SCENE := "res://scenes/dev/act2_southern_road_deck.tscn"
@@ -99,7 +100,7 @@ func _run() -> void:
 				var button := host.screen.get_node("Offer_" + offer.id) as Button
 				var footer := button.get_node("Hint") as Label
 				var expected := 5 if slot % 4 == 2 else 25
-				_check(not button.disabled and footer.visible and footer.text == "ЗА ПОБЕДУ +%d%% HP" % expected, "recovery before choosing " + offer.id)
+				_check(not button.disabled and footer.visible == (not pilot) and footer.text == "ЗА ПОБЕДУ +%d%% HP" % expected, "recovery before choosing " + offer.id)
 		# This is a moderate route with one required fight per chapter.
 		for offer in options:
 			if not offer.has("fight"):
@@ -316,6 +317,18 @@ func _check_printed_offer(host: Control, offer: Button, card: Dictionary) -> voi
 	if card.id == RUN.BOSS_ID and host.route.facts.has("deserters_left"):
 		body = host.PRINTED_PREVIEWS.for_card(card, host.route.facts)
 	_check(not body.is_empty() and body.length() <= 56 and copy.text == body, "complete printed preview: " + card.id)
+	if pilot:
+		var issue := OFFER_CHECK.chapel_issue(offer, card.title, 0)
+		_check(issue.is_empty(), "Chapel: " + card.id + " " + issue)
+		var kind := "БОСС" if card.id == RUN.BOSS_ID else ("БОЙ" if card.has("fight") else "СОБЫТИЕ")
+		_check(category.text == kind and mark.texture != null, "preserved card type: " + card.id)
+		var footer := "ВЫБРАТЬ"
+		if card.id == RUN.BOSS_ID:
+			footer = "ПРИНЯТЬ ВЫЗОВ"
+		elif card.has("fight"):
+			footer = "ЗА ПОБЕДУ +%d%% HP" % roundi(host.route.victory_heal_fraction(host.state, card) * 100)
+		_check(hint.text == footer, "preserved payoff: " + card.id)
+		return
 	_check(copy.get_visible_line_count() == copy.get_line_count() and heading.get_visible_line_count() == heading.get_line_count(), "visible printed copy: " + card.id)
 	_check(not heading.get_rect().intersects(copy.get_rect()) and not copy.get_rect().intersects(hint.get_rect()), "printed text separation: " + card.id)
 	_check(frame.texture == printed.rank_face(category.text, not pilot) and offer.has_node("PrintedOfferRule") == pilot and mark.visible and mark.texture != null, "printed rank and type: " + card.id)

@@ -7889,6 +7889,29 @@
       "files": {
         "scripts/table/camp_relief.gdshader": "d5cab0af969f650f62a85751c1f2f1f06d74a44472d709d08a1e5396dcab7b78"
       }
+    },
+    {
+      "id": "chapel-offers-v23",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal / zampolit73",
+      "revision": "Chapel V2.3 plates from 7dc61908893ed9fece973d7f6c20e7e6361d1391",
+      "obtained_on": "2027-01-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/chapel_v23.md",
+      "rights_review": "Godot 4.7.2 lossless export of the owner-approved Chapel study. Procedural ink, brass arch, relief, glint and seals use existing project materials including generated artwork. Inputs and reproduction recorded in the evidence. Separate release review required.",
+      "files": {
+        "assets/pixel/ui/chapel_v23/arch.webp": "a56d64f4d4560987f0b0487cebe75b82f8c45f4844a189491202447ea8cbff08",
+        "assets/pixel/ui/chapel_v23/face.webp": "8ee44a34f005f6a9b9543d00229e5015120b9381b9a4cf1b8f7bfaac1ac32715",
+        "assets/pixel/ui/chapel_v23/glint.webp": "36d5e1009ad15fcce82822fc958173fd98d2a46be6b134c78681e1d4f314281a",
+        "assets/pixel/ui/chapel_v23/paper.webp": "b37e2079a705e87b13c5df6133e397ab045aa9db20731d7f7f1a182c6fb59976",
+        "assets/pixel/ui/chapel_v23/seal_0.webp": "f60e0c600f57ba956ae0e660b6d1b7160ecf2b9445cb86ec15bc7e4ecc3b6033",
+        "assets/pixel/ui/chapel_v23/seal_1.webp": "e9ff52059a3ddf060b9c7a17713f87f23d6cf49d64fae37bd3cee8a044e13341",
+        "assets/pixel/ui/chapel_v23/seal_2.webp": "00c6fe72fcdb3b70c089be960600872449282352d9a97ff73ca05ca26c233b48",
+        "assets/pixel/ui/chapel_v23/seal_3.webp": "6f59f13f3e64fc17576728c87f109fe5d55161c83c4ab407d15ad8e0be0fbaa4"
+      }
     }
   ],
   "release": {

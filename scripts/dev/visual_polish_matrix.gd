@@ -1,5 +1,6 @@
 extends SceneTree
 # Actual production controls, controlled RunState, native framebuffer evidence.
+const OFFER_CHECK := preload("res://scripts/dev/d274_table_offer_smoke.gd")
 const ROOT := "res://scenes/"
 const COMPLETED: Array[String] = ["moon_seal", "whispering_well", "bone_patrol", "bone_tax", "ash_rest", "grave_crossfire", "gravedigger_shop", "crypt_guard", "lost_purse", "echo_crypt", "black_altar", "curse_forge"]
 const UPGRADES: Array[String] = ["knight_iron_oath", "knight_executioner", "knight_cleaver", "ranger_arrowstorm", "ranger_longshot", "ranger_beast_trail", "mage_glass_heart", "mage_overload", "mage_wildfire"]
@@ -377,7 +378,11 @@ func _fixture(kind: String) -> void:
 			for line_index in range(copy.get_line_count()):
 				copy_height += copy.get_line_height(line_index)
 			var issues: Array[String] = []
-			if true:
+			if OS.get_environment("MISDEAL_CARDS51") != "0":
+				var issue := _north_chapel_issue(scene, card_button)
+				if not issue.is_empty():
+					issues.append(issue)
+			else:
 				var type_mark := card_button.get_node_or_null("TarotTypeMark") as TextureRect
 				var category := card_button.get_node("Type") as Label
 				var actual := state.call("get_card", String(card_button.get_meta("card_id"))) as RunCardData
@@ -403,28 +408,29 @@ func _fixture(kind: String) -> void:
 					issues.append("tarot material")
 			if card_button.size.distance_to(Vector2(expected_width, 338)) > 0.5:
 				issues.append("card size")
-			if copy_height > copy.size.y + 1.0 or copy.get_visible_line_count() < copy.get_line_count():
-				issues.append("copy fit")
-			if heading.get_visible_line_count() < heading.get_line_count() or heading.get_line_count() > 2:
-				issues.append("title fit")
-			if heading.get_rect().intersects(copy.get_rect()) or copy.get_rect().intersects(hint.get_rect()):
-				issues.append("overlap")
-			var print_skin := preload("res://scripts/ui/tarot_printed_face.gd")
-			var aperture := card_button.get_node_or_null("PrintedAperture") as TextureRect
-			var seal := card_button.get_node_or_null("PrintedFooterSeal") as TextureRect
-			if image.stretch_mode != TextureRect.STRETCH_KEEP_ASPECT_COVERED or not image.get_rect().is_equal_approx(Rect2(10, 29, expected_width - 20, 181)) or aperture == null or aperture.texture != print_skin.aperture() or not aperture.get_rect().is_equal_approx(image.get_rect()) or aperture.texture.get_size() != Vector2(382, 362) or aperture.mouse_filter != Control.MOUSE_FILTER_IGNORE:
-				issues.append("printed arch")
-			if seal == null or seal.visible != (hint.text == "ВЫБРАТЬ") or hint.visible == seal.visible:
-				issues.append("printed footer")
-			var parchment := (card_button.get_node("DS3CardFrame") as TextureRect).texture.get_image().get_pixel(210, 540)
-			if parchment.r < 0.52 or copy.get_theme_color("font_color").r > 0.30 or copy.get_theme_font("font") != print_skin.body_font():
-				issues.append("paper ink contrast")
-			var printed_font := copy.get_theme_font("font")
-			var style_ok := printed_font is FontFile and printed_font.resource_path.ends_with("LiberationSerif-BoldItalic.ttf")
-			for letter in "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя0123456789":
-				style_ok = style_ok and printed_font.has_char(letter.unicode_at(0))
-			if not style_ok or point < 13 or point > 16:
-				issues.append("printed body typography")
+			if OS.get_environment("MISDEAL_CARDS51") == "0":
+				if copy_height > copy.size.y + 1.0 or copy.get_visible_line_count() < copy.get_line_count():
+					issues.append("copy fit")
+				if heading.get_visible_line_count() < heading.get_line_count() or heading.get_line_count() > 2:
+					issues.append("title fit")
+				if heading.get_rect().intersects(copy.get_rect()) or copy.get_rect().intersects(hint.get_rect()):
+					issues.append("overlap")
+				var print_skin := preload("res://scripts/ui/tarot_printed_face.gd")
+				var aperture := card_button.get_node_or_null("PrintedAperture") as TextureRect
+				var seal := card_button.get_node_or_null("PrintedFooterSeal") as TextureRect
+				if image.stretch_mode != TextureRect.STRETCH_KEEP_ASPECT_COVERED or not image.get_rect().is_equal_approx(Rect2(10, 29, expected_width - 20, 181)) or aperture == null or aperture.texture != print_skin.aperture() or not aperture.get_rect().is_equal_approx(image.get_rect()) or aperture.texture.get_size() != Vector2(382, 362) or aperture.mouse_filter != Control.MOUSE_FILTER_IGNORE:
+					issues.append("printed arch")
+				if seal == null or seal.visible != (hint.text == "ВЫБРАТЬ") or hint.visible == seal.visible:
+					issues.append("printed footer")
+				var parchment := (card_button.get_node("DS3CardFrame") as TextureRect).texture.get_image().get_pixel(210, 540)
+				if parchment.r < 0.52 or copy.get_theme_color("font_color").r > 0.30 or copy.get_theme_font("font") != print_skin.body_font():
+					issues.append("paper ink contrast")
+				var printed_font := copy.get_theme_font("font")
+				var style_ok := printed_font is FontFile and printed_font.resource_path.ends_with("LiberationSerif-BoldItalic.ttf")
+				for letter in "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя0123456789":
+					style_ok = style_ok and printed_font.has_char(letter.unicode_at(0))
+				if not style_ok or point < 13 or point > 16:
+					issues.append("printed body typography")
 			if issues.is_empty():
 				print("CARDS30_PRINT_PASS: ", card_button.get_meta("card_id"))
 			print("CARDS20_MEASURE ", JSON.stringify({"shape":shape, "id":card_button.get_meta("card_id",""), "size":str(card_button.size), "title":heading.text, "title_rect":str(heading.get_rect()), "title_point":heading.get_theme_font_size("font_size"), "title_uppercase":heading.uppercase, "title_lines":heading.get_line_count(), "title_visible":heading.get_visible_line_count(), "copy_rect":str(copy.get_rect()), "copy_lines":copy.get_line_count(), "copy_visible":copy.get_visible_line_count(), "copy_height":copy_height, "copy_point":point, "hint_rect":str(hint.get_rect()), "issues":issues}))
@@ -466,8 +472,9 @@ func _fixture(kind: String) -> void:
 				var data := state.call("get_card", String(card_button.get_meta("card_id", ""))) as RunCardData
 				var copy := card_button.get_node("Description") as Label
 				var authored := preload("res://scripts/table/table_offer_skin.gd").authored_printed_preview(data) if data != null else ""
-				if authored.is_empty() or copy.text != authored or copy.get_visible_line_count() < copy.get_line_count():
-					push_error("CARDS11_FAIL: first deal authored preview or visible lines")
+				var issue := _north_chapel_issue(scene, card_button) if OS.get_environment("MISDEAL_CARDS51") != "0" else ""
+				if authored.is_empty() or copy.text != authored or (copy.visible and copy.get_visible_line_count() < copy.get_line_count()) or not issue.is_empty():
+					push_error("CARDS11_FAIL: first deal preview or face " + issue)
 					quit(1)
 					return
 			print("CARDS34_FIRST_DEAL_PREVIEW_PASS")
@@ -490,7 +497,13 @@ func _fixture(kind: String) -> void:
 				var seal := node.get_node("PrintedFooterSeal") as TextureRect
 				var mark := node.get_node("TarotTypeMark") as TextureRect
 				var boss: bool = String(data.id) == String(scene.RUN.BOSS_ID)
-				if not node.has_node("PrintedAperture") or not node.size.is_equal_approx(Vector2(185 if OS.get_environment("MISDEAL_CARDS51") != "0" else 211,338)) or node.disabled or node.get_node("DS3CardFrame").texture != printed.rank_face(category.text, OS.get_environment("MISDEAL_CARDS51") == "0") or not mark.visible or mark.texture == null or seal.visible == boss or hint.visible != boss or copy.text != scene.PRINTED_PREVIEWS.for_card(data) or copy.get_visible_line_count() != copy.get_line_count() or title.get_visible_line_count() != title.get_line_count() or title.get_rect().intersects(copy.get_rect()) or copy.get_rect().intersects(hint.get_rect()):
+				if OS.get_environment("MISDEAL_CARDS51") != "0":
+					var issue := OFFER_CHECK.chapel_issue(node, data.title, 0)
+					if node.disabled or copy.text != scene.PRINTED_PREVIEWS.for_card(data) or not issue.is_empty():
+						var failure := "Act II Chapel " + String(data.id) + " " + issue
+						cards20_failures.append(failure)
+						push_error("CARDS20_FAIL: " + failure)
+				elif not node.has_node("PrintedAperture") or not node.size.is_equal_approx(Vector2(185 if OS.get_environment("MISDEAL_CARDS51") != "0" else 211,338)) or node.disabled or node.get_node("DS3CardFrame").texture != printed.rank_face(category.text, OS.get_environment("MISDEAL_CARDS51") == "0") or not mark.visible or mark.texture == null or seal.visible == boss or hint.visible != boss or copy.text != scene.PRINTED_PREVIEWS.for_card(data) or copy.get_visible_line_count() != copy.get_line_count() or title.get_visible_line_count() != title.get_line_count() or title.get_rect().intersects(copy.get_rect()) or copy.get_rect().intersects(hint.get_rect()):
 					cards20_failures.append("Act II printed card " + String(data.id))
 					push_error("CARDS20_FAIL: Act II printed card " + String(data.id))
 			await _save(capture_name, path)
@@ -505,7 +518,10 @@ func _fixture(kind: String) -> void:
 				push_error("Act II reader heading clipped or mutated")
 				quit(1)
 				return
-			if reader.lore_body.text != offers[0].description or reader.lore_art.texture != first.get_node("Art").texture:
+			var full_text: String = scene._card_description(offers[0])
+			if offers[0].has("fight") and offers[0].id != scene.RUN.BOSS_ID:
+				full_text += "\nПосле победы у всех от %d%% HP." % roundi(state.VICTORY_HP_FLOOR * 100)
+			if reader.lore_body.text != full_text or reader.lore_art.texture != first.get_node("Art").texture:
 				push_error("CARDS11_FAIL: Act II reader data")
 				quit(1)
 				return
@@ -575,6 +591,18 @@ func _fixture(kind: String) -> void:
 	scene.queue_free()
 	await process_frame
 	await process_frame
+
+func _north_chapel_issue(table: Control, card: Button) -> String:
+	var data := state.call("get_card", String(card.get_meta("card_id"))) as RunCardData
+	var mark := card.get_node("TarotTypeMark") as TextureRect
+	var symbols := preload("res://scripts/ui/tarot_type_marks.gd")
+	if data == null or card.get_node("Type").text != data.type_label or mark.texture != symbols.for_type(data.type_label):
+		return "Chapel type"
+	var hint := String(table.call("_get_hint_text", data))
+	if card.get_node("Hint").text != hint:
+		return "Chapel payoff"
+	var grade := int(table.call("_risk", data)) if hint.begins_with("РИСК ") else 0
+	return OFFER_CHECK.chapel_issue(card, data.title, grade)
 
 func _check_numeric_readouts(stage: String, original_point: int) -> void:
 	var found := 0

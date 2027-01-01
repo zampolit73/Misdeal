@@ -22,6 +22,8 @@ const RED_TRAVEL := preload("res://scripts/dev/act2_red_sails_travel.gd")
 const ART := preload("res://scripts/ui/card_art_catalog.gd")
 const CARD_SKIN := preload("res://scripts/ui/card_ds3_skin.gd")
 const OFFER_COPY := preload("res://scripts/table/table_offer_skin.gd")
+const CHAPEL := preload("res://scripts/table/chapel_face.gd")
+const CHAPEL_READER := preload("res://scripts/table/chapel_reader.gd")
 const SOUTHERN_PRINT := preload("res://scripts/table/southern_print.gd")
 const PRINTED_PREVIEWS := preload("res://scripts/ui/act2_printed_previews.gd")
 const READER := preload("res://scenes/table/card_lore_inspect.tscn")
@@ -447,6 +449,7 @@ func _show_offers() -> void:
 			card.create_tween().tween_method(step, 0.0, 1.0, 0.43).set_delay(index * 0.13)
 		if index == 0:
 			first = card
+	CHAPEL_READER.attach(self, screen, moving, table_view.get_node("CardInspectHint"))
 	if road_view != null:
 		road_view.present(_offer_paint, table_view.get_node("DeckCount").text.to_int(), _rejected_count(),
 			table_view, "БОСС" if slot == 13 else "КАРТА %d/12" % slot, _offer_conditions, slot)
@@ -495,7 +498,8 @@ func _offer_card(data: Dictionary, position: Vector2, slot: int) -> Button:
 		label.text = copies[key]
 		button.add_child(label)
 	CARD_SKIN.apply_table(button, false, true)
-	CARD_SKIN.fit_table_copy(button.get_node("Title"), 22 if button.has_node("PrintedOfferRule") else 18, 15, 2)
+	if not button.has_node("PrintedOfferRule"):
+		CARD_SKIN.fit_table_copy(button.get_node("Title"), 18, 15, 2)
 	CARD_SKIN.fit_table_copy(button.get_node("Description"), 16, 13, 3)
 	CARD_SKIN.update_table_roman(button, slot)
 	button.set_meta("card_id", data.id)
@@ -510,6 +514,7 @@ func _offer_card(data: Dictionary, position: Vector2, slot: int) -> Button:
 	button.get_node("Mark").hide()
 	CARD_SKIN.UNIFIED.bind_physical_feedback(button, [], "table")
 	SOUTHERN_PRINT.attach(button)
+	CHAPEL.apply(button, 0)
 	button.pressed.connect(_press_offer.bind(button, data.id))
 	button.gui_input.connect(_offer_input.bind(button, data, kind))
 	return button

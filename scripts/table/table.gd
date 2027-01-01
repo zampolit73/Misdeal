@@ -12,6 +12,8 @@ const MISDEAL_DS2_ROLLOUT := preload("res://scripts/ui/misdeal_ds2_rollout.gd")
 const TABLE_DS3_PASS := preload("res://scripts/table/table_ds3_pass.gd")
 const HUD := preload("res://scripts/ui/hud_visual_v2.gd")
 const TABLE_OFFER_SKIN := preload("res://scripts/table/table_offer_skin.gd")
+const CHAPEL := preload("res://scripts/table/chapel_face.gd")
+const CHAPEL_READER := preload("res://scripts/table/chapel_reader.gd")
 const CARD_DS3_SKIN := preload("res://scripts/ui/card_ds3_skin.gd")
 const CARD_LORE_INSPECT_SCENE := preload("res://scenes/table/card_lore_inspect.tscn")
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
@@ -121,6 +123,7 @@ func _ready() -> void:
 	wager_refuse_button.pressed.connect(_refuse_wizard_wager)
 
 	_configure_card_pivots()
+	CHAPEL_READER.attach(self, self, offer_buttons, get_node("CardInspectHint"))
 	add_child(preload("res://scripts/memory/memory_table.gd").new())
 	if not RunState.camp_stop.is_empty():
 		selection_locked = true
@@ -520,7 +523,8 @@ func _setup_offer_button(button: Button, card: RunCardData) -> void:
 	)
 	hint_label.text = _get_hint_text(card)
 	if button.has_node("DS3CardFrame"):
-		CARD_DS3_SKIN.fit_table_copy(title_label, 22 if button.has_node("PrintedOfferRule") else 18, 15, 2)
+		if not button.has_node("PrintedOfferRule"):
+			CARD_DS3_SKIN.fit_table_copy(title_label, 18, 15, 2)
 		CARD_DS3_SKIN.fit_table_copy(description_label, 16 if button.has_node("PrintedAperture") else 15, 13, 3)
 	# Full lore is opened deliberately with RMB; no automatic popup may hide cards.
 	button.tooltip_text = ""
@@ -548,6 +552,7 @@ func _setup_offer_button(button: Button, card: RunCardData) -> void:
 	CARD_DS3_SKIN.update_printed_footer(button)
 	CARD_DS3_SKIN.update_table_type(button, card.type_label)
 	CARD_DS3_SKIN.update_table_roman(button, 13 if card.card_id == RunState.BOSS_CARD_ID else RunState.cards_resolved + 1)
+	CHAPEL.apply(button, _risk(card) if hint_label.text.begins_with("РИСК ") else 0)
 
 func _refresh_hold_buttons(offers: Array[RunCardData]) -> void:
 	var hold_buttons: Array[Button] = [hold_a_button, hold_b_button]
@@ -1320,7 +1325,7 @@ func _play_pending_wizard_meddling() -> void:
 	_setup_offer_button(button, new_card)
 	var hint_label := button.get_node("Hint") as Label
 	hint_label.text = "ПОДМЕНЕНО"
-	CARD_DS3_SKIN.update_printed_footer(button)
+	CHAPEL.swap_notice(button, true)
 
 	button.scale = rest_scale*Vector2(0.06, 1.0)
 	button.modulate = Color(1.0, 0.50, 0.34, 1.0)
@@ -1331,7 +1336,7 @@ func _play_pending_wizard_meddling() -> void:
 	await open_tween.finished
 
 	hint_label.text = _get_hint_text(new_card)
-	CARD_DS3_SKIN.update_printed_footer(button)
+	CHAPEL.swap_notice(button, false)
 	# A protected card can return on the same deal as the adjacent swap.
 	# Resolve both in this line so the return cannot leak into Continue or the next deal.
 	var kept := RunState.get_card(RunState.current_offer_ids[1 - offer_index])

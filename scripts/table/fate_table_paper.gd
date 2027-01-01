@@ -6,9 +6,13 @@ var extent := Vector2.ZERO
 var right := false
 
 static func attach(button: Button, enabled: bool) -> void:
+	# The road binds its lift before the 3D hall seats a card. Keep its
+	# projection list in sync when these two late paper edges come and go.
+	var layers: Array = button.get_meta("physical_layers", [])
 	for item in ["Deckle","Fold"]:
 		var old := button.get_node_or_null(item)
 		if old!=null:
+			layers.erase(old)
 			old.free()
 		if not enabled:
 			continue
@@ -19,6 +23,7 @@ static func attach(button: Button, enabled: bool) -> void:
 		layer.upper = item=="Fold"
 		layer.show_behind_parent = not layer.upper
 		button.add_child(layer)
+		layers.append(layer)
 
 func _draw() -> void:
 	var w := extent.x
