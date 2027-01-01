@@ -27,7 +27,7 @@ func _run() -> void:
 	for row: Dictionary in hub.get_entries():
 		if row.id == "card:iron_wall":
 			entry = row
-		elif row.id == "card:graveyard_ambush":
+		elif row.id == "card:grave_bell":
 			other_arena = row
 	if entry.is_empty() or not session.launch_entry(entry, {"roles":["mage"],"seed":713,"gold":200}):
 		quit(2)
@@ -111,7 +111,7 @@ func _run() -> void:
 		return
 	battle = current_scene as Control
 	mage = battle.units[0]
-	_check(mage.visual_role == "mage" and mage.mage_fx == null, "No spell override on Graveyard Ambush")
+	_check(mage.visual_role == "mage" and mage.mage_fx == null, "No spell override on Grave Bell")
 	mage.start_combat()
 	mage.target = battle.units[1]
 	mage._attack_target()
