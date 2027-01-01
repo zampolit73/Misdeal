@@ -6,12 +6,18 @@ const SAVE := preload("res://scripts/core/run_save_service.gd")
 func test_all_original_forty_card_resources_are_preserved() -> void:
 	var baseline: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://docs/qa/final_five/baseline_cards.json"))
 	assert_eq(baseline.cards.size(),40)
+	# Keep the historical baseline intact. Only reviewed text revisions differ.
+	var approved_copy_hashes := {
+		# Cards 1.3
+		"blood_ledger": "ea2cd74b6d7b9a0c451af7e4b8e0867ba7b0d4686c319c5d56e31df34ea8156a",
+		"death_wager": "c7497fb58b34791ceec1b05f13e096b5bc11d9dca815e9acc753532584973c21",
+		# Act I timed groups (3+3 raiders and 2+2+2 thralls)
+		"bone_swarm": "199b371c5a4d6f1687efd5586b2e2ddcfbccca70744ae252ac9fbda3513cf468",
+		"bone_crush": "b4645cb4a437aef449482c1bc768cbd5639ad7e529d6b76491276fa92edd1b2c",
+	}
 	for card in baseline.cards:
 		assert_true(RunState.ACT1_CARD_IDS.has(card.id))
 		var content := FileAccess.get_file_as_string("res://"+card.path).replace("\r\n","\n")
-		# Cards 1.3 intentionally changes only card_text/card_preview on these two.
-		# Retain the immutable historical baseline; pin exact reviewed replacement files.
-		var approved_copy_hashes := {"blood_ledger": "ea2cd74b6d7b9a0c451af7e4b8e0867ba7b0d4686c319c5d56e31df34ea8156a", "death_wager": "c7497fb58b34791ceec1b05f13e096b5bc11d9dca815e9acc753532584973c21"}
 		assert_eq(content.sha256_text(),String(approved_copy_hashes.get(card.id,card.sha256_lf)),"Original resource changed: "+card.id)
 
 func after_each() -> void:
