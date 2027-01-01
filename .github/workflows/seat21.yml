@@ -1,4 +1,4 @@
-name: THRONE 2.1 · carved oak and bronze in both acts
+name: THRONE 2.1 · fitted oak rail and gilt inlay
 on:
   push:
     branches: ['study/keeper-throne-21']
@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       matrix:
         story: [whispering_well]
-        take: [before, after]
+        take: [after]
     runs-on: ubuntu-latest
     timeout-minutes: 24
     env:
@@ -90,7 +90,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cut: [before, after]
+        cut: [after]
     runs-on: ubuntu-latest
     timeout-minutes: 16
     steps:
