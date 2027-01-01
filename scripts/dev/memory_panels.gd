@@ -44,7 +44,9 @@ void fragment() {
 		alpha = smoothstep(0.024,0.115,edge+stain)*smoothstep(0.014,0.15,y+stain);
 		alpha *= 0.91+0.09*grain;
 	} else if (look==2) {
-		float luma = smoothstep(0.03,0.40,UV.y) * (1.0-smoothstep(0.58,1.0,UV.y));
+		// Hold the sky back under the four tab names, even in SG12 at dawn.
+		float sky = 0.24*smoothstep(0.02,0.18,UV.y)+0.76*smoothstep(0.25,0.41,UV.y);
+		float luma = sky * (1.0-smoothstep(0.55,0.86,UV.y));
 		paint *= 0.73+0.29*smoothstep(0.00,0.28,edge);
 		paint += vec3(0.014,0.024,0.04);
 		alpha = luma;
