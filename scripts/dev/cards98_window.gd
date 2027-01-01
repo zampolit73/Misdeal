@@ -1,12 +1,13 @@
 extends RefCounted
 ## Dev-only glazing for dealt offers. The live painting stays on its own surface.
 const GLASS := preload("res://scripts/dev/cards98_glass.gd")
+const CHAPEL := preload("res://scripts/dev/cards99_chapel.gd")
 const BOOK := preload("res://scripts/dev/cards97_book.gd")
 const SKIN := BOOK.SKIN
 const UI := SKIN.UNIFIED
 const STOCK := BOOK.STOCK
-const VARIANTS := ["m","n","o","p"]
-const LABELS := {"m":"V1","n":"V2","o":"V3","p":"V4"}
+const VARIANTS := ["m","n","o","p","q"]
+const LABELS := {"m":"V1","n":"V2","o":"V3","p":"V4","q":"V2.1"}
 
 class Light extends Node:
 	var lift: Node
@@ -43,7 +44,7 @@ static func apply(b: Button,v: String,n: int) -> void:
 		arch.texture = null
 		var stamp := Rect2(16,285,153,23)
 		var copy := Rect2(13,223,159,57)
-		if v=="n":
+		if v in ["n","q"]:
 			area = Rect2(16,85,153,150)
 			stamp = Rect2(24,290,137,22)
 			copy = Rect2(24,232,137,54)
@@ -66,13 +67,16 @@ static func apply(b: Button,v: String,n: int) -> void:
 			arch.texture = STOCK.edge(area.size.y,true)
 			stamp.position.y = 292.
 			UI.place(arch,area.grow(4))
+		if v=="q":
+			seal.texture = CHAPEL.seal(n)
+			stamp.position.y = 288.
 		UI.place(seal,stamp)
-		var size := 20 if v=="n" else 22
-		UI.style_label(title,copy,size,Color("ffdda3"),true)
+		var size := 20 if v in ["n","q"] else 22
+		UI.style_label(title,copy,size,Color("ead9b9") if v=="q" else Color("ffdda3"),true)
 		SKIN.fit_table_copy(title,size,15,2)
 		if not whole:
 			UI.place(arch,Rect2(0,0,185,338))
-	var layers := GLASS.plate(v,area.size.y,n)
+	var layers := CHAPEL.plate() if v=="q" else GLASS.plate(v,area.size.y,n)
 	var glass := SKIN._new_art(arch,"Glass",layers[0],Vector2(185,338))
 	glass.position = -arch.position
 	var amber := SKIN._new_art(glass,"Reflection",layers[1],glass.size)
@@ -84,4 +88,4 @@ static func apply(b: Button,v: String,n: int) -> void:
 	b.add_child(lamp)
 	assert(art.texture==live and art.material==null)
 	assert(frame.texture==frame.get_meta("open_face"))
-	assert(seal.texture==STOCK.footer(base,n))
+	assert(seal.texture==(CHAPEL.seal(n) if v=="q" else STOCK.footer(base,n)))
