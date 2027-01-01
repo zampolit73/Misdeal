@@ -1,6 +1,7 @@
 extends "res://scripts/battle/bone_ritual_stage.gd"
-## One opening camera move. All staging stays in canvas space, including
-## impulses, numbers and contacts. Neither the simulation nor the HUD zooms.
+## One common march speed for the two crowds. Only the live enemy instances
+## receive the speed cap. Camera, impacts and readouts stay in canvas space.
+const ORDINARY_THRALL := preload("res://resources/units/bone_thrall.tres")
 const CRUSH_ROUTES := [Vector2(-10,-48),Vector2(18,-92),Vector2(46,0),Vector2(18,92),Vector2(-10,48)]
 const BAR_PAD := Vector2(15,5)
 const LABEL_AREA := Rect2(156,210,968,390)
@@ -16,6 +17,8 @@ func mount(host: Control, with_impacts := true, ranged_poses := true, knight_pos
 	for u: BattleUnit in battle.units:
 		u.staged_contact = true
 		if u.team == 1:
+			u.move_speed = minf(u.move_speed, ORDINARY_THRALL.move_speed)
+			u.travel_speed_limit = u.move_speed
 			if host.encounter.encounter_id == "bone_crush":
 				routes[u] = CRUSH_ROUTES[i % CRUSH_ROUTES.size()]
 				i += 1
@@ -71,14 +74,12 @@ func _stage_swarm(actor: BattleUnit) -> void:
 	var old: Vector2 = _feet[actor]
 	var foot := old
 	if actor.alive:
-		var goal := display_point(actor)
-		# Preserve the pet contour. Bound the combined step, separation and
-		# reaction, not the approach velocity or the attack interval.
-		if actor.visual_role == "jack":
-			foot = goal
-		else:
-			var speed := 330.0 if actor.team == 1 else 265.0
-			foot = old.move_toward(old.lerp(goal,1.0-exp(-26.0*_delta)), speed*_delta)
+		# Apply a single stride budget after lane placement, recoil and melee
+		# approach. Never rush to catch up with a moving projection.
+		var shift := (display_point(actor) - actor.position).limit_length(58.0)
+		var goal := actor.position + shift
+		var speed := minf(actor._get_current_move_speed(), actor.travel_speed_limit)
+		foot = old.move_toward(old.lerp(goal, 1.0 - exp(-18.0 * _delta)), speed * _delta)
 		_feet[actor] = foot
 	offsets[actor] = foot - view * actor.position
 	actor.combat_art_shift = foot - actor.position

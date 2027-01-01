@@ -14,6 +14,10 @@ var previous_labels := {}
 var collisions := 0
 var turns := 0
 var facing := {}
+var prior_positions := {}
+var prior_time := 0.0
+var enemy_speed := 0.0
+var enemy_draw_speed := 0.0
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -109,6 +113,11 @@ func _run() -> void:
 	var expected_size := roster.size() + int(args[2] in ["pack","pet"]) + (5 if card=="bone_crush" else 4)
 	valid = valid and contacts > 0 and ids.size()==expected_size and battle.enemy_formation_variant==layout and battle.get_node("ResultOverlay").visible
 	valid = valid and (is_instance_valid(stage) and stage.has_method("_stage_swarm")) == preview
+	if preview:
+		var ordinary: float = preload("res://resources/units/bone_thrall.tres").move_speed
+		# Allow subpixel rounding of the two sampled positions.
+		valid = valid and enemy_speed > 0.0 and enemy_draw_speed > 0.0 and maxf(enemy_speed, enemy_draw_speed) <= ordinary + 0.05
+	print("Enemy speed (arena px/s) simulation=", enemy_speed, " draw=", enemy_draw_speed)
 	print("SWARM ",args," ticks=",tick+1," hits=",contacts," won=",state.last_battle_won," jumps=",jumps," peak=",peak," turns=",turns," overlaps=",collisions," valid=",valid)
 	var voices: Array[AudioStreamPlayer] = []
 	voices.assign(battle.find_children("*","AudioStreamPlayer",true,false))
@@ -119,6 +128,8 @@ func _run() -> void:
 
 func _sample(log_file: FileAccess) -> void:
 	var stage: Node = battle._ritual_stage
+	var dt: float = battle.combat_elapsed - prior_time
+	prior_time = battle.combat_elapsed
 	var frame := [tick]
 	var bars: Array[Rect2] = []
 	for u: BattleUnit in battle.units:
@@ -133,9 +144,13 @@ func _sample(log_file: FileAccess) -> void:
 		var label := u.name_label.global_position+shift
 		if prior.has(u):
 			if facing[u] != u.art_sprite.flip_h: turns += 1
+			if u.team == 1 and dt > 0.0:
+				enemy_speed = maxf(enemy_speed, u.position.distance_to(prior_positions[u]) / dt)
+				enemy_draw_speed = maxf(enemy_draw_speed, at.distance_to(prior[u]) / dt)
 			peak = maxf(peak,at.distance_to(prior[u]))
 			if hp.distance_to(previous_labels[u]) > 20.0: jumps += 1
 		facing[u] = u.art_sprite.flip_h
+		prior_positions[u] = u.position
 		prior[u] = at
 		previous_labels[u] = hp
 		frame.append([ids[u],at.x,at.y,hp.x,hp.y,label.x,label.y,u.name_label.visible,u.frame_state,u.art_sprite.flip_h])

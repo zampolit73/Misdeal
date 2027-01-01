@@ -56,6 +56,12 @@ func _run() -> void:
 			_check(b._swarm_candidate == candidate,"No mid-fight toggle")
 			for actor: BattleUnit in b.units:
 				_check(actor.staged_contact == candidate,"Contact selection "+actor.visual_role)
+				if actor.team == 1:
+					var original := load(b.encounter.enemy_unit_paths[0]) as UnitData
+					var normal := preload("res://resources/units/bone_thrall.tres")
+					_check(actor.move_speed == (normal.move_speed if candidate else original.move_speed), "March speed")
+					_check(actor.attack_interval == original.attack_interval, "Attack interval")
+				_check(is_finite(actor.travel_speed_limit) == (candidate and actor.team == 1), "Local crowd cap")
 			if candidate and stage != null:
 				_check(stage._blocks.size() == b.units.size(), "Ready at the first live frame")
 				for actor: BattleUnit in b.units:

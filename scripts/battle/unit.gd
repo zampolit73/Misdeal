@@ -219,6 +219,8 @@ var target_refresh_cooldown := 0.0
 var damage_taken_multiplier := 1.0
 # D188: optional encounter-only storm surge slowdown (1.0 everywhere else).
 var wave_move_speed_multiplier := 1.0
+# Optional encounter cap includes crowd separation, which normally adds up to 35%.
+var travel_speed_limit := INF
 
 # Only used by the new Ossuary Lamb; old enemies and hero orders are unchanged.
 var shepherd_rush_target: BattleUnit = null
@@ -901,7 +903,7 @@ func _process(delta: float) -> void:
 		_hunt_strike_pause = maxf(0.0, _hunt_strike_pause - delta)
 		velocity = Vector2.ZERO
 	var prior_position := position
-	position += velocity.limit_length(movement_speed * 1.35) * delta
+	position += velocity.limit_length(minf(movement_speed * 1.35, travel_speed_limit)) * delta
 	_clamp_to_combat_bounds()
 	# Do not play walking frames while pinned against the arena boundary.
 	visual_moving = position.distance_squared_to(prior_position) > 0.20
