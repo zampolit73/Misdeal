@@ -12,6 +12,20 @@ RECOVERY = {"road_scout": [3,4,5], "road_trapper": [3,4,5],
 FIREPOT_SOLO_284 = "39aec185dc46333bf56caa2fc0d0ba25c3ccd404f0799ab5c687c248dfaf3c75"
 
 
+# Captured on the parent of Tempo C (a462f683), independently of the
+# candidate. Pin one exact baseline per route, preserving the 10.2 archive.
+# See docs/qa/combat_tempo_c.md for the paired 60 Hz recordings.
+PRE_TEMPO = {
+    "banner_solo": (1116, "5677c0786b3ddc3843de73250f0a37d966642d37fe77f34ddcbc63314ce65dd6"),
+    "cutthroat_solo": (779, "e5dd07bf5910a780afe00693a74598c63f57b89b1fc11e9b59156d23c5828b0a"),
+    "cutthroat_trio": (487, "893429f5501fd20520862392de771f3610271eda564a575db5faf896311bf850"),
+    "firepot_trio": (922, "82c2906472e935b03dfce57e22f8195d71ac8baaa4c707bddbae9c44dc17e8c0"),
+    "gart": (1487, "d14b6c430fc1a9c6426b3a1b9f8c0bce5e1856008ebf25a4d7898956c875ae85"),
+    "scout_solo": (916, "29e6e924e7db567d703871f02edc20793f5a3ec35a4e1d1c02ffe081a13724a6"),
+    "trapper_solo": (669, "289dfccdb96dfd73ec38ed4eea634b51ada2a1106eac95bb37120f6daff53124"),
+}
+
+
 def fingerprint(rows):
     # Same normalization as the independently archived 10.2/10.3 pair.
     ids, result = {}, []
@@ -50,7 +64,9 @@ def verify_enemy103_live(rows, route, native, result, coverage):
     expected = baseline["observations"]
     role = expected["target_role"]
     contact = ledger["mappings"][role]["contact"]
-    assert result["won"] and native["frames"] == baseline["native"]["frames"], (route, native, result)
+    frame_count, expected_hash = PRE_TEMPO.get(
+        route, (int(baseline["native"]["frames"]), FIREPOT_SOLO_284 if route == "firepot_solo" else baseline["expected_retained_gameplay_sha256"]))
+    assert result["won"] and int(native["frames"]) == frame_count, (route, native, result)
     assert coverage["target_role"] == role and coverage["polished"] and coverage["actors"] == expected["actors"], coverage
     assert not coverage["coverage_gap"] and not coverage["reverse_walk_samples"], coverage
     assert coverage["natural_attacks"] == expected["natural_attacks"], coverage
@@ -62,7 +78,6 @@ def verify_enemy103_live(rows, route, native, result, coverage):
         assert coverage["source_cels"][state] == expected["source_cels"][state], (role,state,coverage)
     assert json.loads(json.dumps(coverage["special_controller"])) == expected["special_controller"], coverage
     actual_hash = fingerprint(rows)
-    expected_hash = FIREPOT_SOLO_284 if route == "firepot_solo" else baseline["expected_retained_gameplay_sha256"]
     assert actual_hash == expected_hash, (route,actual_hash)
     assert not any(r["type"] == "cue" and r["disposition"] in ("unknown","missing_stream") for r in rows)
     previous = {}

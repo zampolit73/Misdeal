@@ -2,16 +2,17 @@
 from collections import Counter
 from math import hypot
 
-from verify_enemy103_live import fingerprint
+from verify_enemy103_live import PRE_TEMPO, fingerprint
 
 ROLES = {"road_deserter_crossbow", "royal_deserter_shield", "road_firepot"}
-# Native pair 47538379215: exact retained frame spans (inclusive).
+# Exact retained settling spans (inclusive). The pair 47538379215
+# predates the updated Act II patrols and the first wave before Gart.
 EXPECTED = {
     "medic_solo": (1115, "ba3e808676d9037364ce37c653939ae6ad0ec7b488cca91738920cff2dbf98c5", "road_deserter_crossbow", 914, 922),
     "two_uniforms": (912, "0a61dcf55c634cc783cb69251dd068a3c6aeaf56f5327de8c15ca09aeb77b55d", "road_deserter_crossbow", 762, 770),
-    "gart": (1421, "3d5c2ba8e970f7af87070caed78c38c0d52f81fac309b69ad02cf73e1f9e95b1", "road_deserter_crossbow", 1223, 1228),
-    "scout_solo": (861, "ec451f812c395f11ccf68c9669979cd14e5e3b6e4e37b450d0a9248a61ca7605", "royal_deserter_shield", 642, 650),
-    "firepot_trio": (922, "e481c4824adc29dc1b91322cc33f2e9f8d3875c93d189690552a5fd07ba4a69b", "road_firepot", 786, 794),
+    "gart": (*PRE_TEMPO["gart"], "road_deserter_crossbow", 1259, 1267),
+    "scout_solo": (*PRE_TEMPO["scout_solo"], "royal_deserter_shield", 642, 650),
+    "firepot_trio": (*PRE_TEMPO["firepot_trio"], "road_firepot", 786, 794),
 }
 
 

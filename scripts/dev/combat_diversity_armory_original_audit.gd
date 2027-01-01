@@ -264,13 +264,18 @@ func _natural(candidate: String, formation: int, party: Array, policy: String) -
 	var digest := HashingContext.new()
 	digest.start(HashingContext.HASH_SHA256)
 	b.combat_plan_controller.start_planned_battle()
+	# Historical pose, caption and path ledgers have one sample per simulation
+	# tick. Keep full native captures below, including held render frames.
+	var last_tick := -1
 	for frame in range(6000):
 		await _frame()
-		sample_tick = frame+1
-		_motion_digest(b,digest)
-		if original:
-			_sample_visual(b)
-			_sample_captions(b)
+		if b.tempo.ticks == 0 or b.tempo.ticks != last_tick:
+			last_tick = b.tempo.ticks
+			sample_tick += 1
+			_motion_digest(b,digest)
+			if original:
+				_sample_visual(b)
+				_sample_captions(b)
 		if not native_dir.is_empty():
 			await RenderingServer.frame_post_draw
 			_native_tick(b)

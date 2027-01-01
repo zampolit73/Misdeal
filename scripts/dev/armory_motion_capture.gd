@@ -135,7 +135,13 @@ func _sweep_loss(victim: BattleUnit, amount: float,b: Control) -> void:
 	evidence.append(row)
 	_log(row.duplicate(true))
 
+var last_display_tick := -1
+
 func _sample(b: Control, stage: String) -> void:
+	# Rendering holds a pose between 60 Hz steps. Count consecutive AI
+	# stops in simulation ticks while still observing every rendered frame.
+	var advanced: bool = last_display_tick != b.tempo.ticks
+	last_display_tick = b.tempo.ticks
 	var h: Node2D = b.armory_hazard
 	var actors: Array[Dictionary] = []
 	for i in range(b.units.size()):
@@ -162,7 +168,7 @@ func _sample(b: Control, stage: String) -> void:
 					stats.horizontal_walk += 1
 					stats.wrong_facing += int(a.art_sprite.flip_h != (step.x < 0.0))
 			if step.length()<0.20 and clip=="walk" and cel>0 and not a.attack_animating and not a.visual_moving:
-				stats.stop_streak += 1
+				stats.stop_streak += int(advanced)
 				stats.longest_stop = maxi(stats.longest_stop,stats.stop_streak)
 				stats.extended_stop_frames += int(stats.stop_streak>=3)
 			else:
@@ -198,6 +204,7 @@ func _fight(candidate: String, formation: int, party: Array, policy: String) -> 
 	sweep_resolutions = []
 	events = []
 	sample_index = 0
+	last_display_tick = -1
 	for i in range(b.units.size()):
 		var a: BattleUnit = b.units[i]
 		a.diagnostic_damage.connect(_ordinary_motion.bind(b))
@@ -217,10 +224,19 @@ func _fight(candidate: String, formation: int, party: Array, policy: String) -> 
 	digest.start(HashingContext.HASH_SHA256)
 	b.combat_plan_controller.start_planned_battle()
 	var ticks := 0
+	var last_tick := -1
 	for i in range(6000):
 		await _frame()
-		ticks = i+1
-		_motion_digest(b,digest)
+		# The archived 4.2 digest contains the intro and every combat tick.
+		# Sample it before draw, independently of the full video ledger.
+		if b.tempo.ticks == 0 or b.tempo.ticks != last_tick:
+			last_tick = b.tempo.ticks
+			ticks += 1
+			_motion_digest(b,digest)
+		elif not drawn:
+			# Headless 4.3 contact evidence samples each step exactly once.
+			# A native ledger below still includes every displayed frame.
+			continue
 		_sample_visual(b)
 		_sample_captions(b)
 		if drawn:

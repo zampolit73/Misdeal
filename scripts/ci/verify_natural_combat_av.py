@@ -2,12 +2,48 @@
 import array
 import collections
 import hashlib
+import itertools
 import json
 import math
 import pathlib
 import subprocess
 import sys
 import wave
+
+
+def reference_ticks(recording):
+    """Project only the historical 60 Hz comparisons onto combat ticks.
+
+    Native footage, audio, raw timestamps and render sample counts stay intact.
+    At the default 13/20 pace, verify every hold independently. Never drop a
+    hit, cue, target change, controller transition or shifted character pose.
+    """
+    logical, held, previous = [], 0, None
+    contact = None
+    for frame, group in itertools.groupby(recording, key=lambda r: r["engine_frame"]):
+        block = list(group)
+        kinds = {r["type"] for r in block}
+        if "start_input" in kinds:
+            contact = None
+        if contact is None and "attack" in kinds:
+            contact = frame
+        elapsed = 0 if contact is None else frame - contact
+        pose = [{key: row[key] for key in ("id", "role", "team", "p", "hp", "alive", "anim",
+                 "cel", "displayed_anim", "displayed_cel", "state_elapsed") if key in row}
+                for row in block if row["type"] == "pose"]
+        controls = [{k: v for k, v in row.items() if k not in ("engine_frame", "sample")}
+                    for row in block if row["type"] in ("special", "target_observation")]
+        if elapsed and elapsed * 13 // 20 == (elapsed - 1) * 13 // 20:
+            assert kinds <= {"pose", "special", "target_observation", "arena_motion_v2"}, (frame, kinds)
+            assert pose and (pose, controls) == previous, ("state changed during tempo hold", frame)
+            held += 1
+            continue
+        previous = pose, controls
+        logical.extend(dict(row, engine_frame=frame - held, sample=row["sample"] - held) for row in block)
+        if "natural_result" in kinds:
+            contact = None
+    assert held > 0, "missing default 1x combat holds"
+    return logical, held
 
 
 def verify_thrall_lunge(rows, solo):
@@ -104,6 +140,9 @@ variant = sys.argv[3]
 assert summary[0]["variant"] == variant
 start = next(r for r in rows if r["type"] == "route_start")
 assert start["ranged_live"] is True
+# Only the baseline assertions use logical indices. Preserve the native report.
+rows, held_frames = reference_ticks(rows)
+reference = {"frames": str(int(native["frames"]) - held_frames)}
 poses = {(r["engine_frame"], r["id"]): r for r in rows if r["type"] == "pose"}
 contacts = []
 for r in rows:
@@ -207,7 +246,7 @@ if variant == "enemy97_live":
     assert not any(r["type"] == "cue" and r["disposition"] in ("unknown","missing_stream") for r in rows)
 if variant == "enemy97_homunculus_live":
     assert sys.argv[2] == "lab_solo"
-    assert result[0]["won"] and int(native["frames"]) == 974, (result, native)
+    assert result[0]["won"] and int(reference["frames"]) == 974, (result, native)
     target = "unstable_homunculus"
     expected_contact = 3
     selected = [r for r in contacts if r["role"] == target]
@@ -289,7 +328,7 @@ if variant == "enemy97_enemy103_live":
 enemy103 = {}
 if variant == "enemy97_enemy103_live":
     from verify_enemy103_live import verify_enemy103_live
-    enemy103 = verify_enemy103_live(rows, sys.argv[2], native, result[0], coverage102)
+    enemy103 = verify_enemy103_live(rows, sys.argv[2], reference, result[0], coverage102)
     assert not any(r["facing_left"] != (r["dx"] < 0) for r in walk)
 # Existing four-route regression remains strict. Expanded scenarios may
 # naturally kill an actor before its first attack; retain that as a coverage
@@ -344,12 +383,12 @@ def verify_hit_recovery(rows, route):
 enemy101 = {}
 if variant == "enemy97_enemy101_live":
     from verify_enemy101_live import verify_enemy101_live
-    enemy101 = verify_enemy101_live(rows, sys.argv[2], native, result[0])
+    enemy101 = verify_enemy101_live(rows, sys.argv[2], reference, result[0])
 hit_recovery = verify_hit_recovery(rows, sys.argv[2]) if variant in ("enemy_sync","enemy96_live","enemy97_live","enemy97_homunculus_live") else {}
 from verify_enemy113_live import verify_enemy113_live
-enemy113 = verify_enemy113_live(rows, sys.argv[2], native)
+enemy113 = verify_enemy113_live(rows, sys.argv[2], reference)
 from verify_enemy120_live import verify_enemy120_live
-enemy120 = verify_enemy120_live(rows, sys.argv[2], native)
+enemy120 = verify_enemy120_live(rows, sys.argv[2], reference)
 report = {
     "enemy120":enemy120,
     "enemy113":enemy113,
@@ -361,6 +400,8 @@ report = {
     "route":sys.argv[2], "revision":(out/"revision.txt").read_text().strip(),
     "result":result[0], "summary":summary[0], "records":dict(counts),
     "native":native,"encoded":mp4,
+    "comparison_clock":{"held_frames":held_frames, "reference_frames":int(reference["frames"]),
+                        "contacts":"60 Hz combat ticks with unscaled intro, approach and result"},
     "pcm_peak_dbfs":20*math.log10(peak/32768),
     "pcm_rms_dbfs":10*math.log10(sum_sq/n/(32768**2)),
     "pcm_peak_integer":peak,
