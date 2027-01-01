@@ -1,0 +1,146 @@
+name: THRONE 2.1 · carved oak and bronze in both acts
+on:
+  push:
+    branches: ['study/keeper-throne-21']
+    paths:
+      - '.github/workflows/seat21.yml'
+      - 'scripts/qa/seat21_film.gd'
+      - 'scripts/qa/table_3d_hall.gd'
+      - 'scripts/qa/table_3d_stage.gd'
+      - 'scripts/qa/keeper_creak.gd'
+      - 'scripts/qa/dealer_fabric.gd'
+      - 'scripts/qa/table_view_smoke.gd'
+permissions:
+  contents: read
+env:
+  WIZARD_CUT: 'B'
+jobs:
+  film:
+    strategy:
+      fail-fast: false
+      matrix:
+        story: [whispering_well]
+        take: [before, after]
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    env:
+      STORY: ${{ matrix.story }}
+      TAKE: ${{ matrix.take }}
+      CARRY_STUDY: 'true'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Run the previous throne from 2.0 for comparison
+        if: matrix.take == 'before'
+        run: |
+          base=2dc2a1805150a2c4c8fe9c0586ac60d76c2cf57b
+          git fetch --depth=1 origin "$base"
+          git restore --source="$base" -- scripts/qa/table_3d_hall.gd scripts/qa/table_3d_stage.gd scripts/qa/dealer_fabric.gd scripts/qa/table_view_smoke.gd
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: smart
+      - name: Film both cameras and trace the skinned points
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          dir="$RUNNER_TEMP/takes"
+          mkdir -p "$dir"
+          echo "${ORIGINAL:-$GITHUB_SHA}" > "$dir/source.txt"
+          sha256sum scripts/qa/table_3d_{hall,stage}.gd scripts/qa/keeper_armhole.gd scripts/qa/dealer_{drape,body,fabric}.gd scripts/event/ritual_anatomy.gd tools/qa/check_keeper_motion.gd >> "$dir/source.txt"
+          encoder=ffmpeg
+          if ! command -v ffmpeg; then
+            python3 -m pip install -q --disable-pip-version-check --target "$RUNNER_TEMP/encoder" imageio-ffmpeg==0.6.0
+            encoder=$(PYTHONPATH="$RUNNER_TEMP/encoder" python3 -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')
+          fi
+          sed -i '/^AchievementNotice=/a VelvetFilm="*res://scripts/qa/seat21_film.gd"' project.godot
+          export XDG_DATA_HOME="$RUNNER_TEMP/profile" RITUAL="$dir"
+          timeout 1040s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 960x540 2>&1 | tee "$dir/play.log"
+          grep -F "KEEPER_CUT B" "$dir/play.log"
+          grep -F "STORY_PASS $STORY" "$dir/play.log"
+          if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$dir/play.log"; then exit 1; fi
+          if [[ "$TAKE" == after ]]; then
+            grep -Fq 'SEAT_FIT DealersStall' "$dir/play.log"
+            grep -Fq 'SEAT_FIT RoadChair' "$dir/play.log"
+            test -s "$dir/RoadChair.png" && test -s "$dir/DealersStall.png"
+          fi
+          for lens in play near detail; do
+            last=159
+            if [[ "$lens" == detail ]]; then last=119; fi
+            test -f "$dir/${lens}$last.jpg"
+            "$encoder" -v error -y -framerate 24 -i "$dir/$lens%03d.jpg" -an -vf 'scale=in_range=full:out_range=limited,format=yuv420p' -c:v libx264 -crf 14 -preset veryfast "$dir/$lens.mp4"
+            rm "$dir"/"$lens"*.jpg
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.take }}-${{ matrix.story }}
+          retention-days: 7
+          compression-level: 0
+          path: |
+            ${{ runner.temp }}/takes/*.log
+            ${{ runner.temp }}/takes/*.tsv
+            ${{ runner.temp }}/takes/*.png
+            ${{ runner.temp }}/takes/*.mp4
+            ${{ runner.temp }}/takes/*.wav
+            ${{ runner.temp }}/takes/source.txt
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        cut: [before, after]
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the previous throne from 2.0 for comparison
+        if: matrix.cut == 'before'
+        run: |
+          base=2dc2a1805150a2c4c8fe9c0586ac60d76c2cf57b
+          git fetch --depth=1 origin "$base"
+          git restore --source="$base" -- scripts/qa/table_3d_hall.gd scripts/qa/table_3d_stage.gd scripts/qa/dealer_fabric.gd scripts/qa/table_view_smoke.gd
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: smart
+      - name: Verify the mantle and play both campaign acts
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          dir="$RUNNER_TEMP/evidence"
+          mkdir -p "$dir"
+          for script in tools/qa/check_keeper_motion.gd; do
+            timeout 225s "$godot" --headless --path . --script "res://$script" 2>&1 | tee "$dir/$(basename "$script" .gd).log"
+          done
+          export XDG_DATA_HOME="$RUNNER_TEMP/f5" MISDEAL_F5_EVIDENCE="$RUNNER_TEMP/f5-takes" LIBGL_ALWAYS_SOFTWARE=1
+          mkdir -p "$MISDEAL_F5_EVIDENCE"
+          sed -i '/^AchievementNotice=/a F5Smoke="*res://scripts/qa/table_view_smoke.gd"' project.godot
+          timeout 580s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution 1280x720 2>&1 | tee "$dir/player.log"
+          grep -Fq F5_TABLE_PASS "$dir/player.log"
+          sha256sum scripts/qa/table_3d_{hall,stage}.gd scripts/qa/keeper_armhole.gd scripts/qa/dealer_{drape,body,fabric}.gd scripts/event/ritual_anatomy.gd tools/qa/check_keeper_motion.gd > "$dir/inputs.txt"
+          cp "$MISDEAL_F5_EVIDENCE"/{Southern_{0,1,2,3},Misdeal_Menu_3D,Misdeal_Menu_2D,Misdeal_Table_3D,Misdeal_Table_2D,Misdeal_Table_D_960,Misdeal_Road_3D,Misdeal_Road_2D,Misdeal_Road_Lift_960}.png "$dir/"
+          encoder=ffmpeg
+          if ! command -v ffmpeg; then
+            python3 -m pip install -q --disable-pip-version-check --target "$RUNNER_TEMP/encoder" imageio-ffmpeg==0.6.0
+            encoder=$(PYTHONPATH="$RUNNER_TEMP/encoder" python3 -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')
+          fi
+          for stop in 1 3; do
+            "$encoder" -v error -y -framerate 24 -i "$MISDEAL_F5_EVIDENCE/stop_${stop}_%03d.webp" -an -vf format=yuv420p -c:v libx264 -crf 14 -preset veryfast "$dir/stop_${stop}.mp4"
+          done
+          if grep -Eq '^ERROR:|SCRIPT ERROR|SHADER ERROR|Shader compilation failed' "$dir"/*.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.cut }}-road
+          path: ${{ runner.temp }}/evidence
+          retention-days: 7
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git fetch --filter=blob:none --unshallow --no-tags origin "$GITHUB_SHA"
+          python3 scripts/dev/check_licenses.py --inventory
