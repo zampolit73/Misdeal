@@ -209,6 +209,8 @@ const KNIGHT_CONTACT := preload("res://scripts/battle/knight_contact_vfx.gd")
 var knight_contact: KNIGHT_CONTACT
 const RANGER_ARROW := preload("res://scripts/battle/ranger_arrow_vfx.gd")
 var ranger_fx: RANGER_ARROW
+const MAGE_SPELL := preload("res://scripts/battle/mage_spell_vfx.gd")
+var mage_fx: MAGE_SPELL
 var _gart_windup_presented := false
 var _gart_contact_presented := false
 var support_cooldown := 0.0
@@ -782,6 +784,8 @@ func _process(delta: float) -> void:
 	# Rebuild only when this frame's actual candidate is still in reach.
 	if is_instance_valid(ranger_fx):
 		ranger_fx.withdraw()
+	if is_instance_valid(mage_fx):
+		mage_fx.withdraw()
 	# A unit can retain a dead ObjectID when a diagnostic fight ends, or an
 	# encounter despawns an enemy. Never pass a freed BattleUnit to ANY typed
 	# target API or read its properties in this frame.
@@ -1424,6 +1428,9 @@ func _readability_windup(candidate: BattleUnit) -> void:
 			_gart_windup_presented = true
 		elif visual_role == "mage":
 			frame = 0 if attack_cooldown > 0.11 else 1
+			if is_instance_valid(mage_fx):
+				frame = mage_fx.prepare(art_sprite, _effect_origin() - global_position, candidate,
+						candidate._effect_origin(), attack_cooldown)
 		elif visual_role == "ranger":
 			frame = 2 if attack_cooldown > 0.11 else 3
 			if is_instance_valid(ranger_fx):
@@ -1976,7 +1983,7 @@ func _play_frame_one_shot(name: String) -> void:
 		pose = 3
 	elif name == "attack" and _readability_can_pose():
 		match visual_role:
-			"mage": pose = 2
+			"mage": pose = 3 if is_instance_valid(mage_fx) else 2
 			"ranger": pose = 4
 			"gart": pose = 3
 			_: pose = 5
@@ -2057,6 +2064,10 @@ func _update_frame_animation(delta: float) -> void:
 				frame_texture = sprite_frames.get_frame_texture("idle", 0)
 		elif ritual_ranged_poses:
 			frame_texture = sprite_frames.get_frame_texture("attack", _ritual_pose(false, frame_time))
+		elif is_instance_valid(mage_fx):
+			# Follow through with the two extension cels. No new animation clock.
+			var cast_pose := 3 if frame_time < 0.056 else (4 if frame_time < 0.147 else 5)
+			frame_texture = sprite_frames.get_frame_texture("attack", cast_pose)
 		elif visual_role in ["ranger", "mage"]:
 			var release_pose := 2 if visual_role == "mage" else 4
 			var recovery_pose := 5 if visual_role == "mage" else 0
@@ -2210,7 +2221,7 @@ func _attack_target() -> void:
 		diagnostic_attack.emit(self, primary_target)
 	var impact_position := primary_target.global_position
 	var effect_center := primary_target._effect_origin()
-	var arrow_source := _effect_origin() if is_instance_valid(ranger_fx) else Vector2.ZERO
+	var ranged_source := _effect_origin() if is_instance_valid(ranger_fx) or is_instance_valid(mage_fx) else Vector2.ZERO
 	var pilot := _readability_active()
 	var local_ranged := _readability_ranged()
 	var gart_hits: Array[Vector2] = []
@@ -2244,7 +2255,9 @@ func _attack_target() -> void:
 	elif primary_loss > 0.0:
 		ATTACK_VISUALS.spawn(visual_role, get_parent(), primary_target.position + primary_target.combat_art_shift)
 	if local_ranged and is_instance_valid(ranger_fx):
-		ranger_fx.contact(arrow_source, effect_center, primary_target, primary_loss)
+		ranger_fx.contact(ranged_source, effect_center, primary_target, primary_loss)
+	elif local_ranged and is_instance_valid(mage_fx):
+		mage_fx.impact(ranged_source, effect_center, primary_target, primary_loss, true)
 	elif local_ranged:
 		_ranged_fx.ranged_contact(visual_role, _effect_origin(), _readability_release_origin() + (_effect_origin() - global_position), effect_center, primary_loss > 0.0, false, primary_target)
 	elif pilot:
@@ -2279,6 +2292,8 @@ func _attack_target() -> void:
 			if before_splash > unit.hp:
 				if pilot and visual_role == "gart":
 					gart_hits.append(splash_position)
+				elif local_ranged and is_instance_valid(mage_fx):
+					mage_fx.impact(ranged_source, splash_position, unit, before_splash - unit.hp, false)
 				elif local_ranged:
 					_ranged_fx.ranged_contact(visual_role, _effect_origin(), Vector2.ZERO, splash_position, true, true)
 	if pilot and visual_role == "gart":
@@ -2622,6 +2637,8 @@ func _play_hit_feedback(
 ) -> void:
 	if is_instance_valid(ranger_fx):
 		ranger_fx.withdraw()
+	if is_instance_valid(mage_fx):
+		mage_fx.withdraw()
 	_clear_gart_prep()
 	_clear_gart_contact()
 	hit_flash_time = 0.15 if strong_hit else 0.12
