@@ -1,4 +1,4 @@
-name: Memory C+D integration on both tables
+name: Memory C+D mask, profile restart and Table preservation
 on:
   push:
     branches: ['qa/memory-cd-72e99653']
@@ -16,138 +16,42 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 9d5ed11b20bf540fa79fc3d2110c75f724325d6c
-          fetch-depth: 0
-      - name: Record exact source inventory for the internal Windows check
-        run: |
-          set -eu
-          mkdir -p /tmp/review
-          git rev-parse HEAD > /tmp/review/revision.txt
-          python3 -B scripts/dev/rights_inventory.py /tmp/review/tracked-inventory.json
-          python3 scripts/dev/check_licenses.py --inventory
+          ref: a404012214154d83201524d0749df37d48ada265
       - uses: ./.github/actions/forge-import
         with:
           mode: visual
-      - name: Check the published table, glass and Southern Road
+      - name: Verify source revision and prepare the isolated display
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p /tmp/review
-          test "$(git rev-parse HEAD)" = "9d5ed11b20bf540fa79fc3d2110c75f724325d6c"
+          test "$(git rev-parse HEAD)" = "a404012214154d83201524d0749df37d48ada265"
           if ! command -v xvfb-run || ! command -v xauth; then
             sudo timeout 70 apt-get update -qq || true
             sudo timeout 140 apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri
           fi
-          run_native() {
-            timeout 220 xvfb-run -a "$GODOT" --windowed --audio-driver Dummy --fixed-fps 30 --rendering-method gl_compatibility "$@" 2>&1
-          }
-          run_native --resolution 960x540 -s res://scripts/dev/memory_glass_review.gd -- --compact | tee /tmp/review/castle.log
-          grep MEMORY_PASS /tmp/review/castle.log
-          cat >/tmp/memory_road.gd <<'END_GD'
-          extends SceneTree
-          
-          const PROFILE := preload("res://scripts/memory/memory_profile.gd")
-          const SAVE := "res://scripts/core/run_save_service.gd"
-          const ROAD := "res://scenes/dev/act2_southern_road_deck.tscn"
-          
-          func _initialize() -> void:
-          	assert(OS.get_environment("XDG_DATA_HOME").contains("/tmp/memory-cd"))
-          	create_timer(40.0).timeout.connect(func(): quit(2))
-          	call_deferred("_run")
-          
-          func _frames(n: int) -> void:
-          	for i in n:
-          		await process_frame
-          		await RenderingServer.frame_post_draw
-          
-          func _key(code: Key) -> void:
-          	for pressed in [true,false]:
-          		var event := InputEventKey.new()
-          		event.keycode = code
-          		event.pressed = pressed
-          		root.push_input(event,true)
-          
-          func _click(button: Button) -> void:
-          	var at := button.get_global_rect().get_center()
-          	var hover := InputEventMouseMotion.new()
-          	hover.position = at
-          	hover.global_position = at
-          	root.push_input(hover,true)
-          	await _frames(2)
-          	for down in [true,false]:
-          		var event := InputEventMouseButton.new()
-          		event.position = at
-          		event.global_position = at
-          		event.button_index = MOUSE_BUTTON_LEFT
-          		event.pressed = down
-          		root.push_input(event,true)
-          	await _frames(3)
-          
-          func _run() -> void:
-          	PROFILE.shared = PROFILE.new()
-          	load(SAVE).instance().path = ""
-          	var road := load(ROAD).instantiate() as Control
-          	root.add_child(road)
-          	current_scene = road
-          	await _frames(5)
-          	assert(road.start_review(3,713))
-          	await _frames(48)
-          	assert(road.phase=="offer")
-          	var chosen: Array = road.route.offered.duplicate(true)
-          	assert(not chosen.is_empty())
-          	var memory := PROFILE.instance()
-          	assert(memory.path.is_empty())
-          	var button := road.table_view.get_node("MemoryWindow") as Button
-          	for n in [8,24]:
-          		memory.unlocked.clear()
-          		for i in n:
-          			memory.unlocked.append("SG%02d"%(i+1))
-          		var before: Array = memory.unlocked.duplicate()
-          		if n==8:
-          			_key(KEY_M)
-          		else:
-          			await _click(button)
-          		await _frames(12)
-          		assert(road.has_table_modal())
-          		var viewer: Control = road._table_modal
-          		assert(viewer.selected_id == before.back())
-          		await _click(viewer.tabs["ranger"])
-          		assert(viewer.selected_id=="SG17")
-          		await _click(viewer.fragments["SG18"])
-          		assert(viewer.selected_id=="SG18")
-          		var story: String = PROFILE.catalog()[17].memory_ru
-          		assert(viewer.reader.get_parsed_text().contains(story) == (n==24))
-          		assert(viewer._illustration.visible == (n==24))
-          		await _click(viewer.tabs["chronicle"])
-          		await _click(viewer.fragments["SG02"])
-          		assert(viewer.selected_id=="SG02")
-          		await _frames(14)
-          		var snap := root.get_texture().get_image()
-          		assert(snap.save_png("/tmp/review/road_%d.png"%n)==OK)
-          		await _click(viewer.zoom_button)
-          		assert(is_instance_valid(viewer.zoom_layer))
-          		_key(KEY_1)
-          		await _frames(2)
-          		assert(is_equal_approx(viewer.zoom_image.scale.x,1.0))
-          		_key(KEY_ESCAPE)
-          		await _frames(3)
-          		assert(not is_instance_valid(viewer.zoom_layer) and viewer.selected_id=="SG02")
-          		_key(KEY_ESCAPE)
-          		await _frames(6)
-          		assert(not road.has_table_modal() and road.phase=="offer")
-          		assert(root.gui_get_focus_owner()==button)
-          		assert(memory.unlocked==before and road.route.offered==chosen)
-          		print("ROAD_MEMORY_PASS ",n," unchanged cards, fragments and return focus")
-          	road.queue_free()
-          	await _frames(3)
-          	quit()
-          END_GD
-          run_native --resolution 1280x720 -s /tmp/memory_road.gd | tee /tmp/review/road.log
-          test "$(grep -c ROAD_MEMORY_PASS /tmp/review/road.log)" = 2
-          ! grep -E 'ERROR:|SCRIPT ERROR|SHADER ERROR|Assertion failed' /tmp/review/*.log
+      - name: A1V2 native memory collection and preserved Table
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="/tmp/review"
+          mkdir -p "$out"
+          timeout 120s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
+            env LIBGL_ALWAYS_SOFTWARE=1 /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
+            --path . --script res://scripts/dev/a1v2_capture.gd -- "$out" 2>&1 | tee "$out/capture.log"
+          python -m pip install Pillow==13.0.0
+          python scripts/dev/verify_memory_glass.py
+          for phase in write read; do
+            /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . \
+              --script res://scripts/dev/a1v2_profile_restart.gd -- "$phase" "$out/profile.json" 2>&1 | tee "$out/profile-$phase.log"
+            grep -Fq 'A1V2_RESTART_PASS' "$out/profile-$phase.log"
+          done
+          grep -Fq 'A1V2_NATIVE_PASS' "$out/capture.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed' "$out/capture.log"
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: memory-on-main
+          name: memory-mask-restart
           retention-days: 5
           path: /tmp/review/
