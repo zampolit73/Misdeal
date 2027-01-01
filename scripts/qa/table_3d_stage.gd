@@ -206,7 +206,12 @@ static func _seated_fold(p: Vector3) -> Vector3:
 
 
 func _seat_keeper() -> void:
-	for key: String in ["Mantle","Mantlet","Cowl","ShoulderWrap","KeeperRegalia"]:
+	# The Keeper's double chain hangs from the clasps under gravity.
+	# Only the other cuts use long cloth trim that extends below the rim.
+	var layers := ["Mantle","Mantlet","Cowl","ShoulderWrap"]
+	if body_study.mantle_cut != "B":
+		layers.append("KeeperRegalia")
+	for key: String in layers:
 		var part := body_study.rig.get_node_or_null(key) as MeshInstance3D
 		if part != null:
 			part.mesh = Joinery.fit_surface(part.mesh,_seated_fold)
