@@ -132,6 +132,24 @@ func _edge(i: int, h: int) -> Vector3:
 	return Vector3(side*x,1.173,-0.73)
 
 
+# Read the same lanes and timing as the wrist paths. The shoulders start
+# moving before the hand gets to a corner, including a second trip.
+func shoulder_effort(age: float, after: float) -> Vector2:
+	var load_pair := Vector2.ZERO
+	for i in faces.size():
+		if i==chosen: continue
+		var h := lanes[i]
+		if opening:
+			var t := age-.085*h-(0. if _outer(i) else STEP)
+			var present := smoothstep(.0,TOUCH,t)*(1.-smoothstep(LIFT-.13,END,t))
+			load_pair[h] = maxf(load_pair[h],present)
+		elif chosen>=0:
+			var t := after-RETURN_AT-.075*h-STEP*take_order[i]
+			var pull := smoothstep(-.205,PRESS-.085,t)*(1.-smoothstep(PULL,STACKED+.04,t))
+			load_pair[h] = maxf(load_pair[h],pull)
+	return load_pair
+
+
 func advance(age: float, after: float) -> void:
 	if opening and age>=DEAL_END:
 		reveal()

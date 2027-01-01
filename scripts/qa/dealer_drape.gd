@@ -25,6 +25,16 @@ var sling := Vector3.ZERO
 var _pendant := Vector3.ZERO
 var _speed := Vector3.ZERO
 var _last_anchor := Vector3.ZERO
+# The B yoke pulls the backing and the embroidered front together.
+# Bind the jewellery to the same triangles as the two metal clasps.
+var keeper := false
+var chain_joints := PackedInt32Array()
+var pins: Array[Vector4] = []
+var gem := Vector3.ZERO
+var _gem_pos := Vector3.ZERO
+var _gem_speed := Vector3.ZERO
+var _gem_anchor := Vector3.ZERO
+const DROP := Vector3(0.,.667,1.185)
 const BIAS := Vector3(-0.053,0.811,0.981)
 
 # Across the shoulder from neck to hem. Down the front from back yoke
@@ -88,6 +98,15 @@ func bind(part: MeshInstance3D, rig: Skeleton3D, chest: int, head: int) -> void:
 		rig.reset_bone_pose(joint)
 		skin.add_bind(joint,inverse)
 		joints.append(joint)
+	if keeper:
+		for label in ["PinL","PinR","Drop"]:
+			var extra := rig.add_bone("Keeper"+label)
+			rig.set_bone_parent(extra,chest)
+			rig.set_bone_rest(extra,Transform3D.IDENTITY)
+			rig.reset_bone_pose(extra)
+			chain_joints.append(extra)
+		for hand in 2:
+			pins.append(_patch(Vector3(.614*(2.*hand-1.),1.267,.973)))
 	for buffer in [pos,velocity,delta_bind,previous,targets]:
 		buffer.resize(COUNT)
 	var source := part.mesh as ArrayMesh
@@ -112,7 +131,7 @@ func bind(part: MeshInstance3D, rig: Skeleton3D, chest: int, head: int) -> void:
 			var sample := points[i]
 			if rigid:
 				sample = Vector3(0.683*signf(sample.x),1.274,0.99)
-			var patch := _patch(sample)
+			var patch := pins[0 if sample.x<0. else 1] if keeper and rigid else _patch(sample)
 			var index := base+int(patch.x)
 			var stride := int(patch.y)
 			bones[k] = index
@@ -130,6 +149,70 @@ func bind(part: MeshInstance3D, rig: Skeleton3D, chest: int, head: int) -> void:
 		shaped.surface_set_name(surface,source.surface_get_name(surface))
 	part.skin = skin
 	part.mesh = shaped
+
+# Only the outer shoulder of the under-robe shares the yoke motion.
+# Leave the breastbone, tucked edges and seated hem on their old skin.
+func fit_backing(part: MeshInstance3D, rig: Skeleton3D, chest: int) -> void:
+	var skin := part.skin.duplicate() as Skin
+	var first := skin.get_bind_count()
+	for side in 2:
+		skin.add_bind(joints[side*PANEL+5],rig.get_bone_global_rest(chest).affine_inverse())
+	var source := part.mesh as ArrayMesh
+	var fitted := ArrayMesh.new()
+	for s in source.get_surface_count():
+		var data := source.surface_get_arrays(s)
+		var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+		var indices: PackedInt32Array = data[Mesh.ARRAY_BONES]
+		var weights: PackedFloat32Array = data[Mesh.ARRAY_WEIGHTS]
+		for k in points.size():
+			var p := points[k]
+			var load := .91*smoothstep(.31,.82,absf(p.x))*smoothstep(.42,1.26,p.y)
+			if load==0. or weights[k*4]<.9999: continue
+			indices[k*4+1] = first+(0 if p.x<0. else 1)
+			weights[k*4] = 1.-load
+			weights[k*4+1] = load
+		data[Mesh.ARRAY_BONES] = indices
+		data[Mesh.ARRAY_WEIGHTS] = weights
+		fitted.add_surface_from_arrays(source.surface_get_primitive_type(s),data)
+		fitted.surface_set_material(s,source.surface_get_material(s))
+		fitted.surface_set_name(s,source.surface_get_name(s))
+	part.skin = skin
+	part.mesh = fitted
+
+
+func _suspend(rig: Skeleton3D, frame: Transform3D, dt: float, reset: bool) -> void:
+	var left := offset(pins[0])
+	var right := offset(pins[1])
+	rig.set_bone_pose_position(chain_joints[0],left)
+	rig.set_bone_pose_position(chain_joints[1],right)
+	# If the shoulders close, the catenary deepens. A slack chain can
+	# swing tangentially but must stay outside the moving central fold.
+	var seat := .5*(left+right)
+	seat.y += clampf(.41*(right.x-left.x),-.053,.053)
+	seat.z = maxf(seat.z,sling.z)
+	var anchor := frame*(DROP+seat)
+	if reset:
+		_gem_pos = anchor
+		_gem_speed = Vector3.ZERO
+	elif dt>0.:
+		var steps := maxi(1,ceili(dt/STEP-.00001))
+		var h := dt/steps
+		for i in steps:
+			var target := _gem_anchor.lerp(anchor,float(i+1)/steps)
+			var err := target-_gem_pos
+			var accel := err*77.+frame.basis.y*err.dot(frame.basis.y)*193.
+			_gem_speed = (_gem_speed+(accel-11.2*_gem_speed)*h).limit_length(1.7)
+			_gem_pos += h*_gem_speed
+			var local := frame.basis.transposed()*(_gem_pos-target)
+			local.y = clampf(local.y,-.034,.034)
+			if local.z<-.019:
+				local.z = -.019
+				_gem_speed -= frame.basis.z*minf(0.,frame.basis.z.dot(_gem_speed))
+			_gem_pos = target+frame.basis*local.limit_length(.092)
+	_gem_anchor = anchor
+	gem = frame.affine_inverse()*_gem_pos-DROP
+	rig.set_bone_pose_position(chain_joints[2],gem)
+
 
 # Three-point bending springs resist changes to the tailored curvature.
 # When the warp shortens, drive the fold outwards instead of through
@@ -203,6 +286,13 @@ func advance(rig: Skeleton3D, frame: Transform3D, shoulders: Array[Vector3], dt:
 		var row := floori(float(i%PANEL)/WIDTH)
 		var pull := float(i%WIDTH)*0.5
 		var shift := shoulders[side]*pull*(1.0-smoothstep(2.0,4.5,row))
+		if keeper:
+			# The broad velvet yoke takes tension along the bias. The
+			# motion falls away below the pin, freeing the hanging edge.
+			var seam := lerpf(.10,.99,pow(pull,.61))
+			var share := seam*(1.-.84*smoothstep(2.42,4.32,row))
+			shift = shoulders[side]*share
+			shift.z += maxf(0.,shift.y)*.32*float(row==3)
 		targets[i] = frame*(rest[i]+shift)
 		if reset:
 			pos[i] = targets[i]
@@ -263,3 +353,4 @@ func advance(rig: Skeleton3D, frame: Transform3D, shoulders: Array[Vector3], dt:
 		previous[i] = targets[i]
 		delta_bind[i] = inverse*pos[i]-rest[i]
 		rig.set_bone_pose_position(joints[i],delta_bind[i])
+	if keeper: _suspend(rig,frame,dt,reset)

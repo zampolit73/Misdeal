@@ -149,6 +149,7 @@ func _mount(event: Control) -> void:
 	deal.name = "KeeperDeal"
 	stage.add_child(deal)
 	deal.mount(prop.grip,stage.camera,cards,faces,reverse)
+	stage.body_study.event_arms.bind_story(id)
 	stage.body_study.say(quote.text)
 
 
@@ -455,7 +456,14 @@ func _process(delta: float) -> void:
 	# The prop and the returning cards can both write the same wrist.
 	# Only the final pose owns elbow placement.
 	var actor = stage.body_study
-	actor.event_arms.solve(actor.rig,actor.elbows,actor.wrists,actor.head,id,prop_age,after,prop.grip.carry_load)
+	var efforts := Vector2.ZERO
+	var action := ""
+	if actor.event_arms.linked:
+		efforts = deal.shoulder_effort(age,after)
+		if id in ["candle_seller","debtor_bones"]: action = prop.cabinet.outcome
+	actor.event_arms.solve(actor.rig,actor.elbows,actor.wrists,actor.head,id,prop_age,after,
+		prop.grip.carry_load,delta,efforts,action)
+	if actor.event_arms.clothed: actor.finish_event_cloth()
 	if id in ACT_ONE.FINALE and prop.visible:
 		prop.cabinet.trace()
 	if id=="borrowed_boots" and prop.visible:
@@ -471,6 +479,7 @@ func _process(delta: float) -> void:
 func _exit_tree() -> void:
 	if is_instance_valid(stage) and is_instance_valid(stage.body_study):
 		var actor = stage.body_study
+		actor.event_arms.bind_story("")
 		if is_instance_valid(actor.rig):
 			actor.event_arms.restore(actor.rig)
 
