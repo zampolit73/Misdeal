@@ -1047,7 +1047,7 @@ func _get_card_type_line(card: RunCardData) -> String:
 		"grave_bell":
 			return "БОЙ • ЛЕЧЕНИЕ"
 		"bone_crush":
-			return "БОЙ • РОЙ"
+			return "БОЙ • ТРИ ПАРЫ"
 		"crypt_guard":
 			return "ЭЛИТА • AOE"
 		"ossuary_gate":
@@ -1055,7 +1055,7 @@ func _get_card_type_line(card: RunCardData) -> String:
 		"death_wager":
 			return "СТАВКА • AOE + ДАЛЬНИЙ"
 		"bone_swarm":
-			return "БОЙ • БЫСТРЫЙ РОЙ"
+			return "БОЙ • ДВЕ ТРОЙКИ"
 		"grave_crossfire":
 			return "БОЙ • ПЕРЕКРЁСТНЫЙ ОГОНЬ"
 		"iron_wall":

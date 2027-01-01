@@ -980,14 +980,20 @@ func test_campaign_mounts_impacts_only_on_selected_encounters() -> void:
 		RunState.select_encounter(RunState.get_card(card).target_path)
 		var scene: Control = preload("res://scenes/battle/battle.tscn").instantiate()
 		add_child(scene)
+		if card in ["bone_swarm", "bone_crush"]:
+			assert_null(scene._ritual_stage)
+			await scene._play_combat_intro()
 		var mounted: Node = scene.units_layer.get_node_or_null("RitualStage")
-		if card in ["bone_ritual", "bone_swarm", "ossuary_gate", "black_lantern_road", "death_wager"]:
+		if card in ["bone_ritual", "bone_swarm", "bone_crush", "ossuary_gate", "black_lantern_road", "death_wager"]:
 			assert_not_null(mounted)
 			if mounted != null:
 				assert_true(mounted.impact_enabled)
-				if card == "bone_swarm":
-					assert_eq(mounted.routes.size(), 4)
-					for route in STAGE.SWARM_ROUTES:
+				if card in ["bone_swarm", "bone_crush"]:
+					assert_same(mounted, scene._swarm)
+					assert_true(mounted.has_reserves())
+					var expected: Array = mounted.SWARM_LANES if card == "bone_swarm" else mounted.CRUSH_LANES
+					assert_eq(mounted.routes.size(), expected.size())
+					for route in expected:
 						assert_true(route in mounted.routes.values())
 				elif card == "death_wager":
 					assert_eq(mounted.routes.size(), 2)
@@ -1018,9 +1024,12 @@ func test_ritual_ranged_poses_preserve_contact_and_recover_without_redrawing() -
 		RunState.select_encounter(RunState.get_card(card).target_path)
 		var scene: Control = preload("res://scenes/battle/battle.tscn").instantiate()
 		add_child(scene)
+		if card in ["bone_swarm", "bone_crush"]:
+			assert_null(scene._ritual_stage)
+			await scene._play_combat_intro()
 		var tested := 0
 		for actor: BattleUnit in scene.units:
-			var enabled: bool = card in ["bone_ritual", "bone_swarm", "ossuary_gate", "black_lantern_road", "death_wager"] and actor.visual_role in ["mage", "ranger"]
+			var enabled: bool = card in ["bone_ritual", "bone_swarm", "bone_crush", "ossuary_gate", "black_lantern_road", "death_wager"] and actor.visual_role in ["mage", "ranger"]
 			assert_eq(actor.ritual_ranged_poses, enabled, card + "/" + actor.visual_role)
 			if not enabled:
 				continue
@@ -1039,7 +1048,7 @@ func test_ritual_ranged_poses_preserve_contact_and_recover_without_redrawing() -
 				actor._update_frame_animation([0.03, 0.06, 0.11][i])
 				var pose: int = [3, 4, 5][i] if mage else [4, 4, 5][i]
 				assert_eq(actor.art_sprite.texture, frames.get_frame_texture("attack", pose))
-		assert_eq(tested, 2 if card in ["bone_ritual", "bone_swarm", "ossuary_gate", "black_lantern_road", "death_wager"] else 0)
+		assert_eq(tested, 2 if card in ["bone_ritual", "bone_swarm", "bone_crush", "ossuary_gate", "black_lantern_road", "death_wager"] else 0)
 		scene.free()
 	RunState.reset_run()
 	save.path = original_path

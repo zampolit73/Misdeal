@@ -11,6 +11,7 @@ const SKIRT := [Vector2(-22,233),Vector2(4,221),Vector2(52,181),Vector2(97,130),
 	Vector2(436,102),Vector2(535,118),Vector2(562,78),Vector2(590,34),Vector2(608,0)]
 const ARCH := [212.0,351.0,480.0,798.0,906.0,1082.0]
 var finish := ShaderMaterial.new()
+var rays := ShaderMaterial.new()
 var rotor: MeshInstance3D
 var lamp: MeshInstance3D
 var harvest: Node3D
@@ -19,6 +20,9 @@ var _motion := Vector4.ZERO
 var _speed := Vector4.ZERO
 var _train := Vector2.ZERO
 var _train_speed := Vector2.ZERO
+var _swing := 0.0
+var _swing_speed := 0.0
+var wetness := 0.0
 var _debt := 0.0
 var _rng := RandomNumberGenerator.new()
 
@@ -38,6 +42,13 @@ uniform float hours;
 uniform vec3 weather = vec3(1.0);
 uniform float dusk;
 uniform float sunlight = 1.0;
+uniform float wetness;
+uniform float lamp_angle;
+uniform float fair_light;
+uniform float firelight;
+uniform float moonlight;
+uniform float mill_angle;
+uniform vec3 crossing;
 varying vec3 local;
 varying float ridge;
 varying float edge_distance;
@@ -52,11 +63,13 @@ void vertex(){
 		// Use the same travelling wave at the valance and at the tassel roots.
 		float pin=kind==1.0?flex:1.0;
 		float breath=sin(0.009*x-hours*1.37);
-		VERTEX.y+=pin*(2.0*wave+1.35*sway.x+0.7*breath);
-		VERTEX.x+=pin*(2.1*sway.x+0.6*breath);
-		VERTEX.z+=pin*(3.6*wave+4.5*sway.x);
+		float pressure=mix(sway.y,sway.z,smoothstep(110.0,1170.0,x));
+		float swell=(0.7*wave+0.63*breath)*abs(pressure)+sway.x;
+		VERTEX.y+=pin*(2.35*wave+2.72*swell+0.7*breath-3.85*wetness);
+		VERTEX.x+=pin*(3.6*pressure+1.1*breath);
+		VERTEX.z+=pin*(4.5*wave+8.5*swell);
 		if(kind==7.0){
-			float swing=5.4*sway.w+1.7*sin(0.14*x+hours*2.7);
+			float swing=7.6*sway.w+1.9*pressure+1.8*sin(0.14*x+hours*2.7);
 			VERTEX.x+=flex*swing;
 			VERTEX.y+=flex*swing*swing/58.0;
 		}
@@ -69,11 +82,15 @@ void vertex(){
 		float phase=COLOR.r*19.1+right*0.64+0.92*drop;
 		float curl=sin(phase+0.47*wind+0.25*sin(phase*0.53+hours*1.6));
 		float billow=sin(8.0*drop-2.15*hours+right*1.6);
-		float lift=flex*(10.4*wind+2.6*billow);
-		VERTEX.x+=lift+flex*1.8*curl;
-		VERTEX.y+=flex*(0.021*lift*lift+1.5*billow);
-		VERTEX.z+=flex*(6.5*wind+4.1*billow+2.8*curl);
-		ridge=sin(phase)+0.17*flex*curl;
+		// The stitched edge takes the gust first. Roll the folds into the
+		// return, with progressively less travel towards the outer seam.
+		float loose=flex*(0.36+0.64*COLOR.r);
+		float lift=loose*(18.7*wind+3.1*billow);
+		float twist=sin(phase+wind*0.88+billow*0.34)-sin(phase);
+		VERTEX.x+=lift+loose*(3.8*curl+2.6*twist);
+		VERTEX.y+=loose*(0.013*lift*lift+2.1*billow-4.6*wetness);
+		VERTEX.z+=loose*(9.0*wind+4.1*billow+4.5*curl+8.6*twist);
+		ridge=sin(phase)+loose*(0.72*twist+0.17*curl);
 		edge_distance=(1.0-COLOR.r)*(97.0+39.0*drop);
 	}else if(kind==6.0 && UV.y*720.0>188.0){
 		float tip=1.0-smoothstep(191.0,215.0,UV.y*720.0);
@@ -83,7 +100,7 @@ void vertex(){
 		// The heavy braid follows the air under the curtain. Its origin
 		// stays fixed at the clasp even when the loose end swings.
 		float wrack=UV.x<0.5?sway.y:sway.z;
-		float swing=3.7*wrack+1.14*sin(hours*2.14+UV.x*3.0);
+		float swing=6.8*wrack+1.54*sin(hours*2.14+UV.x*3.0);
 		VERTEX.x+=swing*flex;
 		VERTEX.y+=0.005*flex*swing*swing;
 	}else if(kind==4.0){
@@ -136,8 +153,7 @@ void fragment(){
 		float direct=sunlight*day*(0.58+0.42*smoothstep(580.0,1080.0,p.x));
 		float thin=(1.0-stitch)*(0.62+0.38*dust)*smoothstep(0.035,0.39,dye.r);
 		vec3 transmitted=mix(vec3(0.39,0.091,0.026),vec3(0.48,0.053,0.013),dusk);
-		float swing=0.026*sway.y+0.008*sin(2.8*hours);
-		vec2 lamp_gap=(p-vec2(141.0+115.0*swing,208.0))/vec2(109.0,132.0);
+		vec2 lamp_gap=(p-vec2(141.0+115.0*sin(lamp_angle),208.0))/vec2(109.0,132.0);
 		float wick=0.94+0.036*sin(6.8*hours)+0.024*cos(14.7*hours);
 		float bounce=exp(-dot(lamp_gap,lamp_gap))*wick*(0.65+0.6*dusk);
 		c+=vec3(0.24,0.093,0.024)*bounce*(0.23+0.77*sheen);
@@ -164,6 +180,29 @@ void fragment(){
 			c*=0.86+0.22*sheen;
 			c+=vec3(0.073,0.032,0.009)*stitch*pile;
 		}
+		// Light through the actual openings. The viewer-facing pile stays
+		// dark between the folds. Wet silk reflects the cool sky at grazing angles.
+		float gap=min(p.x,1280.0-p.x);
+		float exposure=k<1.5?smoothstep(24.0,156.0,p.y):smoothstep(0.0,96.0,gap);
+		float rim_light=exposure*(0.31+0.69*pile);
+		float side=smoothstep(505.0,775.0,p.x);
+		if(dusk<0.1){
+			float blade=abs(sin(2.0*mill_angle+0.009*p.y+0.0038*(p.x-1160.0)));
+			float sunbreak=smoothstep(0.08,0.38,blade);
+			c*=1.0-0.43*side*(1.0-sunbreak)*exposure;
+			c+=vec3(0.27,0.118,0.028)*rim_light*side*sunbreak*sunlight;
+		}
+		if(wetness>0.0){
+			float rain=wetness*exposure;
+			float beads=pow(dust,21.0)*0.74;
+			c*=mix(vec3(1.0),vec3(0.48,0.55,0.73),rain);
+			c+=vec3(0.18,0.33,0.50)*rain*(0.07+pile*pile*0.82+beads+stitch*0.34);
+		}
+		vec2 delta=(p-vec2(184.0,276.0))/vec2(183,192);
+		float patch=exp(-dot(delta,delta));
+		c+=vec3(0.60,0.25,0.041)*fair_light*patch*(0.28+0.72*pile);
+		c+=rim_light*(vec3(0.13,0.29,0.61)*moonlight*(1.0-side)
+			+vec3(0.61,0.21,0.045)*firelight*(0.28+0.72*smoothstep(103.0,420.0,p.y)));
 	}else if(k<0.5){
 		float knot=sin(0.047*p.y+sin(0.13*p.x)*1.3);
 		float grain=sin(2.6*p.x+1.83*knot+0.037*p.y+0.9*dust);
@@ -174,6 +213,8 @@ void fragment(){
 			c*=0.60+0.40*smoothstep(132.0,262.0,p.y);
 		}
 		c*=vec3(0.47,0.44,0.46)+vec3(1.38,2.12,2.38)*oak;
+		float gloss=pow(max(0.0,cos(0.28*p.x+0.013*p.y+0.22*knot)),8.0);
+		c=c*(1.0-0.24*wetness)+vec3(0.11,0.18,0.24)*gloss*wetness;
 		c*=1.0-0.44*exp(-0.005*(p.y-276.0)*(p.y-276.0));
 		c*=1.0-0.32*smoothstep(0.84,1.0,grain)*smoothstep(0.05,0.65,knot);
 	}else if(k>8.5 && k<9.5){
@@ -204,6 +245,33 @@ void fragment(){
 			c*=0.95-0.16*smoothstep(285.0,322.0,p.y);
 		}
 	}
+	// The six cage ribs sweep across the jamb as the lantern swings.
+	if(k<0.5 || (k>0.5 && k<2.5)){
+		float px=min(p.x,1280.0-p.x);
+		if(p.x<227.0){
+			vec2 from_lamp=p-vec2(141.0+115.0*sin(lamp_angle),208.0);
+			float light=exp(-dot(from_lamp,from_lamp)/16630.0);
+			float direction=atan(from_lamp.y,from_lamp.x+0.0001)+1.66*lamp_angle;
+			float cage=smoothstep(0.08,0.34,abs(sin(6.0*direction)));
+			float strength=0.99+0.046*sin(hours*7.1);
+			c*=1.0-0.62*light*(1.0-cage);
+			c+=vec3(0.38,0.146,0.031)*light*cage*strength*(0.35+c.r);
+			if(crossing.y>0.0){
+				// A soft head, shoulders and pack projected along the folds.
+				vec2 rel=p-vec2(crossing.x+4.0*sin(0.105*p.x),280.0);
+				float head=length(rel*vec2(0.91,0.79))-29.0;
+				float pack=length((rel-vec2(-32.0,75.0))*vec2(0.86,0.74))-56.0;
+				float torso=max(abs(rel.x+0.08*rel.y)-41.0-0.12*rel.y,27.0-rel.y);
+				float cast=1.0-smoothstep(-10.0,15.0,min(head,min(torso,pack)));
+				c*=1.0-0.77*crossing.y*cast;
+			}
+		}
+		if(p.x>1000.0 && crossing.z>0.0){
+			vec2 rel=(vec2(px,p.y)-vec2(crossing.x+53.0,283.0))/vec2(175.0,198.0);
+			float halo=exp(-dot(rel,rel));
+			c+=vec3(0.86,0.33,0.054)*halo*crossing.z*(0.18+c.r+0.055*dust);
+		}
+	}
 	float lantern=exp(-0.00036*dot(p-vec2(141.0,208.0),p-vec2(141.0,208.0)));
 	ALBEDO=c*mix(weather,vec3(1.0),lantern)+lantern*vec3(0.084,0.036,0.009)*(0.55+dusk);
 }
@@ -213,11 +281,77 @@ void fragment(){
 	_frame()
 	_drape()
 	_lantern()
+	_light_shafts()
 	harvest = Node3D.new()
 	harvest.name = "Harvest"
 	add_child(harvest)
 	_windmill()
 	_pasture()
+
+
+# One transparent mesh confined to the two openings, behind the dealer,
+# posts and braid. Each ray integrates the path inside a soft-edged
+# elliptical light volume. No screen copy or fullscreen fog.
+func _light_shafts() -> void:
+	rays.shader = Shader.new()
+	rays.shader.code = """
+shader_type spatial;
+render_mode unshaded, cull_disabled, blend_add, depth_draw_never;
+uniform vec4 weather;
+uniform vec4 power;
+float span(float d,float radius){
+	float q=clamp(d/radius,-1.0,1.0);
+	return sqrt(max(0.0,1.0-q*q))*(1.0-smoothstep(0.46,1.0,abs(q)));
+}
+float seed(vec2 cell){
+	vec3 p=fract(cell.xyx*vec3(0.1031,0.1030,0.0973));
+	p+=dot(p,p.yzx+33.33);
+	return fract((p.x+p.y)*p.z);
+}
+void fragment(){
+	vec2 p=UV*vec2(1280.0,720.0);
+	float left=1.0-step(640.0,p.x);
+	float x=mix(1280.0-p.x,p.x,left);
+	float y=p.y-125.0;
+	float t=weather.y;
+	float sway=weather.z;
+	float v=clamp(y/320.0,0.0,1.0);
+	float axis=x-0.47*y-6.8*sway;
+	float broad=span(axis-216.0,58.0+52.0*v);
+	float split=span(axis-153.0,14.0+17.0*v);
+	float threads=0.70+0.17*sin(0.24*axis+0.52*sway)+0.09*sin(0.56*axis);
+	float cut=smoothstep(2.0,10.0,abs(axis-188.0+3.0*sway));
+	float visibility=smoothstep(55.0,158.0,p.y)*(1.0-smoothstep(215.0,465.0,p.y));
+	visibility*=smoothstep(69.0,123.0,x)*(1.0-smoothstep(402.0,495.0,x));
+	float beam=(broad*threads*cut+split*0.52+0.25*span(axis-284.0,9.0+v*13.0));
+	vec3 hue=vec3(1.0,0.64,0.235);
+	float amount=(0.16+0.29*power.x)*(1.0-0.74*left);
+	if(weather.x>2.5){
+		hue=mix(vec3(1.0,0.31,0.062),vec3(0.36,0.61,1.0),left);
+		amount=mix(0.082+0.23*power.w,0.33*power.z,left);
+	}else if(weather.x>1.5){
+		hue=vec3(1.0,0.37,0.12);
+		amount=mix(0.09,0.08+0.26*power.y,left);
+	}else if(weather.x>0.5){
+		hue=mix(vec3(0.97,0.69,0.49),vec3(0.40,0.68,1.0),weather.w);
+		amount=0.19-0.076*weather.w;
+	}
+	// Subpixel falloff for motes in the light, no frame-random sparkle.
+	vec2 dust_uv=(p+vec2(-8.1*t-13.0*sway,9.3*t))/vec2(37.0,33.0);
+	vec2 cell=floor(dust_uv);
+	float n=seed(cell);
+	vec2 center=vec2(0.21+0.58*n,0.5+0.26*sin(29.0*n+t*1.57));
+	float r=length((fract(dust_uv)-center)*vec2(37.0,33.0));
+	float grain=1.0-smoothstep(0.3,1.25+0.96*n,r);
+	float dust=grain*(0.54+0.46*sin(61.0*n+t*2.98));
+	ALBEDO=mix(hue,vec3(1.0,0.93,0.74),dust);
+	ALPHA=visibility*clamp(beam*amount+dust*(0.14+1.58*beam),0.0,0.86);
+}
+"""
+	_j.begin()
+	for x in [48,776]:
+		_j.quad(Vector3(x,52,0),Vector3(x+456,52,0),Vector3(x+456,477,0),Vector3(x,477,0),Jig.WALL,Color.WHITE)
+	_j.finish(self,"Shafts",13.98,rays)
 
 
 func _sample(line: Array, x: float) -> float:
@@ -583,15 +717,23 @@ func _pasture() -> void:
 	_j.finish(harvest,"SplitRailsAndEars",15.20,finish)
 
 
-func advance(delta: float, hours: float, gust: float) -> void:
+func advance(delta: float, hours: float, gust: float, rain: float) -> void:
 	# Pinned valance drives the heavier side curtains and the free tassels.
 	# Limit catch-up on resume. Use a fixed step for stable damping at 30 Hz.
 	_debt += minf(delta,0.10)
 	while _debt >= 1.0/90.0:
-		var force := Vector4(gust,0.73*gust+0.27*_motion.x,0.58*gust+0.42*_motion.y,_motion.x)
-		var spring := (force-_motion)*Vector4(31,16,13,49)
-		_speed += (spring-_speed*Vector4(6,4,3.8,3.7))/90.0
+		# A passing squall loads the fabric gradually. The opening drains
+		# more slowly than it gets wet, even after the last drop falls.
+		wetness += (rain-wetness)*(1.65 if rain>wetness else 0.23)/90.0
+		var pull_left := 0.82*gust+0.18*_motion.x
+		var pull_right := 0.36*gust+0.64*_motion.y
+		var force := Vector4(gust,pull_left,pull_right,_motion.x)*(1.0-0.28*wetness)
+		var spring := (force-_motion)*Vector4(37,21,14,44)
+		_speed += (spring-_speed*Vector4(5.7,4.1,3.9,5.2)*(1.0+0.43*wetness))/90.0
 		_motion += _speed/90.0
+		# Pendulum suspended from the rigid beam, with drag on the cage.
+		_swing_speed += (0.96*gust-12.8*sin(_swing)-1.62*_swing_speed)/90.0
+		_swing += _swing_speed/90.0
 		# The train follows the upper fabric through a second damped joint.
 		var pull := Vector2(_motion.y,_motion.z)
 		_train_speed += ((pull-_train)*Vector2(17.0,14.0)-_train_speed*5.4)/90.0
@@ -600,5 +742,8 @@ func advance(delta: float, hours: float, gust: float) -> void:
 	finish.set_shader_parameter("train",_train)
 	finish.set_shader_parameter("sway",_motion)
 	finish.set_shader_parameter("hours",hours)
-	lamp.rotation.z = 0.026*_motion.y+0.008*sin(2.8*hours)
+	lamp.rotation.z = _swing
+	finish.set_shader_parameter("lamp_angle",_swing)
+	finish.set_shader_parameter("wetness",wetness)
 	rotor.rotation.z = -0.78-0.39*hours-0.065*sin(hours*1.56)
+	finish.set_shader_parameter("mill_angle",rotor.rotation.z)

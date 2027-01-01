@@ -21,6 +21,7 @@ const SPEAR := "road_spearman"
 const LIGHT := [Color(1.13,0.99,0.88),Color(0.91,0.94,1.09),Color(1.18,0.91,0.76),Color(0.82,0.83,1.03)]
 var _cels := {}
 var _seller: Texture2D
+var _sack: Texture2D
 
 
 const Carriers := preload("res://scripts/table/road_travellers.gd")
@@ -41,6 +42,7 @@ var _arrival := 0.0
 var age := 0.0
 var visit_time := 0.0
 var shower := 0.0
+var fair_light := 0.0
 
 
 func _prepare(place: int) -> void:
@@ -106,6 +108,12 @@ func _ready() -> void:
 	var portrait := Image.new()
 	if FileAccess.file_exists(MERCHANT) and portrait.load_webp_from_buffer(FileAccess.get_file_as_bytes(MERCHANT)) == OK:
 		_seller = _filtered(portrait)
+	# The passing grain dealer carries the same tied sack as the farm cart.
+	var cargo: String = TRAVEL+HARVEST.grain+".webp"
+	var burlap := Image.new()
+	if FileAccess.file_exists(cargo) and burlap.load_webp_from_buffer(FileAccess.get_file_as_bytes(cargo)) == OK:
+		burlap.resize(112,roundi(112.0*burlap.get_height()/burlap.get_width()),Image.INTERPOLATE_BILINEAR)
+		_sack = _filtered(burlap)
 
 
 func _filtered(source: Image) -> Texture2D:
@@ -127,6 +135,10 @@ func project_point(pixel: Vector2, distance: float) -> Vector2:
 	return CENTER + Vector2(point.x,-point.y)*FOCAL/(-point.z)
 
 
+func storm_wind(wind: float) -> float:
+	return lerpf(wind,-1.14+0.26*wind,shower)
+
+
 func sample(place: int, hours: float, wind: float, hang: float) -> void:
 	var frame := floori(24.0*hours)
 	if frame==_frame and place==stop:
@@ -140,10 +152,14 @@ func sample(place: int, hours: float, wind: float, hang: float) -> void:
 	age = passage(visit_time,place)
 	var squall := fposmod(visit_time,27.0)
 	shower = smoothstep(0.55,2.4,squall)*(1.0-smoothstep(5.6,9.3,squall)) if place==1 else 0.0
+	fair_light = 0.0
+	if place==2:
+		for i in 3:
+			fair_light += _burn(i,hours)/3.0
 	_frame = frame
 	time = hours
 	stop = place
-	breeze = wind
+	breeze = storm_wind(wind)
 	_lamp = hang
 	queue_redraw()
 
@@ -156,22 +172,113 @@ func _draw() -> void:
 			_smoke(Vector2(241,250),Color(0.91,0.84,0.78,0.13))
 			_birds()
 			_fields()
+			_wheat()
+			_swallow()
 		1:
 			_smoke(Vector2(1118,223),Color(0.83,0.73,0.70,0.12))
 			_reflections()
 			_wharf()
 			_ferry_life()
+			_runoff()
 		2:
 			_bunting()
 			_birds()
 			_fair_lights()
 			_market()
+			_pass_by(false)
 		3:
 			_smoke(Vector2(321,334),Color(0.41,0.38,0.42,0.18))
 			_cinders()
 			_wall_watch()
 			_checkpoint()
+			_pass_by(true)
 	draw_set_transform(Vector2.ZERO)
+
+
+# Projection onto the silk, then attenuation of the lamp at the sill.
+# Sampled from the same walk as the figure. No independent shadow timer.
+func crossing_light() -> Vector3:
+	if stop<2:
+		return Vector3.ZERO
+	var t := fposmod(visit_time,17.0)
+	var fade := _pass_fade(t)
+	var distance := 22.0+84.0*t
+	if stop==2:
+		return Vector3(distance*0.82-76.0,fade*(1.0-smoothstep(202.0,341.0,distance)),0)
+	var gap := (distance-71.0)/209.0
+	return Vector3(distance,0,fade*_torch_burn()*exp(-gap*gap))
+
+
+func _torch_burn() -> float:
+	return 0.9+0.07*sin(13.0*time)+0.03*sin(19.0*time)
+
+
+func _pass_fade(t: float) -> float:
+	return smoothstep(0.0,0.5,t)*(1.0-smoothstep(4.0,5.4,t))
+
+
+func _pass_by(sentry: bool) -> void:
+	# One pass on the apron outside the tent. The layer sits behind the
+	# dealer's sleeve, so the torch must die away before the far cuff.
+	var t := fposmod(visit_time,17.0)
+	var role := GUARD if sentry else MEDIC
+	if t>5.4 or not _cels.has(role):
+		return
+	var facing := -1.0 if sentry else 1.0
+	var foot := Vector2(640.0+facing*(84.0*t-618.0),453)
+	var unit := size/Vector2(1280,720)
+	var anchor := project_point(foot,15.0)*unit
+	var pixels := unit*_view.basis.x.length()*Vector2(facing,1)
+	var stride := 84.0*t/85.0
+	var bob := 1.9*cos(TAU*stride*2.0)
+	var fade := _pass_fade(t)
+	var scale_px := (144.0 if sentry else 136.0)/78.0
+	# Keep the burning end above the nearer table candles in projection.
+	var flame := Vector2(53+2.5*sin(TAU*stride),-170+bob)
+	var burn := _torch_burn()
+	draw_set_transform(anchor,0,pixels*Vector2(52,8))
+	draw_circle(Vector2.ZERO,1.0,Color(0.10,0.06,0.08,0.48*fade))
+	draw_set_transform(anchor,0,pixels)
+	if sentry:
+		# Shaft disappears behind the shield, on the off hand.
+		var hand := Vector2(30,-67+bob)
+		_dash(hand,flame,Color(0.17,0.09,0.08,fade),5.0)
+		_dash(hand+Vector2(1,0),flame+Vector2(1,0),Color(0.8,0.39,0.15,fade),1.5)
+		_glow(flame,93,Color(1,0.34,0.045,0.43*burn*fade))
+	elif _sack!=null:
+		draw_set_transform(anchor+Vector2(-25,-91+bob)*pixels,0.13+sin(TAU*stride)*0.04,pixels)
+		draw_texture_rect(_sack,Rect2(-47,-28,78,60),false,Color(1.05,0.83,0.65,fade))
+	var tone := Color(0.85+0.31*burn,0.88,0.84,fade) if sentry else Color(1.09,0.88,0.65,fade)
+	draw_set_transform(anchor,0,pixels*scale_px)
+	draw_texture(_pose(role,true,stride),Vector2(-48,-93),tone)
+	if sentry:
+		draw_set_transform(anchor+flame*pixels,0,pixels)
+		_hand_torch(burn,fade)
+
+
+func _hand_torch(burn: float, fade: float) -> void:
+	var amber := Color(1,0.37,0.025,fade)
+	var heart := Color(1,1,0.74,fade)
+	_glow(Vector2(-22,18),61,Color(1,0.43,0.055,0.28*fade*burn))
+	_glow(Vector2(0,-7),34,Color(1,0.45,0.04,0.60*fade*burn))
+	for i in 4:
+		var edge := Vector2(5.7-0.6*i,-1.6+0.2*i)
+		var p := Vector2(-0.68*i,2.1*i)
+		_dash(p-edge,p+edge,Color(0.73-0.13*i,0.28-0.05*i,0.07,fade),2.3)
+	for i in 3:
+		var phase := 14*time+2.1*i
+		var x := 3.6*(i-1)
+		var top := Vector2(x*2.0-7.0*breeze+4.0*sin(phase),(-29.0+9*absf(x/3.6)+3*sin(phase))*burn)
+		var mid := Vector2(x-2.7*breeze+2*cos(phase),0.44*top.y)
+		var root := Vector2(x,0)
+		var a := mid-Vector2(3.3,0)
+		var b := mid+Vector2(3.3,0)
+		draw_primitive([a,top,b,root],[amber,Color(amber,0.38*fade),amber,heart],[])
+		draw_primitive([root-Vector2(2,0),mid,root+Vector2(2,0)],[heart,amber,heart],[])
+	for i in 7:
+		var u := fposmod(time*1.48+0.383*i,1.0)
+		var p := Vector2((24.0-9*breeze)*u+5*sin(time*6.2+i),-13-35*u)
+		_dash(p,p+Vector2(-1,2.7),Color(amber,(1.0-u)*fade),1.37)
 
 
 func _ground_point(p: Vector2) -> Vector2:
@@ -329,6 +436,11 @@ func _bunting() -> void:
 		draw_line(cord[i-1],cord[i],dyes[i%3].lightened(0.18),1.2,true)
 
 
+func _burn(index: int, clock: float) -> float:
+	var wick := smoothstep(0.6,1.34,visit_time-1.54*index)
+	return wick*(0.95+0.065*sin(clock*9.3+index)+0.045*cos(clock*12.7-index))
+
+
 func _fair_lights() -> void:
 	# The far end is tied to the flagstaff. The three lanterns catch in
 	# succession and stay lit when the stall reopens on the next passage.
@@ -347,9 +459,7 @@ func _fair_lights() -> void:
 		var scale_px := (1.0-0.14*i)*_view.basis.x.length()
 		var angle := 0.094*breeze+0.104*sin(time*(2.95+i*0.22)+i*1.6)
 		draw_set_transform(hook*unit,angle,unit*scale_px)
-		var wick := smoothstep(0.6,1.34,visit_time-1.54*i)
-		var burn := wick*(0.95+0.065*sin(time*9.3+i)+0.045*cos(time*12.7-i))
-		_fair_lantern(burn)
+		_fair_lantern(_burn(i,time))
 
 
 func _fair_lantern(burn: float) -> void:
@@ -579,6 +689,62 @@ func _birds() -> void:
 			draw_primitive([elbow,tip,tip.lerp(edge,0.45)+Vector2(0,span),edge],[body,body,body,body],[])
 
 
+func _swallow() -> void:
+	# Dive and pull up in the right opening. The outer primaries lag the
+	# shoulder and the tail scissors open when banking to climb.
+	var u := (fposmod(visit_time,16.0)-1.05)/2.44
+	if u<0.0 or u>1.0:
+		return
+	var pos := Vector2(1270-454*u,254+41*sin(PI*u)-18*u)
+	var unit := size/Vector2(1280,720)
+	var span := (0.78+0.51*sin(PI*u))*_view.basis.x.length()
+	draw_set_transform(project_point(pos,14.8)*unit,-0.40*cos(PI*u)+0.04,unit*span)
+	var ink := Color("191524")
+	var blue := Color("383547")
+	var tail := 3.4+5.7*smoothstep(0.38,0.87,u)
+	var beat := u*TAU*10
+	var flight := 1.0-smoothstep(0.21,0.43,u)+smoothstep(0.56,0.68,u)
+	for side: float in [-1.0,1.0]:
+		var elbow := Vector2(1.1+4.5*side,-3-10*sin(beat)*flight+7.2*side)
+		var tip := elbow+Vector2(14.0+3.2*side,13*side-14*sin(beat-0.78)*flight)
+		var edge := elbow+Vector2(7.3,1.0)
+		draw_primitive([Vector2(-5,-1),elbow,edge,Vector2(7,2)],[ink,blue,ink,ink],[])
+		draw_primitive([elbow,tip,edge],[blue,ink,ink],[])
+		draw_primitive([Vector2(5,1),Vector2(28,tail*side),Vector2(12,1)],[blue,ink,ink],[])
+	draw_primitive([Vector2(-12,0),Vector2(-5,-4),Vector2(15,1),Vector2(-3,4)],[ink,blue,ink,ink],[])
+	draw_primitive([Vector2(-10,1),Vector2(10,1),Vector2(-3,4.4)],[Color("c57948"),Color("8d7467"),Color("f7da9e")],[])
+	draw_circle(Vector2(-8,-1),3.5,ink)
+	_dash(Vector2(-11,0),Vector2(-7,2.5),Color("a54c30"),2.2)
+	_dash(Vector2(-10,-1),Vector2(-15,0),ink,1.5)
+
+
+func _wheat() -> void:
+	# Alternating spikelets on a curved stem. Each loose ear spins around
+	# its weighted head, while the lighter straw trails the gust.
+	var unit := size/Vector2(1280,720)
+	for i in 5:
+		var seed := 2.38*i
+		var u := fposmod(visit_time/(4.6+0.6*sin(seed))+0.39*i,1.0)
+		var x := (140.0 if i%2==0 else 1010.0)+135*u+28*sin(seed+u*8)+23*breeze
+		var y := 135+295*u+24*sin(seed+11*u)
+		var roll := seed+u*(8.8+3*cos(seed))+0.81*breeze
+		var span := (0.81+0.26*cos(seed))*_view.basis.x.length()
+		draw_set_transform(project_point(Vector2(x,y),13.8)*unit,roll,unit*span)
+		var alpha := smoothstep(0.0,0.18,u)*(1.0-smoothstep(0.82,1.0,u))
+		var straw := Color(0.89,0.64,0.29,alpha)
+		var light := Color(1,0.84,0.46,alpha)
+		_dash(Vector2(-17,2),Vector2(-5,0),straw,1.1)
+		_dash(Vector2(-5,0),Vector2(14,0),light,1.2)
+		for j in 9:
+			var side := -1.0 if j%2==0 else 1.0
+			var root := Vector2(-5.0+1.54*j,0)
+			var ear := root+Vector2(4.6,side*(2.8-0.13*j))
+			var h := root.lerp(ear,0.44)
+			draw_primitive([root,h+Vector2(0,1.44),ear,h-Vector2(0,1.44)],
+				[Color(0.51,0.27,0.09,alpha),straw,light,light],[])
+			_dash(ear,ear+Vector2(5.7,side*1.78),light,0.76)
+
+
 func _smoke(origin: Vector2, tone: Color) -> void:
 	origin = project_point(origin,18.0 if stop==3 else 36.0)
 	for i in 23:
@@ -589,21 +755,84 @@ func _smoke(origin: Vector2, tone: Color) -> void:
 
 func _atmosphere() -> void:
 	var power := 0.92+0.05*sin(time*6.8)+0.03*cos(time*14.7)
-	var halo := project_point(Vector2(141+_lamp*115,207),13.32)
+	var halo := project_point(Vector2(141+sin(_lamp)*115,207),13.32)
 	_glow(halo,70.0,Color(1,0.52,0.13,(0.11+0.068*stop)*power))
-	if stop<3:
-		for i in 3:
-			var top := project_point(Vector2(950+36*i+7*breeze,157),105.0)
-			var end := top+Vector2(-172+14*i,294)
-			var beam := Color(1,0.84,0.55,0.069*power)
-			draw_polygon(PackedVector2Array([top,top+Vector2(12,0),end+Vector2(44,0),end]),
-				PackedColorArray([beam,beam,Color(beam,0),Color(beam,0)]))
+	if stop==0 or stop==3:
+		_windborne()
 	for i in 67:
 		var a := float(i)
 		var x := fposmod(a*117.2+time*7.3+7*breeze+9*sin(time+a),1280)
 		var y := 172+fposmod(a*47.2-time*3.8+11*sin(1.34*time+a),329)
 		var glow := (0.24+0.17*sin(a+time*1.31))*power
-		_glow(project_point(Vector2(x,y),14.0),0.84+0.63*absf(sin(a*3.41)),Color(1,0.82,0.53,glow*1.3))
+		_glow(project_point(Vector2(x,y),14.0),0.84+0.63*absf(sin(a*3.41)),Color(1,0.82,0.53,glow*1.3*(1.0-shower)))
+
+
+func _runoff() -> void:
+	# Release from low scallops behind the braid, then accelerate under
+	# gravity. Keep the short trails in the openings, away from the dealer.
+	if shower<=0.0:
+		return
+	draw_set_transform(Vector2.ZERO,0,size/Vector2(1280,720))
+	for i in 16:
+		var root: Vector2 = [Vector2(215,151),Vector2(375,138),Vector2(903,138),Vector2(1066,150)][i%4]
+		var fall := fposmod(visit_time+i*0.261,0.84+0.08*sin(3.21*i))
+		var distance := 545.0*fall*fall
+		var p := root+Vector2(8.0*sin(4.8*i)-43.0*fall*fall,distance)
+		var tip := project_point(p,12.94)
+		var fade := shower*(1.0-smoothstep(184.0,275.0,distance))
+		_dash(tip,tip+Vector2(1.2*fall,-1.6-17*fall),Color(0.72,0.86,1,0.54*fade),1.38)
+		_dash(tip,tip+Vector2(0,-2.7),Color(0.97,0.99,1,0.86*fade),2.1)
+	# At the two low corners the runoff breaks into beads. Each bead
+	# starts its own short crown on contact with the water, not a timer.
+	for corner in 2:
+		var lip := Vector2(181 if corner==0 else 1161,148)
+		for i in 13:
+			var seed := 2.37*i+4.13*corner
+			var fall := fposmod(visit_time+0.082*i+0.03*sin(seed)+0.2*corner,1.066)
+			var duration := 0.715+0.011*cos(seed)
+			var u := minf(fall/duration,1.0)
+			var drift := 28.0*breeze+6.0*cos(seed*4.1)
+			var p := lip+Vector2(2.8*sin(seed)+drift*u*u,545.0*duration*duration*u*u)
+			var at := project_point(p,12.94)
+			var pulse := (0.76+0.24*cos(seed))*shower
+			if fall<duration:
+				var tail := Vector2(-drift/278.0,-1.0)*(4.0+31.0*u)
+				_dash(at,at+tail,Color(0.49,0.71,0.84,0.45*pulse),2.3+1.2*(1.0-u))
+				_dash(at,at+tail*0.57,Color(0.91,0.96,1,0.86*pulse),1.38)
+				_dash(at,at+Vector2(0,-2),Color(1,1,1,pulse),2.8)
+				continue
+			var life := (fall-duration)/0.315
+			if life>=1.0:
+				continue
+			var water := Color(0.87,0.95,1.0,pulse*(1.0-life))
+			var rim := Vector2(2+life*16.0,0)
+			_dash(at-rim,at+rim,water,1.48)
+			for side: float in [-1.0,1.0]:
+				var arc := 14.0+9.0*sin(seed*side)
+				var speed := side*(19.0+9.0*cos(seed))+4.0*breeze
+				var drop := at+Vector2(life*speed,-4.0*arc*life*(1.0-life))
+				var trail := Vector2(speed,4.0*arc*(2.0*life-1.0))
+				_dash(drop,drop-trail*0.097,water,1.78)
+
+
+func _windborne() -> void:
+	# Chaff tumbles down through the openings. Ash rises on the updraft
+	# from the two braziers. Both remain behind the table and its HUD.
+	var ash := stop==3
+	for i in 32:
+		var seed := 4.67*i
+		var u := fposmod(visit_time*(0.18+0.05*sin(seed))+0.386*i,1.0)
+		var x := 175.0+935.0*(i%2)+80.0*sin(seed)+62.0*(u-0.5)
+		x += 17.0*sin(10*u+seed)+14*breeze
+		var y := (390.0-252*u if ash else 150.0+256*u)+14.0*cos(14*u+seed)
+		var point := project_point(Vector2(x,y),12.7)
+		var angle := seed+u*(12+6*cos(seed))
+		var shaft := Vector2.from_angle(angle)*(2.4+1.7*sin(seed+u*12))
+		var alpha := sin(PI*u)*(0.62+0.32*cos(angle))
+		var color := Color("bea69a") if ash else Color("ffd382")
+		if ash and i%3==0:
+			color = Color("ff8635")
+		_dash(point-shaft,point+shaft,Color(color,alpha),1.3+0.84*cos(angle))
 
 
 # A ferryman leaves the wharf by lantern light. The water is still visible

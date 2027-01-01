@@ -5,12 +5,15 @@ const VIGIL := preload("res://scripts/battle/ossuary_vigil.gd")
 const IRON_WORKS := preload("res://scripts/battle/iron_wall_works.gd")
 const THEATRE_LOFT := preload("res://scripts/battle/theatre_loft.gd")
 const LIVING_PROFILE := preload("res://scripts/battle/living_arena_profile.gd")
+const LABORATORY_SHADER := preload("res://shaders/laboratory_v2.gdshader")
 const GUARD_SEAL := preload("res://shaders/crypt_seal.gdshader")
 const PATROL_WATCH := preload("res://shaders/patrol_watch.gdshader")
 const LIVING_SHADER := preload("res://shaders/living_arena.gdshader")
 const SQUARE_SHADER := preload("res://shaders/firing_square.gdshader")
 const COURT_SHADER := preload("res://shaders/court_of_the_mute.gdshader")
 var _court: CourtVerdictController
+var _laboratory: LaboratoryHazardController
+const LAB_IDLE := Vector2(0.0, -1.0)
 var living_enabled := true
 var living_motion_v5 := false
 var living_paused := false
@@ -332,6 +335,25 @@ func on_grave_bell_heal(_source: BattleUnit, _recipient: BattleUnit, amount: flo
 		grave_bell.strike()
 
 
+func bind_laboratory(controller: LaboratoryHazardController) -> void:
+	# Sample the new hazard state on the frame it is drawn, including after F6 art swaps.
+	_laboratory = controller
+	process_priority = controller.process_priority + 1
+
+
+func _sync_laboratory() -> void:
+	# No visual cooldown. Only a real cast zone opens the pressure valve.
+	var reaction := LAB_IDLE
+	if is_instance_valid(_laboratory) and _laboratory.running:
+		if _laboratory.phase == LaboratoryHazardController.WARNING and is_instance_valid(_laboratory.alchemist) and _laboratory.alchemist.alive:
+			reaction.x = clampf(1.0 - _laboratory.remaining / LaboratoryHazardController.WARNING_SECONDS, 0.0, 1.0)
+		for zone in _laboratory.zones:
+			if not zone.spill:
+				reaction.y = LaboratoryHazardController.ACTIVE_SECONDS - float(zone.remaining)
+				break
+	living_material.set_shader_parameter("reaction", reaction)
+
+
 func bind_court(controller: CourtVerdictController) -> void:
 	_court = controller
 
@@ -411,6 +433,11 @@ func _configure_living_arena() -> void:
 		living_material.shader = GUARD_SEAL
 		living_material.set_shader_parameter("source_plate", texture)
 		living_material.set_shader_parameter("strike_at", -10.0)
+	elif arena_id == ARENA_CRYPT and texture != null and texture == runtime_textures.get(LABORATORY_PLATE_PATH):
+		living_material = ShaderMaterial.new()
+		living_material.shader = LABORATORY_SHADER
+		living_material.set_shader_parameter("source_plate", texture)
+		living_material.set_shader_parameter("reaction", LAB_IDLE)
 	elif not living_profile_id.is_empty():
 		var profile: Dictionary = LIVING_PROFILE.PROFILES[living_profile_id]
 		living_material = ShaderMaterial.new()
@@ -555,6 +582,11 @@ func start_living_wave_two() -> void:
 
 func set_living_enabled(enabled: bool) -> void:
 	living_enabled = enabled
+	if living_material != null and living_material.shader == LABORATORY_SHADER and not living_paused:
+		if enabled and not living_finished:
+			_sync_laboratory()
+		else:
+			living_material.set_shader_parameter("reaction", LAB_IDLE)
 	if not enabled and living_material != null and living_material.shader == GUARD_SEAL:
 		living_material.set_shader_parameter("strike_at", -10.0)
 	if iron_works != null:
@@ -610,6 +642,8 @@ func finish_living_arena(won: bool = false) -> void:
 		last_tower.sync_motion(living_enabled, true)
 	if living_material != null and living_material.shader == COURT_SHADER:
 		living_material.set_shader_parameter("scales", Vector3.ZERO)
+	if living_material != null and living_material.shader == LABORATORY_SHADER:
+		living_material.set_shader_parameter("reaction", LAB_IDLE)
 	if pasture != null:
 		pasture.sync_motion(living_enabled, true)
 	if procession != null:
@@ -635,6 +669,8 @@ func advance_living(delta: float) -> void:
 	living_material.set_shader_parameter("elapsed", living_elapsed)
 	if living_material.shader == COURT_SHADER:
 		_sync_court()
+	elif living_material.shader == LABORATORY_SHADER:
+		_sync_laboratory()
 	if _reaction_age < REACTION_DURATION:
 		_reaction_age = minf(_reaction_age + delta, REACTION_DURATION)
 		var envelope := smoothstep(0.0, 0.23, _reaction_age) * (1.0 - smoothstep(0.23, REACTION_DURATION, _reaction_age))
