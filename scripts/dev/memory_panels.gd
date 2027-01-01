@@ -59,10 +59,7 @@ var _age := 0.0
 var _header: Label
 var _blocked: Control
 var _signature: Control
-var _surface: Control
 var _chapter: Control
-var _turn: Tween
-var _sigil: Control
 
 func _build_reader() -> void:
 	if variant == Style.ORIGINAL:
@@ -73,7 +70,7 @@ func _build_reader() -> void:
 	var gallery := variant == Style.GALLERY
 	# Keep the panel independent from the glass. All positions are on the
 	# inherited 1280x720 canvas. All hit testing goes to the base handlers.
-	_surface = _paint_layer(_base_draw)
+	_paint_layer(_base_draw)
 	var shader := Shader.new()
 	shader.code = BANNER_SHADER
 	_scene.shader = shader
@@ -88,6 +85,10 @@ func _build_reader() -> void:
 	_inscription = _label("Память не меняет прошлого.\nОна возвращает ему лица.", Rect2(653,172,528,62),22,INK if folio else BONE,true)
 	_inscription.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_inscription.position.y = 175 if folio else (149 if panorama else 224)
+	if gallery:
+		_inscription.text = _inscription.text.replace("\n"," ")
+		_inscription.add_theme_font_size_override("font_size",19)
+		_place(_inscription,Rect2(631,224,584,34))
 	_chapter = _paint_layer(_decoration)
 	var header_area := Rect2(636,70,406,32) if folio else (Rect2(609,18,420,35) if panorama else Rect2(622,20,420,40))
 	_header = _label("ВИТРАЖ ПАМЯТИ",header_area,22 if folio else (24 if panorama else 28),RUBRIC if folio else BRASS,true)
@@ -98,6 +99,8 @@ func _build_reader() -> void:
 	_center_y(_header)
 	heading = _label("%d / 24"%profile.unlocked.size(),Rect2(1068,header_area.position.y,103,header_area.size.y),20,RUBRIC if folio else BRASS,true)
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	if gallery:
+		heading.position.x -= 33
 	_center_y(heading)
 	if not profile.error_message.is_empty():
 		heading.text = "Сбой записи"
@@ -139,7 +142,7 @@ func _build_reader() -> void:
 	title_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_center_y(title_label)
 	reader = RichTextLabel.new()
-	_place(reader,Rect2(647,327,535,147) if folio else (Rect2(628,344,600,141) if panorama else Rect2(632,355,585,127)))
+	_place(reader,Rect2(647,327,535,147) if folio else (Rect2(628,344,600,141) if panorama else Rect2(632,355,560,127)))
 	reader.bbcode_enabled = true
 	reader.focus_mode = Control.FOCUS_ALL
 	reader.add_theme_font_override("normal_font",serif)
@@ -147,7 +150,7 @@ func _build_reader() -> void:
 	reader.add_theme_constant_override("normal_line_separation",4)
 	canvas.add_child(reader)
 	_signature = _paint_layer(_quote_draw)
-	_line = _label("",Rect2(685,490,485,60) if folio else (Rect2(702,499,514,65) if panorama else Rect2(628,494,585,56)),20,RUBRIC if folio else BRASS,true)
+	_line = _label("",Rect2(685,490,446,60) if folio else (Rect2(702,499,514,65) if panorama else Rect2(628,494,570,56)),20,RUBRIC if folio else BRASS,true)
 	_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if gallery else HORIZONTAL_ALIGNMENT_LEFT
 	_center_y(_line)
 	var italic := serif.duplicate() as SystemFont
@@ -271,16 +274,38 @@ func _base_draw(layer: Control) -> void:
 	layer.draw_rect(panel_rect,Color("09090a"))
 	if variant==Style.FOLIO:
 		layer.draw_texture_rect_region(BOOK,panel_rect,Rect2(775,0,761,864),Color(0.88,0.86,0.82))
-		layer.draw_rect(Rect2(576,0,704,57),Color(0.03,0.01,0.01,0.79))
+		# Let the page engraving fade into clean paper under the folio numbers.
+		_paper(layer,Rect2(844,427,368,188),60,0.95)
+		_paper(layer,Rect2(1034,65,175,42),17,0.86)
+		layer.draw_rect(Rect2(576,0,704,57),Color(0.03,0.01,0.01,0.97))
 		layer.draw_rect(Rect2(576,639,704,81),Color(0.048,0.013,0.013,0.82))
 	elif variant==Style.GALLERY:
 		layer.draw_texture_rect_region(LEATHER,panel_rect,Rect2(640,0,640,720),Color(0.88,0.92,1))
+		for i in 100:
+			layer.draw_rect(Rect2(1080+i*1.5,305,1.5,248),Color(0.06,0.045,0.045,0.8*sin(i*PI/100)))
 		layer.draw_rect(Rect2(576,643,704,77),Color(0.02,0.014,0.01,0.64))
 	else:
 		for i in 72:
 			var depth := float(i)/72.0
 			layer.draw_rect(Rect2(576,i*10,704,10),Color("141b22").lerp(Color("080a0f"),depth))
-		layer.draw_texture_rect_region(LEATHER,Rect2(576,270,704,450),Rect2(695,90,420,500),Color(0.43,0.59,0.75,0.40))
+		layer.draw_texture_rect_region(LEATHER,Rect2(576,0,704,720),Rect2(695,90,420,500),Color(0.43,0.59,0.75,0.24))
+
+func _paper(layer: Control,rect: Rect2,edge: float,opacity: float) -> void:
+	var xs := [0.0,edge,rect.size.x-edge*0.6,rect.size.x]
+	var ys := [0.0,edge,rect.size.y-edge*0.3,rect.size.y]
+	for row in 3:
+		for col in 3:
+			var points := PackedVector2Array()
+			var colors := PackedColorArray()
+			var uv := PackedVector2Array()
+			for offset in [Vector2i.ZERO,Vector2i.RIGHT,Vector2i.ONE,Vector2i.DOWN]:
+				var x: int = col+offset.x
+				var y: int = row+offset.y
+				var p := Vector2(xs[x],ys[y])
+				points.append(rect.position+p)
+				colors.append(Color(0.88,0.86,0.82,opacity if x in [1,2] and y in [1,2] else 0.0))
+				uv.append((Vector2(890,269)+p)/BOOK.get_size())
+			layer.draw_polygon(points,colors,uv,BOOK)
 
 func _decoration(layer: Control) -> void:
 	if variant==Style.FOLIO:
@@ -291,9 +316,9 @@ func _decoration(layer: Control) -> void:
 		var gold := Color("aa854e")
 		layer.draw_line(Vector2(601,54), Vector2(1254,54),Color(0.71,0.56,0.32,0.44),1,true)
 		_line_wings(layer,928,323,224,gold,6)
-		layer.draw_texture_rect_region(MOON,Rect2(911,193,34,37),Rect2(168,0,69,66),Color(1,0.86,0.64,0.92))
 		# Candle motes are restricted to the strip above the story text.
 		if _illustration.visible:
+			layer.draw_texture_rect_region(MOON,Rect2(911,193,34,37),Rect2(168,0,69,66),Color(1,0.86,0.64,0.92))
 			for i in 28:
 				var rise := fmod(_tick*(0.13+0.03*(i%4))+i*0.35,1.0)
 				var x := 613.0+fposmod(i*79.39,625.0)+8*sin(i+rise*3)
@@ -301,8 +326,9 @@ func _decoration(layer: Control) -> void:
 		_line_wings(layer,928,640,276,Color("6c553a"),3)
 	else:
 		_line_wings(layer,924,61,292,Color("8d683a"),4)
-		for y in range(50):
-			layer.draw_rect(Rect2(626,247+y,594,1),Color(0.02,0.014,0.02,0.92*y/50.0))
+		if _illustration.visible:
+			for y in range(50):
+				layer.draw_rect(Rect2(626,247+y,594,1),Color(0.02,0.014,0.02,0.92*y/50.0))
 		_fillets(layer,Rect2(626,161,594,136),Color("977442"),9)
 		_line_wings(layer,923,487,283,Color("80613a"),4)
 
@@ -370,11 +396,23 @@ func _missing_draw(layer: Control) -> void:
 	layer.draw_rect(Rect2(c-Vector2(8,3),Vector2(16,12)),ink)
 	layer.draw_circle(c+Vector2(0,1),2.0,Color("d3ab69") if variant==Style.FOLIO else Color("161112"))
 
+func _seal(layer: Control,center: Vector2,radius: float) -> void:
+	var points := PackedVector2Array()
+	var uv := PackedVector2Array()
+	for n in 48:
+		var u := Vector2.from_angle(TAU*n/48)
+		points.append(center+radius*u)
+		uv.append((Vector2(640,671)+u*27.0)/LEATHER.get_size())
+	layer.draw_circle(center+Vector2(0,1),radius+1,Color(0.17,0.04,0.01,0.61),true,-1,true)
+	layer.draw_polygon(points,PackedColorArray([Color.WHITE]),uv,LEATHER)
+	layer.draw_arc(center,radius-1,0,TAU,48,Color("6f291f"),1.3,true)
+
 func _quote_draw(layer: Control) -> void:
+	if _line.text.is_empty():
+		return
 	if variant==Style.FOLIO:
-		var box := Rect2(628,492,51,56)
-		layer.draw_texture_rect_region(LEATHER,box,Rect2(601,640,79,80))
-		layer.draw_texture_rect_region(MOON,Rect2(643,504,23,23),Rect2(168,0,69,66),Color("e7b56d"))
+		_seal(layer,Vector2(654,519),21)
+		layer.draw_texture_rect_region(MOON,Rect2(643,507,23,23),Rect2(168,0,69,66),Color("e7b56d"))
 	elif variant==Style.LANDSCAPE:
 		_portrait(layer,Vector2(669,528),24,0,true)
 		layer.draw_line(Vector2(704,490),Vector2(1212,490),Color("675039"),1,true)
@@ -397,7 +435,7 @@ func _diamond(button: Button,index: int,opened: bool) -> void:
 	var c := button.size*0.5
 	if variant==Style.FOLIO:
 		if active:
-			button.draw_texture_rect_region(LEATHER,Rect2(1,1,42,42),Rect2(608,640,64,65))
+			_seal(button,c,20)
 		elif over:
 			button.draw_circle(c,16.0,Color(0.41,0.18,0.05,0.22))
 		if not opened: button.draw_line(c+Vector2(-10,8),c+Vector2(10,-8),Color("705336"),1.2,true)

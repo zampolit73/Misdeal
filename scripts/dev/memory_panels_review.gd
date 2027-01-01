@@ -60,6 +60,10 @@ func _verify(item: Dictionary) -> void:
 		assert(not viewer.title_label.text.to_lower().contains(str(item.title_ru).to_lower()))
 		assert(not viewer.reader.get_parsed_text().contains(item.memory_ru))
 		assert(not viewer.full_button.visible)
+		if code != "A":
+			assert(viewer._inscription.position.y + viewer._inscription.get_line_height()*viewer._inscription.get_line_count() < viewer.section_label.position.y)
+	if code != "A":
+		assert(viewer.reader.get_content_height() <= viewer.reader.size.y)
 	print("PANEL_OK ", code, " ", item.id, " ", viewer.reader.get_content_height(), "/", viewer.reader.size.y)
 
 
@@ -80,6 +84,21 @@ func _compact_pass() -> void:
 		_verify(item)
 		if capture:
 			_capture(item)
+	for key in viewer.tabs:
+		viewer.tabs[key].pressed.emit()
+		await _frames(2)
+		assert(viewer.group == key)
+		var ending: String = viewer._sequence.back().id
+		viewer.fragments[ending].pressed.emit()
+		await _frames(2)
+		assert(viewer.selected_id == ending)
+		viewer.closure_button.pressed.emit()
+		await _frames(2)
+		assert(viewer.title_label.text == "Целая история" and not viewer.reader.get_parsed_text().is_empty())
+	viewer.full_button.pressed.emit()
+	await _frames(2)
+	assert(viewer.title_label.text == "Когда стекло стало целым" and not viewer.reader.get_parsed_text().is_empty())
+	print("PANEL_NAV_OK ",code)
 	viewer._select(catalog[1])
 	viewer.next.pressed.emit()
 	assert(viewer.selected_id == "SG03")
