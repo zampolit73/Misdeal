@@ -154,6 +154,69 @@ func _is_zero(bytes: PackedByteArray) -> bool:
 	zero.resize(bytes.size())
 	return bytes == zero
 
+func test_gallows_wind_is_per_volley_and_respects_the_battle_clock() -> void:
+	var node := BACKDROP.new()
+	add_child_autofree(node)
+	node.set_arena_id("gallows")
+	assert_same(node.living_material.shader, BACKDROP.LIVING_SHADER)
+	node.set_arena_id("gallows", "gallows_volley")
+	var wind := node.living_material
+	assert_same(wind.shader, BACKDROP.GALLOWS_WIND)
+	node.advance_living(0.5)
+	node.on_gallows_shot(null, null)
+	node.advance_living(0.1)
+	node.on_gallows_shot(null, null)
+	assert_eq(wind.get_shader_parameter("volley_at"), 0.5, "The second arrow cannot reset the gust")
+	node.advance_living(1.2)
+	node.set_living_paused(true)
+	node.on_gallows_shot(null, null)
+	assert_eq(wind.get_shader_parameter("volley_at"), 0.5)
+	node.set_living_paused(false)
+	node.on_gallows_shot(null, null)
+	assert_almost_eq(float(wind.get_shader_parameter("volley_at")), 1.8, 0.0001)
+	node.set_living_enabled(false)
+	node.on_gallows_shot(null, null)
+	assert_null(node.material)
+	node.set_living_enabled(true)
+	assert_lt(float(wind.get_shader_parameter("volley_at")), 0.0)
+	node.finish_living_arena()
+	node.on_gallows_shot(null, null)
+	assert_lt(float(wind.get_shader_parameter("volley_at")), 0.0)
+	node.set_arena_id("gallows")
+	assert_same(node.living_material.shader, BACKDROP.LIVING_SHADER)
+
+
+func test_gallows_stacked_archers_keep_both_faces_clear() -> void:
+	RunState.reset_run()
+	RunState.choose_protagonist("ranger")
+	RunState.active_card_id = "gallows_volley"
+	RunState.select_encounter("res://resources/encounters/gallows_volley.tres")
+	RunState.combat_formation_by_card["gallows_volley"] = 0
+	var battle := load("res://scenes/battle/battle.tscn").instantiate() as Control
+	add_child_autofree(battle)
+	var archers: Array[BattleUnit] = []
+	for unit: BattleUnit in battle.units:
+		if unit.visual_role == "bone_archer":
+			archers.append(unit)
+			assert_true(unit.diagnostic_attack.is_connected(battle.battle_backdrop.on_gallows_shot))
+	assert_eq(archers.size(), 2)
+	# Reproduce the standard and alternate 60 Hz captures at sample 307.
+	for gap in [Vector2(2, 52), Vector2(48, 45)]:
+		archers[0].position = Vector2(870, 453)
+		archers[1].position = archers[0].position + gap
+		battle._layout_unit_captions()
+		var face := Rect2(849, 391, 37, 34)
+		var bar := archers[1].health_bar.get_global_rect()
+		assert_gt(bar.position.x - 15.0, face.end.x, "Clear the skull including the badge")
+		assert_true(archers[1]._health_leader.visible)
+		var start := archers[1].global_position + archers[1]._health_leader.points[0]
+		assert_false(face.has_point(start))
+	archers[1].position.x += 150.0
+	battle._layout_unit_captions()
+	assert_eq(archers[1].health_bar.position, archers[1].health_bar_anchor)
+	assert_false(archers[1]._health_leader.visible)
+
+
 func test_delta_pause_finish_and_disable_are_safe() -> void:
 	var node := BACKDROP.new()
 	add_child_autofree(node)

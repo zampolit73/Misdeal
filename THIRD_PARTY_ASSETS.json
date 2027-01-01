@@ -1444,6 +1444,22 @@
   ],
   "new_resources": [
     {
+      "id": "arena-gallows-volley-wind-v2",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project",
+      "revision": "bd2689411275966df36e796fa9e0df549dff3a9b",
+      "obtained_on": "2027-01-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/arena_scale_pass/gallows_volley_v2.md",
+      "rights_review": "Original project shader for the registered Gallows Volley V1 artwork. Revision is the Git blob of the shader. No new assets from external sources or shader includes.",
+      "files": {
+        "shaders/gallows_wind.gdshader": "36c3b518ce9b210d28a7409d134d7d797ebfb26e6255d9b9cae2042a6ee40f59"
+      }
+    },
+    {
       "id": "arena-defiled-laboratory-v2",
       "status": "verified",
       "origin": "original",

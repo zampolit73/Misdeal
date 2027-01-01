@@ -786,6 +786,8 @@ func _spawn_unit(
 		unit.diagnostic_attack.connect(battle_backdrop.on_square_release)
 	if team == 1 and encounter.encounter_id == "graveyard_ambush" and unit.visual_role == "bone_archer":
 		unit.diagnostic_attack.connect(battle_backdrop.on_ambush_shot)
+	if team == 1 and encounter.encounter_id == "gallows_volley" and unit.visual_role == "bone_archer":
+		unit.diagnostic_attack.connect(battle_backdrop.on_gallows_shot)
 	if team == 1 and encounter.encounter_id == "crypt_guard" and unit.visual_role == "crypt_guard":
 		unit.diagnostic_attack.connect(battle_backdrop.on_guard_impact)
 	unit.health_critical.connect(_on_unit_health_critical)
@@ -1637,6 +1639,16 @@ func _caption_obstacles() -> Array[Rect2]:
 	return []
 
 
+# Reserve the two skulls through draw, release and recovery. Use stable
+# canvas bounds so changes of animation frame cannot make captions chatter.
+func _gallows_heads() -> Array[Rect2]:
+	var heads: Array[Rect2] = []
+	for unit in units:
+		if is_instance_valid(unit) and unit.alive and unit.team == 1 and unit.visual_role == "bone_archer":
+			heads.append(Rect2(unit.global_position + Vector2(-21, -62), Vector2(37, 34)))
+	return heads
+
+
 # Isolated presentation candidates may keep an enemy name and its HP
 # identity as one collision-resolved readout. Production keeps its lanes.
 func _join_enemy_caption(_unit: BattleUnit) -> bool:
@@ -1689,6 +1701,10 @@ func _layout_unit_captions() -> void:
 			return a.global_position.x < b.global_position.x
 		return a.get_instance_id() < b.get_instance_id())
 	var occupied: Array[Rect2] = _caption_obstacles()
+	var gallows_heads: Array[Rect2]
+	if encounter != null and encounter.encounter_id == "gallows_volley":
+		gallows_heads = _gallows_heads()
+		occupied.append_array(gallows_heads)
 	for unit in visible_units:
 		if not unit.health_bar.is_visible_in_tree():
 			continue
@@ -1698,8 +1714,18 @@ func _layout_unit_captions() -> void:
 		# Include the team badge in collision detection, not just the bar.
 		var desired := unit.global_position + _caption_shift(unit) + unit.health_bar_anchor - Vector2(15.0, 5.0)
 		var extent := unit.health_bar.size + Vector2(15.0, 10.0)
+		var leader_offset := Vector2.ZERO
+		if gallows_heads.size() > 1 and unit.visual_role == "bone_archer":
+			# Route the front archer's badge to the outside of the pair.
+			# Lead to its own shoulder, never back through the other face.
+			for head in gallows_heads:
+				if head.intersects(Rect2(desired, extent).grow(5.0)):
+					desired.x = maxf(desired.x + 68.0, head.end.x + 8.0)
+					desired.y += 20.0
+					leader_offset = Vector2(21, 48)
+					break
 		var chosen := _readout_rect(desired, extent, occupied, true)
-		unit.place_health_readout(chosen.position + Vector2(15.0, 5.0) - _caption_shift(unit))
+		unit.place_health_readout(chosen.position + Vector2(15.0, 5.0) - _caption_shift(unit), leader_offset)
 		occupied.append(chosen)
 	for unit in visible_units:
 		var label := unit.name_label
