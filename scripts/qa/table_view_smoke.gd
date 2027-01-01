@@ -36,6 +36,42 @@ func _check_counters(table: Node) -> void:
 		assert(caption.horizontal_alignment == HORIZONTAL_ALIGNMENT_LEFT and left + ink.x <= 91)
 
 
+# Compare the dressed waist in the current pose with the furthest point
+# of the wooden rail. The dealer pivot alone cannot detect a protruding lapel.
+func _check_waist(stage: Node, chair: MeshInstance3D) -> void:
+	var rim := stage.get_node("TurnedRim") as MeshInstance3D
+	var rail := rim.global_transform * rim.mesh.get_aabb()
+	var top := stage.get_node("ApprovedArtTabletop") as MeshInstance3D
+	var felt := top.global_transform * top.mesh.get_aabb()
+	assert(felt.position.z > rail.position.z and felt.position.z < -2.35)
+	assert((chair.global_transform * chair.mesh.get_aabb()).end.z < rail.position.z)
+	var rig: Skeleton3D = stage.body_study.rig
+	var nearest := -INF
+	for key: String in ["Mantle","Mantlet","Cowl","ShoulderWrap"]:
+		var panel := rig.get_node(key) as MeshInstance3D
+		var skin := panel.skin
+		var poses: Array[Transform3D] = []
+		for b in skin.get_bind_count():
+			var bone := skin.get_bind_bone(b)
+			if skin.get_bind_name(b) != &"":
+				bone = rig.find_bone(skin.get_bind_name(b))
+			poses.append(rig.global_transform * rig.get_bone_global_pose(bone) * skin.get_bind_pose(b))
+		for surface in panel.mesh.get_surface_count():
+			var data := panel.mesh.surface_get_arrays(surface)
+			var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+			var bones: PackedInt32Array = data[Mesh.ARRAY_BONES]
+			var weights: PackedFloat32Array = data[Mesh.ARRAY_WEIGHTS]
+			for i in points.size():
+				var p := Vector3.ZERO
+				for k in range(i*4,i*4+4):
+					if weights[k] > 0.0:
+						p += weights[k] * (poses[bones[k]] * points[i])
+				if p.y >= rail.position.y and p.y <= rail.end.y + 0.03:
+					nearest = maxf(nearest,p.z)
+	assert(is_finite(nearest) and nearest < rail.position.z - 0.05)
+	print("WAIST_CLEARANCE ",chair.name," ",rail.position.z-nearest)
+
+
 func _check_chair(stage: Node, road: bool) -> void:
 	var chair := stage.get_node("RoadChair" if road else "DealersStall") as MeshInstance3D
 	var box := chair.mesh.get_aabb()
@@ -50,6 +86,7 @@ func _check_chair(stage: Node, road: bool) -> void:
 	for layer: ShaderMaterial in stage._seat_cloth:
 		var plane: Vector4 = layer.get_shader_parameter("seat_plane")
 		assert(plane.is_finite() and plane.z > 0.99)
+	_check_waist(stage,chair)
 	print("CHAIR_FIT ",chair.name," ",box," contact=",contact)
 
 
