@@ -2,10 +2,10 @@
   "profile": "windows-x64",
   "reviewed_on": "2027-01-01",
   "publication": false,
-  "workflow": "https://github.com/zampolit73/Misdeal/actions/runs/53133114272",
+  "workflow": "https://github.com/zampolit73/Misdeal/actions/runs/53134513259",
   "inventory": "https://github.com/zampolit73/Misdeal/actions/runs/53133114266",
-  "review": "Internal Windows x64 inspection for Chapel V2.3 at c9c9e0b6. Compared with 9aaba244, the 5,320 PCK paths include eight new texture imports, their eight compressed textures and the two Chapel scripts with their remaps. No paths removed. All 16 notice hashes match the tracked files. The same 110 development dependencies are retained. The deck test and two combat review scripts are excluded. Local inventory matches the CI inventory, including 2,565 registered and 874 legacy entries. All eight new image hashes match the approved study exports. Windows export, media checks and native launch passed. Verify staged files separately before any distribution. No publication authorized.",
-  "revision": "c9c9e0b6733265b844532f61e637b34b8f7f29a0",
+  "review": "Internal Windows x64 inspection at 96148710, including the revised F5 test for both views of Chapel V2.3. The fresh manifest matches c9c9e0b6 (run 53133114272) in every field except revision. Both binary SHA-256 values, all 5,320 PCK paths, 16 notices and exclusion lists were checked. The F5 test is excluded from the package. The inventory link records the original art review. All 3,439 registered and legacy inputs in the fresh inventory at 96148710 match that inventory. The notice digests match the repository. Media checks and native boot passed. Verify staged bytes separately before distribution. No publication authorized.",
+  "revision": "9614871007d64b1160008b79f9c3e0f09a0e76bd",
   "baseline_matches": {
     "direct": [],
     "import_or_remap": [],
