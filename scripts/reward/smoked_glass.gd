@@ -12,9 +12,9 @@ const PANES := {
 	"knight_cleaver": 6, "ranger_beast_trail": 7, "mage_overload": 8,
 }
 const CENTERS := [295,640,986]
-const GOLD := Color("e0b779")
-const BONE := Color("f7e4c0")
-const DIM := Color("cebb9b")
+const GOLD := CARD.C10.GOLD
+const BONE := CARD.C10.TITLE
+const DIM := CARD.C10.MUTED
 const ROLES := ["knight","ranger","mage"]
 var _ornament := Control.new()
 var _surface := ShaderMaterial.new()
@@ -32,8 +32,7 @@ var _caption: Label
 var _help: Label
 var _target: Label
 
-func build(offers: Array[Dictionary], title: String, stage: String, hint: String, printed_pilot := false) -> void:
-	_printed_pilot = printed_pilot
+func build(offers: Array[Dictionary], title: String, stage: String, hint: String, _printed_pilot := false) -> void:
 	name = "HeroDevelopment"
 	z_index = 100
 	size = Vector2(1280,720)
@@ -143,7 +142,7 @@ func _fill(b: Button, offer: Dictionary, slot: int, width: int) -> void:
 			_text(b,"Stat%d" % j,stat,Rect2(edge,y,x-edge,stride),pt,DIM).horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 			_text(b,"From%d" % j,pair[0].trim_suffix(".0").replace(".",","),Rect2(x,y,49,stride),pt,BONE).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			_text(b,"Arrow%d" % j,"→",Rect2(x+49,y,29,stride),pt,GOLD)
-			_text(b,"To%d" % j,pair[1].trim_suffix(".0").replace(".",","),Rect2(x+78,y,57,stride),pt,Color("c3dc8d") if good else Color("ff937c"),true).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			_text(b,"To%d" % j,pair[1].trim_suffix(".0").replace(".",","),Rect2(x+78,y,57,stride),pt,CARD.C10.GAIN if good else CARD.C10.COST,true).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		else:
 			_text(b,"Effect%d" % j,row,Rect2(18,y,width-36,stride),18,BONE)
 		y += stride

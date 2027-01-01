@@ -2,6 +2,7 @@ extends Control
 ## Card Inspection Visual V1. The Table and Reward remain the owners of data,
 ## choices and modal return. This reader never resolves a card.
 
+const C10 := preload("res://scripts/ui/chapel_card.gd")
 const UI_MOTION := preload("res://scripts/ui/ui_motion.gd")
 const CARD_DS3_SKIN := preload("res://scripts/ui/card_ds3_skin.gd")
 const FONT_SKIN := "res://scripts/class_select/class_select_card_skin.gd"
@@ -69,6 +70,21 @@ func _ready() -> void:
 	frame.add_child(lore_art)
 	_place(lore_art, Rect2(80, 47, 243, 325))
 	CARD_DS3_SKIN.apply_inspection(frame, lore_art)
+	var stock := frame.get_node("DS3InspectFrame") as TextureRect
+	var arch := frame.get_node("DS3InspectPrintedAperture") as TextureRect
+	C10.dress(frame, stock, lore_art, arch, 201)
+	var well := frame.get_node("DS3InspectArtWell") as Panel
+	C10.UI.place(well, lore_art.get_rect())
+	frame.move_child(well, lore_art.get_index())
+	var tab := frame.get_node("DS3InspectCardType") as Label
+	var heading := frame.get_node("DS3InspectCardTitle") as Label
+	C10.UI.style_label(tab, Rect2(stock.position + Vector2(22, 208), Vector2(167, 20)), 13, C10.GOLD, true, false)
+	C10.UI.style_label(heading, Rect2(stock.position + Vector2(21, 230), Vector2(169, 56)), 20, C10.TITLE, true)
+	heading.uppercase = true
+	frame.get_node("DS3InspectCardHint").hide()
+	var emblem := frame.get_node("DS3InspectPrintedSeal") as TextureRect
+	emblem.texture = C10.CHAPEL.SEALS[0]
+	C10.UI.place(emblem, Rect2(stock.position + Vector2(34, 291), Vector2(143, 23)))
 
 	lore_title = _label("CardTitle", Rect2(397, 52, 448, 69), 29, INK)
 	lore_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -104,19 +120,19 @@ func _ready() -> void:
 	close_button.grab_focus()
 
 
-func present(card_title: String, card_type: String, full_text: String, card_art: Texture2D, extra: String = "") -> void:
+func present(card_title: String, card_type: String, full_text: String, card_art: Texture2D, extra: String = "", grade := 0) -> void:
+	frame.get_node("DS3InspectPrintedSeal").texture = C10.CHAPEL.SEALS[clampi(grade, 0, 3)]
 	lore_title.text = card_title
 	var physical_title := frame.get_node_or_null("DS3InspectCardTitle") as Label
 	if physical_title != null:
 		physical_title.text = card_title
-		_fit_physical_title(physical_title)
+		C10.fit_title(physical_title, 21, 12)
 	var physical_type := frame.get_node_or_null("DS3InspectCardType") as Label
 	if physical_type != null:
 		# The full type/role is always on the right; the small tab uses its
 		# existing leading category, not a newly invented classification.
 		physical_type.text = card_type.get_slice(" • ", 0)
 		_fit_line(physical_type, 13, 9)
-		CARD_DS3_SKIN.update_inspection_rank(frame, physical_type.text)
 	lore_kind.text = card_type
 	_fit_line(lore_kind, 18, 14)
 	lore_body.text = full_text
@@ -222,18 +238,3 @@ func _fit_line(label: Label, preferred: int, smallest: int) -> void:
 	while point > smallest and font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, point).x > label.size.x:
 		point -= 1
 	label.add_theme_font_size_override("font_size", point)
-
-
-func _fit_physical_title(label: Label) -> void:
-	if OS.get_environment("MISDEAL_CARDS51") != "0":
-		CARD_DS3_SKIN.fit_table_copy(label, 22, 12, 2)
-		return
-	if label.uppercase:
-		CARD_DS3_SKIN.fit_table_copy(label, 18, 12, 2)
-		return
-	var font := label.get_theme_font("font")
-	for point in [18, 17, 16, 15, 14, 13, 12]:
-		label.add_theme_font_size_override("font_size", point)
-		var measured := font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_CENTER, label.size.x - 2.0, point)
-		if measured.y <= minf(label.size.y, font.get_height(point) * 3.0 + 2.0):
-			break

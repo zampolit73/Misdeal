@@ -1,7 +1,7 @@
 extends Control
 ## A visual extension of the live table. The original event scene owns all
 ## prices, input, recruitment, persistence, the receipt and travel.
-const STOCK := preload("res://scripts/ui/tarot_printed_face.gd")
+const C10 := preload("res://scripts/ui/chapel_card.gd")
 const SKIN := preload("res://scripts/ui/event_choice_skin.gd")
 const BACK := preload("res://scripts/ui/tarot_card_stock.gd")
 const PROPS := preload("res://scripts/event/ritual_props.gd")
@@ -30,7 +30,6 @@ var lifts: Array[float] = []
 var stage: Node
 var reaction := 0
 var reverse: Texture2D
-var paper: Texture2D
 
 
 static func present(table: Control, card_id: String, path: String) -> bool:
@@ -75,7 +74,6 @@ static func present(table: Control, card_id: String, path: String) -> bool:
 func _mount(event: Control) -> void:
 	process_priority = 1
 	reverse = BACK.back_texture()
-	paper = STOCK.unruled_face()
 	var surface: Control = event.get_node("Panel") if event.has_node("Panel") else event
 	for key in ["Background","BackdropArt","BackdropShade","Visual","WizardBackdrop","FeatureSceneArt","EventDecor","FeatureHeader"]:
 		var old := event.get_node_or_null(key) as CanvasItem
@@ -174,7 +172,6 @@ func _print_card(b: Button, index: int) -> void:
 	var page := TextureRect.new()
 	page.name = "TablePrint"
 	page.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	page.texture = paper
 	page.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	page.size = b.size
@@ -182,30 +179,20 @@ func _print_card(b: Button, index: int) -> void:
 	b.add_child(page)
 	faces.append(page)
 	lifts.append(0.0)
+	# The live print and its one-shot 3D proof use this same subtree.
+	var frame := TextureRect.new()
+	frame.name = "DecisionFrame"
+	frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	frame.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	page.add_child(frame)
+	C10.UI.place(frame, Rect2(Vector2.ZERO, page.size))
+	var source := b.get_node("ChoiceArt") as TextureRect
 	var art := TextureRect.new()
-	art.texture = b.get_node("ChoiceArt").texture
-	if art.texture==null:
+	art.name = "ChoiceArt"
+	art.texture = source.texture
+	if art.texture == null:
 		art.texture = preload("res://scripts/ui/card_art_catalog.gd").get_run_card_texture(id)
-	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	art.position = Vector2(11,11)
-	art.size = Vector2(w-22,97)
 	page.add_child(art)
-	var arch := art.duplicate() as TextureRect
-	arch.name = "Arch"
-	arch.texture = STOCK.aperture()
-	arch.stretch_mode = TextureRect.STRETCH_SCALE
-	page.add_child(arch)
-	var rank := _type(page,"Rank",["I","II","III","IV"][index],12,23,17,SKIN.EVENT_TITLE,Color("ffe2a1"))
-	rank.add_theme_color_override("font_outline_color",Color("22100b"))
-	rank.add_theme_constant_override("outline_size",6)
-	var rule := arch.duplicate() as TextureRect
-	rule.name = "Rule"
-	rule.texture = STOCK.offer_rule()
-	rule.position = Vector2(26,257)
-	rule.size = Vector2(w-52,9)
-	page.add_child(rule)
 	var action := str(b.get_meta("event_action",""))
 	var cost := str(b.get_node("Copy/Cost").text)
 	var outcome := str(b.get_node("Copy/Outcome").text)
@@ -213,47 +200,38 @@ func _print_card(b: Button, index: int) -> void:
 	var reward := str(b.get_meta("event_reward",""))
 	if not reward.is_empty():
 		outcome = reward + ("\n" + outcome if not outcome.is_empty() else "")
-	var heading := _type(page,"Action",action,109,38,17,SKIN.EVENT_TITLE,Color("2a160c"))
-	var price_y := 147 if heading.get_line_count() > 1 else 141
-	var price_h := 36 if cost.contains("\n") else 23
-	if id=="blood_ledger" and b.has_meta("event_hp_projection"):
-		price_h = 58
-	_type(page,"Price",cost,price_y,price_h,17,SKIN.EVENT_TITLE,Color("762217"))
-	var seal_y := 250 if b.disabled else 265
-	rule.visible = not b.disabled
-	var effect_y := price_y + price_h
-	var effect := _type(page,"Effect",outcome,effect_y,(seal_y if b.disabled else 256)-effect_y,16,SKIN.EVENT_STORY,Color("2e180c"))
-	# Some party upgrades include a long rule. Reclaim illustration height
-	# before allowing a consequence to cross the selection mark.
-	var overflow := effect.get_line_count()*effect.get_line_height()-int(effect.size.y)
-	if overflow>0:
-		var reclaim := mini(overflow+4,52)
-		for plate in [art,arch]:
-			plate.size.y -= reclaim
-		heading.position.y -= reclaim
-		page.get_node("Price").position.y -= reclaim
-		effect.position.y -= reclaim
-		effect.size.y += reclaim
-	var end := _type(page,"Seal",restriction if b.disabled else "ВЫБРАТЬ",seal_y,36 if b.disabled else 21,14,SKIN.EVENT_TITLE,Color("672015"))
-	# Some upgrade and party previews require a taller field than a short
-	# price. Reflow the paper instead of truncating the last condition.
-	if id in ACT_ONE.IDS:
-		var price := page.get_node("Price") as Label
-		var extra := 0.0
-		for field: Label in [heading,price,effect,end]:
-			var needed := field.get_line_count()*field.get_line_height()
-			var grow := maxf(0.0,needed-field.size.y)
-			field.position.y += extra
-			field.size.y += grow
-			extra += grow
-		if extra>0.0:
-			for field: Label in [heading,price,effect,end]:
-				field.position.y -= extra
-			for plate: TextureRect in [art,arch]:
-				plate.size.y = maxf(2.0,plate.size.y-extra)
-			rule.position.y = end.position.y-8.0
-	if b.disabled:
-		end.add_theme_color_override("font_color",Color("7d170d"))
+	var price_ink := (b.get_node("Copy/Cost") as Label).get_theme_color("font_color")
+	var heading := _type(page, "Action", action, 0, 37, 17, SKIN.EVENT_TITLE, C10.TITLE)
+	var price := _type(page, "Price", cost, 0, 19 * (cost.count("\n") + 1), 16, SKIN.EVENT_TITLE, price_ink)
+	var seal := _type(page, "Seal", restriction if b.disabled else "ВЫБРАТЬ", 0, 35 if b.disabled else 19,
+		14, SKIN.EVENT_TITLE, C10.COST if b.disabled else C10.GOLD)
+	var rank := _type(page, "Rank", ["I","II","III","IV"][index], 0, 19, 14, SKIN.EVENT_TITLE, C10.GOLD)
+	# Keep the number next to the decision, away from the rose and the artwork.
+	rank.size.x = 25
+	seal.position.x += rank.size.x
+	seal.size.x -= rank.size.x
+	seal.size.y = maxi(20, seal.get_line_count() * seal.get_line_height())
+	seal.position.y = CARD_H - 22 - seal.size.y
+	rank.position.y = seal.position.y
+	rank.size.y = seal.size.y
+	var rule := ColorRect.new()
+	rule.name = "Rule"
+	rule.color = Color("ce9b6277")
+	page.add_child(rule)
+	C10.UI.place(rule, Rect2(22, seal.position.y - 4, w - 44, 1))
+	heading.size.y = heading.get_line_count() * heading.get_line_height()
+	price.size.y = price.get_line_count() * price.get_line_height()
+	var available := rule.position.y - 18 - heading.size.y - price.size.y
+	var effect := _type(page, "Effect", outcome, 0, maxf(20, available - 112), 16, SKIN.EVENT_STORY, C10.COPY)
+	# Reclaim only as much height as the actual price and outcome require.
+	var art_end := clampf(available - effect.get_line_count() * effect.get_line_height(), 42.0, 119.0)
+	C10.dress(page, frame, art, null, art_end, source.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
+	heading.position.y = art_end + 7
+	price.position.y = heading.get_rect().end.y + 2
+	effect.position.y = price.get_rect().end.y + 2
+	effect.size.y = rule.position.y - effect.position.y - 4
+	if effect.get_line_count() * effect.get_line_height() > effect.size.y:
+		effect.add_theme_font_size_override("font_size", 11)
 	_pose(index,0.0)
 
 
@@ -268,8 +246,8 @@ func _type(page: Control, key: String, value: String, top: float, height: float,
 	label.add_theme_constant_override("line_spacing",0)
 	label.clip_text = true
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.position = Vector2(13,top)
-	label.size = Vector2(page.size.x-26,height)
+	label.position = Vector2(21,top)
+	label.size = Vector2(page.size.x-42,height)
 	label.text = value
 	page.add_child(label)
 	for size_pt in range(point,11,-1):

@@ -217,10 +217,10 @@ func test_merchant_empty_offer_is_readable_and_leave_remains_live() -> void:
 	add_child_autofree(merchant)
 	merchant.build("Торговец", "Проверка пустых слотов")
 	var count := 0
-	for child in merchant.get_children():
+	for child in merchant.find_children("*", "Label", true, false):
 		if child is Label and child.text == "НЕТ В ПРОДАЖЕ":
 			count += 1
-			assert_eq(child.get_theme_color("font_color"), merchant.INK)
+			assert_eq(child.get_theme_color("font_color"), merchant.C10.MUTED)
 	assert_eq(count, 4)
 	watch_signals(merchant)
 	merchant._leave.pressed.emit()

@@ -3,6 +3,7 @@ extends GutTest
 const ACT := preload("res://scenes/event/act_choice.tscn")
 const WELL := preload("res://scenes/event/whispering_well.tscn")
 const SKIN := preload("res://scripts/ui/unified_card_skin.gd")
+const C10 := preload("res://scripts/ui/chapel_card.gd")
 const EVENT_SKIN := preload("res://scripts/ui/event_choice_skin.gd")
 
 
@@ -29,7 +30,6 @@ func test_every_production_event_has_readable_cards_for_solo_and_trio() -> void:
 			await get_tree().process_frame
 			var row := event.get_node("Choices" if definition.target_path == WELL.resource_path else "Panel/Choices") as HBoxContainer
 			assert_eq(row.get_global_rect(), Rect2(96, 169, 1088, 454), definition.card_id)
-			var wear_patterns: Array[Texture2D] = []
 			var surface := row.get_parent()
 			var event_heading := surface.get_node("Title") as Label
 			var speech := surface.get_node("WizardLine") as Label
@@ -60,13 +60,9 @@ func test_every_production_event_has_readable_cards_for_solo_and_trio() -> void:
 					assert_eq(frame.get_global_rect(), card.get_global_rect(), definition.card_id)
 					assert_eq(frame.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 					assert_eq(frame.texture, EVENT_SKIN.decision_face())
-					var wear := card.get_node("DecisionWear") as TextureRect
-					assert_not_null(wear.texture)
-					assert_false(wear.texture in wear_patterns, "Unique folds per visible choice")
-					wear_patterns.append(wear.texture)
-					assert_eq(wear.mouse_filter, Control.MOUSE_FILTER_IGNORE)
-					assert_eq(wear.get_rect(), frame.get_rect())
-					assert_lt(wear.z_index, art.z_index)
+					assert_eq(frame.texture, C10.CHAPEL.FACE)
+					assert_null(card.get_node_or_null("DecisionWear"))
+					assert_lt(frame.get_index(), art.get_index())
 					var dividers := card.find_children("TitleEngraving", "TextureRect", true, false)
 					assert_eq(dividers.size(), 1, definition.card_id)
 					if dividers.size() == 1:
@@ -79,15 +75,24 @@ func test_every_production_event_has_readable_cards_for_solo_and_trio() -> void:
 					assert_not_null(frame.get_node_or_null("PaperStock"))
 					assert_true(SKIN.is_open_face(frame))
 					var aperture := card.get_node("DecisionPrintedAperture") as TextureRect
-					assert_eq(aperture.get_rect(), art.get_rect(), definition.card_id)
+					assert_true(aperture.get_rect().encloses(art.get_rect()), definition.card_id)
+					assert_eq(aperture.size.x, frame.size.x)
+					assert_eq(aperture.texture.atlas, C10.CHAPEL.GLASS)
+					assert_lt(art.get_index(), aperture.get_index())
+					assert_eq(aperture.get_child_count(), 1)
+					var panel := aperture.get_node("ChapelPanel") as TextureRect
+					assert_eq(panel.texture.atlas, C10.CHAPEL.GLASS)
+					assert_eq(panel.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+					assert_almost_eq(panel.get_rect().end.y, frame.size.y, 0.01)
+					assert_gte(card.get_node("ActionType").position.y, art.get_rect().end.y)
 					assert_eq(aperture.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 					assert_true(frame.get_node("PaperCut").visible)
-					assert_lt(frame.z_index, art.z_index)
 				assert_true(row.get_global_rect().encloses(card.get_global_rect()), definition.card_id)
 				var outcome := card.get_node("Copy/Outcome") as Label
 				var availability := card.get_node("Copy/Availability") as Label
 				var action := card.get_node("Copy/UnifiedAction") as TextureRect
 				_check_action_ink(action, not card.disabled)
+				assert_lte(action.get_rect().end.y, card.size.y - 36.0, "Keep the action off the lower stonework")
 				assert_eq(outcome.get_theme_font("font"), EVENT_SKIN.EVENT_STORY)
 				assert_eq(availability.get_theme_font("font"), EVENT_SKIN.EVENT_VOICE)
 				assert_eq(card.get_node("Copy/Action").get_theme_font("font"), EVENT_SKIN.EVENT_TITLE)
@@ -99,7 +104,7 @@ func test_every_production_event_has_readable_cards_for_solo_and_trio() -> void:
 				for key in ["Action", "Cost", "Outcome", "Availability"]:
 					var label := card.get_node("Copy/" + key) as Label
 					if not label.text.is_empty():
-						var inks := [EVENT_SKIN.PAPER_INK, EVENT_SKIN.PAPER_NEGATIVE, EVENT_SKIN.PAPER_POSITIVE, EVENT_SKIN.PAPER_MUTED]
+						var inks := [C10.TITLE, C10.GOLD, EVENT_SKIN.PAPER_INK, EVENT_SKIN.PAPER_NEGATIVE, EVENT_SKIN.PAPER_POSITIVE, EVENT_SKIN.PAPER_MUTED]
 						assert_true(label.get_theme_color("font_color") in inks, "Event copy contrast: " + key)
 						assert_lte(float(label.get_line_count() * (label.get_line_height() + 1)), label.size.y,
 							"%s/%s/%s: %s" % [definition.card_id, card.name, key, label.text])
@@ -114,15 +119,17 @@ func test_every_production_event_has_readable_cards_for_solo_and_trio() -> void:
 
 func _check_action_ink(plate: TextureRect, enabled: bool) -> void:
 	var caption := plate.get_node("Caption") as Label
-	var half := caption.get_theme_font("font").get_string_size(caption.text, HORIZONTAL_ALIGNMENT_CENTER, -1, caption.get_theme_font_size("font_size")).x / 2.0
-	var left := plate.get_node("SprigLeft") as TextureRect
-	var right := plate.get_node("SprigRight") as TextureRect
-	for side in [left, right]:
-		assert_eq(side.mouse_filter, Control.MOUSE_FILTER_IGNORE)
-		assert_eq(side.visible, enabled)
+	assert_eq(plate.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	assert_eq(caption.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	assert_eq(caption.get_visible_line_count(), 1)
+	assert_lte(caption.get_theme_font("font").get_string_size(caption.text, HORIZONTAL_ALIGNMENT_CENTER, -1,
+		caption.get_theme_font_size("font_size")).x, plate.size.x - 12.0)
 	if enabled:
-		assert_lte(left.get_rect().end.x, plate.size.x / 2.0 - half - 8.0)
-		assert_gte(right.position.x, plate.size.x / 2.0 + half + 8.0)
+		assert_true(caption.get_theme_color("font_color") in [C10.TITLE, C10.GOLD])
+		assert_ne(plate.texture, SKIN.button_texture("disabled"))
+	else:
+		assert_eq(caption.get_theme_color("font_color"), C10.MUTED)
+		assert_eq(plate.texture, SKIN.button_texture("disabled"))
 
 
 func test_well_coin_restriction_focus_hover_and_single_recruitment() -> void:
@@ -156,10 +163,9 @@ func test_well_coin_restriction_focus_hover_and_single_recruitment() -> void:
 	var other := event.get_node("Choices/Leave/Copy/UnifiedAction") as TextureRect
 	assert_eq(picked.get_node("Caption").text, "ВЫБРАНО")
 	assert_eq(other.get_node("Caption").text, "ЗАВЕРШЕНО")
-	assert_eq(picked.texture.get_size(), Vector2(520, 72))
+	assert_eq(picked.texture, SKIN.button_texture("pressed"))
 	assert_ne(picked.texture, other.texture)
 	assert_eq(picked.mouse_filter, Control.MOUSE_FILTER_IGNORE)
-	assert_almost_eq(picked.get_node("SprigLeft").size, picked.get_node("SprigRight").size, Vector2(0.001, 0.001))
 	_check_action_ink(picked, true)
 	_check_action_ink(event.get_node("Choices/Leave/Copy/UnifiedAction"), false)
 	assert_string_contains(event.get_node("Result").text, "Теперь он идёт с вами")
@@ -285,7 +291,7 @@ func test_random_relic_price_not_misrepresented_as_final_max_hp() -> void:
 	assert_string_contains(_text(blood, "Outcome"), "Случайная реликвия")
 
 
-func test_blood_ledger_printed_pilot_preserves_costs_and_input() -> void:
+func test_blood_ledger_chapel_preserves_costs_and_input() -> void:
 	_reset("blood_ledger", 0, "mage")
 	var event := _open(ACT)
 	await get_tree().process_frame
@@ -296,7 +302,7 @@ func test_blood_ledger_printed_pilot_preserves_costs_and_input() -> void:
 	assert_eq(frame.texture, EVENT_SKIN.decision_face())
 	assert_true(SKIN.is_open_face(frame))
 	assert_true(frame.get_node("PaperCut").visible)
-	assert_eq(aperture.get_rect(), art.get_rect())
+	assert_true(aperture.get_rect().encloses(art.get_rect()))
 	assert_eq(aperture.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 	assert_eq(_text(blood, "Cost"), "Маг: 176 → 121")
 	assert_eq((blood.get_node("Copy/Cost") as Label).get_theme_color("font_color"), EVENT_SKIN.PAPER_NEGATIVE)

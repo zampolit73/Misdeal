@@ -1,5 +1,6 @@
 extends GutTest
 
+const C10 := preload("res://scripts/ui/chapel_card.gd")
 const STOPS := preload("res://scripts/core/run_camp_stops.gd")
 const SAVE := preload("res://scripts/core/run_save_service.gd")
 
@@ -122,8 +123,7 @@ func _open_rest_view() -> Control:
 	return view
 
 
-func test_both_rest_screens_use_printed_b_cards_and_existing_art() -> void:
-	var paper := preload("res://scripts/ui/tarot_printed_face.gd")
+func test_both_rest_screens_use_chapel_cards_and_existing_art() -> void:
 	for slot in [4, 12]:
 		RunState.camp_stop = STOPS.open(RunState, slot)
 		var view := _open_rest_view()
@@ -135,12 +135,16 @@ func test_both_rest_screens_use_printed_b_cards_and_existing_art() -> void:
 			var title := button.get_node("Title") as Label
 			var description := button.get_node("Description") as Label
 			var action := button.get_node("UnifiedAction") as TextureRect
-			assert_eq(frame.texture, paper.unruled_face())
-			assert_eq(frame.get_node("PaperCut/PaperCore").texture, paper.textures()["cut"])
+			assert_eq(frame.texture, C10.CHAPEL.FACE)
+			assert_not_null(frame.get_node("PaperCut/PaperCore").texture)
+			assert_true(frame.get_node("PaperCut").visible)
 			var aperture := button.get_node("PrintedAperture") as TextureRect
-			assert_eq(aperture.texture, paper.aperture())
-			assert_eq(aperture.get_meta("physical_rest", aperture.position), art.get_meta("physical_rest", art.position))
-			assert_eq(aperture.size, art.size)
+			assert_eq(aperture.texture.atlas, C10.CHAPEL.GLASS)
+			assert_eq(aperture.get_node("ChapelPanel").texture.atlas, C10.CHAPEL.GLASS)
+			assert_eq(aperture.size.x, frame.size.x)
+			assert_true(aperture.get_rect().encloses(art.get_rect()))
+			assert_lt(frame.get_index(), art.get_index())
+			assert_lt(art.get_index(), aperture.get_index())
 			assert_eq(aperture.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 			var rest_rect := Rect2(frame.get_meta("physical_rest", frame.position), frame.size)
 			assert_eq(rest_rect, Rect2(Vector2.ZERO, button.size))
@@ -150,10 +154,13 @@ func test_both_rest_screens_use_printed_b_cards_and_existing_art() -> void:
 			assert_true((art.get_meta("physical_rest", art.position) as Vector2).y + art.size.y <= (title.get_meta("physical_rest", title.position) as Vector2).y)
 			assert_true((title.get_meta("physical_rest", title.position) as Vector2).y + title.size.y <= (description.get_meta("physical_rest", description.position) as Vector2).y)
 			assert_true((description.get_meta("physical_rest", description.position) as Vector2).y + description.size.y <= (action.get_meta("physical_rest", action.position) as Vector2).y)
-			assert_eq(title.get_theme_color("font_color"), paper.INK)
-			assert_eq(description.get_theme_color("font_color"), paper.INK)
-			assert_eq(action.get_node("Caption").get_theme_color("font_color"), paper.INK)
+			assert_eq(title.get_theme_color("font_color"), C10.TITLE)
+			assert_eq(description.get_theme_color("font_color"), C10.COPY)
+			assert_eq(action.get_node("Caption").get_theme_color("font_color"), C10.TITLE if button.has_focus() or button.is_hovered() else C10.GOLD)
 			assert_eq(action.get_node("Caption").text, "ВЫБРАТЬ")
+			assert_lte(action.get_rect().end.y, frame.size.y - 34.0, "Caption clears the lower carved edge")
+			if button == view.action_buttons[0]:
+				assert_string_contains(description.text, "→")
 			assert_eq(art.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 			if description.max_lines_visible == -1:
 				assert_true(button.tooltip_text.is_empty(), "Full face copy needs no overlapping popup")

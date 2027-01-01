@@ -4,10 +4,9 @@ signal chosen(index: int)
 signal inspect_input(event: InputEvent, index: int)
 
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
-const PRINTED := preload("res://scripts/ui/tarot_printed_face.gd")
-const PRINTED_POSITIVE := Color("#344129")
-const PRINTED_NEGATIVE := Color("#732d31")
-const PRINTED_DISABLED := Color("#63503d")
+const CARD := preload("res://scripts/reward/reward_visual.gd")
+const PRINTED_POSITIVE := CARD.C10.GAIN
+const PRINTED_NEGATIVE := CARD.C10.COST
 const UI := preload("res://scripts/ui/wizard_reliquary.gd")
 const ART := "res://assets/pixel/ui/reward_development_v1/"
 const LAYOUT := preload("res://assets/pixel/ui/reward_development_v1/layout_1280x720.json")
@@ -18,11 +17,9 @@ var _quote: Label
 var _stats: Label
 var _locked := false
 var _picked := -1
-var _printed_pilot := false
 
 
-func build(offers: Array[Dictionary], title: String, stage: String, hint: String, printed_pilot := false) -> void:
-	_printed_pilot = printed_pilot
+func build(offers: Array[Dictionary], title: String, stage: String, hint: String, _printed_pilot := false) -> void:
 	name = "HeroDevelopment"
 	z_index = 100
 	size = Vector2(1280, 720)
@@ -32,6 +29,7 @@ func build(offers: Array[Dictionary], title: String, stage: String, hint: String
 	_line(design.title, title, light)
 	_line(design.stage, stage, light)
 	_quote = _line(design.wizard_line, "", light)
+	_quote.add_theme_constant_override("line_spacing", 0)
 	_stats = _line(design.run_stats, "", light)
 	_line(design.footer, hint, light)
 	var slots: Array = design.layout_by_offer_count.get(str(offers.size()), [])
@@ -60,32 +58,10 @@ func _build_card(slot: Dictionary, offer: Dictionary, _colors: Dictionary) -> Bu
 	button.tooltip_text = ""
 	_buttons.append(button)
 
-	var extent := area.size
-	var stock: Dictionary = {}
-	if _printed_pilot:
-		stock = PRINTED.textures()
-		stock["face"] = PRINTED.unruled_face()
-	var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, extent), 0.45, "UnifiedCardFrame", true, stock)
-	var window := UNIFIED.art_rect(extent)
-	var art := UI.picture(button, offer.art, window)
-	UNIFIED.fit_art(art, window)
-	if _printed_pilot:
-		art.name = "DevelopmentArt"
-		var aperture := UI.picture(button, PRINTED.aperture(), window)
-		aperture.name = "PrintedAperture"
-		aperture.stretch_mode = TextureRect.STRETCH_SCALE
-		aperture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	var ink := PRINTED.INK if _printed_pilot else UNIFIED.INK
-	UNIFIED.label(button, "Role", offer.role, Rect2(15, 8, extent.x - 30, 34), 15, ink, true)
-	UNIFIED.label(button, "Title", offer.title, Rect2(16, extent.y * 0.46, extent.x - 32, 53), 21, ink, true)
-	_build_effect(button, Rect2(16, extent.y * 0.46 + 55, extent.x - 32, extent.y * 0.54 - 115), offer.effect, slot)
-	var cta := UNIFIED.action(button, Rect2(25, extent.y - 54, extent.x - 50, 42), "ВЫБРАТЬ", 19)
+	var body := CARD.mount_choice(button, offer.art, offer.role, offer.title, false, true)
+	_build_effect(button, body, offer.effect, slot)
 	var refresh := func() -> void:
-		UNIFIED.refresh(button, frame, cta, _locked and _picked == index)
-		cta.get_node("Caption").text = "ВЫБРАНО" if _locked and _picked == index else "ВЫБРАТЬ"
-		if _printed_pilot:
-			cta.self_modulate = Color("#795737")
-			cta.get_node("Caption").add_theme_color_override("font_color", PRINTED_DISABLED if button.disabled and _picked != index else PRINTED.INK)
+		CARD.refresh_choice(button, _locked and _picked == index)
 	button.mouse_entered.connect(refresh)
 	button.mouse_exited.connect(refresh)
 	button.focus_entered.connect(refresh)
@@ -94,10 +70,39 @@ func _build_card(slot: Dictionary, offer: Dictionary, _colors: Dictionary) -> Bu
 	button.button_up.connect(refresh)
 	UNIFIED.bind_physical_feedback(button)
 	button.set_meta("refresh_style", refresh)
+	var projection := _projection_text(offer.get("projection", ""))
+	if not projection.is_empty():
+		button.set_meta("projection", projection)
+		button.mouse_entered.connect(_preview.bind(button))
+		button.focus_entered.connect(_preview.bind(button))
+		button.mouse_exited.connect(_preview_focus)
 	button.pressed.connect(func() -> void: chosen.emit(index))
 	button.gui_input.connect(func(event: InputEvent) -> void: inspect_input.emit(event, index))
 	refresh.call()
 	return button
+
+
+func _projection_text(value: String) -> String:
+	# Keep each before/after pair on the same line, even on a four-stat offer.
+	var rows := value.split("\n", false)
+	var joined := "  ·  ".join(rows)
+	var font := _quote.get_theme_font("font")
+	var minimum := int(LAYOUT.data.wizard_line.min_font_size)
+	if rows.size() < 2 or font.get_string_size(joined, HORIZONTAL_ALIGNMENT_LEFT, -1, minimum).x <= _quote.size.x:
+		return joined
+	var mid := ceili(rows.size() * 0.5)
+	return "  ·  ".join(rows.slice(0, mid)) + "\n" + "  ·  ".join(rows.slice(mid))
+
+
+func _preview(button: Button) -> void:
+	if not _locked:
+		_fit_line(_quote, LAYOUT.data.wizard_line, button.get_meta("projection", _quote.tooltip_text))
+
+
+func _preview_focus() -> void:
+	var focus := get_viewport().gui_get_focus_owner() as Button
+	if focus in _buttons:
+		_preview(focus)
 
 
 func _build_effect(button: Button, area: Rect2, effect: String, slot: Dictionary) -> void:
@@ -116,9 +121,7 @@ func _build_effect(button: Button, area: Rect2, effect: String, slot: Dictionary
 		var penalty := line.begins_with("−")
 		if line.ends_with("ИНТЕРВАЛ АТАК"):
 			penalty = line.begins_with("+")
-		var ink := UNIFIED.NEGATIVE if penalty else UNIFIED.POSITIVE
-		if _printed_pilot:
-			ink = PRINTED_NEGATIVE if penalty else PRINTED_POSITIVE
+		var ink := PRINTED_NEGATIVE if penalty else PRINTED_POSITIVE
 		var label := UNIFIED.label(button, "Effect%d" % i, "", Rect2(area.position + Vector2(0, i * row_height), Vector2(area.size.x, row_height)), font_size, ink)
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.text = line
@@ -141,6 +144,8 @@ func set_locked(locked: bool, index: int = -1) -> void:
 func update_text(quote: String, stats: String) -> void:
 	_fit_line(_quote, LAYOUT.data.wizard_line, quote)
 	_fit_line(_stats, LAYOUT.data.run_stats, stats)
+	_quote.tooltip_text = quote
+	_preview_focus()
 
 
 func _line(region: Dictionary, value: String, color: Color) -> Label:
