@@ -21,7 +21,22 @@ func _check() -> void:
 	var dealer := BODY.new()
 	stage.add_child(dealer)
 	var start := Time.get_ticks_usec()
-	if not dealer.mount() or dealer.rig.get_bone_count() != 25+7+30+18+2+1 or not dealer.check_motion():
+	if not dealer.mount() or not dealer.check_motion():
+		quit(4)
+		return
+	# Cut B adds two clasp anchors and a suspended drop to the chest.
+	var chain := ["KeeperPinL","KeeperPinR","KeeperDrop"]
+	var expected := 25+7+30+18+2+1
+	if dealer.mantle_cut=="B":
+		expected += chain.size()
+		for label: String in chain:
+			var anchor := dealer.rig.find_bone(label)
+			if anchor<0 or dealer.rig.get_bone_parent(anchor)!=dealer.chest:
+				push_error("Missing or detached chain guide: "+label)
+				quit(4)
+				return
+	if dealer.rig.get_bone_count()!=expected:
+		push_error("Unexpected dealer skeleton size")
 		quit(4)
 		return
 	var jaw := dealer.rig.find_bone("Mandible")
@@ -192,9 +207,23 @@ func _check() -> void:
 	var has_tails := false
 	var trims := 0
 	var visibility_surfaces := 0
+	var regalia := dealer.rig.get_node_or_null("KeeperRegalia") as MeshInstance3D
+	if not dealer.mantle_cut.is_empty():
+		if regalia==null or regalia.skin==null or not regalia.material_override is ShaderMaterial or regalia.mesh==null or regalia.mesh.get_surface_count()!=1:
+			push_error("Missing mantle trim or its skin and shader")
+			quit(9)
+			return
+		# Procedural metal uses vertex colour for dye and metalness,
+		# unlike the four visibility channels in the imported body.
+		var data := regalia.mesh.surface_get_arrays(0)
+		var dye: PackedColorArray = data[Mesh.ARRAY_COLOR]
+		if dye.is_empty() or dye.size()!=regalia.mesh.surface_get_array_len(0):
+			push_error("Incomplete mantle trim colours")
+			quit(9)
+			return
 	for node: Node in dealer.rig.get_children():
 		var garment := node as MeshInstance3D
-		if garment == null:
+		if garment == null or garment == regalia:
 			continue
 		for i: int in range(garment.mesh.get_surface_count()):
 			var base := garment.mesh.surface_get_material(i) as StandardMaterial3D
@@ -208,7 +237,7 @@ func _check() -> void:
 						high[k] = maxf(high[k],m[k])
 				for k: int in range(4):
 					if high[k]-low[k] < 0.025:
-						push_error("Empty visibility channel %d on %s" % [k,base.resource_name])
+						push_error("Empty visibility channel %d on %s" % [k,garment.name])
 						quit(9)
 						return
 				visibility_surfaces += 1
