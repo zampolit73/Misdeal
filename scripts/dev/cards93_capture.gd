@@ -6,6 +6,7 @@ const LAYOUTS := preload("res://scripts/dev/cards93_layouts.gd")
 const TAROT := preload("res://scripts/dev/cards94_tarot.gd")
 const FRAMES := preload("res://scripts/dev/cards95_frames.gd")
 const PRINT := preload("res://scripts/dev/cards96_print.gd")
+const BOOK := preload("res://scripts/dev/cards97_book.gd")
 const NORTH := ["north","healthy","wounded"]
 const READER := preload("res://scripts/dev/cards94_reader.gd")
 const RUN := preload("res://scripts/core/act2_southern_road_run.gd")
@@ -62,7 +63,7 @@ func _macro(b: Button) -> SubViewport:
 	return view
 
 func _proof(cards: Array, v: String, scene: String) -> void:
-	var reading := v=="G" or v in FRAMES.VARIANTS or v in PRINT.VARIANTS
+	var reading := v=="G" or v in FRAMES.VARIANTS or v in PRINT.VARIANTS or v in BOOK.VARIANTS
 	if reading and not live:
 		_mouse(Vector2(640,158))
 	for b: Button in cards:
@@ -75,13 +76,19 @@ func _proof(cards: Array, v: String, scene: String) -> void:
 		var target := b.get_rect()
 		_check(b.size.is_equal_approx(Vector2(185,338)), "unexpected extent "+str(b.size))
 		var art: Texture2D = b.get_node("Art").texture
-		if v in FRAMES.VARIANTS or v in PRINT.VARIANTS:
+		if v in FRAMES.VARIANTS or v in PRINT.VARIANTS or v in BOOK.VARIANTS:
 			var grade := FRAMES.level(current_scene,b)
 			var hint_text: String = b.get_node("Hint").text
 			_check(hint_text.begins_with("РИСК %d/3"%grade) if grade>0 else not hint_text.begins_with("РИСК "),"risk mismatch")
 			var grades: Array = {"north":[1,3],"healthy":[1,2],"wounded":[2,3]}.get(scene,[0,0])
 			_check(grade==grades[close.size()],"unexpected grade "+str(grade))
-			if v in PRINT.VARIANTS:
+			if v in BOOK.VARIANTS:
+				BOOK.apply(b,v,grade)
+				var face := b.get_node("DS3CardFrame") as TextureRect
+				_check(face.texture==face.get_meta("open_face"),"inspection material")
+				_check(b.get_node("PrintedFooterSeal").texture==BOOK.STOCK.footer(v,grade),"wrong marks")
+				print("MATERIAL ",BOOK.LABELS[v]," ",b.get_meta("card_id")," ",face.texture.get_size())
+			elif v in PRINT.VARIANTS:
 				var stock: Texture2D = b.get_node("DS3CardFrame").texture
 				var wear: Texture2D = b.get_node("PrintedWear").texture
 				PRINT.apply(b,v,grade)
@@ -118,12 +125,12 @@ func _proof(cards: Array, v: String, scene: String) -> void:
 			hint.text = "SHIFT — СРАВНИТЬ     ·     ПКМ — ПОДРОБНЕЕ"
 		for b: Button in cards:
 			_check(not b.get_node("Description").visible and not b.get_node("Type").visible,"clean face")
-			if v in ["4","J"]:
+			if v in ["4","J","K"]:
 				var full := b.get_node("Art") as TextureRect
 				_check(not full.has_node("Portrait") and full.stretch_mode==TextureRect.STRETCH_KEEP_ASPECT_CENTERED,"whole canvas")
 				_check(absf(full.size.aspect()-full.texture.get_size().aspect())<.001,"whole aspect")
 				print("FULL ",b.get_meta("card_id")," ",full.texture.get_size()," in ",full.get_rect())
-			elif v=="I":
+			elif v in ["I","L"]:
 				_check(b.get_node("Art/Impression").get_meta("ink_source")==b.get_node("Art").texture,"moving impression")
 			else:
 				_check(b.get_node("Art/Portrait").texture.atlas==b.get_node("Art").texture,"live portrait")
@@ -343,13 +350,13 @@ func _road(variants: String, scenes: PackedStringArray) -> void:
 			if scene=="south":
 				_check(host._inspect_card(cards[1],route.deal()[1],"БОЙ"),"inspect")
 				await create_timer(.36).timeout
-				if v=="G" or v in FRAMES.VARIANTS or v in PRINT.VARIANTS:
+				if v=="G" or v in FRAMES.VARIANTS or v in PRINT.VARIANTS or v in BOOK.VARIANTS:
 					_check(not reader.slips[0].visible and not reader.slips[1].visible,"inspection hides slips")
 				_check(not host.choose_card(route.deal()[1].id),"modal blocks choice")
 				host.close_table_modal()
 				await create_timer(.38).timeout
 				_check(cards[1].has_focus() and not host.has_table_modal(),"return")
-				if v=="G" or v in FRAMES.VARIANTS or v in PRINT.VARIANTS:
+				if v=="G" or v in FRAMES.VARIANTS or v in PRINT.VARIANTS or v in BOOK.VARIANTS:
 					_check(reader.slips[1].visible,"reader return")
 			_release_reader()
 	host.process_mode = Node.PROCESS_MODE_DISABLED
@@ -368,7 +375,7 @@ func _run() -> void:
 	folder = args[0]
 	DirAccess.make_dir_recursive_absolute(folder)
 	var scenes := args[2].split(",")
-	live = args[3]=="live" and (args[1]=="G" or args[1] in FRAMES.VARIANTS or args[1] in PRINT.VARIANTS) and scenes.size()==1
+	live = args[3]=="live" and (args[1]=="G" or args[1] in FRAMES.VARIANTS or args[1] in PRINT.VARIANTS or args[1] in BOOK.VARIANTS) and scenes.size()==1
 	frames = 0 if live else int(args[3])
 	flat = frames<0
 	frames = maxi(0,frames)

@@ -40,6 +40,18 @@ static func _stock() -> Texture2D:
 	_paper = ImageTexture.create_from_image(img)
 	return _paper
 
+static var _inserts := {}
+
+static func _insert(b: Button) -> Texture2D:
+	if not b.has_meta("reading_stock"):
+		return _paper_slip()
+	var stock: Texture2D = b.get_meta("reading_stock")
+	if not _inserts.has(stock):
+		var sheet := stock.get_image()
+		sheet.rotate_90(CLOCKWISE)
+		_inserts[stock] = ImageTexture.create_from_image(sheet)
+	return _inserts[stock]
+
 static var _vellum: Texture2D
 static func _paper_slip() -> Texture2D:
 	if _vellum==null:
@@ -52,7 +64,7 @@ func _make_slip(b: Button, index: int) -> Control:
 	var slip := TextureRect.new()
 	slip.name = "Reading"+str(index)
 	var printed := b.has_meta("paper_study")
-	slip.texture = _paper_slip() if printed else _stock()
+	slip.texture = _insert(b) if printed else _stock()
 	slip.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	slip.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	add_child(slip)
