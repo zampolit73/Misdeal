@@ -366,6 +366,7 @@ func _load_selected_encounter() -> EncounterData:
 	return DEFAULT_ENCOUNTER
 
 var guard_fx: Node2D
+var bones_fx: Node2D
 
 
 func _spawn_encounter() -> void:
@@ -1985,6 +1986,12 @@ func _start_second_wave() -> void:
 		if index < encounter.second_wave_names.size() and not encounter.second_wave_names[index].is_empty():
 			enemy_name = encounter.second_wave_names[index]
 		_spawn_unit(enemy_data, 1, encounter.second_wave_positions[index], enemy_name)
+
+	if encounter.encounter_id == "iron_wall":
+		var layer := preload("res://scripts/battle/iron_wall_bones_vfx.gd").new()
+		units_layer.add_child(layer)
+		layer.bind(units)
+		bones_fx = layer
 
 	_set_enemy_label("ВОЛНА II / II")
 	_set_status(encounter.wave_two_status)
