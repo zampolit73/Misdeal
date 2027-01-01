@@ -206,6 +206,7 @@ var attack_cooldown := 0.0
 var _readability_fx: READABILITY
 var _ranged_fx: READABILITY
 const KNIGHT_CONTACT := preload("res://scripts/battle/knight_contact_vfx.gd")
+var combat_step := -1
 var knight_contact: KNIGHT_CONTACT
 const RANGER_ARROW := preload("res://scripts/battle/ranger_arrow_vfx.gd")
 var ranger_fx: RANGER_ARROW
@@ -1499,7 +1500,7 @@ func _show_support_link(recipient: BattleUnit) -> void:
 	])
 	link.z_index = 1900
 	get_parent().add_child(link)
-	var link_tween := link.create_tween()
+	var link_tween := ATTACK_VISUALS.effect_tween(link, get_parent())
 	var tracking := road_medic_tracking and visual_role == "road_field_medic"
 	if tracking:
 		link.set_meta("medic_source", weakref(self))
@@ -1522,7 +1523,7 @@ func _show_support_link(recipient: BattleUnit) -> void:
 		points.append(Vector2(cos(angle) * 26.0, sin(angle) * 9.0))
 	halo.points = points
 	get_parent().add_child(halo)
-	var ring_tween := halo.create_tween()
+	var ring_tween := ATTACK_VISUALS.effect_tween(halo, get_parent())
 	ring_tween.set_parallel(true)
 	if tracking:
 		halo.set_meta("medic_source", weakref(self))
@@ -2380,7 +2381,7 @@ func _play_attack_feedback(primary_target: BattleUnit) -> void:
 				art_sprite.rotation = direction.x * 0.08
 				art_sprite.scale = Vector2(base_sprite_scale.x * 1.06, base_sprite_scale.y * 0.96)
 
-	attack_tween = create_tween()
+	attack_tween = ATTACK_VISUALS.effect_tween(self, get_parent())
 	if gart_motion:
 		attack_tween.tween_interval(0.085)
 		attack_tween.tween_method(_set_gart_lean, art_sprite.rotation, 0.0, 0.15).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -2422,7 +2423,7 @@ func _spawn_attack_trace(primary_target: BattleUnit, color: Color, width: float)
 	trace.z_index = 1900
 	get_parent().add_child(trace)
 
-	var trace_tween := trace.create_tween()
+	var trace_tween := ATTACK_VISUALS.effect_tween(trace, get_parent())
 	trace_tween.tween_property(trace, "modulate:a", 0.0, 0.14)
 	trace_tween.tween_callback(trace.queue_free)
 
@@ -2637,7 +2638,7 @@ func _show_float_readout(message: String, color: Color, font_size: int, rise: fl
 	# belonging to a dense cluster. Start above the authored health anchor.
 	anchor.global_position = _effect_origin() + Vector2(0.0, health_bar_anchor.y - 5.0)
 
-	var tween := anchor.create_tween()
+	var tween := ATTACK_VISUALS.effect_tween(anchor, get_parent())
 	tween.set_parallel(true)
 	tween.tween_property(anchor, "position", anchor.position + Vector2(0.0, -rise), duration)
 	tween.tween_property(anchor, "modulate:a", 0.0, duration)
@@ -2695,7 +2696,7 @@ func _play_hit_feedback(
 		_update_idle_visual(0.0)
 		_sync_rim_visual()
 
-	hit_pulse_tween = create_tween()
+	hit_pulse_tween = ATTACK_VISUALS.effect_tween(self, get_parent())
 	hit_pulse_tween.set_parallel(true)
 	if not authored_hit:
 		hit_pulse_tween.tween_property(self, "scale", Vector2.ONE, 0.16 if strong_hit else 0.13).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -2733,7 +2734,7 @@ func _spawn_impact_sparks(source_role: String, source_position: Vector2, strong_
 		spark.z_index = 2050
 		get_parent().add_child(spark)
 
-		var tween := spark.create_tween()
+		var tween := ATTACK_VISUALS.effect_tween(spark, get_parent())
 		tween.set_parallel(true)
 		tween.tween_property(spark, "position", direction * (4.0 + float(index) * 2.0), 0.16)
 		tween.tween_property(spark, "modulate:a", 0.0, 0.16)
@@ -2841,7 +2842,7 @@ func _die() -> void:
 			art_sprite.modulate = base_art_modulate
 			hit_flash_time = 0.0
 		# Frame-authored collapse replaces the static v4 shrink/tilt.
-		death_tween = create_tween()
+		death_tween = ATTACK_VISUALS.effect_tween(self, get_parent())
 		# Finish all six painted death poses before reducing opacity.
 		# Legacy fallbacks retain their original hold.
 		var death_hold := float(sprite_frames.get_frame_count("death")) / sprite_frames.get_animation_speed("death") if _uses_grounded_authored_motion() else 0.30
@@ -2854,7 +2855,7 @@ func _die() -> void:
 	var death_tilt := -0.22 if int(get_instance_id()) % 2 == 0 else 0.22
 	var death_duration := 0.26 if team == 1 else 0.42
 	var death_scale := Vector2(0.58, 0.58) if team == 1 else Vector2(0.76, 0.76)
-	death_tween = create_tween()
+	death_tween = ATTACK_VISUALS.effect_tween(self, get_parent())
 	death_tween.set_parallel(true)
 	death_tween.tween_property(self, "scale", death_scale, death_duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	death_tween.tween_property(self, "modulate:a", 0.10 if team == 1 else 0.16, death_duration)
@@ -2881,7 +2882,7 @@ func _spawn_death_fragments() -> void:
 
 		var direction := Vector2.from_angle(-2.55 + float(index) * 0.72)
 		var distance := 24.0 + float(index % 3) * 8.0
-		var tween := fragment.create_tween()
+		var tween := ATTACK_VISUALS.effect_tween(fragment, get_parent())
 		tween.set_parallel(true)
 		tween.tween_property(fragment, "position", fragment.position + direction * distance + Vector2(0.0, 12.0), 0.34)
 		tween.tween_property(fragment, "rotation", fragment.rotation + 1.6, 0.34)

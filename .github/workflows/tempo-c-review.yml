@@ -1,0 +1,33 @@
+name: Tempo C native review
+on:
+  push:
+    branches: [visual/combat/tempo-c]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: visual
+      - name: Check production combat and capture the speed control
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/tempo"
+          export XDG_DATA_HOME="$out/profile"
+          mkdir -p "$XDG_DATA_HOME"
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 480s xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --fixed-fps 60 --audio-driver Dummy --script res://scripts/dev/combat_tempo_smoke.gd -- "$out" | tee "$out/tempo.log"
+          grep TEMPO_SMOKE_PASS "$out/tempo.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tempo-frames
+          path: |
+            ${{ runner.temp }}/tempo/*.png
+            ${{ runner.temp }}/tempo/tempo.log
+          retention-days: 3
