@@ -12,6 +12,8 @@ func test_locked_viewer_does_not_leak_or_unlock_content() -> void:
 	node._select(PROFILE.catalog()[11])
 	assert_eq(node.title_label.text,"Нераскрытая память")
 	assert_false(node.reader.text.contains("Канцлер"))
+	assert_null(node._illustration.texture)
+	assert_false(node._illustration.visible)
 	assert_false(node.closure_button.visible)
 	assert_false(node.full_button.visible)
 	var message: String=node.reader.text
@@ -30,12 +32,23 @@ func test_all_fragments_readable_via_pages_and_art_without_mutating_profile() ->
 		assert_eq(node.title_label.text,item.title_ru)
 		assert_true(node.reader.text.contains(item.memory_ru))
 		assert_eq(node.group,item.group)
+		assert_true(node._illustration.visible)
+		assert_true(node._line.text.contains(item.wizard_comment_ru))
+		assert_eq(node.fragments.size(),12 if item.group=="chronicle" else 4)
+		var tile: int = int(item.art_region_id)-1
+		assert_eq(node._illustration.material.get_shader_parameter("cell"),Vector2(tile%2,floori(tile%8/2.0)))
+		assert_same(node._illustration.texture,VIEWER.PANELS[floori(tile/8.0)])
 	assert_true(node.closure_button.visible)
 	assert_true(node.full_button.visible)
 	node._group("chronicle")
 	node._turn_page(1)
 	node._turn_page(1)
 	assert_has(node.fragments,"SG12")
+	assert_eq(node.selected_id,"SG09")
+	node._step(1)
+	node._step(1)
+	node._step(1)
+	assert_eq(node.selected_id,"SG12")
 	assert_true(node.next.disabled)
 	node._closure()
 	assert_true(node.reader.text.contains("Замок был домом"))
@@ -77,8 +90,11 @@ func test_zoom_preserves_locked_pixels_selection_and_profile() -> void:
 		var selected: String=node.selected_id
 		var page: int=node.page
 		node._open_zoom()
-		assert_eq(node.zoom_image.get_child_count(),count+1 if count<24 else 1)
-		if count<24: assert_eq(node.zoom_image.get_child(0).modulate,Color(0.045,0.045,0.045))
+		assert_eq(node.zoom_image.get_child_count(),1)
+		var light: ShaderMaterial=node.zoom_image.get_child(0).material
+		assert_same(light,node.art.get_child(0).material)
+		assert_eq(light.get_shader_parameter("unlocked_mask"),(1 << count)-1)
+		assert_eq(light.get_shader_parameter("selected_id"),7)
 		var wheel:=InputEventMouseButton.new()
 		wheel.button_index=MOUSE_BUTTON_WHEEL_UP
 		wheel.pressed=true

@@ -7912,6 +7912,41 @@
         "assets/pixel/ui/chapel_v23/seal_2.webp": "00c6fe72fcdb3b70c089be960600872449282352d9a97ff73ca05ca26c233b48",
         "assets/pixel/ui/chapel_v23/seal_3.webp": "6f59f13f3e64fc17576728c87f109fe5d55161c83c4ab407d15ad8e0be0fbaa4"
       }
+    },
+    {
+      "id": "memory-glass-v2-light",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal / zampolit73",
+      "revision": "Chapel review, base 70c3fc1c30d0eb166b825ab87c931b2a7516412b",
+      "obtained_on": "2027-01-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/memory_glass_v2.md",
+      "rights_review": "Original Godot shaders written for the existing project glass, chamber and atlas. No outside shader samples or dependencies. Distribution review remains separate.",
+      "files": {
+        "scripts/memory/memory_light.gdshader": "404ea951b83c5b9bf8956eec7f0cc7904b6963e06f97cd34292510347fe21e12",
+        "scripts/memory/memory_story.gdshader": "f1edc8ef6680a57e027a6ca9e3227414e47466feeb40057668a3921f0c7cd5ee"
+      }
+    },
+    {
+      "id": "memory-glass-v2-panoramas",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal / zampolit73 with OpenAI ImageGen",
+      "revision": "Chapel review, base 70c3fc1c30d0eb166b825ab87c931b2a7516412b",
+      "obtained_on": "2027-01-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/memory_glass_v2.md",
+      "rights_review": "Project-only generation based on the existing Misdeal window and fragment catalog. OpenAI ImageGen output encoded as WebP 92. Inputs, prompts and hashes in the evidence. No third-party images, scripts or fonts imported. No claim of exclusivity. Visual review and separate distribution clearance pending.",
+      "files": {
+        "assets/story/memory_v2/stories_1.webp": "dc6ddbf3ffca5479f3c6023be27d38c738925f63e5357fac97d645a2311aa8b3",
+        "assets/story/memory_v2/stories_2.webp": "2de678f58e38f70fc5e7ed31bdb0fec0f6d48a6804e2bdd1bdf8695f8cf72f18",
+        "assets/story/memory_v2/stories_3.webp": "4748a46a2a3aac521c43fdd9ce8ca40de0d17368f5ef7d7a094d3a1737ae3432"
+      }
     }
   ],
   "release": {
