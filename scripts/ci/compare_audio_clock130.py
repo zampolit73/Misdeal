@@ -40,7 +40,15 @@ def read_capture(directory, mode):
         assert p["clock_ms"] == (p["engine_frame"] * 1000 // 60 if fixed else p["wall_ms"])
         assert p["previous_ms"] == last.get(family, -100000)
         assert p["elapsed_ms"] == p["clock_ms"] - p["previous_ms"]
-        assert p["minimum_ms"] > 0 and p["minimum_ms"] == thresholds.setdefault(family, p["minimum_ms"])
+        # One last-played clock per family, but a shorter armor cooldown
+        # for a Knight receiving the hit (CombatAudio._cue_minimum_ms).
+        rule = family
+        if family == "hit_armor":
+            knight = p["role"] == "knight"
+            assert p["minimum_ms"] == (50 if knight else 175), (p["role"], p["minimum_ms"])
+            if knight:
+                rule = "hit_armor/knight"
+        assert p["minimum_ms"] > 0 and p["minimum_ms"] == thresholds.setdefault(rule, p["minimum_ms"])
         assert p["throttled"] == (p["elapsed_ms"] < p["minimum_ms"])
         assert p["throttled"] == (c["disposition"] == "throttled")
         assert c["disposition"] in ("played", "throttled", "no_voice")
