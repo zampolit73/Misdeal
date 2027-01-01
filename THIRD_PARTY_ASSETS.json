@@ -7841,6 +7841,41 @@
       "files": {
         "shaders/crypt_seal.gdshader": "c15dce3d7ef3c3cab3957ddf01c2a2c7be54c90ab2611bcfb80ccfcce6251b26"
       }
+    },
+    {
+      "id": "camp-embers-plates",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal / OpenAI ImageGen",
+      "revision": "Camp IV A/B/C on a96e1386",
+      "obtained_on": "2027-01-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/camp_embers.md",
+      "rights_review": "Original camp compositions generated for Misdeal with a game screenshot as the sole external input to generation. Empty table derived from the generated diorama. Provenance only, subject to tool terms and separate rights review before release.",
+      "files": {
+        "assets/pixel/ui/camp_abc/a.webp": "9e612d00e35050407bc23a4376ff2e5a2b651d5bd12c6fd62854aabdcca126bd",
+        "assets/pixel/ui/camp_abc/b.webp": "0cd0490a047cedc13d22eef8692d6c6f1857cafe0134fde4ad8aec7f3f7023c2",
+        "assets/pixel/ui/camp_abc/c.webp": "ee26090cbe54f9a0f4038ec11061ed1a4ab9998854968e238e7603ef5ba04c2a",
+        "assets/pixel/ui/camp_abc/d.webp": "59086333d2087f9fbf2afcb8a6dcb4f5c108c284b76d57f5c0fa24ff4206a208"
+      }
+    },
+    {
+      "id": "camp-embers-light",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal / zampolit73",
+      "revision": "Camp IV A/B/C on a96e1386",
+      "obtained_on": "2027-01-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/camp_embers.md",
+      "rights_review": "Original light, focus and hinge shader for the Misdeal camp preview. No external source code.",
+      "files": {
+        "scripts/table/embers.gdshader": "bff0c67eab0da0ea6042636a3474ffd7492b53cfa0e22d3b033046e8df0727bb"
+      }
     }
   ],
   "release": {
