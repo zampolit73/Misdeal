@@ -7857,6 +7857,38 @@
       "files": {
         "shaders/crypt_seal.gdshader": "c15dce3d7ef3c3cab3957ddf01c2a2c7be54c90ab2611bcfb80ccfcce6251b26"
       }
+    },
+    {
+      "id": "camp-iv-relief-art",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal / OpenAI ImageGen",
+      "revision": "B from 542e02c7, placed in DealerHall on 09d02d1c",
+      "obtained_on": "2027-01-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/camp_on_table.md",
+      "rights_review": "The same project-generated B artwork used for the Camp IV mockup. Only the miniature is sampled. Source and provenance documented for this study. Subject to separate rights review before release.",
+      "files": {
+        "assets/pixel/ui/camp_abc/b.webp": "0cd0490a047cedc13d22eef8692d6c6f1857cafe0134fde4ad8aec7f3f7023c2"
+      }
+    },
+    {
+      "id": "camp-iv-relief-light",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal / zampolit73",
+      "revision": "Table camp preview based on 09d02d1c",
+      "obtained_on": "2027-01-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/camp_on_table.md",
+      "rights_review": "Original Godot spatial shader for the engraved miniature, emissive fire and contact shadow. No external code.",
+      "files": {
+        "scripts/table/camp_relief.gdshader": "d5cab0af969f650f62a85751c1f2f1f06d74a44472d709d08a1e5396dcab7b78"
+      }
     }
   ],
   "release": {
