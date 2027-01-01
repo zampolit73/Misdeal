@@ -103,12 +103,12 @@ static func spread_seal(box: Rect2) -> Rect2:
 	return Rect2(box.position + box.size * Vector2(0.13, 0.839), box.size * Vector2(0.74, 0.075))
 
 
-static func spread_grade(id: String) -> int:
+static func spread_grade(state: Node, id: String) -> int:
 	# History stores no snapshot of party health or the wizard's mark.
 	# Only ordinary Act I fights have a printed risk on their deal.
-	if id.is_empty() or id.begins_with("act2_") or id == RunState.BOSS_CARD_ID:
+	if id.is_empty() or id.begins_with("act2_") or id == state.BOSS_CARD_ID:
 		return 0
-	var card := RunState.get_card(id)
+	var card: RunCardData = state.get_card(id)
 	return clampi(card.tier + 1, 1, 3) if card != null and card.resolution_type == "combat" else 0
 
 

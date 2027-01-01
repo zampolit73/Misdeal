@@ -211,11 +211,11 @@ func test_future_and_empty_held_miniatures_do_not_reveal_art() -> void:
 func test_fate_chapel_marks_use_base_tier_only_for_graded_fights() -> void:
 	RunState.reset_run()
 	RunState.choose_protagonist("knight")
-	assert_eq(CHAPEL.spread_grade("bone_patrol"), 1)
-	assert_eq(CHAPEL.spread_grade("iron_wall"), 2)
-	assert_eq(CHAPEL.spread_grade("death_wager"), 3)
+	assert_eq(CHAPEL.spread_grade(RunState, "bone_patrol"), 1)
+	assert_eq(CHAPEL.spread_grade(RunState, "iron_wall"), 2)
+	assert_eq(CHAPEL.spread_grade(RunState, "death_wager"), 3)
 	for id: String in ["ash_rest", "act2_two_uniforms", "act2_gart_xiii", RunState.BOSS_CARD_ID, ""]:
-		assert_eq(CHAPEL.spread_grade(id), 0, id)
+		assert_eq(CHAPEL.spread_grade(RunState, id), 0, id)
 
 func _assert_chapel_mini(host: Control, art: TextureRect, title: Label, card_id: String, sidebar := false) -> void:
 	var prefix := "DS3Sidebar" if sidebar else "DS3Card"
@@ -232,7 +232,7 @@ func _assert_chapel_mini(host: Control, art: TextureRect, title: Label, card_id:
 	assert_true(art.texture is AtlasTexture)
 	var crop := art.texture as AtlasTexture
 	assert_eq(crop.region, CHAPEL.crop_region(crop.atlas.get_size(), card_id, window.size.aspect()))
-	assert_eq(seal.texture, CHAPEL.SEALS[CHAPEL.spread_grade(card_id)])
+	assert_eq(seal.texture, CHAPEL.SEALS[CHAPEL.spread_grade(RunState, card_id)])
 	assert_eq(seal.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 	assert_true(seal.get_rect().is_equal_approx(CHAPEL.spread_seal(Rect2(Vector2.ZERO, face.size))))
 	assert_eq(title.get_visible_line_count(), title.get_line_count(), title.text)

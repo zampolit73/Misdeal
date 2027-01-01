@@ -77,7 +77,8 @@ func _chapel_face(i: int, rect: Rect2) -> void:
 		draw_texture_rect_region(art, box, CHAPEL.crop_region(art.get_size(), id, box.size.aspect()))
 	draw_texture_rect(CHAPEL.GLASS, rect, false)
 	_inscription(captions[i].to_upper(), CHAPEL.spread_title(rect))
-	draw_texture_rect(CHAPEL.SEALS[CHAPEL.spread_grade(id)], CHAPEL.spread_seal(rect), false)
+	var mark := CHAPEL.spread_grade(get_node("/root/RunState"), id)
+	draw_texture_rect(CHAPEL.SEALS[mark], CHAPEL.spread_seal(rect), false)
 
 
 func _inscription(copy: String, band: Rect2) -> void:

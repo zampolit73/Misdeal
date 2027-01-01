@@ -559,7 +559,7 @@ func _set_mini(host: Control, art: TextureRect, title: Label, card_id: String, s
 		seal = CARD_DS3_SKIN._new_art(arch, "PrintedFooterSeal", null, mark.size)
 		title.set_meta("back_rect", title.get_rect())
 	seal.position = mark.position
-	seal.texture = CHAPEL.SEALS[CHAPEL.spread_grade(card_id)]
+	seal.texture = CHAPEL.SEALS[CHAPEL.spread_grade(RunState, card_id)]
 	var band := CHAPEL.spread_title(box)
 	CHAPEL.UI.place(title, band)
 	title.add_theme_color_override("font_color", Color("ead9b9"))
