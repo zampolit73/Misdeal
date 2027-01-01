@@ -365,6 +365,9 @@ func _load_selected_encounter() -> EncounterData:
 	push_warning("Could not load selected encounter, using Graveyard Ambush.")
 	return DEFAULT_ENCOUNTER
 
+var guard_fx: Node2D
+
+
 func _spawn_encounter() -> void:
 	var party_positions := _get_party_spawn_positions()
 	for index in range(RunState.party_roles.size()):
@@ -399,6 +402,12 @@ func _spawn_encounter() -> void:
 			enemy_name = encounter.enemy_names[index]
 
 		_spawn_unit(enemy_data, 1, enemy_spawn_positions[index], enemy_name)
+
+	if encounter.encounter_id == "iron_wall":
+		var layer := preload("res://scripts/battle/crypt_guard_vfx.gd").new()
+		units_layer.add_child(layer)
+		layer.bind(units)
+		guard_fx = layer
 
 	_setup_bellkeepers()
 	_setup_bone_shepherd_whistle()
@@ -1958,6 +1967,9 @@ func _start_second_wave() -> void:
 	wave_intermission = false
 	wave_preview_hover_order = ""
 	battle_wave_index = 2
+	if is_instance_valid(guard_fx):
+		guard_fx.queue_free()
+		guard_fx = null
 	combat_live = false
 	fight_button.disabled = true
 	_hide_preparation_hud()
