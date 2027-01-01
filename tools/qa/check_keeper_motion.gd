@@ -1,11 +1,22 @@
 extends SceneTree
-## WIZARD 2.4 B. Exercise the real garment, including the two fasteners
+## WIZARD 2.6 B. Exercise the real garment, including the two fasteners
 ## and the suspended stone. No rendered stage or campaign state required.
 const Dealer := preload("res://scripts/qa/dealer_body.gd")
 
 
 func _initialize() -> void:
 	_run.call_deferred()
+
+
+# Check both sides of the actual fitted body at the table edge and ribs.
+# Monitor the cap on each articulated sleeve separately from the backing.
+func _envelope(piece: MeshInstance3D, low: float, high: float) -> Vector2:
+	var width := Vector2.ZERO
+	var points: PackedVector3Array = piece.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	for p in points:
+		if p.y>=low and p.y<=high:
+			width = width.max(Vector2(-p.x,p.x))
+	return width
 
 
 func _run() -> void:
@@ -39,20 +50,37 @@ func _run() -> void:
 		quit(1)
 		return
 	var failures := 0
+	var waist := _envelope(backing,.06,.38)
+	var ribs := _envelope(backing,.83,1.05)
+	var caps := Vector2(_envelope(rig.get_node("SleeveL"),1.19,1.40).x,
+		_envelope(rig.get_node("SleeveR"),1.19,1.40).y)
+	print("KEEPER_PROFILE waist=",waist," ribs=",ribs," caps=",caps)
+	for side in 2:
+		if waist[side]<.59 or waist[side]>.70 or ribs[side]-waist[side]<.08:
+			failures += 1
+		if ribs[side]<.74 or ribs[side]>.86 or caps[side]<1.22 or caps[side]>1.43:
+			failures += 1
 	# These are shared-pose tests of the 24 story bindings. Prop geometry,
 	# keyboard confirmation and receipts are exercised in the live takes.
 	for story: String in actor.event_arms.WEIGHT:
 		actor.event_arms.bind_story(story)
 		if not actor.event_arms.clothed: failures += 1
+		var compression := 0.
 		for i in 12:
 			var t := i/24.
 			actor.pose(t,-1,0.)
 			var palm := rig.get_bone_global_pose(actor.wrists[1]).origin
 			actor.event_arms.solve(rig,actor.elbows,actor.wrists,actor.head,story,1.+t,t,0.,1./24.,Vector2(.23,.82),"knight")
 			actor.finish_event_cloth()
+			for load_pair: Vector2 in actor.event_arms.sleeve_load:
+				if not load_pair.is_finite() or absf(load_pair.y)>.631: failures += 1
+				compression = maxf(compression,load_pair.x)
 			if actor.hood_last!=t or not cloth.gem.is_finite(): failures += 1
 			if palm.distance_to(rig.get_bone_global_pose(actor.wrists[1]).origin)>.0001: failures += 1
 			actor.event_arms.restore(rig)
+		if compression<=.01:
+			print("No velvet response in ",story)
+			failures += 1
 		actor.event_arms.bind_story("")
 		if actor.event_arms.clothed: failures += 1
 	print("KEEPER_BINDINGS ",actor.event_arms.WEIGHT.size()," FAILED ",failures)
@@ -62,6 +90,12 @@ func _run() -> void:
 		var frame := Transform3D.IDENTITY
 		cloth.advance(rig,frame,pull,-1.)
 		var peak := 0.
+		var lag_z := 0.
+		var overshoot := 0.
+		var free_edge := 0.
+		var drift := 0.
+		var anchor := Vector3.ZERO
+		var lag := actor._velvet_step(1,-1.,anchor)
 		var loose := 0.
 		var split := 0.
 		var late := 0.
@@ -73,6 +107,16 @@ func _run() -> void:
 			frame.basis = Basis(Vector3.UP,-.13*reach)
 			frame.origin = Vector3(-.076,.045,.02)*reach
 			cloth.advance(rig,frame,pull,1./fps)
+			anchor = Vector3(-.18,.29,.31)*reach
+			lag = actor._velvet_step(1,t,anchor)
+			if not lag.is_finite() or lag.length()>.1181: failures += 1
+			if t<.42: lag_z = maxf(lag_z,-lag.z)
+			if t>=.98: overshoot = maxf(overshoot,-lag.z)
+			for j in cloth.COUNT:
+				var travel := cloth.pos[j].distance_to(cloth.targets[j])
+				if not is_finite(travel) or travel>.1491: failures += 1
+				if cloth.mobility[j]==0.: drift = maxf(drift,travel)
+				if j==29: free_edge = maxf(free_edge,travel)
 			var delta: float = cloth._gem_anchor.distance_to(cloth._gem_pos)
 			peak = maxf(peak,cloth.gem.length())
 			loose = maxf(loose,delta)
@@ -82,6 +126,14 @@ func _run() -> void:
 				var pin := rig.get_bone_pose_position(cloth.chain_joints[side])
 				if pin.distance_to(cloth.offset(cloth.pins[side]))>.00001: failures += 1
 			if not cloth.gem.is_finite() or delta>.0921: failures += 1
+		# A frozen frame, a backward seek and a gap start no new swing.
+		var repeated := actor._velvet_step(1,3.,anchor)
+		if lag.distance_to(repeated)>.00001 or lag.length()>.0001: failures += 1
+		if lag_z<.018 or overshoot<.008 or drift>.00001 or free_edge<.02: failures += 1
+		if not actor._velvet_step(1,0.,Vector3.BACK).is_zero_approx(): failures += 1
+		if not actor._velvet_step(1,.4,Vector3.LEFT).is_zero_approx(): failures += 1
+		if not actor._cloth_speed[1].is_zero_approx(): failures += 1
+		print("KEEPER_VELVET fps=",fps," lag_z=",lag_z," return=",overshoot," hem=",free_edge," pin=",drift," rest=",lag.length())
 		var settled := cloth._gem_speed.length()
 		var same := cloth.gem
 		cloth.advance(rig,frame,pull,0.)

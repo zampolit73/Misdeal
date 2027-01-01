@@ -1,17 +1,23 @@
 extends RefCounted
-## WIZARD 2.4 study. Recut the chest-bound backing and the articulated
+## WIZARD 2.6. Recut the chest-bound backing and the articulated
 ## sleeve together in garment space, before the studio materials are set.
 ## Retain the original skin and the overlap of the first twelve sleeve rings.
 
-static func _shape(p: Vector3, chest: bool, ease: float) -> Vector3:
+static func _shape(p: Vector3, chest: bool, ease: float, keeper: bool) -> Vector3:
 	var x := absf(p.x)
 	var side := signf(p.x)
 	if chest:
-		# Preserve the centre front and underarm volume. Roll the stationary
-		# shoulder inwards so the outer silhouette belongs to the sleeve.
+		# Roll the fixed shoulder inwards under the moving sleeve cap.
 		var high := smoothstep(.47,1.29,p.y)
 		var inset := maxf(x-.26,0.)*(.105+.25*high-.022*ease)
-		return p-Vector3(side*inset,.058*high*smoothstep(.42,.91,x),0.)
+		var fitted := p-Vector3(side*inset,.058*high*smoothstep(.42,.91,x),0.)
+		if keeper:
+			# The backing used to flare out between the elbows. Take in each
+			# horizontal section below the armhole, then release it over the
+			# seated lap. Carry the lining with it, keeping the panel depth.
+			var dart := (1.-smoothstep(.40,1.17,fitted.y))*smoothstep(-.98,-.03,fitted.y)
+			fitted.x *= 1.-.512*dart
+		return fitted
 	# Complete the cap on the moving upper arm. Taper both ends of the
 	# lift, leaving the deep chest seam and the low elbow in place.
 	var crown := smoothstep(.60,1.02,x)*(1.-smoothstep(1.01,1.54,x))
@@ -36,6 +42,7 @@ static func fit(part: MeshInstance3D, cut: String) -> void:
 	if cut not in ["A","B","C"]:
 		return
 	var ease := -.52 if cut=="A" else (1. if cut=="C" else .11)
+	var keeper := cut=="B"
 	var source := part.mesh as ArrayMesh
 	if source==null or source.get_blend_shape_count()!=0:
 		return
@@ -50,10 +57,10 @@ static func fit(part: MeshInstance3D, cut: String) -> void:
 			var p := points[i]
 			if not chest and p.z>=1.045:
 				continue
-			var q := _shape(p,chest,ease)
-			var frame := Basis((_shape(p+Vector3.RIGHT*H,chest,ease)-q)/H,
-				(_shape(p+Vector3.UP*H,chest,ease)-q)/H,
-				(_shape(p+Vector3.BACK*H,chest,ease)-q)/H)
+			var q := _shape(p,chest,ease,keeper)
+			var frame := Basis((_shape(p+Vector3.RIGHT*H,chest,ease,keeper)-q)/H,
+				(_shape(p+Vector3.UP*H,chest,ease,keeper)-q)/H,
+				(_shape(p+Vector3.BACK*H,chest,ease,keeper)-q)/H)
 			if not frame.is_finite() or frame.determinant()<.15:
 				push_error("Collapsed armhole on %s" % part.name)
 				return
