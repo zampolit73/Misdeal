@@ -58,7 +58,7 @@ func bind(scene: Control, view: CanvasLayer) -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
 	_title = _label("Encounter", Rect2(345, 14, 590, 43), 32, SKIN.PALE, true)
 	_deal = _label("Progress", Rect2(415, 0, 450, 17), 14, GOLD)
-	_opening = _label("PreparationVoice", Rect2(345, 41, 590, 27), TYPE.WIZARD_SIZE, TYPE.WIZARD_INK, false, true)
+	_opening = _label("PreparationVoice", Rect2(345, 44, 590, 26), TYPE.WIZARD_SIZE, TYPE.WIZARD_INK, false, true)
 	TYPE.style_voice(_opening)
 	_opening.hide()
 	_message = _label("Comment", Rect2(358, 60, 564, 51), 17, WHITE, false, true)
@@ -161,7 +161,6 @@ func display(active: bool, live: bool) -> void:
 				item.hide()
 			if path.begins_with("WizardCommentary"):
 				item.visible = battle.wave_intermission and not battle.wizard_commentary_label.text.is_empty()
-	_title.add_theme_font_size_override("font_size", 26 if live else 32)
 	_message.visible = live
 	queue_redraw()
 
@@ -204,12 +203,14 @@ func _layout_voice() -> void:
 	var spoken := not line.is_empty()
 	_opening.visible = spoken
 	_fit(_opening, line, TYPE.WIZARD_SIZE)
-	_title.position.y = 12 if spoken else 14
-	_title.size.y = 29 if spoken else 43
-	_deal.size.y = 14 if spoken else 17
+	# Change the face size first. A Label retains the old minimum height
+	# if its rectangle is assigned before the font override.
+	_title.add_theme_font_size_override("font_size", 26 if spoken or _live else 32)
+	_title.size.y = 30 if spoken else 43
 	_deal.add_theme_font_size_override("font_size", 12 if spoken else 14)
-	ui.field_hint.position.y = 68 if spoken else 61
-	ui.field_hint.size.y = 22 if spoken else 28
+	_deal.size.y = 14 if spoken else 17
+	ui.field_hint.position.y = 70 if spoken else 61
+	ui.field_hint.size.y = 21 if spoken else 28
 	ui.field_hint.add_theme_font_override("font", SKIN.serif(false, not spoken))
 	if spoken:
 		_opening.modulate.a = 0.0
