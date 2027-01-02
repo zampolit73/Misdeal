@@ -2,10 +2,15 @@
   "profile": "windows-x64",
   "reviewed_on": "2027-01-02",
   "publication": false,
-  "workflow": "https://github.com/zampolit73/Misdeal/actions/runs/53285232858",
-  "inventory": "https://github.com/zampolit73/Misdeal/actions/runs/53285232745/job/165016964536#step:4:1",
-  "review": "Internal Windows x64 export and boot at 88842076. Verified the manifest and inventory archive digests and both binary hashes against the export log. The complete local inventory matches the CI inventory byte for byte. All 36 approved Wizard 4.5 assets have matching registry hashes and Git IDs. The 5380 PCK paths include 34 texture imports with matching CTEX files and both raw card atlases. Compared with 245b5305, the two new portraits each add source, import and texture entries. The old D281 raw source leaves the pack. The encounter story script and remap enter the pack and its smoke test stays excluded. The 16 notices, baseline matches and retained development files are unchanged. GUT, tests and tools are absent. Recheck any distribution build.",
-  "revision": "88842076624d55ea8442ac6a0c8f76334bf073e2",
+  "scope": "Owner-requested Windows playtest build only. No storefront or commercial publication.",
+  "workflow": "https://github.com/zampolit73/Misdeal/actions/runs/53315130934",
+  "inventory": "scripts/dev/rights_inventory.py at abd252d09a920994e0e032203a38a8df6b9628e1",
+  "inventory_sha256": "dce2f097b7e6e66429b62a32105525572f6136868ecc67aa7d1cf59819a3f213",
+  "archive_sha256": "16707fa7ef8ae32424316b281f68a718aa8cb8c51c7ede72707e380c79a171b3",
+  "archive_bytes": 1038413804,
+  "custom_user_dir": "Misdeal/Demo-20270102-abd252d0",
+  "review": "Playtest candidate exported with Godot 4.7.2 from abd252d0 in a disposable copy. The Windows release template SHA-256 matches the native Windows job. The separate user data directory was enabled in that copy. This pack is distinct from the unmodified main CI pack. All 5380 paths, 16 notice hashes, baseline and development reference lists match both the native Windows manifest (artifact 18472719358, SHA-256 0bccd8a72bca04914fc878bd8492fbf9cdb0465b890f72c562f4837003547e30) and the earlier review at 88842076. Changes since that review affect scripts, tests and documentation. No game media, shaders, fonts, libraries, or notices changed. 2583 registered and 874 legacy paths in the source inventory, no unassigned resources. GUT, test directories, source archives and player profiles are absent from the pack. All 986 direct media files verified. Checked the exact contents of all 18 ZIP entries. Release Linux boot and external Godot headless tests used this exact PCK. 53 profile and menu checks passed, including separate prior profiles, initial save and resume. Ranger completed Act I (29002) and Act II (713, 126/126) from the saved checkpoint. Windows CI boot covers the upstream pack. A native Windows run of this customized pack is outstanding.",
+  "revision": "abd252d09a920994e0e032203a38a8df6b9628e1",
   "baseline_matches": {
     "direct": [],
     "import_or_remap": [],
@@ -771,7 +776,7 @@
   ],
   "binaries": {
     "Misdeal.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
-    "Misdeal.pck": "715e27a88e6e3d6381c24892f2a0dd5b480b7354d33e15de19878eb767c1c397"
+    "Misdeal.pck": "c21902eb11bf54c5844a6dc2023aa7ec96721d071c21e133b4a7f4cfc343e08d"
   },
   "notices": {
     "THIRD_PARTY_NOTICES.md": "9435d511d3c29576090c279ff81ab14d6711254c3b2d381f9f10c26d8d6cccc7",
