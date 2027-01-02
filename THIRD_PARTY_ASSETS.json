@@ -7969,15 +7969,15 @@
       "status": "verified",
       "origin": "original",
       "author": "Misdeal / zampolit73 with OpenAI Codex",
-      "revision": "Thin hood B, based on Lord of Fates V2.1 (96acee893a10e91311161e5a1a87e370cddca459)",
+      "revision": "Hood B.1, based on thin hood B (d3b9ebd4cc48f4ca756245f044caa798c394e7bd)",
       "obtained_on": "2027-01-02",
       "licenses": [
         "PROJECT-ORIGIN"
       ],
       "evidence": "docs/qa/WIZARD_FATES.md",
-      "rights_review": "Project Godot code for fitted sleeves, velvet, goldwork and the shared canopy response. Thin hood B adjusts the embroidered diamond, single edge thread and velvet relief on the existing cowl. The include moves deformation and noise from the project's dealer_fabric.gd. The existing supplemental David Hoskins MIT notice remains in the package. The original rig, its Aubergine weave and goldwork mask remain unchanged. No reference images or external models imported. Distribution review remains separate.",
+      "rights_review": "Project Godot code for fitted sleeves, velvet, goldwork and the shared canopy response. Hood B.1 uses plain velvet on the existing cowl and follows the long folds below the temples. The include moves deformation and noise from the project's dealer_fabric.gd. The existing supplemental David Hoskins MIT notice remains in the package. The original rig, its Aubergine weave and goldwork mask remain unchanged. No reference images or external models imported. Distribution review remains separate.",
       "files": {
-        "scripts/qa/keeper_pelerine.gdshader": "5417ba11e3022684b3a6f60fb4ae4cca1916954d09acc2d49ae6d413f9b0f4f4",
+        "scripts/qa/keeper_pelerine.gdshader": "ef3082c83b7d0e56bae72c980598676234c88fe92ceb86c13cdf98c693498c87",
         "scripts/qa/keeper_garment.gdshaderinc": "0215ac69170a6a33912d0bb526f6847d864b45be07086ee331333825d5199bd9"
       }
     }

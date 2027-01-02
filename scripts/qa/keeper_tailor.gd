@@ -71,26 +71,59 @@ static func _ridge(x: float, width: float) -> float:
 	return exp(-t*t)-0.57*exp(-pow((t+1.22)*1.14,2.0))
 
 
-# Thin hood B. One half of the aperture in bind space, sampled every
-# 0.2 units along the original warp. A short peak clears the brow, then
-# the edge hangs almost vertically from the temple to the shoulder.
+# B.1. Two guide curves run from the centre seam down to each shoulder.
+# The first is the loose edge. The second passes just above the hair.
+# Both are sampled every 0.2 units along the original warp.
 const OPENING := [
-	Vector3(0.000,2.354,1.107), Vector3(0.098,2.299,1.078),
-	Vector3(0.190,2.241,1.070), Vector3(0.266,2.182,1.028),
-	Vector3(0.310,2.086,0.984), Vector3(0.326,1.975,0.945),
-	Vector3(0.346,1.874,0.952), Vector3(0.385,1.777,0.978),
-	Vector3(0.399,1.684,0.977), Vector3(0.376,1.601,0.954),
+	Vector3(0.000,2.408,1.124), Vector3(0.098,2.366,1.089),
+	Vector3(0.182,2.318,1.043), Vector3(0.255,2.226,1.036),
+	Vector3(0.314,2.110,1.020), Vector3(0.331,1.990,0.984),
+	Vector3(0.346,1.872,0.953), Vector3(0.380,1.748,0.965),
+	Vector3(0.404,1.654,0.987), Vector3(0.375,1.576,0.962),
 	Vector3(0.336,1.489,0.908), Vector3(0.312,1.384,0.886)
+]
+const CROWN := [
+	Vector3(0.000,2.586,0.390), Vector3(0.119,2.535,0.402),
+	Vector3(0.229,2.491,0.410), Vector3(0.321,2.410,0.420),
+	Vector3(0.381,2.294,0.424), Vector3(0.408,2.178,0.436),
+	Vector3(0.442,2.069,0.442), Vector3(0.493,1.971,0.455),
+	Vector3(0.531,1.875,0.483), Vector3(0.536,1.803,0.537),
+	Vector3(0.518,1.729,0.570), Vector3(0.500,1.645,0.621)
 ]
 
 
-static func _opening(u: float) -> Vector3:
+static func _profile(curve: Array, u: float) -> Vector3:
 	var t := absf(u)*5.0
-	var j := mini(floori(t),OPENING.size()-3)
-	var edge: Vector3 = OPENING[j].cubic_interpolate(OPENING[j+1],
-		OPENING[j-1] if j>0 else OPENING[1]*Vector3(-1,1,1),OPENING[j+2],clampf(t-j,0.0,1.0))
+	var j := mini(floori(t),curve.size()-3)
+	var edge: Vector3 = curve[j].cubic_interpolate(curve[j+1],
+		curve[j-1] if j>0 else curve[1]*Vector3(-1,1,1),curve[j+2],clampf(t-j,0.0,1.0))
 	edge.x *= signf(u)
 	return edge
+
+
+static func _drape(old: Vector3, edge: Vector3, out: Vector3, u: float, k: float) -> Vector3:
+	var a := absf(u)
+	var crest := _profile(CROWN,u)
+	var hem := edge+out*0.016-Vector3.BACK*0.006
+	# Bridge the scalp and the brow with one continuous sweep. Keep the
+	# nape in the original collar and do not form rings across the crown.
+	var t := clampf((k-0.20)/0.80,0.0,1.0)
+	var p := crest.lerp(hem,t)
+	p.y += (crest.y-hem.y)*t*(1.0-t)*0.84
+	p.x += signf(u)*smoothstep(0.08,0.68,a)*0.098*t*(1.0-t)
+	if k<0.20:
+		var back := 0.20-k
+		p.z -= back*0.88
+		p.y -= back*back*0.40
+		p.x *= 1.0-back*0.22
+		p = old.lerp(p,smoothstep(-0.76,-0.17,k))
+	# Two unequal pleats open out towards the shoulder. Their upper
+	# ends taper to nothing so the top lies flat against the hair.
+	var fall := smoothstep(0.21,1.02,a)
+	var grain := k-0.93+0.197*a+0.047*u+0.027*sin(5.0*a)
+	var fold := 0.066*_ridge(grain,0.083)+0.038*_ridge(grain+0.33,0.111)
+	var waist := fall*smoothstep(-0.13,0.19,k)*(1.0-smoothstep(0.82,1.0,k))
+	return p+(out+Vector3.BACK*0.3)*fold*waist
 
 
 # Refit the shell, facing and shadow together before computing the bone
@@ -113,30 +146,13 @@ static func thin_hood(pieces: Array[Array], source: ArrayMesh) -> void:
 			if a >= 2.0:
 				continue
 			var v := uv[i].y
-			var edge := _opening(u)
+			var edge := _profile(OPENING,u)
 			var side := smoothstep(0.20,0.87,a)
 			var out := Vector3(signf(u)*side,1.0-side,0.0).normalized()
 			var old := p[i]
 			var point := old
 			if label == "Midnight":
-				# Ease out the high dome. Keep the rear seam attached and
-				# turn the last rows into the hanging edge without a rolled welt.
-				var k := -v
-				var loose := smoothstep(-0.76,-0.12,k)
-				point.y -= 0.137*smoothstep(2.14,2.83,old.y)*loose
-				point.x *= 1.0-0.112*loose
-				# Soften the peak of the old central dart under the tuck.
-				point.y += 0.010*(1.0-exp(-pow(a*23.0,2.0)))*exp(-pow(a*6.0,2.0))*loose
-				var front := edge+out*(0.016+(1.0-k)*lerpf(0.59,0.39,side))
-				front.z -= 0.006+0.77*(1.0-k)
-				point = point.lerp(front,smoothstep(0.29,0.89,k))
-				# A diagonal tuck turns down at the temple. Leave the small
-				# central embroidered panel and the bound edge undisturbed.
-				var bias := k-0.54+(0.26*u-0.094*a)*smoothstep(0.05,0.36,a)
-				var fold := 0.040*_ridge(bias,0.088)+0.022*_ridge(bias+0.25,0.10)
-				var fall := 0.039*_ridge(k-0.72+0.054*sin(a*3.0),0.11)
-				var pleat := lerpf(fold,fall,smoothstep(0.46,1.02,a))*(1.0-smoothstep(0.82,1.0,k))
-				point += (out+Vector3.BACK*0.39)*pleat
+				point = _drape(old,edge,out,u,-v)
 			elif label == "Oxblood":
 				if v <= 1.0:
 					point = edge+out*(0.013*v)+Vector3.BACK*(0.003*sin(PI*v)-0.003*v)

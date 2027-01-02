@@ -41,22 +41,6 @@ float edging(vec2 uv,vec2 marks){
 	return max(max(wire,.56*second),motif);
 }
 
-// R, G, B are the couched thread, garnet bed and recessed thread respectively.
-vec3 cowl_stitch(vec2 uv){
-	float u=abs(uv.x);
-	float v=-uv.y;
-	// The smaller lozenge is sewn into the panel. The only gold line
-	// around the aperture is on the actual facing, below this surface.
-	vec2 cut=vec2(u*1.88,(v-.843+.52*u)*1.82+.676);
-	float y=cut.y-.676-.15*cut.x;
-	float diamond=cut.x/.208+abs(y)/.197;
-	vec3 thread=couching(vec2(cut.x,-cut.y))*(1.-smoothstep(1.05,1.23,diamond));
-	float bed=1.-smoothstep(.97,1.08,diamond);
-	float stone=1.-smoothstep(.19,.255,diamond);
-	float spec=stitch_line(y-.45*cut.x+.012,.005)*stone;
-	return vec3(clamp(thread.r+.74*spec,0.,1.),bed*(.68+.32*stone),thread.b*(1.-stone));
-}
-
 // One bolt of velvet. Anchor the brushed patches and the fine pile in
 // pattern space. The two frequencies fade out independently at distance.
 float brushed_velvet(vec2 uv,float petal){
@@ -77,7 +61,6 @@ void fragment(){
 	float relief=pleat_height;
 	float shade=.52+.48*COLOR.r;
 	float gilt=0.;
-	float ruby=0.;
 	if(pelerine>.5){
 		float layer=floor(UV2.x+.5);
 		bool broad=layer<.5 || layer>2.5;
@@ -94,23 +77,17 @@ void fragment(){
 			shade*=.18;
 			bolt=UV*vec2(1.35,1.95);
 		}else if(border<.5){
-			vec3 seal=cowl_stitch(UV);
-			gilt=seal.x;
-			ruby=seal.y;
-			shade*=1.-.54*seal.z;
-			// Let the nap darken in the two folds along the actual grain.
+			// Follow the two long folds down from each temple. The centre
+			// seam is plain velvet all the way to the narrow turned edge.
 			float a=abs(UV.x);
-			float bias=-UV.y-.54+(.26*UV.x-.094*a)*smoothstep(.05,.36,a);
-			float top=ridge(bias/.088)+.67*ridge((bias+.25)/.10);
-			float flank=ridge((-UV.y-.72+.054*sin(a*3.))/.11);
-			relief=1.06*mix(top,flank,smoothstep(.46,1.02,a));
-			relief*=smoothstep(-1.,-.82,UV.y)*(1.-smoothstep(1.62,2.,a));
+			float k=-UV.y;
+			float grain=k-.93+.197*a+.047*UV.x+.027*sin(5.*a);
+			relief=ridge(grain/.083)+.58*ridge((grain+.33)/.111);
+			relief*=smoothstep(.21,1.02,a)*smoothstep(-.13,.19,k);
+			relief*=(1.-smoothstep(.82,1.,k))*(1.-smoothstep(1.62,2.,a));
 			bolt=UV*vec2(1.35,1.95);
 		}else{
-			shade*=UV.y>1.5?.58:.86;
-			// The facing widens where it tucks into the collar.
-			float turn=smoothstep(4.78,5.60,abs(UV.x));
-			gilt=stitch_line(UV.y-.48,mix(.225,.036,turn))*(1.-smoothstep(5.12,5.78,abs(UV.x)));
+			shade*=UV.y>1.5?.54:.87;
 			bolt=UV*vec2(.41,.21);
 		}
 	}else if(sleeve>.5){
@@ -155,8 +132,7 @@ void fragment(){
 	velvet+=vec3(.059,.029,.014)*sun;
 	velvet*=shade*folds*(.83+.21*pile);
 	float gleam=(.72+.29*key+.20*fill+.13*rim+.13*sun)*(.9+.1*pile);
-	vec3 gold=vec3(.71,.438,.212)*gleam*(.70+.30*shade)*(.94+.33*hood-.20*sleeve);
-	velvet=mix(velvet,vec3(.43,.048,.064)*gleam,ruby);
+	vec3 gold=vec3(.71,.438,.212)*gleam*(.70+.30*shade)*(.94-.20*sleeve);
 	vec3 albedo=mix(velvet*.57,gold*.52,gilt);
 	vec3 glow=mix(velvet*.85,gold*.80,gilt);
 	canopy(pos,n,NORMAL,VIEW,albedo,glow);

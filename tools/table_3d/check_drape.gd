@@ -106,8 +106,8 @@ func _pins(part: MeshInstance3D) -> bool:
 	return count==3 and refs.size()==2
 
 
-# The crest, brow binding and centre of the embroidered panel must line
-# up in the rest frame. Check the width high up on both sides as well.
+# The crest and brow binding must line up in the rest frame. For B.1
+# also check that the cloth descends to the brow without a second roll.
 func _crown(part: MeshInstance3D, thin: bool) -> bool:
 	if thin and not _facing(part):
 		return false
@@ -126,16 +126,30 @@ func _crown(part: MeshInstance3D, thin: bool) -> bool:
 		var uv: PackedVector2Array = data[Mesh.ARRAY_TEX_UV]
 		var span := Vector2.ZERO
 		var seam := 0
+		var sweep: Array[Vector3] = []
 		for i in p.size():
 			if is_zero_approx(uv[i].x):
 				seam += 1
 				if absf(p[i].x)>0.005:
 					return false
-			if p[i].y>(2.58 if thin else 2.64):
+				if thin and p[i].z>=tip.z:
+					sweep.append(p[i])
+			if p[i].y>(2.42 if thin else 2.64):
 				span.x = minf(span.x,p[i].x)
 				span.y = maxf(span.y,p[i].x)
 		print("HOOD_CROWN seam=",seam," peak=",tip," span=",span)
-		var height_ok := (tip.y>2.68 and tip.y<2.73) if thin else tip.y>2.73
+		if thin:
+			if sweep.size()<12 or span.x< -0.34 or span.y>0.34:
+				return false
+			sweep.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.z<b.z)
+			for j in range(1,sweep.size()):
+				if sweep[j].y>sweep[j-1].y+0.0001:
+					return false
+			var rise := tip.y-sweep[-1].y
+			if rise<0.14 or rise>0.19:
+				return false
+			print("HOOD_SWEEP samples=",sweep.size()," rise=",rise)
+		var height_ok := (tip.y>2.56 and tip.y<2.61) if thin else tip.y>2.73
 		checked = seam>0 and height_ok and span.x< -0.28 and span.y>0.28 and absf(span.x+span.y)<0.02
 	return checked
 
