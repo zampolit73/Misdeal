@@ -2,10 +2,15 @@
   "profile": "windows-x64",
   "reviewed_on": "2027-01-02",
   "publication": false,
-  "workflow": "https://github.com/zampolit73/Misdeal/actions/runs/53285232858",
-  "inventory": "https://github.com/zampolit73/Misdeal/actions/runs/53285232745/job/165016964536#step:4:1",
-  "review": "Internal Windows x64 export and boot at 88842076. Verified the manifest and inventory archive digests and both binary hashes against the export log. The complete local inventory matches the CI inventory byte for byte. All 36 approved Wizard 4.5 assets have matching registry hashes and Git IDs. The 5380 PCK paths include 34 texture imports with matching CTEX files and both raw card atlases. Compared with 245b5305, the two new portraits each add source, import and texture entries. The old D281 raw source leaves the pack. The encounter story script and remap enter the pack and its smoke test stays excluded. The 16 notices, baseline matches and retained development files are unchanged. GUT, tests and tools are absent. Recheck any distribution build.",
-  "revision": "88842076624d55ea8442ac6a0c8f76334bf073e2",
+  "scope": "Owner-requested Windows 3D playtest for testers only. No storefront or commercial publication.",
+  "workflow": "https://github.com/zampolit73/Misdeal/actions/runs/53323546582",
+  "inventory": "scripts/dev/rights_inventory.py at 649a08ff771795d229deabf2ac68f65243e49bc0",
+  "inventory_sha256": "d6ec38a8e03ad4d85a4cab913b3755690fa8967c8f396c418cf9e1374b386e85",
+  "archive_sha256": "5448730a85116988cc676e11a5a5b29ea338ed89c3065df48f84f89902935136",
+  "archive_bytes": 1043285734,
+  "custom_user_dir": "Misdeal/Demo-3D-20270102-abd252d0",
+  "review": "Godot 4.7.2 Windows release at 649a08ff. The player starts fullscreen on a separate profile. Compared all 5382 paths and all 16 notices, baseline and excluded and retained development paths with the native Windows manifest (artifact SHA-256 86ee1e514afd8014cd89d1f8a231b15c93a4f44273723a71e423d33b00ed27e8). Same EXE, platform exports produce distinct PCK hashes. Windows CI verified the build and headless boot on that revision. Tested this exact PCK with Godot on Linux. Reviewed 2586 registered and 874 legacy resources, with no unidentified changes. Compared with the 2D build at abd252d0, only two new package entries. The dealer mesh is an exact copy of the project GLB from tools/table_3d. The project uses CC0 MakeHuman anatomical data and its own textures as recorded in PROVENANCE.md. Both MakeHuman notices are present. The contact field is the original project-authored geometry bake. No authoring inputs, tools directory, GUT, developer profiles or player saves. All 988 direct media hashes and all 18 ZIP entries verified. Separate legacy and prior demo profiles remained untouched in 53 profile checks. Ranger completed both acts through the epilogue (29002 then 713, 126/126 Act II checks). 133 graphical checks cover the fresh menu and both tables, F4 round trips, persisted preferences and continuing a controlled Act II save through the real menu. Confirmed the road canvas stays behind the dealer on Continue. X11 also verified fullscreen and system F4 events in the release player. Graphical checks on Windows hardware remain outside this review.",
+  "revision": "649a08ff771795d229deabf2ac68f65243e49bc0",
   "baseline_matches": {
     "direct": [],
     "import_or_remap": [],
@@ -771,7 +776,7 @@
   ],
   "binaries": {
     "Misdeal.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
-    "Misdeal.pck": "715e27a88e6e3d6381c24892f2a0dd5b480b7354d33e15de19878eb767c1c397"
+    "Misdeal.pck": "6ff93c055197df83536cb45cf925b206604064b1a0ec3867813493b7b6273a7d"
   },
   "notices": {
     "THIRD_PARTY_NOTICES.md": "9435d511d3c29576090c279ff81ab14d6711254c3b2d381f9f10c26d8d6cccc7",
@@ -4974,6 +4979,8 @@
     "assets/story/road_loom/pavilion_hanging.webp.import",
     "assets/story/road_loom/river.webp.import",
     "assets/table_3d/keeper_goldwork.svg.import",
+    "assets/table_3d/runtime/body.glb",
+    "assets/table_3d/runtime/folio_contact.bin",
     "assets/ui/table_hud_d/gold.png.import",
     "assets/ui/table_hud_d/party.png.import",
     "assets/ui/table_hud_d/relics.png.import",
