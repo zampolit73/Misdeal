@@ -102,6 +102,8 @@ func _run() -> void:
 	await _exercise()
 	records.close()
 	print("DEMO_NATIVE_RESULT %d/%d complete=%s" % [checks-failures, checks, complete])
+	# Finish recording the real UI before disconnecting its audio voices.
+	await root.get_node("SoundDirector").release_for_exit()
 	quit(0 if failures == 0 and complete else 1)
 
 func _exercise() -> void:
@@ -156,8 +158,8 @@ func _exercise() -> void:
 	await _key(KEY_ESCAPE)
 	if not _check(await _wait(func(): return not host.has_table_modal(), 90) and _read() == landed, "Escape closes reader without committing"):
 		return
-	await _click(offer)
-	if not _check(host.phase == "card" and _read().road.active == event_card.id, "mouse event selects exact offered card"):
+	# A real mouse pick animates through "choosing" before the next scene.
+	if not _check(await _click(offer) and await _wait(func(): return host.phase == "card", 90) and _read().road.active == event_card.id, "mouse event selects exact offered card"):
 		return
 	await _frames(20)
 	await _capture("06_event_choices")
@@ -195,18 +197,22 @@ func _exercise() -> void:
 			break
 	if not _check(not fight.is_empty(), "second road deal contains fight"):
 		return
-	await _click(host.screen.get_node("Offer_" + fight.id))
-	if not _check(host.phase == "card" and _read().road.active == fight.id, "actual fight selected"):
+	var picked := await _click(host.screen.get_node("Offer_" + fight.id))
+	if not _check(picked and await _wait(func(): return host.phase in ["card", "battle"], 90) and _read().road.active == fight.id, "actual fight selected"):
 		return
 	await _frames(12)
 	await _capture("10_fight_card")
-	var deploy: Button
-	for button: Button in host.screen.find_children("*", "Button", true, false):
-		if button.text == "РАССТАВИТЬ ОТРЯД":
-			deploy = button
-			break
-	if not _check(await _click(deploy), "mouse deploys party"):
-		return
+	if host.phase == "card":
+		var deploy: Button
+		for button: Button in host.screen.find_children("*", "Button", true, false):
+			if button.text == "РАССТАВИТЬ ОТРЯД":
+				deploy = button
+				break
+		if not _check(await _click(deploy), "mouse deploys party"):
+			return
+	else:
+		if not _check(is_instance_valid(host.battle) and host.campaign_battle_id == fight.id, "direct deployment opens the selected encounter"):
+			return
 	if not _check(await _wait(func(): return is_instance_valid(host.battle)), "live battle opens"):
 		return
 	var battle: Control = host.battle
