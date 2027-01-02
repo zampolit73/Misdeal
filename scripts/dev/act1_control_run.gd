@@ -61,6 +61,20 @@ func _first(buttons: Array, kind: String, data: Dictionary = {}) -> bool:
 
 func _finish(status: String) -> void:
 	_log("summary",{"status":status,"state":_snapshot(),"battles":battles,"wins":wins,"last_deals":last_deals,"travel":travel_count,"selected":selected,"battle_results":battle_results,"reason":state.run_end_reason})
+	_quit_after_audio.call_deferred(status)
+
+func _quit_after_audio(status: String) -> void:
+	# Return from the control loop before releasing the last scene.
+	await process_frame
+	unload_current_scene()
+	await process_frame
+	# Fixed FPS advances the simulation faster than the audio thread. The
+	# previous scene's detached playbacks still need real mixer cycles.
+	await root.get_node("SoundDirector").release_for_exit()
+	var until := Time.get_ticks_msec() + 250
+	while Time.get_ticks_msec() < until:
+		await process_frame
+		OS.delay_msec(1)
 	quit(0 if status=="ended" else 1)
 
 func _choose_control_offer(_options: Array, default_pick: Array) -> Array:

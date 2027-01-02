@@ -15,6 +15,7 @@ on:
       - 'scripts/ci/run_demo_raw_export.sh'
       - 'scripts/dev/travel_*_v5_live_smoke.gd'
       - 'scripts/dev/blood_ledger_receipt_smoke.gd'
+      - 'scripts/dev/act1_control_run.gd'
 permissions:
   contents: read
 jobs:

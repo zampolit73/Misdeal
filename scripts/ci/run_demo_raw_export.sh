@@ -104,7 +104,7 @@ if [[ "$profile" != conservative ]]; then
 fi
 (cd "$tmp/empty"; XDG_DATA_HOME="$tmp/five-profile" timeout 120s "$godot" --headless --main-pack "$tmp/RawCandidate.zip" \
   --script "$tmp/five_probe.gd" -- "$profile") > "$out/final-five-packed.log" 2>&1
-check_runtime final_five "$out/final-five-packed.log" "$out/final-five-gate.json"
+check_runtime final_five "$out/final-five-packed.log" "$out/final-five-gate.json" --require-clean
 (cd "$tmp/empty"; XDG_DATA_HOME="$tmp/travel-profile" timeout 180s "$godot" --headless --fixed-fps 60 --main-pack "$tmp/RawCandidate.zip" \
   --script res://scripts/dev/act2_travel_batch2_motion_smoke.gd) > "$out/travel-packed.log" 2>&1
 check_runtime travel "$out/travel-packed.log" "$out/travel-gate.json"
@@ -132,7 +132,7 @@ check_runtime blood_ledger "$out/blood-ledger-packed.log" "$out/blood-ledger-gat
 # Real Act I victory, then resume that precise persisted campaign in Act II.
 (cd "$tmp/empty"; XDG_DATA_HOME="$tmp/campaign-profile" timeout 240s "$godot" --headless --fixed-fps 60 --main-pack "$tmp/RawCandidate.zip" \
   --script res://scripts/dev/act1_control_run.gd -- ranger 29002 baseline assault) > "$out/act1-packed.log" 2>&1
-check_runtime act1 "$out/act1-packed.log" "$out/act1-gate.json"
+check_runtime act1 "$out/act1-packed.log" "$out/act1-gate.json" --require-clean
 python3 - "$out/act1-packed.log" <<'PY'
 import json, sys
 from pathlib import Path

@@ -63,5 +63,13 @@ func _run() -> void:
 			_check(_dimensions(texture, Vector2i(448, 274)), id + " actual choice " + name)
 		scene.queue_free()
 		await process_frame
+	await process_frame
+	# The last choice scene has left the tree. Its detached card sound
+	# still needs real mixer cycles before the headless runner exits.
+	await root.get_node("SoundDirector").release_for_exit()
+	var until := Time.get_ticks_msec() + 250
+	while Time.get_ticks_msec() < until:
+		await process_frame
+		OS.delay_msec(1)
 	print("FINAL_FIVE_PACK_RESULT ", checks, " ", checks - failures, " ", failures)
 	quit(0 if failures == 0 else 1)
