@@ -41,19 +41,20 @@ float edging(vec2 uv,vec2 marks){
 	return max(max(wire,.56*second),motif);
 }
 
-// One bolt of velvet. Anchor the brushed patches and the fine pile in
-// pattern space. The two frequencies fade out independently at distance.
-float brushed_velvet(vec2 uv,float petal){
-	vec2 long_fibre=uv*vec2(29.,16.);
-	float patch=field(long_fibre+vec2(sin(uv.y*12.)*.85,0.))-.5;
-	patch*=1.-smoothstep(.4,1.3,length(fwidth(long_fibre)));
-	vec2 fine=uv*vec2(48.,41.);
-	float fibre=field(fine)-.5;
-	fibre*=1.-smoothstep(.45,1.48,length(fwidth(fine)));
-	vec2 leaf=uv*vec2(25.,19.);
-	float damask=sin(leaf.x+1.8*sin(leaf.y))*sin(leaf.y-.86*cos(leaf.x));
-	damask*=1.-smoothstep(1.,3.2,length(fwidth(leaf)));
-	return .87+.26*patch+.37*fibre+.045*damask+.38*petal;
+// Use one nap on the hood, mantle and sleeves. Long tufts run down
+// each piece. Attenuate individual fibres before a pixel spans a tuft.
+float brushed_velvet(vec2 bolt){
+	vec2 weave=bolt*vec2(74.,21.);
+	weave.x+=1.35*sin(8.*bolt.y+1.26*sin(bolt.x*5.));
+	float visible=1.-smoothstep(.38,1.27,length(fwidth(weave)));
+	return (field(weave)-.5)*visible;
+}
+
+// The gilt thread is laid across the trim. Fade the twist into a solid
+// strand at the table camera, keeping its width and the original symbols.
+float thread_turn(vec2 bolt){
+	float phase=dot(bolt,vec2(617.,163.));
+	return cos(phase)*(1.-smoothstep(.87,3.1,fwidth(phase)));
 }
 
 void fragment(){
@@ -110,35 +111,49 @@ void fragment(){
 	}
 	float print_value=texture(brocade,bolt*.655,-.36).g;
 	float leaf=OUTPUT_IS_SRGB?smoothstep(.046,.178,print_value):smoothstep(.003,.026,print_value);
-	float pile=brushed_velvet(bolt,leaf);
-	float grain=relief*.55+(pile-1.)*.59+.24*gilt;
-	vec2 slope=clamp(vec2(-dFdx(grain),dFdy(grain)),vec2(-.18),vec2(.18));
+	float tuft=brushed_velvet(bolt);
+	float thread=thread_turn(bolt);
+	// The pattern is cut into the pile, not painted on top. Keep fibre
+	// noise out of the normal so the fold highlights survive camera motion.
+	float grain=relief*.60+.052*leaf+.25*gilt;
+	vec2 slope=clamp(vec2(-dFdx(grain),dFdy(grain)),vec2(-.17),vec2(.17));
 	NORMAL=normalize(NORMAL+vec3(slope,0.));
 	vec3 n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
 	vec3 pos=(INV_VIEW_MATRIX*vec4(VERTEX,1.)).xyz;
-	float rim=pow(1.-clamp(abs(dot(VIEW,NORMAL)),0.,1.),2.);
+	float grazing=1.-clamp(abs(dot(VIEW,NORMAL)),0.,1.);
 	float key=max(0.,dot(n,normalize(vec3(-.68,.76,.37))));
 	float fill=max(0.,dot(n,normalize(vec3(.72,.65,.19))));
 	float sun=max(0.,dot(n,sunrise));
-	float folds=clamp(1.+.39*relief,.40,1.33);
-	vec3 dye_color=vec3(.131,.069,.132);
-	vec3 velvet=dye_color*(.82+.33*key+.23*fill)*pile;
-	velvet+=vec3(.070,.026,.022)*key*key+vec3(.019,.017,.044)*fill*fill;
-	float cold=pow(max(0.,dot(n,normalize(vec3(.83,.54,-.33)))),3.);
-	float warm=pow(max(0.,dot(n,normalize(vec3(-.89,.44,-.11)))),3.);
-	vec3 bounce=mix(vec3(.064,.077,.138),vec3(.154,.081,.043),step(.01,sunrise.x));
-	velvet+=cold*bounce*(.48+.92*rim)+warm*vec3(.125,.058,.028)*(.50+.65*rim);
-	velvet+=rim*(vec3(.068,.045,.066)+vec3(.037,.023,.045)*fill);
-	velvet+=vec3(.059,.029,.014)*sun;
-	velvet*=shade*folds*(.83+.21*pile);
-	float gleam=(.72+.29*key+.20*fill+.13*rim+.13*sun)*(.9+.1*pile);
-	vec3 gold=vec3(.71,.438,.212)*gleam*(.70+.30*shade)*(.94-.20*sleeve);
+	float day=step(.01,sunrise.x);
+	float crest=smoothstep(-.24,.74,relief);
+	float fold=clamp(.95+.46*relief,.41,1.36);
+
+	// A turned velvet surface catches a broad band of raking light,
+	// while the pile facing us absorbs it. Change the colour with the
+	// two sides of the hall and the existing daylight on the road.
+	float rake=smoothstep(.06,.94,grazing);
+	float nap=.62*rake+.38*crest;
+	float brushed=.913+.30*tuft+.18*leaf;
+	vec3 dye=vec3(.122,.051,.141)*(.84+.33*key+.22*fill);
+	dye+=vec3(.056,.016,.020)*key*key+vec3(.012,.010,.035)*fill*fill;
+	vec3 cool=mix(vec3(.081,.103,.212),vec3(.190,.112,.072),day);
+	vec3 warm=vec3(.199,.084,.082);
+	vec3 reflected=warm*smoothstep(-.15,.88,dot(n,vec3(-.89,.45,-.08)))
+		+cool*smoothstep(-.15,.88,dot(n,vec3(.85,.53,-.10)));
+	vec3 sheen=reflected*(.09+.78*rake+.31*crest);
+	sheen+=vec3(.114,.057,.133)*nap+vec3(.065,.031,.014)*sun;
+	vec3 velvet=(dye*fold*brushed+sheen*(.70+.53*tuft+.39*leaf))*shade;
+	// Preserve dark occlusion inside the hood and below each overlap.
+	velvet*=mix(.66,1.0,smoothstep(-.64,.03,relief));
+	float gleam=.61+.33*key+.25*fill+.18*sun+.25*nap+.072*thread;
+	vec3 gold=mix(vec3(.51,.263,.104),vec3(.83,.554,.253),smoothstep(.52,1.23,gleam));
+	gold*=gleam*(.70+.30*shade)*(.94-.20*sleeve);
 	vec3 albedo=mix(velvet*.57,gold*.52,gilt);
 	vec3 glow=mix(velvet*.85,gold*.80,gilt);
 	canopy(pos,n,NORMAL,VIEW,albedo,glow);
 	ALBEDO=albedo;
 	EMISSION=glow;
-	ROUGHNESS=mix(.865,.46,gilt);
+	ROUGHNESS=mix(.92-.16*nap-.05*leaf,.49-.07*thread,gilt);
 	METALLIC=.40*gilt;
-	SPECULAR=.16+.10*gilt;
+	SPECULAR=mix(.105+.09*nap,.29,gilt);
 }

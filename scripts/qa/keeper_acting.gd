@@ -123,6 +123,19 @@ func advance(dt: float, t: float, danger: bool, line_time: float, syllables: Pac
 			pause_air = hold*0.86
 			chest = 0.43*first-0.71*late
 			shrug = 0.041*late
+			if cue=="smirk":
+				# He lets the player see the smile before he draws away.
+				# Keep the eyes on them through the turn, then look down.
+				var relish := beat(t,0.38,0.78,1.02,1.61)
+				var retreat := beat(t,0.86,1.34,1.52,2.08)
+				direction += Vector3(-0.081,0.031,-0.078)*relish
+				direction.y -= 0.056*retreat
+				lean += Vector3(0.046,-0.006,0.156)*relish
+				lean.z -= 0.075*retreat
+				glance += Vector2(0.24*relish,-0.003*retreat)
+				arches.y += 0.26*relish
+				close = 0.91*beat(t,1.34,1.43,1.50,1.65)
+				chest += 0.39*relish-0.26*retreat
 			# Roll the signet out, open the index before the middle,
 			# then set the hand down. No straight interpolation of the bones.
 			var raise := beat(t,0.19,0.55,0.80,1.40)*(1.0 if scorn else 0.50)*amount
@@ -147,6 +160,16 @@ func advance(dt: float, t: float, danger: bool, line_time: float, syllables: Pac
 			chest = 0.84*recoil-0.42*lock-0.68*concede
 			pause_air = lock
 			shrug = 0.052*recoil
+			if cue=="fury":
+				# A win disarms him. Turn aside, clamp the jaw, then
+				# meet the player's eye again just before the grudging nod.
+				var balk := beat(t,0.12,0.48,0.78,1.25)
+				direction += Vector3(0.224,-0.068,0.122)*balk
+				lean += Vector3(-0.081,0.032,-0.104)*balk
+				glance.x -= 0.96*beat(t,0.34,0.56,0.81,1.17)
+				arches += Vector2(-0.23,0.17)*balk
+				tension += 0.24*balk
+				shrug -= 0.054*balk
 		"respect","disappointment":
 			var assent := cue=="respect"
 			var nod := beat(t,0.29,0.67,0.83,1.35)
@@ -168,6 +191,18 @@ func advance(dt: float, t: float, danger: bool, line_time: float, syllables: Pac
 			pause_air = 0.83*hold
 			chest = 0.72*first-0.35*late
 			close = 0.86*beat(t,0.93,1.00,1.03,1.18)
+	# The long look is a single question. Wait for the eyes to catch up,
+	# then let one brow, the head and the shoulders follow in succession.
+	# Equal on either card. An explicit response takes priority immediately.
+	if focus>=0 and (cue=="calm" or t>=2.22):
+		var arch := beat(focus_age,2.74,3.01,3.48,4.13)
+		var ask := beat(focus_age,2.90,3.37,3.86,4.41)
+		var closer := beat(focus_age,3.02,3.56,3.99,4.60)
+		arches += Vector2(0.68,-0.28)*arch
+		direction += Vector3(0.035,0.040,-0.114)*ask
+		lean += Vector3(0.059,-0.035,0.158)*closer
+		shrug += 0.039*closer
+		corners += Vector2(0.37,-0.09)*closer
 	head = head.lerp(direction,weight)
 	body = body.lerp(lean,weight)
 	eyes = eyes.lerp(glance,quick)
