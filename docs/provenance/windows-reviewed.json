@@ -2,10 +2,10 @@
   "profile": "windows-x64",
   "reviewed_on": "2027-01-02",
   "publication": false,
-  "workflow": "https://github.com/zampolit73/Misdeal/actions/runs/53247058775",
-  "inventory": "https://github.com/zampolit73/Misdeal/actions/runs/53247058788/job/164895465101#step:4:1",
-  "review": "Internal Windows x64 export of hood B.1. Reviewed the package manifest and inventory for 23531a7f. The 3453 resource digests match the source checkout. All 5368 index entries, 16 notices and both development file lists match the previous review. The pack contains the hood shader and compiled tailor and dealer scripts. Test scripts, GUT and tools are excluded. The EXE and PCK hashes match the successful export and boot log. This replaces the stale review identified by the first release check. Recheck the staged files before any distribution.",
-  "revision": "23531a7f76143a2788b59a8145c1b0fcfce70a6d",
+  "workflow": "https://github.com/zampolit73/Misdeal/actions/runs/53252544329",
+  "inventory": "https://github.com/zampolit73/Misdeal/blob/ba05fb7db73213438b74e4272880a3fbaf3cdec7/scripts/dev/rights_inventory.py",
+  "review": "Internal Windows x64 export for Wizard 3.0 at ba05fb7d. Verified the workflow artifact digest and both binary checksums against the successful export and boot log. The compiled dealer_body, keeper_acting and keeper_groom scripts and their remaps are present. All 5368 paths, 16 notices and both development file lists match the B.1 review. The local tracked inventory at this revision matches the B.1 inventory for all 3453 resource hashes and Git blob IDs. Tests, GUT and tools are excluded. Recheck the staged files before any distribution.",
+  "revision": "ba05fb7db73213438b74e4272880a3fbaf3cdec7",
   "baseline_matches": {
     "direct": [],
     "import_or_remap": [],
@@ -770,7 +770,7 @@
   ],
   "binaries": {
     "Misdeal.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
-    "Misdeal.pck": "303d22405dba83d54487d8f18b1eb43bb85845af420e6cc7dfb61ed844743ce4"
+    "Misdeal.pck": "3f10a2f4c6d92abbadb7ec0cb9961865c15e2125bc6c78859dbcb6cd80f29385"
   },
   "notices": {
     "THIRD_PARTY_NOTICES.md": "9435d511d3c29576090c279ff81ab14d6711254c3b2d381f9f10c26d8d6cccc7",
