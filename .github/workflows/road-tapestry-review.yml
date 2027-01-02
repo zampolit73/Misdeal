@@ -1,0 +1,61 @@
+name: Southern Road tapestry F+B native preview
+on:
+  push:
+    branches: ['visual/memory/road-tapestry-fb']
+permissions:
+  contents: read
+jobs:
+  loom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      XDG_DATA_HOME: /tmp/loom-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the five registered tapestries
+        run: |
+          mkdir -p /tmp/road-loom
+          git rev-parse HEAD > /tmp/road-loom/source.txt
+          python3 scripts/dev/check_licenses.py --inventory
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: visual
+      - name: Compare two viewport sizes on the Southern Road
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=/tmp/road-loom
+          if ! command -v xvfb-run || ! command -v xauth || ! command -v ffmpeg; then
+            sudo timeout 90 apt-get update -qq || true
+            sudo timeout 180 apt-get install --no-install-recommends -y xvfb xauth libgl1-mesa-dri ffmpeg
+          fi
+          for size in 1280x720 960x540; do
+            flags=()
+            if [[ "$size" = 960x540 ]]; then flags+=(--compact); fi
+            timeout 350s xvfb-run -a -s "-screen 0 1440x900x24 +extension GLX -noreset" "$GODOT" --windowed --audio-driver Dummy --resolution "$size" --rendering-method gl_compatibility --fixed-fps 24 --path . --script res://scripts/dev/road_tapestry_review.gd -- "${flags[@]}" 2>&1 | tee "$out/$size.log"
+            grep -q LOOM_PASS "$out/$size.log"
+            test "$(grep -c LOOM_RETURN "$out/$size.log")" = 4
+            if grep -Eq 'SCRIPT ERROR|SHADER ERROR|ERROR:|Assertion failed' "$out/$size.log"; then exit 1; fi
+          done
+      - name: Encode the native frames
+        if: always()
+        run: |
+          cd /tmp/road-loom
+          if test -e take0000.jpg; then
+            ffmpeg -hide_banner -loglevel error -y -framerate 24 -i take%04d.jpg -an -c:v libx264 -crf 15 -preset fast -pix_fmt yuv420p -movflags faststart review.mp4
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: road-loom
+          retention-days: 5
+          path: |
+            /tmp/road-loom/*.log
+            /tmp/road-loom/*.png
+            /tmp/road-loom/*.txt
+            /tmp/road-loom/*.mp4

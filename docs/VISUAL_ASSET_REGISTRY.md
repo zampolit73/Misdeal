@@ -1,3 +1,5 @@
+**Act II · Southern Road F+B · 2027-01-02 · review only.** [Sources, prompts and SHA-256](qa/road_tapestry_fb.md) for five project tapestry plates in `assets/story/road_loom/` and the original `scripts/memory/road_loom.gdshader`. No change to Act I or release assets.
+
 **Lord of Fates V2.1 · 2027-01-02 · approved.** [Costume fit](qa/WIZARD_FATES.md) reuses the Aubergine weave embedded in the original `tools/table_3d/body.glb` and the existing goldwork mask. `scripts/qa/keeper_pelerine.gdshader` shades the whole outfit. `keeper_garment.gdshaderinc` shares the garment deformation and canopy lighting across cuts. No new image or model assets.
 
 **Lord of Fates V2 · 2027-01-02 · superseded by V2.1.** [Cut B](qa/WIZARD_FATES.md) uses original runtime geometry in `scripts/qa/keeper_pelerine.gd`, `keeper_mantle.gd` and `dealer_body.gd`. Goldwork, suit motifs and cloth are procedural in `keeper_pelerine.gdshader` and `dealer_fabric.gd`. The project rig is reused. No external model, concept image, reference artwork or texture is shipped with this study.
