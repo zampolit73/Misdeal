@@ -19,7 +19,7 @@ const SOURCES := {
 	"well": "res://assets/pixel/card_unification_v1/run/whispering_well_d340_approved_option1.webp",
 	"bridge": "res://assets/pixel/card_unification_v1/run/rattling_bridge_d346_approved_continuous_castle.webp",
 	"concept": "res://docs/act2_southern_road/concept.webp",
-	"table": "res://assets/pixel/class_select/d281_clean_table_hd.webp",
+	"table": "res://assets/pixel/class_select/keeper_45.webp",
 	"fate": "res://assets/pixel/table/fate_spread/fate_spread_exact.webp",
 }
 const ROLE_NAMES := {"knight": "Рыцарь", "ranger": "Следопыт", "mage": "Маг"}

@@ -75,7 +75,7 @@ func _verify() -> void:
         {"id": "curse_forge", "file": "curse_forge_d348_approved_half_skeletal_smith.webp"},
         {"id": "broken_crown", "file": "broken_crown_d349_approved_last_relic.webp"},
         {"id": "bone_tax", "file": "bone_tax_d351_approved_gatekeeper.webp"},
-        {"id": "wizard_tithe", "file": "wizard_tithe_d352_approved_hooded_ritual.webp"},
+        {"id": "wizard_tithe", "file": "wizard_tithe_keeper45.webp"},
         {"id": "crypt_guard", "file": "crypt_guard_d353_approved_option2.webp"},
         {"id": "grave_bell", "file": "grave_bell_d354_approved_tower.webp"},
         {"id": "death_wager", "file": "death_wager_d355_approved_option3.webp"},
@@ -151,9 +151,9 @@ func _verify() -> void:
         if String(approved["id"]) == "bone_tax" and FileAccess.get_sha256(asset_path) != "d1ec73bfe982eaaac6abddf4b22c6bda3e778a09520df26dbc9235a08cbc8639":
             _fail("D351 Bone Tax is not the approved first gatekeeper painting")
             return
-        # D352: exact second composition, further refined to remove the wizard crown.
-        if String(approved["id"]) == "wizard_tithe" and FileAccess.get_sha256(asset_path) != "3a7e29e7c519f2b3411afa552b725f51731cd08909f83912172c718c6affa746":
-            _fail("D352 Wizard Tithe differs from approved hooded, crownless ritual painting")
+        # Keeper 4.5 edition of the crownless D352 composition.
+        if String(approved["id"]) == "wizard_tithe" and FileAccess.get_sha256(asset_path) != "70208c9c70a5d6fe0a2f8c70592d1a5da76c34a603a5fba29bc03b293a2ecdcb":
+            _fail("Wizard Tithe no longer matches the Keeper 4.5 edition")
             return
         # D353: exact standalone variant two, one heavy guard and two skeletal thralls.
         if String(approved["id"]) == "crypt_guard" and FileAccess.get_sha256(asset_path) != "134f34e9dc515e258e210b8bda04258ac3581da8933714b5e0a312ec24b02740":

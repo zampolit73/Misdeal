@@ -704,8 +704,10 @@
     },
     {
       "path": "wizard_tithe/layers/base_1280.png",
-      "sha256": "f568ee9aef9509002ef6374a965e6326933a6d0b31e05dfcc02fd970e379e1d2",
-      "v2_archive_path": "07_wizard_tithe/layers/base_1280.png"
+      "sha256": "37a96d00b1d624e55acae0e29690db2a8dc4731cb11b4029ed2894edd1f75b62",
+      "v2_archive_path": "07_wizard_tithe/layers/base_1280.png",
+      "v2_archive_sha256": "f568ee9aef9509002ef6374a965e6326933a6d0b31e05dfcc02fd970e379e1d2",
+      "revision": "Keeper 4.5 portrait from Misdeal. See docs/qa/WIZARD_IDENTITY.md."
     },
     {
       "path": "wizard_tithe/layers/blood_state.png",
@@ -734,18 +736,24 @@
     },
     {
       "path": "wizard_tithe/outcomes/blood/final.png",
-      "sha256": "2410ccb7a60f700d07bc081c11291d113490ea18fcb0e897127039dadc424a97",
-      "v2_archive_path": "07_wizard_tithe/outcomes/blood/final.png"
+      "sha256": "835803bf467cf5f78c0112a40d6b101d8db579b71615616a4fd9322b0a9ec400",
+      "v2_archive_path": "07_wizard_tithe/outcomes/blood/final.png",
+      "v2_archive_sha256": "2410ccb7a60f700d07bc081c11291d113490ea18fcb0e897127039dadc424a97",
+      "revision": "Keeper 4.5 portrait from Misdeal. See docs/qa/WIZARD_IDENTITY.md."
     },
     {
       "path": "wizard_tithe/outcomes/gold/final.png",
-      "sha256": "0214cbf2e43f879f0b7b3d2742d8a84946ee5b32166b3834c7dbc3192a4908ae",
-      "v2_archive_path": "07_wizard_tithe/outcomes/gold/final.png"
+      "sha256": "924eb9c9fcde3919746ace229b39cb2c6d68469997d16be2f3cd94abc4f3ad9e",
+      "v2_archive_path": "07_wizard_tithe/outcomes/gold/final.png",
+      "v2_archive_sha256": "0214cbf2e43f879f0b7b3d2742d8a84946ee5b32166b3834c7dbc3192a4908ae",
+      "revision": "Keeper 4.5 portrait from Misdeal. See docs/qa/WIZARD_IDENTITY.md."
     },
     {
       "path": "wizard_tithe/outcomes/refuse/final.png",
-      "sha256": "04b4577fa3743cef389fc220d7f624c764ae01476ec398a30b1d2c011670d22b",
-      "v2_archive_path": "07_wizard_tithe/outcomes/refuse/final.png"
+      "sha256": "3c29b1c5d6bc8a58800131cb08f06ac02fab39583e2b271d5eedcc3e05786960",
+      "v2_archive_path": "07_wizard_tithe/outcomes/refuse/final.png",
+      "v2_archive_sha256": "04b4577fa3743cef389fc220d7f624c764ae01476ec398a30b1d2c011670d22b",
+      "revision": "Keeper 4.5 portrait from Misdeal. See docs/qa/WIZARD_IDENTITY.md."
     },
     {
       "path": "wizard_tithe/source/original_master.png",

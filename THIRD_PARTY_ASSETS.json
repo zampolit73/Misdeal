@@ -2419,10 +2419,6 @@
         "assets/pixel/travel/cinematic_v5/relic_batch/debtor_bones/worksite_gamble_success.webp": "d64924d0e013a08d5813507b584dcf09775b5addf9cc61456d2ceda8bf3dca1d",
         "assets/pixel/travel/cinematic_v5/relic_batch/debtor_bones/worksite_safe.webp": "d1dcc94eef3a0c6344e4a793be9e6e9a5f6238f260f079c07ccc484af1b645d8",
         "assets/pixel/travel/cinematic_v5/relic_batch/wizard_tithe/plate.webp": "baf200c17a51df83c7ef54a22b4ca4ff602549a0d7ecd7647823ede770177b48",
-        "assets/pixel/travel/cinematic_v5/relic_batch/wizard_tithe/worksite_base.webp": "6e3a1d8e8a34f9430a79ad580e6fc46a1bb2ded1c7403635d05312ff1a9bc2a5",
-        "assets/pixel/travel/cinematic_v5/relic_batch/wizard_tithe/worksite_blood.webp": "52fedaf9939abe9b6ed2ab694d2d7202844a3b2cda182965279068ca2c0beac0",
-        "assets/pixel/travel/cinematic_v5/relic_batch/wizard_tithe/worksite_gold.webp": "846ea9753fea6998b72b7485a06309d783303f48ea7e9d7d48b230fbdea85764",
-        "assets/pixel/travel/cinematic_v5/relic_batch/wizard_tithe/worksite_refuse.webp": "e7e1df7f4030e069fd31d27b1bebaa1b3c126841936252777d21ee7015501161",
         "docs/qa/travel_relic_v5/samples.jpg": "c854d5d4e39d9bd952a71330edd13707fabadc119bc54eec3115bd40f0045a32"
       }
     },
@@ -2445,8 +2441,6 @@
         "assets/pixel/travel/cinematic_v5/relic_polish/debtor_bones/plate.webp": "38995c41373d4eacafb3a2bec237ad987a98710b3e961e3190c75fa22163c92d",
         "assets/pixel/travel/cinematic_v5/relic_polish/debtor_bones/props.webp": "d87d93c03fc759a9933ef2dc5a44b26addc3d7de9234e0b8e1a2cc9d9dc1c093",
         "assets/pixel/travel/cinematic_v5/relic_polish/gesture_heroes.webp": "d8eaa4bea6de1d24355e871045cf78d0f7e1ade622ce49a9a78954d6225d2132",
-        "assets/pixel/travel/cinematic_v5/relic_polish/wizard_tithe/npc_gesture.webp": "5600d4be0f7f4a475d3d27db6499ec64810e3420fc7a0668c0455797215db32c",
-        "assets/pixel/travel/cinematic_v5/relic_polish/wizard_tithe/plate.webp": "5e418ac56c29cb236e745b85c45ac60dbd544100bdaa2434e11c4c7c0bba8b5f",
         "assets/pixel/travel/cinematic_v5/relic_polish/wizard_tithe/props.webp": "9b0513f43a69ba7da01831633e848e2138a55370aaf1cb2df76a6274c2546f62",
         "shaders/travel_relic_liquid.gdshader": "bf4a1092177ee3909666591ad38ade8ce12e6f7248840e9b104a1edf37ab9527",
         "shaders/travel_relic_living.gdshader": "722bade5eda8366e25e726e2225d7145215b7931830ad093c18d12b4b791f219",
@@ -4847,7 +4841,6 @@
       "rights_review": "Exact project-generated source and 1280x720 RGB resample, local SHA-256 and Git blob identities match transfer. Existing project-owned V2 and D281 visual reference family, no external art intake identified; exact tool prompt and reference attachment list unavailable. DEV provenance only, no owner art approval or commercial clearance.",
       "files": {
         "assets/source_archive/main_menu_v3/canon_candidate_master.png": "90a81322abb8a1982c7f60dbecbd7bb11b9587bca17fe72c0a0b94703b42b9b0",
-        "assets/pixel/main/menu_v3/canon_candidate.png": "c58b8b81e3b59d804f1283e8cb1ff8c1f9825d83ef7a87b7ba6cc89bced175a6",
         "assets/source_archive/main_menu_v3/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -6022,13 +6015,11 @@
       "evidence": "docs/provenance/baseline-review.md",
       "files": {
         "assets/art/card_back.webp": "efd446cd78a7a5333214a45e51ce6f9721150cb0c939e50cf7b18cee03ed98af",
-        "assets/art/table_background.webp": "42a92decc75bd09382b4dc7b51aaa7346337339889e5fd6179226a5f8f09f579",
         "assets/art/units/bone_archer.webp": "8c4f30937b63c6b7f6708681086aae2c5ae1343375fff78f354761a42af89166",
         "assets/art/units/knight.webp": "aaf4489e5a97d77a54ac570c49e9f9b3f0af638460157a035e69ed3af377b71b",
         "assets/art/units/mage.webp": "f25b316220ff76e296c9ab78a62f7d70265516e6c10a1804bdf481ff88af158f",
         "assets/art/units/ranger.webp": "90bbf88daed27399dabfe3062f1429a6fef579f3bb305b8580e8ff33084593a7",
-        "assets/art/units/skeleton.webp": "df3e0aea90c4fe2966c362c5c8cf935b25f549162dd9083641208bf2a9cbb9fe",
-        "assets/art/wizard_portrait.webp": "41c2f53dbdb63346417c80a37f1b2474cc0e6b89272351c2ab5e2a91ccb193e6"
+        "assets/art/units/skeleton.webp": "df3e0aea90c4fe2966c362c5c8cf935b25f549162dd9083641208bf2a9cbb9fe"
       }
     },
     {
@@ -6233,8 +6224,7 @@
         "assets/pixel/class_select/d281_clean_table_hd.webp": "7464edde5990b53a6d1ec8d1646e96080c9944be0a4a79e04bdba6689d5f28e1",
         "assets/pixel/class_select/v7/knight.webp": "f9542f232770b47da7609aaae762d7a2c9361d2944a7b2732b441f6117e55670",
         "assets/pixel/class_select/v7/mage.webp": "3bf199868dc8a080baede306c6aed34fdabf71bf5f49dcd0c1b521e5563df25b",
-        "assets/pixel/class_select/v7/ranger.webp": "0af81655b6578bbc91ce2cd576bfcfc779e6ef7f3af1a2ffa2e12f3bb20379e3",
-        "assets/pixel/class_select/visual_v2/plate.webp": "422224ad333bb42e6d13bb748140646f182d9cb0cbb7d311cfa6c988880f09df"
+        "assets/pixel/class_select/v7/ranger.webp": "0af81655b6578bbc91ce2cd576bfcfc779e6ef7f3af1a2ffa2e12f3bb20379e3"
       }
     },
     {
@@ -6391,11 +6381,6 @@
         "assets/pixel/intro/frame_04.webp": "91de5260e0eb0dd4fad96f52dd7793f9a32b17338ae70a8acf65b892aad56333",
         "assets/pixel/intro/frame_05.webp": "686c76405fdbeb91ed5d642aae22c659543208c8e4db1ff7b532f498f6a8eed8",
         "assets/pixel/intro/visual_v2/frame_01.webp": "a44062cfebe2bc57a212eea1719ee92ee75579da3e9dccdc9a5c5edb47d564d8",
-        "assets/pixel/intro/visual_v2/frame_02.webp": "88160ae6e38e798fbcc3ace7d902c5832c304934996c3601b9fbdeef711719d2",
-        "assets/pixel/intro/visual_v2/frame_03.webp": "a78d3995a11a8e0cf1dc68f96c33755d851536f0e0d72e1a79edcdb64068299f",
-        "assets/pixel/intro/visual_v2/frame_04.webp": "98cc4df01b43064c30a541c134cf917f017fbe236f167aea291138951b08fb9a",
-        "assets/pixel/intro/visual_v2/frame_05.webp": "81faa0e31742c27191b7f9e041a778960911e3f1d5da0d6411bb0562692d3cd9",
-        "assets/pixel/intro/visual_v2/frame_06.webp": "437c0c6aadc969079f51676a3f97c18aff72db6861b02f28f60a0aba0678e623",
         "assets/pixel/intro/visual_v2/intro_dialogue.json": "465f14861d4cec8e192f29a6b80545cebd89e8a722a8ea6362ceb80cece13923"
       }
     },
@@ -6417,8 +6402,6 @@
         "assets/pixel/main/approved_splash/part_02.txt": "c621998c4cffc362ee38026428506a2dc77e097429bdb816b8636533c724e21e",
         "assets/pixel/main/approved_splash/part_03.txt": "e69251e820e05e8dfa8b948dc83f7f5c1b66516a2316aa9b05b25ecb2213f5cf",
         "assets/pixel/main/approved_splash/part_04.txt": "731de3fcb5eeb1fb6855fb923d8c3687288d057e7a2e3d625bd46c05a3135bb5",
-        "assets/pixel/main/approved_splash_hd/main_splash.webp": "93254b412ae89626cc48742b23245e836f03ae2dfec1f561c57f4ef92400f2d7",
-        "assets/pixel/main/menu_v2/backdrop.webp": "aa19b2d275b33904d4a634ae978d5520c240573995bb512eb49f4491d55e284a",
         "assets/pixel/main/menu_v2/disabled.webp": "7fb8bb35dbde7a59b03c15e2e5d7ad86c4e8885ff36da0c6221c66a6d5e22735",
         "assets/pixel/main/menu_v2/logo.webp": "010e46097a9420097c2053fa1bb91a41c4bfa06c19150a80995751ca90faf621",
         "assets/pixel/main/menu_v2/primary.webp": "2435c924848b3df1a03a29cb299a5c2492971f4206e66713e5d41fb5d8ad4b87",
@@ -6456,7 +6439,6 @@
       "files": {
         "assets/pixel/run_end/v7/run_end.webp": "c48b8aeef096bba69281aab46a52d44f6bff17a0fad35ad791c26671c64a010a",
         "assets/pixel/run_end/visual_v2/layout_1280x720.json": "154d06d12b40469af1360d36a73f368d20e9b81c2056f7fac863658749cab941",
-        "assets/pixel/run_end/visual_v2/runtime/defeat_plate.webp": "eb9b21be5b39bc9e4e2183f7e1f1409c6e61ebbd8baec012bf5ca665e92e49ab",
         "assets/pixel/run_end/visual_v2/runtime/states/new_run_hover.png": "8be0ca9fbd99b439aa2164afb49a506b6e7688f7c5d3887c686f4b77a06b2a0e",
         "assets/pixel/run_end/visual_v2/runtime/states/new_run_pressed.png": "63047d14cc1287550cc4280c230117b5086453fd0afcca87d7f8004d918eb129",
         "assets/pixel/run_end/visual_v2/runtime/victory_plate.webp": "07dc5803026e61fa5804cac5315b369ced79b3c1674ecfb78a7e4f4de50cc285"
@@ -6475,7 +6457,6 @@
       "rights_review": "table: project owner confirmed on 2026-12-29 that early art was generated from descriptions or own project generations with no third-party ingredients. Includes internal derivatives and associated metadata where applicable. Date records recovery of baseline copies. See review for source chains, terms and limits.",
       "evidence": "docs/provenance/baseline-review.md",
       "files": {
-        "assets/pixel/table/approved_variant_c/table_exact.webp": "595699c05a0cdff674b0a4d989e838c91d20c75f884083274f713b2e6551c065",
         "assets/pixel/table/card_back_runtime.svg": "59342c6b643b445abe39f7bcc998ee790cc90ea1d4172f461cbbcfd8a590708b",
         "assets/pixel/table/cards/bone_patrol.png": "5efae62ac711f3d675b7994baed9420dc675981a4207bcd4c49b7ec34ae8c2c6",
         "assets/pixel/table/cards/bone_warden.png": "33ff65e57f69e886c93ccdd83c55b31893d5e26c6d8b6034a487faab836f34d5",
@@ -6483,15 +6464,12 @@
         "assets/pixel/table/cards/graveyard_ambush.png": "b4c937cb13549cf21101c2f7809945282602912fba2762c03bb12c29087f49df",
         "assets/pixel/table/cards/whispering_well.png": "06256286a3414d652bef0356ba130a44764a4f81a229553c5559d333d0dab647",
         "assets/pixel/table/d416_clean_center/source.png": "a7022f4f5bc094f9bd97ec4331c58e81be5e3e27da7f3e635811a9d1c3b13f9c",
-        "assets/pixel/table/d416_clean_center/table_clean.webp": "4f1268722e90a077235b0a06bdd0924e1dfd1af4ca6673ffe9e318c714fd5f23",
         "assets/pixel/table/fate_spread/fate_spread_exact.webp": "e7cffa1b6b99cf7cda454881214023d08554f32b5eebb19556b97f70f75ddef4",
         "assets/pixel/table/misdeal_logo.png": "3660f706718ce95673877077694905899cb464063d64e583ba7de23fbfe81427",
         "assets/pixel/table/offer_frame_d278_1.webp.b64": "3d35a9617c7a521b63fc44628e14ec780818f12fb5ba9a743e64ed1ca1eacb32",
         "assets/pixel/table/offer_frame_d278_2.webp.b64": "3c5079f854387e7b836d4abe7e10ea62d79c4a50fd20f84b8c18edfafcc151ab",
         "assets/pixel/table/offer_frame_d278_3.webp.b64": "3670c3d9c2baa17b9f729df0767b459acc31087555e77890e01e2beb93e1aa66",
-        "assets/pixel/table/offer_frame_d278_4.webp.b64": "b2efbf0f1a14a0e29786cb7edff6a01b13c45ec5dc50662b8381e6cfa6ee3e09",
-        "assets/pixel/table/table_wizard_layer.png": "0b7804e0316fa2e845c55db5482c601c1f350b35badcfa719250412878433360",
-        "assets/pixel/table/visual_pass_v6/table_wizard.webp": "c07cf3b52810a980d2e3d96c60469d2d1dc4ebea33cecb8b9d00fbd9b59ebf86"
+        "assets/pixel/table/offer_frame_d278_4.webp.b64": "b2efbf0f1a14a0e29786cb7edff6a01b13c45ec5dc50662b8381e6cfa6ee3e09"
       }
     },
     {
@@ -6713,7 +6691,6 @@
         "assets/pixel/travel/batch_02/debtor_bones/outcomes/leave/final.png": "ab96a52555a77260a48b478f4786fb52e6e29258d6b492d161d2e125117d978a",
         "assets/pixel/travel/batch_02/debtor_bones/outcomes/safe/final.png": "6b803700932c6145a4bf475148dce15132c3adb3d6a04d0a09e3c8179e1b84ba",
         "assets/pixel/travel/batch_02/debtor_bones/source/original_master.png": "b021d97d28fed81d5a51cf4843e5b971b8b7dd058cd996317c85f8406bec3346",
-        "assets/pixel/travel/batch_02/provenance.json": "ba3542b0c893d825af90c2d2707b02dd7185131d9f039dc43677cc6a6bb3134a",
         "assets/pixel/travel/batch_02/rattling_bridge/animation/abandon/pose_00.png": "efefc370590bba3ee91516879f6179887cd4d94a035d9e8b858eaec22864dab8",
         "assets/pixel/travel/batch_02/rattling_bridge/animation/abandon/poses.json": "a44004d42853e2273e562207e96e9e0be07ef32e1c48cfbcb99606609a695e42",
         "assets/pixel/travel/batch_02/rattling_bridge/animation/abandon/timeline.json": "e317e91ee70fe31ac0467a499ad8399e5f61e00e404b436c523218064fd1af79",
@@ -6791,15 +6768,11 @@
         "assets/pixel/travel/batch_02/wizard_tithe/animation/refuse/poses.json": "0c04d56af8e7aa738725763198f692f37995e6c399efe5c6ad97662a8aa2506e",
         "assets/pixel/travel/batch_02/wizard_tithe/animation/refuse/state_mask.png": "ea04401e7bd46151d1a6de27a29720838981f1beb8341bd02024df83512a5390",
         "assets/pixel/travel/batch_02/wizard_tithe/animation/refuse/timeline.json": "5a6891c0fca72c04c4799d92ea9d5550a25d9dc8a91c582701e14bf20963c75c",
-        "assets/pixel/travel/batch_02/wizard_tithe/layers/base_1280.png": "f568ee9aef9509002ef6374a965e6326933a6d0b31e05dfcc02fd970e379e1d2",
         "assets/pixel/travel/batch_02/wizard_tithe/layers/blood_state.png": "7ea5806a63c807c1d48e43e9e6336187a536164c52ea5767015c6e8eeb312e49",
         "assets/pixel/travel/batch_02/wizard_tithe/layers/gold_state.png": "7d0e0b71cd0d6dd32cd4b3132d7f7f31c91524ff25cdec19e6c26b98cf817827",
         "assets/pixel/travel/batch_02/wizard_tithe/layers/haze_strip.png": "b2d102404197ba5797ef005663af99def9744ac413c876efd3c9c722728d6735",
         "assets/pixel/travel/batch_02/wizard_tithe/layers/refuse_half_tipped.png": "ffac13521fd4d163e35798ca4fc9afb8e4fc2da0fbb00ec42e64ef9e22267470",
         "assets/pixel/travel/batch_02/wizard_tithe/layers/refuse_state.png": "69fa8308eb4513e9a2e8eeece21046991c00de31a2c5e9cf5dd404a2440c99ca",
-        "assets/pixel/travel/batch_02/wizard_tithe/outcomes/blood/final.png": "2410ccb7a60f700d07bc081c11291d113490ea18fcb0e897127039dadc424a97",
-        "assets/pixel/travel/batch_02/wizard_tithe/outcomes/gold/final.png": "0214cbf2e43f879f0b7b3d2742d8a84946ee5b32166b3834c7dbc3192a4908ae",
-        "assets/pixel/travel/batch_02/wizard_tithe/outcomes/refuse/final.png": "04b4577fa3743cef389fc220d7f624c764ae01476ec398a30b1d2c011670d22b",
         "assets/pixel/travel/batch_02/wizard_tithe/source/original_master.png": "a488969998cea7e6c94be2f77d08b4acf9dd3fc645bc7609cdda37dd73a0d518",
         "assets/pixel/travel/batch_03/provenance.json": "3fb53b714f4906040af898386d3e4ad43965db6c6ee59823961a42c3daff8223",
         "assets/pixel/travel/batch_03/scene_01_black_altar/layers/entry.png": "482c3fc196f426ed6238e87cb7c65dfdab9667744001729f3e8a2f341ca924ea",
@@ -7089,7 +7062,6 @@
         "assets/pixel/ui/approved_card_art/run/part_03.txt": "5fe2114d67979a744e143659349adc23fb0f6e81884a81da927191b2780487b1",
         "assets/pixel/ui/approved_card_art/run/part_04.txt": "d69cf26bef164f90e4ce3fbd548c3358d2de327bc8240277044f3b495f737a73",
         "assets/pixel/ui/approved_card_art/run/part_05.txt": "b6a6134fac103f706af1fab6a58b672bc4883f4a2372c79f5d604be9427ca5b5",
-        "assets/pixel/ui/approved_card_art/run_hd.bin": "47b1e469880aff5e3fbbc02e9a12a5edc4e460273e22cc3b2d0bf7d2bc16667b",
         "assets/pixel/ui/approved_card_art/ui/part_00.txt": "5c389d41152b4dd00a4f79296393a864a51b40c56b80dc1fe5ab8105095fa7c1",
         "assets/pixel/ui/approved_card_art/ui/part_01.txt": "11e10a5881d7c1f35f89c1e0b8e358feb86320c4a41d2df3d323eab375f88cc9",
         "assets/pixel/ui/approved_card_art/ui_hd.bin": "daf001ad9a0263f64fb54a2aa9427083a20e7c5c2c1e9bc385f72d05b458090d",
@@ -7122,8 +7094,6 @@
         "assets/pixel/ui/battle_ds3_d303/tactic_button_selected.webp": "42f6f12416896d6f01862bb240c24ac852b866aab1f29223d23571ca952bdf74",
         "assets/pixel/ui/battle_ds3_d307/wizard_condition_game.webp": "364b655b7fe5d13dbdf2014494429ce4fb9f4181daf39be4846e45242933aeb0",
         "assets/pixel/ui/battle_ds3_d307/wizard_condition_source.webp": "9a5f038cbda23aefaf4819b979435f3fc4ae93e7572d0ee6044b72fae8ee287c",
-        "assets/pixel/ui/battle_ds3_d311/wizard_variant3_game.webp": "14b75cb2a302b51606e0acfe6eb23d83fd6103281c9cb9536a51a3d2713aa13c",
-        "assets/pixel/ui/battle_ds3_d311/wizard_variant3_isolated.png": "642091a7e9320ce8c8cde40cde3024fbe2e551b5a1a0cce6c3afcbc0f895d67d",
         "assets/pixel/ui/camp_rest_v2/layout_1280x720.json": "563ff717e42366e0dac4fcd724100f908e2e1599c3732e904ee4a97932254b05",
         "assets/pixel/ui/camp_rest_v2/runtime/card_1_disabled.png": "428b12db98b8b376379e5c7f6626b4dbebff61621d02b7f37d6126e47384ba8e",
         "assets/pixel/ui/camp_rest_v2/runtime/card_1_focus.png": "dd9ae437ee4d6bfddd3cfa4df8053f89aa1313483ae67d9f114584bf990efd05",
@@ -7162,9 +7132,7 @@
         "assets/pixel/ui/reward_death_wager_v12/layout_1280x720.json": "2a4279a331261d3be4317f3be5722f502cade9a5a502000ab49e614f91a16331",
         "assets/pixel/ui/reward_death_wager_v12/runtime/bonus_upgrade.webp": "6c59f76ddc747d5002ded040997f2948d9c72f2550fa1379442dbc9918c9ec61",
         "assets/pixel/ui/reward_death_wager_v12/runtime/gold_windfall.webp": "040ac7f241e3574ee5c319e388493dbe36be92df75f254c9ad88b9b5183411d2",
-        "assets/pixel/ui/reward_death_wager_v12/runtime/wager_plate.webp": "059b061e1028af696a1137dd7dfdc8ec7ac7590df911dec31367eb34f2a44f98",
         "assets/pixel/ui/reward_development_v1/layout_1280x720.json": "495171e722e1bdcb52501f21e68bfb76af188a1f7fa436a1dde6f132b055014e",
-        "assets/pixel/ui/reward_development_v1/runtime/development_plate.webp": "8597159f664175e275ff07e6affe03b97b2400f6b06dc7a7941595940061e791",
         "assets/pixel/ui/reward_development_v1/runtime/states/button_0_disabled.webp": "f150f6480a55491300b2a80895fc3c6e7fb34361d4dc7b46801413da4aafc7ee",
         "assets/pixel/ui/reward_development_v1/runtime/states/button_0_hover.webp": "38029a62d1b82ada63d2f22b408c5e80bb44df69cb0ba90baa13d129aa7742a8",
         "assets/pixel/ui/reward_development_v1/runtime/states/button_0_idle.webp": "c4c01e2965dc25492ee41ec8df8c3497101a4658f435a3e298127f7209b9e7ff",
@@ -7187,7 +7155,6 @@
         "assets/pixel/ui/reward_development_v1/runtime/states/slot_2_hover.png": "da8602d9de4a865d995737cd06050dff5e10ec0b434a9d93ff915ae065b6b8bd",
         "assets/pixel/ui/reward_development_v1/runtime/states/slot_2_inactive.webp": "032f5e773c1118f14494262e224ef8dbe20a38c4a0cd39f40b7c6304bca1664f",
         "assets/pixel/ui/reward_elite_v1/layout_1280x720.json": "1b0b0d23be2392ec05c0e0366c3c00846fe9553b3b63202f3423b19f29ebaf60",
-        "assets/pixel/ui/reward_elite_v1/runtime/artifact_reward_plate.webp": "07d15d1137d737b9539b4879269aa83449b3bb12060ce3191475ba423c611962",
         "assets/pixel/ui/reward_elite_v1/runtime/states/confirm_button_disabled.webp": "a7592cb74e012b0b47ba6e9029181f0315f245009bea077757972a32372c516c",
         "assets/pixel/ui/reward_elite_v1/runtime/states/confirm_button_hover.webp": "601cdad819b6d20b8676b77aead211d8dabd58c2b41597c5cef73724b5a2b6ef",
         "assets/pixel/ui/reward_elite_v1/runtime/states/confirm_button_idle.webp": "610517613f1734b06a38cd1e3f1058f1e14a53567e1ebff0b8baaa0f6d99c6e0",
@@ -7240,7 +7207,6 @@
         "assets/pixel/ui/visual_pass_v2/cards/lost_purse.txt": "8a1cb795e6b3dad405b580d704035268e6b2a93ba06720c0cc9e50bc7bcdacca",
         "assets/pixel/ui/visual_pass_v2/cards/rattling_bridge.txt": "3dd8fb2f00c080ab751e1f53850b456fed675d2697aa8d13174885c4a69f247c",
         "assets/pixel/ui/visual_pass_v2/cards/whispering_well.txt": "f7ef174eadadff43acc6374658bab2ebb65733fbce32afd0d443fc8b84cef851",
-        "assets/pixel/ui/visual_pass_v4/cards_hd.bin": "1ffdf563f0339fd908cbcfa4a585ca458c8951d8bc2ee4ed2da7aebf49056aac",
         "assets/pixel/ui/visual_pass_v5/cards/part_00.txt": "45ac9ad684b623f4a52713c20bc3a2b77d781e5fdc7df6277a401531934d90a5",
         "assets/pixel/ui/visual_pass_v5/cards/part_01.txt": "72630537b50fb33c027b779bd9db40473051b5c935dd7753e96a710c901a6538",
         "assets/pixel/ui/visual_pass_v5/cards/part_02.txt": "36cb5a5d5f04b24e65d16fd815f37db35edeaf92c61820a35b1b511e1137c32f",
@@ -7875,22 +7841,6 @@
       }
     },
     {
-      "id": "camp-iv-relief-art",
-      "status": "verified",
-      "origin": "generated",
-      "author": "Misdeal / OpenAI ImageGen",
-      "revision": "Camp IV B1 selected from 481225ecda0283cfd852de0efd3d6754c65cfcc6",
-      "obtained_on": "2027-01-01",
-      "licenses": [
-        "PROJECT-ORIGIN"
-      ],
-      "evidence": "docs/qa/camp_b1.md",
-      "rights_review": "Original Misdeal camp plate generated in ImageGen with a project screenshot as reference. Exact artwork from the selected B1 preview. The relief samples only the miniature. Source and hashes recorded in the evidence. First integrated at a2ccb9220124a2bf906704c4d356953de4e44ea6. Separate release review required.",
-      "files": {
-        "assets/pixel/ui/camp_abc/b.webp": "0cd0490a047cedc13d22eef8692d6c6f1857cafe0134fde4ad8aec7f3f7023c2"
-      }
-    },
-    {
       "id": "camp-iv-relief-light",
       "status": "verified",
       "origin": "original",
@@ -7969,15 +7919,15 @@
       "status": "verified",
       "origin": "original",
       "author": "Misdeal / zampolit73 with OpenAI Codex",
-      "revision": "Hood B.1, based on thin hood B (d3b9ebd4cc48f4ca756245f044caa798c394e7bd)",
+      "revision": "Wizard 4.4 directional velvet at ae7ba60ccfc2e77388b63ac1cb9772ae80a4d518. Hood B.1, based on thin hood B (d3b9ebd4cc48f4ca756245f044caa798c394e7bd)",
       "obtained_on": "2027-01-02",
       "licenses": [
         "PROJECT-ORIGIN"
       ],
       "evidence": "docs/qa/WIZARD_FATES.md",
-      "rights_review": "Project Godot code for fitted sleeves, velvet, goldwork and the shared canopy response. Hood B.1 uses plain velvet on the existing cowl and follows the long folds below the temples. The include moves deformation and noise from the project's dealer_fabric.gd. The existing supplemental David Hoskins MIT notice remains in the package. The original rig, its Aubergine weave and goldwork mask remain unchanged. No reference images or external models imported. Distribution review remains separate.",
+      "rights_review": "Project Godot code for fitted sleeves, velvet, goldwork and the shared canopy response. Hood B.1 uses plain velvet on the existing cowl and follows the long folds below the temples. The include moves deformation and noise from the project's dealer_fabric.gd. The existing supplemental David Hoskins MIT notice remains in the package. The original rig, its Aubergine weave and goldwork mask remain unchanged. No reference images or external models imported. Distribution review remains separate. The 4.4 project shader changes the directional pile and gilt thread response. The shared garment include, source patterns and third-party notices are unchanged.",
       "files": {
-        "scripts/qa/keeper_pelerine.gdshader": "ef3082c83b7d0e56bae72c980598676234c88fe92ceb86c13cdf98c693498c87",
+        "scripts/qa/keeper_pelerine.gdshader": "12fe28230f02ee6c8d2a454e2083486d58efbd8ccd02b44ad82dc0d40b90abfb",
         "scripts/qa/keeper_garment.gdshaderinc": "0215ac69170a6a33912d0bb526f6847d864b45be07086ee331333825d5199bd9"
       }
     },
@@ -8047,6 +7997,58 @@
       "rights_review": "Original Misdeal canvas shader for the hanging. No external shader code or libraries.",
       "files": {
         "scripts/memory/road_mount.gdshader": "9a5dcfeda558d10fab2d52b966334650c3b2f19a93baa0fd3127b13afa9a855e"
+      }
+    },
+    {
+      "id": "wizard-45-illustration-identity",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal / zampolit73 with OpenAI ImageGen",
+      "revision": "Wizard 4.4 + 4.5 illustration pass, project references at 635144a49f59223d03cf760532a11b5e050f89ff",
+      "obtained_on": "2027-01-02",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/WIZARD_IDENTITY.md",
+      "rights_review": "Misdeal artwork derived from the project's own Godot Wizard and existing project illustrations using OpenAI image generation, compositing and export tools. The source registry at the pinned revision retains prior file hashes, origin records and evidence for replaced paths. See docs/provenance/baseline-review.md for historical project artwork and tool terms. No third-party art, models, fonts or runtime dependencies added by this pass. Internal development provenance only. No exclusivity or release clearance.",
+      "files": {
+        "assets/art/table_background.webp": "8dcca4999881b5d1ba4fd6f53e35dfe1ad11ff7801061f702b167a9fcbeced08",
+        "assets/art/wizard_portrait.webp": "2af75c90925511c17c3cab3f7d7af823925184964691f3e74597aad75b385457",
+        "assets/pixel/card_unification_v1/run/wizard_tithe_keeper45.webp": "70208c9c70a5d6fe0a2f8c70592d1a5da76c34a603a5fba29bc03b293a2ecdcb",
+        "assets/pixel/class_select/keeper_45.webp": "c420c660b5df361c24296e9c2aac09537f355954f0b5278ab1e501259a8ec692",
+        "assets/pixel/class_select/visual_v2/plate.webp": "1df8774035861abc02dd4c5623424a19d1d7db263ad7883c4be81583512928b9",
+        "assets/pixel/intro/visual_v2/frame_02.webp": "f4c247c925dbc1d9aafd05bf3d59e0257454526d631d86808ad5a64705ae3fe5",
+        "assets/pixel/intro/visual_v2/frame_03.webp": "15c2c5788885ab8b37083ab8f34b42a14a535f3e55b63856ea112a0979449e1c",
+        "assets/pixel/intro/visual_v2/frame_04.webp": "5d45ad3e03d6fe38bf32e9caa3a3a006d8567f6c4bab35c3c25cdb06eb61b16e",
+        "assets/pixel/intro/visual_v2/frame_05.webp": "1a0a3341a460b0d9a25cc941092fd0fd9e75fb7da6043a68982d8cd60bf3a496",
+        "assets/pixel/intro/visual_v2/frame_06.webp": "700396c0c28b35081b04f39c132212af76b63a7d3a7382d1d4897a2a61b923d6",
+        "assets/pixel/main/approved_splash_hd/main_splash.webp": "58ee6b2ecfb28e6b56acf9878b3a93c93ca33a61be80b1ade721213aefbccce5",
+        "assets/pixel/main/menu_v2/backdrop.webp": "0ef72f95cfc0bd8e5e455da333af24ad27e8d3cc9b01db754ce5e250884bc9a2",
+        "assets/pixel/main/menu_v3/canon_candidate.png": "8811a57d4ed40f577137399ab7220a59e72dc8068214503e13950de44b84844e",
+        "assets/pixel/run_end/visual_v2/runtime/defeat_plate.webp": "9789e07e84a4c3201eb7aa48b0e6912063fed99ae0726253accce5248a52fac8",
+        "assets/pixel/table/approved_variant_c/table_exact.webp": "e63b3426b8fde7caf2ae17c6e55919116583cd33bc10256cda37b10cb4801e86",
+        "assets/pixel/table/d416_clean_center/table_clean.webp": "03df4e9f943140fcb9baf7c19b7589b388dccd5c94c0843d38e97901abba36b9",
+        "assets/pixel/table/table_wizard_layer.png": "92bd55da2bea0f62219bbe320b33a2cea3eeed9b0ace798b67d83486a9398687",
+        "assets/pixel/table/visual_pass_v6/table_wizard.webp": "5f7cc3dfec47b9c3436316354fbf47c80a6bf082717787573d0ffbbee74a041d",
+        "assets/pixel/travel/batch_02/provenance.json": "9881b3656b6f8f3bc7f5e05185476f4475717d5ef33e6e3e68f440c5ed9487a4",
+        "assets/pixel/travel/batch_02/wizard_tithe/layers/base_1280.png": "37a96d00b1d624e55acae0e29690db2a8dc4731cb11b4029ed2894edd1f75b62",
+        "assets/pixel/travel/batch_02/wizard_tithe/outcomes/blood/final.png": "835803bf467cf5f78c0112a40d6b101d8db579b71615616a4fd9322b0a9ec400",
+        "assets/pixel/travel/batch_02/wizard_tithe/outcomes/gold/final.png": "924eb9c9fcde3919746ace229b39cb2c6d68469997d16be2f3cd94abc4f3ad9e",
+        "assets/pixel/travel/batch_02/wizard_tithe/outcomes/refuse/final.png": "3c29b1c5d6bc8a58800131cb08f06ac02fab39583e2b271d5eedcc3e05786960",
+        "assets/pixel/travel/cinematic_v5/relic_batch/wizard_tithe/worksite_base.webp": "4456058f3a8394ae3474542e60d3c4474b857213acac93e94d7a20d83055b71a",
+        "assets/pixel/travel/cinematic_v5/relic_batch/wizard_tithe/worksite_blood.webp": "a37d2421a3a5066d0020887c1dd27079f285d999206f046f87d82d93827716ce",
+        "assets/pixel/travel/cinematic_v5/relic_batch/wizard_tithe/worksite_gold.webp": "5d44f6df1135dafe485d56ecf7825435b3a4863427a5d4ebeedac2e740a8544e",
+        "assets/pixel/travel/cinematic_v5/relic_batch/wizard_tithe/worksite_refuse.webp": "15292b07eac295909567b324fb7cf4eb3fa88b1ef0e6a58a8ca04d754718944c",
+        "assets/pixel/travel/cinematic_v5/relic_polish/wizard_tithe/npc_gesture.webp": "67432220f470bfeb1713abff31fd0c2b3d27e5bde126f0f172b2671e83f18aa3",
+        "assets/pixel/travel/cinematic_v5/relic_polish/wizard_tithe/plate.webp": "4e57c74e6e79e6dc70c2dd7352c7a8d472042f34619e6520ddbc9f1c961cafe8",
+        "assets/pixel/ui/approved_card_art/run_hd.bin": "adca6b030557fbe0f2426b9a13b33548f1ac126fdde951e876a5a5325cbcfdbe",
+        "assets/pixel/ui/battle_ds3_d311/wizard_variant3_game.webp": "5a8ddedf4bf8cb20f76e255fc7bf693a758c6afd7a7ec707cba4a9c809c35180",
+        "assets/pixel/ui/battle_ds3_d311/wizard_variant3_isolated.png": "a6a967f6eb07b6dc06b89677db628143ba31bd89c6b1da56ea66a14409353980",
+        "assets/pixel/ui/camp_abc/b.webp": "9b00decaa22e299d3938589bbf7112b4a3aa64cc49254d2c42e646b269d1575a",
+        "assets/pixel/ui/reward_death_wager_v12/runtime/wager_plate.webp": "29e5365136545048eb923e4a6328d20db5f254041518528957e4743175670b9f",
+        "assets/pixel/ui/reward_development_v1/runtime/development_plate.webp": "1ae410d26dec1d9c9c99d4d5b00e16d38f57b037467143fef9aa35ecc5f127d0",
+        "assets/pixel/ui/reward_elite_v1/runtime/artifact_reward_plate.webp": "af1a7d31e948e378791dad36c86806f3590a428430fd5aff0e48d36c2e70d75a",
+        "assets/pixel/ui/visual_pass_v4/cards_hd.bin": "3eb833f68348393d01793f97738eb0809cd06defed8abdf0fc4707e26ec66b01"
       }
     }
   ],

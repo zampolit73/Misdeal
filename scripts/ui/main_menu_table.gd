@@ -13,7 +13,7 @@ const MENU_ART: Array[Texture2D] = [
 ]
 @export var dedicated_card_art := true
 const CARD_SIZE := Vector2(200, 228)
-const CLEAN_TABLE := preload("res://assets/pixel/class_select/d281_clean_table_hd.webp")
+const CLEAN_TABLE := preload("res://assets/pixel/class_select/keeper_45.webp")
 const TABLE_MOTION := preload("res://shaders/main_menu_v3_motion_preview.gdshader")
 const CANON_TABLE := preload("res://assets/pixel/main/menu_v3/canon_candidate.png")
 const CANON_MOTION := preload("res://shaders/main_menu_v3_canon_motion.gdshader")

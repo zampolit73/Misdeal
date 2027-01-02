@@ -67,7 +67,7 @@ const RUN_CARDS := {
 	# D351: user-selected first gateway collector; final clean standalone artwork.
 	"bone_tax": "run/bone_tax_d351_approved_gatekeeper.webp",
 	# D352: user-approved wizard tithe ritual altar, WIZARD HOODED, NO CROWN.
-	"wizard_tithe": "run/wizard_tithe_d352_approved_hooded_ritual.webp",
+	"wizard_tithe": "run/wizard_tithe_keeper45.webp",
 	# D353: final approved option 2: armored crypt guardian and TWO bone thralls.
 	"crypt_guard": "run/crypt_guard_d353_approved_option2.webp",
 	# D354: user-approved SECOND standalone bell tower; huge cracked bell, skeletal ringer and two risen dead.

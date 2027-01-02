@@ -1,6 +1,6 @@
 extends Control
 ## Isolated F6 visual review. Never accesses RunState, route or saves.
-const SOURCE := preload("res://assets/pixel/class_select/d281_clean_table_hd.webp")
+const SOURCE := preload("res://assets/pixel/class_select/keeper_45.webp")
 const BACKGROUND := preload("res://assets/pixel/table/act2_roadside/roadside_background.webp")
 const MATTE := preload("res://assets/pixel/table/act2_roadside/foreground_matte.svg")
 const FOREGROUND_SHADER := preload("res://shaders/act2_roadside_foreground.gdshader")

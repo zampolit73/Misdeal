@@ -1,8 +1,8 @@
 extends SceneTree
 ## godot --headless --path . --script res://scripts/dev/act2_roadside_table_smoke.gd
 const PREVIEW := preload("res://scenes/dev/act2_roadside_table.tscn")
-const SOURCE_PATH := "res://assets/pixel/class_select/d281_clean_table_hd.webp"
-const EXPECTED_SHA := "7464edde5990b53a6d1ec8d1646e96080c9944be0a4a79e04bdba6689d5f28e1"
+const SOURCE_PATH := "res://assets/pixel/class_select/keeper_45.webp"
+const EXPECTED_SHA := "c420c660b5df361c24296e9c2aac09537f355954f0b5278ab1e501259a8ec692"
 var checks := 0
 var failures := 0
 
@@ -19,8 +19,8 @@ func _run() -> void:
 	var screen = PREVIEW.instantiate()
 	root.add_child(screen)
 	await process_frame
-	_check(FileAccess.get_sha256(SOURCE_PATH) == EXPECTED_SHA, "Unchanged source file bytes")
-	_check(screen.SOURCE.resource_path == SOURCE_PATH, "Direct original reference")
+	_check(FileAccess.get_sha256(SOURCE_PATH) == EXPECTED_SHA, "Keeper 4.5 derivative matches its reviewed bytes")
+	_check(screen.SOURCE.resource_path == SOURCE_PATH, "Direct Keeper portrait reference")
 	_check(screen.SOURCE.get_size() == Vector2(1280, 720), "Source resolution")
 	_check(FileAccess.get_sha256(screen.BACKGROUND.resource_path) == "20c323a3ac2d6396576ed15c0a3f7f881282cc55b9a814b42da2894627fee8c8", "Unchanged background bytes")
 	_check(FileAccess.get_sha256(screen.MATTE.resource_path) == "829e0ebf8d929825fbd9984bfe15e8ad56ff7fe5cd338c387119ad813b511eb3", "Unchanged source matte bytes")

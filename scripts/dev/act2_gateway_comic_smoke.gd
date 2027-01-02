@@ -31,7 +31,7 @@ func _verify() -> void:
 			check(page.rear_cels[role].get_width() <= 288 and page.rear_cels[role].get_height() <= 288, "Cel bounds: " + role)
 	for key in ["road", "gart", "warden"]:
 		check(page.textures[key].get_size() == Vector2(1280, 720), "Full screen dimensions " + key)
-	check(page.table_foreground.texture == COMIC.TABLE, "Exact original D281")
+	check(page.table_foreground.texture == COMIC.TABLE, "Full Keeper portrait on the D281 table")
 	check(page.table_background.texture == COMIC.BACKDROP, "Approved roadside backdrop")
 	check(page.table_foreground.material.shader == COMIC.FOREGROUND_SHADER, "Existing foreground shader")
 	check(page.table_foreground.material.get_shader_parameter("source_matte") == COMIC.MATTE, "Exact matte")
