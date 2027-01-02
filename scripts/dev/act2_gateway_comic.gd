@@ -1,7 +1,7 @@
 extends Control
 ## F6 cinematic candidate. Optional validated read-only real completion context.
 const STORY := preload("res://scripts/dev/act2_gateway_storyboard.gd")
-const TABLE := preload("res://assets/pixel/class_select/d281_clean_table_hd.webp")
+const TABLE := preload("res://assets/pixel/class_select/keeper_45.webp")
 const BACKDROP := preload("res://assets/pixel/table/act2_roadside/roadside_background.webp")
 const MATTE := preload("res://assets/pixel/table/act2_roadside/foreground_matte.svg")
 const FOREGROUND_SHADER := preload("res://shaders/act2_roadside_foreground.gdshader")

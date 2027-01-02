@@ -1,3 +1,5 @@
+**Wizard 4.5 illustrations · 2027-01-02 · pending visual review.** [36 images and atlas updates](qa/WIZARD_IDENTITY.md) use the approved in-game model as the portrait reference. The D281 and D352 source files remain intact. See `wizard-45-illustration-identity` for exact paths, provenance and hashes.
+
 **Wizard 4.4 and 4.5 · 2027-01-02 · approved.** [Velvet and acting](qa/WIZARD_FATES.md) from `ae7ba60c` on both 3D tables. Cut B reuses the Aubergine texture and existing goldwork. The Keeper uses the existing rig. No new art, audio, models, imports or dependencies.
 
 **Wizard 4.1–4.3 · 2027-01-02 · approved.** The [Keeper from `5c6fd04b`](qa/WIZARD_FATES.md) uses the approved 3.0 model, both hand casts and existing material inputs. Misdeal authored the new lock profiles, lag curves, eye and hand shading and focus timing in `keeper_groom.gd`, `dealer_body.gd` and `keeper_acting.gd`. No new textures, models, licenses or runtime dependencies.
