@@ -1,6 +1,7 @@
 extends Control
 ## A visual extension of the live table. The original event scene owns all
 ## prices, input, recruitment, persistence, the receipt and travel.
+const STORY := preload("res://scripts/ui/encounter_story.gd")
 const C10 := preload("res://scripts/ui/chapel_card.gd")
 const SKIN := preload("res://scripts/ui/event_choice_skin.gd")
 const BACK := preload("res://scripts/ui/tarot_card_stock.gd")
@@ -30,6 +31,7 @@ var lifts: Array[float] = []
 var stage: Node
 var reaction := 0
 var reverse: Texture2D
+var has_story_layout := false
 
 
 static func present(table: Control, card_id: String, path: String) -> bool:
@@ -105,12 +107,6 @@ func _mount(event: Control) -> void:
 	reader.position = Vector2(1096,230-lift)
 	if body.get_line_count() > 2:
 		reader.show()
-	var stats := surface.get_node("EventStats") as Control
-	stats.position.y = 3
-	for key in ["GoldLabel","Gold","Artifacts"]:
-		var label := surface.get_node_or_null(key) as Label
-		if label != null:
-			label.position.y = 7
 	var footer := surface.get_node("EventContext") as Panel
 	footer.position.y = 686
 	footer.size.y = 31
@@ -149,6 +145,19 @@ func _mount(event: Control) -> void:
 	deal.mount(prop.grip,stage.camera,cards,faces,reverse)
 	stage.body_study.event_arms.bind_story(id)
 	stage.body_study.say(quote.text)
+	has_story_layout = present_story(surface, view, title, quote, body)
+
+
+func present_story(surface: Control, view: Node, title: Label, quote: Label, body: Label) -> bool:
+	var stats := surface.get_node("EventStats") as Control
+	stats.position.y = 3
+	var readouts: Array[Label] = []
+	for key in ["GoldLabel", "Gold", "Artifacts"]:
+		var label := surface.get_node_or_null(key) as Label
+		if label != null:
+			label.position.y = 7
+			readouts.append(label)
+	return STORY.present(surface, view, title, quote, body, readouts, self)
 
 
 func _place(label: Label, rect: Rect2, point: int) -> void:
@@ -465,6 +474,8 @@ func _exit_tree() -> void:
 
 
 func _draw() -> void:
+	if has_story_layout:
+		return
 	# Feather the type over the cloak without obscuring the dealer's face.
 	var shade := 1.0 - 0.87*smoothstep(0.0,0.25,after)
 	var top := 154 if id!="whispering_well" else 172

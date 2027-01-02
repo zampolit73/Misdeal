@@ -34,6 +34,7 @@ const CHAPTER_PLATES := [
 	"res://assets/pixel/act2_red_sails/market.webp",
 ]
 const SKIN := preload("res://scripts/ui/event_choice_skin.gd")
+const STORY := preload("res://scripts/ui/encounter_story.gd")
 const CHOICE_VIEW := preload("res://scripts/ui/event_choice_presentation.gd")
 const TABLE_CHROME := preload("res://scripts/table/table_ds3_pass.gd")
 const HUD := preload("res://scripts/ui/hud_visual_v2.gd")
@@ -381,9 +382,9 @@ func _mount_offer_table(slot: int, excerpt: String, chapter_line: bool) -> void:
 	CARD_SKIN.apply_table_backs(table_view)
 	var wizard := table_view.get_node("WizardLine") as Label
 	wizard.text = excerpt
-	HUD.fit_wizard_line(wizard)
 	var speaker := table_view.get_node("WizardLinePanel/Speaker") as Label
 	speaker.text = "ВОЛШЕБНИК" if chapter_line else "ИТОГ"
+	HUD.fit_wizard_line(wizard)
 	# The chapter narration must not erase the preceding actual outcome.
 	if chapter_line and not last_message.is_empty():
 		wizard.tooltip_text = "Предыдущая карта: " + last_message
@@ -900,6 +901,7 @@ func _show_illustrated_event(data: Dictionary, options: Array[Dictionary]) -> vo
 	screen.add_child(presentation)
 	presentation.track(cards)
 	presentation.build(screen, row, title, quote, description, result, [gold_readout, stats], cards)
+	STORY.present(screen, presentation, title, quote, description, [gold_readout, stats])
 	# A healthy party should not default to the paid donation.
 	if data.id == RED_RULES.HEALER and not RED_RULES.needs_treatment(state):
 		row.get_node("leave").grab_focus()

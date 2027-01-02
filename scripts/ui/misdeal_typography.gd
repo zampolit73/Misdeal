@@ -2,6 +2,8 @@ extends RefCounted
 ## Unmodified Liberation Serif 2.1.5 (SIL OFL 1.1).
 ## First editor scan must not preload an unimported TTF.
 ## Resolve each real face only when a live UI requests it.
+const WIZARD_INK := Color("ffdcaa")
+const WIZARD_SIZE := 23
 const FONT_ROOT := "res://assets/fonts/liberation/LiberationSerif-"
 static var _faces: Dictionary = {}
 
