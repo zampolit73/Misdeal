@@ -280,10 +280,10 @@ static func _printed_discard_step(t: float, button: Button, start: Vector2, from
 
 static func animate_choice(button: Button, tween: Tween, selected: bool) -> void:
 	if selected:
+		# Slide along the row. Both table views keep their dealt size and height.
 		var center := offer_origin(SINGLE_CARD_POSITION, button.size.x)
-		tween.tween_property(button, "position", center - Vector2(0, 17), 0.29).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		tween.tween_property(button, "position:x", center.x, 0.29).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		tween.tween_property(button, "rotation", 0.0, 0.22)
-		tween.tween_property(button, "scale", Vector2.ONE * 1.08, 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	else:
 		tween.tween_method(_printed_discard_step.bind(button, button.position, button.rotation), 0.0, 1.0, 0.30)
 		tween.tween_property(button, "modulate:a", 0.0, 0.06).set_delay(0.24)

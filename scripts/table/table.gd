@@ -1422,15 +1422,9 @@ func _animate_card_choice(chosen_card_id: String) -> void:
 
 		if button_card_id == chosen_card_id:
 			button.z_index = 30
-			if button.has_node("PrintedOfferRule"):
-				TABLE_OFFER_SKIN.animate_choice(button, tween, true)
-				# Carry the same printed card into the existing fade without adding a wait.
-				tween.chain().tween_property(button, "scale", Vector2.ONE * 1.32, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-				continue
-			tween.tween_property(button, "position", SINGLE_CARD_POSITION + Vector2((TABLE_OFFER_SKIN.CARD_SIZE.x - button.size.x) * 0.5, 24.0), 0.30).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-			tween.tween_property(button, "rotation", 0.0, 0.26)
-			tween.tween_property(button, "scale", Vector2(1.08, 1.08), 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-			tween.tween_property(button, "modulate", Color(1.08, 0.98, 0.90, 1.0), 0.22)
+			TABLE_OFFER_SKIN.animate_choice(button, tween, true)
+			if not button.has_node("PrintedOfferRule"):
+				tween.tween_property(button, "modulate", Color(1.08, 0.98, 0.90, 1.0), 0.22)
 		else:
 			has_rejected = true
 			button.z_index = 8

@@ -4,6 +4,7 @@ const POLICY := preload("res://scripts/battle/planning/battle_plan_executor.gd")
 const PLAN := preload("res://scripts/battle/planning/hero_battle_plan.gd")
 const PRESET := preload("res://scripts/battle/planning/battle_plan_presets.gd")
 const THREAD := preload("res://scripts/table/journey_thread.gd")
+const OFFERS := preload("res://scripts/table/table_offer_skin.gd")
 const PACE := preload("res://scripts/travel/travel_chrome.gd")
 const UNIT := preload("res://scenes/battle/unit.tscn")
 const KNIGHT := preload("res://resources/units/knight.tres")
@@ -63,6 +64,36 @@ func test_replays_are_scoped_to_a_non_story_choice() -> void:
 	assert_eq(PACE.pace(key),1.0)
 	assert_true(PACE.should_show("ash_rest","knight"))
 	PACE.full_capture = prior
+
+func test_choice_centers_the_dealt_card_without_enlarging_it_or_copying_its_art() -> void:
+	var state := Node.new()
+	add_child_autofree(state)
+	for factor in [1.0, OFFERS.HALL_SCALE]:
+		var card := Button.new()
+		add_child_autofree(card)
+		card.size = Vector2(185, 338)
+		card.position = OFFERS.offer_origin(OFFERS.LEFT_CARD_POSITION, card.size.x)
+		card.scale = Vector2.ONE * factor
+		var art := TextureRect.new()
+		art.name = "Art"
+		art.texture = GradientTexture2D.new()
+		card.add_child(art)
+		var start := card.position
+		var scale_at_deal := card.scale
+		THREAD.enter(state, card, {"id": "ash_rest"})
+		assert_eq(state.get_meta(THREAD.KEY).art, art.texture)
+		var motion := card.create_tween().set_parallel(true)
+		motion.pause()
+		OFFERS.animate_choice(card, motion, true)
+		for i in range(12):
+			if not motion.is_valid():
+				break
+			motion.custom_step(1.0 / 30.0)
+			assert_eq(card.scale, scale_at_deal)
+			assert_eq(card.position.y, start.y)
+			assert_eq(card.get_child_count(), 1)
+		assert_almost_eq(card.position.x + card.size.x * 0.5, 640.0, 0.01)
+
 
 func test_progress_is_read_only_at_every_position_and_does_not_add_a_control() -> void:
 	var table := Control.new()

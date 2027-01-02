@@ -31,26 +31,6 @@ static func enter(state: Node, source: Button, prior: Dictionary) -> void:
 	prior.art = image.texture.get_meta(&"journey_source", null) if image.texture is ViewportTexture else image.texture
 	prior.session = state.get_meta("battle_plan_drafts", {})
 	state.set_meta(KEY, prior)
-	# Open the illustration inside the running choice animation. Its own
-	# aspect ratio and grading are preserved as the edges leave the frame.
-	var echo := TextureRect.new()
-	echo.name = "OpeningIllustration"
-	echo.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	echo.texture = image.texture
-	echo.material = image.material
-	echo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	echo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	echo.position = image.position
-	echo.size = image.size
-	echo.pivot_offset = echo.size * 0.5
-	echo.z_index = 15
-	echo.modulate.a = 0
-	source.add_child(echo)
-	var tween := echo.create_tween().set_parallel(true)
-	tween.tween_property(echo, "modulate:a", 1.0, 0.14).set_delay(0.10)
-	tween.tween_property(echo, "scale", Vector2.ONE * 5.6, 0.29).set_delay(0.09).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	tween.tween_property(echo, "position:y", image.position.y - 115.0, 0.29).set_delay(0.09)
-	tween.tween_property(echo, "self_modulate", Color("8c7861"), 0.13).set_delay(0.25)
 
 func present(table: Control, state: Node, act: int, history: Array, needs_receipt := true) -> void:
 	show_receipt = needs_receipt

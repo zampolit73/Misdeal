@@ -214,8 +214,10 @@ func _check() -> void:
 	var live: Texture2D = purse.get_node("Art").texture
 	const JOURNEY := preload("res://scripts/table/journey_thread.gd")
 	var record := JOURNEY.snapshot(RunState, 1, 1, "lost_purse")
+	var layers := purse.get_child_count()
 	JOURNEY.enter(RunState, purse, record)
-	assert(purse.get_node("OpeningIllustration").texture == live)
+	assert(purse.get_child_count() == layers and not purse.has_node("OpeningIllustration"))
+	assert(purse.get_node("Art").texture == live)
 	var archived: Texture2D = RunState.get_meta(JOURNEY.KEY).art
 	RunState.remove_meta(JOURNEY.KEY)
 	assert(archived != null and not archived is ViewportTexture)
