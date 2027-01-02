@@ -95,6 +95,18 @@ func _launch(battle: Control, wave: int) -> void:
 	var hud: Control = plan.hybrid
 	var selector: CanvasLayer = battle.tempo.selector
 	_check(hud.is_visible_in_tree() and hud.collapse <= 0.01 and not selector.visible, "expanded")
+	var voice := hud.crown.get_node("PreparationVoice") as Label
+	var line: String = battle.encounter.wave_intermission_wizard_line if wave == 2 else battle.encounter.wizard_line
+	if wave == 1 and (line == battle.encounter.card_text or encounter == "act2_two_uniforms"):
+		_check(not voice.text.is_empty() and voice.text != line, "separate opening and briefing")
+	else:
+		_check(voice.text == line, "authored line")
+	_check(voice.visible == (not voice.text.is_empty()), "no empty voice")
+	if voice.visible:
+		var width := voice.get_theme_font("font").get_string_size(voice.text, HORIZONTAL_ALIGNMENT_LEFT, -1, voice.get_theme_font_size("font_size")).x
+		_check(width <= voice.size.x and voice.get_theme_font_size("font_size") >= 15, "opening width %s" % width)
+		_check(voice.mouse_filter == Control.MOUSE_FILTER_IGNORE and not voice.get_global_rect().intersects(plan.ui.field_hint.get_global_rect()), "hint stays accessible")
+		_check(not voice.get_rect().intersects(hud.crown.get_node("Encounter").get_rect()), "title clear")
 	var expected := {}
 	for role in plan.ui.hero_roles:
 		expected[role] = plan.plans[role].copy_orders()
@@ -114,6 +126,7 @@ func _launch(battle: Control, wave: int) -> void:
 		await _wait(1)
 	if not _check(battle.combat_live and battle.battle_wave_index == wave and selector.visible, "live wave %d" % wave):
 		return
+	_check(not voice.is_visible_in_tree(), "opening remains off in combat")
 	_check(folding and hud.is_visible_in_tree() and hud.collapse >= 0.99, "animated fold")
 	for role in expected:
 		if not _check(plan.executors.has(role) and plan.executors[role].orders == expected[role]
@@ -162,7 +175,8 @@ func _waves(battle: Control) -> void:
 	var plan: Node = battle.combat_plan_controller
 	_check(plan.executors.is_empty() and not plan.ui.hero_roles.is_empty(), "detached first wave")
 	if not battle.encounter.wave_intermission_wizard_line.is_empty():
-		_check(plan.hybrid.crown.get_node("SealText").text == battle.encounter.wave_intermission_wizard_line, "intermission line")
+		_check(plan.hybrid.crown.get_node("PreparationVoice").text == battle.encounter.wave_intermission_wizard_line, "intermission line")
+		_check(plan.hybrid.crown.get_node("SealText").text != battle.encounter.wave_intermission_wizard_line, "no second copy")
 	if not battle.encounter.second_wave_hint.is_empty() and battle.encounter.second_wave_planning_hint.is_empty():
 		_check(plan.ui.field_hint.text == battle.encounter.second_wave_hint, "authored wave hint")
 	var hint: String = plan.ui.field_hint.text

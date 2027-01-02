@@ -2,6 +2,32 @@ extends Control
 ## One header for both acts. The encounter and the existing planning controls
 ## remain authoritative for objectives, quick actions, tooltips and speed.
 const SKIN := preload("res://scripts/battle/planning/battle_plan_skin.gd")
+const TYPE := preload("res://scripts/ui/misdeal_typography.gd")
+# The generated road encounters store a mission briefing in wizard_line.
+# Keep table copy, saves and combat barks untouched. Two Uniforms already
+# uses its authored line at the instant combat begins.
+const PREPARATION_LINES := {
+	"act2_two_uniforms": "Два мундира. А карман, похоже, один.",
+	"act2_sack_under_canvas": "Ты смотри на мешок. Я присмотрю за канавой.",
+	"act2_broken_signpost": "Стрелку сломали. А ты всё равно пришёл куда надо.",
+	"act2_night_collectors": "Забавно. Днём у них совесть просыпается?",
+	"act2_mill_channel": "Слышишь жернова? Я тоже люблю свою работу.",
+	"act2_flour_on_boots": "Сапоги они вытерли. Один о другой.",
+	"act2_water_gate": "Вода смоет кровь. С долгами сложнее.",
+	"act2_watchtower_whistle": "Я бы дослушал. У него чудесный свист.",
+	"act2_snare_on_trail": "Какой аккуратный узел. Примеришь?",
+	"act2_pine_marks": "Зарубки свежие. Тебя ждали.",
+	"act2_white_dust": "Вдохни поглубже. Пока можешь.",
+	"act2_three_stone_knocks": "На третий стук я бы уже обернулся.",
+	"act2_convoy_in_ditch": "Колёса ещё крутятся. Мы вовремя.",
+	"act2_sealed_granary": "Печать цела. Какая забота о хлебе.",
+	"act2_burning_hay": "Сено нынче дорого. А как красиво горит.",
+	"act2_guard_change": "Одни уже устали. Другие ещё не успели.",
+	"act2_signal_horn": "В такую даль и без приглашения? Сейчас исправят.",
+	"act2_false_pass": "Бумага всё стерпит. А ты?",
+	"act2_two_captains_yard": "Два капитана. Кто из них первым крикнет «За мной»?",
+	"act2_gart_xiii": "Гарт зовёт эту дорогу своей. А кто раздавал карты?",
+}
 const START_ART := preload("res://assets/pixel/ui/battle_ds3_d303/fight_button_game.webp")
 const INK := Color("130e0c")
 const WHITE := Color("f7e4c6")
@@ -15,6 +41,7 @@ var _original := {}
 var _live := false
 var _title: Label
 var _deal: Label
+var _opening: Label
 var _message: Label
 var _tag: Label
 var _prize: Label
@@ -31,6 +58,9 @@ func bind(scene: Control, view: CanvasLayer) -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
 	_title = _label("Encounter", Rect2(345, 14, 590, 43), 32, SKIN.PALE, true)
 	_deal = _label("Progress", Rect2(415, 0, 450, 17), 14, GOLD)
+	_opening = _label("PreparationVoice", Rect2(345, 44, 590, 26), TYPE.WIZARD_SIZE, TYPE.WIZARD_INK, false, true)
+	TYPE.style_voice(_opening)
+	_opening.hide()
 	_message = _label("Comment", Rect2(358, 60, 564, 51), 17, WHITE, false, true)
 	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_tag = _label("SealTitle", Rect2(84, 17, 250, 23), 17, GOLD, true)
@@ -131,7 +161,6 @@ func display(active: bool, live: bool) -> void:
 				item.hide()
 			if path.begins_with("WizardCommentary"):
 				item.visible = battle.wave_intermission and not battle.wizard_commentary_label.text.is_empty()
-	_title.add_theme_font_size_override("font_size", 26 if live else 32)
 	_message.visible = live
 	queue_redraw()
 
@@ -157,13 +186,45 @@ func _fit(label: Label, value: String, point: int, lines := 1) -> void:
 		point -= 1
 	label.add_theme_font_size_override("font_size", point)
 
+func _preparation_line() -> String:
+	if _live or not _field:
+		return ""
+	var data: Resource = battle.encounter
+	if battle.wave_intermission:
+		return data.wave_intermission_wizard_line
+	if data.encounter_id == "act2_two_uniforms" or data.wizard_line == data.card_text:
+		return PREPARATION_LINES.get(data.encounter_id, "")
+	return data.wizard_line
+
+func _layout_voice() -> void:
+	var line := _preparation_line()
+	if _opening.text == line:
+		return
+	var spoken := not line.is_empty()
+	_opening.visible = spoken
+	_fit(_opening, line, TYPE.WIZARD_SIZE)
+	# Change the face size first. A Label retains the old minimum height
+	# if its rectangle is assigned before the font override.
+	_title.add_theme_font_size_override("font_size", 26 if spoken or _live else 32)
+	_title.size.y = 30 if spoken else 43
+	_deal.add_theme_font_size_override("font_size", 12 if spoken else 14)
+	_deal.size.y = 14 if spoken else 17
+	ui.field_hint.position.y = 70 if spoken else 61
+	ui.field_hint.size.y = 21 if spoken else 28
+	ui.field_hint.add_theme_font_override("font", SKIN.serif(false, not spoken))
+	if spoken:
+		_opening.modulate.a = 0.0
+		_opening.create_tween().tween_property(_opening, "modulate:a", 1.0, 0.30).set_trans(Tween.TRANS_SINE)
+	queue_redraw()
+
 func update_text() -> void:
 	# Fresh wave, timed objective or commentary may have just been emitted
 	# by the encounter. Use their existing text without changing their timers.
 	for item in [battle.side_objective_panel, battle.wizard_commentary_panel, battle.wizard_commentary_label]:
 		if item.visible:
 			item.hide()
-	_fit(_title, battle.title_label.text, 26 if _live else 32)
+	_layout_voice()
+	_fit(_title, battle.title_label.text, 26 if _live or _opening.visible else 32)
 	_deal.text = battle.deal_label.text
 	_message.visible = _live and battle.combat_live
 	_message.modulate = battle.wizard_commentary_label.modulate
@@ -185,8 +246,7 @@ func update_text() -> void:
 			if unit.team == 1 and unit.alive:
 				count += 1
 		if battle.wave_intermission:
-			var line: String = battle.encounter.wave_intermission_wizard_line
-			_fit(_body, line if not line.is_empty() else "Перестройте отряд", 16, 2)
+			_fit(_body, "Перестройте отряд", 16, 2)
 		else:
 			_fit(_body, "Врагов в строю  %d" % count, 16)
 	_prize.text = extra
@@ -223,6 +283,8 @@ func _draw() -> void:
 		draw_circle(at + Vector2(0, 9), 2.0, GOLD)
 	else:
 		SKIN.glyph(self, "time" if battle.side_objective_id == "fast_crush" else "defense", at, 1.25, WHITE)
+	if _opening.visible:
+		return
 	SKIN.ribbon_rule(self, Vector2(468, 58), Vector2(812, 58))
 	for dir in [-1, 1]:
 		for i in 3:
