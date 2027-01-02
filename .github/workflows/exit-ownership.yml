@@ -1,0 +1,75 @@
+name: Probe packed campaign audio ownership
+on:
+  push:
+    branches: ['qa/exit-ownership-ca4202d']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Reproduce the two fixtures in an isolated candidate ZIP
+        run: |
+          set -euo pipefail
+          src=scripts/ci/run_demo_raw_export.sh
+          # Retain the exact original CI environment and trimmed preset.
+          sed -n '1,/^check_parse "\$out\/import.log"/p' "$src" > /tmp/one.sh
+          sed -n '/^XDG_DATA_HOME=.*--export-pack RawCandidate .*RawCandidate.zip/,/^test -s "\$tmp\/RawCandidate.zip"/p' "$src" >> /tmp/one.sh
+          cat >> /tmp/one.sh <<'END'
+          cp scripts/dev/act1_control_run.gd "$tmp/act.gd"
+          cp "$tmp/five_probe.gd" "$tmp/cards.gd"
+          python3 - "$tmp" <<'PY'
+          import sys
+          from pathlib import Path
+          base = Path(sys.argv[1])
+          for name,marker in [('act','_log("summary"'),('cards','print("FINAL_FIVE_PACK_RESULT')]:
+              s = (base/(name+'.gd')).read_text()
+              start = s.index('\t'+marker)
+              end = s.index('\n',s.index('\tquit(0 if',start))
+              before = s[start:end]
+              for mode in ['flush','release']:
+                  steps = '\tawait process_frame\n'
+                  if mode == 'release':
+                      if name == 'act':
+                          steps += '\tunload_current_scene()\n\tawait process_frame\n'
+                      steps += '\tawait root.get_node("SoundDirector").release_for_exit()\n'
+                  steps += '\tvar until := Time.get_ticks_msec() + 250\n\twhile Time.get_ticks_msec() < until:\n\t\tawait process_frame\n\t\tOS.delay_msec(1)\n'
+                  if name == 'act':
+                      steps = before.splitlines()[0]+'\n\t_close.call_deferred(status)\n\nfunc _close(status: String) -> void:\n'+steps+before.splitlines()[-1]
+                  else:
+                      steps += before
+                  (base/(name+'_'+mode+'.gd')).write_text(s[:start]+steps+s[end:])
+          PY
+          for mode in original release flush; do
+            for which in cards act; do
+              args=(-- "$profile")
+              execfile="$tmp/cards.gd"
+              if [[ "$which" == act ]]; then
+                execfile=res://scripts/dev/act1_control_run.gd
+                args=(-- ranger 29002 baseline assault)
+              fi
+              if [[ "$mode" != original ]]; then execfile="$tmp/${which}_${mode}.gd"; fi
+              report="$out/${which}_${mode}.log"
+              (cd "$tmp/empty"; XDG_DATA_HOME="$tmp/$mode-$which" timeout 240s "$godot" --headless --verbose --fixed-fps 60 --main-pack "$tmp/RawCandidate.zip" --script "$execfile" "${args[@]}") > "$report" 2>&1 || echo failed
+              echo "$mode $which"
+              grep -E 'Leaked instance|Resource still in use|ERROR:|SCRIPT ERROR|^WARNING:|^FINAL_FIVE|^CONTROL .*"kind":"summary"' "$report" | cut -c1-158 | tail -32 || true
+            done
+          done
+          END
+          bash /tmp/one.sh "$RUNNER_TEMP/exit"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exit-logs
+          path: |
+            ${{ runner.temp }}/exit/*.log
+            ${{ runner.temp }}/exit/*.txt
+          retention-days: 5
