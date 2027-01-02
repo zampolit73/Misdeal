@@ -1,0 +1,74 @@
+name: Southern Road hanging map and F4 comparison
+on:
+  push:
+    branches: ['visual/memory/road-hanging-fb']
+permissions:
+  contents: read
+jobs:
+  loom:
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [before, after]
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      XDG_DATA_HOME: /tmp/loom-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.scene == 'before' && '23531a7f76143a2788b59a8145c1b0fcfce70a6d' || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the five registered tapestries
+        run: |
+          mkdir -p /tmp/road-loom
+          git rev-parse HEAD > /tmp/road-loom/source.txt
+          git show "$GITHUB_SHA:scripts/dev/road_hanging_review.gd" > /tmp/road_hanging_review.gd
+          python3 scripts/dev/check_licenses.py --inventory
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: visual
+      - name: Verify all four restored campaign chapters
+        if: matrix.scene == 'after'
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=/tmp/disposable-campaign timeout 300 "$GODOT" --headless --fixed-fps 60 --path . --script res://scripts/dev/act2_campaign_save_smoke.gd 2>&1 | tee /tmp/road-loom/campaign.log
+          grep -Eq 'ACT II production save: [0-9]+/[0-9]+ checks; 0 failures' /tmp/road-loom/campaign.log
+          test "$(grep -c TAPESTRY_CHECKPOINT /tmp/road-loom/campaign.log)" = 4
+          if grep -Eq 'SCRIPT ERROR|SHADER ERROR|Assertion failed' /tmp/road-loom/campaign.log; then exit 1; fi
+      - name: Compare two viewport sizes on the Southern Road
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=/tmp/road-loom
+          if ! command -v xvfb-run || ! command -v xauth || ! command -v ffmpeg; then
+            sudo timeout 90 apt-get update -qq || true
+            sudo timeout 180 apt-get install --no-install-recommends -y xvfb xauth libgl1-mesa-dri ffmpeg
+          fi
+          for size in 1280x720 960x540; do
+            flags=()
+            if [[ "$size" = 960x540 ]]; then flags+=(--compact); fi
+            timeout 550s xvfb-run -a -s "-screen 0 1440x900x24 +extension GLX -noreset" "$GODOT" --windowed --audio-driver Dummy --resolution "$size" --rendering-method gl_compatibility --fixed-fps 24 --path . --script /tmp/road_hanging_review.gd -- "${flags[@]}" 2>&1 | tee "$out/$size.log"
+            grep -q BANNER_PASS "$out/$size.log"
+            if grep -Eq 'SCRIPT ERROR|SHADER ERROR|ERROR:|Assertion failed' "$out/$size.log"; then exit 1; fi
+          done
+      - name: Encode the native frames
+        if: always()
+        run: |
+          cd /tmp/road-loom
+          if test -e take0000.jpg; then
+            ffmpeg -hide_banner -loglevel error -y -framerate 24 -i take%04d.jpg -an -c:v libx264 -crf 15 -preset fast -pix_fmt yuv420p -movflags faststart review.mp4
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hanging-map-${{ matrix.scene }}
+          retention-days: 5
+          path: |
+            /tmp/road-loom/*.log
+            /tmp/road-loom/*.png
+            /tmp/road-loom/*.txt
+            /tmp/road-loom/*.mp4
