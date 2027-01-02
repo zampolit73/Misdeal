@@ -436,7 +436,9 @@ func _process(delta: float) -> void:
 	var actor = stage.body_study
 	var efforts := Vector2.ZERO
 	var action := ""
-	if actor.event_arms.linked:
+	if id=="borrowed_boots":
+		action = prop.footwear.outcome
+	elif actor.event_arms.linked:
 		efforts = deal.shoulder_effort(age,after)
 		if id in ["candle_seller","debtor_bones"]: action = prop.cabinet.outcome
 	actor.event_arms.solve(actor.rig,actor.elbows,actor.wrists,actor.head,id,prop_age,after,

@@ -92,7 +92,7 @@ func _save(rig: Skeleton3D, bone: int) -> void:
 # Work from the prop clock. Waiting for a choice must not play an outcome
 # or accumulate a drift. The torso settles first and releases last.
 func _load(rig: Skeleton3D, elbows: Array[int], palms: Array[Transform3D],
-		head: int, story: String, age: float, after: float, carry: float) -> void:
+		head: int, story: String, age: float, after: float, carry: float, action: String) -> void:
 	var cue: Vector3 = WEIGHT[story]
 	var settle := smoothstep(.12,.96,age)
 	var attack := smoothstep(.0,.34,after)
@@ -112,7 +112,12 @@ func _load(rig: Skeleton3D, elbows: Array[int], palms: Array[Transform3D],
 		var lift := smoothstep(2.45,3.10,after)
 		side = -.21*lift*carry if story=="whispering_well" else 0.
 		press = lean*lerpf(.87,-.28,lift)
+	# Make room between the brooch and the tie as the pair rises.
+	# Leave both wrist targets and the ordinary deal untouched.
 	var pitch := .155*press
+	if keeper and story=="borrowed_boots" and action=="repair":
+		var ease := smoothstep(.028,.384,after)*(1.-smoothstep(.744,1.18,after))
+		pitch -= .167*ease
 	var twist := -.148*side
 	var bank := -.082*side
 	var turn := Quaternion(Vector3.UP,twist)*Quaternion(Vector3.BACK,bank)*Quaternion(Vector3.RIGHT,pitch)
@@ -277,7 +282,7 @@ func solve(rig: Skeleton3D, elbows: Array[int], wrists: Array[int], head := -1,
 	if linked and head>=0:
 		_support(rig,elbows,palms,head,story,age,after,carry,dt,cards,action)
 	elif head>=0 and WEIGHT.has(story):
-		_load(rig,elbows,palms,head,story,age,after,carry)
+		_load(rig,elbows,palms,head,story,age,after,carry,action)
 		if keeper and clothed:
 			# Read both planted goals before changing the upper arms.
 			# A high or crossing wrist takes up the seam on its own side.

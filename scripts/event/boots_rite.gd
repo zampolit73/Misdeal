@@ -135,7 +135,7 @@ func advance(age: float,t: float) -> void:
 	var up := smoothstep(.244,.547,t)*(1.-smoothstep(.713,1.021,t))
 	match outcome:
 		"repair":
-			_pose(0,Vector3(.225*pass_to_player,.394*up,.332*pass_to_player),-.31*up,-.26+.18*pass_to_player,.28*up,fill)
+			_pose(0,Vector3(.225*pass_to_player,.394*up,.332*pass_to_player+.45*up),-.31*up,-.26+.18*pass_to_player,.28*up,fill)
 			_pose(1,Vector3.ZERO,0.,.182,0.,fill)
 			_take(0,t)
 			_pay(t)
