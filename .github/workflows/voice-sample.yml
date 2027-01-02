@@ -38,6 +38,31 @@ jobs:
           done < <(grep '^SHOT ' /tmp/movie/game.log)
           grep '^CAPTURE_END false' /tmp/movie/game.log
           ! grep -E 'SCRIPT ERROR|SHADER ERROR|^ERROR:' /tmp/movie/game.log
+      - name: Check both battle decks and the two travel tracks
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/movie /tmp/screens
+          export XDG_DATA_HOME=/tmp/voice-tests
+          if [ "$ACT" = 1 ]; then
+            scripts="battle_hybrid_check travel_road_v5_live_smoke travel_camp_v5_live_smoke travel_rescue_v5_live_smoke travel_relic_v5_live_smoke"
+          else
+            scripts="act2_travel_batch1_smoke act2_travel_batch2_deck_smoke act2_travel_batch8_smoke"
+          fi
+          bad=0
+          for script in $scripts; do
+            report=/tmp/movie/$script.log
+            timeout 220 "$GODOT" --headless --fixed-fps 30 --path . -s res://scripts/dev/$script.gd -- /tmp/screens > "$report" 2>&1 || bad=1
+            tail -4 "$report"
+            if grep -Em3 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$report"; then bad=1; fi
+          done
+          if [ "$ACT" = 2 ]; then
+            export XDG_DATA_HOME=/tmp/native-voice
+            timeout 340 xvfb-run -a "$GODOT" --audio-driver Dummy --windowed --resolution 1280x720 --rendering-method gl_compatibility --fixed-fps 30 -s res://scripts/dev/battle_hybrid_check.gd -- /tmp/movie 2>&1 | tee /tmp/movie/native.log
+            grep 'HYBRID_PASS native=true act1=4 act2=3' /tmp/movie/native.log
+            if grep -Em3 'SCRIPT ERROR|SHADER ERROR|^ERROR:' /tmp/movie/native.log; then bad=1; fi
+          fi
+          exit "$bad"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

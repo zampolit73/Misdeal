@@ -65,6 +65,9 @@ func _route(router: Script, probe: Node, id: String, party: Array, action: Strin
 	_check(is_equal_approx(view.duration(),ROAD.DURATION),"approved movie clock")
 	_check(view.composition.get_node_or_null("RoadV5Picture")!=null and view.skip_button.get_parent()==view.composition,"movie below travel UI")
 	_check(view.caption.text==ctx.narration_text and view.wizard.text==ctx.wizard_line,"real narration retained")
+	_check(view.wizard.get_theme_font("font") == preload("res://scripts/ui/misdeal_typography.gd").face(false, true), "spoken face")
+	_check(view.caption.get_rect().end.y <= view.wizard.position.y and view.wizard.get_rect().end.y <= 720, "subtitles clear")
+	_check(view.wizard.mouse_filter == Control.MOUSE_FILTER_IGNORE and view.caption.mouse_filter == Control.MOUSE_FILTER_IGNORE, "non-interactive subtitles")
 	var canonical_rescue := id=="whispering_well" and action.begins_with("rescue_")
 	var canonical_loss := id=="whispering_well" and action=="leave_lost"
 	_check(film.well_recovery_preview==canonical_rescue and film.well_loss_preview==canonical_loss,"canonical Mage only in three accepted Well branches")

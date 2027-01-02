@@ -1,5 +1,6 @@
 extends CanvasLayer
 signal finished
+const CHROME := preload("res://scripts/travel/travel_chrome.gd")
 const VIS := preload("res://scripts/travel/travel_actor_visuals.gd")
 const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
 const PANORAMA := preload("res://scripts/travel/travel_panorama.gd")
@@ -248,14 +249,10 @@ func _build_exit_ui(scene_title: String) -> void:
 func _build_ui(scene_title: String) -> void:
 	if use_cinematic_v5 and RunState.cards_resolved > 0:
 		scene_title = "АКТ I    ·    КАРТА %d / 12    ·    %s" % [RunState.cards_resolved, scene_title]
-	var chrome := preload("res://scripts/travel/travel_chrome.gd").build(composition, scene_title, str(context.get("narration_text", "")), str(context.get("wizard_line", "")), finish)
+	var chrome := CHROME.build(composition, scene_title, str(context.get("narration_text", "")),
+			str(context.get("wizard_line", "")), finish, _near_bridge_caption(), context.get("resolved_card_id", "") in LIVE_CAMP_IDS)
 	caption = chrome.caption
 	wizard = chrome.wizard
-	# One-line bridge caption below the near lane, above the dealer's line.
-	if _near_bridge_caption():
-		caption.position.y = 662
-		caption.size.y = 28
-		wizard.position.y = 691
 	title = chrome.title
 	skip_button = chrome.skip
 
@@ -284,7 +281,7 @@ func _process(delta: float) -> void:
 	update_frame()
 	if victory_walk: return
 	if elapsed >= duration():
-		preload("res://scripts/travel/travel_chrome.gd").remember(replay_key)
+		CHROME.remember(replay_key)
 		finish()
 		return
 	_play_travel_cues(previous)
@@ -459,8 +456,7 @@ func update_frame() -> void:
 				var finding := String(context.get("blood_ledger_finding", ""))
 				if not finding.is_empty():
 					line += "\n" + finding
-			if caption.text != line:
-				caption.text = line
+			CHROME.set_caption(caption, line)
 		_update_exit_ui(time)
 		return
 	panorama.update_time(time,duration())
@@ -522,7 +518,7 @@ func _update_exit_ui(time: float) -> void:
 			rear_y = maxf(rear_y,road_v5.jack_shadow.global_position.y)
 		text_alpha *= 1.0-smoothstep(648.0,659.0,rear_y)
 	caption.modulate.a = text_alpha
-	wizard.modulate.a = text_alpha * 0.85
+	wizard.modulate.a = text_alpha * (1.0 if caption.has_meta("road_rows") else 0.85)
 	title.modulate.a = 1.0 - smoothstep(2.1,3.2,time) * 0.12
 
 func _stage_legacy_companion() -> void:

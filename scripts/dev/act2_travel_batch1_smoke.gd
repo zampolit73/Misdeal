@@ -120,6 +120,11 @@ func _run() -> void:
 			_check(host.choose_card(id) and host.choose_event(choice) and host.phase=="travel","full deck uses actual chosen film")
 			_check(not host.choose_event(choice),"reject duplicate selection")
 			var movie: Control=host.screen.get_child(0)
+			_check(movie.text.visible and movie.text.get_meta("road_rows", 0) == 3, "unspoken caption gets the full band")
+			movie.elapsed = movie.FILM.EXCHANGE
+			movie._update_copy()
+			_check(not movie.caption.is_empty() and movie.text.text == movie.caption, "result replaces chapter intact")
+			_check(movie.text.get_line_count() <= 3 and movie.text.get_rect().end.y <= 720, "road result fits")
 			var count: int=host.route.history.size()
 			var gold: int=host.state.gold
 			movie._finish()
