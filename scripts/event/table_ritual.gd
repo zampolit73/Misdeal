@@ -107,14 +107,6 @@ func _mount(event: Control) -> void:
 	reader.position = Vector2(1096,230-lift)
 	if body.get_line_count() > 2:
 		reader.show()
-	var stats := surface.get_node("EventStats") as Control
-	stats.position.y = 3
-	var readouts: Array[Label] = []
-	for key in ["GoldLabel", "Gold", "Artifacts"]:
-		var label := surface.get_node_or_null(key) as Label
-		if label != null:
-			label.position.y = 7
-			readouts.append(label)
 	var footer := surface.get_node("EventContext") as Panel
 	footer.position.y = 686
 	footer.size.y = 31
@@ -153,7 +145,19 @@ func _mount(event: Control) -> void:
 	deal.mount(prop.grip,stage.camera,cards,faces,reverse)
 	stage.body_study.event_arms.bind_story(id)
 	stage.body_study.say(quote.text)
-	has_story_layout = STORY.present(surface, view, title, quote, body, readouts, self)
+	has_story_layout = present_story(surface, view, title, quote, body)
+
+
+func present_story(surface: Control, view: Node, title: Label, quote: Label, body: Label) -> bool:
+	var stats := surface.get_node("EventStats") as Control
+	stats.position.y = 3
+	var readouts: Array[Label] = []
+	for key in ["GoldLabel", "Gold", "Artifacts"]:
+		var label := surface.get_node_or_null(key) as Label
+		if label != null:
+			label.position.y = 7
+			readouts.append(label)
+	return STORY.present(surface, view, title, quote, body, readouts, self)
 
 
 func _place(label: Label, rect: Rect2, point: int) -> void:

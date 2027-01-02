@@ -16,7 +16,6 @@ func _run() -> void:
 		service.shared = service.new()
 	state = root.get_node("RunState")
 	var ritual := load("res://scripts/event/table_ritual.gd") as GDScript
-	var layout := load("res://scripts/ui/encounter_story.gd") as GDScript
 	for role in ["knight", "ranger", "mage"]:
 		for id in ritual.EVENTS:
 			prepare(role, role == "mage")
@@ -35,7 +34,7 @@ func _run() -> void:
 			var title := panel.get_node("Title") as Label
 			var quote := panel.get_node("WizardLine") as Label
 			var copy := panel.get_node("Description") as Label
-			layout.present(panel, event.choice_view, title, quote, copy, stats, clock)
+			clock.present_story(panel, event.choice_view, title, quote, copy)
 			await process_frame
 			verify(panel, id, title.text, quote.text, copy.text, stats, 376)
 			clock.after = 0.4
@@ -96,7 +95,10 @@ func verify(panel: Control, id: String, title: String, quote: String, copy: Stri
 		reject(id, "duplicate header or blocked input")
 	if stats.is_empty() or story.fields.intersects(story.border) or story.fields.end.y > bottom:
 		reject(id, "unsafe bounds")
+	var strip := panel.get_node("EventStats") as Control
 	for value in stats:
+		if not strip.get_rect().encloses(value.get_rect()):
+			reject(id, "stats outside strip")
 		var width := value.get_theme_font("font").get_string_size(value.text, HORIZONTAL_ALIGNMENT_LEFT, -1, value.get_theme_font_size("font_size")).x
 		if Rect2(value.position, Vector2(width, value.size.y)).intersects(story.border):
 			reject(id, "title covers stats")
