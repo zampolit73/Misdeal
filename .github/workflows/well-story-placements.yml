@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        layout: [Base]
+        layout: [Base, A, BD, C]
     runs-on: ubuntu-latest
     timeout-minutes: 24
     env:
@@ -35,7 +35,7 @@ jobs:
           fi
           sed -i '/^AchievementNotice=/a WellFilm="*res://scripts/qa/well_story_take.gd"' project.godot
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
-          timeout 885 xvfb-run -a "$godot" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --fixed-fps 24 --audio-driver Dummy --write-movie /tmp/game.avi 2>&1 | tee "$RITUAL/record.log"
+          timeout 885 xvfb-run -a "$godot" --path . --verbose --windowed --resolution 1280x720 --rendering-method gl_compatibility --fixed-fps 24 --audio-driver Dummy --write-movie /tmp/game.avi 2>&1 | tee "$RITUAL/record.log"
           grep 'TAKE_PASS' "$RITUAL/record.log"
           grep 'RETURN_PASS' "$RITUAL/record.log"
           if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:|Assertion failed' "$RITUAL/record.log"; then exit 1; fi

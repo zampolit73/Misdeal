@@ -158,7 +158,14 @@ func play() -> void:
 					for tail in 6: await RenderingServer.frame_post_draw
 					if tree.current_scene.scene_file_path!="res://scenes/table/table.tscn": return fail("bad return")
 					print("RETURN_PASS ",tag)
-					tree.quit()
+					finish.call_deferred()
 					return
 			return fail("travel still open")
 	fail("movie timeout")
+
+func finish() -> void:
+	var scene := tree.current_scene
+	tree.current_scene = null
+	if is_instance_valid(scene): scene.queue_free()
+	for _i in 16: await tree.process_frame
+	tree.quit()

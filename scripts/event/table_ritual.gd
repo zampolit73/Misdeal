@@ -30,6 +30,7 @@ var lifts: Array[float] = []
 var stage: Node
 var reaction := 0
 var reverse: Texture2D
+var well_story: Control
 
 
 static func present(table: Control, card_id: String, path: String) -> bool:
@@ -149,6 +150,13 @@ func _mount(event: Control) -> void:
 	deal.mount(prop.grip,stage.camera,cards,faces,reverse)
 	stage.body_study.event_arms.bind_story(id)
 	stage.body_study.say(quote.text)
+	var design := OS.get_environment("WELL_LAYOUT")
+	if id=="whispering_well" and design in ["A", "BD", "C"]:
+		var script := load("res://scripts/event/well_story_layout.gd") as GDScript
+		well_story = script.new()
+		well_story.name = "WellStory"
+		event.add_child(well_story)
+		well_story.present(self,design,title,quote,body)
 
 
 func _place(label: Label, rect: Rect2, point: int) -> void:
@@ -463,6 +471,8 @@ func _exit_tree() -> void:
 
 
 func _draw() -> void:
+	if well_story != null:
+		return
 	# Feather the type over the cloak without obscuring the dealer's face.
 	var shade := 1.0 - 0.87*smoothstep(0.0,0.25,after)
 	var top := 154 if id!="whispering_well" else 172
