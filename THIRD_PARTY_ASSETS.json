@@ -8021,6 +8021,6 @@
   "release": {
     "godot_license_bundle": "licenses/godot-4.7.2/COPYRIGHT.txt",
     "package_review_report": "docs/provenance/windows-reviewed.json",
-    "package_review_sha256": "eb9fb4cc8e7591afe819a1e3fe8cb1c23ca088f60d593543d54ebce5899fbd91"
+    "package_review_sha256": "608fa995c85843e0bff5252fd6f2c608e0f2769b63302b7925a21ede6bf9d6fa"
   }
 }
