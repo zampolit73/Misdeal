@@ -1,0 +1,46 @@
+name: Wizard voice native comparison
+on:
+  push:
+    branches: ['visual/voice/roads-8884207']
+permissions:
+  contents: read
+jobs:
+  film:
+    strategy:
+      fail-fast: false
+      matrix:
+        act: [1,2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    env:
+      ACT: ${{ matrix.act }}
+      XDG_DATA_HOME: /tmp/capture
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: standard
+      - name: Record game
+        run: |
+          set -euo pipefail
+          mkdir /tmp/movie
+          if ! command -v ffmpeg || ! command -v xvfb-run; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg xvfb xauth
+          fi
+          timeout 400 xvfb-run -a "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --fixed-fps 24 --write-movie /tmp/game.avi -s res://scripts/dev/voice_capture.gd 2>&1 | tee /tmp/movie/game.log || tail /tmp/movie/game.log
+          while read -r mark tag first n; do
+            ffmpeg -nostdin -v error -framerate 24 -i /tmp/${tag}%03d.png -i /tmp/game.avi -map 0:v -map 1:a -af "atrim=start_sample=$((first*2000)):end_sample=$(((first+n)*2000)),asetpts=PTS-STARTPTS" -vf "scale=in_range=full:out_range=tv:out_color_matrix=bt709" -colorspace bt709 -color_trc bt709 -color_primaries bt709 -c:v libx264 -preset veryfast -crf 13 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "/tmp/movie/$tag.mp4"
+          done < <(grep '^SHOT ' /tmp/movie/game.log)
+          grep '^CAPTURE_END false' /tmp/movie/game.log
+          ! grep -E 'SCRIPT ERROR|SHADER ERROR|^ERROR:' /tmp/movie/game.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voice-${{ matrix.act }}
+          path: /tmp/movie/
+          retention-days: 5
