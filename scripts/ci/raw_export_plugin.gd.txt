@@ -19,7 +19,7 @@ class RawCopy extends EditorExportPlugin:
 		var total := 0
 		for record: Dictionary in manifest["files"]:
 			var relative := str(record["path"])
-			var allowed := relative.begins_with("assets/pixel/") or (relative.begins_with("assets/audio/act1/") and relative.ends_with(".ogg"))
+			var allowed := relative in ["assets/table_3d/runtime/body.glb", "assets/table_3d/runtime/folio_contact.bin"] or relative.begins_with("assets/pixel/") or (relative.begins_with("assets/audio/act1/") and relative.ends_with(".ogg"))
 			if not allowed or relative.contains("..") or relative.contains("\\") or seen.has(relative):
 				push_error("RAW_EXPORT: invalid or repeated source " + relative)
 				return

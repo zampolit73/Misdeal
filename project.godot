@@ -11,6 +11,8 @@ config_version=5
 [application]
 
 config/name="Misdeal"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Misdeal/Demo-3D-20270102-abd252d0"
 run/main_scene="res://scenes/main/main.tscn"
 config/features=PackedStringArray("4.7")
 
@@ -26,6 +28,8 @@ AchievementNotice="*res://scripts/ui/achievement_notice.gd"
 buses/default_bus_layout="res://default_bus_layout.tres"
 
 [display]
+
+window/size/mode=3
 
 window/size/viewport_width=1280
 window/size/viewport_height=720

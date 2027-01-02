@@ -8,6 +8,16 @@ from package_audit import index, check_paths, package_files, digest, dev_filter
 
 
 class ExportTests(unittest.TestCase):
+    def test_runtime_table_data(self):
+        from package_audit import check_table_data
+        files = {"assets/table_3d/runtime/body.glb", "assets/table_3d/runtime/folio_contact.bin",
+                 "assets/pixel/table/d416_clean_center/table_clean.webp",
+                 "assets/table_3d/keeper_goldwork.svg.import"}
+        check_table_data(files)
+        for raw in files:
+            with self.assertRaisesRegex(ValueError, "Missing 3D table data"):
+                check_table_data((files - {raw}) | {raw + ".import"})
+
     def test_platform(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'sample.exe'

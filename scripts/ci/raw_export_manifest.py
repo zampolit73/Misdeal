@@ -49,7 +49,11 @@ RAW_LOADER = re.compile(r"FileAccess\.(?:get_file_as_bytes|get_file_as_string|fi
 LITERAL = re.compile(r'res://(assets/[^"\s\'<>]+?\.(?:png|webp|jpg|jpeg|svg|bin))(?=["\s\'<>]|$)', re.IGNORECASE)
 WEBP_PROPERTY = re.compile(r'webp_path\s*=\s*"res://(assets/[^"]+\.webp)"')
 
+TABLE_DATA = ("assets/table_3d/runtime/body.glb", "assets/table_3d/runtime/folio_contact.bin")
+
 def eligible(path):
+    if path in TABLE_DATA:
+        return True
     p = PurePosixPath(path)
     return ((path.startswith("assets/pixel/") and p.suffix.lower() in SUFFIXES
              or path.startswith("assets/audio/act1/") and p.suffix.lower() == ".ogg")
@@ -98,6 +102,9 @@ def select(root, tree):
             reasons.setdefault(p, set()).add(why)
         else:
             missing_literals.setdefault(p, set()).add(why)
+    for model in TABLE_DATA:
+        if model in tree:
+            add(model, "3D dealer and folio data read directly by the player")
     for path in tree:
         for prefix, why in DYNAMIC_FAMILIES.items():
             if path.startswith(prefix):

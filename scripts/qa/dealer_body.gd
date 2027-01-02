@@ -1003,7 +1003,11 @@ func _settle_hood(time: float, roll: float = 0.0) -> void:
 func mount() -> bool:
 	var doc := GLTFDocument.new()
 	var state := GLTFState.new()
-	if doc.append_from_file("res://tools/table_3d/body.glb", state) != OK:
+	var body_path := "res://assets/table_3d/runtime/body.glb"
+	# The standalone rig test contains only the original tool-side model.
+	if not FileAccess.file_exists(body_path) and FileAccess.file_exists("res://tools/table_3d/body.glb"):
+		body_path = "res://tools/table_3d/body.glb"
+	if doc.append_from_file(body_path, state) != OK:
 		return false
 	var model := doc.generate_scene(state)
 	if model == null:

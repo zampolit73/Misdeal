@@ -77,7 +77,7 @@ static func available() -> bool:
 	if DisplayServer.get_name() == "headless" or OS.get_cmdline_user_args().has("--table-2d"):
 		return false
 	for asset in ["body.glb", "folio_contact.bin"]:
-		if not FileAccess.file_exists("res://tools/table_3d/" + asset):
+		if not FileAccess.file_exists("res://assets/table_3d/runtime/" + asset):
 			push_warning("Using 2D table, missing " + asset)
 			return false
 	return true

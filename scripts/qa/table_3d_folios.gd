@@ -14,7 +14,7 @@ func _fitting(at: Vector2,seat: Vector2,size: float) -> void:
 		Vector3(offset.x,offset.y,0.023*(1.0-size)))
 	frame=_mount*_local
 
-const FIELD := "res://tools/table_3d/folio_contact.bin"
+const FIELD := "res://assets/table_3d/runtime/folio_contact.bin"
 const TILE := 640
 
 func begin() -> void:

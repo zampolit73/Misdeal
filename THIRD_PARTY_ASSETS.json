@@ -5597,7 +5597,8 @@
       "notes": "License field covers upstream anatomical data only. Includes original Misdeal work and the two project textures from qa-dealer-body-014 in the QA GLB. V0.32 added visibility masks. V0.33 refits the hand patches and adds original skinned hair strips and nail UVs. V0.35 adds a project-authored split mantle, layered shoulder pattern, hood lining and diamond jacquard. No MakeHuman application code. No change to release gate.",
       "files": {
         "tools/table_3d/hm08.json": "34d61de9a245887e96ce47a74bf3f4c000692ebd5a569d018d12035a5dda7702",
-        "tools/table_3d/body.glb": "0362d2213991c2006141fcc620e44aeba4d69f837c20786ef07b3c27f6fc58a7"
+        "tools/table_3d/body.glb": "0362d2213991c2006141fcc620e44aeba4d69f837c20786ef07b3c27f6fc58a7",
+        "assets/table_3d/runtime/body.glb": "0362d2213991c2006141fcc620e44aeba4d69f837c20786ef07b3c27f6fc58a7"
       }
     },
     {
@@ -5626,10 +5627,12 @@
       "licenses": [
         "PROJECT-ORIGIN"
       ],
-      "rights_review": "Scalar cavity field computed from the project's original GDScript meshes in Godot. No reference pixels, external models, source photographs or library textures are embedded. Internal QA only. Distribution review remains open.",
+      "rights_review": "Scalar cavity field computed from the project's original GDScript meshes in Godot. No reference pixels, external models, source photographs or library textures are embedded. The playtest uses the identical original field with a project-authored import marker.",
       "evidence": "tools/table_3d/PROVENANCE.md",
       "files": {
-        "tools/table_3d/folio_contact.bin": "d57b09b20e4aeaac8f6189853feed83b22327987418a56ff48a3e44a9ff7bb7a"
+        "tools/table_3d/folio_contact.bin": "d57b09b20e4aeaac8f6189853feed83b22327987418a56ff48a3e44a9ff7bb7a",
+        "assets/table_3d/runtime/.gdignore": "80bc7b26d33f961ab3776284326fe0055a49662e685010f312bd22247a31f7c3",
+        "assets/table_3d/runtime/folio_contact.bin": "d57b09b20e4aeaac8f6189853feed83b22327987418a56ff48a3e44a9ff7bb7a"
       }
     },
     {

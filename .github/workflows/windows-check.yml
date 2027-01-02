@@ -2,7 +2,7 @@ name: Internal Windows x64 export
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, demo/win64-3d-20270102]
     paths:
       - '.github/workflows/windows-check.yml'
       - 'scripts/ci/windows_check.py'

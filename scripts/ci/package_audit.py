@@ -130,6 +130,15 @@ def package_files(output, notices):
     return {name: digest(output / name) for name in ('Misdeal.exe', 'Misdeal.pck')}
 
 
+def check_table_data(names):
+    required = {"assets/table_3d/runtime/body.glb", "assets/table_3d/runtime/folio_contact.bin",
+                "assets/pixel/table/d416_clean_center/table_clean.webp",
+                "assets/table_3d/keeper_goldwork.svg.import"}
+    missing = required - set(names)
+    if missing:
+        raise ValueError(f"Missing 3D table data: {sorted(missing)}")
+
+
 def audit(root, output, report, excluded, retained):
     pack = output / 'Misdeal.pck'
     names = index(pack)
@@ -140,6 +149,7 @@ def audit(root, output, report, excluded, retained):
     if not dev_assets or 'project.binary' not in names:
         raise ValueError('Unexpected addon inventory or missing project settings')
     check_paths(names, dev_assets)
+    check_table_data(names)
     leaks = {n for p in excluded for n in (p, p + '.remap', p + 'c') if n in names}
     if leaks:
         raise ValueError(f'Unexpected dev files: {sorted(leaks)[:8]}')
