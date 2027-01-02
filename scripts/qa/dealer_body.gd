@@ -519,6 +519,8 @@ func _fit_garment(part: MeshInstance3D, mantle: bool, sleeve: bool = false) -> v
 	if sleeve:
 		_sleeve_normals(pieces)
 		print("DEALER_TAILOR ",part.name," ",rings.size())
+	elif not mantle and mantle_cut=="B":
+		Tailor.thin_hood(pieces,source)
 	for surface: int in range(pieces.size()):
 		shaped.add_surface_from_arrays(source.surface_get_primitive_type(surface),pieces[surface])
 		shaped.surface_set_material(surface,source.surface_get_material(surface))

@@ -547,11 +547,12 @@ func _road_stops(deck: Control) -> void:
 					moon.resize(1,1,Image.INTERPOLATE_LANCZOS)
 					var blue := moon.get_pixel(0,0)
 					assert(blue.b > 0.68 and blue.b > blue.r + 0.10)
-				# Sample velvet on both sides of the gold seal. Warm and cool
-				# road lighting swap the dominant channel of the plum fabric.
-				var pile := Color.TRANSPARENT
-				for crown_x in [570, 648]:
-					var cloth := shot.get_region(Rect2i(crown_x,42,32,31))
+				# The lower crown clears the canopy by a narrow margin. Sample
+				# the velvet between the silhouette and the opening on both
+				# sides of the centre seam in all four lighting setups.
+				var pile := Color(0.0,0.0,0.0,0.0)
+				for crown_x in [618, 639]:
+					var cloth := shot.get_region(Rect2i(crown_x,65,15,8))
 					cloth.resize(1,1,Image.INTERPOLATE_LANCZOS)
 					pile += cloth.get_pixel(0,0) * 0.5
 				assert(pile.r > pile.g + 0.024 and pile.b > pile.g + 0.016)

@@ -41,28 +41,6 @@ float edging(vec2 uv,vec2 marks){
 	return max(max(wire,.56*second),motif);
 }
 
-// R, G, B are the couched thread, garnet bed and recessed thread respectively.
-vec3 cowl_stitch(vec2 uv){
-	float u=abs(uv.x);
-	float v=-uv.y;
-	vec2 cut=vec2(u*1.22,(v-.751)*1.61+.676);
-	float y=cut.y-.676-.15*cut.x;
-	float diamond=cut.x/.208+abs(y)/.197;
-	vec3 thread=couching(vec2(cut.x,-cut.y))*(1.-smoothstep(1.05,1.23,diamond));
-	float ribbon=v-.906;
-	float taper=smoothstep(.025,.112,u)*(1.-smoothstep(1.55,1.91,u));
-	float braid=stitch_line(abs(ribbon)-.060,.0058);
-	float vine=26.*u;
-	float stem=stitch_line(ribbon-.026*sin(vine),.010);
-	float leaf=stitch_line(ribbon+.014*sin(vine),.013)*pow(abs(sin(vine)),3.);
-	braid+=(stem+leaf)*(1.-smoothstep(.65,2.8,fwidth(vine)));
-	float seam=stitch_line(u-.008,.005)*smoothstep(.023,.32,v)*(1.-smoothstep(.612,.638,v));
-	float bed=1.-smoothstep(.97,1.08,diamond);
-	float stone=1.-smoothstep(.19,.255,diamond);
-	float spec=stitch_line(y-.45*cut.x+.012,.005)*stone;
-	return vec3(clamp(thread.r+braid*taper+.66*seam+.74*spec,0.,1.),bed*(.68+.32*stone),thread.b*(1.-stone));
-}
-
 // One bolt of velvet. Anchor the brushed patches and the fine pile in
 // pattern space. The two frequencies fade out independently at distance.
 float brushed_velvet(vec2 uv,float petal){
@@ -83,7 +61,6 @@ void fragment(){
 	float relief=pleat_height;
 	float shade=.52+.48*COLOR.r;
 	float gilt=0.;
-	float ruby=0.;
 	if(pelerine>.5){
 		float layer=floor(UV2.x+.5);
 		bool broad=layer<.5 || layer>2.5;
@@ -100,17 +77,17 @@ void fragment(){
 			shade*=.18;
 			bolt=UV*vec2(1.35,1.95);
 		}else if(border<.5){
-			vec3 seal=cowl_stitch(UV);
-			gilt=seal.x;
-			ruby=seal.y;
-			shade*=1.-.54*seal.z;
-			float crease=UV.y+.43-.125*UV.x+.1*sin(3.14*abs(UV.x)+.18);
-			relief=.6*(ridge(crease/.123)+.62*ridge((crease+.28)/.107));
-			relief*=smoothstep(.36,1.06,abs(UV.x))*smoothstep(-1.,-.77,UV.y);
+			// Follow the two long folds down from each temple. The centre
+			// seam is plain velvet all the way to the narrow turned edge.
+			float a=abs(UV.x);
+			float k=-UV.y;
+			float grain=k-.93+.197*a+.047*UV.x+.027*sin(5.*a);
+			relief=ridge(grain/.083)+.58*ridge((grain+.33)/.111);
+			relief*=smoothstep(.21,1.02,a)*smoothstep(-.13,.19,k);
+			relief*=(1.-smoothstep(.82,1.,k))*(1.-smoothstep(1.62,2.,a));
 			bolt=UV*vec2(1.35,1.95);
 		}else{
-			shade*=UV.y>1.5?.58:.86;
-			gilt=.42*stitch_line(UV.y-.106,.026);
+			shade*=UV.y>1.5?.54:.87;
 			bolt=UV*vec2(.41,.21);
 		}
 	}else if(sleeve>.5){
@@ -155,8 +132,7 @@ void fragment(){
 	velvet+=vec3(.059,.029,.014)*sun;
 	velvet*=shade*folds*(.83+.21*pile);
 	float gleam=(.72+.29*key+.20*fill+.13*rim+.13*sun)*(.9+.1*pile);
-	vec3 gold=vec3(.71,.438,.212)*gleam*(.70+.30*shade)*(.94+.33*hood-.20*sleeve);
-	velvet=mix(velvet,vec3(.43,.048,.064)*gleam,ruby);
+	vec3 gold=vec3(.71,.438,.212)*gleam*(.70+.30*shade)*(.94-.20*sleeve);
 	vec3 albedo=mix(velvet*.57,gold*.52,gilt);
 	vec3 glow=mix(velvet*.85,gold*.80,gilt);
 	canopy(pos,n,NORMAL,VIEW,albedo,glow);

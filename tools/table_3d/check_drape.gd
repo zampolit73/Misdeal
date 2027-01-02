@@ -9,7 +9,7 @@ func _run() -> void:
 		quit(1)
 		return
 	var rig := b.rig
-	if not _crown(rig.get_node("Cowl")):
+	if not _crown(rig.get_node("Cowl"),b.mantle_cut=="B"):
 		push_error("Hood centreline, trim or crown volume")
 		quit(1)
 		return
@@ -106,9 +106,11 @@ func _pins(part: MeshInstance3D) -> bool:
 	return count==3 and refs.size()==2
 
 
-# The crest, brow binding and centre of the embroidered panel must line
-# up in the rest frame. Check the width high up on both sides as well.
-func _crown(part: MeshInstance3D) -> bool:
+# The crest and brow binding must line up in the rest frame. For B.1
+# also check that the cloth descends to the brow without a second roll.
+func _crown(part: MeshInstance3D, thin: bool) -> bool:
+	if thin and not _facing(part):
+		return false
 	var checked := false
 	for surface in part.mesh.get_surface_count():
 		var data := part.mesh.surface_get_arrays(surface)
@@ -124,14 +126,68 @@ func _crown(part: MeshInstance3D) -> bool:
 		var uv: PackedVector2Array = data[Mesh.ARRAY_TEX_UV]
 		var span := Vector2.ZERO
 		var seam := 0
+		var sweep: Array[Vector3] = []
 		for i in p.size():
 			if is_zero_approx(uv[i].x):
 				seam += 1
 				if absf(p[i].x)>0.005:
 					return false
-			if p[i].y>2.64:
+				if thin and p[i].z>=tip.z:
+					sweep.append(p[i])
+			if p[i].y>(2.42 if thin else 2.64):
 				span.x = minf(span.x,p[i].x)
 				span.y = maxf(span.y,p[i].x)
 		print("HOOD_CROWN seam=",seam," peak=",tip," span=",span)
-		checked = seam>0 and tip.y>2.73 and span.x< -0.28 and span.y>0.28 and absf(span.x+span.y)<0.02
+		if thin:
+			if sweep.size()<12 or span.x< -0.34 or span.y>0.34:
+				return false
+			sweep.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.z<b.z)
+			for j in range(1,sweep.size()):
+				if sweep[j].y>sweep[j-1].y+0.0001:
+					return false
+			var rise := tip.y-sweep[-1].y
+			if rise<0.14 or rise>0.19:
+				return false
+			print("HOOD_SWEEP samples=",sweep.size()," rise=",rise)
+		var height_ok := (tip.y>2.56 and tip.y<2.61) if thin else tip.y>2.73
+		checked = seam>0 and height_ok and span.x< -0.28 and span.y>0.28 and absf(span.x+span.y)<0.02
 	return checked
+
+# A texture change alone cannot pass this check. Measure the folded edge
+# across the brow and both temples, then check all four welded strip joins.
+func _facing(part: MeshInstance3D) -> bool:
+	var surfaces := {}
+	var outside := {}
+	var inside := {}
+	for s in part.mesh.get_surface_count():
+		var label := part.mesh.surface_get_material(s).resource_name
+		var data := part.mesh.surface_get_arrays(s)
+		var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+		var uv: PackedVector2Array = data[Mesh.ARRAY_TEX_UV]
+		var unique := {}
+		for i in points.size():
+			if not points[i].is_finite():
+				return false
+			unique[points[i]] = true
+			if label=="Oxblood" and absf(uv[i].x)<4.0:
+				if uv[i].y==1.0: outside[uv[i].x] = points[i]
+				if uv[i].y==0.0: inside[uv[i].x] = points[i]
+		surfaces[label] = unique
+	if not surfaces.has_all(["Oxblood","Burnished","Midnight","Shadow"]) or inside.size()<60 or inside.size()!=outside.size():
+		return false
+	for u: float in inside:
+		if not outside.has(u):
+			return false
+		var width: float = inside[u].distance_to(outside[u])
+		if width<0.011 or width>0.016:
+			return false
+	for join in [["Midnight","Burnished",169],["Oxblood","Burnished",507],["Oxblood","Shadow",169],["Midnight","Shadow",169]]:
+		var welded := 0
+		for vertex: Vector3 in surfaces[join[1]]:
+			if surfaces[join[0]].has(vertex):
+				welded += 1
+		if welded!=join[2]:
+			push_error("Open hood seam %s / %s: %d" % [join[0],join[1],welded])
+			return false
+	print("THIN_HOOD_PASS stations=",inside.size()," width=",inside[0.0].distance_to(outside[0.0]))
+	return true
