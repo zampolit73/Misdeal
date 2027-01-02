@@ -18,7 +18,7 @@ func _initialize() -> void:
 		return
 	DirAccess.make_dir_recursive_absolute(OUT)
 	compact = "--compact" in OS.get_cmdline_user_args()
-	create_timer(75.0).timeout.connect(func(): quit(3))
+	create_timer(105.0).timeout.connect(func(): quit(3))
 	call_deferred("_run")
 
 func _frames(n: int) -> void:
@@ -111,7 +111,7 @@ func _run() -> void:
 	var before := _fingerprint()
 	record = true
 	_mark("paint")
-	await _frames(3 if compact else 35)
+	await _frames(3 if compact else 15)
 	_hover(source.get_global_rect().get_center())
 	await _frames(5 if compact else 16)
 	_mark("hover")
@@ -127,7 +127,7 @@ func _run() -> void:
 	assert(not road.has_table_modal() and _fingerprint()==before)
 	assert(root.gui_get_focus_owner()==source)
 	_hover(Vector2(674,205))
-	await _frames(3 if compact else 19)
+	await _frames(3 if compact else 5)
 	record = false
 	_key(KEY_F4)
 	await _frames(9)
@@ -151,7 +151,7 @@ func _run() -> void:
 	_key(KEY_ESCAPE)
 	await _frames(6)
 	assert(not road.has_table_modal() and _fingerprint()==before)
-	await _frames(2 if compact else 14)
+	await _frames(2 if compact else 4)
 	record = false
 	_key(KEY_F4)
 	await _frames(4)
@@ -168,7 +168,7 @@ func _run() -> void:
 		if revised:
 			record = true
 			_mark("stage%d"%n)
-			await _frames(2 if compact else 32)
+			await _frames(2 if compact else 5)
 			record = false
 			_key(KEY_M)
 			await _frames(12)
@@ -182,6 +182,51 @@ func _run() -> void:
 		_key(KEY_ESCAPE)
 		await _frames(3)
 		assert(not road.has_table_modal() and _fingerprint()==before)
+	if revised:
+		# Final deal. Record the same live input sequence on each revision.
+		record = true
+		_mark("open")
+		_key(KEY_M)
+		await _frames(15)
+		viewer = road._table_modal
+		assert(viewer.pages.size()==4)
+		_hover(Vector2(772,518))
+		await _frames(2)
+		_mark("route")
+		await _frames(3 if compact else 43)
+		for idx in 4:
+			if idx==0:
+				await _click(viewer.actions.spot0)
+			else:
+				_key(KEY_RIGHT)
+			_hover(Vector2(770,515))
+			await _frames(23 if idx==0 else 14)
+			assert(viewer.detail and viewer.selected==idx and viewer.phase==1.0)
+			_mark("scene%d"%(idx+1))
+			await _frames(2 if compact else 55)
+		_key(KEY_ESCAPE)
+		await _frames(17)
+		assert(not viewer.detail and viewer.phase==0.0)
+		_mark("return")
+		_key(KEY_ESCAPE)
+		await _frames(5)
+		assert(not road.has_table_modal() and _fingerprint()==before)
+		assert(root.gui_get_focus_owner()==source)
+		record = false
+		# Test all map hotspots, including the separate pin at the mill.
+		_key(KEY_M)
+		await _frames(14)
+		viewer = road._table_modal
+		for idx in [0,1,2,3,-1]:
+			await _click(viewer.actions["spot%d"%idx if idx>=0 else "pin0"])
+			assert(viewer.detail and viewer.selected==maxi(0,idx))
+			_key(KEY_ESCAPE)
+			await _frames(18)
+			assert(not viewer.detail)
+		_key(KEY_ESCAPE)
+		await _frames(3)
+		assert(not road.has_table_modal() and _fingerprint()==before)
+		print("FOUR_PANELS_PASS ",root.size)
 	_key(KEY_F4)
 	await _frames(8)
 	_mark("gate")

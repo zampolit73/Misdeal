@@ -13,16 +13,28 @@ const HORIZONS := [preload("res://assets/pixel/intro/act2_gateway/road.webp"),
 	preload("res://assets/pixel/act2_red_sails/market.webp"),
 	preload("res://assets/pixel/act2_southern_road/cards/act2_gart_xiii.webp")]
 const PARTS := ["I","II","III","IV"]
-const POINTS := [Vector2(194,536), Vector2(523,357), Vector2(332,419), Vector2(551,143)]
-const TAGS := [Vector2(136,300),Vector2(599,349),Vector2(280,393),Vector2(599,132)]
+const POINTS := [Vector2(204,537), Vector2(540,339), Vector2(342,409), Vector2(552,141)]
+const TAGS := [Vector2(131,298),Vector2(645,329),Vector2(266,411),Vector2(631,143)]
 const INK := Color("0b0e12")
 const GOLD := Color("e5be80")
 const BRASS := Color("89683f")
 const BONE := Color("f5e7cd")
-const SEAM := [Vector2(134,956),Vector2(206,914),Vector2(419,860),Vector2(487,808),
-	Vector2(479,760),Vector2(362,701),Vector2(134,657),Vector2(80,599),Vector2(130,527),
-	Vector2(220,498),Vector2(313,460),Vector2(446,426),Vector2(536,398),Vector2(475,372),
-	Vector2(510,335),Vector2(640,304),Vector2(754,288),Vector2(827,260),Vector2(817,239)]
+# Thread spine in original loom pixels. Share the route with the table and its unfolding animation.
+const LOOM_SIZE := Vector2(1254,1254)
+const SEAM := [
+	Vector2(87,1169),Vector2(115,1148),Vector2(163,1126),Vector2(226,1111),Vector2(321,1104),
+	Vector2(427,1093),Vector2(514,1081),Vector2(566,1065),Vector2(597,1042),Vector2(618,1017),
+	Vector2(628,987),Vector2(626,946),Vector2(619,918),Vector2(600,887),Vector2(573,859),
+	Vector2(538,832),Vector2(503,812),Vector2(452,796),Vector2(372,781),Vector2(293,770),
+	Vector2(211,758),Vector2(160,745),Vector2(121,722),Vector2(104,699),Vector2(99,674),
+	Vector2(107,647),Vector2(125,628),Vector2(154,612),Vector2(204,591),Vector2(252,574),
+	Vector2(277,561),Vector2(301,544),Vector2(326,533),Vector2(389,520),Vector2(428,513),
+	Vector2(473,498),Vector2(500,484),Vector2(529,470),Vector2(550,461),Vector2(568,455),
+	Vector2(576,451),Vector2(577,448),Vector2(569,445),Vector2(545,438),Vector2(534,423),
+	Vector2(536,405),Vector2(553,386),Vector2(581,370),Vector2(636,359),Vector2(702,352),
+	Vector2(799,344),Vector2(889,335),Vector2(937,325),Vector2(962,312),Vector2(976,299),
+	Vector2(968,290)
+]
 
 var pages: Array[Dictionary]
 var selected := 0
@@ -50,6 +62,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_STOP
 	stage.size = Vector2(1280,720)
+	stage.texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	stage.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(stage)
 	stage.draw.connect(_panel)
@@ -65,7 +78,7 @@ func _ready() -> void:
 	overlay.mouse_filter = MOUSE_FILTER_IGNORE
 	overlay.draw.connect(_map_ink)
 	for pos: Vector2 in SEAM:
-		_guide.add_point(pos * Vector2(720.0/1072.0,720.0/1080.0))
+		_guide.add_point(pos * 720.0 / LOOM_SIZE)
 	_button("glass", "Витраж замка",Rect2(1037,10,179,48),_glass)
 	_button("exit", "Вернуться к столу",Rect2(1220,6,52,53),queue_free)
 	for i in 4:

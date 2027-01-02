@@ -1,6 +1,6 @@
 shader_type canvas_item;
 render_mode unshaded;
-uniform sampler2D tapestry : source_color, filter_linear, repeat_disable;
+uniform sampler2D tapestry : source_color, filter_linear_mipmap, repeat_disable;
 uniform vec2 target = vec2(0.275,0.74);
 uniform float phase : hint_range(0.0,1.0);
 uniform float breath = 0.0;
@@ -23,6 +23,11 @@ void fragment() {
 	vec3 col = mix(map,scene,weave);
 	float stitch = (1.0-smoothstep(0.0,0.022,abs(delta)))*(0.2+0.8*fiber);
 	col += vec3(0.34,0.22,0.095)*stitch;
-	col *= (0.94 + 0.028*breath + 0.04*(1.0-length(UV-0.5)));
+	// A narrow sheen only on lit, warm floss. Keep deep yarn matte and faces stable.
+	float gold = smoothstep(0.21,0.49,col.r-col.b) * smoothstep(0.52,0.85,col.g);
+	float slant = UV.x+0.28*UV.y - (0.64+0.49*breath);
+	float sheen = 1.0-smoothstep(0.0,0.145,abs(slant));
+	col *= 0.955 + 0.034*(1.0-length(UV-0.5));
+	col += (vec3(1.0)-col)*gold*sheen*vec3(0.12,0.14,0.10);
 	COLOR = vec4(col,1.0);
 }

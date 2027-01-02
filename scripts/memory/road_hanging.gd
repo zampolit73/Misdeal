@@ -7,8 +7,7 @@ const FACE := Rect2(42,23,169,125)
 const BRASS := Color("bd8747")
 const INK := Color("1c100e")
 const SILK := Color("f7d495")
-const THREAD_END := [9,11,15,18]
-static var _fabric: Texture2D
+const THREAD_END := [29, 39, 47, 55]
 var _rig: Node
 var _chapter := 1
 var _age := 0.0
@@ -33,13 +32,7 @@ func arrange(rect: Rect2, chapter: int, rig: Node) -> void:
 	mouse_default_cursor_shape = CURSOR_POINTING_HAND
 	for mode in ["normal","hover","pressed","focus","hover_pressed","disabled"]:
 		add_theme_stylebox_override(mode,StyleBoxEmpty.new())
-	# One mip chain for the small woven landscape in both table cameras.
-	if _fabric == null:
-		var image := READER.MAP.get_image()
-		if image != null and not image.is_compressed() and image.generate_mipmaps() == OK:
-			_fabric = ImageTexture.create_from_image(image)
-		else:
-			_fabric = READER.MAP
+	# Reuse the imported map and its mip chain throughout the transition.
 	texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	for y in GRID.y+1:
 		for x in GRID.x+1:
@@ -51,7 +44,7 @@ func arrange(rect: Rect2, chapter: int, rig: Node) -> void:
 	_vertices.resize(_uv.size())
 	_tint.resize(_uv.size())
 	for p: Vector2 in READER.SEAM:
-		_thread.add_point(p / Vector2(1072.0,1080.0))
+		_thread.add_point(p / READER.LOOM_SIZE)
 	_caption.name = "Caption"
 	_caption.text = accessibility_name
 	_caption.mouse_filter = MOUSE_FILTER_IGNORE
@@ -108,7 +101,7 @@ func _draw() -> void:
 		_vertices[i] = _point(p)
 		_tint[i] = Color(light,light*0.98,light*0.95)
 	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(),_indices,_vertices,_tint,_uv,
-			PackedInt32Array(),PackedFloat32Array(),_fabric.get_rid())
+			PackedInt32Array(),PackedFloat32Array(),READER.MAP.get_rid())
 	_stitch()
 	_fringe(hem)
 	_band(hem)
@@ -146,7 +139,7 @@ func _stitch() -> void:
 	var gold := Color("e8ae51").lerp(Color("fff1a3"),_hot)
 	var seam := PackedVector2Array()
 	var tail := PackedVector2Array()
-	var steps := 8
+	var steps := 3
 	for j in (READER.SEAM.size()-1)*steps+1:
 		var p := _point(_thread.samplef(j/float(steps)))
 		if j<=until*steps: seam.append(p)
@@ -203,7 +196,7 @@ func unfurl(reader: Control) -> void:
 	var sheet := Unfold.new()
 	sheet.name = "Unfold"
 	sheet.panel = reader.stage
-	sheet.fabric = _fabric
+	sheet.fabric = READER.MAP
 	var transform_to_panel := reader.get_global_transform().affine_inverse()*get_global_transform()
 	sheet.origin = transform_to_panel*FACE
 	reader.add_child(sheet)

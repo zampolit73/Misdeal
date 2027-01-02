@@ -7986,19 +7986,19 @@
       "status": "verified",
       "origin": "generated",
       "author": "Misdeal / zampolit73 with OpenAI ImageGen",
-      "revision": "Southern Road F+B, owner approved d0d26a8d78a383739197227065d66d8d3b6c92cf",
+      "revision": "Southern Road F+B • embroidered night edition • candidate on db28df5dd2b431a3ddacdf65357742a807511a12",
       "obtained_on": "2027-01-02",
       "licenses": [
         "PROJECT-ORIGIN"
       ],
-      "evidence": "docs/qa/road_tapestry_fb.md",
-      "rights_review": "Misdeal project imagery and its own F and B designs are the only reference inputs. The owner approved the five textile panels for Act II on 2027-01-02. No supplied third party art. No claim of exclusivity. Distribution remains a separate decision.",
+      "evidence": "docs/qa/road_hanging.md",
+      "rights_review": "First-party input check for the internal art review only. All five sources are Misdeal panels from the prior approved F+B set. Only these assets and this iteration’s own generated artwork were used as references. See provenance, prompts and source and packed file hashes. No outside art, no exclusive rights claim. Visual sign-off and commercial clearance are pending.",
       "files": {
-        "assets/story/road_loom/fair.webp": "4c25b59eb79169b4c4bcfba93116cb9f622902af32731f669d88d711e03f6f92",
-        "assets/story/road_loom/gate.webp": "c3981dd2ec046a2e91ac55e0c04e3b17241a06e8775bf0c5c8d91974dddada51",
-        "assets/story/road_loom/map.webp": "e696cb530cd90a5bcd031b44f6d4fabf81ea959f8b182ff28e42fc452d32dff7",
-        "assets/story/road_loom/mill.webp": "631473d90cde078ec0c21f78981580121c38619d570d34f49275b4ddf4fd4883",
-        "assets/story/road_loom/river.webp": "68d19946426f5f959c1ae2d4001b3b643af3ab6783d6d821e3581e333ebbcba7"
+        "assets/story/road_loom/fair.webp": "8f2951e7477562dda01a47a0af7e884e7da0320bbf628c4fe96bf2c59119f480",
+        "assets/story/road_loom/gate.webp": "c69528a53389026e3a735b6cfba96e90aa73a0b0bd752604f6cef83b3e3c428b",
+        "assets/story/road_loom/map.webp": "9cddb37670912ad46846300ca484797fef3ae928e418d4d8016c52ceb7edd015",
+        "assets/story/road_loom/mill.webp": "798e7c7296865a494b47da50a82a226e6239730d707c6e06558e3e8fcbab5498",
+        "assets/story/road_loom/river.webp": "e199e2909a069faf0ace8e2aaf564481154b0c5b47d7c6f86e8a06fa607b4dfe"
       }
     },
     {
@@ -8006,15 +8006,15 @@
       "status": "verified",
       "origin": "original",
       "author": "Misdeal / zampolit73",
-      "revision": "Southern Road F+B, owner approved d0d26a8d78a383739197227065d66d8d3b6c92cf",
+      "revision": "Southern Road F+B • embroidered night edition • candidate on db28df5dd2b431a3ddacdf65357742a807511a12",
       "obtained_on": "2027-01-02",
       "licenses": [
         "PROJECT-ORIGIN"
       ],
-      "evidence": "docs/qa/road_tapestry_fb.md",
-      "rights_review": "Original Godot canvas shader for the Act II tapestry. No third party code, samples or runtime dependencies. Distribution remains a separate decision.",
+      "evidence": "docs/qa/road_hanging.md",
+      "rights_review": "Original project shader and revisions for silk highlights and filtering. No third party code, textures or samples were added. Internal preview only.",
       "files": {
-        "scripts/memory/road_loom.gdshader": "1f172dc3205e72548febc16716e6437cab014a8bffaccf59e6d7729384852021"
+        "scripts/memory/road_loom.gdshader": "bd9bff99695cbcafc048f94cf557708f393ea5b25a0ed6bae8ca638151257c91"
       }
     }
   ],

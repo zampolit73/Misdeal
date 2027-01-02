@@ -1,3 +1,5 @@
+**Act II · Southern Road embroidery · 2027-01-02 · candidate.** [Five updated panels and shader with source records](qa/road_hanging.md) reuse the F+B paths and UIDs. Only the prior assets in the following entry have been approved.
+
 **Act II · Road tapestry F+B · 2027-01-02 · approved.** [Five textile panels, shader and source hashes](qa/road_tapestry_fb.md) from `d0d26a8d` are registered as `act2-road-loom-fb` and `act2-road-loom-shader`. The right panel reuses existing Southern Road art. Act I glass resources are unchanged.
 
 **Lord of Fates V2.1 · 2027-01-02 · approved.** [Costume fit](qa/WIZARD_FATES.md) reuses the Aubergine weave embedded in the original `tools/table_3d/body.glb` and the existing goldwork mask. `scripts/qa/keeper_pelerine.gdshader` shades the whole outfit. `keeper_garment.gdshaderinc` shares the garment deformation and canopy lighting across cuts. No new image or model assets.

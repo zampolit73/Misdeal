@@ -1,4 +1,4 @@
-name: Southern Road hanging map and F4 comparison
+name: Southern Road five-panel embroidery comparison
 on:
   push:
     branches: ['visual/memory/road-hanging-fb']
@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ matrix.scene == 'before' && '23531a7f76143a2788b59a8145c1b0fcfce70a6d' || github.sha }}
+          ref: ${{ matrix.scene == 'before' && 'db28df5dd2b431a3ddacdf65357742a807511a12' || github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Verify the five registered tapestries
@@ -52,6 +52,7 @@ jobs:
             flags=()
             if [[ "$size" = 960x540 ]]; then flags+=(--compact); fi
             timeout 550s xvfb-run -a -s "-screen 0 1440x900x24 +extension GLX -noreset" "$GODOT" --windowed --audio-driver Dummy --resolution "$size" --rendering-method gl_compatibility --fixed-fps 24 --path . --script /tmp/road_hanging_review.gd -- "${flags[@]}" 2>&1 | tee "$out/$size.log"
+            grep -q FOUR_PANELS_PASS "$out/$size.log"
             grep -q BANNER_PASS "$out/$size.log"
             if grep -Eq 'SCRIPT ERROR|SHADER ERROR|ERROR:|Assertion failed' "$out/$size.log"; then exit 1; fi
           done
