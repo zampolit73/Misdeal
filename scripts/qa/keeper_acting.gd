@@ -8,6 +8,7 @@ var focus := -1
 var focus_age := 0.0
 var eye_return := 0.0
 var head_return := 0.0
+var stare := 0.0
 var study := 0.0
 var inclination := 0.0
 var warning := 0.0
@@ -40,7 +41,7 @@ func focus_on(index: int, delta: float) -> void:
 	if focus!=index:
 		focus = index
 		focus_age = 0.0
-	focus_age = minf(4.0,focus_age+delta)
+	focus_age = minf(5.40,focus_age+delta)
 	var t := focus_age
 	var near := 1.0 if focus>=0 else 0.0
 	var side := -1.0 if focus==0 else 1.0
@@ -51,8 +52,13 @@ func focus_on(index: int, delta: float) -> void:
 	inclination = lerpf(inclination,side*read,follow)
 	# The pupil leaves the card well before the neck. When the gaze
 	# meets the player the dealer waits, then checks the card again.
-	var glance := beat(t,0.69,0.80,1.75,1.91)
-	var turn := beat(t,0.82,1.18,1.88,2.34)
+	# After the short glance he reads the card again. On a long pause
+	# meet the player once, then resume reading. No card data is sampled.
+	var held := beat(t,2.48,2.63,4.32,4.53)
+	var settle := beat(t,2.65,3.06,4.45,5.03)
+	stare = lerpf(stare,near*settle,follow)
+	var glance := beat(t,0.69,0.80,1.75,1.91)+held
+	var turn := beat(t,0.82,1.18,1.88,2.34)+settle
 	eye_return = lerpf(eye_return,near*glance,catch)
 	head_return = lerpf(head_return,near*turn,follow)
 	var doubt := near*warning*beat(t,0.27,0.71,1.19,1.82)

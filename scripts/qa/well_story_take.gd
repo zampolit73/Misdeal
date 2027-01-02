@@ -63,11 +63,14 @@ func play() -> void:
 		# consumes the cleared lean on its next process tick.
 		if index==0:
 			print("OFFER END ",tag," ",camera.global_transform)
+			assert(root.has_node("WellStory")==(tag!="Base"))
 		if (index>0 and not camera.global_transform.is_equal_approx(pose)) or not is_equal_approx(camera.fov,lens):
 			return fail("camera drift %s %d %s" % [tag,index,camera.global_transform])
 		var props := stage.get_node("RitualProps")
 		if index==0:
 			print("EVENT_START ",frame," ",Engine.get_frames_drawn()," ",Engine.get_process_frames())
+		if index<=230:
+			assert(get_viewport().get_texture().get_image().save_png("/tmp/plate%03d.png"%index)==OK)
 		if index in [0,12,27,51,79,99,120,145,157,180,230]:
 			shot(index)
 		if index==99:

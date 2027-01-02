@@ -2,10 +2,10 @@
   "profile": "windows-x64",
   "reviewed_on": "2027-01-02",
   "publication": false,
-  "workflow": "https://github.com/zampolit73/Misdeal/actions/runs/53254381033",
+  "workflow": "https://github.com/zampolit73/Misdeal/actions/runs/53262012692",
   "inventory": "https://github.com/zampolit73/Misdeal/actions/runs/53254159485/job/164918053996#step:4:1",
-  "review": "Internal Windows x64 export for the Act II hanging at 9e789d42. Matched the workflow manifest artifact digest and both binary hashes against the successful export and boot log. The inventory at 9d66c9f4 retains 3453 prior resource hashes and Git IDs and adds only the mount WebP and shader. Verified the subsequent diff is one HUD offset in road_presentation.gd and documentation. Verified all 5373 pack paths. Five additions are the imported mount and its remap, compiled hanging script and its remap, and canvas shader. All five original paintings are intact. The 16 notices and both development lists are unchanged. No review scripts, GUT or tools in the export. Recheck staged files before distribution.",
-  "revision": "9e789d42ef56a02a9dc69e25177a4320c21a5b93",
+  "review": "Internal Windows x64 export and boot for Wizard 4.1–4.3 at 245b5305. Verified the manifest archive digest and both binary hashes against the workflow log. The local rights inventory at 245b5305 matches the 3455 prior registered and legacy resource Git IDs and hashes. The approved export at 9e789d42 has identical package paths (5373), notices (16), baseline matches and development lists. The compiled dealer body, acting and groom scripts and their remaps are present. Test drivers, tools and GUT are absent. Recheck any distribution build.",
+  "revision": "245b5305d3300754f8aee874a025bfe6952d1ac6",
   "baseline_matches": {
     "direct": [],
     "import_or_remap": [],
@@ -770,7 +770,7 @@
   ],
   "binaries": {
     "Misdeal.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
-    "Misdeal.pck": "befdd01f7ae0e1d69b83ff78a85ff7642e31ee17f47da610da48f003550a5af0"
+    "Misdeal.pck": "71f10e2db7c3ada61b291ea02388382603eb3f3fffef0bf91637ec1f87ec9889"
   },
   "notices": {
     "THIRD_PARTY_NOTICES.md": "9435d511d3c29576090c279ff81ab14d6711254c3b2d381f9f10c26d8d6cccc7",

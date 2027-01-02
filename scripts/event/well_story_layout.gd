@@ -256,14 +256,14 @@ func _book(ritual: Node, h: String, q: String, b: String) -> void:
 	portrait = ritual.cards[0].get_node("ChoiceArt").texture
 	title = _line(h.replace(" ","\n"),Rect2(56,252,152,66),18,"f4d499",true,false,true)
 	quote = _line(q,Rect2(37,51,360,61),21,"ffdfad",false,true,true)
-	story = _line(b,Rect2(231,144,137,186),17,"30180d",false,false,true)
+	story = _line(b,Rect2(251,153,119,168),16,"30180d",false,false,true)
 
 func _illuminate() -> void:
 	_pool(Vector2(220,85),Vector2(264,78),quote.modulate.a)
 	if ink<=0.0: return
 	_rule(Vector2(132,327),53,ink*0.84)
-	_rule(Vector2(299,150),51,ink*0.88,Color("7d3718"))
-	_rule(Vector2(299,325),51,ink*0.88,Color("7d3718"))
+	_rule(Vector2(310,149),51,ink*0.88,Color("7d3718"))
+	_rule(Vector2(310,326),51,ink*0.88,Color("7d3718"))
 	if portrait==null: return
 	var center := Vector2(132,198)
 	var outline := PackedVector2Array()
