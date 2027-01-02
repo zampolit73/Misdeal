@@ -120,10 +120,10 @@ func _tick() -> void:
 	elif style=="C":
 		open = smoothstep(0.0,0.78,t)*(1.0-smoothstep(0.0,0.55,end))
 		ink = smoothstep(0.68,0.97,t)*fade
-		_fade(title,smoothstep(0.34,0.64,t)*fade)
-		_fade(quote,smoothstep(0.50,0.87,t)*fade)
-		_fade(story,smoothstep(0.64,1.02,t)*fade)
-		story.visible_ratio = smoothstep(0.65,1.49,t)
+		_fade(title,smoothstep(0.57,0.79,t)*smoothstep(0.893,0.99,open)*fade)
+		_fade(quote,smoothstep(0.68,0.96,t)*smoothstep(0.79,0.89,open)*fade)
+		_fade(story,smoothstep(0.78,1.13,t)*smoothstep(0.65,0.78,open)*fade)
+		story.visible_ratio = smoothstep(0.79,1.61,t)
 	else:
 		var split := style=="BD"
 		var pulse := 1.0-0.39*dim if split else 1.0
@@ -202,12 +202,25 @@ func _scroll() -> void:
 	var a := smoothstep(0.0,0.17,open)
 	if a<=0: return
 	var unroll := 1.0-pow(1.0-open,1.34)
-	var base := lerpf(391.0,339.0,unroll)
+	var base := lerpf(356.0,339.0,unroll)
 	var top := base-267.0*unroll
 	var area := Rect2(50,top,358,base-top)
 	for n in 8: draw_rect(Rect2(area.position+Vector2(1,6),area.size).grow(n*1.4),Color(0.018,0.009,0.006,a*0.14))
-	var uv := Rect2(0,0,paper.get_width(),paper.get_height()*unroll)
-	draw_texture_rect_region(paper,area,uv,Color(0.93,0.84,0.7,a))
+	# Feed the paper out from under the lower roller. Keep a few softened
+	# ridges from the last turn, and let the uneven deckle catch the light.
+	for j in 96:
+		var v0 := j/96.0
+		var v1 := (j+1)/96.0
+		var u := v0*unroll
+		var l := sin(26.4*u)+0.42*sin(181.0*u)+0.42*sin(365.0*u)
+		var r := sin(22.7*u)-0.58*sin(197.0*u)+0.56*cos(309.0*u)
+		var y0 := floorf(top+v0*area.size.y)
+		var y1 := floorf(top+v1*area.size.y)
+		if y0==y1: continue
+		var band := Rect2(50+l,y0,358+r-l,y1-y0)
+		var uv := Rect2(0,u*paper.get_height(),paper.get_width(),paper.get_height()*unroll/96.0)
+		var light := 0.977+0.022*sin(39.0*u)+0.011*cos(17.0*u-0.9*glare)
+		draw_texture_rect_region(paper,band,uv,Color(0.91*light,0.83*light,0.72*light,a))
 	for n in 12:
 		draw_rect(Rect2(58,base-n*1.5,342,1.6),Color(0.23,0.101,0.039,(12-n)*0.032*a))
 	if open>0.87:

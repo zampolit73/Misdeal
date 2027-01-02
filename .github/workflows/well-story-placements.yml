@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        layout: [E]
+        layout: [C]
     runs-on: ubuntu-latest
     timeout-minutes: 24
     env:
