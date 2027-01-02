@@ -44,6 +44,9 @@ func _check(fps: int) -> bool:
 	var dip := 0.0
 	var recoil := 0.0
 	var cue_roll := 0.0
+	var savour := 0.0
+	var balk := 0.0
+	var return_yaw := 0.0
 	var smirk_peak := 0.0
 	var arch_at_peak := 0.0
 	var rest_error := 0.0
@@ -93,11 +96,16 @@ func _check(fps: int) -> bool:
 				head_at = t
 		elif t<4.0:
 			cue_roll = maxf(cue_roll,absf(acting.head.z))
+			if t>2.72 and t<3.0:
+				savour = maxf(savour,-acting.head.x)
 		elif t<7.0:
 			if t<4.56:
 				recoil = minf(recoil,acting.head.y)
+			if t>=4.56 and t<=4.80:
+				balk = maxf(balk,acting.head.x)
 			if t>5.4:
 				dip = maxf(dip,acting.head.y)
+				return_yaw = maxf(return_yaw,absf(acting.head.x))
 		elif t<9.0:
 			peak = maxf(peak,at.y-rest.y)
 		if (t>8.8 and t<9.0) or (choice and p>=0.18):
@@ -111,6 +119,9 @@ func _check(fps: int) -> bool:
 	var secondary := _check_pause_and_beard(actor,fps)
 	actor.free()
 	if not secondary:
+		return false
+	print("KEEPER_ATTITUDE_HZ ",fps," savour=",savour," balk=",balk," return_yaw=",return_yaw)
+	if savour<0.15 or balk<0.14 or return_yaw>0.012:
 		return false
 	print("SMIRK_HZ ",fps," delta=",smirk_peak," brow=",arch_at_peak," rest=",rest_error)
 	if smirk_peak<0.70 or arch_at_peak<0.024 or rest_error>0.01:
@@ -127,6 +138,7 @@ func _check_pause_and_beard(actor: Dealer, fps: int) -> bool:
 		var score := Dealer.KeeperActing.new()
 		for tick in range(1,6*fps+1):
 			var t := tick*dt
+			score.advance(dt,t,false,0.0,PackedVector2Array(),false)
 			score.focus_on(side,dt)
 			if t>=2.30 and t<=2.47 and score.eye_return>0.05:
 				return false
@@ -134,17 +146,29 @@ func _check_pause_and_beard(actor: Dealer, fps: int) -> bool:
 				return false
 			if t>=3.28 and t<=4.25 and minf(score.stare,minf(score.head_return,score.eye_return))<0.94:
 				return false
+			if t>=3.12 and t<3.24 and score.brow.x-score.brow.y<0.85:
+				return false
+			if t>=3.65 and t<3.84 and (score.head.z> -0.10 or score.body.z<0.14 or score.cheek.x<0.31):
+				return false
+			if (t<2.68 or t>=5.35) and score.head.length()+score.body.length()+score.cheek.length()>0.001:
+				return false
 			if t>=5.35 and maxf(score.stare,maxf(score.head_return,score.eye_return))>0.04:
 				return false
 		score.focus_on(-1,dt)
 		for tick in range(4*fps):
+			score.advance(dt,tick*dt,false,0.0,PackedVector2Array(),false)
 			score.focus_on(side,dt)
 		var paused := score.focus_age
+		var frozen := score.head
+		score.advance(0.0,4.0,false,0.0,PackedVector2Array(),false)
 		score.focus_on(side,0.0)
-		if score.stare<0.99 or score.focus_age!=paused:
+		if score.stare<0.99 or score.focus_age!=paused or score.head!=frozen:
 			return false
 		for tick in range(ceili(fps*0.33)):
+			score.advance(dt,4.0+tick*dt,false,0.0,PackedVector2Array(),false)
 			score.focus_on(1-side if side==0 else -1,dt)
+		if score.head.length()+score.body.length()+score.cheek.length()>0.012:
+			return false
 		if maxf(score.stare,maxf(score.eye_return,score.head_return))>0.05:
 			return false
 	var turn := Vector2(0.17,0.0)

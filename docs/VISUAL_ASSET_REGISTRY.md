@@ -1,3 +1,5 @@
+**Wizard 4.4 and 4.5 · 2027-01-02 · approved.** [Velvet and acting](qa/WIZARD_FATES.md) from `ae7ba60c` on both 3D tables. Cut B reuses the Aubergine texture and existing goldwork. The Keeper uses the existing rig. No new art, audio, models, imports or dependencies.
+
 **Wizard 4.1–4.3 · 2027-01-02 · approved.** The [Keeper from `5c6fd04b`](qa/WIZARD_FATES.md) uses the approved 3.0 model, both hand casts and existing material inputs. Misdeal authored the new lock profiles, lag curves, eye and hand shading and focus timing in `keeper_groom.gd`, `dealer_body.gd` and `keeper_acting.gd`. No new textures, models, licenses or runtime dependencies.
 
 **Act II · Pavilion hanging · 2027-01-02.** [Frame, runtime inset and wind response](qa/road_hanging.md) use the original F+B map under a separately registered prop and shader (`act2-pavilion-mount`, `act2-pavilion-light`). The reader and its original five panels are unchanged.
