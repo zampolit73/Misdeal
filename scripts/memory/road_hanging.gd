@@ -22,6 +22,8 @@ var _chapter := 1
 var _age := 0.0
 var _bend := Vector3.ZERO
 var _speed := Vector3.ZERO
+var _pose := Vector3.ZERO
+var _tie := 0.0
 var _hot := 0.0
 var _debt := 0.0
 var _vertices := PackedVector2Array()
@@ -114,6 +116,9 @@ func _process(delta: float) -> void:
 		_speed += (spring-_speed*Vector3(5.4,4.6,3.9))/90.0
 		_bend += _speed/90.0
 		_debt -= 1.0/90.0
+	# Bound the visible deflection without clipping momentum when a squall reverses.
+	_pose = Vector3(tanh(_bend.x),tanh(_bend.y),tanh(_bend.z))
+	_tie = 4.2*tanh(1.2*_bend.z+0.26*_speed.z)
 	_surface.set_shader_parameter("focus",_hot)
 	_caption.position = (_mount(PLATE_CENTER)-_caption.size*0.5).round()
 	queue_redraw()
@@ -125,14 +130,14 @@ func _mount(texel: Vector2) -> Vector2:
 	var height := clampf((p.y-0.108)*1.14,0.0,1.0)
 	var travel := height*height
 	var weight := smoothstep(0.69,0.84,p.y)
-	var swing := (3.8*height*_bend.x+6.8*travel*_bend.y)
-	var pleat := sin(17.7*p.x-2.4*height+_bend.x*0.8)
+	var swing := (3.2*height*_pose.x+5.8*travel*_pose.y)
+	var pleat := sin(17.7*p.x-2.4*height+_pose.x*0.8)
 	var slack := height*(1.0-weight)
 	var warp := Vector2(slack*pleat,slack*(1.9*pleat+0.7*sin(24.0*p.x)))
 	# Rigid bar, free ties, weighted lower band, then separate fringe.
 	var tassel := (1.0-smoothstep(0.048,0.084,minf(p.x,1.0-p.x)))*smoothstep(0.09,0.39,p.y)
-	swing += tassel*(6.0*_bend.z+1.5*_speed.z)
-	warp.x += smoothstep(0.90,1.0,p.y)*(4.0*_bend.z+sin(39.0*p.x+_bend.y))
+	swing += tassel*_tie
+	warp.x += smoothstep(0.90,1.0,p.y)*(2.5*_pose.z+sin(39.0*p.x+_pose.y))
 	return size*p+Vector2(swing,-0.014*swing*swing)+warp
 
 func _point(uv: Vector2) -> Vector2:
@@ -149,7 +154,7 @@ func _draw() -> void:
 	for i in _uv.size():
 		var uv := _uv[i]
 		var fall := smoothstep(0.12,0.34,uv.y)*(1.0-smoothstep(0.72,0.84,uv.y))
-		var ridge := 18.3*uv.x-2.2*uv.y+0.85*_bend.x+0.4*_bend.y
+		var ridge := 18.3*uv.x-2.2*uv.y+0.85*_pose.x+0.4*_pose.y
 		var shade := 1.0+fall*(0.145*sin(ridge)+0.05*cos(2.0*ridge))
 		var wick := (1.0-uv.x)*uv.y*(0.09+0.026*sin(_age*5.4))
 		var lit := _light*shade+Color(wick,wick*0.4,0.0,0.0)
