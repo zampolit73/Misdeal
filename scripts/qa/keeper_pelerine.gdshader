@@ -45,22 +45,16 @@ float edging(vec2 uv,vec2 marks){
 vec3 cowl_stitch(vec2 uv){
 	float u=abs(uv.x);
 	float v=-uv.y;
-	vec2 cut=vec2(u*1.22,(v-.751)*1.61+.676);
+	// The smaller lozenge is sewn into the panel. The only gold line
+	// around the aperture is on the actual facing, below this surface.
+	vec2 cut=vec2(u*1.88,(v-.843+.52*u)*1.82+.676);
 	float y=cut.y-.676-.15*cut.x;
 	float diamond=cut.x/.208+abs(y)/.197;
 	vec3 thread=couching(vec2(cut.x,-cut.y))*(1.-smoothstep(1.05,1.23,diamond));
-	float ribbon=v-.906;
-	float taper=smoothstep(.025,.112,u)*(1.-smoothstep(1.55,1.91,u));
-	float braid=stitch_line(abs(ribbon)-.060,.0058);
-	float vine=26.*u;
-	float stem=stitch_line(ribbon-.026*sin(vine),.010);
-	float leaf=stitch_line(ribbon+.014*sin(vine),.013)*pow(abs(sin(vine)),3.);
-	braid+=(stem+leaf)*(1.-smoothstep(.65,2.8,fwidth(vine)));
-	float seam=stitch_line(u-.008,.005)*smoothstep(.023,.32,v)*(1.-smoothstep(.612,.638,v));
 	float bed=1.-smoothstep(.97,1.08,diamond);
 	float stone=1.-smoothstep(.19,.255,diamond);
 	float spec=stitch_line(y-.45*cut.x+.012,.005)*stone;
-	return vec3(clamp(thread.r+braid*taper+.66*seam+.74*spec,0.,1.),bed*(.68+.32*stone),thread.b*(1.-stone));
+	return vec3(clamp(thread.r+.74*spec,0.,1.),bed*(.68+.32*stone),thread.b*(1.-stone));
 }
 
 // One bolt of velvet. Anchor the brushed patches and the fine pile in
@@ -104,13 +98,19 @@ void fragment(){
 			gilt=seal.x;
 			ruby=seal.y;
 			shade*=1.-.54*seal.z;
-			float crease=UV.y+.43-.125*UV.x+.1*sin(3.14*abs(UV.x)+.18);
-			relief=.6*(ridge(crease/.123)+.62*ridge((crease+.28)/.107));
-			relief*=smoothstep(.36,1.06,abs(UV.x))*smoothstep(-1.,-.77,UV.y);
+			// Let the nap darken in the two folds along the actual grain.
+			float a=abs(UV.x);
+			float bias=-UV.y-.54+(.26*UV.x-.094*a)*smoothstep(.05,.36,a);
+			float top=ridge(bias/.088)+.67*ridge((bias+.25)/.10);
+			float flank=ridge((-UV.y-.72+.054*sin(a*3.))/.11);
+			relief=1.06*mix(top,flank,smoothstep(.46,1.02,a));
+			relief*=smoothstep(-1.,-.82,UV.y)*(1.-smoothstep(1.62,2.,a));
 			bolt=UV*vec2(1.35,1.95);
 		}else{
 			shade*=UV.y>1.5?.58:.86;
-			gilt=.42*stitch_line(UV.y-.106,.026);
+			// The facing widens where it tucks into the collar.
+			float turn=smoothstep(4.78,5.60,abs(UV.x));
+			gilt=stitch_line(UV.y-.48,mix(.225,.036,turn))*(1.-smoothstep(5.12,5.78,abs(UV.x)));
 			bolt=UV*vec2(.41,.21);
 		}
 	}else if(sleeve>.5){

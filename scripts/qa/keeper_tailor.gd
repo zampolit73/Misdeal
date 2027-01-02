@@ -71,6 +71,100 @@ static func _ridge(x: float, width: float) -> float:
 	return exp(-t*t)-0.57*exp(-pow((t+1.22)*1.14,2.0))
 
 
+# Thin hood B. One half of the aperture in bind space, sampled every
+# 0.2 units along the original warp. A short peak clears the brow, then
+# the edge hangs almost vertically from the temple to the shoulder.
+const OPENING := [
+	Vector3(0.000,2.354,1.107), Vector3(0.098,2.299,1.078),
+	Vector3(0.190,2.241,1.070), Vector3(0.266,2.182,1.028),
+	Vector3(0.310,2.086,0.984), Vector3(0.326,1.975,0.945),
+	Vector3(0.346,1.874,0.952), Vector3(0.385,1.777,0.978),
+	Vector3(0.399,1.684,0.977), Vector3(0.376,1.601,0.954),
+	Vector3(0.336,1.489,0.908), Vector3(0.312,1.384,0.886)
+]
+
+
+static func _opening(u: float) -> Vector3:
+	var t := absf(u)*5.0
+	var j := mini(floori(t),OPENING.size()-3)
+	var edge: Vector3 = OPENING[j].cubic_interpolate(OPENING[j+1],
+		OPENING[j-1] if j>0 else OPENING[1]*Vector3(-1,1,1),OPENING[j+2],clampf(t-j,0.0,1.0))
+	edge.x *= signf(u)
+	return edge
+
+
+# Refit the shell, facing and shadow together before computing the bone
+# weights. UV.x is arc length on every piece except the denser bias strip.
+# Duplicated vertices of the two narrow joining strips share these positions.
+static func thin_hood(pieces: Array[Array], source: ArrayMesh) -> void:
+	var joins := {}
+	var piping := -1
+	for surface in pieces.size():
+		var label := source.surface_get_material(surface).resource_name
+		if label == "Burnished":
+			piping = surface
+			continue
+		var data := pieces[surface]
+		var uv: PackedVector2Array = data[Mesh.ARRAY_TEX_UV]
+		var p: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+		for i in p.size():
+			var u := uv[i].x*(1.82/5.25 if label == "Oxblood" else 1.0)
+			var a := absf(u)
+			if a >= 2.0:
+				continue
+			var v := uv[i].y
+			var edge := _opening(u)
+			var side := smoothstep(0.20,0.87,a)
+			var out := Vector3(signf(u)*side,1.0-side,0.0).normalized()
+			var old := p[i]
+			var point := old
+			if label == "Midnight":
+				# Ease out the high dome. Keep the rear seam attached and
+				# turn the last rows into the hanging edge without a rolled welt.
+				var k := -v
+				var loose := smoothstep(-0.76,-0.12,k)
+				point.y -= 0.137*smoothstep(2.14,2.83,old.y)*loose
+				point.x *= 1.0-0.112*loose
+				# Soften the peak of the old central dart under the tuck.
+				point.y += 0.010*(1.0-exp(-pow(a*23.0,2.0)))*exp(-pow(a*6.0,2.0))*loose
+				var front := edge+out*(0.016+(1.0-k)*lerpf(0.59,0.39,side))
+				front.z -= 0.006+0.77*(1.0-k)
+				point = point.lerp(front,smoothstep(0.29,0.89,k))
+				# A diagonal tuck turns down at the temple. Leave the small
+				# central embroidered panel and the bound edge undisturbed.
+				var bias := k-0.54+(0.26*u-0.094*a)*smoothstep(0.05,0.36,a)
+				var fold := 0.040*_ridge(bias,0.088)+0.022*_ridge(bias+0.25,0.10)
+				var fall := 0.039*_ridge(k-0.72+0.054*sin(a*3.0),0.11)
+				var pleat := lerpf(fold,fall,smoothstep(0.46,1.02,a))*(1.0-smoothstep(0.82,1.0,k))
+				point += (out+Vector3.BACK*0.39)*pleat
+			elif label == "Oxblood":
+				if v <= 1.0:
+					point = edge+out*(0.013*v)+Vector3.BACK*(0.003*sin(PI*v)-0.003*v)
+				else:
+					point = edge-Vector3.BACK*(0.006+0.144*(3.0-v))-out*(0.004+0.014*(3.0-v))
+			elif label == "Shadow" and v > 0.0:
+				var inside := edge-Vector3.BACK*0.150-out*0.018
+				point = old.lerp(inside,1.0 if v>0.9 else 0.36)
+			p[i] = old.lerp(point,1.0-smoothstep(1.62,2.0,a))
+			var on_seam := (label=="Midnight" and v == -1.0) or (label=="Shadow" and v==1.0)
+			if on_seam or (label=="Oxblood" and v in [0.0,1.0,2.0,3.0]):
+				# The two UV scales may differ by a fraction of a texel.
+				# Weld the material boundary to a single rest position.
+				if joins.has(old):
+					p[i] = joins[old]
+				else:
+					joins[old] = p[i]
+		data[Mesh.ARRAY_VERTEX] = p
+		_normals(data,true)
+	if piping >= 0:
+		var trim := pieces[piping]
+		var p: PackedVector3Array = trim[Mesh.ARRAY_VERTEX]
+		for i in p.size():
+			p[i] = joins.get(p[i],p[i])
+		trim[Mesh.ARRAY_VERTEX] = p
+		_normals(trim,true)
+
+
 # Continuous fall across all four cape leaves, including the cord and
 # turned edges. Leave the back seam and shoulder contact samples alone.
 static func panel(p: Vector3) -> Vector3:
@@ -122,7 +216,7 @@ static func seat_pin(data: Array) -> void:
 	data[Mesh.ARRAY_TEX_UV2] = uv
 
 
-static func _normals(data: Array) -> void:
+static func _normals(data: Array, follow_winding := false) -> void:
 	var p: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
 	var old: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
 	var indices: PackedInt32Array = data[Mesh.ARRAY_INDEX]
@@ -140,7 +234,9 @@ static func _normals(data: Array) -> void:
 		if n[i].length_squared()<1e-15:
 			continue
 		var normal := n[i].normalized()
-		if normal.dot(old[i])<0:
+		# A recut fold can turn through more than 90 degrees relative to
+		# the old bell. Follow Godot clockwise winding across that fold.
+		if follow_winding or normal.dot(old[i])<0:
 			normal = -normal
 		old[i] = normal
 	data[Mesh.ARRAY_NORMAL] = old

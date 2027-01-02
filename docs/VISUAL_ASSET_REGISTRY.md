@@ -1,5 +1,7 @@
 **Lord of Fates V2.1 · 2027-01-02 · approved.** [Costume fit](qa/WIZARD_FATES.md) reuses the Aubergine weave embedded in the original `tools/table_3d/body.glb` and the existing goldwork mask. `scripts/qa/keeper_pelerine.gdshader` shades the whole outfit. `keeper_garment.gdshaderinc` shares the garment deformation and canopy lighting across cuts. No new image or model assets.
 
+**Thin hood B · 2027-01-02 · study.** [Fit and checks](qa/WIZARD_FATES.md). Recut the existing Cowl at runtime and adjusted the viewer-facing hem, emblem and nap in `keeper_pelerine.gdshader`. Registration `wizard-fates-v21-velvet` tracks the updated shader. No external assets or concept images included.
+
 **Lord of Fates V2 · 2027-01-02 · superseded by V2.1.** [Cut B](qa/WIZARD_FATES.md) uses original runtime geometry in `scripts/qa/keeper_pelerine.gd`, `keeper_mantle.gd` and `dealer_body.gd`. Goldwork, suit motifs and cloth are procedural in `keeper_pelerine.gdshader` and `dealer_fabric.gd`. The project rig is reused. No external model, concept image, reference artwork or texture is shipped with this study.
 
 **Memory glass C+D · 2027-01-01 · approved.** [Memory viewer](qa/memory_glass_v2.md) uses three story atlases and two project shaders registered as `memory-glass-v2-panoramas` and `memory-glass-v2-light`. Medallions sample the original window. The viewer reuses its region map, existing dossier frame, chapel moon and bell. The source window is unchanged.
