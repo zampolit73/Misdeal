@@ -900,6 +900,11 @@ func _show_illustrated_event(data: Dictionary, options: Array[Dictionary]) -> vo
 	screen.add_child(presentation)
 	presentation.track(cards)
 	presentation.build(screen, row, title, quote, description, result, [gold_readout, stats], cards)
+	var layout := preload("res://scripts/ui/encounter_story.gd")
+	if layout.enabled(data.id,true):
+		var story := layout.new()
+		if not story.mount(screen,presentation,title,quote,description,[gold_readout,stats]):
+			story.free()
 	# A healthy party should not default to the paid donation.
 	if data.id == RED_RULES.HEALER and not RED_RULES.needs_treatment(state):
 		row.get_node("leave").grab_focus()

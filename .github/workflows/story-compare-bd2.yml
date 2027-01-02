@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 22
     env:
       STORY_ID: ${{ matrix.event_id }}
-      MISDEAL_STORY_PREVIEW: '0'
+      MISDEAL_STORY_PREVIEW: '1'
       XDG_DATA_HOME: /tmp/bd-user
       LIBGL_ALWAYS_SOFTWARE: '1'
       STORY_OUT: /tmp/scene
@@ -48,6 +48,14 @@ jobs:
           count=$(awk '/^STORY_START / {print $3;exit}' "$STORY_OUT/record.log")
           test -n "$frame" && test -n "$count"
           ffmpeg -hide_banner -loglevel error -framerate 24 -i /tmp/bd-shot%03d.png -i /tmp/game.avi -map 0:v -map 1:a -af "atrim=start_sample=$((frame*2000)):end_sample=$(((frame+count)*2000)),asetpts=PTS-STARTPTS" -vf "scale=in_range=full:out_range=tv:out_color_matrix=bt709" -colorspace bt709 -color_trc bt709 -color_primaries bt709 -c:v libx264 -preset veryfast -crf 12 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$STORY_OUT/event.mp4"
+      - name: Check the smaller screen and open the real decision reader
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          export XDG_DATA_HOME=/tmp/bd-small BD_CHECK_SMALL=1
+          timeout 300 xvfb-run -a "$godot" --path . --windowed --resolution 960x540 --rendering-method gl_compatibility --fixed-fps 24 --audio-driver Dummy 2>&1 | tee "$STORY_OUT/reader.log"
+          grep '^STORY_READ_PASS' "$STORY_OUT/reader.log"
+          if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:|Assertion failed' "$STORY_OUT/reader.log"; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

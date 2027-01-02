@@ -124,6 +124,9 @@ func play() -> void:
 	var slot: int = FIXTURES[id][1]
 	selected = view._cards[slot]
 	if selected.disabled: return fail("target disabled")
+	if OS.get_environment("BD_CHECK_SMALL")=="1":
+		await test_details()
+		return
 	var enter_at := 108 if road else 136
 	var duration := 144 if road else 216
 	var hover_at := enter_at-40
@@ -189,6 +192,26 @@ func audit(index: int) -> bool:
 	if not variant: return true
 	var story := screen.get_node("EncounterStory")
 	return story.validate_layout(index,view._hovered==selected)
+
+func test_details() -> void:
+	var original_gold: int = RunState.gold
+	for tick in (48 if road else 76): await RenderingServer.frame_post_draw
+	if not audit(0): return fail("reflow")
+	var photo := get_viewport().get_texture().get_image()
+	print("SMALL_VIEW ",photo.get_size())
+	if photo.save_png(out.path_join("small.png"))!=OK: return fail("small")
+	selected.grab_focus()
+	await tree.process_frame
+	key(KEY_F)
+	for tick in 5: await RenderingServer.frame_post_draw
+	if not is_instance_valid(view._active_reader): return fail("details")
+	if get_viewport().get_texture().get_image().save_png(out.path_join("details.png"))!=OK: return fail("inspect")
+	key(KEY_ESCAPE)
+	for tick in 5: await RenderingServer.frame_post_draw
+	if is_instance_valid(view._active_reader) or not selected.has_focus(): return fail("inspect return")
+	if RunState.gold!=original_gold or RunState.has_event_outcome(id): return fail("inspect changed event")
+	print("STORY_READ_PASS ",id)
+	finish.call_deferred()
 
 func finish() -> void:
 	var scene := tree.current_scene

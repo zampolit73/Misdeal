@@ -30,6 +30,7 @@ var lifts: Array[float] = []
 var stage: Node
 var reaction := 0
 var reverse: Texture2D
+var has_story_layout := false
 
 
 static func present(table: Control, card_id: String, path: String) -> bool:
@@ -149,6 +150,14 @@ func _mount(event: Control) -> void:
 	deal.mount(prop.grip,stage.camera,cards,faces,reverse)
 	stage.body_study.event_arms.bind_story(id)
 	stage.body_study.say(quote.text)
+	var layout := preload("res://scripts/ui/encounter_story.gd")
+	if layout.enabled(id,false):
+		var readouts: Array[Label] = []
+		for key in ["GoldLabel","Gold","Artifacts"]:
+			if surface.has_node(key): readouts.append(surface.get_node(key) as Label)
+		var story := layout.new()
+		has_story_layout = story.mount(surface,view,title,quote,body,readouts,self)
+		if not has_story_layout: story.free()
 
 
 func _place(label: Label, rect: Rect2, point: int) -> void:
@@ -465,6 +474,7 @@ func _exit_tree() -> void:
 
 
 func _draw() -> void:
+	if has_story_layout: return
 	# Feather the type over the cloak without obscuring the dealer's face.
 	var shade := 1.0 - 0.87*smoothstep(0.0,0.25,after)
 	var top := 154 if id!="whispering_well" else 172
