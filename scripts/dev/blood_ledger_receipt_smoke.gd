@@ -67,7 +67,7 @@ func _run() -> void:
 		var cost := blood.get_node("Copy/Cost") as Label
 		assert((blood.get_node("Copy/CostHeader") as Label).text == "МАКС. HP ДО НАГРАДЫ")
 		assert((blood.get_node("Copy/EffectHeader") as Label).text == "ПОЛУЧАЕШЬ")
-		assert((blood.get_node("Copy/Outcome") as Label).text == "Случайная реликвия")
+		assert((blood.get_node("Copy/Outcome") as Label).text == "Макс. HP до награды\nСлучайная реликвия")
 		assert(cost.text.split("\n").size() == hp_before.size())
 		assert((blood.get_node("Copy/Outcome") as Label).position.y > cost.position.y + cost.size.y)
 		assert(not root.has_meta(ledger_mark))
