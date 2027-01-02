@@ -40,7 +40,7 @@ const HUD := preload("res://scripts/ui/hud_visual_v2.gd")
 const NAV := preload("res://scripts/table/table_navigation_v5.gd")
 const FATE := preload("res://scenes/table/fate_spread_overlay.tscn")
 const SQUAD := preload("res://scenes/table/squad_status.tscn")
-const MEMORY_VIEW := preload("res://scripts/memory/memory_viewer.gd")
+const TAPESTRY := preload("res://scripts/memory/road_tapestry.gd")
 const RESULT_STYLE := preload("res://scripts/battle/battle_result_visual.gd")
 const MENU := preload("res://scripts/ui/system_dialog.gd")
 const SAVE := preload("res://scripts/core/run_save_service.gd")
@@ -403,11 +403,10 @@ func _mount_offer_table(slot: int, excerpt: String, chapter_line: bool) -> void:
 	memory.name = "MemoryWindow"
 	table_view.add_child(memory)
 	NAV.apply(memory, "memory")
-	var count: int = MEMORY.instance().unlocked.size()
 	var memory_caption := memory.get_node("Caption") as Label
-	memory_caption.text = memory_caption.text.replace("{found}", str(count))
+	memory_caption.text = "Полотно [M] %d/4" % TAPESTRY.CONTENT.reached(route.history.size())
 	memory.accessibility_name = memory_caption.text
-	memory.get_node("GlassLight").modulate.a = clampf(count / 24.0, 0.0, 1.0)
+	memory.get_node("GlassLight").modulate.a = TAPESTRY.CONTENT.reached(route.history.size()) / 4.0
 	memory.pressed.connect(_show_memory)
 	var fate := table_view.get_node("FateSpreadButton") as Button
 	fate.pressed.connect(_show_journal)
@@ -627,7 +626,9 @@ func _show_archive() -> void:
 
 func _show_memory() -> void:
 	if phase == "offer" and not _offer_modal_open():
-		_mount_modal(MEMORY_VIEW.new(), table_view.get_node("MemoryWindow"))
+		var loom := TAPESTRY.new()
+		loom.configure(state, route, MEMORY.instance().unlocked.size())
+		_mount_modal(loom, table_view.get_node("MemoryWindow"))
 
 func _input(event: InputEvent) -> void:
 	if phase != "offer" or _offer_modal_open() or get_tree().paused or not event is InputEventKey or not event.pressed or event.echo:

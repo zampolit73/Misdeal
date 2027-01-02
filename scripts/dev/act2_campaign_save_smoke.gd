@@ -111,6 +111,41 @@ func _start(index: int, route_through_menu: bool=false, no_relic: bool=false, ro
 	_check(CODEC.route_snapshot(host.route)==data.road and _read()==data,"pause Load uses actual scene routing and identical checkpoint")
 	return true
 
+func _tapestry_key(code: Key) -> void:
+	for pressed in [true, false]:
+		var key := InputEventKey.new()
+		key.keycode = code
+		key.pressed = pressed
+		root.push_input(key)
+	for frame in range(3):
+		await process_frame
+
+func _check_tapestry(expected: int) -> void:
+	# The previous event/fight checkpoint has been loaded into the production deck.
+	for frame in range(20):
+		await process_frame
+	var saved := _read()
+	var unlocked: Array = MEMORY.instance().unlocked.duplicate()
+	var source: Button = host.table_view.get_node("MemoryWindow")
+	await _tapestry_key(KEY_M)
+	var loom: Control = host._table_modal
+	if not _check(is_instance_valid(loom) and loom.name == "RoadTapestry", "M opens the Southern Road tapestry"):
+		return
+	_check(loom.pages.size() == expected and loom.selected == expected - 1, "latest chapter after Continue")
+	loom.actions.toggle.pressed.emit()
+	_check(loom.detail and not host.choose_card(host.route.offered[0].id), "story blocks card acceptance")
+	await _tapestry_key(KEY_ESCAPE)
+	_check(not loom.detail and loom.selected == expected - 1, "Escape returns to the selected place")
+	if expected == 4:
+		loom.actions.glass.pressed.emit()
+		_check(is_instance_valid(loom.castle) and loom.castle.profile == MEMORY.instance(), "Act I glass reuses the campaign collection")
+		await _tapestry_key(KEY_ESCAPE)
+		_check(not is_instance_valid(loom.castle) and loom.stage.visible, "glass returns to the tapestry")
+	await _tapestry_key(KEY_ESCAPE)
+	_check(not view.has_table_modal() and not paused and root.gui_get_focus_owner() == source, "tapestry returns focus without pausing")
+	_check(_read() == saved and CODEC.route_snapshot(host.route) == saved.road and MEMORY.instance().unlocked == unlocked, "unchanged slot, RNG, offers and glass")
+	print("TAPESTRY_CHECKPOINT ", expected, " cards=", host.route.history.size())
+
 func _block_write() -> void:
 	DirAccess.remove_absolute(path+".tmp")
 	_check(DirAccess.make_dir_absolute(path+".tmp")==OK,"forced temp write failure")
@@ -317,6 +352,7 @@ func _run() -> void:
 			_check(host.phase == "battle" and is_instance_valid(host.battle), "straight to deployment without extra confirmation")
 			_check(_read().phase == "card" and _read().road.active == selected, "interruption restores the chosen card")
 	if await _start(1):
+		await _check_tapestry(1)
 		var initial:=_read()
 		var bad:=initial.duplicate(true)
 		bad.road.offered[0]="unknown"
@@ -352,6 +388,8 @@ func _run() -> void:
 				else:
 					ok=await _event()
 				if not ok: break
+				if host.route.history.size() in [4, 8, 12]:
+					await _check_tapestry(1 + floori(host.route.history.size() / 4.0))
 			if _check(host.route.history.size()==12 and host.route.offered[0].id==host.RUN.BOSS_ID,"exact XIII after twelve"):
 				if await _win():
 					_check(host.phase=="epilogue","boss result resumes epilogue")

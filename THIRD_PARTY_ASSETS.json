@@ -7980,6 +7980,42 @@
         "scripts/qa/keeper_pelerine.gdshader": "74aaf409fde63378507b3c4cff0706c146daaef9d24f9bbcfe7eed73098c7874",
         "scripts/qa/keeper_garment.gdshaderinc": "0215ac69170a6a33912d0bb526f6847d864b45be07086ee331333825d5199bd9"
       }
+    },
+    {
+      "id": "act2-road-loom-fb",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal / zampolit73 with OpenAI ImageGen",
+      "revision": "Southern Road F+B, owner approved d0d26a8d78a383739197227065d66d8d3b6c92cf",
+      "obtained_on": "2027-01-02",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/road_tapestry_fb.md",
+      "rights_review": "Misdeal project imagery and its own F and B designs are the only reference inputs. The owner approved the five textile panels for Act II on 2027-01-02. No supplied third party art. No claim of exclusivity. Distribution remains a separate decision.",
+      "files": {
+        "assets/story/road_loom/fair.webp": "4c25b59eb79169b4c4bcfba93116cb9f622902af32731f669d88d711e03f6f92",
+        "assets/story/road_loom/gate.webp": "c3981dd2ec046a2e91ac55e0c04e3b17241a06e8775bf0c5c8d91974dddada51",
+        "assets/story/road_loom/map.webp": "e696cb530cd90a5bcd031b44f6d4fabf81ea959f8b182ff28e42fc452d32dff7",
+        "assets/story/road_loom/mill.webp": "631473d90cde078ec0c21f78981580121c38619d570d34f49275b4ddf4fd4883",
+        "assets/story/road_loom/river.webp": "68d19946426f5f959c1ae2d4001b3b643af3ab6783d6d821e3581e333ebbcba7"
+      }
+    },
+    {
+      "id": "act2-road-loom-shader",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal / zampolit73",
+      "revision": "Southern Road F+B, owner approved d0d26a8d78a383739197227065d66d8d3b6c92cf",
+      "obtained_on": "2027-01-02",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/road_tapestry_fb.md",
+      "rights_review": "Original Godot canvas shader for the Act II tapestry. No third party code, samples or runtime dependencies. Distribution remains a separate decision.",
+      "files": {
+        "scripts/memory/road_loom.gdshader": "1f172dc3205e72548febc16716e6437cab014a8bffaccf59e6d7729384852021"
+      }
     }
   ],
   "release": {
