@@ -12,6 +12,12 @@
 
 [Сравнение в Godot 4.7.2](https://github.com/zampolit73/Misdeal/actions/runs/53254323122) на основе [Волшебника 3.0](https://github.com/zampolit73/Misdeal/commit/ba05fb7db73213438b74e4272880a3fbaf3cdec7). Вариант до — e756d160, после — [36207ed4](https://github.com/zampolit73/Misdeal/commit/36207ed444b77dfab7d3e4942d00755d0b3b717a). Обе камеры при 1280×720 и 960×540. Запись и вспомогательный сценарий хранятся в ветке просмотра.
 
+## Результаты на 2 января 2027
+
+В [сборке с исправленным отступом](https://github.com/zampolit73/Misdeal/commit/9e789d42ef56a02a9dc69e25177a4320c21a5b93) строка «Долг дороги» расположена левее подвеса. На обеих записях цифра 9 у переправы читается полностью. Карта после раскрытия из двух камер совпала с исходной во всех четырёх парах PNG. Проверены щелчок, M, Esc, возврат фокуса, F4, прерывание анимации и неизменность раздачи. В Godot 4.7.2 прошли 554 из 554 проверок сохранения второго акта на границах 0, 4, 8 и 12 карт, с заданными результатами боёв.
+
+[Сборка Windows x64](https://github.com/zampolit73/Misdeal/actions/runs/53254381033) запустилась. В пакете 5373 пути. По сравнению с «Волшебником 3.0» добавлены только текстура подвеса с файлом импорта, скрипт с перенаправлением и шейдер. Запись для сравнения и служебный сценарий исключены. [Протокол проверки](../provenance/windows-reviewed.json). Сборку не публиковали.
+
 ## Source record • 2027-01-02
 
 Original text-to-image prop created for Misdeal in OpenAI ImageGen through ChatGPT under the project account's applicable tool terms. No external images, models, type or samples supplied. Owner selected this prop in the Misdeal project on 2027-01-02. Reference for the insert is the existing in-game F+B texture, composited at runtime only. The original five pictures and their shader are not part of the replacement. No exclusivity or commercial release approval inferred. The shader was written for this prop in the Godot shading language.
