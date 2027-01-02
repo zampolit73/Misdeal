@@ -165,5 +165,10 @@ func _run() -> void:
 			legacy.free()
 	probe.free()
 	if original!=null: original.name="SceneTransition"
+	# Let the dummy audio mixer release the final cue before headless exit.
+	await process_frame
+	await root.get_node("SoundDirector").release_for_exit()
+	OS.delay_msec(200)
+	await process_frame
 	print("TRAVEL_ROAD_V5_LIVE_SMOKE: %d contexts · %d checks · %d failures (fallback-only=%s)"%[cases,checks,failures,fallback_only])
 	quit(0 if failures==0 else 1)

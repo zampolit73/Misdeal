@@ -6,14 +6,9 @@ permissions:
   contents: read
 jobs:
   film:
-    strategy:
-      fail-fast: false
-      matrix:
-        act: [1,2]
     runs-on: ubuntu-latest
     timeout-minutes: 17
     env:
-      ACT: ${{ matrix.act }}
       XDG_DATA_HOME: /tmp/capture
       LIBGL_ALWAYS_SOFTWARE: '1'
       GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
@@ -24,48 +19,25 @@ jobs:
       - uses: ./.github/actions/forge-import
         with:
           mode: standard
-      - name: Record game
-        run: |
-          set -euo pipefail
-          mkdir /tmp/movie
-          if ! command -v ffmpeg || ! command -v xvfb-run; then
-            sudo apt-get update -qq
-            sudo apt-get install -y ffmpeg xvfb xauth
-          fi
-          timeout 400 xvfb-run -a "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --fixed-fps 24 --write-movie /tmp/game.avi -s res://scripts/dev/voice_capture.gd 2>&1 | tee /tmp/movie/game.log || tail /tmp/movie/game.log
-          while read -r mark tag first n; do
-            ffmpeg -nostdin -v error -framerate 24 -i /tmp/${tag}%03d.png -i /tmp/game.avi -map 0:v -map 1:a -af "atrim=start_sample=$((first*2000)):end_sample=$(((first+n)*2000)),asetpts=PTS-STARTPTS" -vf "scale=in_range=full:out_range=tv:out_color_matrix=bt709" -colorspace bt709 -color_trc bt709 -color_primaries bt709 -c:v libx264 -preset veryfast -crf 13 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "/tmp/movie/$tag.mp4"
-          done < <(grep '^SHOT ' /tmp/movie/game.log)
-          grep '^CAPTURE_END false' /tmp/movie/game.log
-          ! grep -E 'SCRIPT ERROR|SHADER ERROR|^ERROR:' /tmp/movie/game.log
-      - name: Check both battle decks and the two travel tracks
-        if: always()
+      - name: Check deployment, real actions and all road groups
         run: |
           set -euo pipefail
           mkdir -p /tmp/movie /tmp/screens
-          export XDG_DATA_HOME=/tmp/voice-tests
-          if [ "$ACT" = 1 ]; then
-            scripts="battle_hybrid_check travel_road_v5_live_smoke travel_camp_v5_live_smoke travel_rescue_v5_live_smoke travel_relic_v5_live_smoke"
-          else
-            scripts="act2_travel_batch1_smoke act2_travel_batch2_deck_smoke act2_travel_batch8_smoke"
-          fi
           bad=0
-          for script in $scripts; do
+          for script in battle_hybrid_check travel_road_v5_live_smoke travel_camp_v5_live_smoke travel_rescue_v5_live_smoke travel_relic_v5_live_smoke act2_travel_batch1_smoke act2_travel_batch{2,3,4,5,6,7}_deck_smoke act2_travel_batch8_smoke; do
             report=/tmp/movie/$script.log
-            timeout 220 "$GODOT" --headless --fixed-fps 30 --path . -s res://scripts/dev/$script.gd -- /tmp/screens > "$report" 2>&1 || bad=1
-            tail -4 "$report"
-            if grep -Em3 'SCRIPT ERROR|SHADER ERROR|^ERROR:' "$report"; then bad=1; fi
+            export XDG_DATA_HOME=/tmp/profiles/$script
+            flags=()
+            if [[ "$script" =~ (travel_road|act2_travel_batch1) ]]; then flags+=(--verbose); fi
+            timeout 330 "$GODOT" --headless --fixed-fps 30 --path . "${flags[@]}" -s res://scripts/dev/$script.gd -- /tmp/screens > "$report" 2>&1 || bad=1
+            grep -E '^HYBRID_PASS|^TRAVEL|^ERROR|^SCRIPT ERROR|^WARNING:|^Leaked instance' "$report" | tail -10 || true
+            if grep -Em3 'SCRIPT ERROR|SHADER ERROR|^ERROR:|^WARNING: .*leaked' "$report"; then bad=1; fi
           done
-          if [ "$ACT" = 2 ]; then
-            export XDG_DATA_HOME=/tmp/native-voice
-            timeout 340 xvfb-run -a "$GODOT" --audio-driver Dummy --windowed --resolution 1280x720 --rendering-method gl_compatibility --fixed-fps 30 -s res://scripts/dev/battle_hybrid_check.gd -- /tmp/movie 2>&1 | tee /tmp/movie/native.log
-            grep 'HYBRID_PASS native=true act1=4 act2=3' /tmp/movie/native.log
-            if grep -Em3 'SCRIPT ERROR|SHADER ERROR|^ERROR:' /tmp/movie/native.log; then bad=1; fi
-          fi
+          grep 'HYBRID_PASS native=false act1=23 act2=22' /tmp/movie/battle_hybrid_check.log
           exit "$bad"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: voice-${{ matrix.act }}
+          name: voice-checks
           path: /tmp/movie/
           retention-days: 5

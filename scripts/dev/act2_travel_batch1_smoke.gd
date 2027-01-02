@@ -132,5 +132,10 @@ func _run() -> void:
 			await process_frame
 			_check(host.phase=="offer" and host.route.history.size()==count and host.state.gold==gold,"skip once to next offer, no duplicate reward")
 	host.free()
+	# Let the dummy audio mixer release the final cue before headless exit.
+	await process_frame
+	await root.get_node("SoundDirector").release_for_exit()
+	OS.delay_msec(200)
+	await process_frame
 	print("TRAVEL II: %d/%d checks; %d failures" % [checks-failures,checks,failures])
 	quit(0 if failures==0 else 1)
