@@ -1,6 +1,7 @@
 extends Control
 ## Presentation adapter. No RunState calls: the caller already committed the event.
 signal finished
+const CHROME := preload("res://scripts/travel/travel_chrome.gd")
 const FILM := preload("res://scripts/travel/act2_batch1.gd")
 
 var stage: Node2D
@@ -36,7 +37,7 @@ func _ready() -> void:
 	controls.size = Vector2(1280,720)
 	controls.z_index = 900
 	add_child(controls)
-	var chrome := preload("res://scripts/travel/travel_chrome.gd").build(controls, "ЮЖНАЯ ДОРОГА", "", "", _finish)
+	var chrome := CHROME.build(controls, "ЮЖНАЯ ДОРОГА", "", "", _finish)
 	text = chrome.caption
 	chrome.skip.name = "Continue"
 	step = _sound("stone-step.ogg",-23.0)
@@ -51,7 +52,7 @@ func _sound(file: String, volume: float) -> AudioStreamPlayer:
 	return p
 
 func _update_copy() -> void:
-	text.text = caption if elapsed >= FILM.EXCHANGE else "Южная дорога · " + scene_title
+	CHROME.set_caption(text, caption if elapsed >= FILM.EXCHANGE else "Южная дорога · " + scene_title)
 
 func _process(delta: float) -> void:
 	if paused or completed or not is_instance_valid(stage) or not stage.available:

@@ -7,8 +7,10 @@ Use the bundled Liberation Serif italic in warm ivory (`WIZARD_INK`, up to 23 px
 - On the Southern Road keep the text above the choices. Use the authored context only when present. An empty line reserves no space. The 24 illustrated decisions share the same layout in the campaign and in the isolated route.
 - Fit the title after the last live metric. Move the title below the strip when conditions use that space. Keep the original header available if the text cannot fit safely. Preserve all original copy, reader actions and focus order.
 - For a short line on the 3D deal use the existing moving caption, italic and soft shadow. A previous road outcome keeps its own styling. Do not add a heading or empty story block for a single line.
+- In the deployment header reserve separate rows for progress, encounter title, the Wizard and the current tactical hint. Reuse the authored intermission line once, keeping the left seal for the objective. Hide the opening when combat begins. Never display a generated mission description as speech.
+- For travel keep the outcome upright and give it the full subtitle area when the Wizard is silent. When he speaks, fit one italic line below the narration. Both lines follow the existing reveal and skip clock, including the rear traveller and Jack on the bridge. Preserve the camp layout and its original type.
 
-The event controllers own prices, restrictions, resolution, saves and travel. The alternate standalone Act I layout, battle dialogue and cinematics retain their own timing and geometry. There is no preview flag.
+The event controllers own prices, restrictions, resolution, saves and travel. The standalone Act I layout and live combat commentary retain their own timing and geometry. Travel subtitles follow the scene clock, without changing camera or animation timing. There is no preview flag.
 
 Run `godot --headless --path . --script scripts/qa/encounter_story_smoke.gd` with an isolated profile after import. It checks the original story strings, bounds, stats and receipt clearance for all three protagonists in Act I and the road deck with and without added conditions. Verify the actual 3D animation and the F/Esc reader return separately at 1280×720 and 960×540.
 
