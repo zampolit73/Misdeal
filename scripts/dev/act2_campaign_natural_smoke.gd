@@ -32,6 +32,13 @@ func _run() -> void:
 	_dispose_view()
 	await process_frame
 	service.path = ""
+	# A failed encounter can end this run on the last impact. The mixer
+	# retains detached WAV voices even after the battle view is freed.
+	await root.get_node("SoundDirector").release_for_exit()
+	var until := Time.get_ticks_msec() + 250
+	while Time.get_ticks_msec() < until:
+		await process_frame
+		OS.delay_msec(1)
 	print("ACT II natural campaign: %d/%d checks; %d failures" % [checks - failures, checks, failures])
 	quit(0 if failures == 0 else 1)
 
