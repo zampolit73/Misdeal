@@ -219,8 +219,11 @@ func test_details() -> void:
 	finish.call_deferred()
 
 func finish() -> void:
+	await SoundDirector.release_for_exit()
 	var scene := tree.current_scene
 	tree.current_scene = null
 	if is_instance_valid(scene): scene.queue_free()
 	for tick in 16: await tree.process_frame
+	OS.delay_msec(160)
+	await tree.process_frame
 	tree.quit()
