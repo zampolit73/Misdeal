@@ -357,10 +357,25 @@ func _road() -> void:
 	assert(deck.phase == "offer" and dealer.visible and deck.route.history.size() == 2)
 	var won: Dictionary = save.read_slot(RunState)
 	assert(won.source == source and won.phase == "offer")
-	assert(get_tree().change_scene_to_file(save.continue_scene(RunState,won)) == OK)
+	# Continue through the actual 3D menu. A direct scene replacement misses
+	# the frame when both WorldEnvironment nodes are still in the tree.
+	assert(save.continue_scene(RunState,won) == save.CAMPAIGN)
+	assert(get_tree().change_scene_to_file("res://scenes/main/main.tscn") == OK)
 	await get_tree().scene_changed
+	await get_tree().create_timer(1.1).timeout
+	var menu := get_tree().current_scene
+	assert(menu.has_node("DealerHall") and not menu.get_node("ContinueButton").disabled)
+	menu.get_node("ContinueButton").pressed.emit()
+	for i in range(360):
+		if get_tree().current_scene.scene_file_path == save.CAMPAIGN and not SceneTransition._busy:
+			break
+		await get_tree().process_frame
+	assert(get_tree().current_scene.scene_file_path == save.CAMPAIGN and not SceneTransition._busy)
 	await get_tree().create_timer(0.95).timeout
 	deck = get_tree().current_scene.deck
+	var road_env: Environment = deck.road_view.stage.get_world_3d().environment
+	assert(road_env == deck.road_view.stage.table_environment)
+	assert(road_env.background_mode == Environment.BG_CANVAS and road_env.background_canvas_max_layer == -1)
 	assert(deck.road_view.stage.visible and deck.table_view.get_node("HudPanel/MetricValue0").text == "3/12")
 	assert(deck.road_view.stage.fittings_3d.shown.y == 2)
 	assert(save.read_slot(RunState) == won)

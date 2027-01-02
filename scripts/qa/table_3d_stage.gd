@@ -165,7 +165,7 @@ func _build_room() -> void:
 	bronze = _surface(Color("8d5634"),0.64,0.49,1)
 	if roadside:
 		# Only the negative canvas layer belongs behind the dealer.
-		var env := get_world_3d().environment
+		var env := table_environment
 		env.background_mode = Environment.BG_CANVAS
 		env.background_canvas_max_layer = -1
 		env.ambient_light_color = Color("f4e8db")

@@ -479,7 +479,7 @@ func visit(slot: int) -> void:
 	pavilion.finish.set_shader_parameter("dusk",chapter/3.0)
 	finish.set_shader_parameter("stop_id",chapter)
 	_stage._window_key.light_color = LOW_SUN[chapter]
-	_stage.get_world_3d().environment.ambient_light_color = CANOPY[chapter]
+	_stage.table_environment.ambient_light_color = CANOPY[chapter]
 	advance(0.0)
 
 

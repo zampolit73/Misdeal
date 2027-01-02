@@ -190,6 +190,10 @@ func _beam(parent: Node3D, a: Vector3, b: Vector3, width: float, material: Mater
 	instance.quaternion = Quaternion(Vector3.UP, direction.normalized())
 	return instance
 
+# During Continue the menu and the incoming road can share a World3D for
+# one frame. Configure this stage's own environment even before it is active.
+var table_environment: Environment
+
 func _build_environment() -> void:
 	var world := WorldEnvironment.new()
 	var env := Environment.new()
@@ -198,6 +202,7 @@ func _build_environment() -> void:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color("a4a5c6")
 	env.ambient_light_energy = 0.22
+	table_environment = env
 	world.environment = env
 	add_child(world)
 	var fill := DirectionalLight3D.new()
