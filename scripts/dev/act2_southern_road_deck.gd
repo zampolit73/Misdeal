@@ -40,6 +40,7 @@ const HUD := preload("res://scripts/ui/hud_visual_v2.gd")
 const NAV := preload("res://scripts/table/table_navigation_v5.gd")
 const FATE := preload("res://scenes/table/fate_spread_overlay.tscn")
 const SQUAD := preload("res://scenes/table/squad_status.tscn")
+const HANGING := preload("res://scripts/memory/road_hanging.gd")
 const TAPESTRY := preload("res://scripts/memory/road_tapestry.gd")
 const RESULT_STYLE := preload("res://scripts/battle/battle_result_visual.gd")
 const MENU := preload("res://scripts/ui/system_dialog.gd")
@@ -399,14 +400,10 @@ func _mount_offer_table(slot: int, excerpt: String, chapter_line: bool) -> void:
 	table_view.add_child(archive)
 	NAV.apply(archive, "archive")
 	archive.pressed.connect(_show_archive)
-	var memory := Button.new()
-	memory.name = "MemoryWindow"
+	var memory := HANGING.new()
+	var bounds: Array = NAV.LAYOUT.data.objects.memory.rect
+	memory.arrange(Rect2(bounds[0],bounds[1],bounds[2],bounds[3]), TAPESTRY.CONTENT.reached(route.history.size()), road_view)
 	table_view.add_child(memory)
-	NAV.apply(memory, "memory")
-	var memory_caption := memory.get_node("Caption") as Label
-	memory_caption.text = "Полотно [M] %d/4" % TAPESTRY.CONTENT.reached(route.history.size())
-	memory.accessibility_name = memory_caption.text
-	memory.get_node("GlassLight").modulate.a = TAPESTRY.CONTENT.reached(route.history.size()) / 4.0
 	memory.pressed.connect(_show_memory)
 	var fate := table_view.get_node("FateSpreadButton") as Button
 	fate.pressed.connect(_show_journal)
@@ -628,7 +625,9 @@ func _show_memory() -> void:
 	if phase == "offer" and not _offer_modal_open():
 		var loom := TAPESTRY.new()
 		loom.configure(state, route, MEMORY.instance().unlocked.size())
-		_mount_modal(loom, table_view.get_node("MemoryWindow"))
+		var hanging := table_view.get_node("MemoryWindow") as HANGING
+		_mount_modal(loom, hanging)
+		hanging.unfurl(loom)
 
 func _input(event: InputEvent) -> void:
 	if phase != "offer" or _offer_modal_open() or get_tree().paused or not event is InputEventKey or not event.pressed or event.echo:

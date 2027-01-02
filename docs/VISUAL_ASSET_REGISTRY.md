@@ -1,3 +1,5 @@
+**Act II · Pavilion hanging · 2027-01-02.** [Frame, runtime inset and wind response](qa/road_hanging.md) use the original F+B map under a separately registered prop and shader (`act2-pavilion-mount`, `act2-pavilion-light`). The reader and its original five panels are unchanged.
+
 **Act II · Road tapestry F+B · 2027-01-02 · approved.** [Five textile panels, shader and source hashes](qa/road_tapestry_fb.md) from `d0d26a8d` are registered as `act2-road-loom-fb` and `act2-road-loom-shader`. The right panel reuses existing Southern Road art. Act I glass resources are unchanged.
 
 **Wizard 3.0 · A+B+C · 2027-01-02 · approved.** [Keeper portrait](qa/WIZARD_FATES.md) from `9ceffa42` uses the existing rig, head atlas, hair surfaces and fitted jaw from `1cf0c506`. Misdeal authored procedural vertex displacements, hair guides, shading and pose curves in `dealer_body.gd`, `keeper_groom.gd` and `keeper_acting.gd`. The three concept portraits guided the design only. No imported texture, mesh, animation or additional dependency.
