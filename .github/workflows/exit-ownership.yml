@@ -1,0 +1,54 @@
+name: Repeat both clean shutdown checks in fresh profiles
+on:
+  push:
+    branches: ['qa/verify-audio-1acf41f']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Reproduce the two fixtures in an isolated candidate ZIP
+        run: |
+          set -euo pipefail
+          src=scripts/ci/run_demo_raw_export.sh
+          # Retain the exact original CI environment and trimmed preset.
+          sed -n '1,/^check_parse "\$out\/import.log"/p' "$src" > /tmp/one.sh
+          sed -n '/^XDG_DATA_HOME=.*--export-pack RawCandidate .*RawCandidate.zip/,/^test -s "\$tmp\/RawCandidate.zip"/p' "$src" >> /tmp/one.sh
+          cat >> /tmp/one.sh <<'END'
+          for pass in 1 2 3; do
+            (cd "$tmp/empty"; XDG_DATA_HOME="$tmp/cards-$pass" timeout 120s "$godot" --headless --main-pack "$tmp/RawCandidate.zip" --script "$tmp/five_probe.gd" -- "$profile") > "$out/cards-$pass.log" 2>&1
+            check_runtime final_five "$out/cards-$pass.log" "$out/cards-$pass.json" --require-clean
+            grep -Fx 'FINAL_FIVE_PACK_RESULT 59 59 0' "$out/cards-$pass.log"
+            (cd "$tmp/empty"; XDG_DATA_HOME="$tmp/ranger-$pass" timeout 240s "$godot" --headless --fixed-fps 60 --main-pack "$tmp/RawCandidate.zip" --script res://scripts/dev/act1_control_run.gd -- ranger 29002 baseline assault) > "$out/act-$pass.log" 2>&1
+            check_runtime act1 "$out/act-$pass.log" "$out/act-$pass.json" --require-clean
+          done
+          python3 - "$out" <<'PY'
+          import sys, json, pathlib
+          runs=[]
+          for path in pathlib.Path(sys.argv[1]).glob("act-*.log"):
+              row = [json.loads(line[8:]) for line in path.read_text().splitlines() if line.startswith('CONTROL ')][-1]
+              assert row["kind"]=="summary" and row["battles"]==row["wins"]==4
+              runs.append(row["selected"])
+          assert len(runs) == 3 and runs[0] == runs[1] == runs[2]
+          print("Three identical routes, each 4/4 victories and 59/59 checks")
+          PY
+          END
+          bash /tmp/one.sh "$RUNNER_TEMP/exit"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: repeat-evidence
+          path: |
+            ${{ runner.temp }}/exit/*.log
+            ${{ runner.temp }}/exit/act-*.json
+            ${{ runner.temp }}/exit/cards-*.json
+          retention-days: 5
