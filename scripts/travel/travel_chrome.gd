@@ -94,7 +94,7 @@ static func _road_text(composition: Node, narration: String, wizard_line: String
 	var rows := 1 if near_bridge else (2 if spoken else 3)
 	var baseline := 662 if near_bridge else (618 if spoken else 628)
 	var height := 28 if near_bridge else (55 if spoken else 78)
-	var caption := _text(composition, "", Vector2(110, baseline), Vector2(1060, height), 20)
+	var caption := _text(composition, "", Vector2(160, baseline), Vector2(960, height), 20)
 	caption.add_theme_font_override("font", TYPE.face())
 	caption.add_theme_color_override("font_color", Color("f5e8d0"))
 	caption.set_meta("road_rows", rows)
