@@ -134,6 +134,10 @@ func _navigation() -> void:
 		glass.size = Vector2(253, 236)
 		glass.scale = Vector2(0.755, 0.755)
 		glass.tooltip_text = glass.accessibility_name
+		# Keep the fitted run conditions and their tooltip clear of the left tie.
+		var conditions := table.get_node("HudPanel/RunConditions") as Label
+		if conditions.visible:
+			conditions.position.x = glass.position.x - conditions.size.x - 12.0
 	else:
 		if table.is_in_group("road_table_hud"):
 			table.remove_from_group("road_table_hud")
