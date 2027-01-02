@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sample: [act2_grain_ledger]
+        sample: [catalog, moon_seal, act2_grain_ledger]
     runs-on: ubuntu-latest
     timeout-minutes: 22
     env:
@@ -43,10 +43,13 @@ jobs:
             sudo apt-get install -y xvfb libgl1-mesa-dri
           fi
           sed -i '/^AchievementNotice=/a StoryFilm="*res://scripts/qa/story_comparison_take.gd"' project.godot
+          timeout 600 xvfb-run -a "$godot" --path . --verbose --windowed --resolution 1280x720 --rendering-method gl_compatibility --fixed-fps 24 --audio-driver Dummy 2>&1 | tee "$STORY_OUT/record.log"
+          grep '^STORY_PASS' "$STORY_OUT/record.log"
+          mv "$STORY_OUT/deal.png" "$STORY_OUT/large_deal.png"
           export XDG_DATA_HOME=/tmp/bd-small BD_CHECK_SMALL=1
           timeout 300 xvfb-run -a "$godot" --path . --verbose --windowed --resolution 960x540 --rendering-method gl_compatibility --fixed-fps 24 --audio-driver Dummy 2>&1 | tee "$STORY_OUT/reader.log"
           grep '^STORY_READ_PASS' "$STORY_OUT/reader.log"
-          if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:|Assertion failed' "$STORY_OUT"/*.log; then exit 1; fi
+          if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:|Assertion failed|instances were leaked|resources still in use' "$STORY_OUT"/*.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
