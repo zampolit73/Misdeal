@@ -1,5 +1,5 @@
 extends RefCounted
-## WIZARD 2.0 II. Shape the four imported hair surfaces and the generated
+## WIZARD 3.0. Shape the four imported hair surfaces and the generated
 ## ribbons in the same bind space, once when the dealer mounts. UV2 stays
 ## on the uncombed head so the stage I speech masks still meet the skin.
 
@@ -36,11 +36,14 @@ static func whisker(p: Vector3) -> Vector3:
 	var tip := smoothstep(0.124,0.214,a)
 	var roll := sin(PI*turn)
 	var side := signf(p.x)
-	var lift := 0.008*roll+tip*(0.041-0.009*side)
+	# Leave the corners visible for the one-sided smile. The hair rolls
+	# over the lip, then runs down the cheek instead of turning into a bar.
+	var part := smoothstep(0.037,0.087,a)*(1.0-smoothstep(0.105,0.185,a))
+	var lift := 0.008*roll+tip*0.014+part*(0.010+0.003*side)
 	var crest := smoothstep(1.655,1.78,p.y)
-	p.x += side*(0.032*turn+0.005*roll+0.011*tip*crest)
-	p.y += lift+0.009*turn*(1.0-crest)
-	p.z += 0.010*roll+0.043*turn-0.015*tip
+	p.x += side*(0.029*turn+0.012*roll+0.009*tip*crest)
+	p.y += lift+0.006*turn*(1.0-crest)
+	p.z += 0.015*roll+0.037*turn-0.017*tip
 	return p
 
 
@@ -53,26 +56,34 @@ static func fall(p: Vector3) -> Vector3:
 	var trailing := smoothstep(1.31,1.60,p.y)
 	var outer := smoothstep(0.122,0.27,a)
 	var cheek := outer*trailing*(1.0-smoothstep(1.60,1.86,p.y))
-	var axis := p.x+0.021+0.017*sin(10.1*p.y-0.31)
-	var wing := 2.0*smoothstep(-0.072,0.072,axis)-1.0
-	var wave := sin(10.9*p.y+1.2*wing)
-	var crest := sin(38.0*axis+1.23*wave)
+	# Use a continuous field for the cores and loose fibres. A different
+	# cut for each vertex would expose the space between adjacent ribbons.
+	var axis := p.x+0.013+0.011*sin(8.1*p.y-0.31)
+	var wing := 2.0*smoothstep(-0.124,0.124,axis)-1.0
+	var wave := sin(9.1*p.y+1.1*wing)
+	var crest := sin(41.0*axis+0.93*wave)
 	var curl := t*t
 	var flare := sin(t*PI)
 	var side := signf(p.x)
-	p.x += wing*(0.027*flare+0.017*curl)+0.016*side*cheek
-	p.x += t*(0.018*wave+0.007*crest)-0.034*curl
-	p.y += curl*(0.035*wing-0.015+0.034*(1.0-wing*wing)+0.047*outer)
-	p.y += 0.016*flare*crest-0.011*cheek
-	p.z += 0.019*cheek+0.021*flare+0.010*t*(crest+0.8*wave)
+	# Widen the lower sides; stagger the ends into long and short locks
+	# while keeping the tips clear of the moving shoulder wrap.
+	var fan := side*smoothstep(0.028,0.225,a)
+	var length := 0.026*sin(54.0*axis-0.7)+0.012*sin(89.0*axis+0.4)
+	p.x += fan*(0.034*flare+0.039*curl)+0.022*side*cheek
+	p.x += t*(0.014*wave+0.009*crest)-0.014*curl
+	p.y += curl*(0.021*wing+length-0.012+0.018*outer)
+	p.y += 0.012*flare*crest-0.015*cheek
+	p.z += 0.023*cheek+0.026*flare+0.013*t*(crest+0.76*wave)
 	return p
 
 
 static func arch(p: Vector3) -> Vector3:
 	var a := absf(p.x)
-	var tail := smoothstep(0.10,0.245,a)
-	var crest := smoothstep(0.042,0.143,a)*(1.0-tail)
-	p.x += signf(p.x)*0.009*tail
-	p.y += 0.012*crest-0.006*tail
-	p.z += 0.004*crest
+	var tail := smoothstep(0.157,0.256,a)
+	var crest := smoothstep(0.065,0.163,a)*(1.0-tail)
+	var base := 2.079+0.031*sin((a-0.043)*12.74)
+	var fringe := smoothstep(0.0,0.021,p.y-base)
+	p.x += signf(p.x)*(0.016*tail+0.006*fringe)
+	p.y += 0.009*crest-0.006*tail+0.006*fringe-0.004
+	p.z += 0.005*crest+0.002*fringe
 	return p

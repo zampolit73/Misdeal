@@ -44,6 +44,9 @@ func _check(fps: int) -> bool:
 	var dip := 0.0
 	var recoil := 0.0
 	var cue_roll := 0.0
+	var smirk_peak := 0.0
+	var arch_at_peak := 0.0
+	var rest_error := 0.0
 	var neck := 0.0
 	var gaze := 0.0
 	var acting := actor.acting
@@ -65,6 +68,18 @@ func _check(fps: int) -> bool:
 		acting.focus_on(focus,rate)
 		actor.aim(neck,0.012*sin(t),gaze)
 		actor.pose(t,1 if choice else -1,maxf(0.0,sin(p*PI)),p)
+		# Measure the final lip controls, including any opposing pose
+		# from the stage, and the actual arch of the skinned eyebrow.
+		if t>=2.45 and t<2.91:
+			var lift := actor.mouth_pose.y-actor.mouth_pose.x
+			if lift>smirk_peak:
+				smirk_peak = lift
+				var high := actor.brows[1]
+				var low := actor.brows[0]
+				arch_at_peak = rig.get_bone_pose_position(high).y-rig.get_bone_rest(high).origin.y
+				arch_at_peak -= rig.get_bone_pose_position(low).y-rig.get_bone_rest(low).origin.y
+		if (t>=1.82 and t<2.0) or (t>=3.90 and t<4.0):
+			rest_error = maxf(rest_error,acting.cheek.length())
 		var at := rig.get_bone_global_pose(actor.wrists[1]).origin
 		if not at.is_finite() or not actor.expression.is_finite() or not rig.get_bone_global_pose(actor.head).is_finite():
 			return false
@@ -94,5 +109,8 @@ func _check(fps: int) -> bool:
 	actor.pose((11*fps-1)*rate,1,0.0,1.0)
 	var repeat := rig.get_bone_global_pose(actor.head).origin.distance_to(previous.origin)
 	actor.free()
+	print("SMIRK_HZ ",fps," delta=",smirk_peak," brow=",arch_at_peak," rest=",rest_error)
+	if smirk_peak<0.70 or arch_at_peak<0.024 or rest_error>0.01:
+		return false
 	print("ACTING_HZ ",fps," eye=",eyes_at," head=",head_at," roll=",cue_roll," recoil=",recoil," dip=",dip," lift=",peak," drift=",drift," return=",back," contact=",contact," speed=",worst_speed," repeat=",repeat)
 	return eyes_at>0.5 and head_at-eyes_at>0.13 and head_at<1.29 and cue_roll>0.087 and recoil< -0.055 and dip>0.103 and peak>0.14 and peak<0.30 and drift<0.0001 and back<0.002 and contact<0.006 and worst_speed<2.3 and repeat<0.00001

@@ -1,5 +1,7 @@
 **Act II · Road tapestry F+B · 2027-01-02 · approved.** [Five textile panels, shader and source hashes](qa/road_tapestry_fb.md) from `d0d26a8d` are registered as `act2-road-loom-fb` and `act2-road-loom-shader`. The right panel reuses existing Southern Road art. Act I glass resources are unchanged.
 
+**Wizard 3.0 · A+B+C · 2027-01-02 · approved.** [Keeper portrait](qa/WIZARD_FATES.md) from `9ceffa42` uses the existing rig, head atlas, hair surfaces and fitted jaw from `1cf0c506`. Misdeal authored procedural vertex displacements, hair guides, shading and pose curves in `dealer_body.gd`, `keeper_groom.gd` and `keeper_acting.gd`. The three concept portraits guided the design only. No imported texture, mesh, animation or additional dependency.
+
 **Lord of Fates V2.1 · 2027-01-02 · approved.** [Costume fit](qa/WIZARD_FATES.md) reuses the Aubergine weave embedded in the original `tools/table_3d/body.glb` and the existing goldwork mask. `scripts/qa/keeper_pelerine.gdshader` shades the whole outfit. `keeper_garment.gdshaderinc` shares the garment deformation and canopy lighting across cuts. No new image or model assets.
 
 **Hood B.1 · 2027-01-02 · approved.** [Fit and checks](qa/WIZARD_FATES.md). The hood uses two guide curves on the original Cowl. The crown and edge are plain velvet. The shoulder embroidery and clasp remain in place. Registration `wizard-fates-v21-velvet` tracks the updated shader. No external assets or concept images included.

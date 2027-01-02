@@ -106,6 +106,12 @@ func advance(dt: float, t: float, danger: bool, line_time: float, syllables: Pac
 			glance = Vector2(-away*0.61*late,-0.0025*hold)
 			arches = Vector2(-0.29,0.48)*first+Vector2(-0.13,0.22)*late
 			corners = Vector2(0.45,-0.096)*curl
+			if not scorn:
+				# The dealer shows his hand only after the outcome. Lead with
+				# the right arch, then pull the same corner against the tilt.
+				var arch := beat(t,0.025,0.31,0.77,1.39)*amount
+				arches = Vector2(-0.34,0.79)*arch+Vector2(-0.10,0.15)*late*amount
+				corners = Vector2(-0.32,0.84)*curl
 			tension = 0.22*first
 			close = 0.91*beat(t,1.16,1.24,1.27,1.42)
 			pause_air = hold*0.86
