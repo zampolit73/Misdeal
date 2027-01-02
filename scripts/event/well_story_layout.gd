@@ -51,6 +51,8 @@ func present(ritual: Node, layout: String, heading: Label, spoken: Label, text: 
 			title = _line(h,Rect2(61,100,336,34),23,"4c170f",true,false,true)
 			quote = _line(q,Rect2(75,148,308,61),20,"5a2016",false,true,true)
 			story = _line(b,Rect2(73,218,312,93),18,"29150e",false,false,true)
+		"E":
+			_book(ritual,h,q,text.text)
 	_tick()
 
 func _line(value: String, rect: Rect2, size_pt: int, color: String, heavy := false, italics := false, center := false) -> Label:
@@ -108,7 +110,14 @@ func _tick() -> void:
 	var end: float = encounter.after
 	var fade := 1.0-smoothstep(0.0,0.28,end)
 	glare = t
-	if style=="C":
+	if style=="E":
+		open = smoothstep(0.0,0.98,t)*(1.0-smoothstep(0.06,0.86,end))
+		tome.animate(open)
+		ink = smoothstep(0.95,1.22,t)*(1.0-smoothstep(0.0,0.15,end))
+		_fade(title,ink)
+		_fade(quote,fade*smoothstep(0.18,0.59,t))
+		_fade(story,ink*smoothstep(1.0,1.38,t))
+	elif style=="C":
 		open = smoothstep(0.0,0.78,t)*(1.0-smoothstep(0.0,0.55,end))
 		ink = smoothstep(0.68,0.97,t)*fade
 		_fade(title,smoothstep(0.34,0.64,t)*fade)
@@ -128,6 +137,7 @@ func _tick() -> void:
 		_fade(story,body*fade*pulse,(1.0-body)*9.0)
 	queue_redraw()
 	if end>0.91:
+		if tome!=null: tome.reset()
 		hide()
 		set_process(false)
 
@@ -169,6 +179,8 @@ func _draw() -> void:
 			_diamond(Vector2(x,19),5,Color(0.81,0.59,0.31,open))
 	elif style=="C":
 		_scroll()
+	elif style=="E":
+		_illuminate()
 
 func _roll(y: float, extend: float, a: float) -> void:
 	var w := 364.0
@@ -218,3 +230,43 @@ func _scroll() -> void:
 		edge.append(stamp+v*radius)
 		uvs.append((Vector2(171,111)+v*32.9)/seal.get_size())
 	draw_colored_polygon(edge,Color(1.2,0.87,0.76,a),uvs,seal)
+
+func _book(ritual: Node, h: String, q: String, b: String) -> void:
+	var desk := ritual.stage.get_node("FateCircle").ritual.get_node("DeskFittings") as MeshInstance3D
+	tome = preload("res://scripts/event/well_story_volume.gd").new()
+	tome.name = "ReadingVolume"
+	ritual.stage.add_child(tome)
+	tome.fit(desk,ritual.stage.camera)
+	portrait = ritual.cards[0].get_node("ChoiceArt").texture
+	title = _line(h.replace(" ","\n"),Rect2(56,252,152,66),18,"f4d499",true,false,true)
+	quote = _line(q,Rect2(37,51,360,61),21,"ffdfad",false,true,true)
+	story = _line(b,Rect2(231,144,137,186),17,"30180d",false,false,true)
+
+func _illuminate() -> void:
+	_pool(Vector2(220,85),Vector2(264,78),quote.modulate.a)
+	if ink<=0.0: return
+	_rule(Vector2(132,327),53,ink*0.84)
+	_rule(Vector2(299,150),51,ink*0.88,Color("7d3718"))
+	_rule(Vector2(299,325),51,ink*0.88,Color("7d3718"))
+	if portrait==null: return
+	var center := Vector2(132,198)
+	var outline := PackedVector2Array()
+	var uvs := PackedVector2Array()
+	var shape := Vector2(53,51)
+	var tex_size := portrait.get_size()
+	var radius := minf(tex_size.x,tex_size.y)*0.485
+	for i in 60:
+		var v := Vector2.from_angle(i*TAU/60.0)
+		outline.append(center+v*shape)
+		uvs.append(Vector2(0.5,0.5)+v*radius/tex_size)
+	draw_colored_polygon(outline,Color(0.92,0.91,0.83,ink),uvs,portrait)
+	outline.append(outline[0])
+	draw_polyline(outline,Color("5c341a",ink),5.0,true)
+	draw_polyline(outline,Color("d2a567",ink),1.65,true)
+	for i in 4:
+		_diamond(center+Vector2.from_angle(i*PI/2)*shape,5,Color("e4b768",ink))
+
+func _exit_tree() -> void:
+	if is_instance_valid(tome):
+		tome.reset()
+		tome.queue_free()

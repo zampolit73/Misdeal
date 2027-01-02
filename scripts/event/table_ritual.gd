@@ -151,7 +151,7 @@ func _mount(event: Control) -> void:
 	stage.body_study.event_arms.bind_story(id)
 	stage.body_study.say(quote.text)
 	var design := OS.get_environment("WELL_LAYOUT")
-	if id=="whispering_well" and design in ["A", "BD", "C"]:
+	if id=="whispering_well" and design in ["A", "BD", "C", "E"]:
 		var script := load("res://scripts/event/well_story_layout.gd") as GDScript
 		well_story = script.new()
 		well_story.name = "WellStory"
