@@ -108,9 +108,55 @@ func _check(fps: int) -> bool:
 	var previous := rig.get_bone_global_pose(actor.head)
 	actor.pose((11*fps-1)*rate,1,0.0,1.0)
 	var repeat := rig.get_bone_global_pose(actor.head).origin.distance_to(previous.origin)
+	var secondary := _check_pause_and_beard(actor,fps)
 	actor.free()
+	if not secondary:
+		return false
 	print("SMIRK_HZ ",fps," delta=",smirk_peak," brow=",arch_at_peak," rest=",rest_error)
 	if smirk_peak<0.70 or arch_at_peak<0.024 or rest_error>0.01:
 		return false
 	print("ACTING_HZ ",fps," eye=",eyes_at," head=",head_at," roll=",cue_roll," recoil=",recoil," dip=",dip," lift=",peak," drift=",drift," return=",back," contact=",contact," speed=",worst_speed," repeat=",repeat)
 	return eyes_at>0.5 and head_at-eyes_at>0.13 and head_at<1.29 and cue_roll>0.087 and recoil< -0.055 and dip>0.103 and peak>0.14 and peak<0.30 and drift<0.0001 and back<0.002 and contact<0.006 and worst_speed<2.3 and repeat<0.00001
+
+
+# A long look is a single, cancellable response to uninterrupted focus.
+# The same visible choice must have the same timing on either side.
+func _check_pause_and_beard(actor: Dealer, fps: int) -> bool:
+	var dt := 1.0/fps
+	for side in 2:
+		var score := Dealer.KeeperActing.new()
+		for tick in range(1,6*fps+1):
+			var t := tick*dt
+			score.focus_on(side,dt)
+			if t>=2.30 and t<=2.47 and score.eye_return>0.05:
+				return false
+			if t>=2.72 and t<=2.78 and (score.eye_return<0.90 or score.head_return>0.31):
+				return false
+			if t>=3.28 and t<=4.25 and minf(score.stare,minf(score.head_return,score.eye_return))<0.94:
+				return false
+			if t>=5.35 and maxf(score.stare,maxf(score.head_return,score.eye_return))>0.04:
+				return false
+		score.focus_on(-1,dt)
+		for tick in range(4*fps):
+			score.focus_on(side,dt)
+		var paused := score.focus_age
+		score.focus_on(side,0.0)
+		if score.stare<0.99 or score.focus_age!=paused:
+			return false
+		for tick in range(ceili(fps*0.33)):
+			score.focus_on(1-side if side==0 else -1,dt)
+		if maxf(score.stare,maxf(score.eye_return,score.head_return))>0.05:
+			return false
+	var turn := Vector2(0.17,0.0)
+	if actor._beard_response(0.0,Vector2.ZERO)!=Vector2.ZERO:
+		return false
+	var lag := actor._beard_response(dt,turn)
+	if lag.x>=-0.018 or lag.length()>0.0381 or actor._beard_response(dt,turn)!=lag:
+		return false
+	var late := lag
+	for tick in range(2,fps+1):
+		late = actor._beard_response(tick*dt,turn)
+	if late.length()>0.00065 or actor._beard_response(0.0,Vector2.ZERO)!=Vector2.ZERO:
+		return false
+	print("STARE_HZ ",fps," both_sides=ok interrupt=ok lag=",lag.x," settled=",late.x)
+	return true

@@ -268,7 +268,13 @@ func _road() -> void:
 	_check_counters(table)
 	assert(dealer.has_node("RoadFolios"))
 	var glass := table.get_node("MemoryWindow") as Button
-	assert(glass.get_global_rect().position.y > 95)
+	var mount := glass.get_global_rect()
+	assert(mount.position.is_equal_approx(Vector2(1075,81)))
+	assert(mount.size.is_equal_approx(Vector2(253,236)*0.755))
+	assert(table.get_viewport_rect().encloses(mount))
+	var conditions := table.get_node("HudPanel/RunConditions") as Label
+	if conditions.visible:
+		assert(conditions.get_global_rect().end.x + 11.5 <= mount.position.x)
 	var toast := get_node("/root/AchievementNotice").find_child("AchievementToast",true,false) as Control
 	if toast != null and toast.is_visible_in_tree():
 		assert(toast.get_global_rect().end.y < table.get_node("WizardLine").position.y)

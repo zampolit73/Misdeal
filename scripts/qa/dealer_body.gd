@@ -16,6 +16,9 @@ var irises: Array[int] = []
 var brows: Array[int] = []
 var glance := 0.0
 var head_follow := 0.0
+var _beard_clock := -INF
+var _beard_root := Vector2.ZERO
+var _beard_tip := Vector2.ZERO
 var morning_sun := Vector3.ZERO
 var face_layers: Array[ShaderMaterial] = []
 var sleeves: Array[ShaderMaterial] = []
@@ -30,7 +33,8 @@ var expression := Vector4.ZERO
 var digits: Array[int] = []
 var hands := preload("res://scripts/qa/dealer_hands.gd").new()
 var portrait: MeshInstance3D
-var acting := preload("res://scripts/qa/keeper_acting.gd").new()
+const KeeperActing := preload("res://scripts/qa/keeper_acting.gd")
+var acting := KeeperActing.new()
 var _signet_lift := Vector3.ZERO
 var _signet_turn := 0.0
 var performance := preload("res://scripts/qa/keeper_face.gd").new()
@@ -1041,24 +1045,50 @@ uniform vec4 bearing;
 uniform float awakening;
 uniform float handed;
 uniform float flame;
-// HandRest tracks the fitted palm even while IK pins the wrist.
-// Stay off the nail seats and the ring seats.
+// UV follows the cast. The alpha channel keeps the dorsal normal in
+// rest space, so turning the wrist never paints veins on the palm.
+float dorsal_weight(float mask){
+	return smoothstep(0.23,0.84,(0.76-mask)/0.21);
+}
+float soft_band(float offset,float width,float pixel){
+	float radius=width+0.43*pixel;
+	float q=offset/radius;
+	return exp(-q*q)*width/radius;
+}
+// The extensor fan starts at the wrist, widening into the four heads
+// of the metacarpals. The centres track the high points of keeper_cast.
+float extensor_at(vec2 uv){
+	float fan=smoothstep(0.10,0.47,uv.y);
+	float pitch=mix(0.050,0.096,fan);
+	float centre=0.322+0.072*fan+0.004*sin(22.0*uv.y);
+	return (uv.x-centre)/pitch;
+}
+float dorsal_vein(float y){
+	return 0.348+0.46*(y-0.22)+0.036*handed+0.013*sin(44.0*y+handed)+0.004*sin(91.0*y);
+}
 void vertex(){
 	float step_x=0.091+0.025*clamp((UV.y-0.438)*3.54,0.0,1.0);
 	float shaft=(UV.x-0.394)/step_x;
 	float index_f=clamp(floor(shaft)+2.0,0.0,3.0);
 	float span_f=index_f<0.5 ? 0.419 : (index_f<1.5 ? 0.454 : (index_f<2.5 ? 0.409 : 0.328));
 	float t=(UV.y-0.438)/span_f;
-	float dorsal=smoothstep(0.22,0.84,NORMAL.y)*smoothstep(0.17,0.23,UV.x);
-	float fan_line=pow(max(0.0,sin(3.141593*fract(shaft))),4.0);
-	float extensor=smoothstep(0.12,0.27,UV.y)*(1.0-smoothstep(0.38,0.477,UV.y));
-	float bone=exp(-pow(abs(t-0.028)*11.0,2.0))+0.62*exp(-pow(abs(t-0.458)*17.0,2.0));
+	float dorsal=dorsal_weight(COLOR.a)*smoothstep(0.156,0.224,UV.x);
+	float fan_x=extensor_at(UV);
+	float centre=fract(fan_x)-0.5;
+	float run=smoothstep(0.095,0.236,UV.y)*(1.0-smoothstep(0.38,0.46,UV.y));
+	run*=1.0-smoothstep(1.68,2.08,abs(fan_x));
+	float cord=soft_band(centre,0.21,0.0)*run;
+	float head=soft_band(centre,0.33,0.0)*soft_band(UV.y-0.416,0.047,0.0);
+	float hinge=soft_band(t-0.476,0.069,0.0)*soft_band(fract(shaft)-0.50,0.31,0.0);
+	float vessel=soft_band(UV.x-dorsal_vein(UV.y),0.012,0.0)*run;
 	int slot=int(index_f);
-	float load=effort[slot];
-	float arch=0.5+0.5*sin(1.34*index_f+handed);
-	float vein_x=0.424+0.39*(UV.y-0.28)+0.009*sin(42.0*UV.y+7.208)+0.004*sin(73.0*UV.y);
-	float vessel=exp(-pow(abs(UV.x-vein_x)*69.0,2.0))*extensor;
-	VERTEX+=NORMAL*dorsal*(fan_line*((0.006+0.005*load)*extensor+(0.003+0.001*arch+0.003*load)*bone)+0.0028*vessel);
+	float tension=effort[slot];
+	// Displace only the upper surface. Leave the seats of the bezel,
+	// band and nails unchanged, as well as the table-facing pads.
+	float crest=(0.010+0.005*tension)*cord+0.011*head+0.004*vessel;
+	crest*=1.0-smoothstep(0.455,0.483,UV.y);
+	float knuckle=0.006*hinge*smoothstep(0.39,0.45,t)*(1.0-smoothstep(0.52,0.64,t));
+	VERTEX+=NORMAL*dorsal*(crest+knuckle);
 	// Flatten the dependent pad progressively. Only the underside of the
 	// distal segment participates. The table-facing surface can only rise.
 	float contact_pad=(1.0-smoothstep(0.304,0.339,VERTEX.y))*smoothstep(0.69,0.96,t);
@@ -1078,6 +1108,12 @@ float skin_grain(vec2 uv) {
 	vec2 w=smoothstep(vec2(0.0),vec2(1.0),fract(uv));
 	return mix(mix(freckle(coord),freckle(coord+vec2(1,0)),w.x),
 		mix(freckle(coord+vec2(0,1)),freckle(coord+vec2(1)),w.x),w.y);
+}
+// Pigment islands vary from hand to hand and soften with distance.
+float sun_mark(vec2 offset,vec2 radius,vec2 pixel){
+	vec2 span=radius+0.48*pixel;
+	vec2 q=offset/span;
+	return exp(-dot(q,q))*(radius.x*radius.y)/(span.x*span.y);
 }
 void fragment() {
 	// Rest-space staining follows the digits as the dealer drums on the table.
@@ -1124,12 +1160,14 @@ void fragment() {
 	float tone = 0.93+0.075*tendon+0.08*crown+0.07*pad-0.14*bend-0.15*cuticle-0.088*worn*detail;
 	// A shallow cool vein crosses the back of the hand. Rest UVs keep it fixed
 	// during wrist turns, and the footprint broadens it at gameplay distance.
-	float axis=0.424+0.39*(y-0.28)+0.009*sin(42.0*y+7.208)+0.004*sin(73.0*y);
-	float spread=0.007+0.45*fwidth(UV.x);
-	float vein=exp(-pow(abs(UV.x-axis)/spread,2.0)-pow(abs(y-0.322)/0.137,4.0))*0.007/spread;
-	float fork=0.468-0.45*(y-0.359)+0.014*sin(y*37.0);
-	vein+=0.71*exp(-pow(abs(UV.x-fork)/spread,2.0)-pow(abs(y-0.408)/0.08,4.0))*0.007/spread;
-	base*=vec3(1.0-0.18*vein,1.0-0.045*vein,1.0+0.038*vein);
+	float dorsal=dorsal_weight(COLOR.a);
+	float axis=dorsal_vein(y);
+	float split_y=0.291+0.018*handed;
+	float fork=dorsal_vein(split_y)-0.79*(y-split_y)+0.012*sin((y-split_y)*51.0);
+	vec2 pixel=fwidth(UV);
+	float vein=soft_band(UV.x-axis,0.010,pixel.x)*(1.0-smoothstep(0.388,0.461,y));
+	vein+=0.85*soft_band(UV.x-fork,0.007,pixel.x)*smoothstep(split_y-0.012,split_y+0.015,y);
+	vein*=dorsal*smoothstep(0.11,0.18,y)*(1.0-smoothstep(0.425,0.48,y));
 	float age=smoothstep(0.71,0.95,skin_grain(grain_uv*vec2(88.0,124.0)));
 	float thumb=1.0-smoothstep(0.14,0.177,UV.x);
 	float axis_thumb=y-0.50-0.48*(UV.x-0.097)+0.004*sin(UV.x*86.0);
@@ -1140,7 +1178,7 @@ void fragment() {
 	base*=vec3(1.0)-vec3(0.19,0.39,0.42)*creases;
 	// Flatten the dorsal tendons into the knuckle fan, then warm the pads.
 	float fan=digits_mask*smoothstep(0.20,0.33,y)*(1.0-smoothstep(0.45,0.59,y));
-	float tendon_core=fan*pow(ridge,3.0);
+	float tendon_core=fan*pow(ridge,3.0)*dorsal;
 	float crease_pair=exp(-pow(abs(fold-0.024)/(0.009+aa*0.33),2.0))*digits_mask;
 	base*=vec3(1.0)+tendon_core*vec3(0.14,0.13,0.12)-crease_pair*detail*vec3(0.08,0.13,0.16);
 	base*=mix(vec3(1.0),vec3(1.05,0.88,0.83),0.61*pad+0.52*joint);
@@ -1151,20 +1189,35 @@ void fragment() {
 	float arch_x=UV.x-0.389;
 	float shaft=(UV.x-0.394)/spacing;
 	float dx=fract(shaft)-0.5;
-	float back=smoothstep(0.16,0.27,y)*(1.0-smoothstep(0.46,0.57,y))*digits_mask;
-	float branch_y=0.304+0.16*arch_x+0.026*cos(41.0*arch_x)+0.008*sin(92.0*arch_x);
-	float breadth=0.0047+0.49*fwidth(y);
-	float arch=exp(-pow(abs(y-branch_y)/breadth,2.0))*back*0.0047/breadth;
-	float line=abs(arch_x+0.082+0.61*(y-0.31)+0.013*sin(39.0*y));
-	float spur=exp(-pow(line/breadth,2.0))*back*0.0047/breadth;
-	float blood=clamp(0.67*vein+0.46*arch+0.51*spur,0.0,1.0);
-	float sinew=back*pow(max(0.0,0.5-0.5*cos(6.283185*arch_x/(0.055+0.034*smoothstep(0.19,0.43,y)))),5.0);
-	float age_patch=smoothstep(0.64,0.85,skin_grain(UV*vec2(47.0,58.0)+vec2(17.0,9.0)))*back;
+	float back=dorsal*smoothstep(0.138,0.215,y)*(1.0-smoothstep(0.466,0.57,y))*digits_mask;
+	float branch_y=0.341+0.13*arch_x+0.031*cos(31.0*arch_x+handed)+0.006*sin(81.0*arch_x);
+	float arch=soft_band(y-branch_y,0.006,pixel.y)*back*soft_band(arch_x,0.155,0.0);
+	float spur_x=0.447-0.45*(y-0.27)+0.010*sin(39.0*y+handed);
+	float spur=soft_band(UV.x-spur_x,0.007,pixel.x)*back*soft_band(y-0.232,0.082,0.0);
+	float blood=clamp(0.90*vein+0.59*arch+0.74*spur,0.0,1.0);
+	float fan_x=extensor_at(UV);
+	float taper=back*(1.0-smoothstep(1.72,2.04,abs(fan_x)))*(1.0-smoothstep(0.393,0.488,y));
+	float sinew=taper*soft_band(fract(fan_x)-0.50,0.22,fwidth(fan_x));
+	float groove=taper*soft_band(fract(fan_x)-0.18,0.18,fwidth(fan_x));
+	// Broken ochre patches at the thumb web and over the outer knuckles.
+	vec2 skin_site=UV+vec2(0.029*handed,0.018*handed)+0.003*vec2(patina,speck);
+	float sunspots=sun_mark(skin_site-vec2(0.290,0.395),vec2(0.012,0.014),pixel)
+		+0.71*sun_mark(skin_site-vec2(0.310,0.409),vec2(0.006,0.007),pixel)
+		+0.78*sun_mark(skin_site-vec2(0.454,0.367),vec2(0.014,0.008),pixel)
+		+0.84*sun_mark(skin_site-vec2(0.393,0.276),vec2(0.008,0.012),pixel)
+		+0.67*sun_mark(skin_site-vec2(0.467,0.450),vec2(0.009,0.008),pixel);
+	float age_patch=clamp(1.21*sunspots+0.54*smoothstep(0.59,0.85,skin_grain(skin_site*vec2(39.0,52.0))),0.0,1.0)*back;
 	float hinge=min(abs(along-0.461),abs(along-0.749));
 	float buckle=along+0.018*sin(6.1*dx+1.76*finger)+0.038*dx*dx+0.018*(patina-0.5);
 	float furrow=abs(fract((27.0+1.93*finger)*buckle)-0.5);
 	float short_fold=(1.0-smoothstep(0.025,0.119,hinge))*(1.0-smoothstep(0.16,0.45,abs(dx)));
 	float wrinkles=(0.19+0.73*patina)*short_fold*(1.0-smoothstep(0.022,0.182+0.34*fwidth(furrow),furrow))*digits_mask*detail;
+	float fold_line=buckle-(along<0.61 ? 0.468 : 0.751);
+	float gathered=soft_band(fold_line,0.015,aa)+0.64*soft_band(fold_line-0.047,0.011,aa);
+	float knuckle_top=digits_mask*dorsal*(1.0-smoothstep(0.26,0.48,abs(dx)));
+	wrinkles+=gathered*knuckle_top*(0.86+0.31*effort[int(finger)]);
+	float bone_cap=knuckle_top*soft_band(hinge,0.096,aa);
+	float metacarpal=back*soft_band(y-0.416+0.018*dx,0.046,pixel.y)*ridge;
 	float relief=0.13*roll-0.085*cuticle+0.18*sinew+0.26*blood-0.19*wrinkles+0.13*joint_rim+0.23*tendon_core-0.075*crease_pair+0.228*vein+0.15*pores-0.13*bend-0.12*worn+0.25*tendon-0.33*thumb_fold-0.14*fine_bend;
 	// Two crossing families of oblique lines, interrupted by the joints.
 	// Filter against the pixel footprint before shrinking to table scale.
@@ -1174,7 +1227,7 @@ void fragment() {
 	vec2 incisions=(vec2(1.0)-smoothstep(vec2(0.016),vec2(0.138),lines))*
 		(vec2(1.0)-smoothstep(vec2(0.19),vec2(0.69),fwidth(grain)));
 	float lattice=dot(incisions,vec2(patina,1.0-patina))*(0.32+0.68*back);
-	relief-=0.144*lattice;
+	relief+=0.26*sinew-0.14*groove+0.30*metacarpal+0.19*bone_cap-0.18*wrinkles-0.085*lattice;
 	// Take the surface gradient in view space. Projecting onto the
 	// tangent plane avoids painted-looking highlights at grazing angles.
 	vec3 dpdx=dFdx(VERTEX);
@@ -1192,9 +1245,12 @@ void fragment() {
 	float window = pow(max(0.0,dot(n,normalize(vec3(0.88,0.51,-0.21)))),2.0)*COLOR.b;
 	float warm = (0.45+0.55*COLOR.a)*smoothstep(0.25,0.76,y);
 	vec3 flesh = base*vec3(0.91,0.95,1.03)*(1.0-0.18*lattice)*tone*occlusion*pigment;
-	flesh*=vec3(1.0)-age_patch*vec3(0.21,0.37,0.36)-wrinkles*vec3(0.23,0.35,0.33);
-	flesh=mix(flesh,flesh*vec3(0.49,0.76,0.91),blood);
-	flesh+=sinew*vec3(0.014,0.012,0.013);
+	flesh*=vec3(0.95,1.0,0.98);
+	flesh*=vec3(1.0)-age_patch*vec3(0.40,0.54,0.52);
+	flesh*=1.0-0.35*wrinkles-0.13*groove;
+	flesh+=vec3(0.045,0.026,0.017)*(metacarpal+0.74*bone_cap);
+	flesh=mix(flesh,flesh*vec3(0.49,0.86,1.07),blood);
+	flesh+=sinew*vec3(0.042,0.032,0.028);
 	// The pads catch grazing light across the ridges of the print.
 	float pattern=length(vec2(1.04*(UV.x-0.073),0.82*(y-0.59)));
 	float whorl=pattern*3020.0+1.92*sin(93.0*y);
@@ -1205,9 +1261,6 @@ void fragment() {
 	float vascular=clamp(0.62*joint+0.51*pad+0.46*crown+0.23*thumb_joint,0.0,1.0);
 	flesh*=vec3(1.0+0.027*vascular,1.0-0.071*vascular,1.0-0.036*vascular);
 	flesh+=joint*vec3(0.013,0.006,0.006);
-	float branching=abs(UV.x-0.375-0.19*(y-0.22)-0.012*sin(y*34.0));
-	float branch=exp(-pow(branching/(0.007+0.46*fwidth(UV.x)),2.0))*fan*detail;
-	flesh*=vec3(1.0)-branch*vec3(0.21,0.029,0.044);
 	flesh+=contact*vec3(0.037,0.022,0.014)*tendon_core*(0.71+0.29*detail);
 	flesh*=1.0-0.1*detail*fine_bend;
 	// The keeper wears silver on his right little finger and the seal
@@ -1267,7 +1320,10 @@ void fragment() {
 			vec3(0.057,0.062,0.076)*candle+vec3(0.21,0.131,0.072)*sunward*(0.33+edge)
 			+vec3(0.099,0.083,0.063)*sheen+vec3(0.063,0.028,0.015)*thin*edge));
 	}
-	ROUGHNESS=clamp(0.67-0.08*joint-0.061*crown+0.073*pores+0.11*bend-0.065*sinew,0.44,0.84);
+	// Keep diffuse sky return inside the same folds at play distance.
+	EMISSION*=1.0-0.36*age_patch-0.22*wrinkles-0.18*blood;
+	EMISSION+=contact*vec3(0.024,0.018,0.014)*(sinew+metacarpal+0.76*bone_cap);
+	ROUGHNESS=clamp(0.71-0.08*joint-0.061*crown+0.073*pores+0.11*bend-0.065*sinew,0.44,0.84);
 	SPECULAR=0.165;
 }
 """
@@ -1303,16 +1359,23 @@ void fragment(){
 	vec3 rose=mix(vec3(0.235,0.122,0.090),vec3(0.395,0.217,0.178),bed);
 	rose*=0.96+0.064*sin(seed)+0.024*ridge;
 	rose+=vec3(0.074,0.104,0.108)*moon*bed;
-	vec3 horn=mix(rose,vec3(0.435,0.332,0.282),lip);
+	// Opaque, straw-coloured keratin toward the free edge. Retain
+	// the living bed near the cuticle and vary wear for each digit.
+	float wear=smoothstep(0.03,0.86,y+0.08*side+0.04*sin(seed));
+	float grain=sin(18.0*x+seed+0.88*sin(x*7.0)+0.35*y);
+	grain*=1.0-smoothstep(0.055,0.21,fwidth(x));
+	rose=mix(rose,vec3(0.42,0.306,0.171),0.51*wear+0.09*side);
+	rose*=0.93+0.034*grain+0.066*ridge;
+	vec3 horn=mix(rose,vec3(0.50,0.394,0.228),lip);
 	ALBEDO=mix(horn,vec3(0.045,0.021,0.028),dirt);
 	NORMAL=normalize(NORMAL+0.012*vec3(-dFdx(ridge),dFdy(ridge),0.0));
 	vec3 r=normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL));
 	float cool=pow(max(0.0,dot(r,normalize(vec3(0.64,0.62,0.44)))),19.0);
 	float arc=pow(max(0.0,dot(r,normalize(vec3(-0.54,0.74,0.43)))),16.0);
 	float gloss=(0.22+0.78*bed)*(1.0-0.49*lip);
-	EMISSION=vec3(0.045,0.020,0.014)*bed*(1.0-dirt);
+	EMISSION=vec3(0.046,0.026,0.012)*(bed+0.15*wear)*(1.0-dirt);
 	EMISSION+=gloss*(vec3(0.087,0.061,0.039)*arc*(0.54+flame)+vec3(0.052,0.068,0.09)*cool);
-	SPECULAR=0.17+0.17*gloss;
+	SPECULAR=0.15+0.12*gloss;
 	ROUGHNESS=0.52-0.132*gloss+ridge*0.021+0.094*lip+0.06*dirt;
 }
 """
@@ -1711,7 +1774,10 @@ void vertex(){
 	// collar damps the shorter tips, including during an abrupt discard.
 	float wing=smoothstep(-0.097,0.054,x+0.017*sin(10.1*y-0.31));
 	float group=sin(31.0*x+4.8*y);
-	float lag=free_end*(1.25-0.56*wing+0.14*group);
+	float lag=free_end*(0.60+0.40*free_end)*(1.28-0.58*wing+0.13*group);
+	// Fan out the loose ends just before the centre lock catches up.
+	VERTEX.z-=free_end*follow_through.x*0.28*group;
+	VERTEX.y+=free_end*abs(follow_through.x)*(0.16+0.22*wing);
 	VERTEX.x+=lag*follow_through.x;
 	VERTEX.z+=lag*(follow_through.y+0.006*group*phoneme.x);
 	VERTEX.y-=lag*follow_through.y*(0.62-0.91*wing);
@@ -2747,7 +2813,19 @@ void fragment(){
 		float ash=silver_mass*fluting*(0.52*coarse+0.39*upper+0.25*brow_grey);
 		ash*=1.0-0.27*step(0.001,sunrise.x);
 		hair=hair*0.85+pale*ash;
-		glint=glint*0.64+mix(pale,vec3(0.41,0.389,0.37),0.61)*ash*(0.85+0.32*silk_lobe);
+		// Broad grey fibres scatter the light. Compress the narrow hot
+		// streaks and keep a band of half-light at the cheek and tips.
+		float roots=smoothstep(0.145,0.268,ax)*smoothstep(1.61,1.86,y);
+		float tips_dry=1.0-smoothstep(1.10,1.37,y);
+		vec3 grey_key=mix(pale,vec3(0.40,0.386,0.373),0.74);
+		float soft=coarse*(0.79+0.19*roots);
+		vec3 diffuse_hair=grey_key*depth*(0.59+0.15*groups+0.16*silver_lock)
+			*(1.0-0.78*lip_shadow)*(1.0-0.26*root_shadow);
+		hair=mix(hair,diffuse_hair,0.36*soft);
+		glint=glint*0.58+grey_key*ash*(0.88+0.15*silk_lobe);
+		glint=mix(glint,glint/(vec3(1.0)+1.32*glint)+diffuse_hair*0.18,soft);
+		glint*=1.0-0.26*roots-0.18*tips_dry;
+		hair*=1.0-0.17*roots-0.11*tips_dry;
 	}
 	vec3 under=mix(pigment.rgb*veil,mix(diffuse,hair,locks),painted);
 	ALBEDO=mix(under,pigment.rgb*0.71,shine);
@@ -2886,7 +2964,8 @@ void fragment(){
 		float r=length(lens_uv);
 		float blur=clamp(0.46*fwidth(r),0.045,0.30);
 		// Contract in daylight and in the last firelit deals.
-		float aperture=0.449-0.072*max(step(0.001,sunrise.x),hearth.z)-0.023*hearth.x;
+		float daylight=step(0.001,sunrise.x);
+		float aperture=0.477-0.075*max(daylight,hearth.z)-0.021*hearth.x;
 		float pupil=smoothstep(aperture-blur,aperture+blur,r);
 		float border=1.0-smoothstep(0.78-blur,0.98+blur,r);
 		float ray=atan(lens_uv.y,lens_uv.x+0.00001);
@@ -2894,16 +2973,29 @@ void fragment(){
 		spokes*=1.0-smoothstep(0.09,0.35,fwidth(ray));
 		float light=1.0-smoothstep(-0.42,0.81,lens_uv.y);
 		float filaments=sin(48.0*ray+1.24*spokes+5.8*r)*(1.0-smoothstep(0.038,0.11,fwidth(ray)));
-		float amber=pupil*border*(0.37+0.69*light)*(1.0+0.27*spokes+0.23*filaments);
+		// Irregular dark sectors sit behind a honey ring, fixed to
+		// the iris even when the reflected flame travels over it.
+		float sector=sin(4.0*ray+1.37*sign(x)+0.83*sin(7.0*ray+2.1*r));
+		float ember=0.68+0.23*sector+0.10*sin(13.0*ray+0.78*sector);
+		ember=mix(ember,0.82,smoothstep(0.11,0.59,fwidth(ray)));
+		float amber=pupil*border*(0.28+0.78*light)*ember*(1.0+0.24*spokes+0.21*filaments);
 		float collarette=wrinkle(r-0.51,0.078)*pupil;
 		// Evaluate the reflections on all iris surfaces, including the
 		// old glint geometry. Let them shift against the pupil during turns.
-		vec2 lamp=lens-vec2(-0.395-0.10*gaze_shift,0.265-0.12*abs(gaze_shift));
-		float radius=max(0.149,0.65*fwidth(lens.x));
-		float glint_energy=min(1.34,0.051/(radius*radius));
-		float candle=feature(lamp/vec2(radius,1.32*radius))*glint_energy;
+		// Hall fire and daylight have different shape and colour.
+		// Use the stage pulse rather than a free-running shader clock.
+		float flame=clamp(hearth.x-0.94,-0.14,0.14)*(1.0-daylight);
+		vec2 lamp=lens-vec2(-0.34-0.16*gaze_shift-0.10*head_turn+0.25*flame,
+			0.205-0.08*abs(gaze_shift)+0.16*flame);
+		float radius=max(0.137,0.61*fwidth(lens.x));
+		float glint_energy=min(1.20,0.049/(radius*radius));
+		vec2 glow_uv=lamp/vec2(radius,radius*(1.78+1.75*flame-0.62*daylight));
+		glow_uv.x+=0.20*glow_uv.y+0.31*glow_uv.y*glow_uv.y*flame;
+		float candle=feature(glow_uv)*glint_energy;
+		float wick=feature((lamp-vec2(0.205,-0.102))/vec2(0.62*radius,0.96*radius));
+		wick*=glint_energy*(1.0-daylight)*(0.73+flame);
 		float reflection=feature((lens-vec2(0.36-0.16*gaze_shift,0.24))*vec2(3.5,5.7));
-		vec3 iris_color=vec3(0.019,0.011,0.008)+vec3(0.667,0.332,0.055)*amber;
+		vec3 iris_color=vec3(0.019,0.011,0.008)+vec3(0.716,0.316,0.041)*amber;
 		iris_color+=vec3(0.092,0.041,0.008)*collarette*light;
 		iris_color+=vec3(0.060,0.095,0.146)*reflection;
 		// A secondary reflection along the lower corneal arc.
@@ -2912,16 +3004,18 @@ void fragment(){
 		if(sunrise.x>0.0){
 			iris_color+=vec3(0.22,0.165,0.088)*reflection+vec3(0.46,0.49,0.53)*candle;
 		}else{
-			iris_color+=vec3(0.68,0.50,0.27)*candle*(0.89+0.23*hearth.x);
+			iris_color+=vec3(0.84,0.57,0.28)*candle*(0.84+0.24*hearth.x);
+			iris_color+=vec3(0.54,0.29,0.085)*wick;
 			iris_color+=moonlight*reflection*0.44;
 			iris_color+=vec3(0.081,0.038,0.009)*amber*far_field;
 		}
-		float iris_return=wrinkle(r-0.66,0.124+0.22*blur)*light*pupil*border;
+		float iris_return=wrinkle(r-0.63-0.04*sector,0.097+0.25*blur)*light*pupil*border;
 		iris_color+=iris_return*vec3(0.158,0.084,0.022)*(0.74+0.38*far_field);
 		// Broad honey striations survive after fine spokes have averaged.
 		float rays=0.5+0.5*sin(9.0*ray+1.4*sin(3.0*ray+2.2*r)-2.7*r);
 		rays=mix(rays,0.46,smoothstep(0.16,0.58,fwidth(ray)));
-		iris_color+=vec3(0.283,0.181,0.052)*(0.40+0.94*rays)*iris_return;
+		iris_color+=vec3(0.31,0.184,0.046)*(0.27+1.07*rays)*iris_return;
+		iris_color+=vec3(0.076,0.043,0.016)*amber*far_field;
 		iris_color+=vec3(0.144,0.192,0.251)*reflection+vec3(0.38,0.34,0.24)*candle;
 		iris_color*=1.0-0.59*smoothstep(0.77,1.0,r);
 		float canopy=1.0-0.68*smoothstep(0.11,0.94,lens.y+0.3*lens.x*lens.x);
@@ -2973,16 +3067,18 @@ void fragment(){
 	float silver_tip=(1.0-brow)*smoothstep(0.58,0.87,UV.x);
 	float filament=sin(6.28*UV.y+19.0*UV.x+3.8*x);
 	float glancing=smoothstep(0.36,0.98,filament)*silver*root;
-	strand*=1.05+0.38*silver_tip+0.48*glancing*(1.0-distant);
+	strand*=1.00+0.21*silver_tip+0.24*glancing*(1.0-distant);
 	// Separate dark strands under the silver guard hairs. Keep alpha
 	// and the taper fixed so a highlight cannot widen the silhouette.
 	float travel=UV.y-0.50-0.11*sin(14.0*UV.x+2.7*y)-0.045*VIEW.x;
 	float comb_light=exp(-travel*travel*43.0)*root*silver;
-	strand*=0.82+0.46*silver+0.86*comb_light*(1.0-distant);
+	strand*=0.86+0.35*silver+0.55*comb_light*(1.0-distant);
 	strand*=1.0+0.39*brow*silver*root;
 	strand=0.83*strand+(0.106+0.058*brow)*root;
 	tint=mix(tint,vec3(0.95,0.93,0.91),0.31);
-	strand=strand/(1.0+0.24*strand);
+	float temple_root=side*(1.0-brow)*smoothstep(1.62,1.86,y);
+	strand*=1.0-0.25*temple_root*(1.0-root);
+	strand=strand/(1.0+(0.42-0.18*brow)*strand);
 	tint=mix(tint,vec3(0.86,0.89,0.98),silver_tip*0.42);
 	if(sunrise.x>0.0){
 		tint=mix(vec3(0.92,0.94,0.99),vec3(1.15,0.96,0.74),edge);
@@ -3202,6 +3298,20 @@ func aim(yaw: float, pitch: float, focus_yaw: float = INF) -> void:
 	glance = clampf(eye*8.0+acting.eyes.x,-1.0,1.0)
 	rig.set_bone_pose_rotation(head, Quaternion(Vector3.UP, yaw) * Quaternion(Vector3.RIGHT, pitch))
 
+# Two delayed sections follow the actual turn, including acting cues
+# that do not move the pointer. Filter at most once per simulation tick.
+func _beard_response(time: float, axis: Vector2) -> Vector2:
+	var dt := time-_beard_clock
+	if dt<0.0 or dt>0.24:
+		_beard_root = axis
+		_beard_tip = axis
+	elif dt>0.0:
+		_beard_root = _beard_root.lerp(axis,1.0-exp(-15.0*dt))
+		_beard_tip = _beard_tip.lerp(_beard_root,1.0-exp(-8.0*dt))
+	_beard_clock = time
+	return ((_beard_tip-axis)*Vector2(0.21,0.12)).limit_length(0.038)
+
+
 func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> void:
 	event_arms.restore(rig)
 	# Close sharply, hold, then open more slowly. Eye glints disappear
@@ -3219,7 +3329,7 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	var breath := acting.breathe(air,voice.x)
 	# Move a spontaneous blink away from the held stare. The scored
 	# release still closes sclera, lash and pupil together.
-	var still := maxf(acting.stillness,acting.challenge)
+	var still := maxf(acting.stare,maxf(acting.stillness,acting.challenge))
 	blink = maxf(acting.blink,blink*(1.0-smoothstep(0.21,0.87,still)))
 	# A pick may interrupt the signet in mid-air. Ease its residual
 	# height out over the beginning of the 1.24 s dismissal.
@@ -3238,6 +3348,9 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	nod += acting.head.y+free*(0.072*acting.study-0.046*acting.head_return)
 	nod += 0.023*acting.speech_accent-0.011*breath
 	tilt += acting.head.z-free*(0.085*acting.inclination+0.038*acting.challenge)
+	var stare := free*acting.stare
+	nod += 0.028*stare
+	tilt -= 0.031*stare
 	var rest_aim := hood_target
 	hood_target += Vector2(0.009*mood+0.005*breath+acting.head.x,nod+0.006*breath)
 	hood_target.y = clampf(hood_target.y,-0.153,0.213)
@@ -3264,10 +3377,11 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	right += 0.19*maxf(0.0,mood)
 	pressure = minf(1.0,pressure+0.44*maxf(0.0,-mood)+0.25*vigil+0.33*scrutiny)
 	expression = Vector4(left,right,pressure,clampf(0.36*attended+blink+0.35*beat,0.0,1.0))
-	# The eyes lead the skull during a turn. Use the difference as a
-	# bounded lag so deterministic QA and restored poses need no history.
-	var lag := clampf(glance-head_follow,-0.65,0.65)
-	var drift := Vector2(-0.036*lag+0.006*sin(air-0.84),0.011*sin(air-0.73)+0.013*beat)
+	# The head moves first, the tips arrive later. A saccade alone
+	# must not tug the hair in the opposite direction.
+	var axis := Vector2(rest_aim.x+acting.head.x+tilt,rest_aim.y+nod)
+	var sway := _beard_response(time,axis)
+	var drift := sway+Vector2(0.005*sin(air-0.84),0.010*sin(air-0.73)+0.013*beat)
 	drift += Vector2(-0.011*torso_speed.x,0.006*voice.x+0.005*torso_speed.z).limit_length(0.011)
 	# A tight lip precedes the peak of the discard. Release it while
 	# the near corner rises. Both controls decay with the existing beat.
@@ -3323,6 +3437,13 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 	expression.x = clampf(expression.x+0.78*grin.x+0.17*doubt,-0.28,1.0)
 	expression.y = clampf(expression.y+0.60*grin.y+0.32*doubt,-0.28,1.0)
 	expression.z = clampf(expression.z+0.22*doubt+0.29*acting.press,0.0,1.0)
+	# Conjugate fixations with short, unequal rests. Vertical and
+	# horizontal motion stays below a tenth of the radius of the iris.
+	var phase := fposmod(time,3.79)
+	var check_left := KeeperActing.beat(phase,0.42,0.49,0.88,0.97)
+	var check_right := KeeperActing.beat(phase,1.75,1.84,2.49,2.56)
+	var refocus := Vector2(0.00144*check_right-0.00124*check_left,0.00053*check_left-0.00025*check_right)
+	refocus *= (1.0-blink)*(1.0-0.79*stare)*(1.0-0.66*glance_down)
 	var speech: Vector2 = performance.articulate(rig,time,voice,_contact,morning_sun.x>0.0)
 	for layer in face_layers:
 		layer.set_shader_parameter("hearth",hearth)
@@ -3343,7 +3464,7 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		squint = clampf(squint+0.0047*doubt*float(i)+0.002*maxf(0.0,grin[i]),-0.002,0.011)
 		# Open up the gaze below the new brow. The full blink always
 		# takes precedence, including when it interrupts a reaction.
-		squint -= 0.0095+0.008*appraisal[i]
+		squint -= 0.0095+0.008*appraisal[i]-0.0018*stare
 		_offset(lids[i],Vector3(0,-0.044*blink-squint*(1.0-blink),0.007*blink))
 		_offset(eyes[i],Vector3(0,-0.017*blink,0))
 		rig.set_bone_pose_scale(eyes[i],Vector3(1.0,1.0-0.985*blink,1.0))
@@ -3354,8 +3475,8 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		# Small vergence changes on near targets. Never send the eyes to
 		# opposite cards. Independent drift stays below 4% of iris radius.
 		var near := (1.0-blink)*glance_down
-		gaze_x += -side*0.0015*near+0.00052*sin(time*3.13+side*0.52)
-		gaze_y += 0.00047*cos(time*2.26+side*0.37)
+		gaze_x += refocus.x-side*0.0015*near+0.00028*sin(time*3.13+side*0.52)
+		gaze_y += refocus.y+0.00032*cos(time*2.26+side*0.37)
 		gaze_y += acting.eyes.y+free*(0.0034*acting.eye_return-0.0024*acting.study)
 		# Centre the pupil in the raised aperture as the cheek lifts.
 		gaze_y += (0.0042+0.0038*maxf(0.0,grin[i]))*(1.0-blink)
@@ -3366,7 +3487,7 @@ func pose(time: float, selected: int, beat: float, progress: float = 1.0) -> voi
 		arch = clampf(arch,-0.038,0.057)
 		_offset(brows[i],Vector3(-side*(0.009*pressure+0.008*anger),arch,0.004*raised))
 	# Chin first, then a pendular return at the free end.
-	var trailing := -0.042*lag-0.43*tilt-0.021*torso_speed.x
+	var trailing := 0.53*sway.x-0.43*tilt-0.021*torso_speed.x
 	var beard_pitch := 0.016*sin(air-0.94)+beat*0.047+0.019*speech.x-0.48*nod+0.018*recovery
 	_offset(beard,Vector3(0,-0.027*speech.x,-0.009*speech.x))
 	rig.set_bone_pose_rotation(beard,Quaternion(Vector3.RIGHT,beard_pitch)*Quaternion(Vector3.BACK,trailing))
