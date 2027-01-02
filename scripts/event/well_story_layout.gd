@@ -42,6 +42,9 @@ func present(ritual: Node, layout: String, heading: Label, spoken: Label, text: 
 			quote = _line(q,Rect2(62,155,345,64),21,"ffdfae",false,true)
 			story = _line(b,Rect2(62,224,344,90),18,"f4e5cd")
 		"BD":
+			# EventStats has its own raised frame. Paint with its existing gold label.
+			z_index = heading.get_parent().get_node("EventStats").z_index+1
+			assert(z_index > heading.get_parent().get_node("EventStats").z_index)
 			title = _line(h,Rect2(775,5,350,29),19,"f9d497",true,false,true)
 			quote = _line(q,Rect2(73,124,338,71),22,"f6daac",false,true)
 			story = _line(b,Rect2(73,209,340,93),18,"eee0ca")
