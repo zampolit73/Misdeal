@@ -130,13 +130,15 @@ func _navigation() -> void:
 	var glass := table.get_node("MemoryWindow") as Button
 	if enabled:
 		table.add_to_group("road_table_hud")
-		glass.position = Vector2(1106, 102)
-		glass.scale = Vector2(0.65, 0.65)
+		glass.position = Vector2(1079, 81)
+		glass.size = Vector2(253, 236)
+		glass.scale = Vector2(0.755, 0.755)
 		glass.tooltip_text = glass.accessibility_name
 	else:
 		if table.is_in_group("road_table_hud"):
 			table.remove_from_group("road_table_hud")
 		glass.position = _nav_rects["MemoryWindow"].position
+		glass.size = _nav_rects["MemoryWindow"].size
 		glass.scale = Vector2.ONE
 		glass.tooltip_text = ""
 	for button in _books:

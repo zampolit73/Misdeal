@@ -2,11 +2,19 @@ extends Button
 ## The Act II entry keeps the existing navigation target. No profile or route writes.
 const READER := preload("res://scripts/memory/road_tapestry.gd")
 const TYPE := preload("res://scripts/ui/misdeal_typography.gd")
-const GRID := Vector2i(20,12)
-const FACE := Rect2(42,23,169,125)
-const BRASS := Color("bd8747")
-const INK := Color("1c100e")
-const SILK := Color("f7d495")
+const FRAME := preload("res://assets/story/road_loom/pavilion_hanging.webp")
+const SATIN := preload("res://scripts/memory/road_mount.gdshader")
+const GRID := Vector2i(28,22)
+# Coordinates of the sewn inset and the blank leather band on the mount.
+const SEAT := Rect2(194,252,870,665)
+const TRIM := Rect2(0,51,1254,1164)
+const PLATE_CENTER := Vector2(627,1051)
+var _cloth := Control.new()
+var _silk := Control.new()
+var _surface := ShaderMaterial.new()
+var _light := Color.WHITE
+var _offsets := PackedVector2Array()
+var _shade := PackedColorArray()
 const THREAD_END := [9,11,15,18]
 static var _fabric: Texture2D
 var _rig: Node
@@ -52,14 +60,27 @@ func arrange(rect: Rect2, chapter: int, rig: Node) -> void:
 	_tint.resize(_uv.size())
 	for p: Vector2 in READER.SEAM:
 		_thread.add_point(p / Vector2(1072.0,1080.0))
+	_surface.shader = SATIN
+	_surface.set_shader_parameter("panel",_fabric)
+	_surface.set_shader_parameter("seat",Vector4(SEAT.position.x,SEAT.position.y,SEAT.size.x,SEAT.size.y)/1254.0)
+	_cloth.material = _surface
+	for layer in [_cloth,_silk]:
+		layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(layer)
+		layer.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	_cloth.draw.connect(_draw_mount)
+	_silk.draw.connect(_stitch)
+	_offsets.resize(_uv.size())
+	_shade.resize(_uv.size())
+	_shade.fill(Color(0.023,0.010,0.013,0.46))
 	_caption.name = "Caption"
 	_caption.text = accessibility_name
 	_caption.mouse_filter = MOUSE_FILTER_IGNORE
 	_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_caption.size = Vector2(164,26)
+	_caption.size = Vector2(174,24)
 	_caption.add_theme_font_override("font",TYPE.face(true))
-	_caption.add_theme_font_size_override("font_size",18)
+	_caption.add_theme_font_size_override("font_size",17)
 	_caption.add_theme_color_override("font_color", Color("f5dca7"))
 	_caption.add_theme_color_override("font_shadow_color",Color("100905"))
 	_caption.add_theme_constant_override("shadow_offset_y",1)
@@ -73,7 +94,16 @@ func _process(delta: float) -> void:
 	if is_instance_valid(_rig) and _rig.enabled and _rig.country != null:
 		var sky: ShaderMaterial = _rig.country.finish
 		var air: Variant = sky.get_shader_parameter("gust")
-		if air != null: gust = float(air)
+		if air != null:
+			gust = clampf(float(air),-1.4,1.4)
+		var light: Vector4 = _rig.country.pavilion.rays.get_shader_parameter("power")
+		var rain: float = _rig.country.traffic.shower
+		_light = Color(0.96,0.94,0.94).lerp(Color(1.08,0.99,0.86),light.x)
+		_light = _light.lerp(Color(0.81,0.90,1.01),rain)
+		_light = _light.lerp(Color(1.08,0.89,0.78),light.y)
+		_light = _light.lerp(Color(0.79,0.87,1.03),light.z)
+	else:
+		_light = Color(1.04,0.98,0.91)
 	var focus := is_hovered() or has_focus()
 	_hot = move_toward(_hot,1.0 if focus else 0.0,delta*5.4)
 	# Forced, damped cloth. The pinned shoulder, heavy hem and fringe lag in turn.
@@ -84,66 +114,61 @@ func _process(delta: float) -> void:
 		_speed += (spring-_speed*Vector3(5.4,4.6,3.9))/90.0
 		_bend += _speed/90.0
 		_debt -= 1.0/90.0
-	_caption.position = _point(Vector2(0.5,1.0)) + Vector2(-82,-3)
+	_surface.set_shader_parameter("focus",_hot)
+	_caption.position = (_mount(PLATE_CENTER)-_caption.size*0.5).round()
 	queue_redraw()
+	_cloth.queue_redraw()
+	_silk.queue_redraw()
+
+func _mount(texel: Vector2) -> Vector2:
+	var p := (texel-TRIM.position)/TRIM.size
+	var height := clampf((p.y-0.108)*1.14,0.0,1.0)
+	var travel := height*height
+	var weight := smoothstep(0.69,0.84,p.y)
+	var swing := (3.8*height*_bend.x+6.8*travel*_bend.y)
+	var pleat := sin(17.7*p.x-2.4*height+_bend.x*0.8)
+	var slack := height*(1.0-weight)
+	var warp := Vector2(slack*pleat,slack*(1.9*pleat+0.7*sin(24.0*p.x)))
+	# Rigid bar, free ties, weighted lower band, then separate fringe.
+	var tassel := (1.0-smoothstep(0.048,0.084,minf(p.x,1.0-p.x)))*smoothstep(0.09,0.39,p.y)
+	swing += tassel*(6.0*_bend.z+1.5*_speed.z)
+	warp.x += smoothstep(0.90,1.0,p.y)*(4.0*_bend.z+sin(39.0*p.x+_bend.y))
+	return size*p+Vector2(swing,-0.014*swing*swing)+warp
 
 func _point(uv: Vector2) -> Vector2:
-	var y := uv.y
-	var wave := sin(uv.x*14.1-y*1.83+0.53*_bend.x)
-	var swing := 2.6*y*_bend.x+6.6*y*y*_bend.y
-	var hem := y*(1.9*wave+1.1*sin(22.1*uv.x+1.85*_bend.y))
-	return FACE.position+FACE.size*uv+Vector2(swing+y*wave,hem-0.015*swing*swing)
+	return _mount(SEAT.position+SEAT.size*uv)
 
 func _draw() -> void:
-	var hem := _point(Vector2(0.5,1))
-	var shadow := PackedVector2Array([Vector2(38,23),Vector2(218,23),hem+Vector2(95,25),hem+Vector2(-85,25)])
-	draw_colored_polygon(shadow,Color("0d070765"))
-	_rod()
+	# A pair of twined ties disappears under the valance, below the resource strip.
+	for side in [-1,1]:
+		var anchor := _mount(Vector2(627+side*352,108))
+		var top := anchor+Vector2(side*11,-minf(51.0,anchor.y+position.y/scale.y))
+		draw_line(top,anchor,Color("1e0d09"),6.0,true)
+		draw_line(top,anchor,Color("884825"),3.6,true)
+		draw_dashed_line(top-Vector2(1,0),anchor-Vector2(1,0),Color("ecbd79"),1.4,3.0,true)
 	for i in _uv.size():
-		var p := _uv[i]
-		var fold := 13.6*p.x-1.33*p.y+0.62*_bend.x
-		var light := 0.93+0.14*sin(fold)+0.07*cos(fold*2.06)+0.06*_hot
-		var edge := minf(p.x,1.0-p.x)
-		light *= 0.76+0.24*smoothstep(0,0.085,edge)
-		_vertices[i] = _point(p)
-		_tint[i] = Color(light,light*0.98,light*0.95)
-	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(),_indices,_vertices,_tint,_uv,
-			PackedInt32Array(),PackedFloat32Array(),_fabric.get_rid())
-	_stitch()
-	_fringe(hem)
-	_band(hem)
+		var uv := _uv[i]
+		var fall := smoothstep(0.12,0.34,uv.y)*(1.0-smoothstep(0.72,0.84,uv.y))
+		var ridge := 18.3*uv.x-2.2*uv.y+0.85*_bend.x+0.4*_bend.y
+		var shade := 1.0+fall*(0.145*sin(ridge)+0.05*cos(2.0*ridge))
+		var wick := (1.0-uv.x)*uv.y*(0.09+0.026*sin(_age*5.4))
+		var lit := _light*shade+Color(wick,wick*0.4,0.0,0.0)
+		var gain := 1.0+0.09*_hot
+		_tint[i] = Color(lit.r*gain,lit.g*gain,lit.b*gain,1.0)
+		_vertices[i] = _mount(uv*1254.0)
+		_offsets[i] = _vertices[i]+Vector2(3.5+2.0*uv.y,5.0+3.2*uv.y)
+	_mesh(self,_offsets,_shade)
 
-func _rod() -> void:
-	for x in [32,221]:
-		var top := Vector2(x,-clampf(position.y/scale.y,0.0,58.0))
-		var knot := Vector2(x,18)
-		draw_line(top,knot,INK,6)
-		draw_line(top,knot,Color("88623d"),3)
-		draw_dashed_line(top-Vector2(1,0),knot-Vector2(1,0),SILK,1,3)
-	var grain := ["1f0f0a","8a5730","cf9451","aa6834","7d4824","724124","643619","4c2415","381a0f","1a0e09","120b0999"]
-	for j in 11:
-		draw_line(Vector2(16,11+j),Vector2(237,11+j),Color(grain[j]),1.15)
-	for side: int in [-1,1]:
-		var end := Vector2(126.5+side*111.5,16)
-		for offset in [0,13]:
-			var p := end-Vector2(side*offset,0)
-			draw_circle(p,8,INK,true,-1,true)
-			draw_circle(p,6.8,BRASS,true,-1,true)
-			draw_circle(p+Vector2(0,1),5.6,Color("714224"),true,-1,true)
-			draw_circle(p-Vector2(1.3,2.8),2.2,SILK,true,-1,true)
-		for j in 4:
-			var x := end.x-side*(5+j*2)
-			draw_line(Vector2(x,9),Vector2(x,23),[INK,BRASS,SILK,INK][j],2)
-	for x in [51,89,127,165,202]:
-		draw_rect(Rect2(x-7,10,14,16),INK)
-		draw_rect(Rect2(x-6,11,12,14),Color("712e1e"))
-		for dx in [-4,4]:
-			draw_line(Vector2(x+dx,11),Vector2(x+dx,25),BRASS,1)
-		draw_line(Vector2(x-5,12),Vector2(x+5,12),Color("cd874c"),2)
+func _mesh(layer: Control, positions: PackedVector2Array, tones: PackedColorArray) -> void:
+	RenderingServer.canvas_item_add_triangle_array(layer.get_canvas_item(),_indices,positions,tones,_uv,
+			PackedInt32Array(),PackedFloat32Array(),FRAME.get_rid())
+
+func _draw_mount() -> void:
+	_mesh(_cloth,_vertices,_tint)
 
 func _stitch() -> void:
 	var until: int = THREAD_END[_chapter-1]
-	var gold := Color("e8ae51").lerp(Color("fff1a3"),_hot)
+	var gold := Color("efbc6a").lerp(Color("fff1a3"),_hot)
 	var seam := PackedVector2Array()
 	var tail := PackedVector2Array()
 	var steps := 8
@@ -152,51 +177,19 @@ func _stitch() -> void:
 		if j<=until*steps: seam.append(p)
 		if j>=until*steps: tail.append(p)
 	if tail.size()>1:
-		draw_polyline(tail,Color("25151393"),3.75,true)
-	draw_polyline(seam,Color("7c4119"),3.3,true)
-	draw_polyline(seam,gold,1.95,true)
+		_silk.draw_polyline(tail,Color("25151393"),3.75,true)
+	_silk.draw_polyline(seam,Color("7c4119"),3.3,true)
+	_silk.draw_polyline(seam,gold,2.25,true)
 	var spark := seam[seam.size()-1]
 	if _hot>0:
-		var k := floori(fmod(_age*0.46,1.0)*(seam.size()-1))
-		draw_circle(seam[k],2.0,Color("fff3be"),true,-1,true)
+		var k := floori(fmod(_age*0.33,1.0)*(seam.size()-1))
+		_silk.draw_circle(seam[k],2.0,Color("fff3be"),true,-1,true)
 	var pulse := 0.8+0.2*sin(_age*3.0)
 	for j in 5:
-		draw_circle(spark,(3+j*1.6)*pulse,Color(1.0,0.64,0.11,0.12+0.08*_hot))
+		_silk.draw_circle(spark,(3+j*1.6)*pulse,Color(1.0,0.64,0.11,0.09+0.06*_hot))
 	for arm in [Vector2.RIGHT,Vector2.UP]:
-		draw_line(spark-arm*5,spark+arm*5,Color("ffeb9c"),1.6,true)
-	draw_circle(spark,2.1,Color("fff7d6"),true,-1,true)
-
-func _fringe(center: Vector2) -> void:
-	for i in 51:
-		var p := center+Vector2(i*3.3-82.5,16)
-		var shift := (_bend.z-_bend.y)*6.4+2.0*_bend.y
-		var tip := p+Vector2(shift+sin(i*5.8),11+3.4*cos(i*3.7)+2.0*sin(i*9.8))
-		draw_line(p,tip,INK,3.7,true)
-		draw_line(p,tip,[BRASS,Color("815433"),Color("b56a34"),Color("dbaf66")][i%4],1.9,true)
-	for side: int in [-1,1]:
-		var x := 126.5+side*94
-		var foot := Vector2(x+_bend.z*10,156+side*2)
-		draw_line(Vector2(x,18),foot,INK,4,true)
-		draw_line(Vector2(x,18),foot,BRASS,2,true)
-		for i in 9:
-			var tail := foot+Vector2(i*1.5-6+_bend.z*4,23+sin(float(i))*2)
-			draw_line(foot,tail,[INK,Color("7d311e"),BRASS][i%3],2.0,true)
-		draw_circle(foot,5.3,INK,true,-1,true)
-		draw_circle(foot,4.2,BRASS,true,-1,true)
-		draw_circle(foot-Vector2(1,2),1.5,SILK)
-		draw_line(foot+Vector2(-4,6),foot+Vector2(4,6),BRASS,2)
-
-func _band(center: Vector2) -> void:
-	var plaque := Rect2(center+Vector2(-87,-4),Vector2(174,27))
-	draw_rect(plaque.grow(1),INK)
-	draw_rect(plaque,Color("381b13"))
-	draw_rect(plaque.grow(-2),Color("271712"))
-	var edge := BRASS.lerp(SILK,_hot)
-	draw_rect(plaque,edge,false,1.4)
-	for side: int in [-1,1]:
-		var p := plaque.get_center()+Vector2(side*80,0)
-		draw_circle(p,3.0,edge,true,-1,true)
-		draw_circle(p+Vector2(0,0.6),1.6,INK,true,-1,true)
+		_silk.draw_line(spark-arm*5,spark+arm*5,Color("ffeb9c"),1.6,true)
+	_silk.draw_circle(spark,2.1,Color("fff7d6"),true,-1,true)
 
 func unfurl(reader: Control) -> void:
 	# The modal already owns input. Animate only the approach, never the save.
@@ -205,7 +198,7 @@ func unfurl(reader: Control) -> void:
 	sheet.panel = reader.stage
 	sheet.fabric = _fabric
 	var transform_to_panel := reader.get_global_transform().affine_inverse()*get_global_transform()
-	sheet.origin = transform_to_panel*FACE
+	sheet.origin = transform_to_panel*Rect2(_point(Vector2.ZERO),_point(Vector2.ONE)-_point(Vector2.ZERO))
 	reader.add_child(sheet)
 
 class Unfold extends Control:

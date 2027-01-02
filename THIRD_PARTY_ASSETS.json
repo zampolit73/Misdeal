@@ -8016,6 +8016,38 @@
       "files": {
         "scripts/memory/road_loom.gdshader": "1f172dc3205e72548febc16716e6437cab014a8bffaccf59e6d7729384852021"
       }
+    },
+    {
+      "id": "act2-pavilion-mount",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal / zampolit73 with OpenAI ImageGen",
+      "revision": "Pavilion hanging • source 773b0cd553735fa9b438f5bc4d49da3c385c736d5a9a9bf49e445b679af0682f",
+      "obtained_on": "2027-01-02",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/road_hanging.md",
+      "rights_review": "Original asset generated for this project from an original text prompt, with no external reference images, fonts or licensed third-party artwork. Project owner selected the frame for implementation. Prompt, tool context and source hashes in the linked record. No claim of exclusivity or distribution clearance.",
+      "files": {
+        "assets/story/road_loom/pavilion_hanging.webp": "b776bed7dc97573313455c51c2c4201be0b43cbf894b2eaf868e28c5bbf07c27"
+      }
+    },
+    {
+      "id": "act2-pavilion-light",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal / zampolit73",
+      "revision": "Pavilion hanging • cloth lighting 1",
+      "obtained_on": "2027-01-02",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/road_hanging.md",
+      "rights_review": "Original Misdeal canvas shader for the hanging. No external shader code or libraries.",
+      "files": {
+        "scripts/memory/road_mount.gdshader": "9a5dcfeda558d10fab2d52b966334650c3b2f19a93baa0fd3127b13afa9a855e"
+      }
     }
   ],
   "release": {
