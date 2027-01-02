@@ -299,8 +299,14 @@ static func fit_wizard_line(label: Label) -> void:
 	if label.get_parent().has_node("WizardLinePanel/HallVoice"):
 		if label.text == FIRST_HINT:
 			label.text = FIRST_QUOTE
-		_battle_text(label, 20, Color("fff0d6"), _font(false, true), HORIZONTAL_ALIGNMENT_CENTER)
-		_fit_copy(label, Rect2(254, 287, 772, 38), 20, 15, 2, Color("fff0d6"))
+		# Short lines stay in the existing lane above the moving cards.
+		# A road receipt shares this node but is not spoken dialogue.
+		var speaker := label.get_parent().get_node("WizardLinePanel/Speaker") as Label
+		var spoken := speaker.text == "ВОЛШЕБНИК"
+		var ink := TYPOGRAPHY.WIZARD_INK if spoken else Color("fff0d6")
+		var point := TYPOGRAPHY.WIZARD_SIZE if spoken else 20
+		_battle_text(label, point, ink, _font(false, true), HORIZONTAL_ALIGNMENT_CENTER)
+		_fit_copy(label, Rect2(254, 287, 772, 38), point, 15, 2, ink)
 		_place_voice(label)
 		return
 	var ivory := Color("f2e5ce")

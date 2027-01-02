@@ -1,0 +1,58 @@
+name: Encounter story release checks
+on:
+  push:
+    branches: ['visual/events/bd-2-rollout-0fb4c91']
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: [catalog, moon_seal, act2_grain_ledger]
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      STORY_ID: ${{ matrix.sample }}
+      XDG_DATA_HOME: /tmp/story-user
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      STORY_OUT: /tmp/scene
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/forge-import
+        with:
+          mode: standard
+      - name: Check both catalogs or play the offer and follow the return
+        run: |
+          set -euo pipefail
+          mkdir -p "$STORY_OUT"
+          echo "$GITHUB_SHA $STORY_ID" > "$STORY_OUT/source.txt"
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          if [ "$STORY_ID" = catalog ]; then
+            for test in qa/encounter_story_smoke dev/act2_event_choice_cards_smoke; do
+              log="$STORY_OUT/${test##*/}.log"
+              timeout 330 "$godot" --headless --path . --script scripts/$test.gd 2>&1 | tee "$log"
+              if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:|Assertion failed' "$log"; then exit 1; fi
+            done
+            exit 0
+          fi
+          if ! command -v xvfb-run; then
+            sudo apt-get update -qq
+            sudo apt-get install -y xvfb libgl1-mesa-dri
+          fi
+          sed -i '/^AchievementNotice=/a StoryFilm="*res://scripts/qa/story_comparison_take.gd"' project.godot
+          timeout 600 xvfb-run -a "$godot" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --fixed-fps 24 --audio-driver Dummy 2>&1 | tee "$STORY_OUT/record.log"
+          grep '^STORY_PASS' "$STORY_OUT/record.log"
+          mv "$STORY_OUT/deal.png" "$STORY_OUT/large_deal.png"
+          export XDG_DATA_HOME=/tmp/bd-small BD_CHECK_SMALL=1
+          timeout 300 xvfb-run -a "$godot" --path . --windowed --resolution 960x540 --rendering-method gl_compatibility --fixed-fps 24 --audio-driver Dummy 2>&1 | tee "$STORY_OUT/reader.log"
+          grep '^STORY_READ_PASS' "$STORY_OUT/reader.log"
+          if grep -Eq 'SCRIPT ERROR|SHADER ERROR|^ERROR:|Assertion failed' "$STORY_OUT"/*.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scene-${{ matrix.sample }}
+          path: /tmp/scene/
+          retention-days: 7
